@@ -33,19 +33,17 @@ class BreedSpecs extends Equatable {
     int? heatTolerance,
     int? kidsFriendly,
     int? independenceLevel,
-  }) {
-    return BreedSpecs(
-      energyLevel: energyLevel ?? this.energyLevel,
-      size: size ?? this.size,
-      trainability: trainability ?? this.trainability,
-      barkingLevel: barkingLevel ?? this.barkingLevel,
-      groomingNeeds: groomingNeeds ?? this.groomingNeeds,
-      coldTolerance: coldTolerance ?? this.coldTolerance,
-      heatTolerance: heatTolerance ?? this.heatTolerance,
-      kidsFriendly: kidsFriendly ?? this.kidsFriendly,
-      independenceLevel: independenceLevel ?? this.independenceLevel,
-    );
-  }
+  }) => BreedSpecs(
+    energyLevel: energyLevel ?? this.energyLevel,
+    size: size ?? this.size,
+    trainability: trainability ?? this.trainability,
+    barkingLevel: barkingLevel ?? this.barkingLevel,
+    groomingNeeds: groomingNeeds ?? this.groomingNeeds,
+    coldTolerance: coldTolerance ?? this.coldTolerance,
+    heatTolerance: heatTolerance ?? this.heatTolerance,
+    kidsFriendly: kidsFriendly ?? this.kidsFriendly,
+    independenceLevel: independenceLevel ?? this.independenceLevel,
+  );
 
   factory BreedSpecs.fromJson(Map<String, dynamic> json) => BreedSpecs(
     energyLevel: (json['energy_level'] as num?)?.toInt() ?? 3,
