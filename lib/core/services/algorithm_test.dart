@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -159,8 +161,9 @@ class MatchEngine {
         int deltaKids = (5 - breed.specs.kidsFriendly)
             .abs(); // Oczekujemy 5
         penalty += deltaKids * 2.0; // Kara za każdy punkt poniżej 5
-        if (breed.specs.kidsFriendly < 3)
+        if (breed.specs.kidsFriendly < 3) {
           warnings.add("Ostrożnie przy dzieciach");
+        }
       }
 
       // 4. Klimat dopasowanie (Waga: 1.0)
@@ -270,10 +273,12 @@ void runTest(MatchEngine engine, UserPreferences user) {
       print(
         "#${i + 1} ${m.breed.name} - Dopasowanie: ${m.score.toStringAsFixed(1)}%",
       );
-      if (m.matchReasons.isNotEmpty)
+      if (m.matchReasons.isNotEmpty) {
         print("   👍 Plusy: ${m.matchReasons.join(', ')}");
-      if (m.warnings.isNotEmpty)
+      }
+      if (m.warnings.isNotEmpty) {
         print("   ⚠️ Uwaga: ${m.warnings.join(', ')}");
+      }
     }
   }
   print("\n");
