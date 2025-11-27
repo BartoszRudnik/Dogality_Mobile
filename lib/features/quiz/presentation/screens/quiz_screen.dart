@@ -1,4 +1,6 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
+import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
+import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -55,16 +57,26 @@ class QuizScreen extends HookWidget {
                             percentThresholdY,
                           ) {
                             final question = quizQuestions[index];
+
                             return QuestionCard(
-                              questionText: question['title'],
-                              questionType: question['type'],
-                              options: List<Map<String, dynamic>>.from(
-                                question['options'],
-                              ),
-                              onAnswer: (value) {
+                              title: question['title'],
+                              type: question['type'],
+                              options:
+                                  List<Map<String, dynamic>>.from(
+                                        question['options'],
+                                      )
+                                      .map(
+                                        (option) => QuizOption(
+                                          label: option['label'],
+                                          value: option['value'],
+                                          icon: option['icon'],
+                                        ),
+                                      )
+                                      .toList(),
+                              onAnswerSelected: (value) {
                                 context.read<QuizCubit>().selectAnswer(
-                                  question['id'],
-                                  value,
+                                  questionId: question['id'],
+                                  answer: value,
                                 );
 
                                 swiperController.swipe(
