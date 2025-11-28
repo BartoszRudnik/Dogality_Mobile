@@ -21,6 +21,7 @@ class HistoryScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
+        automaticallyImplyLeading: false,
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
@@ -70,7 +71,6 @@ class HistoryScreen extends StatelessWidget {
               ),
             );
           }
-
           if (state is HistoryLoaded) {
             return ListView.builder(
               padding: const EdgeInsets.all(16),
