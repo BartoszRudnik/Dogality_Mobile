@@ -1,6 +1,8 @@
+import 'package:dogality/features/breed_details/presentation/helpers/section_header_style.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/header_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/sliver_app_bar.dart';
+import 'package:dogality/features/breed_details/presentation/widgets/stats_section.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -33,16 +35,13 @@ class BreedDetailsScreen extends StatelessWidget {
                     matchPercentage: matchPercentage,
                   ),
                   const SizedBox(height: 32),
-                  _buildStatsSection(),
+                  StatsSection(breed: breed),
                   const SizedBox(height: 32),
-                  Text("Personality & Needs", style: _sectionHeaderStyle),
+                  Text("Personality & Needs", style: sectionHeaderStyle),
                   const SizedBox(height: 16),
                   _buildTagsWrap(),
                   const SizedBox(height: 32),
-                  Text(
-                    "Essential Starter Pack",
-                    style: _sectionHeaderStyle,
-                  ),
+                  Text("Essential Starter Pack", style: sectionHeaderStyle),
                   const SizedBox(height: 8),
                   Text(
                     "Recommended items for ${breed.name}'s specific needs.",
