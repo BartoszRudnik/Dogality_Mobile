@@ -1,5 +1,6 @@
 import 'package:dogality/features/breed_details/presentation/helpers/section_header_style.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
+import 'package:dogality/features/breed_details/presentation/widgets/breed_details_fab.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/header_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/premium_locked_content.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/sliver_app_bar.dart';
@@ -72,21 +73,7 @@ class BreedDetailsScreen extends StatelessWidget {
           ),
         ],
       ),
-
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          // TODO: Future Feature - "Find Breeders" lub "Save"
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Saved to Favorites!")),
-          );
-        },
-        backgroundColor: const Color(0xFF011627),
-        icon: const Icon(Icons.favorite_border, color: Colors.white),
-        label: Text(
-          "Save Breed",
-          style: GoogleFonts.poppins(color: Colors.white),
-        ),
-      ),
+      floatingActionButton: BreedDetailsFAB(),
     );
   }
 }
