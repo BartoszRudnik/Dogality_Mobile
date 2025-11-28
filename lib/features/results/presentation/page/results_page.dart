@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResultsPage extends StatelessWidget {
-  const ResultsPage({super.key});
+  const ResultsPage({super.key, required this.userAnswers});
+
+  final Map<String, Object> userAnswers;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,7 @@ class ResultsPage extends StatelessWidget {
           ),
           matchingEngine: MatchingEngine(),
         ),
-      ),
+      )..calculateResults(userAnswers),
       child: ResultsScreen(),
     );
   }

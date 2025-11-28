@@ -2,6 +2,7 @@ import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
+import 'package:dogality/features/results/presentation/page/results_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
@@ -22,13 +23,12 @@ class QuizScreen extends HookWidget {
         child: BlocConsumer<QuizCubit, QuizState>(
           listener: (context, state) {
             if (state.isCompleted) {
-              // TODO: Nawigacja do ekranu wyników
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text("Quiz Completed! Calculating match..."),
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ResultsPage(userAnswers: state.userAnswers),
                 ),
               );
-              print("User Answers: ${state.userAnswers}");
             }
           },
           builder: (context, state) {
