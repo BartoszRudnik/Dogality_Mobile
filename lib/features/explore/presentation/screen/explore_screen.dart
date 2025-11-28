@@ -1,4 +1,5 @@
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
 import 'package:dogality/features/explore/presentation/widgets/explore_screen_header.dart';
 import 'package:dogality/features/explore/presentation/widgets/explore_screen_list.dart';
 import 'package:flutter/material.dart';
