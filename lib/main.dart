@@ -1,4 +1,4 @@
-import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
+import 'package:dogality/features/home/presentation/page/home_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: QuizPage(),
+      home: HomePage(),
     );
   }
 }
