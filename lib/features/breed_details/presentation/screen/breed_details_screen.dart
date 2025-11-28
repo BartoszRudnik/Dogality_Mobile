@@ -1,4 +1,5 @@
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
+import 'package:dogality/features/breed_details/presentation/widgets/header_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/sliver_app_bar.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,10 @@ class BreedDetailsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildHeaderSection(),
+                  HeaderSection(
+                    breed: breed,
+                    matchPercentage: matchPercentage,
+                  ),
                   const SizedBox(height: 32),
                   _buildStatsSection(),
                   const SizedBox(height: 32),
