@@ -1,3 +1,4 @@
+import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,11 @@ class MainWrapperPage extends StatefulWidget {
 class _MainWrapperPageState extends State<MainWrapperPage> {
   int _currentIndex = 0;
 
-  final List<Widget> _pages = const [HomePage(), HistoryPage()];
+  final List<Widget> _pages = const [
+    HomePage(),
+    ExplorePage(),
+    HistoryPage(),
+  ];
 
   void _onItemTapped(int index) {
     setState(() {
@@ -38,6 +43,11 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
             icon: Icon(Icons.pets_outlined),
             selectedIcon: Icon(Icons.pets, color: Color(0xFF011627)),
             label: 'Quiz',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.explore_outlined),
+            selectedIcon: Icon(Icons.explore, color: Color(0xFF011627)),
+            label: 'Explore',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
