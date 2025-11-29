@@ -39,6 +39,10 @@ class AppDatabase extends _$AppDatabase {
   Future<int> deleteResult(int id) {
     return (delete(quizHistory)..where((t) => t.id.equals(id))).go();
   }
+
+  Future<int> deleteAllResults() {
+    return delete(quizHistory).go();
+  }
 }
 
 LazyDatabase _openConnection() {

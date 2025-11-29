@@ -54,4 +54,9 @@ class HistoryRepositoryImpl implements HistoryRepository {
   Future<void> deleteResult(int id) {
     return _db.deleteResult(id);
   }
+
+  @override
+  Future<void> clearAll() async {
+    await _db.deleteAllResults();
+  }
 }

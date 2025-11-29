@@ -1,3 +1,4 @@
+import 'package:dogality/features/history/domain/repositories/history_repository.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_section_header.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_settings_tile.dart';
@@ -122,11 +123,7 @@ class SettingsPage extends StatelessWidget {
           ),
           TextButton(
             onPressed: () async {
-              // Usuwamy dane z bazy Drift
-              // Uwaga: Potrzebujemy metody clearAll() w repozytorium,
-              // lub (brudniej) pobieramy wszystko i usuwamy w pętli.
-              // Zakładam, że dodasz metodę clearAll() do HistoryRepository.
-              // context.read<HistoryRepository>().clearAll();
+              context.read<HistoryRepository>().clearAll();
 
               Navigator.pop(ctx);
               ScaffoldMessenger.of(
