@@ -2,6 +2,7 @@ import 'package:dogality/features/breed_details/presentation/page/breed_details_
 import 'package:dogality/features/history/domain/repositories/history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_dog_card.dart';
+import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -25,12 +26,9 @@ class HistoryScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () {
-              // TODO: Settings Page
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Settings coming soon")),
-              );
-            },
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const SettingsPage())),
           ),
         ],
       ),
