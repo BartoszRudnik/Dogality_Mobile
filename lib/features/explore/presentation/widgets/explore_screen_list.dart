@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:flutter/material.dart';
@@ -76,14 +76,12 @@ class ExploreScreenList extends StatelessWidget {
 
                   Padding(
                     padding: const EdgeInsets.all(4.0),
-                    child: ClipRRect(
+                    child: DogImage(
                       borderRadius: BorderRadius.circular(8),
-                      child: CachedNetworkImage(
-                        imageUrl: breed.imageUrlEndpoint,
-                        width: 70,
-                        height: 70,
-                        fit: BoxFit.cover,
-                      ),
+                      imageUrl: breed.imageUrlEndpoint,
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.cover,
                     ),
                   ),
                   Expanded(

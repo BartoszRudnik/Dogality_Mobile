@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:flutter/material.dart';
@@ -49,28 +49,14 @@ class BreedResultCard extends StatelessWidget {
             // 1. Zdjęcie + Badge Procentowy
             Stack(
               children: [
-                ClipRRect(
+                DogImage(
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  child: CachedNetworkImage(
-                    imageUrl: breed.imageUrlEndpoint,
-                    height: 200,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => Container(
-                      color: Colors.grey[200],
-                      height: 200,
-                      child: const Icon(Icons.pets, color: Colors.grey),
-                    ),
-                    errorWidget: (context, url, error) => Container(
-                      color: Colors.grey[200],
-                      height: 200,
-                      child: const Center(
-                        child: Icon(Icons.broken_image, color: Colors.grey),
-                      ),
-                    ),
-                  ),
+                  imageUrl: breed.imageUrlEndpoint,
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
                 Positioned(
                   top: 12,

@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -36,20 +36,14 @@ class SavedDogCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ClipRRect(
+            DogImage(
               borderRadius: const BorderRadius.horizontal(
                 left: Radius.circular(16),
               ),
-              child: CachedNetworkImage(
-                imageUrl: breed.imageUrlEndpoint,
-                width: 100,
-                height: 100,
-                fit: BoxFit.cover,
-                placeholder: (context, url) =>
-                    Container(color: Colors.grey[200]),
-                errorWidget: (context, url, error) =>
-                    const Icon(Icons.pets),
-              ),
+              imageUrl: breed.imageUrlEndpoint,
+              width: 100,
+              height: 100,
+              fit: BoxFit.cover,
             ),
             Expanded(
               child: Padding(

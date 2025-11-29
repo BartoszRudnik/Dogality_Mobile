@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -12,14 +12,11 @@ class BreedComparisonHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        ClipRRect(
+        DogImage(
           borderRadius: BorderRadius.circular(16),
-          child: CachedNetworkImage(
-            imageUrl: breed.imageUrlEndpoint,
-            height: 120,
-            width: 120,
-            fit: BoxFit.cover,
-          ),
+          imageUrl: breed.imageUrlEndpoint,
+          height: 120,
+          width: 120,
         ),
         const SizedBox(height: 12),
         Text(

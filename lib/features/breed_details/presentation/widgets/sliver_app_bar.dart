@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -29,19 +29,14 @@ class BreedDetailsAppBar extends StatelessWidget {
           style: GoogleFonts.poppins(
             color: Colors.white,
             fontWeight: FontWeight.w600,
-            fontSize: 16, // Mały font gdy zwinięte
+            fontSize: 16,
             shadows: [const Shadow(color: Colors.black45, blurRadius: 10)],
           ),
         ),
         background: Stack(
           fit: StackFit.expand,
           children: [
-            CachedNetworkImage(
-              imageUrl: breed.imageUrlEndpoint,
-              fit: BoxFit.cover,
-              errorWidget: (_, _, _) => Container(color: Colors.grey),
-            ),
-            // Gradient na dole zdjęcia dla czytelności tekstu
+            DogImage(imageUrl: breed.imageUrlEndpoint),
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
