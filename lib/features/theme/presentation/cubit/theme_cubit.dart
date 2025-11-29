@@ -9,9 +9,11 @@ class ThemeCubit extends HydratedCubit<ThemeMode> {
   @override
   ThemeMode? fromJson(Map<String, dynamic> json) {
     final index = json['theme_mode'] as int?;
+
     if (index != null && index >= 0 && index < ThemeMode.values.length) {
       return ThemeMode.values[index];
     }
+
     return ThemeMode.system;
   }
 
