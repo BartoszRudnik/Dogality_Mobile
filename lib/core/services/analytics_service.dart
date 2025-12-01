@@ -37,4 +37,18 @@ class AnalyticsService {
   Future<void> logScreenView({required String screenName}) async {
     await _analytics.logScreenView(screenName: screenName);
   }
+
+  Future<void> logQuizStarted() async {
+    await _analytics.logEvent(name: 'quiz_started');
+  }
+
+  Future<void> logQuestionAnswered({
+    required String questionId,
+    required String answer,
+  }) async {
+    await _analytics.logEvent(
+      name: 'question_answered',
+      parameters: {'question_id': questionId, 'answer': answer.toString()},
+    );
+  }
 }
