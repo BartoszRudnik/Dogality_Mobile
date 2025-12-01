@@ -19,7 +19,7 @@ import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
 
-Future<void> init() async {
+Future<void> initInjectionContainer() async {
   final appDatabase = AppDatabase();
   sl.registerLazySingleton<AppDatabase>(() => appDatabase);
 
