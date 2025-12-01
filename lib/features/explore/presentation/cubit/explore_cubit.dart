@@ -1,3 +1,4 @@
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:equatable/equatable.dart';
@@ -7,8 +8,10 @@ part 'explore_state.dart';
 
 class ExploreCubit extends Cubit<ExploreState> {
   final BreedsRepository repository;
+  final AnalyticsService analyticsService;
 
-  ExploreCubit({required this.repository}) : super(ExploreLoading()) {
+  ExploreCubit({required this.repository, required this.analyticsService})
+    : super(ExploreLoading()) {
     _loadBreeds();
   }
 
@@ -19,6 +22,16 @@ class ExploreCubit extends Cubit<ExploreState> {
       emit(ExploreLoaded(allBreeds: breeds, filteredBreeds: breeds));
     } catch (e) {
       emit(ExploreError("Failed to load breeds: $e"));
+    }
+  }
+
+  void logComparison() {
+    final selected = getSelectedBreeds();
+    if (selected.length == 2) {
+      analyticsService.logComparisonStarted(
+        breedA: selected[0].name,
+        breedB: selected[1].name,
+      );
     }
   }
 

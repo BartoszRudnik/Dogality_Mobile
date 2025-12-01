@@ -27,6 +27,9 @@ class ExploreScreen extends StatelessWidget {
               ? FloatingActionButton.extended(
                   onPressed: () {
                     final cubit = context.read<ExploreCubit>();
+
+                    cubit.logComparison();
+
                     final selectedBreeds = cubit.getSelectedBreeds();
 
                     Navigator.of(context).push(
