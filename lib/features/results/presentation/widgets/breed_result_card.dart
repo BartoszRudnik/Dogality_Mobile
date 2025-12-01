@@ -35,7 +35,7 @@ class BreedResultCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: isTopMatch
               ? Border.all(color: const Color(0xFF2EC4B6), width: 2)
-              : null, // Mint border for #1
+              : null,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -47,7 +47,6 @@ class BreedResultCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. Zdjęcie + Badge Procentowy
             Stack(
               children: [
                 DogImage(
@@ -84,8 +83,6 @@ class BreedResultCard extends StatelessWidget {
                 ),
               ],
             ),
-
-            // 2. Info
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -100,7 +97,6 @@ class BreedResultCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  // Match Reasons (Tags)
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -129,7 +125,6 @@ class BreedResultCard extends StatelessWidget {
                         )
                         .toList(),
                   ),
-                  // Warnings (Jeśli są)
                   if (match.warnings.isNotEmpty) ...[
                     const SizedBox(height: 8),
                     Row(
@@ -143,9 +138,7 @@ class BreedResultCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            match
-                                .warnings
-                                .first, // Pokazujemy tylko najważniejsze ostrzeżenie
+                            match.warnings.first,
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               color: Colors.orange[800],
