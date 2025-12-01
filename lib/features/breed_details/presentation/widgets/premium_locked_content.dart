@@ -35,7 +35,7 @@ class PremiumLockedContent extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2EC4B6).withOpacity(0.1),
+            color: const Color(0xFF2EC4B6).withValues(alpha: 0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -79,7 +79,9 @@ class PremiumLockedContent extends StatelessWidget {
             Positioned.fill(
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
-                child: Container(color: Colors.white.withOpacity(0.1)),
+                child: Container(
+                  color: Colors.white.withValues(alpha: 0.1),
+                ),
               ),
             ),
             Positioned.fill(
@@ -89,8 +91,8 @@ class PremiumLockedContent extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.white.withOpacity(0.4),
-                      Colors.white.withOpacity(0.95),
+                      Colors.white.withValues(alpha: 0.4),
+                      Colors.white.withValues(alpha: 0.95),
                     ],
                     stops: const [0.0, 0.6],
                   ),

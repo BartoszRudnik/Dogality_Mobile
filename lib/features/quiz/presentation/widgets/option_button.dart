@@ -21,8 +21,8 @@ class OptionButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         splashColor: const Color(
           0xFF2EC4B6,
-        ).withOpacity(0.1), // Mint Splash
-        highlightColor: const Color(0xFF2EC4B6).withOpacity(0.05),
+        ).withValues(alpha: 0.1), // Mint Splash
+        highlightColor: const Color(0xFF2EC4B6).withValues(alpha: 0.05),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 20),
           decoration: BoxDecoration(

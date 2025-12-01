@@ -21,7 +21,7 @@ class ExploreScreenHeader extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -64,7 +64,7 @@ class ExploreScreenHeader extends StatelessWidget {
                 style: TextButton.styleFrom(
                   backgroundColor: isSelectionMode
                       ? Colors.red[50]
-                      : const Color(0xFF2EC4B6).withOpacity(0.1),
+                      : const Color(0xFF2EC4B6).withValues(alpha: 0.1),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),

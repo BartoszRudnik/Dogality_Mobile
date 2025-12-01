@@ -35,7 +35,7 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
         backgroundColor: Colors.white,
         indicatorColor: const Color(
           0xFF2EC4B6,
-        ).withOpacity(0.2), // Miętowy akcent
+        ).withValues(alpha: 0.2), // Miętowy akcent
         elevation: 3,
         shadowColor: Colors.black54,
         destinations: const [
