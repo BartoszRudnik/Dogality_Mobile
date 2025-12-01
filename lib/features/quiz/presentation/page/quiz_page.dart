@@ -1,4 +1,4 @@
-import 'package:dogality/core/constants/quiz_questions.dart';
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/screens/quiz_screen.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +10,7 @@ class QuizPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<QuizCubit>(
-      create: (context) => QuizCubit(totalQuestions: quizQuestions.length),
+      create: (context) => sl<QuizCubit>(),
       child: QuizScreen(),
     );
   }

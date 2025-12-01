@@ -1,4 +1,4 @@
-import 'package:dogality/features/history/domain/repositories/history_repository.dart';
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/history/presentation/screen/history_screen.dart';
 import 'package:flutter/material.dart';
@@ -10,8 +10,7 @@ class HistoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<HistoryCubit>(
-      create: (context) =>
-          HistoryCubit(repository: context.read<HistoryRepository>()),
+      create: (context) => sl<HistoryCubit>(),
       child: HistoryScreen(),
     );
   }

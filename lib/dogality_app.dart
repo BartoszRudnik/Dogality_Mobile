@@ -9,7 +9,7 @@ class DogalityApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
+    return BlocProvider<ThemeCubit>(
       create: (context) => sl<ThemeCubit>(),
       child: DogalityAppContent(),
     );

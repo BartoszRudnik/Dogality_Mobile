@@ -1,7 +1,4 @@
-import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source_impl.dart';
-import 'package:dogality/features/quiz/data/repositories/breeds_repository_impl.dart';
-import 'package:dogality/features/results/domain/services/matching_engine.dart';
-import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/results/presentation/screen/results_screen.dart';
 import 'package:flutter/material.dart';
@@ -15,14 +12,8 @@ class ResultsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ResultsCubit>(
-      create: (context) => ResultsCubit(
-        calculateMatchUseCase: CalculateMatchUseCase(
-          breedsRepository: BreedsRepositoryImpl(
-            dataSource: BreedsLocalDataSourceImpl(),
-          ),
-          matchingEngine: MatchingEngine(),
-        ),
-      )..calculateResults(userAnswers),
+      create: (context) =>
+          sl<ResultsCubit>()..calculateResults(userAnswers),
       child: ResultsScreen(),
     );
   }
