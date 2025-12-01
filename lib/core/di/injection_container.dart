@@ -48,7 +48,10 @@ Future<void> initInjectionContainer() async {
   sl.registerLazySingleton<ThemeCubit>(() => ThemeCubit());
 
   sl.registerFactory<QuizCubit>(
-    () => QuizCubit(totalQuestions: quizQuestions.length),
+    () => QuizCubit(
+      totalQuestions: quizQuestions.length,
+      analyticsService: sl(),
+    ),
   );
 
   sl.registerFactory<ResultsCubit>(

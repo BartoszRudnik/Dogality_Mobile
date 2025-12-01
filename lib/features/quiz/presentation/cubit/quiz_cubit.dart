@@ -1,3 +1,4 @@
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
@@ -5,10 +6,21 @@ part 'quiz_state.dart';
 
 class QuizCubit extends HydratedCubit<QuizState> {
   final int totalQuestions;
+  final AnalyticsService analyticsService;
 
-  QuizCubit({required this.totalQuestions}) : super(const QuizState());
+  QuizCubit({required this.totalQuestions, required this.analyticsService})
+    : super(const QuizState());
 
   void selectAnswer({required String questionId, required Object answer}) {
+    if (state.currentIndex == 0) {
+      analyticsService.logQuizStarted();
+    }
+
+    analyticsService.logQuestionAnswered(
+      questionId: questionId,
+      answer: answer.toString(),
+    );
+
     final updatedAnswers = Map<String, Object>.from(state.userAnswers);
     updatedAnswers[questionId] = answer;
 
