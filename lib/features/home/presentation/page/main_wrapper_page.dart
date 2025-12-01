@@ -1,6 +1,7 @@
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
 class MainWrapperPage extends StatefulWidget {
@@ -23,6 +24,23 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
     setState(() {
       _currentIndex = index;
     });
+
+    String screenName;
+    switch (index) {
+      case 0:
+        screenName = 'Home_Tab';
+        break;
+      case 1:
+        screenName = 'Explore_Tab';
+        break;
+      case 2:
+        screenName = 'Profile_Tab';
+        break;
+      default:
+        screenName = 'Unknown_Tab';
+    }
+
+    FirebaseAnalytics.instance.logScreenView(screenName: screenName);
   }
 
   @override
