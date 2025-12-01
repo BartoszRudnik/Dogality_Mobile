@@ -10,6 +10,13 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logBreedRemoved({required String breedName}) async {
+    await _analytics.logEvent(
+      name: 'breed_removed',
+      parameters: {'breed_name': breedName},
+    );
+  }
+
   Future<void> logBreedSaved({required String breedName}) async {
     await _analytics.logEvent(
       name: 'breed_saved',
