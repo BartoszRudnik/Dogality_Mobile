@@ -1,4 +1,5 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart';
@@ -24,6 +25,8 @@ Future<void> initInjectionContainer() async {
   sl.registerLazySingleton<AppDatabase>(() => appDatabase);
 
   sl.registerLazySingleton<MatchingEngine>(() => MatchingEngine());
+
+  sl.registerLazySingleton<AnalyticsService>(() => AnalyticsService());
 
   sl.registerLazySingleton<BreedsLocalDataSource>(
     () => BreedsLocalDataSourceImpl(),
