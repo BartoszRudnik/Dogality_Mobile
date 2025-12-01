@@ -1,3 +1,4 @@
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
 import 'package:equatable/equatable.dart';
@@ -7,9 +8,12 @@ part 'results_state.dart';
 
 class ResultsCubit extends Cubit<ResultsState> {
   final CalculateMatchUseCase calculateMatchUseCase;
+  final AnalyticsService analyticsService;
 
-  ResultsCubit({required this.calculateMatchUseCase})
-    : super(ResultsInitial());
+  ResultsCubit({
+    required this.calculateMatchUseCase,
+    required this.analyticsService,
+  }) : super(ResultsInitial());
 
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
     emit(ResultsLoading());
@@ -24,6 +28,10 @@ class ResultsCubit extends Cubit<ResultsState> {
           ),
         );
       } else {
+        await analyticsService.logQuizCompleted(
+          resultBreed: results.first.breed.apiBreedKey,
+        );
+
         emit(ResultsLoaded(results));
       }
     } catch (e) {
