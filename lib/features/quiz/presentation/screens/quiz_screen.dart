@@ -27,6 +27,7 @@ class QuizScreen extends HookWidget {
                 MaterialPageRoute(
                   builder: (context) =>
                       ResultsPage(userAnswers: state.userAnswers),
+                  settings: RouteSettings(name: 'ResultsPage'),
                 ),
               );
             }

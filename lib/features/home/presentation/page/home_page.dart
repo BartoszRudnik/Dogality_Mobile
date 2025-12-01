@@ -85,11 +85,13 @@ class HomePage extends StatelessWidget {
                     height: 60,
                     child: ElevatedButton(
                       onPressed: () {
+                        //TODO
                         // context.read<QuizCubit>().resetQuiz();
 
                         Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => const QuizPage(),
+                            settings: RouteSettings(name: 'QuizPage'),
                           ),
                         );
                       },
