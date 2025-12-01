@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "418419444490",
+    "project_id": "dogality-2c71d",
+    "storage_bucket": "dogality-2c71d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418419444490:android:3957a2302f41e3c3fa08f3",
+        "android_client_info": {
+          "package_name": "com.dogality.dogality"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdsmxtPtmxMvGCySUB0lxdvWWbISU7JUk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
