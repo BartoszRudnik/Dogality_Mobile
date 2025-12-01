@@ -38,6 +38,9 @@ class ExploreScreen extends StatelessWidget {
                           breedA: selectedBreeds[0],
                           breedB: selectedBreeds[1],
                         ),
+                        settings: RouteSettings(
+                          name: 'BreedComparisonPage',
+                        ),
                       ),
                     );
                   },

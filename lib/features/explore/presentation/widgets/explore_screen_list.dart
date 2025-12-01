@@ -42,6 +42,7 @@ class ExploreScreenList extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (_) =>
                         BreedDetailsPage(breed: breed, matchPercentage: 0),
+                    settings: RouteSettings(name: 'BreedDetailsPage'),
                   ),
                 );
               }

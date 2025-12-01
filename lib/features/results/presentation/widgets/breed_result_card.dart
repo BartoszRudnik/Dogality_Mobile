@@ -26,6 +26,7 @@ class BreedResultCard extends StatelessWidget {
             breed: match.breed,
             matchPercentage: match.matchPercentage,
           ),
+          settings: RouteSettings(name: 'BreedDetailsPage'),
         ),
       ),
       child: Container(

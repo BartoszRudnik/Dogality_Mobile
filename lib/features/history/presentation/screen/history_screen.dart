@@ -26,9 +26,12 @@ class HistoryScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const SettingsPage())),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const SettingsPage(),
+                settings: RouteSettings(name: 'SettingsPage'),
+              ),
+            ),
           ),
         ],
       ),
@@ -114,6 +117,7 @@ class HistoryScreen extends StatelessWidget {
                             breed: result.topMatchBreed,
                             matchPercentage: result.matchPercentage,
                           ),
+                          settings: RouteSettings(name: 'BreedDetailsPage'),
                         ),
                       );
                     },
