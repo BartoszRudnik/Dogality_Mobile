@@ -52,7 +52,7 @@ Future<void> initInjectionContainer() async {
   );
 
   sl.registerFactory<ResultsCubit>(
-    () => ResultsCubit(calculateMatchUseCase: sl()),
+    () => ResultsCubit(calculateMatchUseCase: sl(), analyticsService: sl()),
   );
 
   sl.registerFactory<ExploreCubit>(() => ExploreCubit(repository: sl()));
