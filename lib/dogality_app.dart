@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:dogality/features/theme/presentation/constants/app_theme.dart';
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
@@ -37,33 +38,8 @@ class DogalityAppContent extends StatelessWidget {
               ),
             ],
             themeMode: themeModeState,
-            theme: ThemeData(
-              useMaterial3: true,
-              brightness: Brightness.light,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFF2EC4B6),
-              ),
-              scaffoldBackgroundColor: const Color(0xFFF8F9FA),
-              appBarTheme: const AppBarTheme(
-                backgroundColor: Colors.white,
-                elevation: 0,
-                iconTheme: IconThemeData(color: Colors.black87),
-              ),
-            ),
-            darkTheme: ThemeData(
-              useMaterial3: true,
-              brightness: Brightness.dark,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFF2EC4B6),
-                brightness: Brightness.dark,
-                surface: const Color(0xFF121212),
-              ),
-              scaffoldBackgroundColor: const Color(0xFF000000),
-              appBarTheme: const AppBarTheme(
-                backgroundColor: Color(0xFF121212),
-                elevation: 0,
-              ),
-            ),
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
             home: const HomePage(),
           ),
         );
