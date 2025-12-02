@@ -70,6 +70,7 @@ Future<void> initInjectionContainer() async {
   sl.registerFactoryParam<BreedDetailsCubit, Breed, int>(
     (breed, matchPercentage) => BreedDetailsCubit(
       analyticsService: sl(),
+      reviewService: sl(),
       historyRepository: sl(),
       breed: breed,
       matchPercentage: matchPercentage,
