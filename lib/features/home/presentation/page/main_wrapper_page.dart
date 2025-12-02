@@ -45,35 +45,44 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(index: _currentIndex, children: _pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: _onItemTapped,
-        backgroundColor: Colors.white,
-        indicatorColor: const Color(
-          0xFF2EC4B6,
-        ).withValues(alpha: 0.2), // Miętowy akcent
-        elevation: 3,
-        shadowColor: Colors.black54,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.pets_outlined),
-            selectedIcon: Icon(Icons.pets, color: Color(0xFF011627)),
-            label: 'Quiz',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore, color: Color(0xFF011627)),
-            label: 'Explore',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person, color: Color(0xFF011627)),
-            label: 'My Dogality',
-          ),
-        ],
-        labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+    return PopScope(
+      canPop: _currentIndex == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+
+        setState(() {
+          _currentIndex = 0;
+        });
+      },
+      child: Scaffold(
+        body: IndexedStack(index: _currentIndex, children: _pages),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _currentIndex,
+          onDestinationSelected: _onItemTapped,
+          backgroundColor: Colors.white,
+          indicatorColor: const Color(0xFF2EC4B6).withValues(alpha: 0.2),
+          elevation: 3,
+          shadowColor: Colors.black54,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.pets_outlined),
+              selectedIcon: Icon(Icons.pets, color: Color(0xFF011627)),
+              label: 'Quiz',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.explore_outlined),
+              selectedIcon: Icon(Icons.explore, color: Color(0xFF011627)),
+              label: 'Explore',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person, color: Color(0xFF011627)),
+              label: 'My Dogality',
+            ),
+          ],
+          labelBehavior:
+              NavigationDestinationLabelBehavior.onlyShowSelected,
+        ),
       ),
     );
   }
