@@ -3,7 +3,7 @@ import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
 
 class AffiliateSection extends StatelessWidget {
-  const AffiliateSection({super.key, required this.breed});
+  const AffiliateSection({required this.breed, super.key});
 
   final Breed breed;
 
@@ -16,12 +16,12 @@ class AffiliateSection extends StatelessWidget {
       children: [
         AffiliateCard(
           title: isLarge
-              ? "Best Food for Large Breeds"
-              : "Nutrition for Small Dogs",
+              ? 'Best Food for Large Breeds'
+              : 'Nutrition for Small Dogs',
           subtitle:
               "Vet recommended formula for ${isLarge ? 'joint support' : 'active metabolism'}.",
-          imageUrl: "https://img.icons8.com/color/96/dog-bowl.png",
-          buttonText: "Check Price on Amazon",
+          imageUrl: 'https://img.icons8.com/color/96/dog-bowl.png',
+          buttonText: 'Check Price on Amazon',
 
           affiliateUrl:
               "https://www.amazon.com/s?k=best+dog+food+for+${breed.name.replaceAll(' ', '+')}",
@@ -29,13 +29,13 @@ class AffiliateSection extends StatelessWidget {
         const SizedBox(height: 12),
         AffiliateCard(
           title: isHighEnergy
-              ? "Durable Toys for Active Dogs"
-              : "Cozy Beds for Napping",
+              ? 'Durable Toys for Active Dogs'
+              : 'Cozy Beds for Napping',
           subtitle: isHighEnergy
-              ? "Burn that extra energy!"
-              : "Perfect for your couch potato.",
-          imageUrl: "https://img.icons8.com/color/96/dog-bone.png",
-          buttonText: "View Best Sellers",
+              ? 'Burn that extra energy!'
+              : 'Perfect for your couch potato.',
+          imageUrl: 'https://img.icons8.com/color/96/dog-bone.png',
+          buttonText: 'View Best Sellers',
           affiliateUrl:
               "https://www.amazon.com/s?k=dog+toys+for+${breed.name.replaceAll(' ', '+')}",
         ),

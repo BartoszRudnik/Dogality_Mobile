@@ -3,11 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class BreedComparisonRow extends StatelessWidget {
   const BreedComparisonRow({
-    super.key,
-    required this.label,
-    required this.valA,
-    required this.valB,
-    required this.icon,
+    required this.label, required this.valA, required this.valB, required this.icon, super.key,
   });
 
   final String label;
@@ -18,7 +14,7 @@ class BreedComparisonRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12.0),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(
         children: [
           Row(
@@ -76,14 +72,14 @@ class BreedComparisonRow extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "$valA/5",
+                '$valA/5',
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                "$valB/5",
+                '$valB/5',
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,

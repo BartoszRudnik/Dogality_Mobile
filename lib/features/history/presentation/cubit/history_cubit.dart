@@ -8,12 +8,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'history_state.dart';
 
 class HistoryCubit extends Cubit<HistoryState> {
-  final HistoryRepository repository;
-  StreamSubscription? _subscription;
-
   HistoryCubit({required this.repository}) : super(HistoryLoading()) {
     _subscribeToHistory();
   }
+  final HistoryRepository repository;
+  StreamSubscription<List<QuizResult>>? _subscription;
 
   void _subscribeToHistory() {
     _subscription = repository.watchHistory().listen((results) {
@@ -26,8 +25,8 @@ class HistoryCubit extends Cubit<HistoryState> {
   }
 
   @override
-  Future<void> close() {
-    _subscription?.cancel();
+  Future<void> close() async {
+    await _subscription?.cancel();
     return super.close();
   }
 }

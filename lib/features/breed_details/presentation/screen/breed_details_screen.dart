@@ -12,9 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class BreedDetailsScreen extends StatelessWidget {
   const BreedDetailsScreen({
-    super.key,
-    required this.breed,
-    required this.matchPercentage,
+    required this.breed, required this.matchPercentage, super.key,
   });
 
   final Breed breed;
@@ -29,7 +27,7 @@ class BreedDetailsScreen extends StatelessWidget {
           BreedDetailsAppBar(breed: breed),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -40,7 +38,7 @@ class BreedDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 32),
                   StatsSection(breed: breed),
                   const SizedBox(height: 32),
-                  Text("Personality & Needs", style: sectionHeaderStyle),
+                  Text('Personality & Needs', style: sectionHeaderStyle),
                   const SizedBox(height: 16),
                   TagsWrap(breed: breed),
                   const SizedBox(height: 32),
@@ -49,13 +47,13 @@ class BreedDetailsScreen extends StatelessWidget {
                     onUnlockTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text("Premium flow coming soon!"),
+                          content: Text('Premium flow coming soon!'),
                         ),
                       );
                     },
                   ),
                   const SizedBox(height: 32),
-                  Text("Essential Starter Pack", style: sectionHeaderStyle),
+                  Text('Essential Starter Pack', style: sectionHeaderStyle),
                   const SizedBox(height: 8),
                   Text(
                     "Recommended items for ${breed.name}'s specific needs.",
@@ -73,7 +71,7 @@ class BreedDetailsScreen extends StatelessWidget {
           ),
         ],
       ),
-      floatingActionButton: BreedDetailsFAB(),
+      floatingActionButton: const BreedDetailsFAB(),
     );
   }
 }

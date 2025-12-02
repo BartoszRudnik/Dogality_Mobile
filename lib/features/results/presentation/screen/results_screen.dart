@@ -13,7 +13,7 @@ class ResultsScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         title: Text(
-          "Your SoulMutts",
+          'Your SoulMutts',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
@@ -27,7 +27,7 @@ class ResultsScreen extends StatelessWidget {
           } else if (state is ResultsError) {
             return Center(
               child: Padding(
-                padding: const EdgeInsets.all(24.0),
+                padding: const EdgeInsets.all(24),
                 child: Text(
                   state.message,
                   textAlign: TextAlign.center,

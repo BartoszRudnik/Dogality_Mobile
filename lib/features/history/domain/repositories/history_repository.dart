@@ -1,4 +1,4 @@
-import '../entities/quiz_result.dart';
+import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 
 abstract class HistoryRepository {
   Future<int> saveResult(QuizResult result);

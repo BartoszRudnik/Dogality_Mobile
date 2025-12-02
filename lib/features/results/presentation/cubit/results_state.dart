@@ -10,14 +10,14 @@ class ResultsInitial extends ResultsState {}
 class ResultsLoading extends ResultsState {}
 
 class ResultsLoaded extends ResultsState {
-  final List<MatchResult> matches;
   ResultsLoaded(this.matches);
+  final List<MatchResult> matches;
 
   @override
   List<Object> get props => [matches];
 }
 
 class ResultsError extends ResultsState {
-  final String message;
   ResultsError(this.message);
+  final String message;
 }

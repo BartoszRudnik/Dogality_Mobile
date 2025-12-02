@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class TagsWrap extends StatelessWidget {
-  const TagsWrap({super.key, required this.breed});
+  const TagsWrap({required this.breed, super.key});
 
   final Breed breed;
 

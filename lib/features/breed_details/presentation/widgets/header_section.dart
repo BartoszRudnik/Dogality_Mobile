@@ -4,9 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class HeaderSection extends StatelessWidget {
   const HeaderSection({
-    super.key,
-    required this.breed,
-    required this.matchPercentage,
+    required this.breed, required this.matchPercentage, super.key,
   });
 
   final Breed breed;
@@ -31,7 +29,7 @@ class HeaderSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  "$matchPercentage% Match",
+                  '$matchPercentage% Match',
                   style: GoogleFonts.poppins(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -45,7 +43,7 @@ class HeaderSection extends StatelessWidget {
         Text(
           breed.description.isNotEmpty
               ? breed.description
-              : "A wonderful companion waiting for the right owner.",
+              : 'A wonderful companion waiting for the right owner.',
           style: GoogleFonts.poppins(
             fontSize: 16,
             color: Colors.grey[800],

@@ -7,9 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BreedDetailsPage extends StatelessWidget {
   const BreedDetailsPage({
-    super.key,
-    required this.breed,
-    required this.matchPercentage,
+    required this.breed, required this.matchPercentage, super.key,
   });
 
   final Breed breed;

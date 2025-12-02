@@ -10,25 +10,30 @@ class BreedDetailsFAB extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<BreedDetailsCubit, BreedDetailsState>(
       builder: (context, state) {
-        bool isFav = false;
+        var isFav = false;
         if (state is BreedDetailsLoaded) {
           isFav = state.isFavorite;
         }
 
         return FloatingActionButton.extended(
-          onPressed: () {
-            context.read<BreedDetailsCubit>().toggleFavorite();
+          onPressed: () async {
+            final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-            ScaffoldMessenger.of(context).clearSnackBars();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  isFav ? "Removed from favorites" : "Saved to favorites!",
+            await context.read<BreedDetailsCubit>().toggleFavorite();
+
+            scaffoldMessenger
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(
+                    isFav
+                        ? 'Removed from favorites'
+                        : 'Saved to favorites!',
+                  ),
+                  duration: const Duration(seconds: 1),
+                  behavior: SnackBarBehavior.floating,
                 ),
-                duration: const Duration(seconds: 1),
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
+              );
           },
           backgroundColor: isFav
               ? Colors.redAccent
@@ -38,7 +43,7 @@ class BreedDetailsFAB extends StatelessWidget {
             color: Colors.white,
           ),
           label: Text(
-            isFav ? "Saved" : "Save Breed",
+            isFav ? 'Saved' : 'Save Breed',
             style: GoogleFonts.poppins(color: Colors.white),
           ),
         );

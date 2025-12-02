@@ -4,15 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class BreedDetailsAppBar extends StatelessWidget {
-  const BreedDetailsAppBar({super.key, required this.breed});
+  const BreedDetailsAppBar({required this.breed, super.key});
 
   final Breed breed;
 
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
-      expandedHeight: 350.0,
-      floating: false,
+      expandedHeight: 350,
       pinned: true,
       backgroundColor: const Color(0xFF011627),
       leading: IconButton(

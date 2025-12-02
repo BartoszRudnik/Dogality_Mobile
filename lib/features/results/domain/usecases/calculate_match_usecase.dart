@@ -3,13 +3,13 @@ import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/domain/services/matching_engine.dart';
 
 class CalculateMatchUseCase {
-  final BreedsRepository breedsRepository;
-  final MatchingEngine matchingEngine;
 
   CalculateMatchUseCase({
     required this.breedsRepository,
     required this.matchingEngine,
   });
+  final BreedsRepository breedsRepository;
+  final MatchingEngine matchingEngine;
 
   Future<List<MatchResult>> call({
     required Map<String, Object> userAnswers,

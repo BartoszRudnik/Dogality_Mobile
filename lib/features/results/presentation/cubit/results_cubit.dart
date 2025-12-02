@@ -7,13 +7,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'results_state.dart';
 
 class ResultsCubit extends Cubit<ResultsState> {
-  final CalculateMatchUseCase calculateMatchUseCase;
-  final AnalyticsService analyticsService;
-
   ResultsCubit({
     required this.calculateMatchUseCase,
     required this.analyticsService,
   }) : super(ResultsInitial());
+  final CalculateMatchUseCase calculateMatchUseCase;
+  final AnalyticsService analyticsService;
 
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
     emit(ResultsLoading());
@@ -34,8 +33,8 @@ class ResultsCubit extends Cubit<ResultsState> {
 
         emit(ResultsLoaded(results));
       }
-    } catch (e) {
-      emit(ResultsError("Something went wrong: ${e.toString()}"));
+    } on Exception catch (e) {
+      emit(ResultsError('Something went wrong: $e'));
     }
   }
 }

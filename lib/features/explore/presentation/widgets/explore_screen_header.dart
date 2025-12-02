@@ -5,9 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class ExploreScreenHeader extends StatelessWidget {
   const ExploreScreenHeader({
-    super.key,
-    required this.isSelectionMode,
-    required this.count,
+    required this.isSelectionMode, required this.count, super.key,
   });
 
   final bool isSelectionMode;
@@ -34,7 +32,7 @@ class ExploreScreenHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Dogopedia",
+                'Dogopedia',
                 style: GoogleFonts.poppins(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -53,7 +51,7 @@ class ExploreScreenHeader extends StatelessWidget {
                       : const Color(0xFF2EC4B6),
                 ),
                 label: Text(
-                  isSelectionMode ? "Cancel ($count/2)" : "Compare",
+                  isSelectionMode ? 'Cancel ($count/2)' : 'Compare',
                   style: GoogleFonts.poppins(
                     color: isSelectionMode
                         ? Colors.redAccent
@@ -79,7 +77,7 @@ class ExploreScreenHeader extends StatelessWidget {
               onChanged: (value) =>
                   context.read<ExploreCubit>().searchBreeds(value),
               decoration: InputDecoration(
-                hintText: "Search breeds...",
+                hintText: 'Search breeds...',
                 prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 filled: true,
                 fillColor: const Color(0xFFF8F9FA),
@@ -88,16 +86,15 @@ class ExploreScreenHeader extends StatelessWidget {
                   borderSide: BorderSide.none,
                 ),
                 contentPadding: const EdgeInsets.symmetric(
-                  vertical: 0,
                   horizontal: 16,
                 ),
               ),
             ),
           if (isSelectionMode)
             Padding(
-              padding: const EdgeInsets.only(top: 8.0),
+              padding: const EdgeInsets.only(top: 8),
               child: Text(
-                "Select exactly 2 breeds to compare.",
+                'Select exactly 2 breeds to compare.',
                 style: GoogleFonts.poppins(
                   color: Colors.grey,
                   fontSize: 12,

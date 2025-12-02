@@ -9,12 +9,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'breed_details_state.dart';
 
 class BreedDetailsCubit extends Cubit<BreedDetailsState> {
-  final AnalyticsService analyticsService;
-  final ReviewService reviewService;
-  final HistoryRepository historyRepository;
-  final Breed breed;
-  final int matchPercentage;
-
   BreedDetailsCubit({
     required this.analyticsService,
     required this.reviewService,
@@ -22,8 +16,13 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
     required this.breed,
     required this.matchPercentage,
   }) : super(BreedDetailsInitial()) {
-    _checkIfFavorite();
+    _checkIfFavorite().ignore();
   }
+  final AnalyticsService analyticsService;
+  final ReviewService reviewService;
+  final HistoryRepository historyRepository;
+  final Breed breed;
+  final int matchPercentage;
 
   Future<void> _checkIfFavorite() async {
     final history = await historyRepository.watchHistory().first;
@@ -35,7 +34,7 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
       emit(
         BreedDetailsLoaded(isFavorite: true, favoriteId: existingEntry.id),
       );
-    } catch (_) {
+    } on Exception catch (_) {
       emit(BreedDetailsLoaded(isFavorite: false));
     }
   }

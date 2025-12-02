@@ -11,7 +11,7 @@ class ReviewService {
     try {
       final prefs = await SharedPreferences.getInstance();
 
-      int currentCount = prefs.getInt(_kReviewCountKey) ?? 0;
+      var currentCount = prefs.getInt(_kReviewCountKey) ?? 0;
 
       currentCount++;
       await prefs.setInt(_kReviewCountKey, currentCount);
@@ -19,7 +19,7 @@ class ReviewService {
       if (currentCount == _kTriggerCount) {
         await _requestReview();
       }
-    } catch (_) {}
+    } on Exception catch (_) {}
   }
 
   Future<void> _requestReview() async {

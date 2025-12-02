@@ -11,9 +11,11 @@ class BreedsLocalDataSourceImpl implements BreedsLocalDataSource {
       final jsonString = await rootBundle.loadString(
         'assets/json/breeds_data.json',
       );
-      final List<dynamic> jsonList = jsonDecode(jsonString);
+      final jsonList = jsonDecode(jsonString) as List<dynamic>;
 
-      return jsonList.map((item) => BreedModel.fromJson(item)).toList();
+      return jsonList
+          .map((item) => BreedModel.fromJson(item as Map<String, dynamic>))
+          .toList();
     } catch (e) {
       throw Exception('Failed to load breeds data: $e');
     }

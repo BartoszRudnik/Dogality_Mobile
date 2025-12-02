@@ -1,13 +1,4 @@
 class BreedSpecs {
-  final int energyLevel;
-  final int size;
-  final int trainability;
-  final int barkingLevel;
-  final int groomingNeeds;
-  final int coldTolerance;
-  final int heatTolerance;
-  final int kidsFriendly;
-  final int independenceLevel;
 
   const BreedSpecs({
     required this.energyLevel,
@@ -20,4 +11,13 @@ class BreedSpecs {
     required this.kidsFriendly,
     required this.independenceLevel,
   });
+  final int energyLevel;
+  final int size;
+  final int trainability;
+  final int barkingLevel;
+  final int groomingNeeds;
+  final int coldTolerance;
+  final int heatTolerance;
+  final int kidsFriendly;
+  final int independenceLevel;
 }

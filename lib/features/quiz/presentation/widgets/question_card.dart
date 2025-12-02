@@ -3,26 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class QuizOption {
+
+  const QuizOption({required this.label, required this.value, this.icon});
   final String label;
   final Object value;
   final IconData? icon;
-
-  const QuizOption({required this.label, required this.value, this.icon});
 }
 
 class QuestionCard extends StatelessWidget {
+
+  const QuestionCard({
+    required this.title, required this.type, required this.options, required this.onAnswerSelected, super.key,
+  });
   final String title;
   final String type;
   final List<QuizOption> options;
   final ValueChanged<Object> onAnswerSelected;
-
-  const QuestionCard({
-    super.key,
-    required this.title,
-    required this.type,
-    required this.options,
-    required this.onAnswerSelected,
-  });
 
   @override
   Widget build(BuildContext context) {

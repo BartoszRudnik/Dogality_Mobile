@@ -1,5 +1,7 @@
+import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends StatelessWidget {
@@ -35,8 +37,8 @@ class HomePage extends StatelessWidget {
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 40.0,
+                horizontal: 24,
+                vertical: 40,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,7 +52,7 @@ class HomePage extends StatelessWidget {
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        "Dogality",
+                        'Dogality',
                         style: GoogleFonts.poppins(
                           color: Colors.white,
                           fontSize: 24,
@@ -72,7 +74,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    "The only AI-powered personality test that matches a dog to your lifestyle, habits, and home.",
+                    'The only AI-powered personality test that matches a dog to your lifestyle, habits, and home.',
                     style: GoogleFonts.poppins(
                       color: Colors.grey[300],
                       fontSize: 16,
@@ -84,14 +86,13 @@ class HomePage extends StatelessWidget {
                     width: double.infinity,
                     height: 60,
                     child: ElevatedButton(
-                      onPressed: () {
-                        //TODO
-                        // context.read<QuizCubit>().resetQuiz();
+                      onPressed: () async {
+                        context.read<QuizCubit>().resetQuiz();
 
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
+                        await Navigator.of(context).push(
+                          MaterialPageRoute<void>(
                             builder: (_) => const QuizPage(),
-                            settings: RouteSettings(name: 'QuizPage'),
+                            settings: const RouteSettings(name: 'QuizPage'),
                           ),
                         );
                       },
@@ -107,7 +108,7 @@ class HomePage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "Start Personality Quiz",
+                            'Start Personality Quiz',
                             style: GoogleFonts.poppins(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,

@@ -19,61 +19,52 @@ import 'package:dogality/features/results/presentation/cubit/results_cubit.dart'
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:get_it/get_it.dart';
 
-final sl = GetIt.instance;
+final GetIt sl = GetIt.instance;
 
 Future<void> initInjectionContainer() async {
   final appDatabase = AppDatabase();
-  sl.registerLazySingleton<AppDatabase>(() => appDatabase);
-
-  sl.registerLazySingleton<MatchingEngine>(() => MatchingEngine());
-
-  sl.registerLazySingleton<ReviewService>(() => ReviewService());
-
-  sl.registerLazySingleton<AnalyticsService>(() => AnalyticsService());
-
-  sl.registerLazySingleton<BreedsLocalDataSource>(
-    () => BreedsLocalDataSourceImpl(),
-  );
-
-  sl.registerLazySingleton<BreedsRepository>(
-    () => BreedsRepositoryImpl(dataSource: sl()),
-  );
-
-  sl.registerLazySingleton<HistoryRepository>(
-    () => HistoryRepositoryImpl(db: sl(), breedsRepository: sl()),
-  );
-
-  sl.registerLazySingleton<CalculateMatchUseCase>(
-    () =>
-        CalculateMatchUseCase(breedsRepository: sl(), matchingEngine: sl()),
-  );
-
-  sl.registerLazySingleton<ThemeCubit>(() => ThemeCubit());
-
-  sl.registerFactory<QuizCubit>(
-    () => QuizCubit(
-      totalQuestions: quizQuestions.length,
-      analyticsService: sl(),
-    ),
-  );
-
-  sl.registerFactory<ResultsCubit>(
-    () => ResultsCubit(calculateMatchUseCase: sl(), analyticsService: sl()),
-  );
-
-  sl.registerFactory<ExploreCubit>(
-    () => ExploreCubit(repository: sl(), analyticsService: sl()),
-  );
-
-  sl.registerFactory<HistoryCubit>(() => HistoryCubit(repository: sl()));
-
-  sl.registerFactoryParam<BreedDetailsCubit, Breed, int>(
-    (breed, matchPercentage) => BreedDetailsCubit(
-      analyticsService: sl(),
-      reviewService: sl(),
-      historyRepository: sl(),
-      breed: breed,
-      matchPercentage: matchPercentage,
-    ),
-  );
+  sl
+    ..registerLazySingleton<AppDatabase>(() => appDatabase)
+    ..registerLazySingleton<MatchingEngine>(MatchingEngine.new)
+    ..registerLazySingleton<ReviewService>(ReviewService.new)
+    ..registerLazySingleton<AnalyticsService>(AnalyticsService.new)
+    ..registerLazySingleton<BreedsLocalDataSource>(
+      BreedsLocalDataSourceImpl.new,
+    )
+    ..registerLazySingleton<BreedsRepository>(
+      () => BreedsRepositoryImpl(dataSource: sl()),
+    )
+    ..registerLazySingleton<HistoryRepository>(
+      () => HistoryRepositoryImpl(db: sl(), breedsRepository: sl()),
+    )
+    ..registerLazySingleton<CalculateMatchUseCase>(
+      () => CalculateMatchUseCase(
+        breedsRepository: sl(),
+        matchingEngine: sl(),
+      ),
+    )
+    ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
+    ..registerFactory<QuizCubit>(
+      () => QuizCubit(
+        totalQuestions: quizQuestions.length,
+        analyticsService: sl(),
+      ),
+    )
+    ..registerFactory<ResultsCubit>(
+      () =>
+          ResultsCubit(calculateMatchUseCase: sl(), analyticsService: sl()),
+    )
+    ..registerFactory<ExploreCubit>(
+      () => ExploreCubit(repository: sl(), analyticsService: sl()),
+    )
+    ..registerFactory<HistoryCubit>(() => HistoryCubit(repository: sl()))
+    ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
+      (breed, matchPercentage) => BreedDetailsCubit(
+        analyticsService: sl(),
+        reviewService: sl(),
+        historyRepository: sl(),
+        breed: breed,
+        matchPercentage: matchPercentage,
+      ),
+    );
 }

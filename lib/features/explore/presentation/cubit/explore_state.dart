@@ -8,17 +8,13 @@ abstract class ExploreState extends Equatable {
 class ExploreLoading extends ExploreState {}
 
 class ExploreError extends ExploreState {
-  final String message;
   ExploreError(this.message);
+  final String message;
   @override
   List<Object> get props => [message];
 }
 
 class ExploreLoaded extends ExploreState {
-  final List<Breed> allBreeds;
-  final List<Breed> filteredBreeds;
-  final Set<String> selectedIds;
-  final bool isSelectionMode;
 
   ExploreLoaded({
     required this.allBreeds,
@@ -26,6 +22,10 @@ class ExploreLoaded extends ExploreState {
     this.selectedIds = const {},
     this.isSelectionMode = false,
   });
+  final List<Breed> allBreeds;
+  final List<Breed> filteredBreeds;
+  final Set<String> selectedIds;
+  final bool isSelectionMode;
 
   ExploreLoaded copyWith({
     List<Breed>? allBreeds,
