@@ -12,7 +12,7 @@ class DogalityApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<ThemeCubit>(
       create: (context) => sl<ThemeCubit>(),
-      child: DogalityAppContent(),
+      child: const DogalityAppContent(),
     );
   }
 }
@@ -42,7 +42,6 @@ class DogalityAppContent extends StatelessWidget {
               brightness: Brightness.light,
               colorScheme: ColorScheme.fromSeed(
                 seedColor: const Color(0xFF2EC4B6),
-                brightness: Brightness.light,
               ),
               scaffoldBackgroundColor: const Color(0xFFF8F9FA),
               appBarTheme: const AppBarTheme(
@@ -65,7 +64,7 @@ class DogalityAppContent extends StatelessWidget {
                 elevation: 0,
               ),
             ),
-            home: HomePage(),
+            home: const HomePage(),
           ),
         );
       },

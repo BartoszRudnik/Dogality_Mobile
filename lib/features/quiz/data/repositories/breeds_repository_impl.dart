@@ -3,11 +3,10 @@ import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 
 class BreedsRepositoryImpl implements BreedsRepository {
+  BreedsRepositoryImpl({required this.dataSource});
   final BreedsLocalDataSource dataSource;
 
   List<Breed>? _memoryCache;
-
-  BreedsRepositoryImpl({required this.dataSource});
 
   @override
   Future<List<Breed>> getBreeds() async {
@@ -26,7 +25,7 @@ class BreedsRepositoryImpl implements BreedsRepository {
     final list = await getBreeds();
     try {
       return list.firstWhere((element) => element.id == id);
-    } catch (_) {
+    } on Exception catch (_) {
       return null;
     }
   }

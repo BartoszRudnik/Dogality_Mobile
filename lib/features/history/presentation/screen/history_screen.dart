@@ -16,7 +16,7 @@ class HistoryScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         title: Text(
-          "My Dogality",
+          'My Dogality',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         backgroundColor: Colors.white,
@@ -27,9 +27,9 @@ class HistoryScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
+              MaterialPageRoute<void>(
                 builder: (_) => const SettingsPage(),
-                settings: RouteSettings(name: 'SettingsPage'),
+                settings: const RouteSettings(name: 'SettingsPage'),
               ),
             ),
           ),
@@ -53,7 +53,7 @@ class HistoryScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    "No favorites yet",
+                    'No favorites yet',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       color: Colors.grey[600],
@@ -62,7 +62,7 @@ class HistoryScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "Take the quiz to find your soulmutt!",
+                    'Take the quiz to find your soulmutt!',
                     style: GoogleFonts.poppins(
                       fontSize: 14,
                       color: Colors.grey[400],
@@ -94,15 +94,17 @@ class HistoryScreen extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
-                  onDismissed: (direction) {
-                    context.read<HistoryRepository>().deleteResult(
+                  onDismissed: (direction) async {
+                    final scaffoldMessenger = ScaffoldMessenger.of(context);
+
+                    await context.read<HistoryRepository>().deleteResult(
                       result.id!,
                     );
 
-                    ScaffoldMessenger.of(context).showSnackBar(
+                    scaffoldMessenger.showSnackBar(
                       SnackBar(
                         content: Text(
-                          "${result.topMatchBreed.name} removed",
+                          '${result.topMatchBreed.name} removed',
                         ),
                       ),
                     );
@@ -110,14 +112,16 @@ class HistoryScreen extends StatelessWidget {
                   child: SavedDogCard(
                     result: result,
                     onDelete: () {},
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
+                    onTap: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
                           builder: (_) => BreedDetailsPage(
                             breed: result.topMatchBreed,
                             matchPercentage: result.matchPercentage,
                           ),
-                          settings: RouteSettings(name: 'BreedDetailsPage'),
+                          settings: const RouteSettings(
+                            name: 'BreedDetailsPage',
+                          ),
                         ),
                       );
                     },

@@ -3,10 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class QuizHeader extends StatelessWidget {
   const QuizHeader({
-    super.key,
-    required this.progress,
-    required this.currentIndex,
-    required this.quizQuestionsLength,
+    required this.progress, required this.currentIndex, required this.quizQuestionsLength, super.key,
   });
 
   final double progress;
@@ -23,7 +20,7 @@ class QuizHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Question ${currentIndex + 1}",
+                'Question ${currentIndex + 1}',
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -31,7 +28,7 @@ class QuizHeader extends StatelessWidget {
                 ),
               ),
               Text(
-                "$quizQuestionsLength",
+                '$quizQuestionsLength',
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,

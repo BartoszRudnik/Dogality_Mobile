@@ -48,7 +48,7 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'question_answered',
-      parameters: {'question_id': questionId, 'answer': answer.toString()},
+      parameters: {'question_id': questionId, 'answer': answer},
     );
   }
 }

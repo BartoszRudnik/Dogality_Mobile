@@ -11,7 +11,7 @@ class QuizPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<QuizCubit>(
       create: (context) => sl<QuizCubit>(),
-      child: QuizScreen(),
+      child: const QuizScreen(),
     );
   }
 }

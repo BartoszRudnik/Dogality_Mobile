@@ -3,14 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class OptionButton extends StatelessWidget {
-  final QuizOption option;
-  final VoidCallback onTap;
 
   const OptionButton({
-    super.key,
-    required this.option,
-    required this.onTap,
+    required this.option, required this.onTap, super.key,
   });
+  final QuizOption option;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

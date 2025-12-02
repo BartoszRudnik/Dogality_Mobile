@@ -1,19 +1,18 @@
+import 'package:dogality/features/history/data/local/db/app_database.dart';
+import 'package:dogality/features/history/domain/entities/quiz_result.dart';
+import 'package:dogality/features/history/domain/repositories/history_repository.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:drift/drift.dart';
 
-import '../../domain/entities/quiz_result.dart';
-import '../../domain/repositories/history_repository.dart';
-import '../local/db/app_database.dart';
-
 class HistoryRepositoryImpl implements HistoryRepository {
-  final AppDatabase _db;
-  final BreedsRepository _breedsRepository;
 
   HistoryRepositoryImpl({
     required AppDatabase db,
     required BreedsRepository breedsRepository,
   }) : _db = db,
        _breedsRepository = breedsRepository;
+  final AppDatabase _db;
+  final BreedsRepository _breedsRepository;
 
   @override
   Future<int> saveResult(QuizResult result) {

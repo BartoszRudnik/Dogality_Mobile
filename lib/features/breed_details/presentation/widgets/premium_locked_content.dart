@@ -6,16 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PremiumLockedContent extends StatelessWidget {
+
+  const PremiumLockedContent({
+    required this.breedName, required this.onUnlockTap, super.key,
+    this.isUnlocked = false,
+  });
   final String breedName;
   final VoidCallback onUnlockTap;
   final bool isUnlocked;
-
-  const PremiumLockedContent({
-    super.key,
-    required this.breedName,
-    required this.onUnlockTap,
-    this.isUnlocked = false,
-  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +21,7 @@ class PremiumLockedContent extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(16),
         color: const Color(0xFFE0F2F1),
-        child: const Center(child: Text("✅ Full Report Unlocked!")),
+        child: const Center(child: Text('✅ Full Report Unlocked!')),
       );
     }
 
@@ -45,40 +43,40 @@ class PremiumLockedContent extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         child: Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(24.0),
+            const Padding(
+              padding: EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   BlurryLine(width: 200, height: 24),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   BlurryLine(width: double.infinity),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   BlurryLine(width: double.infinity),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   BlurryLine(width: 250),
-                  const SizedBox(height: 32),
+                  SizedBox(height: 32),
                   Row(
                     children: [
                       FeatureIcon(
                         icon: Icons.health_and_safety,
-                        label: "Health Risks",
+                        label: 'Health Risks',
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(width: 16),
                       FeatureIcon(
                         icon: Icons.psychology,
-                        label: "Training Plan",
+                        label: 'Training Plan',
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   BlurryLine(width: double.infinity),
                 ],
               ),
             ),
             Positioned.fill(
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
                 child: Container(
                   color: Colors.white.withValues(alpha: 0.1),
                 ),
@@ -114,7 +112,7 @@ class PremiumLockedContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "Unlock Full $breedName Report",
+                      'Unlock Full $breedName Report',
                       style: GoogleFonts.poppins(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -123,9 +121,9 @@ class PremiumLockedContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
                       child: Text(
-                        "Get a personalized adoption blueprint: Training plan, hidden health costs & personality deep-dive.",
+                        'Get a personalized adoption blueprint: Training plan, hidden health costs & personality deep-dive.',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.poppins(
                           fontSize: 13,
@@ -151,7 +149,7 @@ class PremiumLockedContent extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "Get it for \$2.99",
+                              r'Get it for $2.99',
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
                                 fontSize: 16,
@@ -165,7 +163,7 @@ class PremiumLockedContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      "One-time payment. Yours forever.",
+                      'One-time payment. Yours forever.',
                       style: GoogleFonts.poppins(
                         fontSize: 10,
                         color: Colors.grey[500],

@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ExploreScreenList extends StatelessWidget {
-  const ExploreScreenList({super.key, required this.state});
+  const ExploreScreenList({required this.state, super.key});
 
   final ExploreState state;
 
@@ -34,15 +34,15 @@ class ExploreScreenList extends StatelessWidget {
           final isSelectionMode = loadedState.isSelectionMode;
 
           return GestureDetector(
-            onTap: () {
+            onTap: () async {
               if (isSelectionMode) {
                 context.read<ExploreCubit>().toggleBreedSelection(breed.id);
               } else {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
                     builder: (_) =>
                         BreedDetailsPage(breed: breed, matchPercentage: 0),
-                    settings: RouteSettings(name: 'BreedDetailsPage'),
+                    settings: const RouteSettings(name: 'BreedDetailsPage'),
                   ),
                 );
               }
@@ -76,18 +76,17 @@ class ExploreScreenList extends StatelessWidget {
                     ),
 
                   Padding(
-                    padding: const EdgeInsets.all(4.0),
+                    padding: const EdgeInsets.all(4),
                     child: DogImage(
                       borderRadius: BorderRadius.circular(8),
                       imageUrl: breed.imageUrlEndpoint,
                       width: 70,
                       height: 70,
-                      fit: BoxFit.cover,
                     ),
                   ),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         breed.name,
                         style: GoogleFonts.poppins(
@@ -99,7 +98,7 @@ class ExploreScreenList extends StatelessWidget {
                   ),
                   if (!isSelectionMode)
                     Padding(
-                      padding: const EdgeInsets.only(right: 16.0),
+                      padding: const EdgeInsets.only(right: 16),
                       child: Icon(
                         Icons.chevron_right,
                         color: Colors.grey[300],

@@ -4,16 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SavedDogCard extends StatelessWidget {
+
+  const SavedDogCard({
+    required this.result, required this.onTap, required this.onDelete, super.key,
+  });
   final QuizResult result;
   final VoidCallback onTap;
   final VoidCallback onDelete;
-
-  const SavedDogCard({
-    super.key,
-    required this.result,
-    required this.onTap,
-    required this.onDelete,
-  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +40,10 @@ class SavedDogCard extends StatelessWidget {
               imageUrl: breed.imageUrlEndpoint,
               width: 100,
               height: 100,
-              fit: BoxFit.cover,
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(12.0),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -62,7 +58,7 @@ class SavedDogCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      "Saved on ${_formatDate(result.date)}",
+                      'Saved on ${_formatDate(result.date)}',
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: Colors.grey[500],
@@ -81,7 +77,7 @@ class SavedDogCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
-                        "${result.matchPercentage}% Match",
+                        '${result.matchPercentage}% Match',
                         style: GoogleFonts.poppins(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
@@ -94,7 +90,7 @@ class SavedDogCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 16.0),
+              padding: const EdgeInsets.only(right: 16),
               child: Icon(Icons.chevron_right, color: Colors.grey[300]),
             ),
           ],
@@ -104,6 +100,6 @@ class SavedDogCard extends StatelessWidget {
   }
 
   String _formatDate(DateTime date) {
-    return "${date.day}.${date.month}.${date.year}";
+    return '${date.day}.${date.month}.${date.year}';
   }
 }

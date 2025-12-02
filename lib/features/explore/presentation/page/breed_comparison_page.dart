@@ -5,21 +5,19 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class BreedComparisonPage extends StatelessWidget {
-  final Breed breedA;
-  final Breed breedB;
 
   const BreedComparisonPage({
-    super.key,
-    required this.breedA,
-    required this.breedB,
+    required this.breedA, required this.breedB, super.key,
   });
+  final Breed breedA;
+  final Breed breedB;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Comparison",
+          'Comparison',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
@@ -35,9 +33,9 @@ class BreedComparisonPage extends StatelessWidget {
               children: [
                 Expanded(child: BreedComparisonHeader(breed: breedA)),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Text(
-                    "VS",
+                    'VS',
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w900,
                       color: Colors.grey[300],
@@ -50,37 +48,37 @@ class BreedComparisonPage extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             BreedComparisonRow(
-              label: "Energy Level",
+              label: 'Energy Level',
               valA: breedA.specs.energyLevel,
               valB: breedB.specs.energyLevel,
               icon: Icons.flash_on,
             ),
             BreedComparisonRow(
-              label: "Size",
+              label: 'Size',
               valA: breedA.specs.size,
               valB: breedB.specs.size,
               icon: Icons.height,
             ),
             BreedComparisonRow(
-              label: "Trainability",
+              label: 'Trainability',
               valA: breedA.specs.trainability,
               valB: breedB.specs.trainability,
               icon: Icons.school,
             ),
             BreedComparisonRow(
-              label: "Good with Kids",
+              label: 'Good with Kids',
               valA: breedA.specs.kidsFriendly,
               valB: breedB.specs.kidsFriendly,
               icon: Icons.child_care,
             ),
             BreedComparisonRow(
-              label: "Barking",
+              label: 'Barking',
               valA: breedA.specs.barkingLevel,
               valB: breedB.specs.barkingLevel,
               icon: Icons.volume_up,
             ),
             BreedComparisonRow(
-              label: "Grooming",
+              label: 'Grooming',
               valA: breedA.specs.groomingNeeds,
               valB: breedB.specs.groomingNeeds,
               icon: Icons.cut,
@@ -95,12 +93,12 @@ class BreedComparisonPage extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    "Quick Summary",
+                    'Quick Summary',
                     style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "${breedA.name} is generally ${_compareText(breedA, breedB)}. Choose ${breedB.name} if you prefer ${_preferenceText(breedB)}.",
+                    '${breedA.name} is generally ${_compareText(breedA, breedB)}. Choose ${breedB.name} if you prefer ${_preferenceText(breedB)}.',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.poppins(
                       fontSize: 12,
@@ -117,14 +115,14 @@ class BreedComparisonPage extends StatelessWidget {
   }
 
   String _compareText(Breed a, Breed b) {
-    if (a.specs.energyLevel > b.specs.energyLevel) return "more energetic";
-    if (a.specs.size > b.specs.size) return "larger";
-    return "different in style";
+    if (a.specs.energyLevel > b.specs.energyLevel) return 'more energetic';
+    if (a.specs.size > b.specs.size) return 'larger';
+    return 'different in style';
   }
 
   String _preferenceText(Breed b) {
-    if (b.specs.energyLevel < 3) return "a calmer companion";
-    if (b.specs.groomingNeeds > 3) return "grooming routines";
-    return "something specific";
+    if (b.specs.energyLevel < 3) return 'a calmer companion';
+    if (b.specs.groomingNeeds > 3) return 'grooming routines';
+    return 'something specific';
   }
 }

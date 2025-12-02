@@ -10,18 +10,18 @@ void main() {
     expect(
       file.existsSync(),
       isTrue,
-      reason: "File not found! Check path.",
+      reason: 'File not found! Check path.',
     );
 
     final jsonString = await file.readAsString();
-    final List<dynamic> jsonData = jsonDecode(jsonString);
+    final jsonData = jsonDecode(jsonString) as List<dynamic>;
 
-    expect(jsonData.isNotEmpty, isTrue, reason: "JSON array is empty!");
+    expect(jsonData.isNotEmpty, isTrue, reason: 'JSON array is empty!');
 
     for (var i = 0; i < jsonData.length; i++) {
-      final item = jsonData[i];
-      final breed = item as Map<String, dynamic>;
-      final breedName = breed['name'] ?? "Unknown (Index $i)";
+      final jsonItem = jsonData[i];
+      final breed = jsonItem as Map<String, dynamic>;
+      final breedName = breed['name'] as String? ?? 'Unknown (Index $i)';
 
       expect(
         breed['id'],
@@ -42,15 +42,16 @@ void main() {
       if (breed.containsKey('tags')) {
         expect(
           breed['tags'],
-          isA<List>(),
+          isA<List<dynamic>>(),
           reason: 'Tags not a list in $breedName',
         );
       }
 
-      final specs = breed['specs'];
+      final specs = breed['specs'] as Map<String, dynamic>;
+
       expect(
         specs,
-        isA<Map>(),
+        isA<Map<String, dynamic>>(),
         reason: 'Missing specs object in $breedName',
       );
 

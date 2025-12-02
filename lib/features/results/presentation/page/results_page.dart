@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResultsPage extends StatelessWidget {
-  const ResultsPage({super.key, required this.userAnswers});
+  const ResultsPage({required this.userAnswers, super.key});
 
   final Map<String, Object> userAnswers;
 
@@ -13,8 +13,8 @@ class ResultsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<ResultsCubit>(
       create: (context) =>
-          sl<ResultsCubit>()..calculateResults(userAnswers),
-      child: ResultsScreen(),
+          sl<ResultsCubit>()..calculateResults(userAnswers).ignore(),
+      child: const ResultsScreen(),
     );
   }
 }

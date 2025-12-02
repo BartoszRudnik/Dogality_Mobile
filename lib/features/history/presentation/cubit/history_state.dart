@@ -8,9 +8,9 @@ abstract class HistoryState extends Equatable {
 class HistoryLoading extends HistoryState {}
 
 class HistoryLoaded extends HistoryState {
-  final List<QuizResult> results;
 
   HistoryLoaded(this.results);
+  final List<QuizResult> results;
 
   @override
   List<Object> get props => [results];

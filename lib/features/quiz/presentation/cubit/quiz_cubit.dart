@@ -5,18 +5,20 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 part 'quiz_state.dart';
 
 class QuizCubit extends HydratedCubit<QuizState> {
+  QuizCubit({required this.totalQuestions, required this.analyticsService})
+    : super(const QuizState());
   final int totalQuestions;
   final AnalyticsService analyticsService;
 
-  QuizCubit({required this.totalQuestions, required this.analyticsService})
-    : super(const QuizState());
-
-  void selectAnswer({required String questionId, required Object answer}) {
+  Future<void> selectAnswer({
+    required String questionId,
+    required Object answer,
+  }) async {
     if (state.currentIndex == 0) {
-      analyticsService.logQuizStarted();
+      await analyticsService.logQuizStarted();
     }
 
-    analyticsService.logQuestionAnswered(
+    await analyticsService.logQuestionAnswered(
       questionId: questionId,
       answer: answer.toString(),
     );
@@ -57,7 +59,7 @@ class QuizCubit extends HydratedCubit<QuizState> {
   QuizState? fromJson(Map<String, dynamic> json) {
     try {
       return QuizState.fromMap(json);
-    } catch (e) {
+    } on Exception catch (_) {
       return const QuizState();
     }
   }

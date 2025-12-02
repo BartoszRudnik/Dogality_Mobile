@@ -2,20 +2,19 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class DogImage extends StatelessWidget {
-  final String imageUrl;
-  final double? width;
-  final double? height;
-  final BoxFit fit;
-  final BorderRadius? borderRadius;
 
   const DogImage({
-    super.key,
-    required this.imageUrl,
+    required this.imageUrl, super.key,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
   });
+  final String imageUrl;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  final BorderRadius? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +50,7 @@ class DogImage extends StatelessWidget {
             if ((width ?? 100) > 80) ...[
               const SizedBox(height: 4),
               Text(
-                "No Image",
+                'No Image',
                 style: TextStyle(color: Colors.grey[500], fontSize: 10),
               ),
             ],

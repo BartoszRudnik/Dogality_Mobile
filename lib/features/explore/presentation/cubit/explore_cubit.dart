@@ -7,28 +7,27 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'explore_state.dart';
 
 class ExploreCubit extends Cubit<ExploreState> {
-  final BreedsRepository repository;
-  final AnalyticsService analyticsService;
-
   ExploreCubit({required this.repository, required this.analyticsService})
     : super(ExploreLoading()) {
-    _loadBreeds();
+    _loadBreeds().ignore();
   }
+  final BreedsRepository repository;
+  final AnalyticsService analyticsService;
 
   Future<void> _loadBreeds() async {
     try {
       final breeds = await repository.getBreeds();
       breeds.sort((a, b) => a.name.compareTo(b.name));
       emit(ExploreLoaded(allBreeds: breeds, filteredBreeds: breeds));
-    } catch (e) {
-      emit(ExploreError("Failed to load breeds: $e"));
+    } on Exception catch (e) {
+      emit(ExploreError('Failed to load breeds: $e'));
     }
   }
 
-  void logComparison() {
+  Future<void> logComparison() async {
     final selected = getSelectedBreeds();
     if (selected.length == 2) {
-      analyticsService.logComparisonStarted(
+      await analyticsService.logComparisonStarted(
         breedA: selected[0].name,
         breedB: selected[1].name,
       );

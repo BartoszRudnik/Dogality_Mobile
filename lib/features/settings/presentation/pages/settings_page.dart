@@ -19,7 +19,7 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Settings",
+          'Settings',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
@@ -27,10 +27,10 @@ class SettingsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          SettingsPageSectionHeader(title: "Appearance"),
+          const SettingsPageSectionHeader(title: 'Appearance'),
           SettingsPageSettingsTile(
             icon: isDark ? Icons.dark_mode : Icons.light_mode,
-            title: "Theme",
+            title: 'Theme',
             subtitle: _getThemeName(themeCubit.state),
             trailing: DropdownButton<ThemeMode>(
               value: themeCubit.state,
@@ -38,15 +38,15 @@ class SettingsPage extends StatelessWidget {
               items: const [
                 DropdownMenuItem(
                   value: ThemeMode.system,
-                  child: Text("System"),
+                  child: Text('System'),
                 ),
                 DropdownMenuItem(
                   value: ThemeMode.light,
-                  child: Text("Light"),
+                  child: Text('Light'),
                 ),
                 DropdownMenuItem(
                   value: ThemeMode.dark,
-                  child: Text("Dark"),
+                  child: Text('Dark'),
                 ),
               ],
               onChanged: (val) {
@@ -55,42 +55,42 @@ class SettingsPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          SettingsPageSectionHeader(title: "Data & Storage"),
+          const SettingsPageSectionHeader(title: 'Data & Storage'),
           SettingsPageSettingsTile(
             icon: Icons.delete_outline,
-            title: "Clear Search History",
-            subtitle: "Remove all saved dogs and results",
+            title: 'Clear Search History',
+            subtitle: 'Remove all saved dogs and results',
             iconColor: Colors.redAccent,
             onTap: () => _showClearDataDialog(context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.refresh,
-            title: "Reset Quiz",
-            subtitle: "Clear current quiz progress",
+            title: 'Reset Quiz',
+            subtitle: 'Clear current quiz progress',
             onTap: () {
               context.read<QuizCubit>().resetQuiz();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Quiz reset successful")),
+                const SnackBar(content: Text('Quiz reset successful')),
               );
             },
           ),
           const SizedBox(height: 24),
-          SettingsPageSectionHeader(title: "About"),
+          const SettingsPageSectionHeader(title: 'About'),
           SettingsPageSettingsTile(
             icon: Icons.privacy_tip_outlined,
-            title: "Privacy Policy",
-            onTap: () => _launchUrl("https://your-website.com/privacy"),
+            title: 'Privacy Policy',
+            onTap: () => _launchUrl('https://your-website.com/privacy'),
           ),
           SettingsPageSettingsTile(
             icon: Icons.description_outlined,
-            title: "Terms of Service",
-            onTap: () => _launchUrl("https://your-website.com/terms"),
+            title: 'Terms of Service',
+            onTap: () => _launchUrl('https://your-website.com/terms'),
           ),
-          SettingsPageSettingsTile(
+          const SettingsPageSettingsTile(
             icon: Icons.info_outline,
-            title: "Version",
-            subtitle: "1.0.0 (Build 1)",
-            trailing: const SizedBox.shrink(),
+            title: 'Version',
+            subtitle: '1.0.0 (Build 1)',
+            trailing: SizedBox.shrink(),
           ),
         ],
       ),
@@ -100,38 +100,41 @@ class SettingsPage extends StatelessWidget {
   String _getThemeName(ThemeMode mode) {
     switch (mode) {
       case ThemeMode.system:
-        return "System Default";
+        return 'System Default';
       case ThemeMode.light:
-        return "Light Mode";
+        return 'Light Mode';
       case ThemeMode.dark:
-        return "Dark Mode";
+        return 'Dark Mode';
     }
   }
 
-  void _showClearDataDialog(BuildContext context) {
-    showDialog(
+  Future<void> _showClearDataDialog(BuildContext context) async {
+    await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("Clear all data?"),
+        title: const Text('Clear all data?'),
         content: const Text(
-          "This will permanently delete all your saved dogs and quiz results. This action cannot be undone.",
+          'This will permanently delete all your saved dogs and quiz results. This action cannot be undone.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text("Cancel"),
+            child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () async {
-              context.read<HistoryRepository>().clearAll();
+              final navigator = Navigator.of(context);
+              final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text("Data cleared")));
+              await context.read<HistoryRepository>().clearAll();
+
+              navigator.pop();
+              scaffoldMessenger.showSnackBar(
+                const SnackBar(content: Text('Data cleared')),
+              );
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text("Delete"),
+            child: const Text('Delete'),
           ),
         ],
       ),

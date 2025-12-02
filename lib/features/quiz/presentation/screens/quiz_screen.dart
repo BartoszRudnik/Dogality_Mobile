@@ -13,7 +13,7 @@ class QuizScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CardSwiperController swiperController = useState(
+    final swiperController = useState(
       CardSwiperController(),
     ).value;
 
@@ -21,13 +21,13 @@ class QuizScreen extends HookWidget {
       backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: BlocConsumer<QuizCubit, QuizState>(
-          listener: (context, state) {
+          listener: (context, state) async {
             if (state.isCompleted) {
-              Navigator.of(context).push(
-                MaterialPageRoute(
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
                   builder: (context) =>
                       ResultsPage(userAnswers: state.userAnswers),
-                  settings: RouteSettings(name: 'ResultsPage'),
+                  settings: const RouteSettings(name: 'ResultsPage'),
                 ),
               );
             }
@@ -45,8 +45,7 @@ class QuizScreen extends HookWidget {
                     controller: swiperController,
                     cardsCount: quizQuestions.length,
                     numberOfCardsDisplayed: 3,
-                    backCardOffset: const Offset(0, 40),
-                    padding: const EdgeInsets.all(24.0),
+                    padding: const EdgeInsets.all(24),
                     cardBuilder:
                         (
                           context,
@@ -57,23 +56,23 @@ class QuizScreen extends HookWidget {
                           final question = quizQuestions[index];
 
                           return QuestionCard(
-                            title: question['title'],
-                            type: question['type'],
+                            title: question['title'] as String,
+                            type: question['type'] as String,
                             options:
                                 List<Map<String, dynamic>>.from(
-                                      question['options'],
+                                      question['options'] as List<dynamic>,
                                     )
                                     .map(
                                       (option) => QuizOption(
-                                        label: option['label'],
-                                        value: option['value'],
-                                        icon: option['icon'],
+                                        label: option['label'] as String,
+                                        value: option['value'] as Object,
+                                        icon: option['icon'] as IconData?,
                                       ),
                                     )
                                     .toList(),
-                            onAnswerSelected: (value) {
-                              context.read<QuizCubit>().selectAnswer(
-                                questionId: question['id'],
+                            onAnswerSelected: (value) async {
+                              await context.read<QuizCubit>().selectAnswer(
+                                questionId: question['id'] as String,
                                 answer: value,
                               );
 
@@ -87,9 +86,6 @@ class QuizScreen extends HookWidget {
                     isLoop: false,
                     allowedSwipeDirection: const AllowedSwipeDirection.only(
                       right: true,
-                      left: false,
-                      up: false,
-                      down: false,
                     ),
                   ),
                 ),
@@ -100,7 +96,7 @@ class QuizScreen extends HookWidget {
                       context.read<QuizCubit>().goBack();
                     },
                     icon: const Icon(Icons.undo_rounded, size: 18),
-                    label: const Text("Previous Question"),
+                    label: const Text('Previous Question'),
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.grey,
                     ),

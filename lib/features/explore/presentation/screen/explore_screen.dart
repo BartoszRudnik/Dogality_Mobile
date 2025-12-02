@@ -13,10 +13,9 @@ class ExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ExploreCubit, ExploreState>(
       builder: (context, state) {
-        final bool isSelectionMode = (state is ExploreLoaded)
-            ? state.isSelectionMode
-            : false;
-        final int selectedCount = (state is ExploreLoaded)
+        final isSelectionMode =
+            (state is ExploreLoaded) && state.isSelectionMode;
+        final selectedCount = (state is ExploreLoaded)
             ? state.selectedIds.length
             : 0;
 
@@ -25,20 +24,19 @@ class ExploreScreen extends StatelessWidget {
 
           floatingActionButton: (isSelectionMode && selectedCount == 2)
               ? FloatingActionButton.extended(
-                  onPressed: () {
-                    final cubit = context.read<ExploreCubit>();
-
-                    cubit.logComparison();
+                  onPressed: () async {
+                    final cubit = context.read<ExploreCubit>()
+                      ..logComparison().ignore();
 
                     final selectedBreeds = cubit.getSelectedBreeds();
 
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
                         builder: (_) => BreedComparisonPage(
                           breedA: selectedBreeds[0],
                           breedB: selectedBreeds[1],
                         ),
-                        settings: RouteSettings(
+                        settings: const RouteSettings(
                           name: 'BreedComparisonPage',
                         ),
                       ),
@@ -50,7 +48,7 @@ class ExploreScreen extends StatelessWidget {
                     color: Colors.white,
                   ),
                   label: Text(
-                    "Compare Now",
+                    'Compare Now',
                     style: GoogleFonts.poppins(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,

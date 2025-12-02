@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class BlurryLine extends StatelessWidget {
-  const BlurryLine({super.key, required this.width, this.height = 16});
+  const BlurryLine({required this.width, super.key, this.height = 16});
 
   final double width;
   final double height;

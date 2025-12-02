@@ -20,7 +20,7 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
     HistoryPage(),
   ];
 
-  void _onItemTapped(int index) {
+  Future<void> _onItemTapped(int index) async {
     setState(() {
       _currentIndex = index;
     });
@@ -29,18 +29,15 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
     switch (index) {
       case 0:
         screenName = 'Home_Tab';
-        break;
       case 1:
         screenName = 'Explore_Tab';
-        break;
       case 2:
         screenName = 'Profile_Tab';
-        break;
       default:
         screenName = 'Unknown_Tab';
     }
 
-    FirebaseAnalytics.instance.logScreenView(screenName: screenName);
+    await FirebaseAnalytics.instance.logScreenView(screenName: screenName);
   }
 
   @override

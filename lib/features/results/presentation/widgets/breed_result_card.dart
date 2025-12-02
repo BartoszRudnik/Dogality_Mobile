@@ -5,14 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class BreedResultCard extends StatelessWidget {
-  final MatchResult match;
-  final int rank;
-
   const BreedResultCard({
-    super.key,
     required this.match,
     required this.rank,
+    super.key,
   });
+  final MatchResult match;
+  final int rank;
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +20,12 @@ class BreedResultCard extends StatelessWidget {
 
     return InkWell(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
+        MaterialPageRoute<void>(
           builder: (context) => BreedDetailsPage(
             breed: match.breed,
             matchPercentage: match.matchPercentage,
           ),
-          settings: RouteSettings(name: 'BreedDetailsPage'),
+          settings: const RouteSettings(name: 'BreedDetailsPage'),
         ),
       ),
       child: Container(
@@ -56,7 +55,6 @@ class BreedResultCard extends StatelessWidget {
                   imageUrl: breed.imageUrlEndpoint,
                   height: 200,
                   width: double.infinity,
-                  fit: BoxFit.cover,
                 ),
                 Positioned(
                   top: 12,
@@ -73,7 +71,7 @@ class BreedResultCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      "${match.matchPercentage}% Match",
+                      '${match.matchPercentage}% Match',
                       style: GoogleFonts.poppins(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -84,12 +82,12 @@ class BreedResultCard extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "$rank. ${breed.name}",
+                    '$rank. ${breed.name}',
                     style: GoogleFonts.poppins(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,

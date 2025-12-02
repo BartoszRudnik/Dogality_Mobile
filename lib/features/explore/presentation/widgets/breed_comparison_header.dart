@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class BreedComparisonHeader extends StatelessWidget {
-  const BreedComparisonHeader({super.key, required this.breed});
+  const BreedComparisonHeader({required this.breed, super.key});
 
   final Breed breed;
 

@@ -2,21 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class StatRow extends StatelessWidget {
+
+  const StatRow({
+    required this.label, required this.value, required this.icon, super.key,
+  });
   final String label;
   final int value;
   final IconData icon;
 
-  const StatRow({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.icon,
-  });
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
           Icon(icon, size: 20, color: Colors.grey[400]),

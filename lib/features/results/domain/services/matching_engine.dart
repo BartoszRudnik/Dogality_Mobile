@@ -6,7 +6,7 @@ class MatchingEngine {
     List<Breed> breeds,
     Map<String, Object> answers,
   ) {
-    List<MatchResult> results = [];
+    final results = <MatchResult>[];
 
     final livingSpace = answers['living_space'] as int? ?? 3;
     final activityLevel = answers['activity_level'] as int? ?? 3;
@@ -17,11 +17,11 @@ class MatchingEngine {
     final noiseTolerance = answers['barking'] as int? ?? 3;
     final groomingTime = answers['grooming'] as int? ?? 3;
 
-    for (var breed in breeds) {
+    for (final breed in breeds) {
       final specs = breed.specs;
-      List<String> reasons = [];
-      List<String> warnings = [];
-      bool isDisqualified = false;
+      final reasons = <String>[];
+      final warnings = <String>[];
+      var isDisqualified = false;
 
       if (livingSpace == 1 && specs.size >= 4) isDisqualified = true;
       if (hasKids && specs.kidsFriendly < 3) isDisqualified = true;
@@ -29,47 +29,47 @@ class MatchingEngine {
 
       if (isDisqualified) continue;
 
-      double penalty = 0.0;
+      var penalty = 0;
 
-      int energyDiff = (activityLevel - specs.energyLevel).abs();
-      penalty += energyDiff * 3.0;
-      if (energyDiff == 0) reasons.add("Perfect energy match");
-      if (energyDiff >= 2) warnings.add("Activity level mismatch");
+      final energyDiff = (activityLevel - specs.energyLevel).abs();
+      penalty += energyDiff * 3;
+      if (energyDiff == 0) reasons.add('Perfect energy match');
+      if (energyDiff >= 2) warnings.add('Activity level mismatch');
 
       if (livingSpace < 3 && specs.energyLevel > 4) {
-        penalty += 10.0;
-        warnings.add("Needs more space");
+        penalty += 10;
+        warnings.add('Needs more space');
       }
 
       if (timeCommitment == 5 && specs.independenceLevel < 3) {
-        penalty += 15.0;
-        warnings.add("Separation anxiety risk");
+        penalty += 15;
+        warnings.add('Separation anxiety risk');
       } else if (timeCommitment == 5 && specs.independenceLevel >= 4) {
-        reasons.add("Independent nature");
+        reasons.add('Independent nature');
       }
 
       if (climate == 1 && specs.heatTolerance < 3) {
-        penalty += (3 - specs.heatTolerance) * 5.0;
-        warnings.add("Heat sensitive");
+        penalty += (3 - specs.heatTolerance) * 5;
+        warnings.add('Heat sensitive');
       }
       if (climate == 5 && specs.coldTolerance < 3) {
-        penalty += (3 - specs.coldTolerance) * 5.0;
-        warnings.add("Cold sensitive");
+        penalty += (3 - specs.coldTolerance) * 5;
+        warnings.add('Cold sensitive');
       }
 
       if (noiseTolerance == 1 && specs.barkingLevel > 3) {
-        penalty += (specs.barkingLevel - 2) * 4.0;
-        warnings.add("Can be vocal");
+        penalty += (specs.barkingLevel - 2) * 4;
+        warnings.add('Can be vocal');
       }
       if (groomingTime == 1 && specs.groomingNeeds > 3) {
-        penalty += (specs.groomingNeeds - 2) * 3.0;
+        penalty += (specs.groomingNeeds - 2) * 3;
       }
 
-      double finalScore = 100.0 - penalty;
+      var finalScore = 100.0 - penalty;
 
       if (experience == 1 && specs.trainability >= 4) {
         finalScore += 5.0;
-        reasons.add("Beginner friendly");
+        reasons.add('Beginner friendly');
       }
 
       finalScore = finalScore.clamp(10.0, 100.0);
