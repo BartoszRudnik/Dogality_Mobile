@@ -27,9 +27,4 @@ class ReviewService {
       await _inAppReview.requestReview();
     }
   }
-
-  Future<void> resetCount() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_kReviewCountKey);
-  }
 }

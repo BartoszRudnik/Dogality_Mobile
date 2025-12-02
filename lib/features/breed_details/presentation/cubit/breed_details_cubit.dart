@@ -1,4 +1,5 @@
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 import 'package:dogality/features/history/domain/repositories/history_repository.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
@@ -9,12 +10,14 @@ part 'breed_details_state.dart';
 
 class BreedDetailsCubit extends Cubit<BreedDetailsState> {
   final AnalyticsService analyticsService;
+  final ReviewService reviewService;
   final HistoryRepository historyRepository;
   final Breed breed;
   final int matchPercentage;
 
   BreedDetailsCubit({
     required this.analyticsService,
+    required this.reviewService,
     required this.historyRepository,
     required this.breed,
     required this.matchPercentage,
@@ -61,6 +64,8 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
       );
 
       await analyticsService.logBreedSaved(breedName: breed.apiBreedKey);
+
+      await reviewService.logPositiveAction();
 
       emit(BreedDetailsLoaded(isFavorite: true, favoriteId: newId));
     }
