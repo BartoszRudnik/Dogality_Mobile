@@ -1,8 +1,8 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class BreedResultCard extends StatelessWidget {
   const BreedResultCard({
@@ -10,6 +10,7 @@ class BreedResultCard extends StatelessWidget {
     required this.rank,
     super.key,
   });
+
   final MatchResult match;
   final int rank;
 
@@ -17,6 +18,20 @@ class BreedResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final breed = match.breed;
     final isTopMatch = rank == 1;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
+    const borderColor = AppColors.primary;
+    final titleColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.secondary;
+
+    final tagBg = AppColors.primary.withValues(alpha: 0.15);
+    final tagText = isDark ? AppColors.primary : const Color(0xFF009E91);
+
+    const warningIcon = Colors.orange;
+    final warningText = isDark ? Colors.orange[300] : Colors.orange[800];
 
     return InkWell(
       onTap: () => Navigator.of(context).push(
@@ -30,17 +45,18 @@ class BreedResultCard extends StatelessWidget {
       ),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cardBg,
           borderRadius: BorderRadius.circular(16),
           border: isTopMatch
-              ? Border.all(color: const Color(0xFF2EC4B6), width: 2)
+              ? Border.all(color: borderColor, width: 2)
               : null,
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
+            if (!isDark)
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
           ],
         ),
         child: Column(
@@ -66,13 +82,13 @@ class BreedResultCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isTopMatch
-                          ? const Color(0xFF2EC4B6)
+                          ? AppColors.primary
                           : Colors.black87,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       '${match.matchPercentage}% Match',
-                      style: GoogleFonts.poppins(
+                      style: theme.textTheme.labelLarge?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
@@ -88,40 +104,34 @@ class BreedResultCard extends StatelessWidget {
                 children: [
                   Text(
                     '$rank. ${breed.name}',
-                    style: GoogleFonts.poppins(
-                      fontSize: 20,
+                    style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF011627),
+                      color: titleColor,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: match.matchReasons
-                        .map(
-                          (reason) => Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(
-                                0xFF2EC4B6,
-                              ).withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              reason,
-                              style: GoogleFonts.poppins(
-                                fontSize: 12,
-                                color: const Color(0xFF009E91),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                    children: match.matchReasons.map((reason) {
+                      return Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: tagBg,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          reason,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: tagText,
+                            fontWeight: FontWeight.w500,
                           ),
-                        )
-                        .toList(),
+                        ),
+                      );
+                    }).toList(),
                   ),
                   if (match.warnings.isNotEmpty) ...[
                     const SizedBox(height: 8),
@@ -131,15 +141,14 @@ class BreedResultCard extends StatelessWidget {
                         const Icon(
                           Icons.warning_amber_rounded,
                           size: 16,
-                          color: Colors.orange,
+                          color: warningIcon,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
                             match.warnings.first,
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              color: Colors.orange[800],
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: warningText,
                             ),
                           ),
                         ),

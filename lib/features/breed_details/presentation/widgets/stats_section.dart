@@ -1,4 +1,3 @@
-import 'package:dogality/features/breed_details/presentation/helpers/section_header_style.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/stats_row.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +12,10 @@ class StatsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Vital Stats', style: sectionHeaderStyle),
+        Text(
+          'Vital Stats',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
         const SizedBox(height: 16),
         StatRow(
           label: 'Energy Level',

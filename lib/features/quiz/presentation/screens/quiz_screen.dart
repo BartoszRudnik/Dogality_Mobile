@@ -13,12 +13,11 @@ class QuizScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final swiperController = useState(
-      CardSwiperController(),
-    ).value;
+    final swiperController = useState(CardSwiperController()).value;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: BlocConsumer<QuizCubit, QuizState>(
           listener: (context, state) async {
@@ -82,7 +81,6 @@ class QuizScreen extends HookWidget {
                             },
                           );
                         },
-
                     isLoop: false,
                     allowedSwipeDirection: const AllowedSwipeDirection.only(
                       right: true,
@@ -98,7 +96,9 @@ class QuizScreen extends HookWidget {
                     icon: const Icon(Icons.undo_rounded, size: 18),
                     label: const Text('Previous Question'),
                     style: TextButton.styleFrom(
-                      foregroundColor: Colors.grey,
+                      foregroundColor: isDark
+                          ? Colors.grey[400]
+                          : Colors.grey,
                     ),
                   ),
                 const SizedBox(height: 16),

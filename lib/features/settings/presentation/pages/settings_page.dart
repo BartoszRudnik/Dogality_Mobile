@@ -2,10 +2,10 @@ import 'package:dogality/features/history/domain/repositories/history_repository
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_section_header.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_settings_tile.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -14,13 +14,16 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeCubit = context.watch<ThemeCubit>();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
           'Settings',
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         centerTitle: true,
       ),
@@ -60,7 +63,7 @@ class SettingsPage extends StatelessWidget {
             icon: Icons.delete_outline,
             title: 'Clear Search History',
             subtitle: 'Remove all saved dogs and results',
-            iconColor: Colors.redAccent,
+            iconColor: AppColors.error,
             onTap: () => _showClearDataDialog(context),
           ),
           SettingsPageSettingsTile(
@@ -133,7 +136,7 @@ class SettingsPage extends StatelessWidget {
                 const SnackBar(content: Text('Data cleared')),
               );
             },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
             child: const Text('Delete'),
           ),
         ],
@@ -144,7 +147,7 @@ class SettingsPage extends StatelessWidget {
   Future<void> _launchUrl(String url) async {
     final uri = Uri.parse(url);
     if (!await launchUrl(uri)) {
-      // Handle error
+      //TODO: Error handling
     }
   }
 }

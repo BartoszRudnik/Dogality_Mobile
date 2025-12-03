@@ -1,10 +1,12 @@
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class HeaderSection extends StatelessWidget {
   const HeaderSection({
-    required this.breed, required this.matchPercentage, super.key,
+    required this.breed,
+    required this.matchPercentage,
+    super.key,
   });
 
   final Breed breed;
@@ -12,6 +14,15 @@ class HeaderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final descriptionColor = isDark
+        ? AppColors.textDarkPrimary.withValues(alpha: 0.9)
+        : AppColors.textLightPrimary.withValues(
+            alpha: 0.8,
+          );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,15 +36,13 @@ class HeaderSection extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2EC4B6),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   '$matchPercentage% Match',
-                  style: GoogleFonts.poppins(
+                  style: theme.textTheme.labelLarge?.copyWith(
                     color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
                   ),
                 ),
               ),
@@ -44,9 +53,8 @@ class HeaderSection extends StatelessWidget {
           breed.description.isNotEmpty
               ? breed.description
               : 'A wonderful companion waiting for the right owner.',
-          style: GoogleFonts.poppins(
-            fontSize: 16,
-            color: Colors.grey[800],
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: descriptionColor,
             height: 1.5,
           ),
         ),

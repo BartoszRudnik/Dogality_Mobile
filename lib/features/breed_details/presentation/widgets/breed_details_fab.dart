@@ -1,7 +1,7 @@
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class BreedDetailsFAB extends StatelessWidget {
   const BreedDetailsFAB({super.key});
@@ -10,41 +10,44 @@ class BreedDetailsFAB extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<BreedDetailsCubit, BreedDetailsState>(
       builder: (context, state) {
-        var isFav = false;
-        if (state is BreedDetailsLoaded) {
-          isFav = state.isFavorite;
-        }
+        final isFav = state is BreedDetailsLoaded && state.isFavorite;
+        final theme = Theme.of(context);
 
         return FloatingActionButton.extended(
           onPressed: () async {
-            final scaffoldMessenger = ScaffoldMessenger.of(context);
+            final cubit = context.read<BreedDetailsCubit>();
+            final wasFavorite = isFav;
 
-            await context.read<BreedDetailsCubit>().toggleFavorite();
+            await cubit.toggleFavorite();
 
-            scaffoldMessenger
-              ..clearSnackBars()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text(
-                    isFav
-                        ? 'Removed from favorites'
-                        : 'Saved to favorites!',
+            if (context.mounted) {
+              ScaffoldMessenger.of(context)
+                ..clearSnackBars()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      wasFavorite
+                          ? 'Removed from favorites'
+                          : 'Saved to favorites!',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                    duration: const Duration(seconds: 1),
+                    behavior: SnackBarBehavior.floating,
+                    backgroundColor: AppColors.secondary,
                   ),
-                  duration: const Duration(seconds: 1),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
+                );
+            }
           },
-          backgroundColor: isFav
-              ? Colors.redAccent
-              : const Color(0xFF011627),
-          icon: Icon(
-            isFav ? Icons.favorite : Icons.favorite_border,
-            color: Colors.white,
-          ),
+          backgroundColor: isFav ? AppColors.error : AppColors.secondary,
+          foregroundColor: Colors.white,
+          icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
           label: Text(
             isFav ? 'Saved' : 'Save Breed',
-            style: GoogleFonts.poppins(color: Colors.white),
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: Colors.white,
+            ),
           ),
         );
       },

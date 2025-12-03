@@ -1,30 +1,36 @@
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_header.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_row.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class BreedComparisonPage extends StatelessWidget {
-
   const BreedComparisonPage({
-    required this.breedA, required this.breedB, super.key,
+    required this.breedA,
+    required this.breedB,
+    super.key,
   });
+
   final Breed breedA;
   final Breed breedB;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
           'Comparison',
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
       ),
-      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -36,9 +42,9 @@ class BreedComparisonPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Text(
                     'VS',
-                    style: GoogleFonts.poppins(
+                    style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w900,
-                      color: Colors.grey[300],
+                      color: isDark ? Colors.grey[700] : Colors.grey[300],
                       fontSize: 20,
                     ),
                   ),
@@ -87,22 +93,28 @@ class BreedComparisonPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8F9FA),
+                color: isDark
+                    ? AppColors.surfaceDark
+                    : AppColors.backgroundLight,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
                 children: [
                   Text(
                     'Quick Summary',
-                    style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     '${breedA.name} is generally ${_compareText(breedA, breedB)}. Choose ${breedB.name} if you prefer ${_preferenceText(breedB)}.',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.poppins(
+                    style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 12,
-                      color: Colors.grey[600],
+                      color: isDark
+                          ? AppColors.textDarkSecondary
+                          : AppColors.textLightSecondary,
                     ),
                   ),
                 ],

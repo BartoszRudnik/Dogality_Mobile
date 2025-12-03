@@ -1,7 +1,6 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class BreedComparisonHeader extends StatelessWidget {
   const BreedComparisonHeader({required this.breed, super.key});
@@ -22,9 +21,8 @@ class BreedComparisonHeader extends StatelessWidget {
         Text(
           breed.name,
           textAlign: TextAlign.center,
-          style: GoogleFonts.poppins(
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w600,
-            fontSize: 14,
           ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

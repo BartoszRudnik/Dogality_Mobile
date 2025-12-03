@@ -2,38 +2,62 @@ import 'dart:ui';
 
 import 'package:dogality/features/breed_details/presentation/widgets/blurry_line.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/feature_icon.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class PremiumLockedContent extends StatelessWidget {
-
   const PremiumLockedContent({
-    required this.breedName, required this.onUnlockTap, super.key,
+    required this.breedName,
+    required this.onUnlockTap,
+    super.key,
     this.isUnlocked = false,
   });
+
   final String breedName;
   final VoidCallback onUnlockTap;
   final bool isUnlocked;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
+    final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
+    final shadowColor = AppColors.primary.withValues(alpha: 0.1);
+    final textColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.textLightPrimary;
+    final subTextColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+
+    final fadeColor = cardBg;
+
     if (isUnlocked) {
       return Container(
         padding: const EdgeInsets.all(16),
-        color: const Color(0xFFE0F2F1),
-        child: const Center(child: Text('✅ Full Report Unlocked!')),
+        color: AppColors.primary.withValues(alpha: 0.15),
+        child: Center(
+          child: Text(
+            '✅ Full Report Unlocked!',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: isDark ? AppColors.primary : AppColors.secondary,
+            ),
+          ),
+        ),
       );
     }
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardBg,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: borderColor),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2EC4B6).withValues(alpha: 0.1),
+            color: shadowColor,
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -78,7 +102,9 @@ class PremiumLockedContent extends StatelessWidget {
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
                 child: Container(
-                  color: Colors.white.withValues(alpha: 0.1),
+                  color: fadeColor.withValues(
+                    alpha: 0.1,
+                  ),
                 ),
               ),
             ),
@@ -89,8 +115,8 @@ class PremiumLockedContent extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.white.withValues(alpha: 0.4),
-                      Colors.white.withValues(alpha: 0.95),
+                      fadeColor.withValues(alpha: 0.4),
+                      fadeColor.withValues(alpha: 0.95),
                     ],
                     stops: const [0.0, 0.6],
                   ),
@@ -102,21 +128,21 @@ class PremiumLockedContent extends StatelessWidget {
                       padding: const EdgeInsets.all(16),
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Color(0xFF011627),
+                        color: AppColors.secondary,
                       ),
                       child: const Icon(
                         Icons.lock_outline_rounded,
-                        color: Color(0xFF2EC4B6),
+                        color: AppColors.primary,
                         size: 32,
                       ),
                     ),
                     const SizedBox(height: 16),
                     Text(
                       'Unlock Full $breedName Report',
-                      style: GoogleFonts.poppins(
-                        fontSize: 18,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF011627),
+                        color: textColor,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -125,9 +151,9 @@ class PremiumLockedContent extends StatelessWidget {
                       child: Text(
                         'Get a personalized adoption blueprint: Training plan, hidden health costs & personality deep-dive.',
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.poppins(
+                        style: theme.textTheme.bodyMedium?.copyWith(
                           fontSize: 13,
-                          color: Colors.grey[700],
+                          color: subTextColor,
                         ),
                       ),
                     ),
@@ -138,7 +164,7 @@ class PremiumLockedContent extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: onUnlockTap,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2EC4B6),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           elevation: 4,
                           shape: RoundedRectangleBorder(
@@ -150,9 +176,9 @@ class PremiumLockedContent extends StatelessWidget {
                           children: [
                             Text(
                               r'Get it for $2.99',
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w600,
+                              style: theme.textTheme.labelLarge?.copyWith(
                                 fontSize: 16,
+                                color: Colors.white,
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -164,9 +190,9 @@ class PremiumLockedContent extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       'One-time payment. Yours forever.',
-                      style: GoogleFonts.poppins(
+                      style: theme.textTheme.labelSmall?.copyWith(
                         fontSize: 10,
-                        color: Colors.grey[500],
+                        color: subTextColor.withValues(alpha: 0.7),
                       ),
                     ),
                   ],

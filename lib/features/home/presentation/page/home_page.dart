@@ -1,14 +1,16 @@
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       body: Stack(
         children: [
@@ -47,15 +49,14 @@ class HomePage extends StatelessWidget {
                     children: [
                       const Icon(
                         Icons.pets,
-                        color: Color(0xFF2EC4B6),
+                        color: AppColors.primary,
                         size: 32,
                       ),
                       const SizedBox(width: 12),
                       Text(
                         'Dogality',
-                        style: GoogleFonts.poppins(
+                        style: theme.textTheme.headlineMedium?.copyWith(
                           color: Colors.white,
-                          fontSize: 24,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.2,
                         ),
@@ -65,19 +66,18 @@ class HomePage extends StatelessWidget {
                   const Spacer(),
                   Text(
                     "Don't just adopt.\nFind your\nSoulMutt.",
-                    style: GoogleFonts.poppins(
+                    style: theme.textTheme.displayLarge?.copyWith(
                       color: Colors.white,
-                      fontSize: 42,
                       fontWeight: FontWeight.bold,
+                      fontSize: 42,
                       height: 1.1,
                     ),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'The only AI-powered personality test that matches a dog to your lifestyle, habits, and home.',
-                    style: GoogleFonts.poppins(
+                    style: theme.textTheme.bodyLarge?.copyWith(
                       color: Colors.grey[300],
-                      fontSize: 16,
                       height: 1.5,
                     ),
                   ),
@@ -97,7 +97,7 @@ class HomePage extends StatelessWidget {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2EC4B6),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -109,9 +109,10 @@ class HomePage extends StatelessWidget {
                         children: [
                           Text(
                             'Start Personality Quiz',
-                            style: GoogleFonts.poppins(
-                              fontSize: 18,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: Colors.white,
                               fontWeight: FontWeight.w600,
+                              fontSize: 18,
                             ),
                           ),
                           const SizedBox(width: 12),

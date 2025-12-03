@@ -1,12 +1,17 @@
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AffiliateCard extends StatelessWidget {
-
   const AffiliateCard({
-    required this.title, required this.subtitle, required this.imageUrl, required this.buttonText, required this.affiliateUrl, super.key,
+    required this.title,
+    required this.subtitle,
+    required this.imageUrl,
+    required this.buttonText,
+    required this.affiliateUrl,
+    super.key,
   });
+
   final String title;
   final String subtitle;
   final String imageUrl;
@@ -15,26 +20,54 @@ class AffiliateCard extends StatelessWidget {
 
   Future<void> _launchUrl() async {
     final url = Uri.parse(affiliateUrl);
-
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      // Error handling cichy lub snackbar
+      //TODO:Error handling
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final backgroundColor = isDark
+        ? AppColors.surfaceDark
+        : AppColors.backgroundLight;
+    final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
+    final subtitleColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+
     return GestureDetector(
       onTap: _launchUrl,
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8F9FA),
+          color: backgroundColor, // Dynamiczne tło
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey[200]!),
+          border: Border.all(color: borderColor),
         ),
         child: Row(
           children: [
-            Image.network(imageUrl, width: 48, height: 48),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(
+                imageUrl,
+                width: 48,
+                height: 48,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => Container(
+                  width: 48,
+                  height: 48,
+                  color: borderColor,
+                  child: Icon(
+                    Icons.shopping_bag_outlined,
+                    color: subtitleColor,
+                    size: 20,
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -42,26 +75,25 @@ class AffiliateCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
+                    style: theme.textTheme.titleMedium?.copyWith(
                       fontSize: 14,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: GoogleFonts.poppins(
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: subtitleColor,
                       fontSize: 12,
-                      color: Colors.grey[600],
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     '$buttonText \u2197',
-                    style: GoogleFonts.poppins(
+                    style: theme.textTheme.labelLarge?.copyWith(
                       fontSize: 12,
-                      color: const Color(0xFF2EC4B6),
-                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
                     ),
                   ),
                 ],

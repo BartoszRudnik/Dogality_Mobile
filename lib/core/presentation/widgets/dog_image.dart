@@ -1,15 +1,18 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart'; // Import Twoich kolorów
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class DogImage extends StatelessWidget {
-
   const DogImage({
-    required this.imageUrl, super.key,
+    required this.imageUrl,
+    super.key,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
   });
+
   final String imageUrl;
   final double? width;
   final double? height;
@@ -18,6 +21,15 @@ class DogImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final placeholderBgColor = isDark
+        ? AppColors.surfaceDark
+        : AppColors.backgroundLight;
+    final iconColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+
     final imageWidget = CachedNetworkImage(
       imageUrl: imageUrl,
       width: width,
@@ -26,32 +38,30 @@ class DogImage extends StatelessWidget {
       placeholder: (context, url) => Container(
         width: width,
         height: height,
-        color: Colors.grey[200],
+        color: placeholderBgColor,
         child: const Center(
-          child: SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
+          child: CupertinoActivityIndicator(),
         ),
       ),
       errorWidget: (context, url, error) => Container(
         width: width,
         height: height,
-        color: const Color(0xFFF0F0F0),
+        color: placeholderBgColor,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               Icons.pets,
-              color: Colors.grey[400],
+              color: iconColor.withValues(alpha: 0.5),
               size: (width ?? 50) * 0.4,
             ),
             if ((width ?? 100) > 80) ...[
               const SizedBox(height: 4),
               Text(
                 'No Image',
-                style: TextStyle(color: Colors.grey[500], fontSize: 10),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: iconColor,
+                ),
               ),
             ],
           ],
