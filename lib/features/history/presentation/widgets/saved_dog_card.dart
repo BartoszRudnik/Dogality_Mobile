@@ -1,13 +1,16 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class SavedDogCard extends StatelessWidget {
-
   const SavedDogCard({
-    required this.result, required this.onTap, required this.onDelete, super.key,
+    required this.result,
+    required this.onTap,
+    required this.onDelete,
+    super.key,
   });
+
   final QuizResult result;
   final VoidCallback onTap;
   final VoidCallback onDelete;
@@ -15,20 +18,39 @@ class SavedDogCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final breed = result.topMatchBreed;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
+    final titleColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.secondary;
+    final dateColor = isDark
+        ? AppColors.textDarkSecondary
+        : Colors.grey[500];
+    final arrowColor = isDark ? Colors.grey[600] : Colors.grey[300];
+
+    final badgeBg = AppColors.primary.withValues(alpha: 0.15);
+    final badgeText = isDark
+        ? AppColors.primary
+        : const Color(
+            0xFF009E91,
+          );
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cardBg,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
+            if (!isDark)
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
           ],
         ),
         child: Row(
@@ -50,18 +72,18 @@ class SavedDogCard extends StatelessWidget {
                   children: [
                     Text(
                       breed.name,
-                      style: GoogleFonts.poppins(
+                      style: theme.textTheme.titleMedium?.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF011627),
+                        color: titleColor,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       'Saved on ${_formatDate(result.date)}',
-                      style: GoogleFonts.poppins(
+                      style: theme.textTheme.bodySmall?.copyWith(
                         fontSize: 12,
-                        color: Colors.grey[500],
+                        color: dateColor,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -71,17 +93,15 @@ class SavedDogCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(
-                          0xFF2EC4B6,
-                        ).withValues(alpha: 0.15),
+                        color: badgeBg,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         '${result.matchPercentage}% Match',
-                        style: GoogleFonts.poppins(
+                        style: theme.textTheme.labelSmall?.copyWith(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xFF009E91),
+                          color: badgeText,
                         ),
                       ),
                     ),
@@ -91,7 +111,7 @@ class SavedDogCard extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: Icon(Icons.chevron_right, color: Colors.grey[300]),
+              child: Icon(Icons.chevron_right, color: arrowColor),
             ),
           ],
         ),

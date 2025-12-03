@@ -3,29 +3,39 @@ import 'package:dogality/features/history/domain/repositories/history_repository
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_dog_card.dart';
 import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final emptyIconColor = isDark ? Colors.grey[800] : Colors.grey[300];
+    final emptyTitleColor = isDark ? Colors.grey[400] : Colors.grey[600];
+    final emptySubtitleColor = isDark ? Colors.grey[600] : Colors.grey[400];
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         title: Text(
           'My Dogality',
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: theme.appBarTheme.backgroundColor,
         elevation: 0,
         centerTitle: false,
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
+            // Kolor ikony z motywu
+            color: theme.appBarTheme.iconTheme?.color,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const SettingsPage(),
@@ -49,23 +59,21 @@ class HistoryScreen extends StatelessWidget {
                   Icon(
                     Icons.favorite_border,
                     size: 64,
-                    color: Colors.grey[300],
+                    color: emptyIconColor,
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'No favorites yet',
-                    style: GoogleFonts.poppins(
-                      fontSize: 18,
-                      color: Colors.grey[600],
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: emptyTitleColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Take the quiz to find your soulmutt!',
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      color: Colors.grey[400],
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: emptySubtitleColor,
                     ),
                   ),
                 ],
@@ -86,7 +94,7 @@ class HistoryScreen extends StatelessWidget {
                     alignment: Alignment.centerRight,
                     padding: const EdgeInsets.only(right: 20),
                     decoration: BoxDecoration(
-                      color: Colors.redAccent,
+                      color: AppColors.error,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Icon(
@@ -105,7 +113,11 @@ class HistoryScreen extends StatelessWidget {
                       SnackBar(
                         content: Text(
                           '${result.topMatchBreed.name} removed',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: Colors.white,
+                          ),
                         ),
+                        backgroundColor: AppColors.error,
                       ),
                     );
                   },

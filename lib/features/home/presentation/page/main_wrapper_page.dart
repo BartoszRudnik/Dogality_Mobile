@@ -1,6 +1,7 @@
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
@@ -42,6 +43,13 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final navBgColor = isDark ? AppColors.surfaceDark : Colors.white;
+    final indicatorColor = AppColors.primary.withValues(alpha: 0.2);
+    const selectedIconColor = AppColors.secondary;
+
     return PopScope(
       canPop: _currentIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -56,24 +64,24 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
         bottomNavigationBar: NavigationBar(
           selectedIndex: _currentIndex,
           onDestinationSelected: _onItemTapped,
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFF2EC4B6).withValues(alpha: 0.2),
-          elevation: 3,
-          shadowColor: Colors.black54,
+          backgroundColor: navBgColor,
+          indicatorColor: indicatorColor,
+          elevation: 0,
+          shadowColor: Colors.transparent,
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.pets_outlined),
-              selectedIcon: Icon(Icons.pets, color: Color(0xFF011627)),
+              selectedIcon: Icon(Icons.pets, color: selectedIconColor),
               label: 'Quiz',
             ),
             NavigationDestination(
               icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore, color: Color(0xFF011627)),
+              selectedIcon: Icon(Icons.explore, color: selectedIconColor),
               label: 'Explore',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person, color: Color(0xFF011627)),
+              selectedIcon: Icon(Icons.person, color: selectedIconColor),
               label: 'My Dogality',
             ),
           ],

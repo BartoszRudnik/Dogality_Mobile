@@ -1,18 +1,19 @@
-import 'package:dogality/features/breed_details/presentation/helpers/section_header_style.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
+import 'package:dogality/features/breed_details/presentation/widgets/breed_details_app_bar.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/breed_details_fab.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/header_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/premium_locked_content.dart';
-import 'package:dogality/features/breed_details/presentation/widgets/sliver_app_bar.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/stats_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/tags_wrap.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class BreedDetailsScreen extends StatelessWidget {
   const BreedDetailsScreen({
-    required this.breed, required this.matchPercentage, super.key,
+    required this.breed,
+    required this.matchPercentage,
+    super.key,
   });
 
   final Breed breed;
@@ -21,7 +22,6 @@ class BreedDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: CustomScrollView(
         slivers: [
           BreedDetailsAppBar(breed: breed),
@@ -38,7 +38,10 @@ class BreedDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 32),
                   StatsSection(breed: breed),
                   const SizedBox(height: 32),
-                  Text('Personality & Needs', style: sectionHeaderStyle),
+                  Text(
+                    'Personality & Needs',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: 16),
                   TagsWrap(breed: breed),
                   const SizedBox(height: 32),
@@ -53,13 +56,17 @@ class BreedDetailsScreen extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 32),
-                  Text('Essential Starter Pack', style: sectionHeaderStyle),
+                  Text(
+                    'Essential Starter Pack',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     "Recommended items for ${breed.name}'s specific needs.",
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      color: Colors.grey[600],
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? AppColors.textDarkSecondary
+                          : AppColors.textLightSecondary,
                     ),
                   ),
                   const SizedBox(height: 16),

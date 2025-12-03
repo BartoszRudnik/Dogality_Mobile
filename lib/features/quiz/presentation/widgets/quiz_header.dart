@@ -1,9 +1,12 @@
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class QuizHeader extends StatelessWidget {
   const QuizHeader({
-    required this.progress, required this.currentIndex, required this.quizQuestionsLength, super.key,
+    required this.progress,
+    required this.currentIndex,
+    required this.quizQuestionsLength,
+    super.key,
   });
 
   final double progress;
@@ -12,6 +15,13 @@ class QuizHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final textColor = isDark ? Colors.grey[400] : Colors.grey[600];
+    final totalColor = isDark ? Colors.grey[600] : Colors.grey[400];
+    final progressBgColor = isDark ? Colors.grey[800] : Colors.grey[200];
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       child: Column(
@@ -21,32 +31,31 @@ class QuizHeader extends StatelessWidget {
             children: [
               Text(
                 'Question ${currentIndex + 1}',
-                style: GoogleFonts.poppins(
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: textColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey[600],
                 ),
               ),
               Text(
                 '$quizQuestionsLength',
-                style: GoogleFonts.poppins(
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: totalColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey[400],
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 6,
-              backgroundColor: Colors.grey[200],
+              backgroundColor: progressBgColor,
               valueColor: const AlwaysStoppedAnimation<Color>(
-                Color(0xFF2EC4B6),
+                AppColors.primary,
               ),
             ),
           ),

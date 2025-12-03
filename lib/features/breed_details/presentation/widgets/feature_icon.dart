@@ -1,5 +1,5 @@
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class FeatureIcon extends StatelessWidget {
   const FeatureIcon({required this.icon, required this.label, super.key});
@@ -9,11 +9,25 @@ class FeatureIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final iconColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+    final textColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.textLightPrimary;
+
+    final skeletonColor = isDark
+        ? AppColors.surfaceDark.withValues(alpha: 0.5)
+        : Colors.grey.withValues(alpha: 0.2);
+
     return Expanded(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: Colors.grey[600], size: 24),
+          Icon(icon, color: iconColor, size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -21,10 +35,9 @@ class FeatureIcon extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: GoogleFonts.poppins(
+                  style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                    color: Colors.grey[800],
+                    color: textColor,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -32,7 +45,7 @@ class FeatureIcon extends StatelessWidget {
                   width: double.infinity,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
+                    color: skeletonColor,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -41,7 +54,7 @@ class FeatureIcon extends StatelessWidget {
                   width: 60,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
+                    color: skeletonColor,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),

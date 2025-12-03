@@ -1,9 +1,9 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ExploreScreenList extends StatelessWidget {
   const ExploreScreenList({required this.state, super.key});
@@ -12,12 +12,24 @@ class ExploreScreenList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final cardBaseColor = isDark ? AppColors.surfaceDark : Colors.white;
+    final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
+    const selectedBorderColor = AppColors.primary;
+
+    final selectedBgColor = isDark
+        ? AppColors.primary.withValues(
+            alpha: 0.15,
+          )
+        : const Color(0xFFE0F2F1);
+
     if (state is ExploreLoading) {
       return const Center(child: CircularProgressIndicator());
     }
     if (state is ExploreError) {
       final errorState = state as ExploreError;
-
       return Center(child: Text(errorState.message));
     }
 
@@ -50,13 +62,10 @@ class ExploreScreenList extends StatelessWidget {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFE0F2F1) : Colors.white,
-
+                color: isSelected ? selectedBgColor : cardBaseColor,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: isSelected
-                      ? const Color(0xFF2EC4B6)
-                      : Colors.grey[200]!,
+                  color: isSelected ? selectedBorderColor : borderColor,
                   width: isSelected ? 2 : 1,
                 ),
               ),
@@ -70,11 +79,10 @@ class ExploreScreenList extends StatelessWidget {
                             ? Icons.check_circle
                             : Icons.radio_button_unchecked,
                         color: isSelected
-                            ? const Color(0xFF2EC4B6)
+                            ? AppColors.primary
                             : Colors.grey[400],
                       ),
                     ),
-
                   Padding(
                     padding: const EdgeInsets.all(4),
                     child: DogImage(
@@ -89,7 +97,7 @@ class ExploreScreenList extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         breed.name,
-                        style: GoogleFonts.poppins(
+                        style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
                         ),
@@ -101,7 +109,7 @@ class ExploreScreenList extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 16),
                       child: Icon(
                         Icons.chevron_right,
-                        color: Colors.grey[300],
+                        color: isDark ? Colors.grey[600] : Colors.grey[300],
                       ),
                     ),
                 ],

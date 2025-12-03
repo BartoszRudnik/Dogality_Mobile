@@ -1,9 +1,13 @@
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class BreedComparisonRow extends StatelessWidget {
   const BreedComparisonRow({
-    required this.label, required this.valA, required this.valB, required this.icon, super.key,
+    required this.label,
+    required this.valA,
+    required this.valB,
+    required this.icon,
+    super.key,
   });
 
   final String label;
@@ -13,6 +17,25 @@ class BreedComparisonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final iconColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+    final labelColor = isDark
+        ? AppColors.textDarkSecondary
+        : Colors.grey[600];
+    final scoreColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.textLightPrimary;
+
+    final progressBgColor = isDark
+        ? AppColors.surfaceDark.withValues(alpha: 0.5)
+        : Colors.grey.withValues(alpha: 0.1);
+
+    final inactiveBarColor = isDark ? Colors.grey[700] : Colors.grey[400];
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(
@@ -20,14 +43,13 @@ class BreedComparisonRow extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 16, color: Colors.grey),
+              Icon(icon, size: 16, color: iconColor),
               const SizedBox(width: 8),
               Text(
                 label,
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
+                style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w500,
-                  color: Colors.grey[600],
+                  color: labelColor,
                 ),
               ),
             ],
@@ -40,11 +62,9 @@ class BreedComparisonRow extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   child: LinearProgressIndicator(
                     value: valA / 5,
-                    backgroundColor: Colors.grey[100],
+                    backgroundColor: progressBgColor,
                     valueColor: AlwaysStoppedAnimation(
-                      valA > valB
-                          ? const Color(0xFF2EC4B6)
-                          : Colors.grey[400],
+                      valA > valB ? AppColors.primary : inactiveBarColor,
                     ),
                     minHeight: 8,
                     borderRadius: BorderRadius.circular(4),
@@ -55,11 +75,9 @@ class BreedComparisonRow extends StatelessWidget {
               Expanded(
                 child: LinearProgressIndicator(
                   value: valB / 5,
-                  backgroundColor: Colors.grey[100],
+                  backgroundColor: progressBgColor,
                   valueColor: AlwaysStoppedAnimation(
-                    valB > valA
-                        ? const Color(0xFF2EC4B6)
-                        : Colors.grey[400],
+                    valB > valA ? AppColors.primary : inactiveBarColor,
                   ),
                   minHeight: 8,
                   borderRadius: BorderRadius.circular(4),
@@ -73,16 +91,18 @@ class BreedComparisonRow extends StatelessWidget {
             children: [
               Text(
                 '$valA/5',
-                style: GoogleFonts.poppins(
+                style: theme.textTheme.labelSmall?.copyWith(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
+                  color: scoreColor,
                 ),
               ),
               Text(
                 '$valB/5',
-                style: GoogleFonts.poppins(
+                style: theme.textTheme.labelSmall?.copyWith(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
+                  color: scoreColor,
                 ),
               ),
             ],

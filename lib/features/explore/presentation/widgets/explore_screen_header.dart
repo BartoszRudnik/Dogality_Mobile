@@ -1,11 +1,13 @@
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ExploreScreenHeader extends StatelessWidget {
   const ExploreScreenHeader({
-    required this.isSelectionMode, required this.count, super.key,
+    required this.isSelectionMode,
+    required this.count,
+    super.key,
   });
 
   final bool isSelectionMode;
@@ -13,16 +15,30 @@ class ExploreScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final headerBg = isDark ? AppColors.surfaceDark : Colors.white;
+    final textColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.secondary;
+    final searchFillColor = isDark
+        ? Colors.grey[800]
+        : AppColors.backgroundLight;
+    const cancelColor = AppColors.error;
+    const actionColor = AppColors.primary;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: headerBg,
         boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
+          if (!isDark)
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
         ],
       ),
       child: Column(
@@ -33,36 +49,31 @@ class ExploreScreenHeader extends StatelessWidget {
             children: [
               Text(
                 'Dogopedia',
-                style: GoogleFonts.poppins(
-                  fontSize: 24,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  color: textColor,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF011627),
+                  fontSize: 24,
                 ),
               ),
-
               TextButton.icon(
                 onPressed: () =>
                     context.read<ExploreCubit>().toggleSelectionMode(),
                 icon: Icon(
                   isSelectionMode ? Icons.close : Icons.compare_arrows,
                   size: 20,
-                  color: isSelectionMode
-                      ? Colors.redAccent
-                      : const Color(0xFF2EC4B6),
+                  color: isSelectionMode ? cancelColor : actionColor,
                 ),
                 label: Text(
                   isSelectionMode ? 'Cancel ($count/2)' : 'Compare',
-                  style: GoogleFonts.poppins(
-                    color: isSelectionMode
-                        ? Colors.redAccent
-                        : const Color(0xFF2EC4B6),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: isSelectionMode ? cancelColor : actionColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 style: TextButton.styleFrom(
                   backgroundColor: isSelectionMode
-                      ? Colors.red[50]
-                      : const Color(0xFF2EC4B6).withValues(alpha: 0.1),
+                      ? cancelColor.withValues(alpha: 0.1)
+                      : actionColor.withValues(alpha: 0.1),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -71,16 +82,19 @@ class ExploreScreenHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-
           if (!isSelectionMode)
             TextField(
               onChanged: (value) =>
                   context.read<ExploreCubit>().searchBreeds(value),
+              style: theme.textTheme.bodyMedium,
               decoration: InputDecoration(
                 hintText: 'Search breeds...',
+                hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.grey,
+                ),
                 prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 filled: true,
-                fillColor: const Color(0xFFF8F9FA),
+                fillColor: searchFillColor,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -95,7 +109,7 @@ class ExploreScreenHeader extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 'Select exactly 2 breeds to compare.',
-                style: GoogleFonts.poppins(
+                style: theme.textTheme.bodySmall?.copyWith(
                   color: Colors.grey,
                   fontSize: 12,
                 ),
