@@ -1,5 +1,6 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
@@ -28,6 +29,7 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<MatchingEngine>(MatchingEngine.new)
     ..registerLazySingleton<ReviewService>(ReviewService.new)
     ..registerLazySingleton<AnalyticsService>(AnalyticsService.new)
+    ..registerLazySingleton<PurchaseService>(PurchaseService.new)
     ..registerLazySingleton<BreedsLocalDataSource>(
       BreedsLocalDataSourceImpl.new,
     )
