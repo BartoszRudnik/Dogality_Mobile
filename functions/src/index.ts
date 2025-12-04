@@ -3,8 +3,7 @@ import * as functions from "firebase-functions";
 
 admin.initializeApp();
 
-export const loginWithRevenueCat = functions.https.onCall(async (data, context) => {
-  
+export const loginWithRevenueCat = functions.https.onCall(async (data) => {
   const rcUserId = (data as any).rcUserId;
 
   if (!rcUserId) {
@@ -16,7 +15,7 @@ export const loginWithRevenueCat = functions.https.onCall(async (data, context) 
 
   try {
     const customToken = await admin.auth().createCustomToken(rcUserId);
-    return { token: customToken };
+    return {token: customToken};
   } catch (error) {
     console.error("Error creating custom token:", error);
     throw new functions.https.HttpsError(
