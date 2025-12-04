@@ -1,0 +1,67 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/report/presentation/cubit/report_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class ReportWrapperPage extends StatelessWidget {
+  const ReportWrapperPage({required this.breed, super.key});
+
+  final Breed breed;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => sl<ReportCubit>()
+        ..generateReport(
+          breedName: breed.name,
+          breedId: breed.id,
+        ).ignore(),
+      child: Scaffold(
+        body: BlocBuilder<ReportCubit, ReportState>(
+          builder: (context, state) {
+            if (state is ReportLoading) {
+              return const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircularProgressIndicator(),
+                    SizedBox(height: 16),
+                    Text('AI is analyzing breed data...'),
+                  ],
+                ),
+              );
+            } else if (state is ReportError) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      color: Colors.red,
+                      size: 48,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(state.message),
+                    TextButton(
+                      onPressed: () =>
+                          context.read<ReportCubit>().generateReport(
+                            breedName: breed.name,
+                            breedId: breed.id,
+                          ),
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              );
+            } else if (state is ReportLoaded) {
+              //TODO: Implement Report Scren
+              //return PremiumReportPage(breed: breed, report: state.report);
+            }
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+  }
+}
