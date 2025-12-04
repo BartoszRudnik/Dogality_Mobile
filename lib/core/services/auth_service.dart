@@ -3,8 +3,9 @@ import 'package:dogality/core/services/purchase_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
-  AuthService(this._purchaseService);
-  final PurchaseService _purchaseService;
+  AuthService({required this.purchaseService});
+
+  final PurchaseService purchaseService;
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFunctions _functions = FirebaseFunctions.instance;
 
@@ -14,7 +15,7 @@ class AuthService {
         return;
       }
 
-      final rcUserId = await _purchaseService.getAppUserId();
+      final rcUserId = await purchaseService.getAppUserId();
 
       final result = await _functions
           .httpsCallable('loginWithRevenueCat')
