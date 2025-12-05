@@ -1,8 +1,8 @@
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/breed_details_app_bar.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/breed_details_fab.dart';
+import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/header_section.dart';
-import 'package:dogality/features/breed_details/presentation/widgets/premium_locked_content.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/stats_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/tags_wrap.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
@@ -45,16 +45,7 @@ class BreedDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   TagsWrap(breed: breed),
                   const SizedBox(height: 32),
-                  PremiumLockedContent(
-                    breedName: breed.name,
-                    onUnlockTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Premium flow coming soon!'),
-                        ),
-                      );
-                    },
-                  ),
+                  GenerateReportCard(breed: breed),
                   const SizedBox(height: 32),
                   Text(
                     'Essential Starter Pack',
