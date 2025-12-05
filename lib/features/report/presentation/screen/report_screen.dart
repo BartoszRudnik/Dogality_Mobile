@@ -1,11 +1,16 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/report/domain/entities/breed_report.dart';
+import 'package:dogality/features/report/presentation/widget/report_fun_fact_card.dart';
+import 'package:dogality/features/report/presentation/widget/report_grid_stats.dart';
+import 'package:dogality/features/report/presentation/widget/report_list_item.dart';
+import 'package:dogality/features/report/presentation/widget/report_section_title.dart';
+import 'package:dogality/features/report/presentation/widget/report_summary_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class PremiumReportPage extends StatelessWidget {
-  const PremiumReportPage({
+class ReportScreen extends StatelessWidget {
+  const ReportScreen({
     required this.breed,
     required this.report,
     super.key,
@@ -17,7 +22,6 @@ class PremiumReportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     const goldColor = Color(0xFFFFD700);
 
     return Scaffold(
@@ -67,38 +71,38 @@ class PremiumReportPage extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  PremiumReportSummaryCard(
+                  ReportSummaryCard(
                     report: report,
                   ),
                   const SizedBox(height: 16),
-                  PremiumReportGridStats(
+                  ReportGridStats(
                     report: report,
                     goldColor: goldColor,
                   ),
                   const SizedBox(height: 24),
-                  const PremiumReportSectionTitle(
+                  const ReportSectionTitle(
                     title: 'Training Tips',
                     icon: Icons.school,
                   ),
                   ...report.trainingTips.map(
-                    (tip) => PremiumReportListItem(
+                    (tip) => ReportListItem(
                       text: tip,
                       bulletColor: AppColors.primary,
                     ),
                   ),
                   const SizedBox(height: 24),
-                  const PremiumReportSectionTitle(
+                  const ReportSectionTitle(
                     title: 'Health Risks',
                     icon: Icons.medical_services,
                   ),
                   ...report.healthRisks.map(
-                    (risk) => PremiumReportListItem(
+                    (risk) => ReportListItem(
                       text: risk,
                       bulletColor: Colors.orangeAccent,
                     ),
                   ),
                   const SizedBox(height: 24),
-                  PremiumReportFunFactCard(
+                  ReportFunFactCard(
                     funFact: report.funFact,
                     goldColor: goldColor,
                   ),
