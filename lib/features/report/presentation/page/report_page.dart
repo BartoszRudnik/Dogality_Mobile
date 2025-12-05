@@ -5,8 +5,8 @@ import 'package:dogality/features/report/presentation/screen/report_screen.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ReportWrapperPage extends StatelessWidget {
-  const ReportWrapperPage({required this.breed, super.key});
+class ReportPage extends StatelessWidget {
+  const ReportPage({required this.breed, super.key});
 
   final Breed breed;
 
