@@ -1,23 +1,39 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/report/domain/entities/breed_report.dart';
 import 'package:dogality/features/report/presentation/cubit/report_cubit.dart';
 import 'package:dogality/features/report/presentation/screen/report_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ReportPage extends StatelessWidget {
-  const ReportPage({required this.breed, super.key});
+  const ReportPage({
+    required this.breed,
+    this.initialReport,
+    super.key,
+  });
 
   final Breed breed;
+  final BreedReport? initialReport;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<ReportCubit>()
-        ..generateReport(
-          breedName: breed.name,
-          breedId: breed.id,
-        ).ignore(),
+      create: (_) {
+        final cubit = sl<ReportCubit>();
+
+        if (initialReport != null) {
+          cubit.setLoadedReport(initialReport!);
+        } else {
+          cubit
+              .generateReport(
+                breedName: breed.name,
+                breedId: breed.id,
+              )
+              .ignore();
+        }
+        return cubit;
+      },
       child: Scaffold(
         body: BlocBuilder<ReportCubit, ReportState>(
           builder: (context, state) {
@@ -43,7 +59,11 @@ class ReportPage extends StatelessWidget {
                       size: 48,
                     ),
                     const SizedBox(height: 16),
-                    Text(state.message),
+                    Text(
+                      state.message,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
                     TextButton(
                       onPressed: () =>
                           context.read<ReportCubit>().generateReport(
