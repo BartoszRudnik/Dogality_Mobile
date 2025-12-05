@@ -1,7 +1,11 @@
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
+import 'package:dogality/features/report/presentation/cubit/report_availability_cubit.dart';
+import 'package:dogality/features/report/presentation/page/report_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SavedDogCard extends StatelessWidget {
   const SavedDogCard({
@@ -31,11 +35,7 @@ class SavedDogCard extends StatelessWidget {
     final arrowColor = isDark ? Colors.grey[600] : Colors.grey[300];
 
     final badgeBg = AppColors.primary.withValues(alpha: 0.15);
-    final badgeText = isDark
-        ? AppColors.primary
-        : const Color(
-            0xFF009E91,
-          );
+    final badgeText = isDark ? AppColors.primary : const Color(0xFF009E91);
 
     return GestureDetector(
       onTap: onTap,
@@ -109,6 +109,45 @@ class SavedDogCard extends StatelessWidget {
                 ),
               ),
             ),
+
+            BlocProvider(
+              create: (_) =>
+                  sl<ReportAvailabilityCubit>()
+                    ..checkAvailability(breed.id).ignore(),
+              child:
+                  BlocBuilder<
+                    ReportAvailabilityCubit,
+                    ReportAvailabilityState
+                  >(
+                    builder: (context, state) {
+                      if (state is ReportAvailable) {
+                        return IconButton(
+                          icon: const Icon(
+                            Icons.description,
+                            color: Colors.green,
+                          ),
+                          tooltip: 'View AI Report',
+                          onPressed: () async {
+                            await Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => ReportPage(
+                                  breed: breed,
+                                  initialReport: state.report,
+                                ),
+                                settings: const RouteSettings(
+                                  name: 'PremiumReportPage',
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+            ),
+
+            // Strzałka (Prawa strona)
             Padding(
               padding: const EdgeInsets.only(right: 16),
               child: Icon(Icons.chevron_right, color: arrowColor),

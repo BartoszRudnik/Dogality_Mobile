@@ -27,4 +27,8 @@ class ReportCubit extends Cubit<ReportState> {
       emit(ReportError('Failed to generate report. Please try again.'));
     }
   }
+
+  void setLoadedReport(BreedReport report) {
+    emit(ReportLoaded(report));
+  }
 }

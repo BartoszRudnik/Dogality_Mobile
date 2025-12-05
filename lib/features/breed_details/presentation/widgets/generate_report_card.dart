@@ -59,7 +59,10 @@ class GenerateReportCard extends StatelessWidget {
             onPressed = () async {
               await Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => ReportPage(breed: breed),
+                  builder: (_) => ReportPage(
+                    breed: breed,
+                    initialReport: state.report,
+                  ),
                   settings: const RouteSettings(name: 'PremiumReportPage'),
                 ),
               );
