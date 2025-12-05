@@ -1,4 +1,5 @@
 import 'package:dogality/features/report/domain/entities/breed_report.dart';
+import 'package:dogality/features/report/presentation/widget/report_stat_tile.dart';
 import 'package:flutter/material.dart';
 
 class ReportGridStats extends StatelessWidget {
@@ -19,7 +20,7 @@ class ReportGridStats extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: PremiumReportStatTile(
+          child: ReportStatTile(
             label: 'Monthly Cost',
             value: '\$${report.monthlyCostUsd}',
             icon: Icons.attach_money,
@@ -29,7 +30,7 @@ class ReportGridStats extends StatelessWidget {
         ),
         const SizedBox(width: 16),
         Expanded(
-          child: PremiumReportStatTile(
+          child: ReportStatTile(
             label: 'Best For',
             value: report.bestFor,
             icon: Icons.home,
