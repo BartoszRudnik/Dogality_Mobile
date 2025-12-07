@@ -1,14 +1,16 @@
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/report_service.dart';
 import 'package:dogality/features/report/domain/entities/breed_report.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'report_state.dart';
 
 class ReportCubit extends Cubit<ReportState> {
-  ReportCubit({required this.reportService}) : super(ReportInitial());
+  ReportCubit({required this.reportService, required this.analyticsService})
+    : super(ReportInitial());
 
   final ReportService reportService;
+  final AnalyticsService analyticsService;
 
   Future<void> generateReport({
     required String breedName,
@@ -23,12 +25,9 @@ class ReportCubit extends Cubit<ReportState> {
 
       final report = BreedReport.fromJson(data);
 
-      await FirebaseAnalytics.instance.logEvent(
-        name: 'report_generated',
-        parameters: {
-          'breed_id': breedId,
-          'breed_name': breedName,
-        },
+      await analyticsService.logReportGenerated(
+        breedId: breedId,
+        breedName: breedName,
       );
 
       emit(ReportLoaded(report));

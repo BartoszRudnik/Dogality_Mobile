@@ -68,7 +68,12 @@ Future<void> initInjectionContainer() async {
       () => ExploreCubit(repository: sl(), analyticsService: sl()),
     )
     ..registerFactory<HistoryCubit>(() => HistoryCubit(repository: sl()))
-    ..registerFactory<ReportCubit>(() => ReportCubit(reportService: sl()))
+    ..registerFactory<ReportCubit>(
+      () => ReportCubit(
+        reportService: sl(),
+        analyticsService: sl(),
+      ),
+    )
     ..registerFactory<ReportAvailabilityCubit>(
       () => ReportAvailabilityCubit(reportService: sl()),
     )
