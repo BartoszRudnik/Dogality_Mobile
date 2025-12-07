@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/report/presentation/cubit/report_availability_cubit.dart';
@@ -57,6 +58,12 @@ class GenerateReportCard extends StatelessWidget {
             };
           } else {
             onPressed = () async {
+              sl<AnalyticsService>()
+                  .logClickGenerateReport(
+                    breedId: breed.id,
+                  )
+                  .ignore();
+
               final isPremium = await sl<PurchaseService>().isPremium;
 
               if (!isPremium && context.mounted) {
