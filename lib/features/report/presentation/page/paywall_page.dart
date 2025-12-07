@@ -1,6 +1,7 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/report/presentation/widget/benefit_row.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -39,13 +40,10 @@ class PaywallPage extends HookWidget {
         final customerInfo = purchaseResult.customerInfo;
 
         if (customerInfo.entitlements.all['premium']?.isActive ?? false) {
-          await FirebaseAnalytics.instance.logEvent(
-            name: 'purchase_success',
-            parameters: {
-              'product_id': monthlyPackage.value!.storeProduct.identifier,
-              'price': monthlyPackage.value!.storeProduct.price,
-              'currency': monthlyPackage.value!.storeProduct.currencyCode,
-            },
+          await sl<AnalyticsService>().logPurchaseSuccess(
+            productId: monthlyPackage.value!.storeProduct.identifier,
+            price: monthlyPackage.value!.storeProduct.price,
+            currency: monthlyPackage.value!.storeProduct.currencyCode,
           );
 
           Navigator.of(context).pop(true);
@@ -79,13 +77,8 @@ class PaywallPage extends HookWidget {
     useEffect(() {
       fetchOfferings().ignore();
 
-      FirebaseAnalytics.instance
-          .logEvent(
-            name: 'view_paywall',
-            parameters: {
-              'source': 'breed_details',
-            },
-          )
+      sl<AnalyticsService>()
+          .logViewPaywall(source: 'breed_details')
           .ignore();
 
       return null;
