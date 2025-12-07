@@ -1,6 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart';
+import 'package:dogality/features/onboarding/presentation/helpers/onboarding_item.dart';
 import 'package:dogality/features/onboarding/presentation/widget/onboarding_page_content.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';

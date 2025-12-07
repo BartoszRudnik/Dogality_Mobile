@@ -1,3 +1,4 @@
+import 'package:dogality/features/onboarding/presentation/helpers/onboarding_item.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
