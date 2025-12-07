@@ -1,6 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/report/presentation/cubit/report_availability_cubit.dart';
+import 'package:dogality/features/report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/report/presentation/page/report_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -32,22 +34,7 @@ class GenerateReportCard extends StatelessWidget {
           var buttonIcon = Icons.auto_awesome;
           var buttonColor = AppColors.primary;
 
-          VoidCallback onPressed = () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => ReportPage(breed: breed),
-                settings: const RouteSettings(name: 'PremiumReportPage'),
-              ),
-            );
-
-            if (context.mounted) {
-              await context
-                  .read<ReportAvailabilityCubit>()
-                  .checkAvailability(
-                    breed.id,
-                  );
-            }
-          };
+          VoidCallback? onPressed;
 
           if (state is ReportAvailable) {
             title = 'Report Ready';
@@ -56,6 +43,7 @@ class GenerateReportCard extends StatelessWidget {
             buttonText = 'View Full Report';
             buttonIcon = Icons.description;
             buttonColor = Colors.green;
+
             onPressed = () async {
               await Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -66,6 +54,41 @@ class GenerateReportCard extends StatelessWidget {
                   settings: const RouteSettings(name: 'PremiumReportPage'),
                 ),
               );
+            };
+          } else {
+            onPressed = () async {
+              final isPremium = await sl<PurchaseService>().isPremium;
+
+              if (!isPremium && context.mounted) {
+                final success = await Navigator.of(context).push<bool>(
+                  MaterialPageRoute(
+                    builder: (_) => const PaywallPage(),
+                    fullscreenDialog: true,
+                  ),
+                );
+
+                if (success != true) return;
+              }
+
+              if (context.mounted) {
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ReportPage(breed: breed),
+                    settings: const RouteSettings(
+                      name: 'PremiumReportPage',
+                    ),
+                  ),
+                );
+
+                if (context.mounted) {
+                  context
+                      .read<ReportAvailabilityCubit>()
+                      .checkAvailability(
+                        breed.id,
+                      )
+                      .ignore();
+                }
+              }
             };
           }
 
