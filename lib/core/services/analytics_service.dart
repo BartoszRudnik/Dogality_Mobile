@@ -51,4 +51,46 @@ class AnalyticsService {
       parameters: {'question_id': questionId, 'answer': answer},
     );
   }
+
+  Future<void> logViewPaywall({String source = 'unknown'}) async {
+    await _analytics.logEvent(
+      name: 'view_paywall',
+      parameters: {'source': source},
+    );
+  }
+
+  Future<void> logPurchaseSuccess({
+    required String productId,
+    required double price,
+    required String currency,
+  }) async {
+    await _analytics.logEvent(
+      name: 'purchase_success',
+      parameters: {
+        'product_id': productId,
+        'price': price,
+        'currency': currency,
+      },
+    );
+  }
+
+  Future<void> logReportGenerated({
+    required String breedId,
+    required String breedName,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_generated',
+      parameters: {
+        'breed_id': breedId,
+        'breed_name': breedName,
+      },
+    );
+  }
+
+  Future<void> logClickGenerateReport({required String breedId}) async {
+    await _analytics.logEvent(
+      name: 'click_generate_report',
+      parameters: {'breed_id': breedId},
+    );
+  }
 }
