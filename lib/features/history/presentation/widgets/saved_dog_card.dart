@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 import 'package:dogality/features/report/presentation/cubit/report_availability_cubit.dart';
 import 'package:dogality/features/report/presentation/page/report_page.dart';
@@ -32,7 +33,6 @@ class SavedDogCard extends StatelessWidget {
     final dateColor = isDark
         ? AppColors.textDarkSecondary
         : Colors.grey[500];
-    final arrowColor = isDark ? Colors.grey[600] : Colors.grey[300];
 
     final badgeBg = AppColors.primary.withValues(alpha: 0.15);
     final badgeText = isDark ? AppColors.primary : const Color(0xFF009E91);
@@ -109,48 +109,61 @@ class SavedDogCard extends StatelessWidget {
                 ),
               ),
             ),
-
-            BlocProvider(
-              create: (_) =>
-                  sl<ReportAvailabilityCubit>()
-                    ..checkAvailability(breed.id).ignore(),
-              child:
-                  BlocBuilder<
-                    ReportAvailabilityCubit,
-                    ReportAvailabilityState
-                  >(
-                    builder: (context, state) {
-                      if (state is ReportAvailable) {
-                        return IconButton(
-                          icon: const Icon(
-                            Icons.description,
-                            color: Colors.green,
-                          ),
-                          tooltip: 'View AI Report',
-                          onPressed: () async {
-                            await Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => ReportPage(
-                                  breed: breed,
-                                  initialReport: state.report,
-                                ),
-                                settings: const RouteSettings(
-                                  name: 'PremiumReportPage',
-                                ),
-                              ),
-                            );
-                          },
-                        );
-                      }
-                      return const SizedBox.shrink();
-                    },
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: Icon(
+                    Icons.share,
+                    color: isDark ? Colors.grey[400] : Colors.grey[500],
+                    size: 20,
                   ),
-            ),
-
-            // Strzałka (Prawa strona)
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Icon(Icons.chevron_right, color: arrowColor),
+                  tooltip: 'Share Result',
+                  onPressed: () async {
+                    await sl<ShareService>().shareBreedResult(
+                      context: context,
+                      breed: result.topMatchBreed,
+                      matchPercentage: result.matchPercentage,
+                    );
+                  },
+                ),
+                BlocProvider(
+                  create: (_) =>
+                      sl<ReportAvailabilityCubit>()
+                        ..checkAvailability(breed.id).ignore(),
+                  child:
+                      BlocBuilder<
+                        ReportAvailabilityCubit,
+                        ReportAvailabilityState
+                      >(
+                        builder: (context, state) {
+                          if (state is ReportAvailable) {
+                            return IconButton(
+                              icon: const Icon(
+                                Icons.description,
+                                color: Colors.green,
+                              ),
+                              tooltip: 'View AI Report',
+                              onPressed: () async {
+                                await Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => ReportPage(
+                                      breed: breed,
+                                      initialReport: state.report,
+                                    ),
+                                    settings: const RouteSettings(
+                                      name: 'PremiumReportPage',
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
+                ),
+              ],
             ),
           ],
         ),
