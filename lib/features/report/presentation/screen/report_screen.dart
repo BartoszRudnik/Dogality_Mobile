@@ -4,6 +4,7 @@ import 'package:dogality/features/report/domain/entities/breed_report.dart';
 import 'package:dogality/features/report/presentation/widget/report_fun_fact_card.dart';
 import 'package:dogality/features/report/presentation/widget/report_grid_stats.dart';
 import 'package:dogality/features/report/presentation/widget/report_list_item.dart';
+import 'package:dogality/features/report/presentation/widget/report_names_card.dart';
 import 'package:dogality/features/report/presentation/widget/report_section_title.dart';
 import 'package:dogality/features/report/presentation/widget/report_summary_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -80,6 +81,10 @@ class ReportScreen extends StatelessWidget {
                     goldColor: goldColor,
                   ),
                   const SizedBox(height: 24),
+                  if (report.suggestedNames.isNotEmpty) ...[
+                    ReportNamesCard(report: report),
+                    const SizedBox(height: 24),
+                  ],
                   const ReportSectionTitle(
                     title: 'Training Tips',
                     icon: Icons.school,
