@@ -6,6 +6,7 @@ class BreedReport {
     required this.monthlyCostUsd,
     required this.bestFor,
     required this.funFact,
+    required this.suggestedNames,
   });
 
   factory BreedReport.fromJson(Map<String, dynamic> json) {
@@ -24,6 +25,11 @@ class BreedReport {
       monthlyCostUsd: json['monthly_cost_estimate_usd'] as int? ?? 0,
       bestFor: json['best_for'] as String? ?? '',
       funFact: json['fun_fact'] as String? ?? '',
+      suggestedNames:
+          (json['suggested_names'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
     );
   }
 
@@ -33,4 +39,5 @@ class BreedReport {
   final int monthlyCostUsd;
   final String bestFor;
   final String funFact;
+  final List<String> suggestedNames;
 }
