@@ -34,7 +34,6 @@ class HistoryScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            // Kolor ikony z motywu
             color: theme.appBarTheme.iconTheme?.color,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
