@@ -24,7 +24,10 @@ class BreedDetailsScreen extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          BreedDetailsAppBar(breed: breed),
+          BreedDetailsAppBar(
+            breed: breed,
+            matchPercentage: matchPercentage,
+          ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(24),

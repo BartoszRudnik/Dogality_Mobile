@@ -1,12 +1,19 @@
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class BreedDetailsAppBar extends StatelessWidget {
-  const BreedDetailsAppBar({required this.breed, super.key});
+  const BreedDetailsAppBar({
+    required this.breed,
+    required this.matchPercentage,
+    super.key,
+  });
 
   final Breed breed;
+  final int matchPercentage;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +36,28 @@ class BreedDetailsAppBar extends StatelessWidget {
         ),
         onPressed: () => Navigator.of(context).pop(),
       ),
+      actions: [
+        IconButton(
+          icon: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(
+                alpha: 0.3,
+              ),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.share, color: Colors.white, size: 20),
+          ),
+          tooltip: 'Share Result',
+          onPressed: () async {
+            await sl<ShareService>().shareBreedResult(
+              context: context,
+              breed: breed,
+              matchPercentage: matchPercentage,
+            );
+          },
+        ),
+      ],
       flexibleSpace: FlexibleSpaceBar(
         centerTitle: true,
         title: Text(
