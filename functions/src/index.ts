@@ -77,7 +77,7 @@ export const generateBreedReport = onCall(
           },
           {
             role: "user",
-            content: `Generate a detailed report for the dog breed: ${breedName}.
+            content: `Generate a detailed report for the dog breed: ${breedName}. Ensure "suggested_names" contains exactly 5 creative names that fit the breed's personality or origin.
             JSON Structure:
             {
               "summary": "2 sentences intro",
@@ -85,7 +85,8 @@ export const generateBreedReport = onCall(
               "health_risks": ["risk1", "risk2"],
               "monthly_cost_estimate_usd": 100,
               "best_for": "Families with kids",
-              "fun_fact": "Did you know..."
+              "fun_fact": "Did you know...",
+              "suggested_names": ["Name1", "Name2", "Name3", "Name4", "Name5"]
             }
             Return ONLY raw JSON, no markdown.`
           },
