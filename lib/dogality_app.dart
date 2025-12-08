@@ -1,5 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
-import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:dogality/core/services/storage_service.dart';
+import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart';
+import 'package:dogality/features/onboarding/presentation/page/onboarding_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_theme.dart';
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -23,6 +25,8 @@ class DogalityAppContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final seenOnboarding = sl<StorageService>().isOnboardingSeen;
+
     return BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (context, themeModeState) {
         return GestureDetector(
@@ -40,7 +44,9 @@ class DogalityAppContent extends StatelessWidget {
             themeMode: themeModeState,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
-            home: const HomePage(),
+            home: seenOnboarding
+                ? const MainWrapperPage()
+                : const OnboardingPage(),
           ),
         );
       },
