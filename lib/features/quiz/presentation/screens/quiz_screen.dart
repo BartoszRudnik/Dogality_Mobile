@@ -1,5 +1,6 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
+import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:dogality/features/results/presentation/page/results_page.dart';
@@ -23,7 +24,7 @@ class QuizScreen extends HookWidget {
         child: BlocConsumer<QuizCubit, QuizState>(
           listener: (context, state) async {
             if (state.isCompleted) {
-              await Navigator.of(context).push(
+              await Navigator.of(context).pushReplacement(
                 MaterialPageRoute<void>(
                   builder: (context) =>
                       ResultsPage(userAnswers: state.userAnswers),
@@ -33,6 +34,10 @@ class QuizScreen extends HookWidget {
             }
           },
           builder: (context, state) {
+            if (state.status == QuizStatus.analyzing) {
+              return const ScanningRadarPage();
+            }
+
             return Column(
               children: [
                 QuizHeader(
