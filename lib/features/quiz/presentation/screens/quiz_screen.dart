@@ -71,9 +71,11 @@ class QuizScreen extends HookWidget {
                                     )
                                     .toList(),
                             onAnswerSelected: (value) async {
-                              HapticFeedback.lightImpact().ignore();
+                              final quizCubit = context.read<QuizCubit>();
 
-                              await context.read<QuizCubit>().selectAnswer(
+                              await HapticFeedback.lightImpact();
+
+                              await quizCubit.selectAnswer(
                                 questionId: question['id'] as String,
                                 answer: value,
                               );

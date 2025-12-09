@@ -7,6 +7,7 @@ import 'package:dogality/features/report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/report/presentation/page/report_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GenerateReportCard extends StatelessWidget {
@@ -67,7 +68,11 @@ class GenerateReportCard extends StatelessWidget {
               final isPremium = await sl<PurchaseService>().isPremium;
 
               if (!isPremium && context.mounted) {
-                final success = await Navigator.of(context).push<bool>(
+                final navigator = Navigator.of(context);
+
+                await HapticFeedback.mediumImpact();
+
+                final success = await navigator.push<bool>(
                   MaterialPageRoute(
                     builder: (_) => const PaywallPage(),
                     fullscreenDialog: true,
