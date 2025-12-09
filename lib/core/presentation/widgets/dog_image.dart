@@ -11,6 +11,7 @@ class DogImage extends StatelessWidget {
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
+    this.useHero = true,
   });
 
   final String imageUrl;
@@ -18,6 +19,7 @@ class DogImage extends StatelessWidget {
   final double? height;
   final BoxFit fit;
   final BorderRadius? borderRadius;
+  final bool useHero;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class DogImage extends StatelessWidget {
         ? AppColors.textDarkSecondary
         : AppColors.textLightSecondary;
 
-    final imageWidget = CachedNetworkImage(
+    Widget imageWidget = CachedNetworkImage(
       imageUrl: imageUrl,
       width: width,
       height: height,
@@ -70,8 +72,23 @@ class DogImage extends StatelessWidget {
     );
 
     if (borderRadius != null) {
-      return ClipRRect(borderRadius: borderRadius!, child: imageWidget);
+      imageWidget = ClipRRect(
+        borderRadius: borderRadius!,
+        child: imageWidget,
+      );
     }
+
+    if (useHero) {
+      return Hero(
+        tag: imageUrl,
+        transitionOnUserGestures: true,
+        child: Material(
+          color: Colors.transparent,
+          child: imageWidget,
+        ),
+      );
+    }
+
     return imageWidget;
   }
 }
