@@ -6,11 +6,13 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class ScanningRadarPage extends HookWidget {
-  const ScanningRadarPage({super.key});
+  const ScanningRadarPage({super.key, this.messages});
+
+  final List<String>? messages;
 
   @override
   Widget build(BuildContext context) {
-    final statusTexts = [
+    final defaultMessages = [
       'Analyzing lifestyle parameters...',
       'Comparing breed characteristics...',
       'Checking energy levels...',
@@ -18,6 +20,7 @@ class ScanningRadarPage extends HookWidget {
       'Finding your SoulMutt...',
     ];
 
+    final statusTexts = messages ?? defaultMessages;
     final textIndex = useState(0);
 
     useInterval(const Duration(milliseconds: 1500), () {

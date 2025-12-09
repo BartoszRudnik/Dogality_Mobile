@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:dogality/features/report/domain/entities/breed_report.dart';
 import 'package:dogality/features/report/presentation/cubit/report_cubit.dart';
 import 'package:dogality/features/report/presentation/screen/report_screen.dart';
@@ -38,15 +39,15 @@ class ReportPage extends StatelessWidget {
         body: BlocBuilder<ReportCubit, ReportState>(
           builder: (context, state) {
             if (state is ReportLoading) {
-              return const Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 16),
-                    Text('AI is analyzing breed data...'),
-                  ],
-                ),
+              return const ScanningRadarPage(
+                messages: [
+                  'Connecting to AI Intelligence...',
+                  'Analyzing breed health databases...',
+                  'Compiling training strategies...',
+                  'Estimating monthly costs...',
+                  'Generating personalized insights...',
+                  'Finalizing your Premium Report...',
+                ],
               );
             } else if (state is ReportError) {
               return Center(
