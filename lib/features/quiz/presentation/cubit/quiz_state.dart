@@ -1,11 +1,12 @@
 part of 'quiz_cubit.dart';
 
-class QuizState extends Equatable {
+enum QuizStatus { initial, inProgress, analyzing, completed }
 
+class QuizState extends Equatable {
   const QuizState({
     this.currentIndex = 0,
     this.userAnswers = const {},
-    this.isCompleted = false,
+    this.status = QuizStatus.initial,
   });
 
   factory QuizState.fromMap(Map<String, dynamic> map) {
@@ -15,33 +16,37 @@ class QuizState extends Equatable {
           (map['userAnswers'] as Map<String, dynamic>?)
               ?.cast<String, Object>() ??
           {},
-      isCompleted: map['isCompleted'] as bool? ?? false,
+      status: QuizStatus.values[map['statusIndex'] as int? ?? 0],
     );
   }
+
   final int currentIndex;
   final Map<String, Object> userAnswers;
-  final bool isCompleted;
+  final QuizStatus status;
+
+  bool get isCompleted => status == QuizStatus.completed;
+  bool get isAnalyzing => status == QuizStatus.analyzing;
 
   QuizState copyWith({
     int? currentIndex,
     Map<String, Object>? userAnswers,
-    bool? isCompleted,
+    QuizStatus? status,
   }) {
     return QuizState(
       currentIndex: currentIndex ?? this.currentIndex,
       userAnswers: userAnswers ?? this.userAnswers,
-      isCompleted: isCompleted ?? this.isCompleted,
+      status: status ?? this.status,
     );
   }
 
   @override
-  List<Object> get props => [currentIndex, userAnswers, isCompleted];
+  List<Object> get props => [currentIndex, userAnswers, status];
 
   Map<String, dynamic> toMap() {
     return {
       'currentIndex': currentIndex,
       'userAnswers': userAnswers,
-      'isCompleted': isCompleted,
+      'statusIndex': status.index,
     };
   }
 }

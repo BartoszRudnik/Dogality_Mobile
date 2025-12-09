@@ -7,6 +7,7 @@ part 'quiz_state.dart';
 class QuizCubit extends HydratedCubit<QuizState> {
   QuizCubit({required this.totalQuestions, required this.analyticsService})
     : super(const QuizState());
+
   final int totalQuestions;
   final AnalyticsService analyticsService;
 
@@ -29,12 +30,22 @@ class QuizCubit extends HydratedCubit<QuizState> {
     final isLastQuestion = state.currentIndex >= totalQuestions - 1;
 
     if (isLastQuestion) {
-      emit(state.copyWith(userAnswers: updatedAnswers, isCompleted: true));
+      emit(
+        state.copyWith(
+          userAnswers: updatedAnswers,
+          status: QuizStatus.analyzing,
+        ),
+      );
+
+      await Future<void>.delayed(const Duration(seconds: 3));
+
+      emit(state.copyWith(status: QuizStatus.completed));
     } else {
       emit(
         state.copyWith(
           userAnswers: updatedAnswers,
           currentIndex: state.currentIndex + 1,
+          status: QuizStatus.inProgress,
         ),
       );
     }
@@ -45,7 +56,7 @@ class QuizCubit extends HydratedCubit<QuizState> {
       emit(
         state.copyWith(
           currentIndex: state.currentIndex - 1,
-          isCompleted: false,
+          status: QuizStatus.inProgress,
         ),
       );
     }
