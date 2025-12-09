@@ -65,6 +65,7 @@ class BreedDetailsScreen extends HookWidget {
           BreedDetailsAppBar(
             breed: breed,
             matchPercentage: matchPercentage,
+            dominantColor: dominantColor,
           ),
           SliverToBoxAdapter(
             child: Padding(
