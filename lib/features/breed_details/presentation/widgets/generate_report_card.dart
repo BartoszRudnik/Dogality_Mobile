@@ -159,7 +159,9 @@ class GenerateReportCard extends StatelessWidget {
                             title,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: AppColors.secondary,
+                              color: isDark
+                                  ? AppColors.textDarkPrimary
+                                  : AppColors.secondary,
                             ),
                           ),
                           if (state is ReportAvailable)
