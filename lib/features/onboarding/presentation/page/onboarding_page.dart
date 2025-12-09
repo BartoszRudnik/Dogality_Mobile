@@ -82,7 +82,7 @@ class OnboardingPage extends HookWidget {
             left: 0,
             right: 0,
             child: Container(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.bottomCenter,
@@ -118,7 +118,7 @@ class OnboardingPage extends HookWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
@@ -143,28 +143,22 @@ class OnboardingPage extends HookWidget {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: finishOnboarding,
+                      child: Text(
+                        'Skip',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.grey,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
           ),
-          if (currentPage.value < items.length - 1)
-            Positioned(
-              top: 50,
-              right: 24,
-              child: SafeArea(
-                child: TextButton(
-                  onPressed: finishOnboarding,
-                  child: Text(
-                    'Skip',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-            ),
         ],
       ),
     );
