@@ -9,11 +9,13 @@ class BreedDetailsAppBar extends StatelessWidget {
   const BreedDetailsAppBar({
     required this.breed,
     required this.matchPercentage,
+    this.dominantColor,
     super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
+  final Color? dominantColor;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +87,8 @@ class BreedDetailsAppBar extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: [
                     Colors.transparent,
-                    Colors.black.withValues(alpha: 0.7),
+
+                    dominantColor?.withValues(alpha: 0.9) ?? Colors.black87,
                   ],
                   stops: const [0.6, 1.0],
                 ),
