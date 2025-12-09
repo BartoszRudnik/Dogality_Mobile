@@ -85,8 +85,6 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
               label: 'My Dogality',
             ),
           ],
-          labelBehavior:
-              NavigationDestinationLabelBehavior.onlyShowSelected,
         ),
       ),
     );

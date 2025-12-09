@@ -8,10 +8,11 @@ class BreedDetailsFAB extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return BlocBuilder<BreedDetailsCubit, BreedDetailsState>(
       builder: (context, state) {
         final isFav = state is BreedDetailsLoaded && state.isFavorite;
-        final theme = Theme.of(context);
 
         return FloatingActionButton.extended(
           onPressed: () async {
