@@ -1,8 +1,6 @@
-import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -87,8 +85,6 @@ class HomePage extends StatelessWidget {
                     height: 60,
                     child: ElevatedButton(
                       onPressed: () async {
-                        context.read<QuizCubit>().resetQuiz();
-
                         await Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => const QuizPage(),
