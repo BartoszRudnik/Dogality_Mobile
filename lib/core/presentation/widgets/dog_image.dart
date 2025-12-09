@@ -23,6 +23,8 @@ class DogImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(imageUrl);
+
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final placeholderBgColor = isDark
@@ -45,28 +47,29 @@ class DogImage extends StatelessWidget {
           child: CupertinoActivityIndicator(),
         ),
       ),
-      errorWidget: (context, url, error) => Container(
-        width: width,
-        height: height,
-        color: placeholderBgColor,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.pets,
-              color: iconColor.withValues(alpha: 0.5),
-              size: (width ?? 50) * 0.4,
-            ),
-            if ((width ?? 100) > 80) ...[
-              const SizedBox(height: 4),
-              Text(
-                'No Image',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: iconColor,
-                ),
+      errorWidget: (context, url, error) => Center(
+        child: Container(
+          width: width,
+          height: height,
+          color: placeholderBgColor,
+          child: Column(
+            spacing: 8,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.pets,
+                size: 40,
+                color: Colors.red,
               ),
+              if ((width ?? 100) > 80)
+                Text(
+                  'No Image',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: iconColor,
+                  ),
+                ),
             ],
-          ],
+          ),
         ),
       ),
     );
