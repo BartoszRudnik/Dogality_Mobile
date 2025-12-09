@@ -8,8 +8,10 @@ import 'package:dogality/features/breed_details/presentation/widgets/tags_wrap.d
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:palette_generator/palette_generator.dart';
 
-class BreedDetailsScreen extends StatelessWidget {
+class BreedDetailsScreen extends HookWidget {
   const BreedDetailsScreen({
     required this.breed,
     required this.matchPercentage,
@@ -21,7 +23,43 @@ class BreedDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final paletteFuture = useMemoized(() async {
+      return PaletteGenerator.fromImageProvider(
+        NetworkImage(breed.imageUrlEndpoint),
+        maximumColorCount: 20,
+      );
+    }, [breed.imageUrlEndpoint]);
+
+    final paletteSnapshot = useFuture(paletteFuture);
+
+    Color? dominantColor;
+    if (paletteSnapshot.hasData) {
+      dominantColor =
+          paletteSnapshot.data?.dominantColor?.color ??
+          paletteSnapshot.data?.vibrantColor?.color ??
+          paletteSnapshot.data?.mutedColor?.color;
+    }
+
+    var backgroundColor = theme.scaffoldBackgroundColor;
+    if (dominantColor != null) {
+      if (isDark) {
+        backgroundColor = Color.alphaBlend(
+          dominantColor.withValues(alpha: 0.15),
+          const Color(0xFF121212),
+        );
+      } else {
+        backgroundColor = Color.alphaBlend(
+          dominantColor.withValues(alpha: 0.1),
+          Colors.white,
+        );
+      }
+    }
+
     return Scaffold(
+      backgroundColor: backgroundColor,
       body: CustomScrollView(
         slivers: [
           BreedDetailsAppBar(
