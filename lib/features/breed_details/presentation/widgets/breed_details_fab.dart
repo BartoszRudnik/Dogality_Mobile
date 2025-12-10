@@ -17,29 +17,28 @@ class BreedDetailsFAB extends StatelessWidget {
         return FloatingActionButton.extended(
           onPressed: () async {
             final cubit = context.read<BreedDetailsCubit>();
+            final scaffoldMessenger = ScaffoldMessenger.of(context);
             final wasFavorite = isFav;
 
             await cubit.toggleFavorite();
 
-            if (context.mounted) {
-              ScaffoldMessenger.of(context)
-                ..clearSnackBars()
-                ..showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      wasFavorite
-                          ? 'Removed from favorites'
-                          : 'Saved to favorites!',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.white,
-                      ),
+            scaffoldMessenger
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(
+                    wasFavorite
+                        ? 'Removed from favorites'
+                        : 'Saved to favorites!',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.white,
                     ),
-                    duration: const Duration(seconds: 1),
-                    behavior: SnackBarBehavior.floating,
-                    backgroundColor: AppColors.secondary,
                   ),
-                );
-            }
+                  duration: const Duration(seconds: 1),
+                  behavior: SnackBarBehavior.floating,
+                  backgroundColor: AppColors.secondary,
+                ),
+              );
           },
           backgroundColor: isFav ? AppColors.error : AppColors.secondary,
           foregroundColor: Colors.white,
