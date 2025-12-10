@@ -34,7 +34,6 @@ class BreedDetailsFAB extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
-                  duration: const Duration(seconds: 1),
                   behavior: SnackBarBehavior.floating,
                   backgroundColor: AppColors.secondary,
                 ),

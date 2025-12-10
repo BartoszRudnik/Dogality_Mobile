@@ -71,6 +71,8 @@ class PaywallPage extends HookWidget {
           scaffoldMessenger.showSnackBar(
             const SnackBar(
               content: Text('No active subscription found to restore.'),
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: AppColors.secondary,
             ),
           );
         }

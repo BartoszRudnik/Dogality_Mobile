@@ -7,11 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BreedDetailsPage extends StatelessWidget {
   const BreedDetailsPage({
-    required this.breed, required this.matchPercentage, super.key,
+    required this.breed,
+    required this.matchPercentage,
+    this.heroTag,
+    super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +23,7 @@ class BreedDetailsPage extends StatelessWidget {
       create: (context) =>
           sl<BreedDetailsCubit>(param1: breed, param2: matchPercentage),
       child: BreedDetailsScreen(
+        heroTag: heroTag,
         breed: breed,
         matchPercentage: matchPercentage,
       ),

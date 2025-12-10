@@ -12,6 +12,7 @@ class DogImage extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.borderRadius,
     this.useHero = true,
+    this.heroTag,
   });
 
   final String imageUrl;
@@ -20,6 +21,7 @@ class DogImage extends StatelessWidget {
   final BoxFit fit;
   final BorderRadius? borderRadius;
   final bool useHero;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +84,7 @@ class DogImage extends StatelessWidget {
 
     if (useHero) {
       return Hero(
-        tag: imageUrl,
+        tag: heroTag == null ? imageUrl : '$heroTag$imageUrl',
         transitionOnUserGestures: true,
         child: Material(
           color: Colors.transparent,

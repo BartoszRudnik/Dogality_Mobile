@@ -24,14 +24,16 @@ class HistoryCubit extends Cubit<HistoryState> {
     });
   }
 
-  Future<void> clearAll() async {
-    try {
-      await repository.clearAll();
+  Future<void> add(QuizResult result) async {
+    await repository.saveResult(result);
+  }
 
-      emit(HistoryEmpty());
-    } on Exception catch (_) {
-      emit(HistoryEmpty());
-    }
+  Future<void> clearById(int id) async {
+    await repository.deleteResult(id);
+  }
+
+  Future<void> clearAll() async {
+    await repository.clearAll();
   }
 
   @override

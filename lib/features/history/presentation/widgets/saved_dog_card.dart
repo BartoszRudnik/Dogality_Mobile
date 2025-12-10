@@ -13,12 +13,14 @@ class SavedDogCard extends StatelessWidget {
     required this.result,
     required this.onTap,
     required this.onDelete,
+    this.heroTag,
     super.key,
   });
 
   final QuizResult result;
   final VoidCallback onTap;
   final VoidCallback onDelete;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +58,7 @@ class SavedDogCard extends StatelessWidget {
         child: Row(
           children: [
             DogImage(
+              heroTag: heroTag,
               borderRadius: const BorderRadius.horizontal(
                 left: Radius.circular(16),
               ),
