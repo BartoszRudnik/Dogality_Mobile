@@ -24,6 +24,16 @@ class HistoryCubit extends Cubit<HistoryState> {
     });
   }
 
+  Future<void> clearAll() async {
+    try {
+      await repository.clearAll();
+
+      emit(HistoryEmpty());
+    } on Exception catch (_) {
+      emit(HistoryEmpty());
+    }
+  }
+
   @override
   Future<void> close() async {
     await _subscription?.cancel();
