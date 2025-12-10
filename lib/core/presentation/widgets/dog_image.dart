@@ -33,6 +33,7 @@ class DogImage extends StatelessWidget {
         : AppColors.textLightSecondary;
 
     Widget imageWidget = CachedNetworkImage(
+      cacheKey: imageUrl,
       imageUrl: imageUrl,
       width: width,
       height: height,
