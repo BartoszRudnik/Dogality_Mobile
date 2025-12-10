@@ -5,12 +5,12 @@ import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dar
 import 'package:drift/drift.dart';
 
 class HistoryRepositoryImpl implements HistoryRepository {
-
   HistoryRepositoryImpl({
     required AppDatabase db,
     required BreedsRepository breedsRepository,
   }) : _db = db,
        _breedsRepository = breedsRepository;
+
   final AppDatabase _db;
   final BreedsRepository _breedsRepository;
 

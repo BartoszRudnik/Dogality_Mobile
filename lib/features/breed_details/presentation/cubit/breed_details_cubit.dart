@@ -28,12 +28,22 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
     final history = await historyRepository.watchHistory().first;
 
     try {
-      final existingEntry = history.firstWhere(
-        (e) => e.topMatchBreed.id == breed.id,
-      );
-      emit(
-        BreedDetailsLoaded(isFavorite: true, favoriteId: existingEntry.id),
-      );
+      if (history.isEmpty) {
+        emit(
+          BreedDetailsLoaded(isFavorite: false),
+        );
+      } else {
+        final existingEntry = history.firstWhere(
+          (e) => e.topMatchBreed.id == breed.id,
+        );
+
+        emit(
+          BreedDetailsLoaded(
+            isFavorite: true,
+            favoriteId: existingEntry.id,
+          ),
+        );
+      }
     } on Exception catch (_) {
       emit(BreedDetailsLoaded(isFavorite: false));
     }
@@ -41,6 +51,7 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
 
   Future<void> toggleFavorite() async {
     final currentState = state;
+
     if (currentState is! BreedDetailsLoaded) return;
 
     if (currentState.isFavorite) {
@@ -63,7 +74,6 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
       );
 
       await analyticsService.logBreedSaved(breedName: breed.apiBreedKey);
-
       await reviewService.logPositiveAction();
 
       emit(BreedDetailsLoaded(isFavorite: true, favoriteId: newId));
