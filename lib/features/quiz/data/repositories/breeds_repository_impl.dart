@@ -3,7 +3,10 @@ import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 
 class BreedsRepositoryImpl implements BreedsRepository {
-  BreedsRepositoryImpl({required this.dataSource});
+  BreedsRepositoryImpl({
+    required this.dataSource,
+  });
+
   final BreedsLocalDataSource dataSource;
 
   List<Breed>? _memoryCache;
