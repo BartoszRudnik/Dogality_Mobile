@@ -47,6 +47,7 @@ class QuizScreen extends HookWidget {
                 ),
                 Expanded(
                   child: CardSwiper(
+                    isDisabled: true,
                     controller: swiperController,
                     cardsCount: quizQuestions.length,
                     numberOfCardsDisplayed: 3,
