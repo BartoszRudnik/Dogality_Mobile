@@ -33,6 +33,8 @@ class PaywallPage extends HookWidget {
       isLoading.value = true;
 
       try {
+        final navigator = Navigator.of(context);
+
         final purchaseResult = await Purchases.purchase(
           PurchaseParams.package(monthlyPackage.value!),
         );
@@ -46,7 +48,7 @@ class PaywallPage extends HookWidget {
             currency: monthlyPackage.value!.storeProduct.currencyCode,
           );
 
-          Navigator.of(context).pop(true);
+          navigator.pop(true);
         }
       } on Exception catch (_) {
       } finally {
@@ -58,11 +60,15 @@ class PaywallPage extends HookWidget {
       isLoading.value = true;
 
       try {
+        final navigator = Navigator.of(context);
+        final scaffoldMessenger = ScaffoldMessenger.of(context);
+
         final customerInfo = await Purchases.restorePurchases();
+
         if (customerInfo.entitlements.all['premium']?.isActive ?? false) {
-          Navigator.of(context).pop(true);
+          navigator.pop(true);
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
+          scaffoldMessenger.showSnackBar(
             const SnackBar(
               content: Text('No active subscription found to restore.'),
             ),
