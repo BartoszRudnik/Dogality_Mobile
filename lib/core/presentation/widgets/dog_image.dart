@@ -23,8 +23,6 @@ class DogImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(imageUrl);
-
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final placeholderBgColor = isDark
