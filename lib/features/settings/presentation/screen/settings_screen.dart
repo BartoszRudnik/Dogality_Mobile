@@ -74,7 +74,10 @@ class SettingsScreen extends StatelessWidget {
               context.read<QuizCubit>().resetQuiz();
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Quiz reset successful'),
+                  content: Text(
+                    'Quiz reset successful',
+                    style: TextStyle(color: AppColors.textDarkPrimary),
+                  ),
                   behavior: SnackBarBehavior.floating,
                   backgroundColor: AppColors.secondary,
                 ),
@@ -138,7 +141,10 @@ class SettingsScreen extends StatelessWidget {
               navigator.pop();
               scaffoldMessenger.showSnackBar(
                 const SnackBar(
-                  content: Text('Data cleared'),
+                  content: Text(
+                    'Data cleared',
+                    style: TextStyle(color: AppColors.textDarkPrimary),
+                  ),
                   behavior: SnackBarBehavior.floating,
                   backgroundColor: AppColors.secondary,
                 ),

@@ -29,7 +29,7 @@ class BreedDetailsFAB extends StatelessWidget {
                   content: Text(
                     wasFavorite
                         ? 'Removed from favorites'
-                        : 'Saved to favorites!',
+                        : 'Saved to My Dogality!',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white,
                     ),
