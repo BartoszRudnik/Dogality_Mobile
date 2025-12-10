@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
@@ -28,15 +29,13 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
     final history = await historyRepository.watchHistory().first;
 
     try {
-      if (history.isEmpty) {
-        emit(
-          BreedDetailsLoaded(isFavorite: false),
-        );
-      } else {
-        final existingEntry = history.firstWhere(
-          (e) => e.topMatchBreed.id == breed.id,
-        );
+      final existingEntry = history.firstWhereOrNull(
+        (e) => e.topMatchBreed.id == breed.id,
+      );
 
+      if (existingEntry == null) {
+        emit(BreedDetailsLoaded(isFavorite: false));
+      } else {
         emit(
           BreedDetailsLoaded(
             isFavorite: true,
