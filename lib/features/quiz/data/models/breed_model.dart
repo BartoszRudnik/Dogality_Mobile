@@ -9,6 +9,7 @@ class BreedModel extends Breed {
     required super.specs,
     required super.description,
     required super.tags,
+    required super.imageUrlEndpoint,
   });
 
   factory BreedModel.fromJson(Map<String, dynamic> json) {
@@ -25,6 +26,7 @@ class BreedModel extends Breed {
               ?.map((e) => e.toString())
               .toList() ??
           [],
+      imageUrlEndpoint: json['image_url_endpoint'] as String? ?? '',
     );
   }
 }
