@@ -15,11 +15,13 @@ class BreedDetailsScreen extends HookWidget {
   const BreedDetailsScreen({
     required this.breed,
     required this.matchPercentage,
+    this.heroTag,
     super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +68,7 @@ class BreedDetailsScreen extends HookWidget {
             breed: breed,
             matchPercentage: matchPercentage,
             dominantColor: dominantColor,
+            heroTag: heroTag,
           ),
           SliverToBoxAdapter(
             child: Padding(

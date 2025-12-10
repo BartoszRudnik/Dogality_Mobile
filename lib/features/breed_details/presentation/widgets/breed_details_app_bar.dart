@@ -10,12 +10,14 @@ class BreedDetailsAppBar extends StatelessWidget {
     required this.breed,
     required this.matchPercentage,
     this.dominantColor,
+    this.heroTag,
     super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
   final Color? dominantColor;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +81,10 @@ class BreedDetailsAppBar extends StatelessWidget {
         background: Stack(
           fit: StackFit.expand,
           children: [
-            DogImage(imageUrl: breed.imageUrlEndpoint),
+            DogImage(
+              imageUrl: breed.imageUrlEndpoint,
+              heroTag: heroTag,
+            ),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

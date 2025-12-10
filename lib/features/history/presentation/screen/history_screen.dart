@@ -1,5 +1,4 @@
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
-import 'package:dogality/features/history/domain/repositories/history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_dog_card.dart';
 import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
@@ -102,9 +101,10 @@ class HistoryScreen extends StatelessWidget {
                     ),
                   ),
                   onDismissed: (direction) async {
+                    final historyCubit = context.read<HistoryCubit>();
                     final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-                    await context.read<HistoryRepository>().deleteResult(
+                    await historyCubit.clearById(
                       result.id!,
                     );
 
@@ -116,17 +116,28 @@ class HistoryScreen extends StatelessWidget {
                             color: Colors.white,
                           ),
                         ),
+                        action: SnackBarAction(
+                          label: 'Undo',
+                          onPressed: () async {
+                            await historyCubit.add(
+                              result,
+                            );
+                          },
+                        ),
+                        behavior: SnackBarBehavior.floating,
                         backgroundColor: AppColors.error,
                       ),
                     );
                   },
                   child: SavedDogCard(
+                    heroTag: 'history',
                     result: result,
                     onDelete: () {},
                     onTap: () async {
                       await Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => BreedDetailsPage(
+                            heroTag: 'history',
                             breed: result.topMatchBreed,
                             matchPercentage: result.matchPercentage,
                           ),
