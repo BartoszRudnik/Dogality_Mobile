@@ -18,10 +18,39 @@ class AffiliateCard extends StatelessWidget {
   final String buttonText;
   final String affiliateUrl;
 
-  Future<void> _launchUrl() async {
-    final url = Uri.parse(affiliateUrl);
-    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      //TODO:Error handling
+  Future<void> _launchUrl(BuildContext context) async {
+    try {
+      final url = Uri.parse(affiliateUrl);
+
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        throw Exception();
+      }
+    } on Exception catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: const Row(
+              children: [
+                Icon(Icons.error_outline, color: Colors.white),
+                SizedBox(width: 12),
+                Expanded(child: Text('Could not open the store link.')),
+              ],
+            ),
+            backgroundColor: Colors.red.shade700,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            action: SnackBarAction(
+              label: 'OK',
+              textColor: Colors.white,
+              onPressed: () {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              },
+            ),
+          ),
+        );
+      }
     }
   }
 
@@ -39,7 +68,7 @@ class AffiliateCard extends StatelessWidget {
         : AppColors.textLightSecondary;
 
     return GestureDetector(
-      onTap: _launchUrl,
+      onTap: () => _launchUrl(context),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
