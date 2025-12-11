@@ -16,6 +16,11 @@ class MatchingEngine {
     final climate = answers['climate'] as int? ?? 3;
     final noiseTolerance = answers['barking'] as int? ?? 3;
     final groomingTime = answers['grooming'] as int? ?? 3;
+    final trainingPreference =
+        answers['trainability_preference'] as int? ?? 5;
+    final preferredSize = answers['dog_size'] as int? ?? 3;
+    final dogRole = answers['dog_role'] as int? ?? 1;
+    final budget = answers['budget'] as int? ?? 3;
 
     for (final breed in breeds) {
       final specs = breed.specs;
@@ -24,25 +29,31 @@ class MatchingEngine {
       var isDisqualified = false;
 
       if (livingSpace == 1 && specs.size >= 4) isDisqualified = true;
+
       if (hasKids && specs.kidsFriendly < 3) isDisqualified = true;
+
       if (experience == 1 && specs.trainability < 2) isDisqualified = true;
+
+      if (preferredSize == 1 && specs.size >= 4) isDisqualified = true;
+
+      if (preferredSize == 5 && specs.size <= 2) isDisqualified = true;
 
       if (isDisqualified) continue;
 
-      var penalty = 0;
+      var penalty = 0.0;
 
       final energyDiff = (activityLevel - specs.energyLevel).abs();
-      penalty += energyDiff * 3;
+      penalty += energyDiff * 4;
       if (energyDiff == 0) reasons.add('Perfect energy match');
       if (energyDiff >= 2) warnings.add('Activity level mismatch');
 
       if (livingSpace < 3 && specs.energyLevel > 4) {
-        penalty += 10;
-        warnings.add('Needs more space');
+        penalty += 15;
+        warnings.add('Needs more space for running');
       }
 
       if (timeCommitment == 5 && specs.independenceLevel < 3) {
-        penalty += 15;
+        penalty += 20;
         warnings.add('Separation anxiety risk');
       } else if (timeCommitment == 5 && specs.independenceLevel >= 4) {
         reasons.add('Independent nature');
@@ -50,19 +61,48 @@ class MatchingEngine {
 
       if (climate == 1 && specs.heatTolerance < 3) {
         penalty += (3 - specs.heatTolerance) * 5;
-        warnings.add('Heat sensitive');
+        warnings.add('Sensitive to heat');
       }
       if (climate == 5 && specs.coldTolerance < 3) {
         penalty += (3 - specs.coldTolerance) * 5;
-        warnings.add('Cold sensitive');
+        warnings.add('Sensitive to cold');
       }
 
       if (noiseTolerance == 1 && specs.barkingLevel > 3) {
         penalty += (specs.barkingLevel - 2) * 4;
         warnings.add('Can be vocal');
       }
+
       if (groomingTime == 1 && specs.groomingNeeds > 3) {
         penalty += (specs.groomingNeeds - 2) * 3;
+      }
+
+      final sizeDiff = (preferredSize - specs.size).abs();
+      penalty += sizeDiff * 3;
+      if (sizeDiff == 0) reasons.add('Ideal size');
+
+      if (trainingPreference == 5 && specs.trainability < 3) {
+        penalty += 10;
+        warnings.add('Harder to train');
+      }
+
+      if (dogRole == 5) {
+        if (specs.protectiveness < 3) penalty += 10;
+        if (specs.protectiveness >= 4) reasons.add('Good guardian');
+      } else {
+        if (specs.protectiveness > 4) penalty += 5;
+      }
+
+      if (budget == 1) {
+        if (specs.size >= 4) {
+          penalty += 15;
+          warnings.add('High food costs');
+        }
+
+        if (specs.groomingNeeds >= 4) {
+          penalty += 10;
+          warnings.add('High grooming costs');
+        }
       }
 
       var finalScore = 100.0 - penalty;
@@ -70,6 +110,10 @@ class MatchingEngine {
       if (experience == 1 && specs.trainability >= 4) {
         finalScore += 5.0;
         reasons.add('Beginner friendly');
+      }
+
+      if (trainingPreference == 1 && specs.trainability <= 3) {
+        finalScore += 5.0;
       }
 
       finalScore = finalScore.clamp(10.0, 100.0);

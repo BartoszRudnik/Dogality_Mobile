@@ -1,5 +1,4 @@
 class BreedSpecs {
-
   const BreedSpecs({
     required this.energyLevel,
     required this.size,
@@ -10,6 +9,7 @@ class BreedSpecs {
     required this.heatTolerance,
     required this.kidsFriendly,
     required this.independenceLevel,
+    required this.protectiveness,
   });
   final int energyLevel;
   final int size;
@@ -20,4 +20,5 @@ class BreedSpecs {
   final int heatTolerance;
   final int kidsFriendly;
   final int independenceLevel;
+  final int protectiveness;
 }
