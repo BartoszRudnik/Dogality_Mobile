@@ -37,6 +37,11 @@ class StatsSection extends StatelessWidget {
           value: breed.specs.size,
           icon: Icons.height_rounded,
         ),
+        StatRow(
+          label: 'Protectiveness',
+          value: breed.specs.protectiveness,
+          icon: Icons.shield_rounded,
+        ),
       ],
     );
   }
