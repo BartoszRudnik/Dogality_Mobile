@@ -1,4 +1,5 @@
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:equatable/equatable.dart';
@@ -11,6 +12,7 @@ class ExploreCubit extends Cubit<ExploreState> {
     : super(ExploreLoading()) {
     _loadBreeds().ignore();
   }
+
   final BreedsRepository repository;
   final AnalyticsService analyticsService;
 
@@ -18,10 +20,78 @@ class ExploreCubit extends Cubit<ExploreState> {
     try {
       final breeds = await repository.getBreeds();
       breeds.sort((a, b) => a.name.compareTo(b.name));
+
       emit(ExploreLoaded(allBreeds: breeds, filteredBreeds: breeds));
     } on Exception catch (e) {
       emit(ExploreError('Failed to load breeds: $e'));
     }
+  }
+
+  void searchBreeds(String query) {
+    final currentState = state;
+    if (currentState is! ExploreLoaded) {
+      return;
+    }
+
+    final newState = currentState.copyWith(searchQuery: query);
+
+    _applyFilters(newState);
+  }
+
+  void updateFilter(BreedFilter newFilter) {
+    final currentState = state;
+    if (currentState is! ExploreLoaded) {
+      return;
+    }
+
+    final newState = currentState.copyWith(filter: newFilter);
+
+    _applyFilters(newState);
+  }
+
+  void clearFilters() {
+    final currentState = state;
+    if (currentState is! ExploreLoaded) {
+      return;
+    }
+
+    final newState = currentState.copyWith(filter: const BreedFilter());
+    _applyFilters(newState);
+  }
+
+  void _applyFilters(ExploreLoaded currentState) {
+    var result = currentState.allBreeds;
+
+    if (currentState.searchQuery.isNotEmpty) {
+      final q = currentState.searchQuery.toLowerCase();
+      result = result
+          .where((breed) => breed.name.toLowerCase().contains(q))
+          .toList();
+    }
+
+    final filter = currentState.filter;
+
+    if (filter.isActive) {
+      result = result.where((breed) {
+        if (filter.minProtectiveness != null &&
+            breed.specs.protectiveness < filter.minProtectiveness!) {
+          return false;
+        }
+
+        if (filter.maxEnergy != null &&
+            breed.specs.energyLevel > filter.maxEnergy!) {
+          return false;
+        }
+
+        if (filter.size != null && filter.size != breed.specs.size) {
+          return false;
+        }
+
+        return true;
+      }).toList();
+    }
+
+    emit(currentState.copyWith(filteredBreeds: result));
   }
 
   Future<void> logComparison() async {
@@ -32,24 +102,6 @@ class ExploreCubit extends Cubit<ExploreState> {
         breedB: selected[1].name,
       );
     }
-  }
-
-  void searchBreeds(String query) {
-    final currentState = state;
-    if (currentState is! ExploreLoaded) {
-      return;
-    }
-
-    if (query.isEmpty) {
-      emit(currentState.copyWith(filteredBreeds: currentState.allBreeds));
-      return;
-    }
-
-    final filtered = currentState.allBreeds.where((breed) {
-      return breed.name.toLowerCase().contains(query.toLowerCase());
-    }).toList();
-
-    emit(currentState.copyWith(filteredBreeds: filtered));
   }
 
   void toggleSelectionMode() {

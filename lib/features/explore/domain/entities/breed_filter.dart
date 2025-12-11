@@ -4,29 +4,27 @@ class BreedFilter extends Equatable {
   const BreedFilter({
     this.minProtectiveness,
     this.maxEnergy,
-    this.sizeCategory,
+    this.size,
   });
   final int? minProtectiveness;
   final int? maxEnergy;
-  final String? sizeCategory;
+  final int? size;
 
   BreedFilter copyWith({
     int? minProtectiveness,
     int? maxEnergy,
-    String? sizeCategory,
+    int? size,
   }) {
     return BreedFilter(
       minProtectiveness: minProtectiveness ?? this.minProtectiveness,
       maxEnergy: maxEnergy ?? this.maxEnergy,
-      sizeCategory: sizeCategory ?? this.sizeCategory,
+      size: size ?? this.size,
     );
   }
 
   bool get isActive =>
-      minProtectiveness != null ||
-      maxEnergy != null ||
-      sizeCategory != null;
+      minProtectiveness != null || maxEnergy != null || size != null;
 
   @override
-  List<Object?> get props => [minProtectiveness, maxEnergy, sizeCategory];
+  List<Object?> get props => [minProtectiveness, maxEnergy, size];
 }
