@@ -29,7 +29,28 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
+  {
+    'id': 'dog_size',
+    'title': 'What size of dog do you prefer?',
+    'type': QuestionType.singleChoice,
+    'options': [
+      {
+        'label': 'Small / "Lap dog" (<10kg)',
+        'value': 1,
+        'icon': Icons.cruelty_free_rounded,
+      },
+      {
+        'label': 'Medium (10-25kg)',
+        'value': 3,
+        'icon': Icons.pets_rounded,
+      },
+      {
+        'label': 'Large / Giant (25kg+)',
+        'value': 5,
+        'icon': Icons.shield_rounded,
+      },
+    ],
+  },
   {
     'id': 'activity_level',
     'title': 'How active are you on weekends?',
@@ -52,7 +73,6 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
   {
     'id': 'experience',
     'title': 'What is your experience with dogs?',
@@ -75,7 +95,6 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
   {
     'id': 'time_commitment',
     'title': 'How long will the dog stay alone daily?',
@@ -98,7 +117,23 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
+  {
+    'id': 'trainability_preference',
+    'title': 'What is your training expectation?',
+    'type': QuestionType.singleChoice,
+    'options': [
+      {
+        'label': 'Eager to please (Easy training)',
+        'value': 5,
+        'icon': Icons.school_rounded,
+      },
+      {
+        'label': 'Independent thinker (Challenge accepted)',
+        'value': 1,
+        'icon': Icons.lightbulb_rounded,
+      },
+    ],
+  },
   {
     'id': 'kids',
     'title': 'Are there small children at home?',
@@ -116,7 +151,6 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
   {
     'id': 'climate',
     'title': 'What describes your local weather best?',
@@ -139,7 +173,6 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
   {
     'id': 'barking',
     'title': 'How tolerant are your neighbors to noise?',
@@ -157,7 +190,6 @@ final List<Map<String, dynamic>> quizQuestions = [
       },
     ],
   },
-
   {
     'id': 'grooming',
     'title': 'How much time for brushing/grooming?',
@@ -172,6 +204,40 @@ final List<Map<String, dynamic>> quizQuestions = [
         'label': 'I can brush daily / Visit groomer',
         'value': 5,
         'icon': Icons.brush_rounded,
+      },
+    ],
+  },
+  {
+    'id': 'budget',
+    'title': 'Monthly budget for food & vet?',
+    'type': QuestionType.singleChoice,
+    'options': [
+      {
+        'label': 'Budget-friendly (Small dog/Healthy)',
+        'value': 1,
+        'icon': Icons.savings_rounded,
+      },
+      {
+        'label': 'Flexible / High budget',
+        'value': 5,
+        'icon': Icons.attach_money_rounded,
+      },
+    ],
+  },
+  {
+    'id': 'dog_role',
+    'title': 'What is the main role for your dog?',
+    'type': QuestionType.singleChoice,
+    'options': [
+      {
+        'label': 'Companion / Cuddler',
+        'value': 1,
+        'icon': Icons.favorite_rounded,
+      },
+      {
+        'label': 'Active Partner / Guard Dog',
+        'value': 5,
+        'icon': Icons.security_rounded,
       },
     ],
   },
