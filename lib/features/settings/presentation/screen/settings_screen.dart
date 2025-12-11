@@ -89,12 +89,14 @@ class SettingsScreen extends StatelessWidget {
           SettingsPageSettingsTile(
             icon: Icons.privacy_tip_outlined,
             title: 'Privacy Policy',
-            onTap: () => _launchUrl('https://your-website.com/privacy'),
+            onTap: () =>
+                _launchUrl('https://your-website.com/privacy', context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.description_outlined,
             title: 'Terms of Service',
-            onTap: () => _launchUrl('https://your-website.com/terms'),
+            onTap: () =>
+                _launchUrl('https://your-website.com/terms', context),
           ),
           const SettingsPageSettingsTile(
             icon: Icons.info_outline,
@@ -158,10 +160,31 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _launchUrl(String url) async {
+  Future<void> _launchUrl(String url, BuildContext context) async {
     final uri = Uri.parse(url);
-    if (!await launchUrl(uri)) {
-      //TODO: Error handling
+    try {
+      if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+        throw Exception('Could not launch $url');
+      }
+    } on Exception catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Could not launch $url',
+            ),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
+            action: SnackBarAction(
+              label: 'OK',
+              textColor: Colors.white,
+              onPressed: () {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              },
+            ),
+          ),
+        );
+      }
     }
   }
 }
