@@ -1,7 +1,7 @@
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
-import 'package:dogality/features/explore/presentation/widgets/explore_screen_header.dart';
 import 'package:dogality/features/explore/presentation/widgets/explore_screen_list.dart';
+import 'package:dogality/features/explore/presentation/widgets/explore_screen_sliver_app_bar.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -55,16 +55,14 @@ class ExploreScreen extends StatelessWidget {
                   ),
                 )
               : null,
-          body: SafeArea(
-            child: Column(
-              children: [
-                ExploreScreenHeader(
-                  isSelectionMode: isSelectionMode,
-                  count: selectedCount,
-                ),
-                Expanded(child: ExploreScreenList(state: state)),
-              ],
-            ),
+          body: CustomScrollView(
+            slivers: [
+              ExploreScreenSliverAppBar(
+                isSelectionMode: isSelectionMode,
+                count: selectedCount,
+              ),
+              ExploreScreenList(state: state),
+            ],
           ),
         );
       },
