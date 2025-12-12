@@ -86,27 +86,29 @@ class ExploreScreenHeader extends StatelessWidget {
           if (!isSelectionMode)
             Row(
               children: [
-                TextField(
-                  onChanged: (value) =>
-                      context.read<ExploreCubit>().searchBreeds(value),
-                  style: theme.textTheme.bodyMedium,
-                  decoration: InputDecoration(
-                    hintText: 'Search breeds...',
-                    hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey,
-                    ),
-                    prefixIcon: const Icon(
-                      Icons.search,
-                      color: Colors.grey,
-                    ),
-                    filled: true,
-                    fillColor: searchFillColor,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
+                Expanded(
+                  child: TextField(
+                    onChanged: (value) =>
+                        context.read<ExploreCubit>().searchBreeds(value),
+                    style: theme.textTheme.bodyMedium,
+                    decoration: InputDecoration(
+                      hintText: 'Search breeds...',
+                      hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.grey,
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: Colors.grey,
+                      ),
+                      filled: true,
+                      fillColor: searchFillColor,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                      ),
                     ),
                   ),
                 ),
@@ -119,7 +121,7 @@ class ExploreScreenHeader extends StatelessWidget {
                         isLabelVisible: isFilterActive,
                         smallSize: 8,
                         child: Icon(
-                          Icons.tune_rounded, // Ikona suwaków
+                          Icons.tune_rounded,
                           color: isFilterActive
                               ? Theme.of(context).primaryColor
                               : null,

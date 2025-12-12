@@ -1,3 +1,4 @@
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class FilterSizeChips extends StatelessWidget {
@@ -25,7 +26,13 @@ class FilterSizeChips extends StatelessWidget {
             final isSelected = currentSize == sizes[size];
 
             return ChoiceChip(
-              label: Text(size),
+              label: Text(
+                size,
+                style: isSelected
+                    ? const TextStyle(color: AppColors.surfaceLight)
+                    : null,
+              ),
+              checkmarkColor: AppColors.surfaceLight,
               selected: isSelected,
               onSelected: (selected) {
                 onSizeSelected(selected ? sizes[size] : null);

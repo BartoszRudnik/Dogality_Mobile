@@ -28,7 +28,7 @@ class BreedFilterSheet extends HookWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Filtr breeds',
+            'Filter breeds',
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -67,14 +67,14 @@ class BreedFilterSheet extends HookWidget {
               }
             },
           ),
-          const SizedBox(height: 16),
+          const Divider(height: 32),
           FilterSliderSection(
             title: 'Max energy level',
-            value: tempFilter.value.maxEnergy?.toDouble() ?? 5,
+            value: tempFilter.value.maxEnergy?.toDouble() ?? 0,
             max: 5,
             label: tempFilter.value.maxEnergy?.toString() ?? '',
             onChanged: (val) {
-              if (val == 5) {
+              if (val == 0) {
                 tempFilter.value = BreedFilter(
                   minProtectiveness: tempFilter.value.minProtectiveness,
                   size: tempFilter.value.size,
@@ -95,7 +95,7 @@ class BreedFilterSheet extends HookWidget {
                     contextCubit.clearFilters();
                     Navigator.pop(context);
                   },
-                  child: const Text('Clear'),
+                  child: const Text('Clear filters'),
                 ),
               ),
               const SizedBox(width: 16),
