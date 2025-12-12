@@ -83,26 +83,68 @@ class ExploreScreenHeader extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           if (!isSelectionMode)
-            TextField(
-              onChanged: (value) =>
-                  context.read<ExploreCubit>().searchBreeds(value),
-              style: theme.textTheme.bodyMedium,
-              decoration: InputDecoration(
-                hintText: 'Search breeds...',
-                hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey,
+            Row(
+              children: [
+                TextField(
+                  onChanged: (value) =>
+                      context.read<ExploreCubit>().searchBreeds(value),
+                  style: theme.textTheme.bodyMedium,
+                  decoration: InputDecoration(
+                    hintText: 'Search breeds...',
+                    hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      color: Colors.grey,
+                    ),
+                    filled: true,
+                    fillColor: searchFillColor,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                    ),
+                  ),
                 ),
-                prefixIcon: const Icon(Icons.search, color: Colors.grey),
-                filled: true,
-                fillColor: searchFillColor,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+                IconButton(
+                  icon: BlocBuilder<ExploreCubit, ExploreState>(
+                    builder: (context, state) {
+                      final isFilterActive =
+                          state is ExploreLoaded && state.filter.isActive;
+                      return Badge(
+                        isLabelVisible: isFilterActive,
+                        smallSize: 8,
+                        child: Icon(
+                          Icons.tune_rounded, // Ikona suwaków
+                          color: isFilterActive
+                              ? Theme.of(context).primaryColor
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+                  onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    useRootNavigator: true,
+                    showDragHandle: true,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(20),
+                      ),
+                    ),
+                    builder: (_) {
+                      return BlocProvider.value(
+                        value: context.read<ExploreCubit>(),
+                        child: const BreedFilterSheet(),
+                      );
+                    },
+                  ),
                 ),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                ),
-              ),
+              ],
             ),
           if (isSelectionMode)
             Padding(
