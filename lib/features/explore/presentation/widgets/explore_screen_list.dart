@@ -50,84 +50,89 @@ class ExploreScreenList extends StatelessWidget {
               final isSelected = loadedState.selectedIds.contains(breed.id);
               final isSelectionMode = loadedState.isSelectionMode;
 
-              return GestureDetector(
-                onTap: () async {
-                  if (isSelectionMode) {
-                    context.read<ExploreCubit>().toggleBreedSelection(
-                      breed.id,
-                    );
-                  } else {
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => BreedDetailsPage(
-                          breed: breed,
-                          matchPercentage: 0,
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: GestureDetector(
+                  onTap: () async {
+                    if (isSelectionMode) {
+                      context.read<ExploreCubit>().toggleBreedSelection(
+                        breed.id,
+                      );
+                    } else {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => BreedDetailsPage(
+                            breed: breed,
+                            matchPercentage: 0,
+                          ),
+                          settings: const RouteSettings(
+                            name: 'BreedDetailsPage',
+                          ),
                         ),
-                        settings: const RouteSettings(
-                          name: 'BreedDetailsPage',
-                        ),
+                      );
+                    }
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    decoration: BoxDecoration(
+                      color: isSelected ? selectedBgColor : cardBaseColor,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isSelected
+                            ? selectedBorderColor
+                            : borderColor,
+                        width: isSelected ? 2 : 1,
                       ),
-                    );
-                  }
-                },
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  decoration: BoxDecoration(
-                    color: isSelected ? selectedBgColor : cardBaseColor,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: isSelected ? selectedBorderColor : borderColor,
-                      width: isSelected ? 2 : 1,
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      if (isSelectionMode)
+                    child: Row(
+                      children: [
+                        if (isSelectionMode)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16),
+                            child: Icon(
+                              isSelected
+                                  ? Icons.check_circle
+                                  : Icons.radio_button_unchecked,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : Colors.grey[400],
+                            ),
+                          ),
                         Padding(
-                          padding: const EdgeInsets.only(left: 16),
-                          child: Icon(
-                            isSelected
-                                ? Icons.check_circle
-                                : Icons.radio_button_unchecked,
-                            color: isSelected
-                                ? AppColors.primary
-                                : Colors.grey[400],
+                          padding: const EdgeInsets.all(4),
+                          child: DogImage(
+                            borderRadius: BorderRadius.circular(8),
+                            imageUrl: breed.imageUrlEndpoint,
+                            width: 70,
+                            height: 70,
                           ),
                         ),
-                      Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: DogImage(
-                          borderRadius: BorderRadius.circular(8),
-                          imageUrl: breed.imageUrlEndpoint,
-                          width: 70,
-                          height: 70,
-                        ),
-                      ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                          ),
-                          child: Text(
-                            breed.name,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                            ),
+                            child: Text(
+                              breed.name,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      if (!isSelectionMode)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 16),
-                          child: Icon(
-                            Icons.chevron_right,
-                            color: isDark
-                                ? Colors.grey[600]
-                                : Colors.grey[300],
+                        if (!isSelectionMode)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 16),
+                            child: Icon(
+                              Icons.chevron_right,
+                              color: isDark
+                                  ? Colors.grey[600]
+                                  : Colors.grey[300],
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );
