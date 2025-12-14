@@ -6,6 +6,7 @@ import 'package:dogality/features/auth/domain/entities/user_entity.dart';
 import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
@@ -37,11 +38,9 @@ class AuthRepositoryImpl implements AuthRepository {
               return UserModel(
                 id: firebaseUser.uid,
                 isAnonymous: firebaseUser.isAnonymous,
-                reportCredits: 0,
-                hasUnlimitedComparisons: false,
               );
             }
-            return UserModel.fromFirestore(snapshot);
+            return UserModel.fromFirestore(snapshot, firebaseUser);
           });
     });
   }
@@ -65,5 +64,84 @@ class AuthRepositoryImpl implements AuthRepository {
     } catch (_) {
       rethrow;
     }
+  }
+
+  @override
+  Future<void> signInWithApple() async {
+    try {
+      final appleCredential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      final credential = OAuthProvider('apple.com').credential(
+        idToken: appleCredential.identityToken,
+        accessToken: appleCredential.authorizationCode,
+      );
+
+      final currentUser = _firebaseAuth.currentUser;
+      if (currentUser != null && currentUser.isAnonymous) {
+        await currentUser.linkWithCredential(credential);
+      } else {
+        await _firebaseAuth.signInWithCredential(credential);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> signInWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
+    try {
+      await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> signUpWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
+    try {
+      final credential = await _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      if (credential.user != null) {
+        await _firestore.collection('users').doc(credential.user!.uid).set(
+          {
+            'email': email,
+            'created_at': FieldValue.serverTimestamp(),
+            'wallet': {
+              'report_credits': 0,
+              'has_unlimited_comparisons': false,
+            },
+          },
+        );
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    await _firebaseAuth.currentUser?.delete();
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _firebaseAuth.signOut();
   }
 }
