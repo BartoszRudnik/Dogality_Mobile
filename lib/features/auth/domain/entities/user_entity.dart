@@ -6,8 +6,11 @@ class UserEntity extends Equatable {
     this.isAnonymous = true,
     this.reportCredits = 0,
     this.hasUnlimitedComparisons = false,
+    this.email = '',
   });
+
   final String id;
+  final String email;
   final bool isAnonymous;
   final int reportCredits;
   final bool hasUnlimitedComparisons;
@@ -23,5 +26,6 @@ class UserEntity extends Equatable {
     isAnonymous,
     reportCredits,
     hasUnlimitedComparisons,
+    email,
   ];
 }
