@@ -116,3 +116,43 @@ export const generateBreedReport = onCall(
     }
   }
 );
+
+const db = admin.firestore();
+
+export const onRevenueCatEvent = functions.https.onRequest(async (req, res) => {
+  try {
+    const event = req.body.event;
+   
+    if (!event || !event.app_user_id) {
+      res.status(400).send('Invalid event data');
+      return;
+    }
+
+    const userId = event.app_user_id;
+    const productId = event.product_id;
+    const type = event.type; 
+
+    if (productId === 'decision_bundle_lifetime') {
+    
+      if (type === 'INITIAL_PURCHASE' || type === 'NON_RENEWING_PURCHASE') {
+        
+        const userRef = db.collection('users').doc(userId);
+
+        await userRef.set({
+          wallet: {
+            has_unlimited_comparisons: true,
+            report_credits: admin.firestore.FieldValue.increment(1) 
+          }
+        }, { merge: true }); 
+        
+        console.log(`Granted Decision Bundle to user: ${userId}`);
+      }
+    }
+
+    res.status(200).send('OK');
+  } catch (error) {
+    console.error('Error processing RevenueCat event:', error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
