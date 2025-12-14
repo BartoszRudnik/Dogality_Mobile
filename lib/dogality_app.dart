@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/storage_service.dart';
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart';
 import 'package:dogality/features/onboarding/presentation/page/onboarding_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_theme.dart';
@@ -18,8 +19,8 @@ class DogalityApp extends StatelessWidget {
         BlocProvider<ThemeCubit>(
           create: (context) => sl<ThemeCubit>(),
         ),
-        BlocProvider(
-          create: (context) => SubjectBloc(),
+        BlocProvider<AuthCubit>(
+          create: (context) => sl<AuthCubit>(),
         ),
       ],
       child: const DogalityAppContent(),
