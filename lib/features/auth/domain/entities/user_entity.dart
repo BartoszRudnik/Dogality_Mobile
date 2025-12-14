@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-class User extends Equatable {
-  const User({
+class UserEntity extends Equatable {
+  const UserEntity({
     required this.id,
     this.isAnonymous = true,
     this.reportCredits = 0,
@@ -12,7 +12,7 @@ class User extends Equatable {
   final int reportCredits;
   final bool hasUnlimitedComparisons;
 
-  static const empty = User(id: '');
+  static const empty = UserEntity(id: '');
 
   bool get isEmpty => id.isEmpty;
   bool get isNotEmpty => id.isNotEmpty;
