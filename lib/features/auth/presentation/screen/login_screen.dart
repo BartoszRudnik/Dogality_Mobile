@@ -10,11 +10,18 @@ class LoginScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final headlineColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.textLightPrimary;
+    final subheadColor = isDark ? Colors.grey[400] : Colors.grey[600];
+    final linkTextColor = isDark ? Colors.white : Colors.black;
+
     final emailController = useTextEditingController();
     final passwordController = useTextEditingController();
-    final isLoginMode = useState(
-      true,
-    );
+    final isLoginMode = useState(false);
     final formKey = useMemoized(GlobalKey<FormState>.new);
 
     final submit = useCallback(() {
@@ -25,18 +32,12 @@ class LoginScreen extends HookWidget {
         if (isLoginMode.value) {
           context
               .read<LoginCubit>()
-              .logInWithCredentials(
-                email: email,
-                password: password,
-              )
+              .logInWithCredentials(email: email, password: password)
               .ignore();
         } else {
           context
               .read<LoginCubit>()
-              .signUpWithCredentials(
-                email: email,
-                password: password,
-              )
+              .signUpWithCredentials(email: email, password: password)
               .ignore();
         }
       }
@@ -69,9 +70,9 @@ class LoginScreen extends HookWidget {
               const SizedBox(height: 16),
               Text(
                 isLoginMode.value ? 'Welcome back!' : 'Protect your data',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textDarkSecondary,
+                  color: headlineColor,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -80,19 +81,39 @@ class LoginScreen extends HookWidget {
                 isLoginMode.value
                     ? 'Sign in to recover your purchases.'
                     : "Create an account so you don't lose access to the Decision Package.",
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: subheadColor,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 40),
               TextFormField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
+                style: theme.textTheme.bodyMedium,
+                decoration: InputDecoration(
                   labelText: 'Email address',
-                  prefixIcon: Icon(Icons.email_outlined),
-                  border: OutlineInputBorder(
+                  labelStyle: TextStyle(color: subheadColor),
+                  prefixIcon: Icon(
+                    Icons.email_outlined,
+                    color: subheadColor,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(12),
+                    ),
+                    borderSide: BorderSide(
+                      color: isDark ? Colors.grey[700]! : Colors.grey,
+                    ),
+                  ),
+                  focusedBorder: const OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                    borderSide: BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
+                  ),
+                  border: const OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
                 ),
@@ -107,10 +128,27 @@ class LoginScreen extends HookWidget {
               TextFormField(
                 controller: passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(
+                style: theme.textTheme.bodyMedium,
+                decoration: InputDecoration(
                   labelText: 'Password',
-                  prefixIcon: Icon(Icons.lock_outline),
-                  border: OutlineInputBorder(
+                  labelStyle: TextStyle(color: subheadColor),
+                  prefixIcon: Icon(Icons.lock_outline, color: subheadColor),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(12),
+                    ),
+                    borderSide: BorderSide(
+                      color: isDark ? Colors.grey[700]! : Colors.grey,
+                    ),
+                  ),
+                  focusedBorder: const OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                    borderSide: BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
+                  ),
+                  border: const OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
                 ),
@@ -127,7 +165,6 @@ class LoginScreen extends HookWidget {
                   if (state.status == LoginStatus.submitting) {
                     return const Center(child: CircularProgressIndicator());
                   }
-
                   return FilledButton(
                     onPressed: submit,
                     style: FilledButton.styleFrom(
@@ -136,6 +173,7 @@ class LoginScreen extends HookWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
                     ),
                     child: Text(
                       isLoginMode.value ? 'Sign in' : 'Sign up',
@@ -148,17 +186,17 @@ class LoginScreen extends HookWidget {
                 },
               ),
               const SizedBox(height: 24),
-              const Row(
+              Row(
                 children: [
-                  Expanded(child: Divider()),
+                  const Expanded(child: Divider()),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       'OR',
-                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                      style: TextStyle(color: subheadColor, fontSize: 12),
                     ),
                   ),
-                  Expanded(child: Divider()),
+                  const Expanded(child: Divider()),
                 ],
               ),
               const SizedBox(height: 24),
@@ -170,6 +208,9 @@ class LoginScreen extends HookWidget {
                 text: isLoginMode.value
                     ? 'Sign in with Apple'
                     : 'Sign up with Apple',
+                style: isDark
+                    ? SignInWithAppleButtonStyle.white
+                    : SignInWithAppleButtonStyle.black,
               ),
               const SizedBox(height: 32),
               TextButton(
@@ -178,12 +219,12 @@ class LoginScreen extends HookWidget {
                 },
                 child: RichText(
                   text: TextSpan(
-                    style: const TextStyle(color: Colors.black),
+                    style: TextStyle(color: linkTextColor),
                     children: [
                       TextSpan(
                         text: isLoginMode.value
-                            ? "Don't have an account?"
-                            : 'Already have an account?',
+                            ? "Don't have an account? "
+                            : 'Already have an account? ',
                       ),
                       TextSpan(
                         text: isLoginMode.value ? 'Sign up' : 'Sign in',
@@ -201,9 +242,9 @@ class LoginScreen extends HookWidget {
                   padding: const EdgeInsets.only(top: 24),
                   child: Text(
                     'By registering, you accept the Terms and Conditions and Privacy Policy.',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: subheadColor,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),

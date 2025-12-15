@@ -12,12 +12,10 @@ class LoginPage extends StatelessWidget {
     return BlocProvider<LoginCubit>(
       create: (context) => sl<LoginCubit>(),
       child: Scaffold(
-        backgroundColor: Colors.white,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.close, color: Colors.black),
+            icon: const Icon(Icons.close),
             onPressed: () => Navigator.of(
               context,
             ).pop(),
