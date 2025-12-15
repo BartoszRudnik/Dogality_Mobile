@@ -58,4 +58,5 @@ flutter:
 
   assets:
     - assets/json/breeds_data.json
+    - assets/changelog/CHANGELOG.md
 
