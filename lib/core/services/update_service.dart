@@ -7,7 +7,7 @@ import 'package:pub_semver/pub_semver.dart';
 class UpdateService {
   final FirebaseRemoteConfig _remoteConfig = FirebaseRemoteConfig.instance;
 
-  Future<void> initialize() async {
+  Future<void> init() async {
     await _remoteConfig.setConfigSettings(
       RemoteConfigSettings(
         fetchTimeout: const Duration(minutes: 1),
