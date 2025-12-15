@@ -8,6 +8,7 @@ import 'package:dogality/core/services/report_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
+import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
@@ -47,6 +48,7 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<StorageService>(StorageService.new)
     ..registerLazySingleton<MailLauncherService>(MailLauncherService.new)
     ..registerLazySingleton<ShareService>(ShareService.new)
+    ..registerLazySingleton<UpdateService>(UpdateService.new)
     ..registerLazySingleton<AuthService>(
       () => AuthService(purchaseService: sl()),
     )
