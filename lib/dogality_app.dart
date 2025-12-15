@@ -1,6 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/storage_service.dart';
+import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/home/presentation/page/force_update_page.dart';
 import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart';
 import 'package:dogality/features/onboarding/presentation/page/onboarding_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_theme.dart';
@@ -34,13 +36,12 @@ class DogalityAppContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final seenOnboarding = sl<StorageService>().isOnboardingSeen;
+    final updateService = sl<UpdateService>();
 
     return BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (context, themeModeState) {
         return GestureDetector(
-          onTap: () {
-            FocusManager.instance.primaryFocus?.unfocus();
-          },
+          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
           child: MaterialApp(
             title: 'Dogality',
             debugShowCheckedModeBanner: false,
@@ -52,9 +53,24 @@ class DogalityAppContent extends StatelessWidget {
             themeMode: themeModeState,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
-            home: seenOnboarding
-                ? const MainWrapperPage()
-                : const OnboardingPage(),
+            home: FutureBuilder<bool>(
+              future: updateService.isUpdateRequired(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Scaffold(
+                    body: Center(child: CircularProgressIndicator()),
+                  );
+                }
+
+                if (snapshot.hasData && (snapshot.data ?? false)) {
+                  return const ForceUpdatePage();
+                }
+
+                return seenOnboarding
+                    ? const MainWrapperPage()
+                    : const OnboardingPage();
+              },
+            ),
           ),
         );
       },

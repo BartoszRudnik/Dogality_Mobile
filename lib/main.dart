@@ -2,6 +2,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/auth_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
+import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/dogality_app.dart';
 import 'package:dogality/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -38,6 +39,7 @@ void main() async {
 
   await sl<PurchaseService>().init();
   await sl<StorageService>().init();
+  await sl<UpdateService>().init();
 
   sl<AuthService>().signInAnonymously().ignore();
 
