@@ -1,5 +1,6 @@
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
+import 'package:dogality/features/settings/presentation/widgets/profile_section.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_section_header.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_settings_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -30,6 +31,8 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SettingsPageSectionHeader(title: 'Account'),
+          const ProfileSection(),
           const SettingsPageSectionHeader(title: 'Appearance'),
           SettingsPageSettingsTile(
             icon: isDark ? Icons.dark_mode : Icons.light_mode,
