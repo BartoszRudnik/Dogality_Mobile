@@ -44,6 +44,9 @@ dependencies:
   rxdart: ^0.28.0
   sign_in_with_apple: ^7.0.1
   flutter_markdown: ^0.7.7+1
+  package_info_plus: ^9.0.0
+  firebase_remote_config: ^6.1.2
+  pub_semver: ^2.2.0
 
 dev_dependencies:
   flutter_test:
