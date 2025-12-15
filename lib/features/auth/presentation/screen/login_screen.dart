@@ -1,0 +1,216 @@
+import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+
+class LoginScreen extends HookWidget {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final emailController = useTextEditingController();
+    final passwordController = useTextEditingController();
+    final isLoginMode = useState(
+      true,
+    );
+    final formKey = useMemoized(GlobalKey<FormState>.new);
+
+    final submit = useCallback(() {
+      if (formKey.currentState?.validate() ?? false) {
+        final email = emailController.text.trim();
+        final password = passwordController.text.trim();
+
+        if (isLoginMode.value) {
+          context
+              .read<LoginCubit>()
+              .logInWithCredentials(
+                email: email,
+                password: password,
+              )
+              .ignore();
+        } else {
+          context
+              .read<LoginCubit>()
+              .signUpWithCredentials(
+                email: email,
+                password: password,
+              )
+              .ignore();
+        }
+      }
+    }, [isLoginMode.value, emailController, passwordController]);
+
+    return BlocListener<LoginCubit, LoginState>(
+      listener: (context, state) {
+        if (state.status == LoginStatus.failure) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage ?? 'Authentication Error'),
+                backgroundColor: AppColors.error,
+              ),
+            );
+          context.read<LoginCubit>().clearError();
+        }
+
+        if (state.status == LoginStatus.success) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Form(
+        key: formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 16),
+              Text(
+                isLoginMode.value ? 'Welcome back!' : 'Protect your data',
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textDarkSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                isLoginMode.value
+                    ? 'Sign in to recover your purchases.'
+                    : "Create an account so you don't lose access to the Decision Package.",
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 40),
+              TextFormField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Email address',
+                  prefixIcon: Icon(Icons.email_outlined),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
+                ),
+                validator: (value) {
+                  if (value == null || !value.contains('@')) {
+                    return 'Enter valid email address';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  prefixIcon: Icon(Icons.lock_outline),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
+                ),
+                validator: (value) {
+                  if (value == null || value.length < 6) {
+                    return 'Password must be atleast 6 characters long';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 24),
+              BlocBuilder<LoginCubit, LoginState>(
+                builder: (context, state) {
+                  if (state.status == LoginStatus.submitting) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  return FilledButton(
+                    onPressed: submit,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      backgroundColor: AppColors.primary,
+                    ),
+                    child: Text(
+                      isLoginMode.value ? 'Sign in' : 'Sign up',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 24),
+              const Row(
+                children: [
+                  Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      'OR',
+                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                    ),
+                  ),
+                  Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 24),
+              SignInWithAppleButton(
+                onPressed: () =>
+                    context.read<LoginCubit>().logInWithApple(),
+                height: 50,
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                text: isLoginMode.value
+                    ? 'Sign in with Apple'
+                    : 'Sign up with Apple',
+              ),
+              const SizedBox(height: 32),
+              TextButton(
+                onPressed: () {
+                  isLoginMode.value = !isLoginMode.value;
+                },
+                child: RichText(
+                  text: TextSpan(
+                    style: const TextStyle(color: Colors.black),
+                    children: [
+                      TextSpan(
+                        text: isLoginMode.value
+                            ? "Don't have an account?"
+                            : 'Already have an account?',
+                      ),
+                      TextSpan(
+                        text: isLoginMode.value ? 'Sign up' : 'Sign in',
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (!isLoginMode.value)
+                Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: Text(
+                    'By registering, you accept the Terms and Conditions and Privacy Policy.',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
