@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/mail_launcher_service.dart';
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/profile_section.dart';
@@ -86,6 +88,15 @@ class SettingsScreen extends StatelessWidget {
                 ),
               );
             },
+          ),
+          const SizedBox(height: 24),
+          const SettingsPageSectionHeader(title: 'Support'),
+          const SizedBox(height: 8),
+          SettingsPageSettingsTile(
+            icon: Icons.mail_outline,
+            title: 'Contact us',
+            subtitle: 'Send feedback or report bugs',
+            onTap: () => sl<MailLauncherService>().sendFeedback(context),
           ),
           const SizedBox(height: 24),
           const SettingsPageSectionHeader(title: 'About'),
