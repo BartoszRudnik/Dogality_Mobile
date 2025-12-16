@@ -14,6 +14,10 @@ import 'package:dogality/features/auth/domain/repositories/auth_repository.dart'
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
+import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
+import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
+import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
+import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart';
 import 'package:dogality/features/history/data/repositories/history_repository_impl.dart';
@@ -55,8 +59,14 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<BreedsLocalDataSource>(
       BreedsLocalDataSourceImpl.new,
     )
+    ..registerLazySingleton<ComparisonRemoteDataSource>(
+      ComparisonRemoteDataSourceImpl.new,
+    )
     ..registerLazySingleton<BreedsRepository>(
       () => BreedsRepositoryImpl(dataSource: sl()),
+    )
+    ..registerLazySingleton<ComparisonRepository>(
+      () => ComparisonRepositoryImpl(remoteDataSource: sl()),
     )
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(
@@ -103,6 +113,9 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactory<AuthCubit>(
       () => AuthCubit(authRepository: sl()),
+    )
+    ..registerFactory<ComparisonCubit>(
+      () => ComparisonCubit(repository: sl()),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(
