@@ -1,3 +1,4 @@
+import 'package:dogality/features/explore/presentation/widgets/ai_report_section.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_header.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_row.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
@@ -52,6 +53,8 @@ class BreedComparisonScreen extends StatelessWidget {
                 Expanded(child: BreedComparisonHeader(breed: breedB)),
               ],
             ),
+            const SizedBox(height: 32),
+            AIReportSection(breedA: breedA, breedB: breedB),
             const SizedBox(height: 32),
             BreedComparisonRow(
               label: 'Energy Level',
@@ -120,6 +123,7 @@ class BreedComparisonScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 32),
           ],
         ),
       ),
