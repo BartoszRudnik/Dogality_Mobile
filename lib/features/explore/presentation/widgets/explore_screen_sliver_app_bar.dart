@@ -40,7 +40,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
         centerTitle: false,
         titlePadding: const EdgeInsets.only(
           left: 16,
-          bottom: 60,
+          bottom: 64,
         ),
         title: Text(
           'Dogopedia',
