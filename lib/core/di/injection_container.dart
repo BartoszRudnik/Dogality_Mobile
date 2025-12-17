@@ -4,7 +4,6 @@ import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/auth_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
-import 'package:dogality/core/services/report_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
@@ -14,8 +13,14 @@ import 'package:dogality/features/auth/domain/repositories/auth_repository.dart'
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/report_availability_cubit.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/report_cubit.dart';
+import 'package:dogality/features/breed_report/data/datasources/breed_report_datasource.dart';
+import 'package:dogality/features/breed_report/data/datasources/breed_report_remote_datasource.dart';
+import 'package:dogality/features/breed_report/data/repositories/breed_report_availability_impl.dart';
+import 'package:dogality/features/breed_report/data/repositories/breed_report_repository_impl.dart';
+import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
+import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/breed_report_availability_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
@@ -50,7 +55,6 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<ReviewService>(ReviewService.new)
     ..registerLazySingleton<AnalyticsService>(AnalyticsService.new)
     ..registerLazySingleton<PurchaseService>(PurchaseService.new)
-    ..registerLazySingleton<ReportService>(ReportService.new)
     ..registerLazySingleton<StorageService>(StorageService.new)
     ..registerLazySingleton<MailLauncherService>(MailLauncherService.new)
     ..registerLazySingleton<ShareService>(ShareService.new)
@@ -60,6 +64,9 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<BreedsLocalDataSource>(
       BreedsLocalDataSourceImpl.new,
+    )
+    ..registerLazySingleton<BreedReportDatasource>(
+      BreedReportRemoteDatasource.new,
     )
     ..registerLazySingleton<ComparisonRemoteDataSource>(
       ComparisonRemoteDataSourceImpl.new,
@@ -79,6 +86,14 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<HistoryRepository>(
       () => HistoryRepositoryImpl(db: sl(), breedsRepository: sl()),
+    )
+    ..registerLazySingleton<BreedReportRepository>(
+      () => BreedReportRepositoryImpl(breedReportDatasource: sl()),
+    )
+    ..registerLazySingleton<BreedReportAvailabilityRepository>(
+      () => BreedReportAvailabilityRepositoryImpl(
+        breedReportRemoteDataSource: sl(),
+      ),
     )
     ..registerLazySingleton<WalletRepository>(
       WalletRepositoryImpl.new,
@@ -104,14 +119,16 @@ Future<void> initInjectionContainer() async {
       () => ExploreCubit(repository: sl(), analyticsService: sl()),
     )
     ..registerFactory<HistoryCubit>(() => HistoryCubit(repository: sl()))
-    ..registerFactory<ReportCubit>(
-      () => ReportCubit(
-        reportService: sl(),
+    ..registerFactory<BreedReportCubit>(
+      () => BreedReportCubit(
+        breedReportRepository: sl(),
         analyticsService: sl(),
       ),
     )
-    ..registerFactory<ReportAvailabilityCubit>(
-      () => ReportAvailabilityCubit(reportService: sl()),
+    ..registerFactory<BreedReportAvailabilityCubit>(
+      () => BreedReportAvailabilityCubit(
+        breedReportAvailabilityRepository: sl(),
+      ),
     )
     ..registerFactory<LoginCubit>(
       () => LoginCubit(authRepository: sl()),
