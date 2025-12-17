@@ -1,5 +1,5 @@
-import 'package:dogality/features/report/domain/entities/breed_report.dart';
-import 'package:dogality/features/report/presentation/widget/report_stat_tile.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_stat_tile.dart';
 import 'package:flutter/material.dart';
 
 class ReportGridStats extends StatelessWidget {

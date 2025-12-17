@@ -1,4 +1,4 @@
-import 'package:dogality/features/report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:flutter/material.dart';
 
 class ReportNamesCard extends StatelessWidget {
