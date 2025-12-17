@@ -3,7 +3,6 @@ import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/domain/services/matching_engine.dart';
 
 class CalculateMatchUseCase {
-
   CalculateMatchUseCase({
     required this.breedsRepository,
     required this.matchingEngine,

@@ -1,12 +1,12 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
-import 'package:dogality/features/report/domain/entities/breed_report.dart';
-import 'package:dogality/features/report/presentation/widget/report_fun_fact_card.dart';
-import 'package:dogality/features/report/presentation/widget/report_grid_stats.dart';
-import 'package:dogality/features/report/presentation/widget/report_list_item.dart';
-import 'package:dogality/features/report/presentation/widget/report_names_card.dart';
-import 'package:dogality/features/report/presentation/widget/report_section_title.dart';
-import 'package:dogality/features/report/presentation/widget/report_summary_card.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_fun_fact_card.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_grid_stats.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_list_item.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_names_card.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_section_title.dart';
+import 'package:dogality/features/breed_report/presentation/widget/report_summary_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 

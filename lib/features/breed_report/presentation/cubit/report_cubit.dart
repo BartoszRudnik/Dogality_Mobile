@@ -1,6 +1,6 @@
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/report_service.dart';
-import 'package:dogality/features/report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'report_state.dart';
