@@ -121,8 +121,7 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactory<ComparisonCubit>(
       () => ComparisonCubit(
-        comparisonRepository: sl(),
-        walletRepository: sl(),
+        repository: sl(),
       ),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(

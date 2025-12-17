@@ -35,33 +35,4 @@ class WalletRepositoryImpl implements WalletRepository {
       return false;
     }
   }
-
-  @override
-  Future<void> consumeCredit() async {
-    final user = _auth.currentUser;
-    if (user == null) return;
-
-    final docRef = _firestore.collection('users').doc(user.uid);
-
-    await _firestore.runTransaction((transaction) async {
-      final snapshot = await transaction.get(docRef);
-      if (!snapshot.exists) return;
-
-      final walletData =
-          snapshot.data()?['wallet'] as Map<String, dynamic>?;
-      if (walletData == null) return;
-
-      final hasUnlimited = walletData['has_unlimited_comparisons'] == true;
-
-      if (hasUnlimited) return;
-
-      final currentCredits = walletData['report_credits'] as int? ?? 0;
-
-      if (currentCredits > 0) {
-        transaction.update(docRef, {
-          'wallet.report_credits': FieldValue.increment(-1),
-        });
-      }
-    });
-  }
 }
