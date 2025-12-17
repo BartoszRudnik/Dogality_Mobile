@@ -14,6 +14,8 @@ import 'package:dogality/features/auth/domain/repositories/auth_repository.dart'
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/report_availability_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/report_cubit.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
@@ -29,8 +31,6 @@ import 'package:dogality/features/quiz/data/repositories/breeds_repository_impl.
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/report_availability_cubit.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/report_cubit.dart';
 import 'package:dogality/features/results/domain/services/matching_engine.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
