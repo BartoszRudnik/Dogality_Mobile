@@ -76,6 +76,7 @@ class GenerateReportCard extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (_) => const PaywallPage(),
                     fullscreenDialog: true,
+                    settings: const RouteSettings(name: 'PaywallPage'),
                   ),
                 );
 

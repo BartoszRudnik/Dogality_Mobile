@@ -26,3 +26,10 @@ final class ComparisonFailure extends ComparisonState {
   @override
   List<Object?> get props => [message];
 }
+
+final class ComparisonPremiumRequired extends ComparisonState {
+  const ComparisonPremiumRequired();
+
+  @override
+  List<Object?> get props => [];
+}

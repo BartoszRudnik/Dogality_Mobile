@@ -1,3 +1,4 @@
+import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +161,68 @@ class AIReportSection extends StatelessWidget {
                           context,
                         ).textTheme.bodyMedium?.copyWith(height: 1.6),
                       ),
+                ),
+              ),
+              ComparisonPremiumRequired() => Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Colors.amber.shade100, Colors.orange.shade100],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.orange, width: 2),
+                ),
+                child: Column(
+                  children: [
+                    const Icon(
+                      Icons.lock_outline,
+                      size: 48,
+                      color: Colors.deepOrange,
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Unlock Expert Comparison',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.deepOrange,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      "You've run out of credits. Get the Decision Bundle to compare unlimited breeds!",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.brown),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () async {
+                        final comparisonCubit = context
+                            .read<ComparisonCubit>();
+
+                        await Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (context) => const PaywallPage(),
+                            settings: const RouteSettings(
+                              name: 'PaywallPage',
+                            ),
+                          ),
+                        );
+
+                        await comparisonCubit.generateComparison(
+                          breedA.name,
+                          breedB.name,
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.deepOrange,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: const Text('UNLOCK NOW'),
+                    ),
+                  ],
                 ),
               ),
             },
