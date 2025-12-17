@@ -54,22 +54,71 @@ class GenerateReportCard extends StatelessWidget {
                 breedName: breed.name,
               );
             }
-          } else if (state is BreedReportError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  state.message,
-                  style: const TextStyle(color: AppColors.backgroundLight),
-                ),
-                behavior: SnackBarBehavior.floating,
-                backgroundColor: AppColors.error,
-              ),
-            );
           }
         },
         builder: (context, state) {
           final theme = Theme.of(context);
           final isDark = theme.brightness == Brightness.dark;
+
+          if (state is BreedReportError) {
+            return Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.red.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: Colors.red.withValues(alpha: 0.2),
+                ),
+              ),
+              child: Column(
+                children: [
+                  const Icon(
+                    Icons.error_outline_rounded,
+                    color: Colors.red,
+                    size: 40,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Failed to generate report',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.red[800],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    state.message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.red[600]),
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        await context
+                            .read<BreedReportCubit>()
+                            .generateBreedReport(
+                              breedId: breed.id,
+                              breedName: breed.name,
+                            );
+                      },
+                      icon: const Icon(Icons.refresh, size: 20),
+                      label: const Text('Try Again'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.red,
+                        side: const BorderSide(color: Colors.red),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
 
           var title = 'AI-Powered Report';
           var description =
