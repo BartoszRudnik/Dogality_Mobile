@@ -207,24 +207,36 @@ export const onRevenueCatEvent = onRequest(async (req, res) => {
 
     const userId = event.app_user_id;
     const productId = event.product_id;
-    const type = event.type;
+    const type = event.type; 
 
-    if (productId === "decision_bundle_lifetime") {
-      if (type === "INITIAL_PURCHASE" || type === "NON_RENEWING_PURCHASE") {
-        const userRef = db.collection("users").doc(userId);
+    if (type !== "INITIAL_PURCHASE" && type !== "NON_RENEWING_PURCHASE" && type !== "RENEWAL") {
+       res.status(200).send("Ignored event type");
+       return;
+    }
 
-        await userRef.set(
-          {
-            wallet: {
-              has_unlimited_comparisons: true, 
-              report_credits: admin.firestore.FieldValue.increment(1),
-            },
+    const userRef = db.collection("users").doc(userId);
+
+    if (productId === "dogality_lifetime_access") {    
+      await userRef.set(
+        {
+          wallet: {
+            has_unlimited_comparisons: true,
           },
-          { merge: true }
-        );
+        },
+        { merge: true }
+      );
+      logger.info(`Granted UNLIMITED access to user: ${userId}`);
 
-        logger.info(`Granted Decision Bundle to user: ${userId}`);
-      }
+    } else if (productId === "dogality_credits_3") {   
+      await userRef.set(
+        {
+          wallet: {          
+            report_credits: admin.firestore.FieldValue.increment(3),
+          },
+        },
+        { merge: true }
+      );
+      logger.info(`Added 3 credits to user: ${userId}`);
     }
 
     res.status(200).send("OK");
