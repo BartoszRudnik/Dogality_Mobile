@@ -126,7 +126,7 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 16),
                   const BenefitRow(text: 'Detailed AI Breed Reports'),
                   const BenefitRow(text: 'Training & Health Insights'),
-                  const BenefitRow(text: 'Unlimited Breed Comparisons'),
+                  const BenefitRow(text: 'Breed Comparisons'),
                   const SizedBox(height: 32),
                   if (isLoading.value)
                     const Center(
