@@ -19,7 +19,6 @@ import 'package:dogality/features/breed_report/data/repositories/breed_report_av
 import 'package:dogality/features/breed_report/data/repositories/breed_report_repository_impl.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/breed_report_availability_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
@@ -123,10 +122,6 @@ Future<void> initInjectionContainer() async {
       () => BreedReportCubit(
         breedReportRepository: sl(),
         analyticsService: sl(),
-      ),
-    )
-    ..registerFactory<BreedReportAvailabilityCubit>(
-      () => BreedReportAvailabilityCubit(
         breedReportAvailabilityRepository: sl(),
       ),
     )
