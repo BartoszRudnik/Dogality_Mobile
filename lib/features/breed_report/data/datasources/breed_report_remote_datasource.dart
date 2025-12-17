@@ -1,12 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:dogality/features/breed_report/data/datasources/breed_report_datasource.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class ReportService {
+class BreedReportRemoteDatasource implements BreedReportDatasource {
   final FirebaseFunctions _functions = FirebaseFunctions.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
+  @override
   Future<Map<String, dynamic>> generateReport({
     required String breedName,
     required String breedId,
@@ -20,27 +22,39 @@ class ReportService {
           });
 
       return Map<String, dynamic>.from(
-        result.data['report'] as Map<String, dynamic>,
+        result.data['report'] as Map<dynamic, dynamic>,
       );
-    } catch (_) {
+    } on Exception catch (_) {
       rethrow;
     }
   }
 
-  Future<Map<String, dynamic>?> fetchExistingReport(String breedId) async {
+  @override
+  Future<Map<String, dynamic>?> fetchExistingReport({
+    required String breedId,
+  }) async {
     try {
       final userId = _auth.currentUser?.uid;
       if (userId == null) return null;
 
-      final docSnap = await _firestore
+      final unlockedSnap = await _firestore
           .collection('users')
           .doc(userId)
-          .collection('reports')
+          .collection('unlocked_reports')
           .doc(breedId)
           .get();
 
-      if (docSnap.exists) {
-        return docSnap.data();
+      if (!unlockedSnap.exists) {
+        return null;
+      }
+
+      final globalSnap = await _firestore
+          .collection('breed_reports')
+          .doc(breedId)
+          .get();
+
+      if (globalSnap.exists) {
+        return globalSnap.data();
       }
 
       return null;

@@ -1,7 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/core/services/share_service.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/report_availability_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/breed_report_availability_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/page/report_page.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -133,15 +133,15 @@ class SavedDogCard extends StatelessWidget {
                 ),
                 BlocProvider(
                   create: (_) =>
-                      sl<ReportAvailabilityCubit>()
-                        ..checkAvailability(breed.id).ignore(),
+                      sl<BreedReportAvailabilityCubit>()
+                        ..checkBreedReportAvailability(breed.id).ignore(),
                   child:
                       BlocBuilder<
-                        ReportAvailabilityCubit,
-                        ReportAvailabilityState
+                        BreedReportAvailabilityCubit,
+                        BreedReportAvailabilityState
                       >(
                         builder: (context, state) {
-                          if (state is ReportAvailable) {
+                          if (state is BreedReportAvailable) {
                             return IconButton(
                               icon: const Icon(
                                 Icons.description,

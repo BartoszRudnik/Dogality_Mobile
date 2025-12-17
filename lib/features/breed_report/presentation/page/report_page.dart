@@ -1,6 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/report_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/screen/report_screen.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
@@ -21,13 +21,13 @@ class ReportPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) {
-        final cubit = sl<ReportCubit>();
+        final cubit = sl<BreedReportCubit>();
 
         if (initialReport != null) {
-          cubit.setLoadedReport(initialReport!);
+          cubit.setLoadedBreedReport(initialReport!);
         } else {
           cubit
-              .generateReport(
+              .generateBreedReport(
                 breedName: breed.name,
                 breedId: breed.id,
               )
@@ -36,9 +36,9 @@ class ReportPage extends StatelessWidget {
         return cubit;
       },
       child: Scaffold(
-        body: BlocBuilder<ReportCubit, ReportState>(
+        body: BlocBuilder<BreedReportCubit, BreedReportState>(
           builder: (context, state) {
-            if (state is ReportLoading) {
+            if (state is BreedReportLoading) {
               return const ScanningRadarPage(
                 messages: [
                   'Connecting to AI Intelligence...',
@@ -49,7 +49,7 @@ class ReportPage extends StatelessWidget {
                   'Finalizing your Premium Report...',
                 ],
               );
-            } else if (state is ReportError) {
+            } else if (state is BreedReportError) {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -66,8 +66,9 @@ class ReportPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     TextButton(
-                      onPressed: () =>
-                          context.read<ReportCubit>().generateReport(
+                      onPressed: () => context
+                          .read<BreedReportCubit>()
+                          .generateBreedReport(
                             breedName: breed.name,
                             breedId: breed.id,
                           ),
@@ -76,7 +77,7 @@ class ReportPage extends StatelessWidget {
                   ],
                 ),
               );
-            } else if (state is ReportLoaded) {
+            } else if (state is BreedReportLoaded) {
               return ReportScreen(breed: breed, report: state.report);
             }
             return const SizedBox.shrink();

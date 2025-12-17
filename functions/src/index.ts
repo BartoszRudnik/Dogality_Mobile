@@ -44,71 +44,133 @@ export const generateBreedReport = onCall(
     }
 
     const userId = auth.uid;
+   
     const { breedName, breedId } = data as { breedName?: string; breedId?: string };
 
     if (!breedName || !breedId) {
       throw new HttpsError("invalid-argument", "Missing breedName or breedId.");
     }
 
-    const reportRef = db
-      .collection("users")
-      .doc(userId)
-      .collection("reports")
-      .doc(breedId);
+    const db = admin.firestore();
+    const userRef = db.collection("users").doc(userId);
+    
+    const unlockedRef = userRef.collection("unlocked_reports").doc(breedId);
+   
+    const globalCacheRef = db.collection("breed_reports").doc(breedId);
 
-    const existingReport = await reportRef.get();
-    if (existingReport.exists) {
-      return { status: "already_exists", report: existingReport.data() };
+    
+    const unlockedSnap = await unlockedRef.get();
+
+    if (unlockedSnap.exists) {
+     
+      const globalSnap = await globalCacheRef.get();
+      
+      if (globalSnap.exists) {
+        logger.info(`Returning UNLOCKED cached report for user ${userId}`);
+        return { 
+          status: "success", 
+          report: globalSnap.data(), 
+          source: "unlocked_cache" 
+        };
+      }     
     }
 
-    const openai = new OpenAI({ apiKey: openAiApiKey.value() });
+    let hasUnlimited = false;
+    let credits = 0;
 
-    try {
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
-        messages: [
-          {
-            role: "system",
-            content: "You are a canine expert. Generate a detailed dog breed report in JSON format.",
-          },
-          {
-            role: "user",
-            content: `Generate a detailed report for the dog breed: ${breedName}. Ensure "suggested_names" contains exactly 5 creative names that fit the breed's personality or origin.
-            JSON Structure:
+    if (!unlockedSnap.exists) {
+      const userSnap = await userRef.get();
+      const wallet = userSnap.data()?.wallet || {};
+      hasUnlimited = wallet.has_unlimited_comparisons === true; 
+      credits = wallet.report_credits || 0;
+
+      if (!hasUnlimited && credits <= 0) {
+        throw new HttpsError(
+          "resource-exhausted",
+          "Insufficient credits to generate new report."
+        );
+      }
+    }
+
+    let reportData = (await globalCacheRef.get()).data();
+    let source = "cache";
+
+    if (!reportData) {
+      logger.info(`Cache miss for breed ${breedId}. Calling OpenAI...`);
+      const openai = new OpenAI({ apiKey: openAiApiKey.value() });
+
+      try {
+        const completion = await openai.chat.completions.create({
+          model: "gpt-4o-mini",
+          messages: [
             {
-              "summary": "2 sentences intro",
-              "training_tips": ["tip1", "tip2", "tip3"],
-              "health_risks": ["risk1", "risk2"],
-              "monthly_cost_estimate_usd": 100,
-              "best_for": "Families with kids",
-              "fun_fact": "Did you know...",
-              "suggested_names": ["Name1", "Name2", "Name3", "Name4", "Name5"]
-            }
-            Return ONLY raw JSON, no markdown.`,
-          },
-        ],
-        response_format: { type: "json_object" },
+              role: "system",
+              content: "You are a canine expert. Generate a detailed dog breed report in JSON format.",
+            },
+            {
+              role: "user",
+              content: `Generate a detailed report for the dog breed: ${breedName}. Ensure "suggested_names" contains exactly 5 creative names.
+              JSON Structure:
+              {
+                "summary": "2 sentences intro",
+                "training_tips": ["tip1", "tip2", "tip3"],
+                "health_risks": ["risk1", "risk2"],
+                "monthly_cost_estimate_usd": 100,
+                "best_for": "Families with kids",
+                "fun_fact": "Did you know...",
+                "suggested_names": ["Name1", "Name2", "Name3", "Name4", "Name5"]
+              }
+              Return ONLY raw JSON, no markdown.`,
+            },
+          ],
+          response_format: { type: "json_object" },
+        });
+
+        const content = completion.choices[0].message.content;
+        if (!content) throw new Error("No content from AI");
+
+        reportData = JSON.parse(content);
+      
+        reportData = {
+          ...reportData,
+          breedId,
+          breedName,
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        };
+      
+        await globalCacheRef.set(reportData);
+        source = "openai";
+
+      } catch (error) {
+        logger.error("AI Error:", error);
+        throw new HttpsError("internal", "AI generation failed.");
+      }
+    }
+
+    if (!unlockedSnap.exists) {
+      const batch = db.batch();
+
+      batch.set(unlockedRef, {
+        unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
+        breedId: breedId,
+        breedName: breedName 
       });
 
-      const content = completion.choices[0].message.content;
-      if (!content) throw new Error("No content from AI");
+      if (!hasUnlimited) {
+        batch.update(userRef, {
+          "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+        });
+        logger.info(`Consumed 1 credit for breed report: ${breedId}`);
+      }
 
-      const reportData = JSON.parse(content);
-
-      const finalData = {
-        ...reportData,
-        breedId,
-        breedName,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      };
-
-      await reportRef.set(finalData);
-
-      return { status: "created", report: finalData };
-    } catch (error) {
-      logger.error("AI Error:", error);
-      throw new HttpsError("internal", "AI generation failed.");
+      await batch.commit();
     }
+
+    return { 
+      status: "success", 
+      report: reportData, 
+      source: source 
+    };
   }
 );
 
