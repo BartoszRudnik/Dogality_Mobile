@@ -35,6 +35,8 @@ import 'package:dogality/features/results/domain/services/matching_engine.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
+import 'package:dogality/features/wallet/data/repositories/wallet_repository_impl.dart';
+import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
@@ -78,6 +80,9 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<HistoryRepository>(
       () => HistoryRepositoryImpl(db: sl(), breedsRepository: sl()),
     )
+    ..registerLazySingleton<WalletRepository>(
+      WalletRepositoryImpl.new,
+    )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
         breedsRepository: sl(),
@@ -115,7 +120,10 @@ Future<void> initInjectionContainer() async {
       () => AuthCubit(authRepository: sl()),
     )
     ..registerFactory<ComparisonCubit>(
-      () => ComparisonCubit(repository: sl()),
+      () => ComparisonCubit(
+        comparisonRepository: sl(),
+        walletRepository: sl(),
+      ),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(

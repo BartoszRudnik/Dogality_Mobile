@@ -9,10 +9,10 @@ part 'comparison_state.dart';
 
 class ComparisonCubit extends Cubit<ComparisonState> {
   ComparisonCubit({
-    required ComparisonRepository repository,
+    required ComparisonRepository comparisonRepository,
     required WalletRepository walletRepository,
   }) : _walletRepository = walletRepository,
-       _comparisonRepository = repository,
+       _comparisonRepository = comparisonRepository,
        super(ComparisonInitial());
 
   final ComparisonRepository _comparisonRepository;
