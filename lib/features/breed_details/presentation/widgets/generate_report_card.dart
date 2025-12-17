@@ -1,10 +1,10 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
-import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/report_availability_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/breed_report/presentation/page/report_page.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
