@@ -15,3 +15,14 @@ class BreedReportError extends BreedReportState {
   BreedReportError(this.message);
   final String message;
 }
+
+class BreedReportPremiumRequired extends BreedReportState {
+  BreedReportPremiumRequired();
+}
+
+class BreedReportAvailable extends BreedReportState {
+  BreedReportAvailable(this.report);
+  final BreedReport report;
+}
+
+class BreedReportMissing extends BreedReportState {}

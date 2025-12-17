@@ -1,6 +1,8 @@
+import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,12 +11,18 @@ part 'breed_report_state.dart';
 class BreedReportCubit extends Cubit<BreedReportState> {
   BreedReportCubit({
     required BreedReportRepository breedReportRepository,
+    required BreedReportAvailabilityRepository
+    breedReportAvailabilityRepository,
     required AnalyticsService analyticsService,
-  }) : _analyticsService = analyticsService,
+  }) : _breedReportAvailabilityRepository =
+           breedReportAvailabilityRepository,
+       _analyticsService = analyticsService,
        _breedReportRepository = breedReportRepository,
        super(BreedReportInitial());
 
   final BreedReportRepository _breedReportRepository;
+  final BreedReportAvailabilityRepository
+  _breedReportAvailabilityRepository;
   final AnalyticsService _analyticsService;
 
   Future<void> generateBreedReport({
@@ -38,7 +46,27 @@ class BreedReportCubit extends Cubit<BreedReportState> {
         emit(BreedReportLoaded(report));
 
       case Failure(error: final failure):
-        emit(BreedReportError(failure.message));
+        if (failure is QuotaFailure) {
+          emit(BreedReportPremiumRequired());
+        } else {
+          emit(BreedReportError(failure.message));
+        }
+    }
+  }
+
+  Future<void> checkBreedReportAvailability(String breedId) async {
+    emit(BreedReportLoading());
+
+    final result = await _breedReportAvailabilityRepository
+        .checkBreedReportAvailability(
+          breedId,
+        );
+
+    switch (result) {
+      case Success(value: final report):
+        emit(BreedReportAvailable(report));
+      case Failure():
+        emit(BreedReportMissing());
     }
   }
 

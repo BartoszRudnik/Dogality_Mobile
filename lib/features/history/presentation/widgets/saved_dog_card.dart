@@ -1,8 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/core/services/share_service.dart';
-import 'package:dogality/features/breed_report/presentation/cubit/breed_report_availability_cubit.dart';
-import 'package:dogality/features/breed_report/presentation/page/report_page.dart';
+import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -133,39 +133,35 @@ class SavedDogCard extends StatelessWidget {
                 ),
                 BlocProvider(
                   create: (_) =>
-                      sl<BreedReportAvailabilityCubit>()
+                      sl<BreedReportCubit>()
                         ..checkBreedReportAvailability(breed.id).ignore(),
-                  child:
-                      BlocBuilder<
-                        BreedReportAvailabilityCubit,
-                        BreedReportAvailabilityState
-                      >(
-                        builder: (context, state) {
-                          if (state is BreedReportAvailable) {
-                            return IconButton(
-                              icon: const Icon(
-                                Icons.description,
-                                color: Colors.green,
+                  child: BlocBuilder<BreedReportCubit, BreedReportState>(
+                    builder: (context, state) {
+                      if (state is BreedReportAvailable) {
+                        return IconButton(
+                          icon: const Icon(
+                            Icons.description,
+                            color: Colors.green,
+                          ),
+                          tooltip: 'View AI Report',
+                          onPressed: () async {
+                            await Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => BreedReportPage(
+                                  breed: breed,
+                                  initialReport: state.report,
+                                ),
+                                settings: const RouteSettings(
+                                  name: 'PremiumReportPage',
+                                ),
                               ),
-                              tooltip: 'View AI Report',
-                              onPressed: () async {
-                                await Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => ReportPage(
-                                      breed: breed,
-                                      initialReport: state.report,
-                                    ),
-                                    settings: const RouteSettings(
-                                      name: 'PremiumReportPage',
-                                    ),
-                                  ),
-                                );
-                              },
                             );
-                          }
-                          return const SizedBox.shrink();
-                        },
-                      ),
+                          },
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
                 ),
               ],
             ),
