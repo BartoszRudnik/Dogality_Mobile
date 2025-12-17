@@ -133,68 +133,112 @@ export const compareBreeds = onCall(
     const sortedBreeds = [breed1, breed2].sort();
     const docId = `${sortedBreeds[0]}_vs_${sortedBreeds[1]}`
       .toLowerCase()
-      .replace(/\s+/g, "_"); 
+      .replace(/\s+/g, "_");
+
+    const userId = auth.uid;
+    const userRef = db.collection("users").doc(userId);
+    const unlockedRef = userRef.collection("unlocked_comparisons").doc(docId);
+
+    const unlockedSnap = await unlockedRef.get();
+
+    if (unlockedSnap.exists) {
+      const globalCacheSnap = await db.collection("breed_comparisons").doc(docId).get();
+      if (globalCacheSnap.exists) {
+        logger.info(`Returning UNLOCKED cached report for user ${userId}`);
+        return {
+          markdown: globalCacheSnap.data()?.markdown,
+          source: "unlocked_cache",
+        };
+      }     
+    }
+    
+    let hasUnlimited = false;
+    let credits = 0;
+
+    if (!unlockedSnap.exists) {
+      const userSnap = await userRef.get();
+      const wallet = userSnap.data()?.wallet || {};
+      hasUnlimited = wallet.has_unlimited_comparisons === true;
+      credits = wallet.report_credits || 0;
+
+      if (!hasUnlimited && credits <= 0) {
+        throw new HttpsError(
+          "resource-exhausted",
+          "Insufficient credits to generate new report."
+        );
+      }
+    }
 
     const comparisonRef = db.collection("breed_comparisons").doc(docId);
-    const docSnap = await comparisonRef.get();
+    let comparisonSnap = await comparisonRef.get();
+    
+    let markdownContent = comparisonSnap.data()?.markdown;
+    let source = "cache";
 
-    if (docSnap.exists) {
-      logger.info(`Cache hit for ${docId}`);
-      return {
-        markdown: docSnap.data()?.markdown,
-        source: "cache",
-      };
+    if (!comparisonSnap.exists) {
+      logger.info(`Cache miss for ${docId}. Calling OpenAI...`);
+      const openai = new OpenAI({ apiKey: openAiApiKey.value() });
+
+      const systemPrompt = `
+        You are an expert cynologist working for the 'Dogality' app.
+        Compare the following two dog breeds: ${sortedBreeds[0]} and ${sortedBreeds[1]}.
+        Structure your response in strict Markdown format.
+        Use emojis liberally.
+        Include sections: 🏆 At a Glance, 🏠 Living Conditions, ⚡ Energy & Activity, 🧠 Trainability, 🛁 Grooming & Health, 💡 Final Verdict.
+        Start directly with Markdown.
+      `;
+
+      try {
+        const completion = await openai.chat.completions.create({
+          model: "gpt-4o-mini",
+          messages: [{ role: "system", content: systemPrompt }],
+          temperature: 0.7,
+        });
+
+        markdownContent = completion.choices[0].message.content;
+        source = "openai";
+
+        await comparisonRef.set({
+          breed1: sortedBreeds[0],
+          breed2: sortedBreeds[1],
+          markdown: markdownContent,
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+          generatedBy: userId,
+        });
+      } catch (error) {
+        logger.error("OpenAI Error:", error);
+        throw new HttpsError("internal", "Failed to generate report.");
+      }
     }
 
-    logger.info(`Cache miss for ${docId}. Calling OpenAI...`);
-    const openai = new OpenAI({ apiKey: openAiApiKey.value() });
+    if (!unlockedSnap.exists) {
+      const batch = db.batch();
 
-    const systemPrompt = `
-      You are an expert cynologist working for the 'Dogality' app.
-      Compare the following two dog breeds: ${breed1} and ${breed2}.
-      
-      Structure your response in strict Markdown format.
-      Use emojis liberally to make it engaging.
-      
-      Include these exact sections:
-      1. 🏆 **At a Glance** (A quick summary of who fits whom better)
-      2. 🏠 **Living Conditions** (Apartment vs House)
-      3. ⚡ **Energy & Activity** (Exercise needs)
-      4. 🧠 **Trainability** (Intelligence and stubbornness)
-      5. 🛁 **Grooming & Health** (Shedding and common issues)
-      6. 💡 **Final Verdict** (Summary)
-
-      Keep the tone professional but fun.
-      Do not add any introductory text, start directly with Markdown.
-    `;
-
-    try {
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
-        messages: [{ role: "system", content: systemPrompt }],
-        temperature: 0.7,
-      });
-
-      const generatedText = completion.choices[0].message.content;
-
-      await comparisonRef.set({
+      batch.set(unlockedRef, {
+        unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
         breed1: sortedBreeds[0],
         breed2: sortedBreeds[1],
-        markdown: generatedText,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-        generatedBy: auth.uid,
       });
 
-      return {
-        markdown: generatedText,
-        source: "openai",
-      };
-    } catch (error) {
-      logger.error("OpenAI Comparison Error:", error);
-      throw new HttpsError("internal", "Failed to generate comparison report.");
+      if (!hasUnlimited) {
+        batch.update(userRef, {
+          "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+        });
+        logger.info(`Consumed 1 credit from user ${userId}`);
+      } else {
+        logger.info(`User ${userId} has unlimited access. No credit consumed.`);
+      }
+
+      await batch.commit();
     }
+
+    return {
+      markdown: markdownContent,
+      source: source,
+    };
   }
 );
+
 
 export const onRevenueCatEvent = onRequest(async (req, res) => {
   try {
