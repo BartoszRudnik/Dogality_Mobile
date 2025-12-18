@@ -1,10 +1,10 @@
+import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 
 class AIReportSection extends StatelessWidget {
   const AIReportSection({
@@ -252,25 +252,8 @@ class AIReportSection extends StatelessWidget {
                   ],
                 ),
                 padding: const EdgeInsets.all(16),
-                child: MarkdownBody(
-                  data: report.markdownContent,
-                  selectable: true,
-                  styleSheet:
-                      MarkdownStyleSheet.fromTheme(
-                        Theme.of(context),
-                      ).copyWith(
-                        h1: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(
-                              color: Theme.of(context).primaryColor,
-                            ),
-                        h2: Theme.of(context).textTheme.titleLarge
-                            ?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                        p: Theme.of(
-                          context,
-                        ).textTheme.bodyMedium?.copyWith(height: 1.6),
-                      ),
+                child: DogalityMarkdownViewer(
+                  content: report.markdownContent,
                 ),
               ),
 

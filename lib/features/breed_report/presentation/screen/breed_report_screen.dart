@@ -1,9 +1,9 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 
 class BreedReportScreen extends StatelessWidget {
   const BreedReportScreen({
@@ -66,33 +66,7 @@ class BreedReportScreen extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  MarkdownBody(
-                    data: report.markdownContent,
-                    selectable: true,
-                    styleSheet:
-                        MarkdownStyleSheet.fromTheme(
-                          Theme.of(context),
-                        ).copyWith(
-                          h1: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(
-                                color: Theme.of(context).primaryColor,
-                                fontWeight: FontWeight.bold,
-                              ),
-                          h2: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                          p: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                height: 1.6,
-                                fontSize: 16,
-                              ),
-                          listBullet: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context).primaryColor,
-                              ),
-                        ),
-                  ),
+                  DogalityMarkdownViewer(content: report.markdownContent),
                   const SizedBox(height: 40),
                 ],
               ),
