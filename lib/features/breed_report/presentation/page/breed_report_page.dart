@@ -1,6 +1,6 @@
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
-import 'package:dogality/features/breed_report/presentation/screen/report_screen.dart';
+import 'package:dogality/features/breed_report/presentation/screen/breed_report_screen.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +79,7 @@ class BreedReportPage extends HookWidget {
               ),
             );
           } else if (state is BreedReportLoaded) {
-            return ReportScreen(breed: breed, report: state.report);
+            return BreedReportScreen(breed: breed, report: state.report);
           }
           return const SizedBox.shrink();
         },

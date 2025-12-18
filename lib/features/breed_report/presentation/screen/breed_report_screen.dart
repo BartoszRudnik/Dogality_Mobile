@@ -1,17 +1,12 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
-import 'package:dogality/features/breed_report/presentation/widget/report_fun_fact_card.dart';
-import 'package:dogality/features/breed_report/presentation/widget/report_grid_stats.dart';
-import 'package:dogality/features/breed_report/presentation/widget/report_list_item.dart';
-import 'package:dogality/features/breed_report/presentation/widget/report_names_card.dart';
-import 'package:dogality/features/breed_report/presentation/widget/report_section_title.dart';
-import 'package:dogality/features/breed_report/presentation/widget/report_summary_card.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 
-class ReportScreen extends StatelessWidget {
-  const ReportScreen({
+class BreedReportScreen extends StatelessWidget {
+  const BreedReportScreen({
     required this.breed,
     required this.report,
     super.key,
@@ -23,7 +18,6 @@ class ReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const goldColor = Color(0xFFFFD700);
 
     return Scaffold(
       body: CustomScrollView(
@@ -72,44 +66,32 @@ class ReportScreen extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  ReportSummaryCard(
-                    report: report,
-                  ),
-                  const SizedBox(height: 16),
-                  ReportGridStats(
-                    report: report,
-                    goldColor: goldColor,
-                  ),
-                  const SizedBox(height: 24),
-                  if (report.suggestedNames.isNotEmpty) ...[
-                    ReportNamesCard(report: report),
-                    const SizedBox(height: 24),
-                  ],
-                  const ReportSectionTitle(
-                    title: 'Training Tips',
-                    icon: Icons.school,
-                  ),
-                  ...report.trainingTips.map(
-                    (tip) => ReportListItem(
-                      text: tip,
-                      bulletColor: AppColors.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  const ReportSectionTitle(
-                    title: 'Health Risks',
-                    icon: Icons.medical_services,
-                  ),
-                  ...report.healthRisks.map(
-                    (risk) => ReportListItem(
-                      text: risk,
-                      bulletColor: Colors.orangeAccent,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  ReportFunFactCard(
-                    funFact: report.funFact,
-                    goldColor: goldColor,
+                  MarkdownBody(
+                    data: report.markdownContent,
+                    selectable: true,
+                    styleSheet:
+                        MarkdownStyleSheet.fromTheme(
+                          Theme.of(context),
+                        ).copyWith(
+                          h1: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(
+                                color: Theme.of(context).primaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                          h2: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                          p: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                height: 1.6,
+                                fontSize: 16,
+                              ),
+                          listBullet: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).primaryColor,
+                              ),
+                        ),
                   ),
                   const SizedBox(height: 40),
                 ],
