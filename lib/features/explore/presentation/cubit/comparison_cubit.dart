@@ -30,4 +30,21 @@ class ComparisonCubit extends Cubit<ComparisonState> {
         }
     }
   }
+
+  Future<void> checkAvailability(String breed1, String breed2) async {
+    try {
+      final report = await _repository.getUnlockedReport(breed1, breed2);
+
+      if (report != null) {
+        emit(ComparisonAvailable(report: report));
+      }
+    } on Exception catch (_) {}
+  }
+
+  void showUnlockedReport() {
+    if (state is ComparisonAvailable) {
+      final report = (state as ComparisonAvailable).report;
+      emit(ComparisonSuccess(report: report));
+    }
+  }
 }

@@ -33,3 +33,12 @@ final class ComparisonPremiumRequired extends ComparisonState {
   @override
   List<Object?> get props => [];
 }
+
+final class ComparisonAvailable extends ComparisonState {
+  const ComparisonAvailable({required this.report});
+
+  final ComparisonResultModel report;
+
+  @override
+  List<Object?> get props => [report];
+}
