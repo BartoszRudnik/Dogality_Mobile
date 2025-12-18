@@ -1,3 +1,4 @@
+import 'package:dogality/features/history/presentation/widgets/my_reports_list.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_breed_list.dart';
 import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -22,7 +23,6 @@ class HistoryScreen extends StatelessWidget {
           ),
           backgroundColor: theme.appBarTheme.backgroundColor,
           elevation: 0,
-          centerTitle: false,
           automaticallyImplyLeading: false,
           actions: [
             IconButton(
@@ -37,6 +37,7 @@ class HistoryScreen extends StatelessWidget {
             ),
           ],
           bottom: const TabBar(
+            dividerHeight: 0,
             indicatorColor: AppColors.primary,
             labelColor: AppColors.primary,
             unselectedLabelColor: Colors.grey,
