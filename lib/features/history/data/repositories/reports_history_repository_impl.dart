@@ -1,0 +1,57 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dogality/features/history/domain/entities/unlocked_comparison_item.dart';
+import 'package:dogality/features/history/domain/entities/unlocked_report_item.dart';
+import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  @override
+  Future<List<UnlockedReportItem>> getUnlockedBreedReports() async {
+    final userId = _auth.currentUser?.uid;
+    if (userId == null) return [];
+
+    final snapshot = await _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('unlocked_reports')
+        .orderBy('unlockedAt', descending: true)
+        .get();
+
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return UnlockedReportItem(
+        id: doc.id,
+        breedName: data['breedName'] as String? ?? 'Unknown Breed',
+        unlockedAt:
+            (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      );
+    }).toList();
+  }
+
+  @override
+  Future<List<UnlockedComparisonItem>> getUnlockedComparisons() async {
+    final userId = _auth.currentUser?.uid;
+    if (userId == null) return [];
+
+    final snapshot = await _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('unlocked_comparisons')
+        .orderBy('unlockedAt', descending: true)
+        .get();
+
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return UnlockedComparisonItem(
+        id: doc.id,
+        breed1: data['breed1'] as String? ?? 'Unknown',
+        breed2: data['breed2'] as String? ?? 'Unknown',
+        unlockedAt:
+            (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      );
+    }).toList();
+  }
+}
