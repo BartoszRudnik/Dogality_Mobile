@@ -67,8 +67,8 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<BreedReportDatasource>(
       BreedReportRemoteDatasource.new,
     )
-    ..registerLazySingleton<ComparisonRemoteDataSource>(
-      ComparisonRemoteDataSourceImpl.new,
+    ..registerLazySingleton<ComparisonDataSource>(
+      ComparisonRemoteDataSource.new,
     )
     ..registerLazySingleton<BreedsRepository>(
       () => BreedsRepositoryImpl(dataSource: sl()),

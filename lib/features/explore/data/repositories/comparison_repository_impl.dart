@@ -1,13 +1,13 @@
 import 'package:cloud_functions/cloud_functions.dart' hide Result;
 import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
-import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
+import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/models/comparison_result_model.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
 
 class ComparisonRepositoryImpl implements ComparisonRepository {
   ComparisonRepositoryImpl({required this.remoteDataSource});
-  final ComparisonRemoteDataSource remoteDataSource;
+  final ComparisonDataSource remoteDataSource;
 
   @override
   Future<Result<ComparisonResultModel, AppFailure>> getComparison(
@@ -60,7 +60,7 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
 
     if (data != null) {
       return ComparisonResultModel(
-        markdownContent: data['markdown'] ?? '',
+        markdownContent: data['markdown'] as String? ?? '',
         source: 'cache_local',
       );
     }
