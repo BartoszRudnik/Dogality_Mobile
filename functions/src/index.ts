@@ -100,44 +100,43 @@ export const generateBreedReport = onCall(
       const openai = new OpenAI({ apiKey: openAiApiKey.value() });
 
       try {
+        const systemPrompt = `
+          You are an expert cynologist working for the 'Dogality' app.
+          Generate a detailed profile for the dog breed: ${breedName}.
+          
+          Structure your response in strict Markdown format.
+          Use emojis liberally to make it engaging.
+          
+          Include these exact sections:
+          1. 🏆 **At a Glance** (2-sentence summary)
+          2. 🧠 **Temperament & Training** (Intelligence, trainability tips)
+          3. 🏠 **Living with a ${breedName}** (Apartment friendly? Kids?)
+          4. 🩺 **Health & Grooming** (Common risks, shedding level)
+          5. 💰 **Cost Estimates** (Monthly food/vet costs)
+          6. 💡 **Fun Fact** (Something surprising)
+          7. 🏷️ **Name Ideas** (5 creative names list)
+
+          Keep the tone professional but fun. Start directly with Markdown.
+        `;
+
         const completion = await openai.chat.completions.create({
           model: "gpt-4o-mini",
           messages: [
-            {
-              role: "system",
-              content: "You are a canine expert. Generate a detailed dog breed report in JSON format.",
-            },
-            {
-              role: "user",
-              content: `Generate a detailed report for the dog breed: ${breedName}. Ensure "suggested_names" contains exactly 5 creative names.
-              JSON Structure:
-              {
-                "summary": "2 sentences intro",
-                "training_tips": ["tip1", "tip2", "tip3"],
-                "health_risks": ["risk1", "risk2"],
-                "monthly_cost_estimate_usd": 100,
-                "best_for": "Families with kids",
-                "fun_fact": "Did you know...",
-                "suggested_names": ["Name1", "Name2", "Name3", "Name4", "Name5"]
-              }
-              Return ONLY raw JSON, no markdown.`,
-            },
+            { role: "system", content: systemPrompt },
           ],
-          response_format: { type: "json_object" },
+          temperature: 0.7,
         });
 
-        const content = completion.choices[0].message.content;
-        if (!content) throw new Error("No content from AI");
+        const markdownContent = completion.choices[0].message.content;
+        if (!markdownContent) throw new Error("No content from AI");
 
-        reportData = JSON.parse(content);
-      
         reportData = {
-          ...reportData,
           breedId,
           breedName,
+          markdown: markdownContent, 
           createdAt: admin.firestore.FieldValue.serverTimestamp(),
         };
-      
+
         await globalCacheRef.set(reportData);
         source = "openai";
 
