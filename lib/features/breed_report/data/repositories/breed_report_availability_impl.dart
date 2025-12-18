@@ -18,9 +18,10 @@ class BreedReportAvailabilityRepositoryImpl
     String breedId,
   ) async {
     try {
-      final cachedData = await _breedReportDataSource.fetchExistingReport(
-        breedId: breedId,
-      );
+      final cachedData = await _breedReportDataSource
+          .fetchExistingBreedReport(
+            breedId: breedId,
+          );
 
       if (cachedData != null) {
         final report = BreedReport.fromJson(cachedData);

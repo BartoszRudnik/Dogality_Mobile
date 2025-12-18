@@ -19,6 +19,7 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
         breed1,
         breed2,
       );
+
       final model = ComparisonResultModel.fromMap(resultData);
 
       return Success(model);
