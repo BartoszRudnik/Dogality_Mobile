@@ -18,7 +18,9 @@ class BreedComparisonPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ComparisonCubit>(
-      create: (context) => sl<ComparisonCubit>(),
+      create: (context) =>
+          sl<ComparisonCubit>()
+            ..checkAvailability(breedA.name, breedB.name).ignore(),
       child: BreedComparisonScreen(
         breedA: breedA,
         breedB: breedB,

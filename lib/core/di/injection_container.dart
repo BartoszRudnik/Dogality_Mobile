@@ -20,6 +20,7 @@ import 'package:dogality/features/breed_report/data/repositories/breed_report_re
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
+import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
