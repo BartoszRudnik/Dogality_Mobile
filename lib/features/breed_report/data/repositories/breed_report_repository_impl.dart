@@ -18,16 +18,17 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
     String breedId,
   ) async {
     try {
-      final cachedData = await _breedReportDataSource.fetchExistingReport(
-        breedId: breedId,
-      );
+      final cachedData = await _breedReportDataSource
+          .fetchExistingBreedReport(
+            breedId: breedId,
+          );
 
       if (cachedData != null) {
         final report = BreedReport.fromJson(cachedData);
         return Success(report);
       }
 
-      final newData = await _breedReportDataSource.generateReport(
+      final newData = await _breedReportDataSource.generateBreedReport(
         breedName: breedName,
         breedId: breedId,
       );

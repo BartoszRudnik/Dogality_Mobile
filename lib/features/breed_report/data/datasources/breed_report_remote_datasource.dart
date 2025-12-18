@@ -9,7 +9,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
   @override
-  Future<Map<String, dynamic>> generateReport({
+  Future<Map<String, dynamic>> generateBreedReport({
     required String breedName,
     required String breedId,
   }) async {
@@ -30,7 +30,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
   }
 
   @override
-  Future<Map<String, dynamic>?> fetchExistingReport({
+  Future<Map<String, dynamic>?> fetchExistingBreedReport({
     required String breedId,
   }) async {
     try {
