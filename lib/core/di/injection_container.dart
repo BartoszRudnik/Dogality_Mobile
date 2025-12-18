@@ -28,8 +28,11 @@ import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.da
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart';
 import 'package:dogality/features/history/data/repositories/history_repository_impl.dart';
+import 'package:dogality/features/history/data/repositories/reports_history_repository_impl.dart';
 import 'package:dogality/features/history/domain/repositories/history_repository.dart';
+import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
+import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source_impl.dart';
 import 'package:dogality/features/quiz/data/repositories/breeds_repository_impl.dart';
@@ -98,6 +101,9 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<WalletRepository>(
       WalletRepositoryImpl.new,
     )
+    ..registerLazySingleton<ReportsHistoryRepository>(
+      ReportsHistoryRepositoryImpl.new,
+    )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
         breedsRepository: sl(),
@@ -136,6 +142,9 @@ Future<void> initInjectionContainer() async {
       () => ComparisonCubit(
         repository: sl(),
       ),
+    )
+    ..registerFactory<ReportsHistoryCubit>(
+      () => ReportsHistoryCubit(repository: sl()),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(
