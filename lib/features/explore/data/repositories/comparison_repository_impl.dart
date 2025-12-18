@@ -40,4 +40,31 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
       return Failure(ServerFailure(e.toString()));
     }
   }
+
+  @override
+  Future<ComparisonResultModel?> getUnlockedReport(
+    String breed1,
+    String breed2,
+  ) async {
+    final sorted = [breed1, breed2]..sort();
+    final docId = '${sorted[0]}_vs_${sorted[1]}'.toLowerCase().replaceAll(
+      RegExp(r'\s+'),
+      '_',
+    );
+
+    final isUnlocked = await remoteDataSource.checkIfUnlocked(docId);
+
+    if (!isUnlocked) return null;
+
+    final data = await remoteDataSource.fetchGlobalComparison(docId);
+
+    if (data != null) {
+      return ComparisonResultModel(
+        markdownContent: data['markdown'] ?? '',
+        source: 'cache_local',
+      );
+    }
+
+    return null;
+  }
 }

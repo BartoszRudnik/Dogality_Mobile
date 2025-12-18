@@ -7,4 +7,8 @@ abstract class ComparisonRepository {
     String breed1,
     String breed2,
   );
+  Future<ComparisonResultModel?> getUnlockedReport(
+    String breed1,
+    String breed2,
+  );
 }
