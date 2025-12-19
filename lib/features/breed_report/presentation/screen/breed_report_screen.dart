@@ -55,12 +55,6 @@ class BreedReportScreen extends StatelessWidget {
                 ],
               ),
             ),
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.share, color: Colors.white),
-                onPressed: () {},
-              ),
-            ],
           ),
           SliverPadding(
             padding: const EdgeInsets.all(16),
