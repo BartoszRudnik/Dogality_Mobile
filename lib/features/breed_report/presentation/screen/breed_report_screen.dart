@@ -1,6 +1,7 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/presentation/widget/pdf_export_button.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -73,6 +74,10 @@ class BreedReportScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+      floatingActionButton: PDFExportButton(
+        markdownContent: report.markdownContent,
+        title: breed.name,
       ),
     );
   }
