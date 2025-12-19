@@ -1,6 +1,7 @@
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/comparison_card.dart';
 import 'package:dogality/features/history/presentation/widgets/my_reports_empty_state.dart';
+import 'package:dogality/features/history/presentation/widgets/my_reports_list_section_header.dart';
 import 'package:dogality/features/history/presentation/widgets/single_report_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,7 +29,7 @@ class MyReportsList extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: [
                 if (state.singleReports.isNotEmpty) ...[
-                  _buildSectionHeader(context, 'Breed Reports'),
+                  const MyReportsListSectionHeader(title: 'Breed Reports'),
                   ...state.singleReports.map(
                     (item) => SingleReportCard(item: item),
                   ),
@@ -36,7 +37,7 @@ class MyReportsList extends StatelessWidget {
                 ],
 
                 if (state.comparisons.isNotEmpty) ...[
-                  _buildSectionHeader(context, 'Comparisons'),
+                  const MyReportsListSectionHeader(title: 'Comparisons'),
                   ...state.comparisons.map(
                     (item) => ComparisonCard(item: item),
                   ),
@@ -61,19 +62,6 @@ class MyReportsList extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildSectionHeader(BuildContext context, String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12, left: 4),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.grey[600],
-        ),
-      ),
     );
   }
 }
