@@ -1,6 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
+import 'package:dogality/features/breed_report/presentation/widget/pdf_export_button.dart';
 import 'package:dogality/features/history/domain/entities/unlocked_report_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -63,6 +64,18 @@ class SingleReportCard extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
           appBar: AppBar(title: Text(name)),
+          floatingActionButton:
+              BlocBuilder<BreedReportCubit, BreedReportState>(
+                builder: (context, state) {
+                  if (state is BreedReportLoaded) {
+                    return PDFExportButton(
+                      markdownContent: state.report.markdownContent,
+                      title: name,
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
           body: BlocProvider(
             create: (_) => sl<BreedReportCubit>()
               ..generateBreedReport(breedName: name, breedId: id).ignore(),

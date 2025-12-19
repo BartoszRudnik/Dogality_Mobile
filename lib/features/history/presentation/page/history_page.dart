@@ -16,7 +16,8 @@ class HistoryPage extends StatelessWidget {
           create: (context) => sl<HistoryCubit>(),
         ),
         BlocProvider<ReportsHistoryCubit>(
-          create: (context) => sl<ReportsHistoryCubit>(),
+          create: (context) =>
+              sl<ReportsHistoryCubit>()..loadReports().ignore(),
         ),
       ],
       child: const HistoryScreen(),

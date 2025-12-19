@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
+import 'package:dogality/features/breed_report/presentation/widget/pdf_export_button.dart';
 import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/history/domain/entities/unlocked_comparison_item.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +61,18 @@ class ComparisonCard extends StatelessWidget {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(title: Text('$breed1 vs $breed2')),
+          floatingActionButton:
+              BlocBuilder<ComparisonCubit, ComparisonState>(
+                builder: (context, state) {
+                  if (state is ComparisonSuccess) {
+                    return PDFExportButton(
+                      markdownContent: state.report.markdownContent,
+                      title: '$breed1 vs $breed2',
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
           body: BlocProvider(
             create: (_) =>
                 sl<ComparisonCubit>()
