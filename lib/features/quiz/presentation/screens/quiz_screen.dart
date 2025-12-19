@@ -4,6 +4,7 @@ import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:dogality/features/results/presentation/page/results_page.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,10 +17,12 @@ class QuizScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final swiperController = useState(CardSwiperController()).value;
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        title: const Text('Quiz'),
+      ),
       body: SafeArea(
         child: BlocConsumer<QuizCubit, QuizState>(
           listener: (context, state) async {
@@ -107,9 +110,7 @@ class QuizScreen extends HookWidget {
                     icon: const Icon(Icons.undo_rounded, size: 18),
                     label: const Text('Previous Question'),
                     style: TextButton.styleFrom(
-                      foregroundColor: isDark
-                          ? Colors.grey[400]
-                          : Colors.grey,
+                      foregroundColor: AppColors.primary,
                     ),
                   ),
                 const SizedBox(height: 16),
