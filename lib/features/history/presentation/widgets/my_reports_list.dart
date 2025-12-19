@@ -1,5 +1,6 @@
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/comparison_card.dart';
+import 'package:dogality/features/history/presentation/widgets/my_reports_empty_state.dart';
 import 'package:dogality/features/history/presentation/widgets/single_report_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,7 @@ class MyReportsList extends StatelessWidget {
 
         if (state is ReportsHistoryLoaded) {
           if (state.isEmpty) {
-            return _buildEmptyState(context);
+            return const MyReportsEmptyState();
           }
 
           return RefreshIndicator(
@@ -72,22 +73,6 @@ class MyReportsList extends StatelessWidget {
           fontWeight: FontWeight.bold,
           color: Colors.grey[600],
         ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.folder_open, size: 80, color: Colors.grey[300]),
-          const SizedBox(height: 16),
-          Text(
-            'No reports unlocked yet',
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
-          ),
-        ],
       ),
     );
   }
