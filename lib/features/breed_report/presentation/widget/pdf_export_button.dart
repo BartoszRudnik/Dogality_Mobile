@@ -1,0 +1,170 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/pdf_generator_service.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+
+class PDFExportButton extends HookWidget {
+  const PDFExportButton({
+    required this.markdownContent,
+    required this.title,
+    super.key,
+    this.subtitle,
+    this.onSuccess,
+    this.onError,
+  });
+  final String markdownContent;
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onSuccess;
+  final void Function(String)? onError;
+
+  @override
+  Widget build(BuildContext context) {
+    final isLoading = useState(false);
+    final PDFGeneratorService pdfService = useMemoized(sl.call);
+
+    Future<void> performExport({
+      required Future<void> Function() action,
+      required String successMessage,
+    }) async {
+      isLoading.value = true;
+
+      final navigator = Navigator.of(context);
+      final scaffoldMessenger = ScaffoldMessenger.of(context);
+
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => const AlertDialog(
+          content: Row(
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(width: 16),
+              Text('Generating PDF...'),
+            ],
+          ),
+        ),
+      ).ignore();
+
+      try {
+        await action();
+
+        navigator.pop();
+
+        scaffoldMessenger.showSnackBar(
+          SnackBar(
+            content: Text(successMessage),
+            backgroundColor: Colors.green,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+        onSuccess?.call();
+      } on Exception catch (e) {
+        navigator.pop();
+
+        final errorMsg = 'Failed: $e';
+        scaffoldMessenger.showSnackBar(
+          SnackBar(
+            content: Text(errorMsg),
+            backgroundColor: AppColors.error,
+          ),
+        );
+
+        onError?.call(errorMsg);
+      } finally {
+        isLoading.value = false;
+      }
+    }
+
+    Widget buildOption({
+      required IconData icon,
+      required String label,
+      required String subtitle,
+      required VoidCallback onTap,
+      bool isCancel = false,
+    }) {
+      return ListTile(
+        leading: Icon(
+          icon,
+          color: isCancel ? Colors.grey : AppColors.primary,
+        ),
+        title: Text(label),
+        subtitle: subtitle.isNotEmpty ? Text(subtitle) : null,
+        onTap: isLoading.value ? null : onTap,
+        enabled: !isLoading.value,
+      );
+    }
+
+    void showExportMenu() {
+      showModalBottomSheet<void>(
+        context: context,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        ),
+        builder: (sheetContext) => Container(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Export Report',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 20),
+              buildOption(
+                icon: Icons.download,
+                label: 'Download PDF',
+                subtitle: 'Save to your device',
+                onTap: () {
+                  Navigator.pop(sheetContext);
+
+                  performExport(
+                    action: () => pdfService.generateAndDownloadPDF(
+                      markdownContent: markdownContent,
+                      title: title,
+                      subtitle: subtitle,
+                    ),
+                    successMessage: 'Report saved to Downloads',
+                  ).ignore();
+                },
+              ),
+              const SizedBox(height: 12),
+              buildOption(
+                icon: Icons.share,
+                label: 'Share PDF',
+                subtitle: 'Via email, messages, etc.',
+                onTap: () {
+                  Navigator.pop(sheetContext);
+
+                  performExport(
+                    action: () => pdfService.sharePDF(
+                      markdownContent: markdownContent,
+                      title: title,
+                      subtitle: subtitle,
+                    ),
+                    successMessage: 'Report shared!',
+                  ).ignore();
+                },
+              ),
+              const SizedBox(height: 12),
+              buildOption(
+                icon: Icons.close,
+                label: 'Cancel',
+                subtitle: '',
+                onTap: () => Navigator.pop(sheetContext),
+                isCancel: true,
+              ),
+            ],
+          ),
+        ),
+      ).ignore();
+    }
+
+    return FloatingActionButton(
+      onPressed: showExportMenu,
+      backgroundColor: AppColors.primary,
+      child: const Icon(Icons.share),
+    );
+  }
+}
