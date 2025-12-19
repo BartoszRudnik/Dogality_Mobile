@@ -41,6 +41,7 @@ class MyReportsList extends StatelessWidget {
                   ...state.comparisons.map(
                     (item) => ComparisonCard(item: item),
                   ),
+                  const SizedBox(height: 24),
                 ],
               ],
             ),

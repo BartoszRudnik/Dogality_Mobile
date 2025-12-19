@@ -45,7 +45,7 @@ class AIReportSection extends StatelessWidget {
           await Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (context) => ComparisonReportScreen(
-                title: '${breedA.name} vs. ${breedB.name}',
+                title: '${breedA.name} vs ${breedB.name}',
                 markdownContent: state.report.markdownContent,
               ),
             ),
@@ -284,7 +284,7 @@ class AIReportSection extends StatelessWidget {
                         await Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (context) => ComparisonReportScreen(
-                              title: '${breedA.name} vs. ${breedB.name}',
+                              title: '${breedA.name} vs ${breedB.name}',
                               markdownContent: report.markdownContent,
                             ),
                           ),
