@@ -4,9 +4,10 @@ import 'package:dogality/features/network_access/domain/entities/network_access_
 import 'package:dogality/features/network_access/domain/repository/network_access_repository.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
-class NetworkRepositoryImpl implements NetworkAccessRepository {
-  NetworkRepositoryImpl({required InternetConnection connectionChecker})
-    : _connectionChecker = connectionChecker;
+class NetworkAccessRepositoryImpl implements NetworkAccessRepository {
+  NetworkAccessRepositoryImpl({
+    required InternetConnection connectionChecker,
+  }) : _connectionChecker = connectionChecker;
   final InternetConnection _connectionChecker;
 
   @override
