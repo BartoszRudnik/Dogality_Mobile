@@ -34,6 +34,9 @@ import 'package:dogality/features/history/domain/repositories/history_repository
 import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
+import 'package:dogality/features/network_access/data/repository/network_access_repository_impl.dart';
+import 'package:dogality/features/network_access/domain/repository/network_access_repository.dart';
+import 'package:dogality/features/network_access/presentation/cubit/network_access_cubit.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source_impl.dart';
 import 'package:dogality/features/quiz/data/repositories/breeds_repository_impl.dart';
@@ -48,6 +51,7 @@ import 'package:dogality/features/wallet/data/repositories/wallet_repository_imp
 import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -56,6 +60,9 @@ Future<void> initInjectionContainer() async {
   sl
     ..registerLazySingleton<AppDatabase>(() => appDatabase)
     ..registerLazySingleton<MatchingEngine>(MatchingEngine.new)
+    ..registerLazySingleton<InternetConnection>(
+      InternetConnection.createInstance,
+    )
     ..registerLazySingleton<ReviewService>(ReviewService.new)
     ..registerLazySingleton<AnalyticsService>(AnalyticsService.new)
     ..registerLazySingleton<PurchaseService>(PurchaseService.new)
@@ -106,6 +113,9 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<ReportsHistoryRepository>(
       ReportsHistoryRepositoryImpl.new,
     )
+    ..registerLazySingleton<NetworkAccessRepository>(
+      () => NetworkAccessRepositoryImpl(connectionChecker: sl()),
+    )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
         breedsRepository: sl(),
@@ -147,6 +157,9 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactory<ReportsHistoryCubit>(
       () => ReportsHistoryCubit(repository: sl()),
+    )
+    ..registerFactory<NetworkAccessCubit>(
+      () => NetworkAccessCubit(networkAccessRepository: sl()),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(
