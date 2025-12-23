@@ -1,4 +1,4 @@
-enum NetworkStatus {
+enum NetworkAccessStatus {
   initial,
   connected,
   disconnected,
