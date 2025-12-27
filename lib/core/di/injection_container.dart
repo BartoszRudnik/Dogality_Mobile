@@ -170,7 +170,7 @@ Future<void> initInjectionContainer() async {
       () => NetworkAccessCubit(networkAccessRepository: sl()),
     )
     ..registerFactory<DeepLinkCubit>(
-      () => DeepLinkCubit(repository: sl()),
+      () => DeepLinkCubit(deepLinkRepository: sl(), breedRepository: sl()),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(
