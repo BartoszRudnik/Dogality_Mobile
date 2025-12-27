@@ -1,7 +1,10 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/navigation/app_navigator_key.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
+import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
 import 'package:dogality/features/home/presentation/page/force_update_page.dart';
 import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart';
 import 'package:dogality/features/network_access/domain/entities/network_access_status.dart';
@@ -29,6 +32,9 @@ class DogalityApp extends StatelessWidget {
         ),
         BlocProvider<NetworkAccessCubit>(
           create: (context) => sl<NetworkAccessCubit>(),
+        ),
+        BlocProvider<DeepLinkCubit>(
+          create: (context) => sl<DeepLinkCubit>(),
         ),
       ],
       child: const DogalityAppContent(),
@@ -99,6 +105,7 @@ class DogalityAppContent extends HookWidget {
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: MaterialApp(
               title: 'Dogality',
+              navigatorKey: appNavigatorKey,
               debugShowCheckedModeBanner: false,
               navigatorObservers: [
                 FirebaseAnalyticsObserver(
@@ -122,7 +129,27 @@ class DogalityAppContent extends HookWidget {
                   }
 
                   return seenOnboarding
-                      ? const MainWrapperPage()
+                      ? BlocListener<DeepLinkCubit, DeepLinkState>(
+                          listener: (context, state) {
+                            if (state is DeepLinkBreedDetected) {
+                              appNavigatorKey.currentState
+                                  ?.push<void>(
+                                    MaterialPageRoute(
+                                      builder: (_) => BreedDetailsPage(
+                                        breed: state.breed,
+                                        matchPercentage: 0,
+                                      ),
+                                    ),
+                                  )
+                                  .ignore();
+                            } else if (state is DeepLinkError) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(state.message)),
+                              );
+                            }
+                          },
+                          child: const MainWrapperPage(),
+                        )
                       : const OnboardingPage();
                 },
               ),

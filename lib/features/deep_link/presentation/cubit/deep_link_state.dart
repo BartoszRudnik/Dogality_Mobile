@@ -5,6 +5,11 @@ abstract class DeepLinkState {}
 class DeepLinkInitial extends DeepLinkState {}
 
 class DeepLinkBreedDetected extends DeepLinkState {
-  DeepLinkBreedDetected(this.breedId);
-  final String breedId;
+  DeepLinkBreedDetected(this.breed);
+  final Breed breed;
+}
+
+class DeepLinkError extends DeepLinkState {
+  DeepLinkError(this.message);
+  final String message;
 }
