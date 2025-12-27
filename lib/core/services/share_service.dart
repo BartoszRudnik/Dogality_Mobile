@@ -16,6 +16,8 @@ class ShareService {
     required int matchPercentage,
   }) async {
     try {
+      final deepLink = 'https://dogality.app/breed/${breed.id}';
+
       final imageBytes = await _screenshotController.captureFromWidget(
         SocialShareCard(breed: breed, matchPercentage: matchPercentage),
         delay: const Duration(
@@ -35,7 +37,7 @@ class ShareService {
         ShareParams(
           files: [XFile(imagePath.path)],
           text:
-              'I found my perfect dog match on Dogality! 🐶 #SoulMutt #Dogality',
+              'I found my perfect dog match on Dogality! Discover yours: $deepLink 🐶 #SoulMutt #Dogality',
         ),
       );
     } on Exception catch (e) {
