@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/services/analytics_service.dart';
@@ -21,6 +22,8 @@ import 'package:dogality/features/breed_report/data/repositories/breed_report_re
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
+import 'package:dogality/features/deep_link/data/repository/deep_link_repository_impl.dart';
+import 'package:dogality/features/deep_link/domain/repository/deep_link_repository.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
@@ -58,6 +61,7 @@ final GetIt sl = GetIt.instance;
 Future<void> initInjectionContainer() async {
   final appDatabase = AppDatabase();
   sl
+    ..registerLazySingleton<AppLinks>(AppLinks.new)
     ..registerLazySingleton<AppDatabase>(() => appDatabase)
     ..registerLazySingleton<MatchingEngine>(MatchingEngine.new)
     ..registerLazySingleton<InternetConnection>(
@@ -115,6 +119,9 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<NetworkAccessRepository>(
       () => NetworkAccessRepositoryImpl(connectionChecker: sl()),
+    )
+    ..registerLazySingleton<DeepLinkRepository>(
+      () => DeepLinkRepositoryImpl(appLinks: sl()),
     )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
