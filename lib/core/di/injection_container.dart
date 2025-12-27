@@ -24,6 +24,7 @@ import 'package:dogality/features/breed_report/domain/repositories/breed_report_
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/deep_link/data/repository/deep_link_repository_impl.dart';
 import 'package:dogality/features/deep_link/domain/repository/deep_link_repository.dart';
+import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
@@ -167,6 +168,9 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactory<NetworkAccessCubit>(
       () => NetworkAccessCubit(networkAccessRepository: sl()),
+    )
+    ..registerFactory<DeepLinkCubit>(
+      () => DeepLinkCubit(repository: sl()),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(
