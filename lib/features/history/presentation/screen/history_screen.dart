@@ -4,9 +4,12 @@ import 'package:dogality/features/quiz_session_history/presentation/page/quiz_se
 import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class HistoryScreen extends StatelessWidget {
-  const HistoryScreen({super.key});
+class HistoryScreen extends HookWidget {
+  const HistoryScreen({required this.onItemTapped, super.key});
+
+  final void Function(int index) onItemTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -50,11 +53,13 @@ class HistoryScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
+        body: TabBarView(
           children: [
-            QuizSessionHistoryPage(),
-            SavedBreedsList(),
-            MyReportsList(),
+            QuizSessionHistoryPage(
+              onItemTapped: onItemTapped,
+            ),
+            const SavedBreedsList(),
+            const MyReportsList(),
           ],
         ),
       ),

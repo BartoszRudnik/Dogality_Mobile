@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HistoryPage extends StatelessWidget {
-  const HistoryPage({super.key});
+  const HistoryPage({required this.onItemTapped, super.key});
+
+  final void Function(int index) onItemTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -16,11 +18,12 @@ class HistoryPage extends StatelessWidget {
           create: (context) => sl<HistoryCubit>(),
         ),
         BlocProvider<ReportsHistoryCubit>(
-          create: (context) =>
-              sl<ReportsHistoryCubit>()..loadReports().ignore(),
+          create: (context) => sl<ReportsHistoryCubit>()..loadReports().ignore(),
         ),
       ],
-      child: const HistoryScreen(),
+      child: HistoryScreen(
+        onItemTapped: onItemTapped,
+      ),
     );
   }
 }

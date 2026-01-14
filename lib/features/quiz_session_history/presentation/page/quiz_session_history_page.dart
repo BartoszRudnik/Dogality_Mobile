@@ -5,13 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class QuizSessionHistoryPage extends StatelessWidget {
-  const QuizSessionHistoryPage({super.key});
+  const QuizSessionHistoryPage({required this.onItemTapped, super.key});
+
+  final void Function(int index) onItemTapped;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<QuizSessionHistoryCubit>(),
-      child: const QuizSessionHistoryScreen(),
+      child: QuizSessionHistoryScreen(
+        onItemTapped: onItemTapped,
+      ),
     );
   }
 }

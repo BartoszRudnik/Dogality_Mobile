@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class QuizSessionHistoryEmptyView extends StatelessWidget {
-  const QuizSessionHistoryEmptyView({super.key});
+  const QuizSessionHistoryEmptyView({required this.onItemTapped, super.key});
+
+  final void Function(int index) onItemTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +33,7 @@ class QuizSessionHistoryEmptyView extends StatelessWidget {
             const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: () {
-                // Tutaj logika powrotu do quizu
-                // Jeśli HistoryPage jest otwarte jako modal/nowy ekran:
-                Navigator.of(context).pop();
-                // Jeśli jest w BottomBarze, można użyć Cubita nawigacji
+                onItemTapped(0);
               },
               icon: const Icon(Icons.pets),
               label: const Text('Start Quiz'),

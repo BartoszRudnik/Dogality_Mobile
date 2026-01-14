@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class QuizSessionHistoryScreen extends StatelessWidget {
-  const QuizSessionHistoryScreen({super.key});
+  const QuizSessionHistoryScreen({required this.onItemTapped, super.key});
+
+  final void Function(int index) onItemTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,9 @@ class QuizSessionHistoryScreen extends StatelessWidget {
         }
 
         if (state is QuizSessionHistoryEmpty) {
-          return const QuizSessionHistoryEmptyView();
+          return QuizSessionHistoryEmptyView(
+            onItemTapped: onItemTapped,
+          );
         }
 
         if (state is QuizSessionHistoryLoaded) {

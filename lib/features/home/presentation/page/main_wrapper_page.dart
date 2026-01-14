@@ -4,45 +4,37 @@ import 'package:dogality/features/home/presentation/page/home_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class MainWrapperPage extends StatefulWidget {
+class MainWrapperPage extends HookWidget {
   const MainWrapperPage({super.key});
 
   @override
-  State<MainWrapperPage> createState() => _MainWrapperPageState();
-}
+  Widget build(BuildContext context) {
+    final currentIndex = useState(0);
 
-class _MainWrapperPageState extends State<MainWrapperPage> {
-  int _currentIndex = 0;
+    Future<void> onItemTapped(int index) async {
+      currentIndex.value = index;
 
-  final List<Widget> _pages = const [
-    HomePage(),
-    ExplorePage(),
-    HistoryPage(),
-  ];
+      final screenName = switch (index) {
+        0 => 'Home_Tab',
+        1 => 'Explore_Tab',
+        2 => 'Profile_Tab',
+        _ => 'Unknown_Tab',
+      };
 
-  Future<void> _onItemTapped(int index) async {
-    setState(() {
-      _currentIndex = index;
-    });
-
-    String screenName;
-    switch (index) {
-      case 0:
-        screenName = 'Home_Tab';
-      case 1:
-        screenName = 'Explore_Tab';
-      case 2:
-        screenName = 'Profile_Tab';
-      default:
-        screenName = 'Unknown_Tab';
+      await FirebaseAnalytics.instance.logScreenView(screenName: screenName);
     }
 
-    await FirebaseAnalytics.instance.logScreenView(screenName: screenName);
-  }
+    final pages = useMemoized(
+      () => <Widget>[
+        const HomePage(),
+        const ExplorePage(),
+        HistoryPage(onItemTapped: onItemTapped),
+      ],
+      [],
+    );
 
-  @override
-  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -51,19 +43,19 @@ class _MainWrapperPageState extends State<MainWrapperPage> {
     const selectedIconColor = AppColors.secondary;
 
     return PopScope(
-      canPop: _currentIndex == 0,
+      canPop: currentIndex.value == 0,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-
-        setState(() {
-          _currentIndex = 0;
-        });
+        currentIndex.value = 0;
       },
       child: Scaffold(
-        body: IndexedStack(index: _currentIndex, children: _pages),
+        body: IndexedStack(
+          index: currentIndex.value,
+          children: pages,
+        ),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: _currentIndex,
-          onDestinationSelected: _onItemTapped,
+          selectedIndex: currentIndex.value,
+          onDestinationSelected: onItemTapped,
           backgroundColor: navBgColor,
           indicatorColor: indicatorColor,
           elevation: 0,
