@@ -18,13 +18,13 @@ class QuizSessionHistoryEmptyView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Jeszcze nie zrobiłeś quizu!',
+              'You have no quiz history yet',
               style: Theme.of(context).textTheme.headlineSmall,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Rozwiąż quiz, aby poznać swoją idealną rasę.',
+              'Take some quizzes to see your history here!',
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -37,7 +37,7 @@ class QuizSessionHistoryEmptyView extends StatelessWidget {
                 // Jeśli jest w BottomBarze, można użyć Cubita nawigacji
               },
               icon: const Icon(Icons.pets),
-              label: const Text('Zacznij Quiz'),
+              label: const Text('Start Quiz'),
             ),
           ],
         ),

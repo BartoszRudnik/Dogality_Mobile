@@ -1,5 +1,6 @@
 import 'package:dogality/features/history/presentation/widgets/my_reports_list.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_breed_list.dart';
+import 'package:dogality/features/quiz_session_history/presentation/page/quiz_session_history_page.dart';
 import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,7 @@ class HistoryScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(
@@ -43,13 +44,15 @@ class HistoryScreen extends StatelessWidget {
             unselectedLabelColor: Colors.grey,
             labelStyle: TextStyle(fontWeight: FontWeight.bold),
             tabs: [
-              Tab(text: 'Saved'),
+              Tab(text: 'Quiz History'),
+              Tab(text: 'Breeds'),
               Tab(text: 'Reports'),
             ],
           ),
         ),
         body: const TabBarView(
           children: [
+            QuizSessionHistoryPage(),
             SavedBreedsList(),
             MyReportsList(),
           ],
