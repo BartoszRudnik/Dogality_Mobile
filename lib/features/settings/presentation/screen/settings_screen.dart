@@ -30,6 +30,8 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -115,14 +117,12 @@ class SettingsScreen extends StatelessWidget {
           SettingsPageSettingsTile(
             icon: Icons.privacy_tip_outlined,
             title: 'Privacy Policy',
-            onTap: () =>
-                _launchUrl('https://your-website.com/privacy', context),
+            onTap: () => _launchUrl('https://your-website.com/privacy', context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.description_outlined,
             title: 'Terms of Service',
-            onTap: () =>
-                _launchUrl('https://your-website.com/terms', context),
+            onTap: () => _launchUrl('https://your-website.com/terms', context),
           ),
           const SettingsPageSettingsTile(
             icon: Icons.info_outline,

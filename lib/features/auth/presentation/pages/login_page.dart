@@ -14,6 +14,7 @@ class LoginPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           elevation: 0,
+          backgroundColor: Colors.transparent,
           leading: IconButton(
             icon: const Icon(Icons.close),
             onPressed: () => Navigator.of(

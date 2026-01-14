@@ -17,7 +17,11 @@ class QuizSessionDetailsPage extends HookWidget {
     return BlocProvider<QuizSessionDetailsCubit>(
       create: (context) => sl<QuizSessionDetailsCubit>()..loadSession(sessionId).ignore(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Quiz Results')),
+        appBar: AppBar(
+          title: const Text('Quiz Results'),
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+        ),
         body: BlocBuilder<QuizSessionDetailsCubit, QuizSessionDetailsState>(
           builder: (context, state) {
             if (state is QuizSessionDetailsLoading) {
