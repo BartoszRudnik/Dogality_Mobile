@@ -4,19 +4,14 @@ import 'package:dogality/features/quiz_session_history/presentation/screen/quiz_
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HistoryPage extends StatelessWidget {
-  const HistoryPage({super.key});
+class QuizSessionHistoryPage extends StatelessWidget {
+  const QuizSessionHistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<QuizSessionHistoryCubit>(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Quiz History'),
-        ),
-        body: const QuizSessionHistoryScreen(),
-      ),
+      child: const QuizSessionHistoryScreen(),
     );
   }
 }
