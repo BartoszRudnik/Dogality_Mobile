@@ -33,7 +33,7 @@ class QuizSessionHistoryListItem extends StatelessWidget {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Usunięto wpis z historii'),
+            content: Text('Deleted quiz session from history'),
             duration: Duration(seconds: 2),
           ),
         );
@@ -51,7 +51,6 @@ class QuizSessionHistoryListItem extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                // Avatar rasy
                 Hero(
                   tag: 'history_breed_${session.id}',
                   child: CircleAvatar(
@@ -61,8 +60,6 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-
-                // Teksty
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,14 +86,14 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                 ),
 
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: _getMatchColor(topMatch.percentage, theme),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    '${(topMatch.percentage * 100).toStringAsFixed(0)}%',
-                    style: theme.textTheme.labelSmall?.copyWith(
+                    '${topMatch.percentage.toStringAsFixed(0)}%',
+                    style: theme.textTheme.labelMedium?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),
