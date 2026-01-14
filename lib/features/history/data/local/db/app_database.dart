@@ -27,7 +27,7 @@ class QuizMatches extends Table {
   TextColumn get sessionId => text().references(QuizSessions, #id, onDelete: KeyAction.cascade)();
   TextColumn get breedId => text()();
   TextColumn get breedName => text()();
-  TextColumn get imageUrl => text().nullable()();
+  TextColumn get imageUrl => text()();
   RealColumn get percentage => real()();
   IntColumn get rank => integer()();
 }
