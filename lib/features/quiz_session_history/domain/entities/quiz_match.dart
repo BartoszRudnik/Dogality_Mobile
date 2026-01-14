@@ -1,15 +1,13 @@
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+
 class QuizMatch {
   const QuizMatch({
-    required this.breedId,
-    required this.breedName,
+    required this.breed,
     required this.percentage,
     required this.rank,
-    required this.imageUrl,
   });
 
-  final String breedId;
-  final String breedName;
-  final String imageUrl;
+  final Breed breed;
   final int percentage;
   final int rank;
 }

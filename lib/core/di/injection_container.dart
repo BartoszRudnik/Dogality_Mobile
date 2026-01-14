@@ -129,7 +129,7 @@ Future<void> initInjectionContainer() async {
       () => DeepLinkRepositoryImpl(appLinks: sl()),
     )
     ..registerLazySingleton<QuizSessionHistoryRepository>(
-      () => QuizSessionHistoryRepositoryImpl(db: sl()),
+      () => QuizSessionHistoryRepositoryImpl(db: sl(), breedsLocalDataSource: sl()),
     )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(

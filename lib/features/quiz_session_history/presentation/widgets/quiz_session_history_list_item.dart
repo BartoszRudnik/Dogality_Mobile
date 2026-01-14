@@ -1,5 +1,6 @@
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
+import 'package:dogality/features/quiz_session_history/presentation/page/quiz_session_details_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -44,9 +45,13 @@ class QuizSessionHistoryListItem extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: () {
-            // TODO: Nawigacja do ekranu szczegółów sesji (Top 10)
-          },
+          onTap: () => Navigator.of(context)
+              .push(
+                MaterialPageRoute<void>(
+                  builder: (context) => QuizSessionDetailsPage(sessionId: session.id),
+                ),
+              )
+              .ignore(),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
@@ -56,7 +61,7 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                   child: CircleAvatar(
                     radius: 30,
                     backgroundColor: theme.colorScheme.primaryContainer,
-                    backgroundImage: NetworkImage(topMatch.imageUrl),
+                    backgroundImage: NetworkImage(topMatch.breed.imageUrlEndpoint),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -65,7 +70,7 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        topMatch.breedName,
+                        topMatch.breed.name,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -76,7 +81,7 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                           Icon(Icons.calendar_today, size: 14, color: theme.colorScheme.secondary),
                           const SizedBox(width: 4),
                           Text(
-                            DateFormat.yMMMd('en_US').format(session.completedAt),
+                            DateFormat.yMMMd().format(session.completedAt),
                             style: theme.textTheme.bodySmall,
                           ),
                         ],

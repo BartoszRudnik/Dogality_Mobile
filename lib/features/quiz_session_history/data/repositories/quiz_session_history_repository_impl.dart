@@ -1,17 +1,24 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart' hide QuizSession;
+import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
 import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
 import 'package:drift/drift.dart';
 
 class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
-  QuizSessionHistoryRepositoryImpl({required AppDatabase db}) : _db = db;
+  QuizSessionHistoryRepositoryImpl({required AppDatabase db, required BreedsLocalDataSource breedsLocalDataSource})
+    : _db = db,
+      _breedsLocalDataSource = breedsLocalDataSource;
 
   final AppDatabase _db;
+  final BreedsLocalDataSource _breedsLocalDataSource;
 
   @override
-  Stream<List<QuizSession>> watchHistory() {
+  Stream<List<QuizSession>> watchHistory() async* {
+    final allBreedsList = await _breedsLocalDataSource.loadBreeds();
+    final breedsMap = {for (final b in allBreedsList) b.id: b};
+
     final query =
         _db.select(_db.quizSessions).join([
           innerJoin(
@@ -23,7 +30,8 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
           OrderingTerm.asc(_db.quizMatches.rank),
         ]);
 
-    return query.watch().map((rows) {
+    // 3. Mapuj w locie (Stream transformation)
+    yield* query.watch().map((rows) {
       final groupedData = rows.groupListsBy((row) {
         return row.readTable(_db.quizSessions);
       });
@@ -32,17 +40,24 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
         final sessionRow = entry.key;
         final matchRows = entry.value;
 
-        final matches = matchRows.map((row) {
-          final matchData = row.readTable(_db.quizMatches);
+        final matches = matchRows
+            .map((row) {
+              final matchData = row.readTable(_db.quizMatches);
 
-          return QuizMatch(
-            breedId: matchData.breedId,
-            breedName: matchData.breedName,
-            imageUrl: matchData.imageUrl,
-            percentage: matchData.percentage,
-            rank: matchData.rank,
-          );
-        }).toList();
+              final breed = breedsMap[matchData.breedId];
+
+              if (breed == null) {
+                return null;
+              }
+
+              return QuizMatch(
+                breed: breed,
+                percentage: matchData.percentage,
+                rank: matchData.rank,
+              );
+            })
+            .whereType<QuizMatch>()
+            .toList();
 
         return QuizSession(
           id: sessionRow.id,
@@ -55,6 +70,9 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
 
   @override
   Future<QuizSession?> getSessionDetails(String sessionId) async {
+    final allBreedsList = await _breedsLocalDataSource.loadBreeds();
+    final breedsMap = {for (final b in allBreedsList) b.id: b};
+
     final query =
         _db.select(_db.quizSessions).join([
             innerJoin(
@@ -66,21 +84,25 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
           ..orderBy([OrderingTerm.asc(_db.quizMatches.rank)]);
 
     final rows = await query.get();
-
     if (rows.isEmpty) return null;
 
     final sessionRow = rows.first.readTable(_db.quizSessions);
 
-    final matches = rows.map((row) {
-      final matchData = row.readTable(_db.quizMatches);
-      return QuizMatch(
-        breedId: matchData.breedId,
-        breedName: matchData.breedName,
-        imageUrl: matchData.imageUrl,
-        percentage: matchData.percentage,
-        rank: matchData.rank,
-      );
-    }).toList();
+    final matches = rows
+        .map((row) {
+          final matchData = row.readTable(_db.quizMatches);
+          final breed = breedsMap[matchData.breedId];
+
+          if (breed == null) return null;
+
+          return QuizMatch(
+            breed: breed,
+            percentage: matchData.percentage,
+            rank: matchData.rank,
+          );
+        })
+        .whereType<QuizMatch>()
+        .toList();
 
     return QuizSession(
       id: sessionRow.id,
@@ -108,9 +130,9 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
           session.matches.map(
             (m) => QuizMatchesCompanion.insert(
               sessionId: session.id,
-              breedId: m.breedId,
-              breedName: m.breedName,
-              imageUrl: m.imageUrl,
+              breedId: m.breed.id,
+              breedName: m.breed.name,
+              imageUrl: m.breed.imageUrlEndpoint,
               percentage: m.percentage,
               rank: m.rank,
             ),
