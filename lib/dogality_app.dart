@@ -52,70 +52,70 @@ class DogalityAppContent extends HookWidget {
 
     final isUpdateRequired = useMemoized(updateService.isUpdateRequired);
 
-    return BlocListener<NetworkAccessCubit, NetworkAccessStatus>(
-      listener: (context, state) {
-        if (state == NetworkAccessStatus.disconnected) {
-          ScaffoldMessenger.of(context).clearMaterialBanners();
+    return BlocBuilder<ThemeCubit, ThemeMode>(
+      builder: (context, themeModeState) {
+        return GestureDetector(
+          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+          child: MaterialApp(
+            title: 'Dogality',
+            navigatorKey: appNavigatorKey,
+            debugShowCheckedModeBanner: false,
+            navigatorObservers: [
+              FirebaseAnalyticsObserver(
+                analytics: FirebaseAnalytics.instance,
+              ),
+            ],
+            themeMode: themeModeState,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            home: BlocListener<NetworkAccessCubit, NetworkAccessStatus>(
+              listener: (context, state) {
+                if (state == NetworkAccessStatus.disconnected) {
+                  ScaffoldMessenger.of(context).clearMaterialBanners();
 
-          ScaffoldMessenger.of(context).showMaterialBanner(
-            MaterialBanner(
-              padding: const EdgeInsets.all(10),
-              content: const Text(
-                'No internet connection. You are operating in offline mode.',
-                style: TextStyle(color: Colors.white),
-              ),
-              leading: const Icon(Icons.wifi_off, color: Colors.white),
-              backgroundColor: Colors.red.shade700,
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).hideCurrentMaterialBanner();
-                  },
-                  child: const Text(
-                    'HIDE',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-              ],
-            ),
-          );
-        } else if (state == NetworkAccessStatus.connected) {
-          ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Row(
-                children: [
-                  Icon(Icons.check_circle, color: Colors.white),
-                  SizedBox(width: 8),
-                  Text('Connection restored'),
-                ],
-              ),
-              backgroundColor: Colors.green,
-              behavior: SnackBarBehavior.floating,
-              duration: Duration(seconds: 2),
-            ),
-          );
-        }
-      },
-      child: BlocBuilder<ThemeCubit, ThemeMode>(
-        builder: (context, themeModeState) {
-          return GestureDetector(
-            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-            child: MaterialApp(
-              title: 'Dogality',
-              navigatorKey: appNavigatorKey,
-              debugShowCheckedModeBanner: false,
-              navigatorObservers: [
-                FirebaseAnalyticsObserver(
-                  analytics: FirebaseAnalytics.instance,
-                ),
-              ],
-              themeMode: themeModeState,
-              theme: AppTheme.lightTheme,
-              darkTheme: AppTheme.darkTheme,
-              home: FutureBuilder<bool>(
+                  ScaffoldMessenger.of(context).showMaterialBanner(
+                    MaterialBanner(
+                      padding: const EdgeInsets.all(10),
+                      content: const Text(
+                        'No internet connection. You are operating in offline mode.',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                      leading: const Icon(Icons.wifi_off, color: Colors.white),
+                      backgroundColor: Colors.red.shade700,
+                      actions: [
+                        TextButton(
+                          onPressed: () {
+                            ScaffoldMessenger.of(
+                              context,
+                            ).hideCurrentMaterialBanner();
+                          },
+                          child: const Text(
+                            'HIDE',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                } else if (state == NetworkAccessStatus.connected) {
+                  ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Row(
+                        children: [
+                          Icon(Icons.check_circle, color: Colors.white),
+                          SizedBox(width: 8),
+                          Text('Connection restored'),
+                        ],
+                      ),
+                      backgroundColor: Colors.green,
+                      behavior: SnackBarBehavior.floating,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                }
+              },
+              child: FutureBuilder<bool>(
                 future: isUpdateRequired,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
@@ -154,9 +154,9 @@ class DogalityAppContent extends HookWidget {
                 },
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
