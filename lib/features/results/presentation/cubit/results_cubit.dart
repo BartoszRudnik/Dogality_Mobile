@@ -1,24 +1,34 @@
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
+import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
+import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:uuid/uuid.dart';
 
 part 'results_state.dart';
 
 class ResultsCubit extends Cubit<ResultsState> {
   ResultsCubit({
-    required this.calculateMatchUseCase,
-    required this.analyticsService,
-  }) : super(ResultsInitial());
-  final CalculateMatchUseCase calculateMatchUseCase;
-  final AnalyticsService analyticsService;
+    required CalculateMatchUseCase calculateMatchUseCase,
+    required AnalyticsService analyticsService,
+    required QuizSessionHistoryRepository quizSessionHistoryRepository,
+  }) : _quizSessionHistoryRepository = quizSessionHistoryRepository,
+       _analyticsService = analyticsService,
+       _calculateMatchUseCase = calculateMatchUseCase,
+       super(ResultsInitial());
+
+  final CalculateMatchUseCase _calculateMatchUseCase;
+  final AnalyticsService _analyticsService;
+  final QuizSessionHistoryRepository _quizSessionHistoryRepository;
 
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
     emit(ResultsLoading());
 
     try {
-      final results = await calculateMatchUseCase(userAnswers: userAnswers);
+      final results = await _calculateMatchUseCase(userAnswers: userAnswers);
 
       if (results.isEmpty) {
         emit(
@@ -27,9 +37,35 @@ class ResultsCubit extends Cubit<ResultsState> {
           ),
         );
       } else {
-        await analyticsService.logQuizCompleted(
-          resultBreed: results.first.breed.apiBreedKey,
+        _analyticsService
+            .logQuizCompleted(
+              resultBreed: results.first.breed.apiBreedKey,
+            )
+            .ignore();
+
+        final session = QuizSession(
+          id: const Uuid().v4(),
+          completedAt: DateTime.now(),
+          matches: results
+              .asMap()
+              .entries
+              .map((entry) {
+                final index = entry.key;
+                final breedMatch = entry.value;
+
+                return QuizMatch(
+                  breedId: breedMatch.breed.id,
+                  breedName: breedMatch.breed.name,
+                  imageUrl: breedMatch.breed.imageUrlEndpoint,
+                  percentage: breedMatch.matchPercentage,
+                  rank: index + 1,
+                );
+              })
+              .take(10)
+              .toList(),
         );
+
+        _quizSessionHistoryRepository.saveSession(session).ignore();
 
         emit(ResultsLoaded(results));
       }

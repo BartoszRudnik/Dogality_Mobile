@@ -144,7 +144,7 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerFactory<ResultsCubit>(
-      () => ResultsCubit(calculateMatchUseCase: sl(), analyticsService: sl()),
+      () => ResultsCubit(calculateMatchUseCase: sl(), analyticsService: sl(), quizSessionHistoryRepository: sl()),
     )
     ..registerFactory<ExploreCubit>(
       () => ExploreCubit(repository: sl(), analyticsService: sl()),
