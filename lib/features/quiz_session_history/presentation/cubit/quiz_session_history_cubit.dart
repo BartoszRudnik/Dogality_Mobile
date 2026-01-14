@@ -1,0 +1,48 @@
+import 'dart:async';
+
+import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
+import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+part 'quiz_session_history_state.dart';
+
+class QuizSessionHistoryCubit extends Cubit<QuizSessionHistoryState> {
+  QuizSessionHistoryCubit({required QuizSessionHistoryRepository repository})
+    : _repository = repository,
+      super(QuizSessionHistoryLoading()) {
+    _watchHistory();
+  }
+
+  final QuizSessionHistoryRepository _repository;
+  StreamSubscription<List<QuizSession>>? _subscription;
+
+  void _watchHistory() {
+    _subscription = _repository.watchHistory().listen(
+      (sessions) {
+        if (sessions.isEmpty) {
+          emit(QuizSessionHistoryEmpty());
+        } else {
+          emit(QuizSessionHistoryLoaded(quizSessions: sessions));
+        }
+      },
+      onError: (_) {
+        emit(const QuizSessionHistoryError(message: 'Error loading history'));
+      },
+    );
+  }
+
+  Future<void> deleteSession(String sessionId) async {
+    try {
+      await _repository.deleteSession(sessionId);
+    } on Exception catch (e) {
+      emit(QuizSessionHistoryError(message: 'Error deleting: $e'));
+    }
+  }
+
+  @override
+  Future<void> close() {
+    _subscription?.cancel().ignore();
+    return super.close();
+  }
+}
