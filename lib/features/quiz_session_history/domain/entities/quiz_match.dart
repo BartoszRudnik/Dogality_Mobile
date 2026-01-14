@@ -10,6 +10,6 @@ class QuizMatch {
   final String breedId;
   final String breedName;
   final String imageUrl;
-  final double percentage;
+  final int percentage;
   final int rank;
 }

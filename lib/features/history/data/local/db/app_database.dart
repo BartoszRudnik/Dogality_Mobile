@@ -28,7 +28,7 @@ class QuizMatches extends Table {
   TextColumn get breedId => text()();
   TextColumn get breedName => text()();
   TextColumn get imageUrl => text()();
-  RealColumn get percentage => real()();
+  IntColumn get percentage => integer()();
   IntColumn get rank => integer()();
 }
 

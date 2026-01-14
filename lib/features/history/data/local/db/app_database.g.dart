@@ -598,11 +598,11 @@ class $QuizMatchesTable extends QuizMatches
     'percentage',
   );
   @override
-  late final GeneratedColumn<double> percentage = GeneratedColumn<double>(
+  late final GeneratedColumn<int> percentage = GeneratedColumn<int>(
     'percentage',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _rankMeta = const VerificationMeta('rank');
@@ -717,7 +717,7 @@ class $QuizMatchesTable extends QuizMatches
         data['${effectivePrefix}image_url'],
       )!,
       percentage: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}percentage'],
       )!,
       rank: attachedDatabase.typeMapping.read(
@@ -739,7 +739,7 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
   final String breedId;
   final String breedName;
   final String imageUrl;
-  final double percentage;
+  final int percentage;
   final int rank;
   const QuizMatche({
     required this.id,
@@ -758,7 +758,7 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     map['breed_id'] = Variable<String>(breedId);
     map['breed_name'] = Variable<String>(breedName);
     map['image_url'] = Variable<String>(imageUrl);
-    map['percentage'] = Variable<double>(percentage);
+    map['percentage'] = Variable<int>(percentage);
     map['rank'] = Variable<int>(rank);
     return map;
   }
@@ -786,7 +786,7 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
       breedId: serializer.fromJson<String>(json['breedId']),
       breedName: serializer.fromJson<String>(json['breedName']),
       imageUrl: serializer.fromJson<String>(json['imageUrl']),
-      percentage: serializer.fromJson<double>(json['percentage']),
+      percentage: serializer.fromJson<int>(json['percentage']),
       rank: serializer.fromJson<int>(json['rank']),
     );
   }
@@ -799,7 +799,7 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
       'breedId': serializer.toJson<String>(breedId),
       'breedName': serializer.toJson<String>(breedName),
       'imageUrl': serializer.toJson<String>(imageUrl),
-      'percentage': serializer.toJson<double>(percentage),
+      'percentage': serializer.toJson<int>(percentage),
       'rank': serializer.toJson<int>(rank),
     };
   }
@@ -810,7 +810,7 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     String? breedId,
     String? breedName,
     String? imageUrl,
-    double? percentage,
+    int? percentage,
     int? rank,
   }) => QuizMatche(
     id: id ?? this.id,
@@ -878,7 +878,7 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
   final Value<String> breedId;
   final Value<String> breedName;
   final Value<String> imageUrl;
-  final Value<double> percentage;
+  final Value<int> percentage;
   final Value<int> rank;
   const QuizMatchesCompanion({
     this.id = const Value.absent(),
@@ -895,7 +895,7 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     required String breedId,
     required String breedName,
     required String imageUrl,
-    required double percentage,
+    required int percentage,
     required int rank,
   }) : sessionId = Value(sessionId),
        breedId = Value(breedId),
@@ -909,7 +909,7 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     Expression<String>? breedId,
     Expression<String>? breedName,
     Expression<String>? imageUrl,
-    Expression<double>? percentage,
+    Expression<int>? percentage,
     Expression<int>? rank,
   }) {
     return RawValuesInsertable({
@@ -929,7 +929,7 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     Value<String>? breedId,
     Value<String>? breedName,
     Value<String>? imageUrl,
-    Value<double>? percentage,
+    Value<int>? percentage,
     Value<int>? rank,
   }) {
     return QuizMatchesCompanion(
@@ -962,7 +962,7 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
       map['image_url'] = Variable<String>(imageUrl.value);
     }
     if (percentage.present) {
-      map['percentage'] = Variable<double>(percentage.value);
+      map['percentage'] = Variable<int>(percentage.value);
     }
     if (rank.present) {
       map['rank'] = Variable<int>(rank.value);
@@ -1445,7 +1445,7 @@ typedef $$QuizMatchesTableCreateCompanionBuilder =
       required String breedId,
       required String breedName,
       required String imageUrl,
-      required double percentage,
+      required int percentage,
       required int rank,
     });
 typedef $$QuizMatchesTableUpdateCompanionBuilder =
@@ -1455,7 +1455,7 @@ typedef $$QuizMatchesTableUpdateCompanionBuilder =
       Value<String> breedId,
       Value<String> breedName,
       Value<String> imageUrl,
-      Value<double> percentage,
+      Value<int> percentage,
       Value<int> rank,
     });
 
@@ -1512,7 +1512,7 @@ class $$QuizMatchesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get percentage => $composableBuilder(
+  ColumnFilters<int> get percentage => $composableBuilder(
     column: $table.percentage,
     builder: (column) => ColumnFilters(column),
   );
@@ -1575,7 +1575,7 @@ class $$QuizMatchesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get percentage => $composableBuilder(
+  ColumnOrderings<int> get percentage => $composableBuilder(
     column: $table.percentage,
     builder: (column) => ColumnOrderings(column),
   );
@@ -1630,7 +1630,7 @@ class $$QuizMatchesTableAnnotationComposer
   GeneratedColumn<String> get imageUrl =>
       $composableBuilder(column: $table.imageUrl, builder: (column) => column);
 
-  GeneratedColumn<double> get percentage => $composableBuilder(
+  GeneratedColumn<int> get percentage => $composableBuilder(
     column: $table.percentage,
     builder: (column) => column,
   );
@@ -1695,7 +1695,7 @@ class $$QuizMatchesTableTableManager
                 Value<String> breedId = const Value.absent(),
                 Value<String> breedName = const Value.absent(),
                 Value<String> imageUrl = const Value.absent(),
-                Value<double> percentage = const Value.absent(),
+                Value<int> percentage = const Value.absent(),
                 Value<int> rank = const Value.absent(),
               }) => QuizMatchesCompanion(
                 id: id,
@@ -1713,7 +1713,7 @@ class $$QuizMatchesTableTableManager
                 required String breedId,
                 required String breedName,
                 required String imageUrl,
-                required double percentage,
+                required int percentage,
                 required int rank,
               }) => QuizMatchesCompanion.insert(
                 id: id,
