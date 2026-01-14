@@ -21,6 +21,7 @@ class QuizScreen extends HookWidget {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: Colors.transparent,
         title: const Text('Quiz'),
       ),
       body: SafeArea(
@@ -29,8 +30,7 @@ class QuizScreen extends HookWidget {
             if (state.isCompleted) {
               await Navigator.of(context).pushReplacement(
                 MaterialPageRoute<void>(
-                  builder: (context) =>
-                      ResultsPage(userAnswers: state.userAnswers),
+                  builder: (context) => ResultsPage(userAnswers: state.userAnswers),
                   settings: const RouteSettings(name: 'ResultsPage'),
                 ),
               );

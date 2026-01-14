@@ -25,7 +25,7 @@ class HistoryScreen extends HookWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          backgroundColor: theme.appBarTheme.backgroundColor,
+          backgroundColor: Colors.transparent,
           elevation: 0,
           automaticallyImplyLeading: false,
           actions: [

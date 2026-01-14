@@ -19,14 +19,10 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final textColor = isDark
-        ? AppColors.textDarkPrimary
-        : AppColors.secondary;
+    final textColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
     const cancelColor = AppColors.error;
     const actionColor = AppColors.primary;
-    final searchFillColor = isDark
-        ? Colors.grey[800]
-        : AppColors.backgroundLight;
+    final searchFillColor = isDark ? Colors.grey[800] : AppColors.backgroundLight;
 
     return SliverAppBar(
       pinned: true,
@@ -56,8 +52,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
           padding: const EdgeInsets.only(right: 16),
           child: Center(
             child: TextButton.icon(
-              onPressed: () =>
-                  context.read<ExploreCubit>().toggleSelectionMode(),
+              onPressed: () => context.read<ExploreCubit>().toggleSelectionMode(),
               icon: Icon(
                 isSelectionMode ? Icons.close : Icons.compare_arrows,
                 size: 20,
@@ -71,9 +66,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                 ),
               ),
               style: TextButton.styleFrom(
-                backgroundColor: isSelectionMode
-                    ? cancelColor.withValues(alpha: 0.1)
-                    : actionColor.withValues(alpha: 0.1),
+                backgroundColor: isSelectionMode ? cancelColor.withValues(alpha: 0.1) : actionColor.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -99,12 +92,9 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                       child: SizedBox(
                         height: 44,
                         child: TextField(
-                          onChanged: (value) => context
-                              .read<ExploreCubit>()
-                              .searchBreeds(value),
+                          onChanged: (value) => context.read<ExploreCubit>().searchBreeds(value),
                           style: theme.textTheme.bodyMedium,
-                          textAlignVertical: TextAlignVertical
-                              .center, // Centrowanie tekstu
+                          textAlignVertical: TextAlignVertical.center, // Centrowanie tekstu
                           decoration: InputDecoration(
                             hintText: 'Search breeds...',
                             hintStyle: theme.textTheme.bodyMedium?.copyWith(
@@ -130,9 +120,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                     IconButton(
                       icon: BlocBuilder<ExploreCubit, ExploreState>(
                         builder: (context, state) {
-                          final isFilterActive =
-                              state is ExploreLoaded &&
-                              state.filter.isActive;
+                          final isFilterActive = state is ExploreLoaded && state.filter.isActive;
 
                           return Badge(
                             isLabelVisible: isFilterActive,
@@ -140,11 +128,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                             backgroundColor: Theme.of(context).primaryColor,
                             child: Icon(
                               Icons.tune_rounded,
-                              color: isFilterActive
-                                  ? Theme.of(context).primaryColor
-                                  : (isDark
-                                        ? Colors.white
-                                        : Colors.grey[700]),
+                              color: isFilterActive ? Theme.of(context).primaryColor : (isDark ? Colors.white : Colors.grey[700]),
                             ),
                           );
                         },
