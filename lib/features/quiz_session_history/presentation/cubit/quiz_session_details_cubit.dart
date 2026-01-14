@@ -13,15 +13,16 @@ class QuizSessionDetailsCubit extends Cubit<QuizSessionDetailsState> {
 
   Future<void> loadSession(String sessionId) async {
     emit(QuizSessionDetailsLoading());
+
     try {
       final session = await _repository.getSessionDetails(sessionId);
       if (session != null) {
         emit(QuizSessionDetailsLoaded(session));
       } else {
-        emit(QuizSessionDetailsError('Nie znaleziono sesji o ID: $sessionId'));
+        emit(QuizSessionDetailsError('Could not find session: $sessionId'));
       }
     } on Exception catch (e) {
-      emit(QuizSessionDetailsError('Błąd pobierania sesji: $e'));
+      emit(QuizSessionDetailsError('Error loading session: $e'));
     }
   }
 }

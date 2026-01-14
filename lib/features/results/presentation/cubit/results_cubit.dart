@@ -54,9 +54,7 @@ class ResultsCubit extends Cubit<ResultsState> {
                 final breedMatch = entry.value;
 
                 return QuizMatch(
-                  breedId: breedMatch.breed.id,
-                  breedName: breedMatch.breed.name,
-                  imageUrl: breedMatch.breed.imageUrlEndpoint,
+                  breed: breedMatch.breed,
                   percentage: breedMatch.matchPercentage,
                   rank: index + 1,
                 );
