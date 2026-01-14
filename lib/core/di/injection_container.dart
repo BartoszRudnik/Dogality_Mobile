@@ -49,6 +49,7 @@ import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dar
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz_session_history/data/repositories/quiz_session_history_repository_impl.dart';
 import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
+import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_details_cubit.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/results/domain/services/matching_engine.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
@@ -179,6 +180,9 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactory<QuizSessionHistoryCubit>(
       () => QuizSessionHistoryCubit(repository: sl()),
+    )
+    ..registerFactory<QuizSessionDetailsCubit>(
+      () => QuizSessionDetailsCubit(repository: sl()),
     )
     ..registerFactoryParam<BreedDetailsCubit, Breed, int>(
       (breed, matchPercentage) => BreedDetailsCubit(
