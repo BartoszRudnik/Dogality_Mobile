@@ -5,22 +5,39 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-part 'app_database.g.dart'; // To się wygeneruje
+part 'app_database.g.dart';
 
 class QuizHistory extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get breedId => text()();
   IntColumn get matchPercentage => integer()();
-  DateTimeColumn get createdAt =>
-      dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-@DriftDatabase(tables: [QuizHistory])
+class QuizSessions extends Table {
+  TextColumn get id => text()();
+  DateTimeColumn get completedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class QuizMatches extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get sessionId => text().references(QuizSessions, #id, onDelete: KeyAction.cascade)();
+  TextColumn get breedId => text()();
+  TextColumn get breedName => text()();
+  TextColumn get imageUrl => text().nullable()();
+  RealColumn get percentage => real()();
+  IntColumn get rank => integer()();
+}
+
+@DriftDatabase(tables: [QuizHistory, QuizSessions, QuizMatches])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   Future<int> insertQuizResult(QuizHistoryCompanion entry) {
     return into(quizHistory).insert(entry);
