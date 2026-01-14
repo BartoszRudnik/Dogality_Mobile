@@ -1,4 +1,4 @@
-abstract class BreedReportDatasource {
+abstract interface class BreedReportDatasource {
   Future<Map<String, dynamic>> generateBreedReport({
     required String breedName,
     required String breedId,
