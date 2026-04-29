@@ -38,7 +38,7 @@ class BreedReportPage extends HookWidget {
 
     return Scaffold(
       body: BlocBuilder<BreedReportCubit, BreedReportState>(
-        builder: (BuildContext context, BreedReportState state) {
+        builder: (context, state) {
           if (state is BreedReportLoading) {
             return const ScanningRadarPage(
               messages: [
@@ -67,12 +67,10 @@ class BreedReportPage extends HookWidget {
                   ),
                   const SizedBox(height: 16),
                   TextButton(
-                    onPressed: () => context
-                        .read<BreedReportCubit>()
-                        .generateBreedReport(
-                          breedName: breed.name,
-                          breedId: breed.id,
-                        ),
+                    onPressed: () => context.read<BreedReportCubit>().generateBreedReport(
+                      breedName: breed.name,
+                      breedId: breed.id,
+                    ),
                     child: const Text('Retry'),
                   ),
                 ],

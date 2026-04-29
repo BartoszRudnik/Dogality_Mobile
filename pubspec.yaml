@@ -12,30 +12,30 @@ dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^1.0.9
   flutter_bloc: ^9.1.1
-  hydrated_bloc: ^10.1.1
-  equatable: ^2.0.7
+  hydrated_bloc: ^11.0.0
+  equatable: ^2.0.8
   path_provider: ^2.1.5
-  google_fonts: ^6.3.2
+  google_fonts: ^8.1.0
   flutter_card_swiper: ^7.2.0
   cached_network_image: ^3.4.1
   flutter_hooks: ^0.21.3+1
-  get_it: ^9.1.1
+  get_it: ^9.2.1
   url_launcher: ^6.3.2
-  drift: ^2.29.0
-  sqlite3_flutter_libs: ^0.5.40
+  drift: ^2.32.1
+  sqlite3_flutter_libs: ^0.5.42
   path: ^1.9.1
-  firebase_core: ^4.2.1
-  firebase_analytics: ^12.0.4
-  firebase_crashlytics: ^5.0.5
+  firebase_core: ^4.7.0
+  firebase_analytics: ^12.3.0
+  firebase_crashlytics: ^5.2.0
   in_app_review: ^2.0.11
-  shared_preferences: ^2.5.3
-  purchases_flutter: ^9.9.9
-  cloud_functions: ^6.0.4
-  firebase_auth: ^6.1.2
-  cloud_firestore: ^6.1.0
-  share_plus: ^12.0.1
+  shared_preferences: ^2.5.5
+  purchases_flutter: ^10.0.1
+  cloud_functions: ^6.2.0
+  firebase_auth: ^6.4.0
+  cloud_firestore: ^6.3.0
+  share_plus: ^13.1.0
   screenshot: ^3.0.0
   flutter_animate: ^4.5.2
   palette_generator: ^0.3.3+7
@@ -44,21 +44,21 @@ dependencies:
   rxdart: ^0.28.0
   sign_in_with_apple: ^7.0.1
   flutter_markdown: ^0.7.7+1
-  package_info_plus: ^9.0.0
-  firebase_remote_config: ^6.1.2
+  package_info_plus: ^10.1.0
+  firebase_remote_config: ^6.4.0
   pub_semver: ^2.2.0
-  pdf: ^3.11.3
+  pdf: ^3.12.0
   intl: ^0.20.2
   internet_connection_checker_plus: ^2.9.1+2
   app_links: ^7.0.0
-  uuid: ^4.5.2
+  uuid: ^4.5.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  drift_dev: ^2.29.0
-  build_runner: ^2.10.4
-  very_good_analysis: ^10.0.0
+  drift_dev: ^2.32.1
+  build_runner: ^2.14.1
+  very_good_analysis: ^10.2.0
 
 flutter:
 
