@@ -13,7 +13,7 @@ class NetworkAccessRepositoryImpl implements NetworkAccessRepository {
   @override
   Stream<NetworkAccessStatus> get onStatusChanged {
     return _connectionChecker.onStatusChange.map(
-      (InternetStatus status) {
+      (status) {
         switch (status) {
           case InternetStatus.connected:
             return NetworkAccessStatus.connected;
@@ -27,8 +27,6 @@ class NetworkAccessRepositoryImpl implements NetworkAccessRepository {
   @override
   Future<NetworkAccessStatus> get currentStatus async {
     final hasInternet = await _connectionChecker.hasInternetAccess;
-    return hasInternet
-        ? NetworkAccessStatus.connected
-        : NetworkAccessStatus.disconnected;
+    return hasInternet ? NetworkAccessStatus.connected : NetworkAccessStatus.disconnected;
   }
 }

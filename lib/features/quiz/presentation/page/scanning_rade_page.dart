@@ -31,9 +31,7 @@ class ScanningRadarPage extends HookWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark
-          ? AppColors.surfaceDark
-          : const Color(0xFFF5F5F7),
+      backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF5F5F7),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -99,8 +97,7 @@ class ScanningRadarPage extends HookWidget {
                         ),
                       )
                       .animate(
-                        onPlay: (controller) =>
-                            controller.repeat(reverse: true),
+                        onPlay: (controller) => controller.repeat(reverse: true),
                       )
                       .scale(
                         begin: const Offset(1, 1),
@@ -119,19 +116,18 @@ class ScanningRadarPage extends HookWidget {
               height: 40,
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
-                transitionBuilder:
-                    (Widget child, Animation<double> animation) {
-                      return FadeTransition(
-                        opacity: animation,
-                        child: SlideTransition(
-                          position: Tween<Offset>(
-                            begin: const Offset(0, 0.5),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
-                        ),
-                      );
-                    },
+                transitionBuilder: (child, animation) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.5),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  );
+                },
                 child: Text(
                   statusTexts[textIndex.value],
                   key: ValueKey<int>(

@@ -105,9 +105,7 @@ class AIReportSection extends StatelessWidget {
                     const SizedBox(height: 16),
                     ElevatedButton.icon(
                       onPressed: () {
-                        context
-                            .read<ComparisonCubit>()
-                            .showUnlockedReport();
+                        context.read<ComparisonCubit>().showUnlockedReport();
                       },
                       icon: const Icon(Icons.description),
                       label: const Text('VIEW FULL REPORT'),
@@ -191,7 +189,7 @@ class AIReportSection extends StatelessWidget {
                 ),
               ),
 
-              ComparisonFailure(message: final message) => Container(
+              ComparisonFailure(:final message) => Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.red.withValues(alpha: 0.05),
@@ -210,11 +208,10 @@ class AIReportSection extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       'Oops! Something went wrong.',
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(
-                            color: Colors.red[800],
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Colors.red[800],
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -248,7 +245,7 @@ class AIReportSection extends StatelessWidget {
                 ),
               ),
 
-              ComparisonSuccess(report: final report) => Container(
+              ComparisonSuccess(:final report) => Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: Colors.green.withValues(alpha: 0.1),

@@ -1,3 +1,4 @@
+import 'package:dogality/features/auth/domain/entities/user_entity.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/anonymous_user_banner.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_settings_tile.dart';
@@ -13,7 +14,7 @@ class ProfileSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final user = context.select((AuthCubit cubit) => cubit.state.user);
+    final user = context.select<AuthCubit, UserEntity>((cubit) => cubit.state.user);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,9 +31,7 @@ class ProfileSection extends StatelessWidget {
                     alpha: 0.1,
                   ),
                   child: Text(
-                    user.email.isNotEmpty
-                        ? user.email[0].toUpperCase()
-                        : 'U',
+                    user.email.isNotEmpty ? user.email[0].toUpperCase() : 'U',
                     style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
