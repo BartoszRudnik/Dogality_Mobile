@@ -52,6 +52,7 @@ dependencies:
   internet_connection_checker_plus: ^2.9.1+2
   app_links: ^7.0.0
   uuid: ^4.5.3
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +61,7 @@ dev_dependencies:
   build_runner: ^2.14.1
   very_good_analysis: ^10.2.0
   flutter_launcher_icons: ^0.14.4
+  
 
 flutter:
 
@@ -69,9 +71,17 @@ flutter:
     - assets/json/breeds_data.json
     - assets/changelog/CHANGELOG.md
     - assets/images/app_icon.png
+    - assets/images/splash_screen.png
 
 flutter_launcher_icons:
   ios: true
   android: true
   image_path: "assets/images/app_icon.png"
   remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#011627"
+  image: assets/images/splash_screen.png
+  ios: true
+  android: false
+  fullscreen: true
