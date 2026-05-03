@@ -1,7 +1,7 @@
 name: dogality
 description: "A new Flutter project."
 
-publish_to: 'none' 
+publish_to: "none"
 
 version: 1.0.0+1
 
@@ -59,6 +59,7 @@ dev_dependencies:
   drift_dev: ^2.32.1
   build_runner: ^2.14.1
   very_good_analysis: ^10.2.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
 
@@ -67,4 +68,10 @@ flutter:
   assets:
     - assets/json/breeds_data.json
     - assets/changelog/CHANGELOG.md
+    - assets/images/app_icon.png
 
+flutter_launcher_icons:
+  ios: true
+  android: true
+  image_path: "assets/images/app_icon.png"
+  remove_alpha_ios: true
