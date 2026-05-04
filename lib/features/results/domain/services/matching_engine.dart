@@ -2,6 +2,8 @@ import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 
 class MatchingEngine {
+  bool _asBool(Object? v) => v == true || v == 1;
+
   List<MatchResult> findMatches(
     List<Breed> breeds,
     Map<String, Object> answers,
@@ -12,12 +14,11 @@ class MatchingEngine {
     final activityLevel = answers['activity_level'] as int? ?? 3;
     final experience = answers['experience'] as int? ?? 3;
     final timeCommitment = answers['time_commitment'] as int? ?? 3;
-    final hasKids = answers['kids'] as bool? ?? false;
+    final hasKids = _asBool(answers['kids']);
     final climate = answers['climate'] as int? ?? 3;
     final noiseTolerance = answers['barking'] as int? ?? 3;
     final groomingTime = answers['grooming'] as int? ?? 3;
-    final trainingPreference =
-        answers['trainability_preference'] as int? ?? 5;
+    final trainingPreference = answers['trainability_preference'] as int? ?? 5;
     final preferredSize = answers['dog_size'] as int? ?? 3;
     final dogRole = answers['dog_role'] as int? ?? 1;
     final budget = answers['budget'] as int? ?? 3;
@@ -29,14 +30,8 @@ class MatchingEngine {
       var isDisqualified = false;
 
       if (livingSpace == 1 && specs.size >= 4) isDisqualified = true;
-
       if (hasKids && specs.kidsFriendly < 3) isDisqualified = true;
-
       if (experience == 1 && specs.trainability < 2) isDisqualified = true;
-
-      if (preferredSize == 1 && specs.size >= 4) isDisqualified = true;
-
-      if (preferredSize == 5 && specs.size <= 2) isDisqualified = true;
 
       if (isDisqualified) continue;
 
@@ -75,11 +70,13 @@ class MatchingEngine {
 
       if (groomingTime == 1 && specs.groomingNeeds > 3) {
         penalty += (specs.groomingNeeds - 2) * 3;
+        warnings.add('High grooming needs');
       }
 
       final sizeDiff = (preferredSize - specs.size).abs();
-      penalty += sizeDiff * 3;
+      penalty += sizeDiff * 6;
       if (sizeDiff == 0) reasons.add('Ideal size');
+      if (sizeDiff >= 2) warnings.add('Different size than preferred');
 
       if (trainingPreference == 5 && specs.trainability < 3) {
         penalty += 10;
@@ -89,6 +86,7 @@ class MatchingEngine {
       if (dogRole == 5) {
         if (specs.protectiveness < 3) penalty += 10;
         if (specs.protectiveness >= 4) reasons.add('Good guardian');
+      } else if (dogRole == 3) {
       } else {
         if (specs.protectiveness > 4) penalty += 5;
       }
@@ -98,7 +96,6 @@ class MatchingEngine {
           penalty += 15;
           warnings.add('High food costs');
         }
-
         if (specs.groomingNeeds >= 4) {
           penalty += 10;
           warnings.add('High grooming costs');
@@ -112,13 +109,14 @@ class MatchingEngine {
         reasons.add('Beginner friendly');
       }
 
-      if (trainingPreference == 1 && specs.trainability <= 3) {
+      if (trainingPreference == 1 && specs.trainability <= 2) {
         finalScore += 5.0;
+        reasons.add('Matches your training style');
       }
 
       finalScore = finalScore.clamp(10.0, 100.0);
 
-      if (finalScore >= 60) {
+      if (finalScore >= 50) {
         results.add(
           MatchResult(
             breed: breed,
@@ -131,7 +129,6 @@ class MatchingEngine {
     }
 
     results.sort((a, b) => b.matchPercentage.compareTo(a.matchPercentage));
-
-    return results;
+    return results.take(20).toList();
   }
 }

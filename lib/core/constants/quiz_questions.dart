@@ -175,11 +175,11 @@ final List<Map<String, dynamic>> quizQuestions = [
   },
   {
     'id': 'barking',
-    'title': 'How tolerant are your neighbors to noise?',
+    'title': 'How important is a quiet dog to you?',
     'type': QuestionType.singleChoice,
     'options': [
       {
-        'label': 'Thin walls / Strict silence',
+        'label': 'Very important - I need a quiet breed',
         'value': 1,
         'icon': Icons.volume_mute_rounded,
       },
@@ -233,6 +233,11 @@ final List<Map<String, dynamic>> quizQuestions = [
         'label': 'Companion / Cuddler',
         'value': 1,
         'icon': Icons.favorite_rounded,
+      },
+      {
+        'label': 'Both - active companion and family dog',
+        'value': 3,
+        'icon': Icons.group_rounded,
       },
       {
         'label': 'Active Partner / Guard Dog',
