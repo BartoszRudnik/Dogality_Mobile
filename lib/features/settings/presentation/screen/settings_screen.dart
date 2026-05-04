@@ -117,12 +117,12 @@ class SettingsScreen extends StatelessWidget {
           SettingsPageSettingsTile(
             icon: Icons.privacy_tip_outlined,
             title: 'Privacy Policy',
-            onTap: () => _launchUrl('https://your-website.com/privacy', context),
+            onTap: () => _launchUrl('https://bartoszrudnik.github.io/dogality/privacy_policy', context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.description_outlined,
             title: 'Terms of Service',
-            onTap: () => _launchUrl('https://your-website.com/terms', context),
+            onTap: () => _launchUrl('https://bartoszrudnik.github.io/dogality/terms_of_service', context),
           ),
           const SettingsPageSettingsTile(
             icon: Icons.info_outline,

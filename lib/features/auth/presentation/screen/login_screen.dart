@@ -1,9 +1,11 @@
 import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LoginScreen extends HookWidget {
   const LoginScreen({super.key});
@@ -13,9 +15,7 @@ class LoginScreen extends HookWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final headlineColor = isDark
-        ? AppColors.textDarkPrimary
-        : AppColors.textLightPrimary;
+    final headlineColor = isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary;
     final subheadColor = isDark ? Colors.grey[400] : Colors.grey[600];
     final linkTextColor = isDark ? Colors.white : Colors.black;
 
@@ -30,15 +30,9 @@ class LoginScreen extends HookWidget {
         final password = passwordController.text.trim();
 
         if (isLoginMode.value) {
-          context
-              .read<LoginCubit>()
-              .logInWithCredentials(email: email, password: password)
-              .ignore();
+          context.read<LoginCubit>().logInWithCredentials(email: email, password: password).ignore();
         } else {
-          context
-              .read<LoginCubit>()
-              .signUpWithCredentials(email: email, password: password)
-              .ignore();
+          context.read<LoginCubit>().signUpWithCredentials(email: email, password: password).ignore();
         }
       }
     }, [isLoginMode.value, emailController, passwordController]);
@@ -201,16 +195,11 @@ class LoginScreen extends HookWidget {
               ),
               const SizedBox(height: 24),
               SignInWithAppleButton(
-                onPressed: () =>
-                    context.read<LoginCubit>().logInWithApple(),
+                onPressed: () => context.read<LoginCubit>().logInWithApple(),
                 height: 50,
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
-                text: isLoginMode.value
-                    ? 'Sign in with Apple'
-                    : 'Sign up with Apple',
-                style: isDark
-                    ? SignInWithAppleButtonStyle.white
-                    : SignInWithAppleButtonStyle.black,
+                text: isLoginMode.value ? 'Sign in with Apple' : 'Sign up with Apple',
+                style: isDark ? SignInWithAppleButtonStyle.white : SignInWithAppleButtonStyle.black,
               ),
               const SizedBox(height: 32),
               TextButton(
@@ -222,9 +211,7 @@ class LoginScreen extends HookWidget {
                     style: TextStyle(color: linkTextColor),
                     children: [
                       TextSpan(
-                        text: isLoginMode.value
-                            ? "Don't have an account? "
-                            : 'Already have an account? ',
+                        text: isLoginMode.value ? "Don't have an account? " : 'Already have an account? ',
                       ),
                       TextSpan(
                         text: isLoginMode.value ? 'Sign up' : 'Sign in',
@@ -238,20 +225,87 @@ class LoginScreen extends HookWidget {
                 ),
               ),
               if (!isLoginMode.value)
-                Padding(
-                  padding: const EdgeInsets.only(top: 24),
-                  child: Text(
-                    'By registering, you accept the Terms and Conditions and Privacy Policy.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: subheadColor,
+                Column(
+                  children: [
+                    const SizedBox(height: 24),
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: subheadColor,
+                        ),
+                        children: [
+                          const TextSpan(
+                            text: 'By registering, you accept the ',
+                          ),
+                          TextSpan(
+                            text: 'Terms and Conditions',
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () async {
+                                await _launchUrl(
+                                  'https://bartoszrudnik.github.io/dogality/privacy_policy',
+                                  context,
+                                );
+                              },
+                          ),
+                          const TextSpan(
+                            text: ' and ',
+                          ),
+                          TextSpan(
+                            text: 'Privacy Policy.',
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () async {
+                                await _launchUrl(
+                                  'https://bartoszrudnik.github.io/dogality/privacy_policy',
+                                  context,
+                                );
+                              },
+                          ),
+                        ],
+                      ),
                     ),
-                    textAlign: TextAlign.center,
-                  ),
+                  ],
                 ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _launchUrl(String url, BuildContext context) async {
+    final uri = Uri.parse(url);
+    try {
+      if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+        throw Exception('Could not launch $url');
+      }
+    } on Exception catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Could not launch $url',
+            ),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
+            action: SnackBarAction(
+              label: 'OK',
+              textColor: Colors.white,
+              onPressed: () {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              },
+            ),
+          ),
+        );
+      }
+    }
   }
 }
