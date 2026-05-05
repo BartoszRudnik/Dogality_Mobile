@@ -10,6 +10,7 @@ class BreedSpecs {
     required this.kidsFriendly,
     required this.independenceLevel,
     required this.protectiveness,
+    this.hypoallergenic = false,
   });
   final int energyLevel;
   final int size;
@@ -21,4 +22,5 @@ class BreedSpecs {
   final int kidsFriendly;
   final int independenceLevel;
   final int protectiveness;
+  final bool hypoallergenic;
 }

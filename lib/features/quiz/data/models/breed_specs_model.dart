@@ -12,6 +12,7 @@ class BreedSpecsModel extends BreedSpecs {
     required super.kidsFriendly,
     required super.independenceLevel,
     required super.protectiveness,
+    super.hypoallergenic = false,
   });
 
   factory BreedSpecsModel.fromJson(Map<String, dynamic> json) {
@@ -26,6 +27,7 @@ class BreedSpecsModel extends BreedSpecs {
       kidsFriendly: (json['kids_friendly'] as num?)?.toInt() ?? 3,
       independenceLevel: (json['independence_level'] as num?)?.toInt() ?? 3,
       protectiveness: (json['protectiveness'] as num?)?.toInt() ?? 3,
+      hypoallergenic: (json['hypoallergenic'] as bool?) ?? false,
     );
   }
 }

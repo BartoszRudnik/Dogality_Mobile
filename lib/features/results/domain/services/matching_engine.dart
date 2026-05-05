@@ -22,6 +22,7 @@ class MatchingEngine {
     final preferredSize = answers['dog_size'] as int? ?? 3;
     final dogRole = answers['dog_role'] as int? ?? 1;
     final budget = answers['budget'] as int? ?? 3;
+    final needsHypoallergenic = _asBool(answers['hypoallergenic']);
 
     for (final breed in breeds) {
       final specs = breed.specs;
@@ -32,6 +33,7 @@ class MatchingEngine {
       if (livingSpace == 1 && specs.size >= 4) isDisqualified = true;
       if (hasKids && specs.kidsFriendly < 3) isDisqualified = true;
       if (experience == 1 && specs.trainability < 2) isDisqualified = true;
+      if (needsHypoallergenic && !specs.hypoallergenic) isDisqualified = true;
 
       if (isDisqualified) continue;
 
@@ -112,6 +114,10 @@ class MatchingEngine {
       if (trainingPreference == 1 && specs.trainability <= 2) {
         finalScore += 5.0;
         reasons.add('Matches your training style');
+      }
+
+      if (specs.hypoallergenic) {
+        reasons.add('Hypoallergenic');
       }
 
       finalScore = finalScore.clamp(10.0, 100.0);
