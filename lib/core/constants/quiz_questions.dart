@@ -208,6 +208,23 @@ final List<Map<String, dynamic>> quizQuestions = [
     ],
   },
   {
+    'id': 'hypoallergenic',
+    'title': 'Any allergies or shedding concerns?',
+    'type': QuestionType.singleChoice,
+    'options': [
+      {
+        'label': 'Yes - I need a low-shedding / hypoallergenic breed',
+        'value': true,
+        'icon': Icons.air_rounded,
+      },
+      {
+        'label': 'No - shedding is fine',
+        'value': false,
+        'icon': Icons.check_circle_outline_rounded,
+      },
+    ],
+  },
+  {
     'id': 'budget',
     'title': 'Monthly budget for food & vet?',
     'type': QuestionType.singleChoice,
