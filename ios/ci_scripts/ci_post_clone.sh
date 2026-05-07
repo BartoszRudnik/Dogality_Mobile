@@ -1,10 +1,10 @@
 #!/bin/sh
 set -e
 
-echo "CI_WORKSPACE: $CI_WORKSPACE"
+echo "Start ci_post_clone"
 cd "$CI_WORKSPACE"
 
-git clone https://github.com/flutter/flutter.git -b stable "$HOME/flutter"
+git clone https://github.com/flutter/flutter.git --depth 1 -b stable "$HOME/flutter"
 export PATH="$PATH:$HOME/flutter/bin"
 
 flutter --version
