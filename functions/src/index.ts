@@ -12,22 +12,38 @@ const openAiApiKey = defineSecret("OPENAI_API_KEY");
 export const loginWithRevenueCat = onCall(async (request) => {
   const rcUserId = request.data.rcUserId;
 
-  if (!rcUserId) {
+  if (
+    !rcUserId ||
+    typeof rcUserId !== 'string' ||
+    rcUserId.length < 10 ||
+    rcUserId.length > 128
+  ) {
     throw new HttpsError(
-      "invalid-argument",
+      'invalid-argument',
       "The function must be called with a valid 'rcUserId'."
     );
   }
 
   try {
+    const userRef = admin.firestore().collection('users').doc(rcUserId);
+    const doc = await userRef.get();
+
+    if (!doc.exists) {
+      await userRef.set({
+        created_at: admin.firestore.FieldValue.serverTimestamp(),
+        is_anonymous: true,
+        wallet: {
+          report_credits: 0,
+          has_unlimited_comparisons: false,
+        },
+      });
+    }
+
     const customToken = await admin.auth().createCustomToken(rcUserId);
     return { token: customToken };
   } catch (error) {
-    logger.error("Error creating custom token:", error);
-    throw new HttpsError(
-      "internal",
-      "Unable to create custom token."
-    );
+    logger.error('Error in loginWithRevenueCat:', error);
+    throw new HttpsError('internal', 'Unable to create custom token.');
   }
 });
 
@@ -44,7 +60,7 @@ export const generateBreedReport = onCall(
     }
 
     const userId = auth.uid;
-   
+
     const { breedName, breedId } = data as { breedName?: string; breedId?: string };
 
     if (!breedName || !breedId) {
@@ -53,26 +69,26 @@ export const generateBreedReport = onCall(
 
     const db = admin.firestore();
     const userRef = db.collection("users").doc(userId);
-    
+
     const unlockedRef = userRef.collection("unlocked_reports").doc(breedId);
-   
+
     const globalCacheRef = db.collection("breed_reports").doc(breedId);
 
-    
+
     const unlockedSnap = await unlockedRef.get();
 
     if (unlockedSnap.exists) {
-     
+
       const globalSnap = await globalCacheRef.get();
-      
+
       if (globalSnap.exists) {
         logger.info(`Returning UNLOCKED cached report for user ${userId}`);
-        return { 
-          status: "success", 
-          report: globalSnap.data(), 
-          source: "unlocked_cache" 
+        return {
+          status: "success",
+          report: globalSnap.data(),
+          source: "unlocked_cache"
         };
-      }     
+      }
     }
 
     let hasUnlimited = false;
@@ -81,7 +97,7 @@ export const generateBreedReport = onCall(
     if (!unlockedSnap.exists) {
       const userSnap = await userRef.get();
       const wallet = userSnap.data()?.wallet || {};
-      hasUnlimited = wallet.has_unlimited_comparisons === true; 
+      hasUnlimited = wallet.has_unlimited_comparisons === true;
       credits = wallet.report_credits || 0;
 
       if (!hasUnlimited && credits <= 0) {
@@ -133,7 +149,7 @@ export const generateBreedReport = onCall(
         reportData = {
           breedId,
           breedName,
-          markdown: markdownContent, 
+          markdown: markdownContent,
           createdAt: admin.firestore.FieldValue.serverTimestamp(),
         };
 
@@ -152,7 +168,7 @@ export const generateBreedReport = onCall(
       batch.set(unlockedRef, {
         unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
         breedId: breedId,
-        breedName: breedName 
+        breedName: breedName
       });
 
       if (!hasUnlimited) {
@@ -165,10 +181,10 @@ export const generateBreedReport = onCall(
       await batch.commit();
     }
 
-    return { 
-      status: "success", 
-      report: reportData, 
-      source: source 
+    return {
+      status: "success",
+      report: reportData,
+      source: source
     };
   }
 );
@@ -210,9 +226,9 @@ export const compareBreeds = onCall(
           markdown: globalCacheSnap.data()?.markdown,
           source: "unlocked_cache",
         };
-      }     
+      }
     }
-    
+
     let hasUnlimited = false;
     let credits = 0;
 
@@ -232,7 +248,7 @@ export const compareBreeds = onCall(
 
     const comparisonRef = db.collection("breed_comparisons").doc(docId);
     let comparisonSnap = await comparisonRef.get();
-    
+
     let markdownContent = comparisonSnap.data()?.markdown;
     let source = "cache";
 
@@ -312,16 +328,16 @@ export const onRevenueCatEvent = onRequest(async (req, res) => {
 
     const userId = event.app_user_id;
     const productId = event.product_id;
-    const type = event.type; 
+    const type = event.type;
 
     if (type !== "INITIAL_PURCHASE" && type !== "NON_RENEWING_PURCHASE" && type !== "RENEWAL") {
-       res.status(200).send("Ignored event type");
-       return;
+      res.status(200).send("Ignored event type");
+      return;
     }
 
     const userRef = db.collection("users").doc(userId);
 
-    if (productId === "dogality_lifetime_access") {    
+    if (productId === "dogality_lifetime_access") {
       await userRef.set(
         {
           wallet: {
@@ -332,10 +348,10 @@ export const onRevenueCatEvent = onRequest(async (req, res) => {
       );
       logger.info(`Granted UNLIMITED access to user: ${userId}`);
 
-    } else if (productId === "dogality_credits_3") {   
+    } else if (productId === "dogality_credits_3") {
       await userRef.set(
         {
-          wallet: {          
+          wallet: {
             report_credits: admin.firestore.FieldValue.increment(3),
           },
         },
