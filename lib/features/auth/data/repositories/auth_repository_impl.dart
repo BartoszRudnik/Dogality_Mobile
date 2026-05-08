@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:dogality/core/services/nonce_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/features/auth/data/models/user_model.dart';
 import 'package:dogality/features/auth/domain/entities/user_entity.dart';
@@ -13,13 +14,16 @@ class AuthRepositoryImpl implements AuthRepository {
     required FirebaseAuth firebaseAuth,
     required FirebaseFirestore firestore,
     required PurchaseService purchaseService,
-  }) : _firebaseAuth = firebaseAuth,
+    required NonceService nonceService,
+  }) : _nonceService = nonceService,
+       _firebaseAuth = firebaseAuth,
        _firestore = firestore,
        _purchaseService = purchaseService;
 
   final FirebaseAuth _firebaseAuth;
   final FirebaseFirestore _firestore;
   final PurchaseService _purchaseService;
+  final NonceService _nonceService;
   final FirebaseFunctions _functions = FirebaseFunctions.instance;
 
   @override
@@ -29,19 +33,15 @@ class AuthRepositoryImpl implements AuthRepository {
         return Stream.value(UserEntity.empty);
       }
 
-      return _firestore
-          .collection('users')
-          .doc(firebaseUser.uid)
-          .snapshots()
-          .map((snapshot) {
-            if (!snapshot.exists) {
-              return UserModel(
-                id: firebaseUser.uid,
-                isAnonymous: firebaseUser.isAnonymous,
-              );
-            }
-            return UserModel.fromFirestore(snapshot, firebaseUser);
-          });
+      return _firestore.collection('users').doc(firebaseUser.uid).snapshots().map((snapshot) {
+        if (!snapshot.exists) {
+          return UserModel(
+            id: firebaseUser.uid,
+            isAnonymous: firebaseUser.isAnonymous,
+          );
+        }
+        return UserModel.fromFirestore(snapshot, firebaseUser);
+      });
     });
   }
 
@@ -54,9 +54,9 @@ class AuthRepositoryImpl implements AuthRepository {
 
       final rcUserId = await _purchaseService.getAppUserId();
 
-      final result = await _functions
-          .httpsCallable('loginWithRevenueCat')
-          .call<Map<String, dynamic>>({'rcUserId': rcUserId});
+      final result = await _functions.httpsCallable('loginWithRevenueCat').call<Map<String, dynamic>>({
+        'rcUserId': rcUserId,
+      });
 
       final token = result.data['token'] as String;
 
@@ -69,24 +69,68 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> signInWithApple() async {
     try {
+      final rawNonce = _nonceService.generateNonce();
+      final nonce = _nonceService.sha256ofString(rawNonce);
+
       final appleCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
           AppleIDAuthorizationScopes.email,
           AppleIDAuthorizationScopes.fullName,
         ],
+        nonce: nonce,
       );
 
-      final credential = OAuthProvider('apple.com').credential(
+      final oauthCredential = OAuthProvider('apple.com').credential(
         idToken: appleCredential.identityToken,
-        accessToken: appleCredential.authorizationCode,
+        rawNonce: rawNonce,
       );
 
       final currentUser = _firebaseAuth.currentUser;
+      UserCredential userCredential;
+
       if (currentUser != null && currentUser.isAnonymous) {
-        await currentUser.linkWithCredential(credential);
+        userCredential = await currentUser.linkWithCredential(oauthCredential);
       } else {
-        await _firebaseAuth.signInWithCredential(credential);
+        userCredential = await _firebaseAuth.signInWithCredential(oauthCredential);
       }
+
+      final user = userCredential.user;
+      if (user == null) return;
+
+      final givenName = appleCredential.givenName;
+      final familyName = appleCredential.familyName;
+      final email = appleCredential.email ?? user.email;
+
+      final displayName = [givenName, familyName].where((s) => s != null && s.isNotEmpty).join(' ');
+
+      if (displayName.isNotEmpty) {
+        await user.updateDisplayName(displayName);
+      }
+
+      final docRef = _firestore.collection('users').doc(user.uid);
+      final doc = await docRef.get();
+
+      if (!doc.exists) {
+        await docRef.set({
+          'email': email,
+          'display_name': displayName.isNotEmpty ? displayName : null,
+          'created_at': FieldValue.serverTimestamp(),
+          'wallet': {
+            'report_credits': 0,
+            'has_unlimited_comparisons': false,
+          },
+        });
+      } else if (displayName.isNotEmpty || email != null) {
+        await docRef.set(
+          {
+            if (displayName.isNotEmpty) 'display_name': displayName,
+            'email': email,
+          },
+          SetOptions(merge: true),
+        );
+      }
+
+      await _purchaseService.logIn(user.uid);
     } catch (e) {
       rethrow;
     }
@@ -98,10 +142,15 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
   }) async {
     try {
-      await _firebaseAuth.signInWithEmailAndPassword(
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
+
+      final user = credential.user;
+      if (user == null) return;
+
+      await _purchaseService.logIn(user.uid);
     } catch (e) {
       rethrow;
     }
@@ -118,30 +167,43 @@ class AuthRepositoryImpl implements AuthRepository {
         password: password,
       );
 
-      if (credential.user != null) {
-        await _firestore.collection('users').doc(credential.user!.uid).set(
-          {
-            'email': email,
-            'created_at': FieldValue.serverTimestamp(),
-            'wallet': {
-              'report_credits': 0,
-              'has_unlimited_comparisons': false,
-            },
+      final user = credential.user;
+      if (user == null) return;
+
+      try {
+        await _firestore.collection('users').doc(user.uid).set({
+          'email': email,
+          'created_at': FieldValue.serverTimestamp(),
+          'wallet': {
+            'report_credits': 0,
+            'has_unlimited_comparisons': false,
           },
-        );
+        });
+      } catch (_) {
+        rethrow;
       }
+
+      await _purchaseService.logIn(user.uid);
     } catch (e) {
       rethrow;
     }
   }
 
   @override
-  Future<void> deleteAccount() async {
-    await _firebaseAuth.currentUser?.delete();
+  Future<void> signOut() async {
+    await _purchaseService.logOut();
+    await _firebaseAuth.signOut();
   }
 
   @override
-  Future<void> signOut() async {
-    await _firebaseAuth.signOut();
+  Future<void> deleteAccount() async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return;
+
+    await _firestore.collection('users').doc(user.uid).delete();
+
+    await _purchaseService.logOut();
+
+    await user.delete();
   }
 }
