@@ -27,6 +27,12 @@ class PurchaseService {
     await Purchases.logOut();
   }
 
+  Future<CustomerInfo> getCustomerInfo() async {
+    final customerInfo = await Purchases.getCustomerInfo();
+
+    return customerInfo;
+  }
+
   Future<String> getAppUserId() async {
     return Purchases.appUserID;
   }

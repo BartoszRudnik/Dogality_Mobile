@@ -132,6 +132,8 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       await _purchaseService.logIn(user.uid);
+
+      await _recoverCredits(user.uid);
     } catch (e) {
       rethrow;
     }
@@ -152,6 +154,8 @@ class AuthRepositoryImpl implements AuthRepository {
       if (user == null) return;
 
       await _purchaseService.logIn(user.uid);
+
+      await _recoverCredits(user.uid);
     } catch (e) {
       rethrow;
     }
@@ -185,6 +189,8 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       await _purchaseService.logIn(user.uid);
+
+      await _recoverCredits(user.uid);
     } catch (e) {
       rethrow;
     }
@@ -206,5 +212,30 @@ class AuthRepositoryImpl implements AuthRepository {
     await _purchaseService.logOut();
 
     await user.delete();
+  }
+
+  Future<void> _recoverCredits(String uid) async {
+    try {
+      final customerInfo = await _purchaseService.getCustomerInfo();
+      final originalAppUserId = customerInfo.originalAppUserId;
+
+      final purchasesDoc = await _firestore.collection('purchases').doc(originalAppUserId).get();
+
+      if (!purchasesDoc.exists) return;
+
+      final data = purchasesDoc.data()!;
+      final totalBought = data['total_credits_purchased'] as int? ?? 0;
+      final totalUsed = data['total_credits_used'] as int? ?? 0;
+      final creditsToRecover = (totalBought - totalUsed).clamp(0, 9999);
+
+      if (creditsToRecover <= 0) return;
+
+      await _firestore.collection('users').doc(uid).set(
+        {
+          'wallet': {'report_credits': creditsToRecover},
+        },
+        SetOptions(merge: true),
+      );
+    } on Exception catch (_) {}
   }
 }
