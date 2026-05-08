@@ -4,7 +4,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PurchaseService {
   static const _apiKeyAndroid = 'goog_...';
-  static const _apiKeyIOS = 'appl_...';
+  static const _apiKeyIOS = 'appl_xjeUadbjpefBxfOydVnNITrdZfU';
 
   Future<void> init() async {
     await Purchases.setLogLevel(LogLevel.debug);
