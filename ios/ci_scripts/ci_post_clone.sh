@@ -1,14 +1,21 @@
-#!/bin/sh
+#!/bin/zsh
+
 set -e
 
-echo "Start ci_post_clone"
-cd "$CI_WORKSPACE/repository"
+git clone https://github.com/flutter/flutter.git --depth 1 -b stable $HOME/flutter
 
-git clone https://github.com/flutter/flutter.git --depth 1 -b stable "$HOME/flutter"
 export PATH="$PATH:$HOME/flutter/bin"
 
-flutter --version
+flutter doctor -v
+flutter config --no-analytics
 flutter precache --ios
+
+cd $CI_PRIMARY_REPOSITORY_PATH
+
 flutter pub get
 
-pod install --project-directory=ios --repo-update
+cd ios
+pod install
+cd ..
+
+flutter build ipa --release
