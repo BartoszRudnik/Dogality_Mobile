@@ -19,6 +19,14 @@ class PurchaseService {
     await Purchases.configure(configuration);
   }
 
+  Future<void> logIn(String userId) async {
+    await Purchases.logIn(userId);
+  }
+
+  Future<void> logOut() async {
+    await Purchases.logOut();
+  }
+
   Future<String> getAppUserId() async {
     return Purchases.appUserID;
   }

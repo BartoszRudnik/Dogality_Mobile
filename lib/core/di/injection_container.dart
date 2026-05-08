@@ -4,6 +4,7 @@ import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/auth_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
+import 'package:dogality/core/services/nonce_service.dart';
 import 'package:dogality/core/services/pdf_generator_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/core/services/review_service.dart';
@@ -80,6 +81,7 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<ShareService>(ShareService.new)
     ..registerLazySingleton<UpdateService>(UpdateService.new)
     ..registerLazySingleton<PDFGeneratorService>(PDFGeneratorService.new)
+    ..registerLazySingleton<NonceService>(NonceService.new)
     ..registerLazySingleton<AuthService>(
       () => AuthService(purchaseService: sl()),
     )
@@ -100,6 +102,7 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(
+        nonceService: sl<NonceService>(),
         firebaseAuth: FirebaseAuth.instance,
         firestore: FirebaseFirestore.instance,
         purchaseService: sl(),
