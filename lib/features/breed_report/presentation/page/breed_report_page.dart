@@ -77,7 +77,10 @@ class BreedReportPage extends HookWidget {
               ),
             );
           } else if (state is BreedReportLoaded) {
-            return BreedReportScreen(breed: breed, report: state.report);
+            return BreedReportScreen(
+              breed: breed,
+              report: state.report,
+            );
           }
           return const SizedBox.shrink();
         },

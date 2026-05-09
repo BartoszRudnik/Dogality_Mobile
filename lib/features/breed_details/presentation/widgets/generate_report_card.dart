@@ -28,9 +28,12 @@ class GenerateReportCard extends StatelessWidget {
           if (state is BreedReportLoaded) {
             await Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => BreedReportPage(
-                  breed: breed,
-                  initialReport: state.report,
+                builder: (_) => BlocProvider<BreedReportCubit>(
+                  create: (context) => sl<BreedReportCubit>(),
+                  child: BreedReportPage(
+                    breed: breed,
+                    initialReport: state.report,
+                  ),
                 ),
                 settings: const RouteSettings(name: 'PremiumReportPage'),
               ),
@@ -96,12 +99,10 @@ class GenerateReportCard extends StatelessWidget {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       onPressed: () async {
-                        await context
-                            .read<BreedReportCubit>()
-                            .generateBreedReport(
-                              breedId: breed.id,
-                              breedName: breed.name,
-                            );
+                        await context.read<BreedReportCubit>().generateBreedReport(
+                          breedId: breed.id,
+                          breedName: breed.name,
+                        );
                       },
                       icon: const Icon(Icons.refresh, size: 20),
                       label: const Text('Try Again'),
@@ -131,8 +132,7 @@ class GenerateReportCard extends StatelessWidget {
 
           if (state is BreedReportAvailable) {
             title = 'Report Ready';
-            description =
-                'Your AI report for ${breed.name} is ready. View training tips, health insights and costs.';
+            description = 'Your AI report for ${breed.name} is ready. View training tips, health insights and costs.';
             buttonText = 'View Full Report';
             buttonIcon = Icons.description;
             buttonColor = Colors.green;
@@ -148,9 +148,7 @@ class GenerateReportCard extends StatelessWidget {
               color: isDark ? AppColors.surfaceDark : Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: state is BreedReportAvailable
-                    ? Colors.green
-                    : AppColors.primary.withValues(alpha: 0.3),
+                color: state is BreedReportAvailable ? Colors.green : AppColors.primary.withValues(alpha: 0.3),
                 width: 2,
               ),
               boxShadow: isDark
@@ -171,18 +169,14 @@ class GenerateReportCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color:
-                            (state is BreedReportAvailable
-                                    ? Colors.green
-                                    : AppColors.primary)
-                                .withValues(alpha: 0.1),
+                        color: (state is BreedReportAvailable ? Colors.green : AppColors.primary).withValues(
+                          alpha: 0.1,
+                        ),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
                         buttonIcon,
-                        color: state is BreedReportAvailable
-                            ? Colors.green
-                            : AppColors.primary,
+                        color: state is BreedReportAvailable ? Colors.green : AppColors.primary,
                         size: 24,
                       ),
                     ),
@@ -195,9 +189,7 @@ class GenerateReportCard extends StatelessWidget {
                             title,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: isDark
-                                  ? AppColors.textDarkPrimary
-                                  : AppColors.secondary,
+                              color: isDark ? AppColors.textDarkPrimary : AppColors.secondary,
                             ),
                           ),
                           Text(
@@ -205,9 +197,7 @@ class GenerateReportCard extends StatelessWidget {
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: premiumLabelColor,
                               fontWeight: FontWeight.w600,
-                              letterSpacing: state is BreedReportAvailable
-                                  ? 1
-                                  : 0,
+                              letterSpacing: state is BreedReportAvailable ? 1 : 0,
                             ),
                           ),
                         ],
@@ -219,9 +209,7 @@ class GenerateReportCard extends StatelessWidget {
                 Text(
                   description,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: isDark
-                        ? AppColors.textDarkSecondary
-                        : AppColors.textLightSecondary,
+                    color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary,
                     height: 1.5,
                   ),
                 ),
@@ -233,16 +221,12 @@ class GenerateReportCard extends StatelessWidget {
                         ? null
                         : () async {
                             if (state is BreedReportAvailable) {
-                              context
-                                  .read<BreedReportCubit>()
-                                  .setLoadedBreedReport(state.report);
+                              context.read<BreedReportCubit>().setLoadedBreedReport(state.report);
                             } else {
-                              await context
-                                  .read<BreedReportCubit>()
-                                  .generateBreedReport(
-                                    breedId: breed.id,
-                                    breedName: breed.name,
-                                  );
+                              await context.read<BreedReportCubit>().generateBreedReport(
+                                breedId: breed.id,
+                                breedName: breed.name,
+                              );
                             }
                           },
                     style: ElevatedButton.styleFrom(
