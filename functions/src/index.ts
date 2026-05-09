@@ -1,13 +1,13 @@
 import * as admin from "firebase-admin";
 import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
-import { HttpsError, onCall, onRequest } from "firebase-functions/v2/https";
-import OpenAI from "openai";
+import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 admin.initializeApp();
 const db = admin.firestore();
 
-const openAiApiKey = defineSecret("OPENAI_API_KEY");
+const geminiApiKey = defineSecret("GEMINI_API_KEY");
 const rcWebhookSecret = defineSecret("RC_WEBHOOK_SECRET");
 
 function creditsForProductId(productId: string): number {
@@ -24,20 +24,26 @@ async function consumeCreditInTransaction(
   return db.runTransaction(async (tx) => {
     const snap = await tx.get(userRef);
     const wallet = snap.data()?.wallet || {};
-    const hasUnlimited: boolean = wallet.has_unlimited_comparisons === true;
+    const hasUnlimited = wallet.has_unlimited_comparisons === true;
     const credits: number = wallet.report_credits || 0;
 
     if (!hasUnlimited && credits <= 0) {
       throw new HttpsError("resource-exhausted", "Insufficient credits.");
     }
-
     if (!hasUnlimited) {
       tx.update(userRef, {
         "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
       });
     }
-
     return hasUnlimited;
+  });
+}
+
+function getGeminiModel(apiKey: string) {
+  const genAI = new GoogleGenerativeAI(apiKey);
+  return genAI.getGenerativeModel({
+    model: "gemini-2.5-flash",
+    generationConfig: { temperature: 0.7, maxOutputTokens: 2048 },
   });
 }
 
@@ -75,19 +81,14 @@ export const loginWithRevenueCat = onCall(async (request) => {
 });
 
 export const generateBreedReport = onCall(
-  { secrets: [openAiApiKey], timeoutSeconds: 60 },
+  { secrets: [geminiApiKey], timeoutSeconds: 60 },
   async (request) => {
     const { data, auth } = request;
 
-    if (!auth) {
-      throw new HttpsError("unauthenticated", "User must be logged in.");
-    }
+    if (!auth) throw new HttpsError("unauthenticated", "User must be logged in.");
 
     const userId = auth.uid;
-    const { breedName, breedId } = data as {
-      breedName?: string;
-      breedId?: string;
-    };
+    const { breedName, breedId } = data;
 
     if (!breedName || !breedId) {
       throw new HttpsError("invalid-argument", "Missing breedName or breedId.");
@@ -112,38 +113,32 @@ export const generateBreedReport = onCall(
     let source = "cache";
 
     if (!reportData) {
-      logger.info(`Cache miss for breed ${breedId}. Calling OpenAI...`);
-      const openai = new OpenAI({ apiKey: openAiApiKey.value() });
+      logger.info(`Cache miss for breed ${breedId}. Calling Gemini...`);
 
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
-        messages: [
-          {
-            role: "system",
-            content: `
-              You are an expert cynologist working for the 'Dogality' app.
-              Generate a detailed profile for the dog breed: ${breedName}.
-              Structure your response in strict Markdown format.
-              Use emojis liberally to make it engaging.
-              Include these exact sections:
-              1. 🏆 **At a Glance** (2-sentence summary)
-              2. 🧠 **Temperament & Training**
-              3. 🏠 **Living with a ${breedName}**
-              4. 🩺 **Health & Grooming**
-              5. 💰 **Cost Estimates**
-              6. 💡 **Fun Fact**
-              7. 🏷️ **Name Ideas** (5 creative names)
-              Start directly with Markdown.
-            `,
-          },
-        ],
-        temperature: 0.7,
-      }).catch((error) => {
-        logger.error("OpenAI error:", error);
+      const model = getGeminiModel(geminiApiKey.value());
+
+      const prompt = `
+        You are an expert cynologist working for the 'Dogality' app.
+        Generate a detailed profile for the dog breed: ${breedName}.
+        Structure your response in strict Markdown format.
+        Use emojis liberally to make it engaging.
+        Include these exact sections:
+        1. 🏆 **At a Glance** (2-sentence summary)
+        2. 🧠 **Temperament & Training**
+        3. 🏠 **Living with a ${breedName}**
+        4. 🩺 **Health & Grooming**
+        5. 💰 **Cost Estimates**
+        6. 💡 **Fun Fact**
+        7. 🏷️ **Name Ideas** (5 creative names)
+        Start directly with Markdown.
+      `;
+
+      const result = await model.generateContent(prompt).catch((error) => {
+        logger.error("Gemini error:", error);
         throw new HttpsError("internal", "AI generation failed.");
       });
 
-      const markdownContent = completion.choices[0].message.content;
+      const markdownContent = result.response.text();
       if (!markdownContent) throw new HttpsError("internal", "No content from AI.");
 
       reportData = {
@@ -152,9 +147,8 @@ export const generateBreedReport = onCall(
         markdown: markdownContent,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
       };
-
       await globalCacheRef.set(reportData);
-      source = "openai";
+      source = "gemini";
     }
 
     await unlockedRef.set({
@@ -174,16 +168,13 @@ export const generateBreedReport = onCall(
 );
 
 export const compareBreeds = onCall(
-  { secrets: [openAiApiKey], timeoutSeconds: 60 },
+  { secrets: [geminiApiKey], timeoutSeconds: 60 },
   async (request) => {
     const { data, auth } = request;
 
-    if (!auth) {
-      throw new HttpsError("unauthenticated", "User must be logged in.");
-    }
+    if (!auth) throw new HttpsError("unauthenticated", "User must be logged in.");
 
-    const { breed1, breed2 } = data as { breed1?: string; breed2?: string };
-
+    const { breed1, breed2 } = data;
     if (!breed1 || !breed2) {
       throw new HttpsError("invalid-argument", "Please provide two breeds to compare.");
     }
@@ -210,36 +201,30 @@ export const compareBreeds = onCall(
     const hasUnlimited = await consumeCreditInTransaction(userRef);
 
     const comparisonSnap = await comparisonRef.get();
-    let markdownContent = comparisonSnap.data()?.markdown;
+    let markdownContent: string | undefined = comparisonSnap.data()?.markdown;
     let source = "cache";
 
     if (!comparisonSnap.exists) {
-      logger.info(`Cache miss for ${docId}. Calling OpenAI...`);
-      const openai = new OpenAI({ apiKey: openAiApiKey.value() });
+      logger.info(`Cache miss for ${docId}. Calling Gemini...`);
 
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
-        messages: [
-          {
-            role: "system",
-            content: `
-              You are an expert cynologist working for the 'Dogality' app.
-              Compare the following two dog breeds: ${sortedBreeds[0]} and ${sortedBreeds[1]}.
-              Structure your response in strict Markdown format. Use emojis liberally.
-              Include sections: 🏆 At a Glance, 🏠 Living Conditions, ⚡ Energy & Activity,
-              🧠 Trainability, 🛁 Grooming & Health, 💡 Final Verdict.
-              Start directly with Markdown.
-            `,
-          },
-        ],
-        temperature: 0.7,
-      }).catch((error) => {
-        logger.error("OpenAI error:", error);
+      const model = getGeminiModel(geminiApiKey.value());
+
+      const prompt = `
+        You are an expert cynologist working for the 'Dogality' app.
+        Compare the following two dog breeds: ${sortedBreeds[0]} and ${sortedBreeds[1]}.
+        Structure your response in strict Markdown format. Use emojis liberally.
+        Include sections: 🏆 At a Glance, 🏠 Living Conditions, ⚡ Energy & Activity,
+        🧠 Trainability, 🛁 Grooming & Health, 💡 Final Verdict.
+        Start directly with Markdown.
+      `;
+
+      const result = await model.generateContent(prompt).catch((error) => {
+        logger.error("Gemini error:", error);
         throw new HttpsError("internal", "Failed to generate comparison.");
       });
 
-      markdownContent = completion.choices[0].message.content;
-      source = "openai";
+      markdownContent = result.response.text();
+      source = "gemini";
 
       await comparisonRef.set({
         breed1: sortedBreeds[0],
@@ -266,11 +251,9 @@ export const compareBreeds = onCall(
   }
 );
 
-
 export const onRevenueCatEvent = onRequest(
   { secrets: [rcWebhookSecret] },
   async (req, res) => {
-
     const authHeader = req.headers.authorization;
     if (!authHeader || authHeader !== `Bearer ${rcWebhookSecret.value()}`) {
       logger.warn("Unauthorized webhook call");
@@ -280,7 +263,6 @@ export const onRevenueCatEvent = onRequest(
 
     try {
       const event = req.body.event;
-
       if (!event || !event.app_user_id) {
         res.status(400).send("Invalid event data");
         return;
@@ -288,8 +270,8 @@ export const onRevenueCatEvent = onRequest(
 
       const userId = event.app_user_id;
       const originalAppUserId = event.original_app_user_id || userId;
-      const productId: string = event.product_id;
-      const type: string = event.type;
+      const productId = event.product_id;
+      const type = event.type;
 
       const allowedTypes = ["INITIAL_PURCHASE", "NON_RENEWING_PURCHASE", "RENEWAL"];
       if (!allowedTypes.includes(type)) {
@@ -306,7 +288,6 @@ export const onRevenueCatEvent = onRequest(
 
       const userRef = db.collection("users").doc(userId);
       const purchasesRef = db.collection("purchases").doc(originalAppUserId);
-
       const batch = db.batch();
 
       batch.set(
@@ -314,7 +295,6 @@ export const onRevenueCatEvent = onRequest(
         { wallet: { report_credits: admin.firestore.FieldValue.increment(credits) } },
         { merge: true }
       );
-
       batch.set(
         purchasesRef,
         {
@@ -326,7 +306,6 @@ export const onRevenueCatEvent = onRequest(
       );
 
       await batch.commit();
-
       logger.info(`Added ${credits} credits to user ${userId} (product: ${productId})`);
       res.status(200).send("OK");
     } catch (error) {
