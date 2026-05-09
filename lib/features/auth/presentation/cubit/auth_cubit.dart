@@ -31,6 +31,12 @@ class AuthCubit extends Cubit<AuthState> {
     } on Exception catch (_) {}
   }
 
+  Future<void> deleteAccount() async {
+    try {
+      await _authRepository.deleteAccount();
+    } on Exception catch (_) {}
+  }
+
   @override
   Future<void> close() {
     _userSubscription?.cancel().ignore();

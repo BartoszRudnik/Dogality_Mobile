@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBAix1vhJnjiz4d6kYaSYrr9HKUD4hU2Jw',
-    appId: '1:418419444490:ios:c13c2de0245fd680fa08f3',
+    appId: '1:418419444490:ios:aa96e9bc57d89d0bfa08f3',
     messagingSenderId: '418419444490',
     projectId: 'dogality-2c71d',
     storageBucket: 'dogality-2c71d.firebasestorage.app',
-    iosBundleId: 'com.dogality.dogality',
+    iosBundleId: 'com.rudnik.dogality',
   );
+
 }

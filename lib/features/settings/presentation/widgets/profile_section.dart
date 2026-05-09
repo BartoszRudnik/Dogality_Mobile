@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/features/auth/domain/entities/user_entity.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/anonymous_user_banner.dart';
@@ -44,11 +45,12 @@ class ProfileSection extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AutoSizeText(
                         user.email,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
+                        maxLines: 1,
                       ),
                       Text(
                         'Account Secured',
@@ -69,12 +71,15 @@ class ProfileSection extends StatelessWidget {
             onTap: () async {
               final confirm = await showDialog<bool>(
                 context: context,
-                builder: (ctx) => AlertDialog(
+                builder: (ctx) => AlertDialog.adaptive(
                   title: const Text(
                     'Log Out?',
                   ),
-                  content: const Text(
-                    'Are you sure you want to log out?',
+                  content: const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'Are you sure you want to log out?',
+                    ),
                   ),
                   actions: [
                     TextButton(
@@ -91,6 +96,41 @@ class ProfileSection extends StatelessWidget {
 
               if ((confirm ?? false) && context.mounted) {
                 await context.read<AuthCubit>().logOut();
+              }
+            },
+          ),
+          SettingsPageSettingsTile(
+            icon: Icons.delete_outline,
+            title: 'Delete Account',
+            iconColor: Colors.red,
+            onTap: () async {
+              final confirm = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog.adaptive(
+                  title: const Text(
+                    'Delete Account?',
+                  ),
+                  content: const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'Are you sure you want to delete your account?',
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('Cancel'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: const Text('Confirm'),
+                    ),
+                  ],
+                ),
+              );
+
+              if ((confirm ?? false) && context.mounted) {
+                await context.read<AuthCubit>().deleteAccount();
               }
             },
           ),
