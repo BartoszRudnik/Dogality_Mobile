@@ -25,8 +25,7 @@ class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
       return UnlockedReportItem(
         id: doc.id,
         breedName: data['breedName'] as String? ?? 'Unknown Breed',
-        unlockedAt:
-            (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        unlockedAt: (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       );
     }).toList();
   }
@@ -49,8 +48,7 @@ class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
         id: doc.id,
         breed1: data['breed1'] as String? ?? 'Unknown',
         breed2: data['breed2'] as String? ?? 'Unknown',
-        unlockedAt:
-            (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        unlockedAt: (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       );
     }).toList();
   }

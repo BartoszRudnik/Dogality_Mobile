@@ -30,12 +30,9 @@ class GenerateReportCard extends StatelessWidget {
           if (state is BreedReportLoaded) {
             await Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => BlocProvider<BreedReportCubit>(
-                  create: (context) => sl<BreedReportCubit>(),
-                  child: BreedReportPage(
-                    breed: breed,
-                    initialReport: state.report,
-                  ),
+                builder: (_) => BreedReportPage(
+                  breed: breed,
+                  initialReport: state.report,
                 ),
                 settings: const RouteSettings(name: 'PremiumReportPage'),
               ),
