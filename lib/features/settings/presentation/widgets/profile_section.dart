@@ -155,10 +155,10 @@ class ProfileSection extends StatelessWidget {
           if (user.reportCredits > 0)
             SettingsPageSettingsTile(
               icon: Icons.description_outlined,
-              title: 'Available Reports',
+              title: 'Available Report Credits',
               trailing: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
+                  horizontal: 12,
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
@@ -170,7 +170,7 @@ class ProfileSection extends StatelessWidget {
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ),
