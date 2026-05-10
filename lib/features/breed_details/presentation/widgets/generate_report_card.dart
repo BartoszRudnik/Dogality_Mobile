@@ -28,6 +28,8 @@ class GenerateReportCard extends StatelessWidget {
       child: BlocConsumer<BreedReportCubit, BreedReportState>(
         listener: (context, state) async {
           if (state is BreedReportLoaded) {
+            final breedReportCubit = context.read<BreedReportCubit>();
+
             await Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BreedReportPage(
@@ -37,6 +39,8 @@ class GenerateReportCard extends StatelessWidget {
                 settings: const RouteSettings(name: 'PremiumReportPage'),
               ),
             );
+
+            await breedReportCubit.checkBreedReportAvailability(breed.id);
           } else if (state is BreedReportPremiumRequired) {
             await HapticFeedback.mediumImpact();
 
