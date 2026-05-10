@@ -1,3 +1,4 @@
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/screen/breed_report_screen.dart';
@@ -19,70 +20,77 @@ class BreedReportPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    useEffect(() {
-      final cubit = context.read<BreedReportCubit>();
+    return BlocProvider<BreedReportCubit>(
+      create: (context) => sl<BreedReportCubit>(),
+      child: HookBuilder(
+        builder: (context) {
+          useEffect(() {
+            final cubit = context.read<BreedReportCubit>();
 
-      if (initialReport != null) {
-        cubit.setLoadedBreedReport(initialReport!);
-      } else {
-        cubit
-            .generateBreedReport(
-              breedName: breed.name,
-              breedId: breed.id,
-            )
-            .ignore();
-      }
+            if (initialReport != null) {
+              cubit.setLoadedBreedReport(initialReport!);
+            } else {
+              cubit
+                  .generateBreedReport(
+                    breedName: breed.name,
+                    breedId: breed.id,
+                  )
+                  .ignore();
+            }
 
-      return null;
-    }, []);
+            return null;
+          }, []);
 
-    return Scaffold(
-      body: BlocBuilder<BreedReportCubit, BreedReportState>(
-        builder: (context, state) {
-          if (state is BreedReportLoading) {
-            return const ScanningRadarPage(
-              messages: [
-                'Connecting to AI Intelligence...',
-                'Analyzing breed health databases...',
-                'Compiling training strategies...',
-                'Estimating monthly costs...',
-                'Generating personalized insights...',
-                'Finalizing your Premium Report...',
-              ],
-            );
-          } else if (state is BreedReportError) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.error_outline,
-                    color: Colors.red,
-                    size: 48,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    state.message,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 16),
-                  TextButton(
-                    onPressed: () => context.read<BreedReportCubit>().generateBreedReport(
-                      breedName: breed.name,
-                      breedId: breed.id,
+          return Scaffold(
+            body: BlocBuilder<BreedReportCubit, BreedReportState>(
+              builder: (context, state) {
+                if (state is BreedReportLoading) {
+                  return const ScanningRadarPage(
+                    messages: [
+                      'Connecting to AI Intelligence...',
+                      'Analyzing breed health databases...',
+                      'Compiling training strategies...',
+                      'Estimating monthly costs...',
+                      'Generating personalized insights...',
+                      'Finalizing your Premium Report...',
+                    ],
+                  );
+                } else if (state is BreedReportError) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.error_outline,
+                          color: Colors.red,
+                          size: 48,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          state.message,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 16),
+                        TextButton(
+                          onPressed: () => context.read<BreedReportCubit>().generateBreedReport(
+                            breedName: breed.name,
+                            breedId: breed.id,
+                          ),
+                          child: const Text('Retry'),
+                        ),
+                      ],
                     ),
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
-            );
-          } else if (state is BreedReportLoaded) {
-            return BreedReportScreen(
-              breed: breed,
-              report: state.report,
-            );
-          }
-          return const SizedBox.shrink();
+                  );
+                } else if (state is BreedReportLoaded) {
+                  return BreedReportScreen(
+                    breed: breed,
+                    report: state.report,
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+          );
         },
       ),
     );

@@ -26,6 +26,7 @@ class BreedsRepositoryImpl implements BreedsRepository {
   @override
   Future<Breed?> getBreedById(String id) async {
     final list = await getBreeds();
+
     try {
       return list.firstWhere((element) => element.id == id);
     } on Exception catch (_) {
