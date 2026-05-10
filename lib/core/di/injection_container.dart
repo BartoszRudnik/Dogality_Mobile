@@ -2,7 +2,6 @@ import 'package:app_links/app_links.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/services/analytics_service.dart';
-import 'package:dogality/core/services/auth_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
 import 'package:dogality/core/services/nonce_service.dart';
 import 'package:dogality/core/services/pdf_generator_service.dart';
@@ -82,9 +81,6 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<UpdateService>(UpdateService.new)
     ..registerLazySingleton<PDFGeneratorService>(PDFGeneratorService.new)
     ..registerLazySingleton<NonceService>(NonceService.new)
-    ..registerLazySingleton<AuthService>(
-      () => AuthService(purchaseService: sl()),
-    )
     ..registerLazySingleton<BreedsLocalDataSource>(
       BreedsLocalDataSourceImpl.new,
     )
