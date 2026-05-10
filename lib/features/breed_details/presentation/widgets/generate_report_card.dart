@@ -1,4 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
@@ -53,6 +55,24 @@ class GenerateReportCard extends StatelessWidget {
 
             if ((success ?? false) && context.mounted) {
               await context.read<BreedReportCubit>().generateBreedReport(
+                breedId: breed.id,
+                breedName: breed.name,
+              );
+            }
+          } else if (state is BreedReportAccountRequired) {
+            final breedReportCubit = context.read<BreedReportCubit>();
+            final authCubit = context.read<AuthCubit>();
+
+            await Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const LoginPage(),
+              ),
+            );
+
+            final authState = authCubit.state;
+
+            if (authState.status == AuthStatus.authenticated) {
+              await breedReportCubit.generateBreedReport(
                 breedId: breed.id,
                 breedName: breed.name,
               );

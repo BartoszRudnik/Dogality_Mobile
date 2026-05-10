@@ -52,7 +52,6 @@ class AIReportSection extends StatelessWidget {
           );
         }
       },
-
       builder: (context, state) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

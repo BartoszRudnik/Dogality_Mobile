@@ -40,8 +40,7 @@ void main() async {
   await sl<PurchaseService>().init();
   await sl<StorageService>().init();
   await sl<UpdateService>().init();
-
-  sl<AuthService>().signInAnonymously().ignore();
+  await sl<AuthService>().signInAnonymously();
 
   FlutterNativeSplash.remove();
 

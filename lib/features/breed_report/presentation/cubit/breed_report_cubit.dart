@@ -45,6 +45,9 @@ class BreedReportCubit extends Cubit<BreedReportState> {
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(BreedReportPremiumRequired());
+        } else if (failure is AuthFailure) {
+          emit(BreedReportAccountRequired());
+          emit(BreedReportError(failure.message));
         } else {
           emit(BreedReportError(failure.message));
         }
