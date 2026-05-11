@@ -68,7 +68,7 @@ export const loginWithRevenueCat = onCall(async (request) => {
   if (!doc.exists) {
     await userRef.set({
       created_at: admin.firestore.FieldValue.serverTimestamp(),
-      is_anonymous: true,
+      is_anonymous: rcUserId.includes("RCAnonymousID"),
       wallet: {
         report_credits: 0,
         has_unlimited_comparisons: false,

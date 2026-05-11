@@ -79,6 +79,8 @@ class AuthRepositoryImpl implements AuthRepository {
       rawNonce: rawNonce,
     );
 
+    final oldRcUserId = await _purchaseService.getAppUserId();
+
     UserCredential userCredential;
 
     try {
@@ -98,6 +100,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
     await _purchaseService.logIn(user.uid);
 
+    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+
     await signInWithRevenueCat();
 
     await _upsertAppleUserProfile(user, appleCredential);
@@ -110,6 +114,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
+    final oldRcUserId = await _purchaseService.getAppUserId();
+
     final credential = await _firebaseAuth.signInWithEmailAndPassword(
       email: email,
       password: password,
@@ -119,6 +125,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (user == null) return;
 
     await _purchaseService.logIn(user.uid);
+    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
     await signInWithRevenueCat();
     await _recoverCredits(user.uid);
   }
@@ -128,6 +135,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
+    final oldRcUserId = await _purchaseService.getAppUserId();
+
     final credential = await _firebaseAuth.createUserWithEmailAndPassword(
       email: email,
       password: password,
@@ -146,6 +155,7 @@ class AuthRepositoryImpl implements AuthRepository {
     });
 
     await _purchaseService.logIn(user.uid);
+    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
     await signInWithRevenueCat();
     await _recoverCredits(user.uid);
   }
@@ -154,7 +164,6 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
     await _purchaseService.logOut();
-
     try {
       await signInWithRevenueCat();
     } on Exception catch (_) {}
@@ -170,6 +179,43 @@ class AuthRepositoryImpl implements AuthRepository {
     await _firestore.collection('users').doc(user.uid).delete();
     await _purchaseService.logOut();
     await user.delete();
+
+    await signInWithRevenueCat();
+  }
+
+  Future<void> _migrateAndCleanup({
+    required String fromUid,
+    required String toUid,
+  }) async {
+    if (fromUid == toUid) return;
+
+    try {
+      final oldDoc = await _firestore.collection('users').doc(fromUid).get();
+
+      if (!oldDoc.exists) return;
+
+      final userData = oldDoc.data();
+      final wallet = userData?['wallet'] as Map<String, dynamic>?;
+      final oldCredits = wallet?['report_credits'] as int? ?? 0;
+
+      await _firestore.runTransaction((tx) async {
+        if (oldCredits > 0) {
+          final newRef = _firestore.collection('users').doc(toUid);
+          tx.set(
+            newRef,
+            {
+              'wallet': {
+                'report_credits': FieldValue.increment(oldCredits),
+              },
+            },
+            SetOptions(merge: true),
+          );
+        }
+
+        final oldRef = _firestore.collection('users').doc(fromUid);
+        tx.delete(oldRef);
+      });
+    } on Exception catch (_) {}
   }
 
   Future<void> _reauthenticateWithApple(User user) async {
@@ -184,6 +230,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final oauthCredential = OAuthProvider('apple.com').credential(
       idToken: appleCredential.identityToken,
       rawNonce: rawNonce,
+      accessToken: appleCredential.authorizationCode,
     );
 
     await user.reauthenticateWithCredential(oauthCredential);
@@ -243,7 +290,8 @@ class AuthRepositoryImpl implements AuthRepository {
       if (creditsToRecover <= 0) return;
 
       final userDoc = await _firestore.collection('users').doc(uid).get();
-      final currentCredits = userDoc.data()?['wallet']?['report_credits'] as int? ?? 0;
+      final userData = userDoc.data();
+      final currentCredits = (userData?['wallet'] as Map<String, dynamic>?)?['report_credits'] as int? ?? 0;
 
       if (creditsToRecover <= currentCredits) return;
 
