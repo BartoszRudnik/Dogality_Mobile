@@ -104,16 +104,49 @@ class ProfileSection extends StatelessWidget {
             title: 'Delete Account',
             iconColor: Colors.red,
             onTap: () async {
+              final credits = context.read<AuthCubit>().state.user.reportCredits;
+
               final confirm = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog.adaptive(
                   title: const Text(
                     'Delete Account?',
                   ),
-                  content: const Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Text(
-                      'Are you sure you want to delete your account?',
+                  content: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('This action is permanent and cannot be undone.'),
+                        if (credits > 0) ...[
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: Colors.orange.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: Colors.orange.withValues(alpha: 0.3)),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.warning_amber,
+                                  color: Colors.orange,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    'You have $credits unused credit${credits > 1 ? 's' : ''} '
+                                    'that will be permanently lost.',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   actions: [
