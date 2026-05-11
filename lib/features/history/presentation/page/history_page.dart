@@ -1,5 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
-import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
+import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
 import 'package:dogality/features/history/presentation/screen/history_screen.dart';
 import 'package:flutter/material.dart';
@@ -14,8 +14,8 @@ class HistoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<HistoryCubit>(
-          create: (context) => sl<HistoryCubit>(),
+        BlocProvider<BreedsHistoryCubit>(
+          create: (context) => sl<BreedsHistoryCubit>(),
         ),
         BlocProvider<ReportsHistoryCubit>(
           create: (context) => sl<ReportsHistoryCubit>()..loadReports().ignore(),

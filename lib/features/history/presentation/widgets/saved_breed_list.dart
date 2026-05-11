@@ -1,12 +1,17 @@
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
-import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
+import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_dog_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SavedBreedsList extends StatelessWidget {
-  const SavedBreedsList({super.key});
+  const SavedBreedsList({
+    required this.onItemTapped,
+    super.key,
+  });
+
+  final void Function(int index) onItemTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -17,13 +22,13 @@ class SavedBreedsList extends StatelessWidget {
     final emptyTitleColor = isDark ? Colors.grey[400] : Colors.grey[600];
     final emptySubtitleColor = isDark ? Colors.grey[600] : Colors.grey[400];
 
-    return BlocBuilder<HistoryCubit, HistoryState>(
+    return BlocBuilder<BreedsHistoryCubit, BreedsHistoryState>(
       builder: (context, state) {
-        if (state is HistoryLoading) {
+        if (state is BreedsHistoryLoading) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        if (state is HistoryEmpty) {
+        if (state is BreedsHistoryEmpty) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -48,12 +53,20 @@ class SavedBreedsList extends StatelessWidget {
                     color: emptySubtitleColor,
                   ),
                 ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: () {
+                    onItemTapped(1);
+                  },
+                  icon: const Icon(Icons.pets),
+                  label: const Text('Explore breeds'),
+                ),
               ],
             ),
           );
         }
 
-        if (state is HistoryLoaded) {
+        if (state is BreedsHistoryLoaded) {
           return ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: state.results.length,
@@ -76,7 +89,7 @@ class SavedBreedsList extends StatelessWidget {
                   ),
                 ),
                 onDismissed: (direction) async {
-                  final historyCubit = context.read<HistoryCubit>();
+                  final historyCubit = context.read<BreedsHistoryCubit>();
                   final scaffoldMessenger = ScaffoldMessenger.of(context);
 
                   await historyCubit.clearById(result.id!);

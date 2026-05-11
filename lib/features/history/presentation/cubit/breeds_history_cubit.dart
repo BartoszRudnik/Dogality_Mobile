@@ -1,25 +1,25 @@
 import 'dart:async';
 
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
-import 'package:dogality/features/history/domain/repositories/history_repository.dart';
+import 'package:dogality/features/history/domain/repositories/breeds_history_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-part 'history_state.dart';
+part 'breeds_history_state.dart';
 
-class HistoryCubit extends Cubit<HistoryState> {
-  HistoryCubit({required this.repository}) : super(HistoryLoading()) {
+class BreedsHistoryCubit extends Cubit<BreedsHistoryState> {
+  BreedsHistoryCubit({required this.repository}) : super(BreedsHistoryLoading()) {
     _subscribeToHistory();
   }
-  final HistoryRepository repository;
+  final BreedsHistoryRepository repository;
   StreamSubscription<List<QuizResult>>? _subscription;
 
   void _subscribeToHistory() {
     _subscription = repository.watchHistory().listen((results) {
       if (results.isEmpty) {
-        emit(HistoryEmpty());
+        emit(BreedsHistoryEmpty());
       } else {
-        emit(HistoryLoaded(results));
+        emit(BreedsHistoryLoaded(results));
       }
     });
   }

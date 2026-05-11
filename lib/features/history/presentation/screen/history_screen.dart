@@ -58,7 +58,9 @@ class HistoryScreen extends HookWidget {
             QuizSessionHistoryPage(
               onItemTapped: onItemTapped,
             ),
-            const SavedBreedsList(),
+            SavedBreedsList(
+              onItemTapped: onItemTapped,
+            ),
             const MyReportsList(),
           ],
         ),

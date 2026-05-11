@@ -5,4 +5,5 @@ abstract interface class QuizSessionHistoryRepository {
   Future<QuizSession?> getSessionDetails(String sessionId);
   Future<void> saveSession(QuizSession session);
   Future<void> deleteSession(String sessionId);
+  Future<void> clearAll();
 }
