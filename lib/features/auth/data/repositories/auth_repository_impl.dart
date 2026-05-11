@@ -82,7 +82,6 @@ class AuthRepositoryImpl implements AuthRepository {
     final oldRcUserId = await _purchaseService.getAppUserId();
 
     UserCredential userCredential;
-
     try {
       userCredential = await _firebaseAuth.signInWithCredential(oauthCredential);
     } on FirebaseAuthException catch (e) {
@@ -98,15 +97,13 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = userCredential.user;
     if (user == null) return;
 
-    await _purchaseService.logIn(user.uid);
-
     await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+
+    await _purchaseService.logIn(user.uid);
 
     await signInWithRevenueCat();
 
     await _upsertAppleUserProfile(user, appleCredential);
-
-    await _recoverCredits(user.uid);
   }
 
   @override
@@ -124,10 +121,9 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = credential.user;
     if (user == null) return;
 
-    await _purchaseService.logIn(user.uid);
     await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _purchaseService.logIn(user.uid);
     await signInWithRevenueCat();
-    await _recoverCredits(user.uid);
   }
 
   @override
@@ -154,10 +150,9 @@ class AuthRepositoryImpl implements AuthRepository {
       },
     });
 
-    await _purchaseService.logIn(user.uid);
     await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _purchaseService.logIn(user.uid);
     await signInWithRevenueCat();
-    await _recoverCredits(user.uid);
   }
 
   @override
@@ -176,7 +171,15 @@ class AuthRepositoryImpl implements AuthRepository {
 
     await _reauthenticateWithApple(user);
 
-    await _firestore.collection('users').doc(user.uid).delete();
+    final uid = user.uid;
+
+    await _deleteSubcollection(uid, 'unlocked_reports');
+    await _deleteSubcollection(uid, 'unlocked_comparisons');
+
+    await _firestore.collection('users').doc(uid).delete();
+
+    await _firestore.collection('purchases').doc(uid).delete();
+
     await _purchaseService.logOut();
     await user.delete();
 
@@ -190,31 +193,56 @@ class AuthRepositoryImpl implements AuthRepository {
     if (fromUid == toUid) return;
 
     try {
-      final oldDoc = await _firestore.collection('users').doc(fromUid).get();
+      final oldDocRef = _firestore.collection('users').doc(fromUid);
+      final newDocRef = _firestore.collection('users').doc(toUid);
+      final oldDoc = await oldDocRef.get();
 
       if (!oldDoc.exists) return;
 
-      final userData = oldDoc.data();
-      final wallet = userData?['wallet'] as Map<String, dynamic>?;
-      final oldCredits = wallet?['report_credits'] as int? ?? 0;
+      final oldData = oldDoc.data();
+      final oldCredits = (oldData?['wallet'] as Map<String, dynamic>?)?['report_credits'] as int? ?? 0;
 
-      await _firestore.runTransaction((tx) async {
-        if (oldCredits > 0) {
-          final newRef = _firestore.collection('users').doc(toUid);
-          tx.set(
-            newRef,
-            {
-              'wallet': {
-                'report_credits': FieldValue.increment(oldCredits),
-              },
-            },
-            SetOptions(merge: true),
-          );
-        }
+      final unlockedReports = await oldDocRef.collection('unlocked_reports').get();
+      final unlockedComparisons = await oldDocRef.collection('unlocked_comparisons').get();
 
-        final oldRef = _firestore.collection('users').doc(fromUid);
-        tx.delete(oldRef);
-      });
+      final batch = _firestore.batch();
+
+      if (oldCredits > 0) {
+        batch.set(
+          newDocRef,
+          {
+            'wallet': {'report_credits': FieldValue.increment(oldCredits)},
+          },
+          SetOptions(merge: true),
+        );
+      }
+
+      for (final doc in unlockedReports.docs) {
+        batch.set(
+          newDocRef.collection('unlocked_reports').doc(doc.id),
+          doc.data(),
+          SetOptions(merge: true),
+        );
+      }
+
+      for (final doc in unlockedComparisons.docs) {
+        batch.set(
+          newDocRef.collection('unlocked_comparisons').doc(doc.id),
+          doc.data(),
+          SetOptions(merge: true),
+        );
+      }
+
+      batch.delete(oldDocRef);
+
+      await batch.commit();
+
+      for (final doc in unlockedReports.docs) {
+        await oldDocRef.collection('unlocked_reports').doc(doc.id).delete();
+      }
+      for (final doc in unlockedComparisons.docs) {
+        await oldDocRef.collection('unlocked_comparisons').doc(doc.id).delete();
+      }
     } on Exception catch (_) {}
   }
 
@@ -234,6 +262,18 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     await user.reauthenticateWithCredential(oauthCredential);
+  }
+
+  Future<void> _deleteSubcollection(String uid, String subcollection) async {
+    final snap = await _firestore.collection('users').doc(uid).collection(subcollection).get();
+
+    final batch = _firestore.batch();
+    for (final doc in snap.docs) {
+      batch.delete(doc.reference);
+    }
+    if (snap.docs.isNotEmpty) {
+      await batch.commit();
+    }
   }
 
   Future<void> _upsertAppleUserProfile(
@@ -271,36 +311,5 @@ class AuthRepositoryImpl implements AuthRepository {
         SetOptions(merge: true),
       );
     }
-  }
-
-  Future<void> _recoverCredits(String uid) async {
-    try {
-      final customerInfo = await _purchaseService.getCustomerInfo();
-      final originalAppUserId = customerInfo.originalAppUserId;
-
-      final purchasesDoc = await _firestore.collection('purchases').doc(originalAppUserId).get();
-
-      if (!purchasesDoc.exists) return;
-
-      final data = purchasesDoc.data()!;
-      final totalBought = data['total_credits_purchased'] as int? ?? 0;
-      final totalUsed = data['total_credits_used'] as int? ?? 0;
-      final creditsToRecover = (totalBought - totalUsed).clamp(0, 9999);
-
-      if (creditsToRecover <= 0) return;
-
-      final userDoc = await _firestore.collection('users').doc(uid).get();
-      final userData = userDoc.data();
-      final currentCredits = (userData?['wallet'] as Map<String, dynamic>?)?['report_credits'] as int? ?? 0;
-
-      if (creditsToRecover <= currentCredits) return;
-
-      await _firestore.collection('users').doc(uid).set(
-        {
-          'wallet': {'report_credits': creditsToRecover},
-        },
-        SetOptions(merge: true),
-      );
-    } on Exception catch (_) {}
   }
 }
