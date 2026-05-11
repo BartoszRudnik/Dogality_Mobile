@@ -1,11 +1,11 @@
 import 'package:dogality/features/history/data/local/db/app_database.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
-import 'package:dogality/features/history/domain/repositories/history_repository.dart';
+import 'package:dogality/features/history/domain/repositories/breeds_history_repository.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:drift/drift.dart';
 
-class HistoryRepositoryImpl implements HistoryRepository {
-  HistoryRepositoryImpl({
+class BreedsHistoryRepositoryImpl implements BreedsHistoryRepository {
+  BreedsHistoryRepositoryImpl({
     required AppDatabase db,
     required BreedsRepository breedsRepository,
   }) : _db = db,

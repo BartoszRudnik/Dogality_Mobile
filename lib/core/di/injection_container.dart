@@ -32,11 +32,11 @@ import 'package:dogality/features/explore/domain/repositories/comparison_reposit
 import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart';
-import 'package:dogality/features/history/data/repositories/history_repository_impl.dart';
+import 'package:dogality/features/history/data/repositories/breeds_history_repository_impl.dart';
 import 'package:dogality/features/history/data/repositories/reports_history_repository_impl.dart';
-import 'package:dogality/features/history/domain/repositories/history_repository.dart';
+import 'package:dogality/features/history/domain/repositories/breeds_history_repository.dart';
 import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
-import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
+import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
 import 'package:dogality/features/network_access/data/repository/network_access_repository_impl.dart';
 import 'package:dogality/features/network_access/domain/repository/network_access_repository.dart';
@@ -104,8 +104,8 @@ Future<void> initInjectionContainer() async {
         purchaseService: sl(),
       ),
     )
-    ..registerLazySingleton<HistoryRepository>(
-      () => HistoryRepositoryImpl(db: sl(), breedsRepository: sl()),
+    ..registerLazySingleton<BreedsHistoryRepository>(
+      () => BreedsHistoryRepositoryImpl(db: sl(), breedsRepository: sl()),
     )
     ..registerLazySingleton<BreedReportRepository>(
       () => BreedReportRepositoryImpl(breedReportDatasource: sl()),
@@ -149,7 +149,7 @@ Future<void> initInjectionContainer() async {
     ..registerFactory<ExploreCubit>(
       () => ExploreCubit(repository: sl(), analyticsService: sl()),
     )
-    ..registerFactory<HistoryCubit>(() => HistoryCubit(repository: sl()))
+    ..registerFactory<BreedsHistoryCubit>(() => BreedsHistoryCubit(repository: sl()))
     ..registerFactory<BreedReportCubit>(
       () => BreedReportCubit(
         breedReportRepository: sl(),
