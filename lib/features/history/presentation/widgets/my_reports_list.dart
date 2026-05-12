@@ -23,8 +23,7 @@ class MyReportsList extends StatelessWidget {
           }
 
           return RefreshIndicator(
-            onRefresh: () =>
-                context.read<ReportsHistoryCubit>().loadReports(),
+            onRefresh: () => context.read<ReportsHistoryCubit>().loadReports(),
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -37,7 +36,7 @@ class MyReportsList extends StatelessWidget {
                 ],
 
                 if (state.comparisons.isNotEmpty) ...[
-                  const MyReportsListSectionHeader(title: 'Comparisons'),
+                  const MyReportsListSectionHeader(title: 'Comparison Reports'),
                   ...state.comparisons.map(
                     (item) => ComparisonCard(item: item),
                   ),
@@ -55,8 +54,7 @@ class MyReportsList extends StatelessWidget {
               const Text('Failed to load reports'),
               const SizedBox(height: 8),
               ElevatedButton(
-                onPressed: () =>
-                    context.read<ReportsHistoryCubit>().loadReports(),
+                onPressed: () => context.read<ReportsHistoryCubit>().loadReports(),
                 child: const Text('Retry'),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
 import 'package:dogality/features/history/presentation/screen/history_screen.dart';
@@ -19,6 +20,9 @@ class HistoryPage extends StatelessWidget {
         ),
         BlocProvider<ReportsHistoryCubit>(
           create: (context) => sl<ReportsHistoryCubit>()..loadReports().ignore(),
+        ),
+        BlocProvider<ComparisonCubit>(
+          create: (context) => sl<ComparisonCubit>(),
         ),
       ],
       child: HistoryScreen(

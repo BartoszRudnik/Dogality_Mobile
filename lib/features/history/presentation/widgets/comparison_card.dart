@@ -1,10 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
-import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
-import 'package:dogality/features/breed_report/presentation/widget/pdf_export_button.dart';
-import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
+import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
+import 'package:dogality/features/explore/presentation/screen/comparison_report_screen.dart';
 import 'package:dogality/features/history/domain/entities/unlocked_comparison_item.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ComparisonCard extends StatelessWidget {
   const ComparisonCard({
@@ -45,8 +43,7 @@ class ComparisonCard extends StatelessWidget {
           size: 16,
           color: Colors.grey,
         ),
-        onTap: () =>
-            _openComparisonViewer(context, item.breed1, item.breed2),
+        onTap: () => _openComparisonViewer(context, item.breed1, item.breed2),
       ),
     );
   }
@@ -56,44 +53,16 @@ class ComparisonCard extends StatelessWidget {
     String breed1,
     String breed2,
   ) async {
-    await Navigator.push<void>(
-      context,
+    final navigator = Navigator.of(context);
+
+    final comparisonResult = await sl<ComparisonRepository>().getUnlockedReport(breed1, breed2);
+
+    await navigator.push<void>(
       MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: Text('$breed1 vs $breed2')),
-          floatingActionButton:
-              BlocBuilder<ComparisonCubit, ComparisonState>(
-                builder: (context, state) {
-                  if (state is ComparisonSuccess) {
-                    return PDFExportButton(
-                      markdownContent: state.report.markdownContent,
-                      title: '$breed1 vs $breed2',
-                    );
-                  }
-                  return const SizedBox.shrink();
-                },
-              ),
-          body: BlocProvider(
-            create: (_) =>
-                sl<ComparisonCubit>()
-                  ..generateComparison(breed1, breed2).ignore(),
-            child: BlocBuilder<ComparisonCubit, ComparisonState>(
-              builder: (context, state) {
-                if (state is ComparisonSuccess) {
-                  return SingleChildScrollView(
-                    child: DogalityMarkdownViewer(
-                      content: state.report.markdownContent,
-                      padding: const EdgeInsets.all(16),
-                    ),
-                  );
-                }
-                if (state is ComparisonFailure) {
-                  return Center(child: Text(state.message));
-                }
-                return const Center(child: CircularProgressIndicator());
-              },
-            ),
-          ),
+        settings: const RouteSettings(name: 'ComparisonReportScreen'),
+        builder: (_) => ComparisonReportScreen(
+          title: '$breed1 vs $breed2',
+          markdownContent: comparisonResult!.markdownContent,
         ),
       ),
     );
