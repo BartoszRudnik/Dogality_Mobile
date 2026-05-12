@@ -6,8 +6,11 @@ import 'package:dogality/features/explore/data/models/comparison_result_model.da
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
 
 class ComparisonRepositoryImpl implements ComparisonRepository {
-  ComparisonRepositoryImpl({required this.remoteDataSource});
-  final ComparisonDataSource remoteDataSource;
+  ComparisonRepositoryImpl({
+    required ComparisonDataSource remoteDataSource,
+  }) : _remoteDataSource = remoteDataSource;
+
+  final ComparisonDataSource _remoteDataSource;
 
   @override
   Future<Result<ComparisonResultModel, AppFailure>> getComparison(
@@ -15,7 +18,7 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
     String breed2,
   ) async {
     try {
-      final resultData = await remoteDataSource.compareBreeds(
+      final resultData = await _remoteDataSource.compareBreeds(
         breed1,
         breed2,
       );
@@ -52,11 +55,11 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
       '_',
     );
 
-    final isUnlocked = await remoteDataSource.checkIfUnlocked(docId);
+    final isUnlocked = await _remoteDataSource.checkIfUnlocked(docId);
 
     if (!isUnlocked) return null;
 
-    final data = await remoteDataSource.fetchGlobalComparison(docId);
+    final data = await _remoteDataSource.fetchGlobalComparison(docId);
 
     if (data != null) {
       return ComparisonResultModel(

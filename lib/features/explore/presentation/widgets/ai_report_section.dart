@@ -1,3 +1,5 @@
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/explore/presentation/screen/comparison_report_screen.dart';
@@ -48,8 +50,24 @@ class AIReportSection extends StatelessWidget {
                 title: '${breedA.name} vs ${breedB.name}',
                 markdownContent: state.report.markdownContent,
               ),
+              settings: const RouteSettings(name: 'ComparisonReportScreen'),
             ),
           );
+        } else if (state is ComparisonAccountRequired) {
+          final comparisonCubit = context.read<ComparisonCubit>();
+          final authCubit = context.read<AuthCubit>();
+
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const LoginPage(),
+            ),
+          );
+
+          final authState = authCubit.state;
+
+          if (authState.status == AuthStatus.authenticated) {
+            await comparisonCubit.generateComparison(breedA.name, breedB.name);
+          }
         }
       },
       builder: (context, state) {
@@ -69,7 +87,6 @@ class AIReportSection extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-
             switch (state) {
               ComparisonAvailable() => Container(
                 padding: const EdgeInsets.all(24),
@@ -120,7 +137,21 @@ class AIReportSection extends StatelessWidget {
                   ],
                 ),
               ),
-
+              ComparisonAccountRequired() => Container(
+                padding: const EdgeInsets.all(32),
+                alignment: Alignment.center,
+                child: Column(
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Consulting our cynologist AI...\nThis may take a few seconds.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.grey[600]),
+                    ),
+                  ],
+                ),
+              ),
               ComparisonInitial() => Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
@@ -171,7 +202,6 @@ class AIReportSection extends StatelessWidget {
                   ],
                 ),
               ),
-
               ComparisonLoading() => Container(
                 padding: const EdgeInsets.all(32),
                 alignment: Alignment.center,
@@ -187,7 +217,6 @@ class AIReportSection extends StatelessWidget {
                   ],
                 ),
               ),
-
               ComparisonFailure(:final message) => Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -243,7 +272,6 @@ class AIReportSection extends StatelessWidget {
                   ],
                 ),
               ),
-
               ComparisonSuccess(:final report) => Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
@@ -300,7 +328,6 @@ class AIReportSection extends StatelessWidget {
                   ],
                 ),
               ),
-
               ComparisonPremiumRequired() => Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(

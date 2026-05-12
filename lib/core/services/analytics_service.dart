@@ -87,6 +87,19 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logComparisonReportGenerated({
+    required String breedA,
+    required String breedB,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_report_generated',
+      parameters: {
+        'breed_A': breedA,
+        'breed_B': breedB,
+      },
+    );
+  }
+
   Future<void> logClickGenerateReport({required String breedId}) async {
     await _analytics.logEvent(
       name: 'click_generate_report',

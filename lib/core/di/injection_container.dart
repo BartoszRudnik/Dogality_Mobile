@@ -166,6 +166,7 @@ Future<void> initInjectionContainer() async {
     ..registerFactory<ComparisonCubit>(
       () => ComparisonCubit(
         repository: sl(),
+        analyticsService: sl(),
       ),
     )
     ..registerFactory<ReportsHistoryCubit>(

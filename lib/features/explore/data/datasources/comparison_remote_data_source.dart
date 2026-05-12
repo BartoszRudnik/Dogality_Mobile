@@ -4,17 +4,9 @@ import 'package:dogality/features/explore/data/datasources/comparison_data_sourc
 import 'package:firebase_auth/firebase_auth.dart';
 
 class ComparisonRemoteDataSource implements ComparisonDataSource {
-  ComparisonRemoteDataSource({
-    FirebaseFirestore? firestore,
-    FirebaseAuth? auth,
-    FirebaseFunctions? functions,
-  }) : _firestore = firestore ?? FirebaseFirestore.instance,
-       _auth = auth ?? FirebaseAuth.instance,
-       _functions = functions ?? FirebaseFunctions.instance;
-
-  final FirebaseFunctions _functions;
-  final FirebaseAuth _auth;
-  final FirebaseFirestore _firestore;
+  final FirebaseFunctions _functions = FirebaseFunctions.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   @override
   Future<Map<String, dynamic>> compareBreeds(
@@ -22,15 +14,17 @@ class ComparisonRemoteDataSource implements ComparisonDataSource {
     String breed2,
   ) async {
     try {
-      final callable = _functions.httpsCallable('compareBreeds');
-
-      final result = await callable.call<Map<String, dynamic>>({
-        'breed1': breed1,
-        'breed2': breed2,
-      });
+      final result = await _functions
+          .httpsCallable(
+            'compareBreeds',
+          )
+          .call<Map<String, dynamic>>({
+            'breed1': breed1,
+            'breed2': breed2,
+          });
 
       return Map<String, dynamic>.from(result.data);
-    } catch (e) {
+    } on Exception catch (_) {
       rethrow;
     }
   }
@@ -57,10 +51,7 @@ class ComparisonRemoteDataSource implements ComparisonDataSource {
   @override
   Future<Map<String, dynamic>?> fetchGlobalComparison(String docId) async {
     try {
-      final docSnap = await _firestore
-          .collection('breed_comparisons')
-          .doc(docId)
-          .get();
+      final docSnap = await _firestore.collection('breed_comparisons').doc(docId).get();
 
       if (docSnap.exists) {
         return docSnap.data();
