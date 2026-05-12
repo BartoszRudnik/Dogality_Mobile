@@ -1,4 +1,5 @@
 import 'package:dogality/core/errors/failures.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/explore/data/models/comparison_result_model.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
@@ -8,23 +9,41 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'comparison_state.dart';
 
 class ComparisonCubit extends Cubit<ComparisonState> {
-  ComparisonCubit({required ComparisonRepository repository})
-    : _repository = repository,
-      super(ComparisonInitial());
+  ComparisonCubit({
+    required ComparisonRepository repository,
+    required AnalyticsService analyticsService,
+  }) : _analyticsService = analyticsService,
+       _repository = repository,
+       super(ComparisonInitial());
 
   final ComparisonRepository _repository;
+  final AnalyticsService _analyticsService;
 
-  Future<void> generateComparison(String breed1, String breed2) async {
+  Future<void> generateComparison(
+    String breed1,
+    String breed2,
+  ) async {
     emit(ComparisonLoading());
 
-    final result = await _repository.getComparison(breed1, breed2);
+    final result = await _repository.getComparison(
+      breed1,
+      breed2,
+    );
 
     switch (result) {
       case Success(value: final report):
+        await _analyticsService.logComparisonReportGenerated(
+          breedA: breed1,
+          breedB: breed2,
+        );
+
         emit(ComparisonSuccess(report: report));
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(const ComparisonPremiumRequired());
+        } else if (failure is AuthFailure) {
+          emit(const ComparisonAccountRequired());
+          emit(ComparisonFailure(message: failure.message));
         } else {
           emit(ComparisonFailure(message: failure.message));
         }
