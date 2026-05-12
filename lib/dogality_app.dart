@@ -69,6 +69,8 @@ class DogalityAppContent extends HookWidget {
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             home: BlocListener<NetworkAccessCubit, NetworkAccessStatus>(
+              listenWhen: (previous, current) =>
+                  !(previous == NetworkAccessStatus.initial && current == NetworkAccessStatus.connected),
               listener: (context, state) {
                 if (state == NetworkAccessStatus.disconnected) {
                   ScaffoldMessenger.of(context).clearMaterialBanners();
