@@ -144,7 +144,12 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerFactory<ResultsCubit>(
-      () => ResultsCubit(calculateMatchUseCase: sl(), analyticsService: sl(), quizSessionHistoryRepository: sl()),
+      () => ResultsCubit(
+        calculateMatchUseCase: sl(),
+        analyticsService: sl(),
+        quizSessionHistoryRepository: sl(),
+        reviewService: sl(),
+      ),
     )
     ..registerFactory<ExploreCubit>(
       () => ExploreCubit(repository: sl(), analyticsService: sl()),
@@ -155,6 +160,7 @@ Future<void> initInjectionContainer() async {
         breedReportRepository: sl(),
         analyticsService: sl(),
         breedReportAvailabilityRepository: sl(),
+        reviewService: sl(),
       ),
     )
     ..registerFactory<LoginCubit>(
@@ -167,6 +173,7 @@ Future<void> initInjectionContainer() async {
       () => ComparisonCubit(
         repository: sl(),
         analyticsService: sl(),
+        reviewService: sl(),
       ),
     )
     ..registerFactory<ReportsHistoryCubit>(

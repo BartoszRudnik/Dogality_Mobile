@@ -1,5 +1,6 @@
 import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
@@ -13,7 +14,9 @@ class BreedReportCubit extends Cubit<BreedReportState> {
     required BreedReportRepository breedReportRepository,
     required BreedReportAvailabilityRepository breedReportAvailabilityRepository,
     required AnalyticsService analyticsService,
-  }) : _breedReportAvailabilityRepository = breedReportAvailabilityRepository,
+    required ReviewService reviewService,
+  }) : _reviewService = reviewService,
+       _breedReportAvailabilityRepository = breedReportAvailabilityRepository,
        _analyticsService = analyticsService,
        _breedReportRepository = breedReportRepository,
        super(BreedReportInitial());
@@ -21,6 +24,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
   final BreedReportRepository _breedReportRepository;
   final BreedReportAvailabilityRepository _breedReportAvailabilityRepository;
   final AnalyticsService _analyticsService;
+  final ReviewService _reviewService;
 
   Future<void> generateBreedReport({
     required String breedName,
@@ -40,8 +44,13 @@ class BreedReportCubit extends Cubit<BreedReportState> {
           breedName: breedName,
         );
 
-        emit(BreedReportLoaded(report));
+        emit(
+          BreedReportLoaded(
+            report,
+          ),
+        );
 
+        await _reviewService.logPositiveAction();
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(BreedReportPremiumRequired());

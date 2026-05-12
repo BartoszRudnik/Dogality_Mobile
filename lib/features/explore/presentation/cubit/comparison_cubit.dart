@@ -1,5 +1,6 @@
 import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/explore/data/models/comparison_result_model.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
@@ -12,12 +13,15 @@ class ComparisonCubit extends Cubit<ComparisonState> {
   ComparisonCubit({
     required ComparisonRepository repository,
     required AnalyticsService analyticsService,
-  }) : _analyticsService = analyticsService,
+    required ReviewService reviewService,
+  }) : _reviewService = reviewService,
+       _analyticsService = analyticsService,
        _repository = repository,
        super(ComparisonInitial());
 
   final ComparisonRepository _repository;
   final AnalyticsService _analyticsService;
+  final ReviewService _reviewService;
 
   Future<void> generateComparison(
     String breed1,
@@ -37,7 +41,13 @@ class ComparisonCubit extends Cubit<ComparisonState> {
           breedB: breed2,
         );
 
-        emit(ComparisonSuccess(report: report));
+        emit(
+          ComparisonSuccess(
+            report: report,
+          ),
+        );
+
+        await _reviewService.logPositiveAction();
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(const ComparisonPremiumRequired());

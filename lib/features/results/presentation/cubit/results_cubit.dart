@@ -1,4 +1,5 @@
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
 import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
@@ -15,7 +16,9 @@ class ResultsCubit extends Cubit<ResultsState> {
     required CalculateMatchUseCase calculateMatchUseCase,
     required AnalyticsService analyticsService,
     required QuizSessionHistoryRepository quizSessionHistoryRepository,
-  }) : _quizSessionHistoryRepository = quizSessionHistoryRepository,
+    required ReviewService reviewService,
+  }) : _reviewService = reviewService,
+       _quizSessionHistoryRepository = quizSessionHistoryRepository,
        _analyticsService = analyticsService,
        _calculateMatchUseCase = calculateMatchUseCase,
        super(ResultsInitial());
@@ -23,6 +26,7 @@ class ResultsCubit extends Cubit<ResultsState> {
   final CalculateMatchUseCase _calculateMatchUseCase;
   final AnalyticsService _analyticsService;
   final QuizSessionHistoryRepository _quizSessionHistoryRepository;
+  final ReviewService _reviewService;
 
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
     emit(ResultsLoading());
@@ -66,6 +70,8 @@ class ResultsCubit extends Cubit<ResultsState> {
         _quizSessionHistoryRepository.saveSession(session).ignore();
 
         emit(ResultsLoaded(results));
+
+        await _reviewService.logPositiveAction();
       }
     } on Exception catch (e) {
       emit(ResultsError('Something went wrong: $e'));
