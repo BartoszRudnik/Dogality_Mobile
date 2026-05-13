@@ -1,9 +1,11 @@
+import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class MainWrapperPage extends HookWidget {
@@ -12,6 +14,14 @@ class MainWrapperPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final currentIndex = useState(0);
+
+    useEffect(
+      () {
+        context.read<DeepLinkCubit>().onAppReady();
+        return null;
+      },
+      [],
+    );
 
     Future<void> onItemTapped(int index) async {
       currentIndex.value = index;
