@@ -47,7 +47,7 @@ class DogalityAppContent extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final seenOnboarding = sl<StorageService>().isOnboardingSeen;
+    final seenOnboarding = useState(sl<StorageService>().isOnboardingSeen);
     final updateService = sl<UpdateService>();
 
     final isUpdateRequired = useMemoized(updateService.isUpdateRequired);
@@ -68,90 +68,102 @@ class DogalityAppContent extends HookWidget {
             themeMode: themeModeState,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
-            home: BlocListener<NetworkAccessCubit, NetworkAccessStatus>(
-              listenWhen: (previous, current) =>
-                  !(previous == NetworkAccessStatus.initial && current == NetworkAccessStatus.connected),
-              listener: (context, state) {
-                if (state == NetworkAccessStatus.disconnected) {
-                  ScaffoldMessenger.of(context).clearMaterialBanners();
+            home: MultiBlocListener(
+              listeners: [
+                BlocListener<NetworkAccessCubit, NetworkAccessStatus>(
+                  listenWhen: (previous, current) =>
+                      !(previous == NetworkAccessStatus.initial && current == NetworkAccessStatus.connected),
+                  listener: (context, state) {
+                    if (state == NetworkAccessStatus.disconnected) {
+                      ScaffoldMessenger.of(context).clearMaterialBanners();
 
-                  ScaffoldMessenger.of(context).showMaterialBanner(
-                    MaterialBanner(
-                      padding: const EdgeInsets.all(10),
-                      content: const Text(
-                        'No internet connection. You are operating in offline mode.',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      leading: const Icon(Icons.wifi_off, color: Colors.white),
-                      backgroundColor: Colors.red.shade700,
-                      actions: [
-                        TextButton(
-                          onPressed: () {
-                            ScaffoldMessenger.of(
-                              context,
-                            ).hideCurrentMaterialBanner();
-                          },
-                          child: const Text(
-                            'HIDE',
+                      ScaffoldMessenger.of(context).showMaterialBanner(
+                        MaterialBanner(
+                          padding: const EdgeInsets.all(10),
+                          content: const Text(
+                            'No internet connection. You are operating in offline mode.',
                             style: TextStyle(color: Colors.white),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                } else if (state == NetworkAccessStatus.connected) {
-                  ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Row(
-                        children: [
-                          Icon(Icons.check_circle, color: Colors.white),
-                          SizedBox(width: 8),
-                          Text('Connection restored'),
-                        ],
-                      ),
-                      backgroundColor: Colors.green,
-                      behavior: SnackBarBehavior.floating,
-                      duration: Duration(seconds: 2),
-                    ),
-                  );
-                }
-              },
-              child: BlocListener<DeepLinkCubit, DeepLinkState>(
-                listener: (context, state) {
-                  if (state is DeepLinkBreedDetected) {
-                    appNavigatorKey.currentState
-                        ?.push<void>(
-                          MaterialPageRoute(
-                            builder: (_) => BreedDetailsPage(
-                              breed: state.breed,
-                              matchPercentage: 0,
+                          leading: const Icon(Icons.wifi_off, color: Colors.white),
+                          backgroundColor: Colors.red.shade700,
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).hideCurrentMaterialBanner();
+                              },
+                              child: const Text(
+                                'HIDE',
+                                style: TextStyle(color: Colors.white),
+                              ),
                             ),
+                          ],
+                        ),
+                      );
+                    } else if (state == NetworkAccessStatus.connected) {
+                      ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Row(
+                            children: [
+                              Icon(Icons.check_circle, color: Colors.white),
+                              SizedBox(width: 8),
+                              Text('Connection restored'),
+                            ],
                           ),
-                        )
-                        .ignore();
-                  } else if (state is DeepLinkError) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(state.message)),
-                    );
-                  }
-                },
-                child: FutureBuilder<bool>(
-                  future: isUpdateRequired,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Scaffold(
-                        body: Center(child: CircularProgressIndicator()),
+                          backgroundColor: Colors.green,
+                          behavior: SnackBarBehavior.floating,
+                          duration: Duration(seconds: 2),
+                        ),
                       );
                     }
-
-                    if (snapshot.hasData && (snapshot.data ?? false)) {
-                      return const ForceUpdatePage();
-                    }
-
-                    return seenOnboarding ? const MainWrapperPage() : const OnboardingPage();
                   },
                 ),
+                BlocListener<DeepLinkCubit, DeepLinkState>(
+                  listener: (context, state) async {
+                    final deepLinkCubit = context.read<DeepLinkCubit>();
+
+                    if (state is DeepLinkBreedDetected) {
+                      await appNavigatorKey.currentState?.push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => BreedDetailsPage(
+                            breed: state.breed,
+                            matchPercentage: 0,
+                          ),
+                        ),
+                      );
+
+                      deepLinkCubit.reset();
+                    } else if (state is DeepLinkError) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(state.message)),
+                      );
+
+                      deepLinkCubit.reset();
+                    }
+                  },
+                ),
+              ],
+              child: FutureBuilder<bool>(
+                future: isUpdateRequired,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Scaffold(
+                      body: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+
+                  if (snapshot.hasData && (snapshot.data ?? false)) {
+                    return const ForceUpdatePage();
+                  }
+
+                  return seenOnboarding.value
+                      ? const MainWrapperPage()
+                      : OnboardingPage(
+                          seenOnboarding: seenOnboarding,
+                        );
+                },
               ),
             ),
           ),
