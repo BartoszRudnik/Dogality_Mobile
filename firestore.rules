@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ─────────────────────────────────────────────
+    // USERS
+    // Tylko właściciel może czytać i pisać swoje dane.
+    // Zapis ograniczony do dozwolonych pól — klient nie może
+    // samodzielnie modyfikować wallet ani tworzyć nowych pól.
+    // ─────────────────────────────────────────────
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      // Klient może tylko aktualizować niegroźne pola profilu
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['display_name', 'email', 'photo_url', 'updated_at']);
+
+      // Tworzenie i wszystkie inne zapisy (wallet, credits) — tylko Cloud Functions (Admin SDK)
+      allow create, delete: if false;
+
+      // ── Subkolekcja: odblokowane raporty ──────
+      match /unlocked_reports/{breedId} {
+        allow read: if isOwner(userId);
+        allow write: if false; // tylko Cloud Functions
+      }
+
+      // ── Subkolekcja: odblokowane porównania ───
+      match /unlocked_comparisons/{docId} {
+        allow read: if isOwner(userId);
+        allow write: if false; // tylko Cloud Functions
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // PURCHASES
+    // Audit log zakupów z RevenueCat.
+    // Klient może czytać własny dokument (do wyświetlenia
+    // historii zakupów), ale nigdy nie może pisać.
+    // ─────────────────────────────────────────────
+
+    match /purchases/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false; // tylko webhook (Admin SDK)
+    }
+
+    // ─────────────────────────────────────────────
+    // BREED REPORTS
+    // Globalny cache raportów AI — współdzielony między
+    // wszystkimi użytkownikami. Tylko odczyt dla
+    // zalogowanych; zapis wyłącznie przez Cloud Functions.
+    // ─────────────────────────────────────────────
+
+    match /breed_reports/{breedId} {
+      allow read: if isSignedIn();
+      allow write: if false; // tylko generateBreedReport (Admin SDK)
+    }
+
+    // ─────────────────────────────────────────────
+    // BREED COMPARISONS
+    // Globalny cache porównań AI — jak wyżej.
+    // ─────────────────────────────────────────────
+
+    match /breed_comparisons/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false; // tylko compareBreeds (Admin SDK)
+    }
+
+    // ─────────────────────────────────────────────
+    // PROCESSED WEBHOOK EVENTS
+    // Tabela idempotentności — wyłącznie Admin SDK.
+    // Klient nie ma dostępu w żadnym kierunku.
+    // ─────────────────────────────────────────────
+
+    match /processedWebhookEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // ─────────────────────────────────────────────
+    // FALLBACK
+    // Blokuj wszystko co nie jest explicite wymienione.
+    // ─────────────────────────────────────────────
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
