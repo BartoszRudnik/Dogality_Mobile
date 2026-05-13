@@ -261,52 +261,98 @@ export const onRevenueCatEvent = onRequest(
       return;
     }
 
+    if (req.method !== "POST") {
+      res.status(405).send("Method Not Allowed");
+      return;
+    }
+
+    const event = req.body?.event;
+    if (!event) {
+      res.status(400).send("Invalid event  missing event");
+      return;
+    }
+
+    const eventId: string | undefined = event.id;
+    const type: string | undefined = event.type;
+    const userId: string | undefined = event.app_user_id;
+    const originalAppUserId: string = event.original_app_user_id || userId;
+    const productId: string | undefined = event.product_id;
+
+    if (!eventId || !type || !userId) {
+      logger.warn("Missing required event fields", { eventId, type, userId });
+      res.status(400).send("Invalid event  missing fields");
+      return;
+    }
+
+    const allowedTypes = ["INITIAL_PURCHASE", "NON_RENEWING_PURCHASE"];
+
+    if (!allowedTypes.includes(type)) {
+      logger.info(`Ignored event type: ${type}`);
+      res.status(200).send("Ignored event type");
+      return;
+    }
+
+    const credits = creditsForProductId(productId ?? "");
+    if (credits === 0) {
+      logger.warn(`Unknown productId: ${productId}, eventId: ${eventId}`);
+      res.status(200).send("Unknown product, ignored");
+      return;
+    }
+
+    const eventRef = db.collection("processedWebhookEvents").doc(eventId);
+    const userRef = db.collection("users").doc(userId);
+    const purchasesRef = db.collection("purchases").doc(originalAppUserId);
+
     try {
-      const event = req.body.event;
-      if (!event || !event.app_user_id) {
-        res.status(400).send("Invalid event data");
-        return;
-      }
+      await db.runTransaction(async (tx) => {
+        const eventDoc = await tx.get(eventRef);
 
-      const userId = event.app_user_id;
-      const originalAppUserId = event.original_app_user_id || userId;
-      const productId = event.product_id;
-      const type = event.type;
+        if (eventDoc.exists) {
+          logger.info(`Duplicate webhook event ignored: ${eventId}`);
+          return;
+        }
 
-      const allowedTypes = ["INITIAL_PURCHASE", "NON_RENEWING_PURCHASE", "RENEWAL"];
-      if (!allowedTypes.includes(type)) {
-        res.status(200).send("Ignored event type");
-        return;
-      }
+        const userDoc = await tx.get(userRef);
 
-      const credits = creditsForProductId(productId);
-      if (credits === 0) {
-        logger.warn(`Unknown productId: ${productId}`);
-        res.status(200).send("Unknown product, ignored");
-        return;
-      }
+        if (!userDoc.exists) {
+          logger.warn(`User not found for webhook: ${userId}, eventId: ${eventId}`);
+          tx.set(eventRef, {
+            processedAt: admin.firestore.FieldValue.serverTimestamp(),
+            userId,
+            eventType: type,
+            productId: productId ?? null,
+            creditsAdded: 0,
+            error: "user_not_found",
+          });
+          return;
+        }
 
-      const userRef = db.collection("users").doc(userId);
-      const purchasesRef = db.collection("purchases").doc(originalAppUserId);
-      const batch = db.batch();
+        tx.set(
+          userRef,
+          { wallet: { report_credits: admin.firestore.FieldValue.increment(credits) } },
+          { merge: true }
+        );
 
-      batch.set(
-        userRef,
-        { wallet: { report_credits: admin.firestore.FieldValue.increment(credits) } },
-        { merge: true }
-      );
-      batch.set(
-        purchasesRef,
-        {
-          total_credits_purchased: admin.firestore.FieldValue.increment(credits),
-          last_purchase_at: admin.firestore.FieldValue.serverTimestamp(),
-          last_product_id: productId,
-        },
-        { merge: true }
-      );
+        tx.set(
+          purchasesRef,
+          {
+            total_credits_purchased: admin.firestore.FieldValue.increment(credits),
+            last_purchase_at: admin.firestore.FieldValue.serverTimestamp(),
+            last_product_id: productId ?? null,
+          },
+          { merge: true }
+        );
 
-      await batch.commit();
-      logger.info(`Added ${credits} credits to user ${userId} (product: ${productId})`);
+        tx.set(eventRef, {
+          processedAt: admin.firestore.FieldValue.serverTimestamp(),
+          userId,
+          eventType: type,
+          productId: productId ?? null,
+          creditsAdded: credits,
+        });
+      });
+
+      logger.info(`Processed ${type} for ${userId}: +${credits} credits (eventId: ${eventId})`);
       res.status(200).send("OK");
     } catch (error) {
       logger.error("Error processing RevenueCat event:", error);
@@ -314,3 +360,4 @@ export const onRevenueCatEvent = onRequest(
     }
   }
 );
+
