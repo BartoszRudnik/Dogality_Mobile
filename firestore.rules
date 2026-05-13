@@ -81,7 +81,7 @@ service cloud.firestore {
     // Klient nie ma dostępu w żadnym kierunku.
     // ─────────────────────────────────────────────
 
-    match /processedWebhookEvents/{eventId} {
+    match /processed_webhook_events/{eventId} {
       allow read, write: if false;
     }
 

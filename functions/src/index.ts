@@ -10,6 +10,12 @@ const db = admin.firestore();
 const geminiApiKey = defineSecret("GEMINI_API_KEY");
 const rcWebhookSecret = defineSecret("RC_WEBHOOK_SECRET");
 
+function thirtyDaysFromNow(): admin.firestore.Timestamp {
+  const date = new Date();
+  date.setDate(date.getDate() + 30);
+  return admin.firestore.Timestamp.fromDate(date);
+}
+
 function creditsForProductId(productId: string): number {
   switch (productId) {
     case "com.rudnik.dogality.starter": return 1;
@@ -268,7 +274,7 @@ export const onRevenueCatEvent = onRequest(
 
     const event = req.body?.event;
     if (!event) {
-      res.status(400).send("Invalid event  missing event");
+      res.status(400).send("Invalid event: missing event");
       return;
     }
 
@@ -280,12 +286,11 @@ export const onRevenueCatEvent = onRequest(
 
     if (!eventId || !type || !userId) {
       logger.warn("Missing required event fields", { eventId, type, userId });
-      res.status(400).send("Invalid event  missing fields");
+      res.status(400).send("Invalid event: missing fields");
       return;
     }
 
     const allowedTypes = ["INITIAL_PURCHASE", "NON_RENEWING_PURCHASE"];
-
     if (!allowedTypes.includes(type)) {
       logger.info(`Ignored event type: ${type}`);
       res.status(200).send("Ignored event type");
@@ -299,7 +304,7 @@ export const onRevenueCatEvent = onRequest(
       return;
     }
 
-    const eventRef = db.collection("processedWebhookEvents").doc(eventId);
+    const eventRef = db.collection("processed_webhook_events").doc(eventId);
     const userRef = db.collection("users").doc(userId);
     const purchasesRef = db.collection("purchases").doc(originalAppUserId);
 
@@ -318,6 +323,7 @@ export const onRevenueCatEvent = onRequest(
           logger.warn(`User not found for webhook: ${userId}, eventId: ${eventId}`);
           tx.set(eventRef, {
             processedAt: admin.firestore.FieldValue.serverTimestamp(),
+            expireAt: thirtyDaysFromNow(),
             userId,
             eventType: type,
             productId: productId ?? null,
@@ -345,6 +351,7 @@ export const onRevenueCatEvent = onRequest(
 
         tx.set(eventRef, {
           processedAt: admin.firestore.FieldValue.serverTimestamp(),
+          expireAt: thirtyDaysFromNow(),
           userId,
           eventType: type,
           productId: productId ?? null,
@@ -360,4 +367,3 @@ export const onRevenueCatEvent = onRequest(
     }
   }
 );
-
