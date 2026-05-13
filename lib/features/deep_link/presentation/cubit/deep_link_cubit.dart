@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dogality/features/deep_link/domain/repository/deep_link_repository.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'deep_link_state.dart';
@@ -74,6 +75,8 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
       _pendingState = null;
     }
   }
+
+  void reset() => emit(DeepLinkInitial());
 
   @override
   Future<void> close() {
