@@ -1,4 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
@@ -26,6 +28,8 @@ class GenerateReportCard extends StatelessWidget {
       child: BlocConsumer<BreedReportCubit, BreedReportState>(
         listener: (context, state) async {
           if (state is BreedReportLoaded) {
+            final breedReportCubit = context.read<BreedReportCubit>();
+
             await Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BreedReportPage(
@@ -35,6 +39,8 @@ class GenerateReportCard extends StatelessWidget {
                 settings: const RouteSettings(name: 'PremiumReportPage'),
               ),
             );
+
+            await breedReportCubit.checkBreedReportAvailability(breed.id);
           } else if (state is BreedReportPremiumRequired) {
             await HapticFeedback.mediumImpact();
 
@@ -50,6 +56,24 @@ class GenerateReportCard extends StatelessWidget {
 
             if ((success ?? false) && context.mounted) {
               await context.read<BreedReportCubit>().generateBreedReport(
+                breedId: breed.id,
+                breedName: breed.name,
+              );
+            }
+          } else if (state is BreedReportAccountRequired) {
+            final breedReportCubit = context.read<BreedReportCubit>();
+            final authCubit = context.read<AuthCubit>();
+
+            await Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const LoginPage(),
+              ),
+            );
+
+            final authState = authCubit.state;
+
+            if (authState.status == AuthStatus.authenticated) {
+              await breedReportCubit.generateBreedReport(
                 breedId: breed.id,
                 breedName: breed.name,
               );
@@ -96,12 +120,10 @@ class GenerateReportCard extends StatelessWidget {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       onPressed: () async {
-                        await context
-                            .read<BreedReportCubit>()
-                            .generateBreedReport(
-                              breedId: breed.id,
-                              breedName: breed.name,
-                            );
+                        await context.read<BreedReportCubit>().generateBreedReport(
+                          breedId: breed.id,
+                          breedName: breed.name,
+                        );
                       },
                       icon: const Icon(Icons.refresh, size: 20),
                       label: const Text('Try Again'),
@@ -131,8 +153,7 @@ class GenerateReportCard extends StatelessWidget {
 
           if (state is BreedReportAvailable) {
             title = 'Report Ready';
-            description =
-                'Your AI report for ${breed.name} is ready. View training tips, health insights and costs.';
+            description = 'Your AI report for ${breed.name} is ready. View training tips, health insights and costs.';
             buttonText = 'View Full Report';
             buttonIcon = Icons.description;
             buttonColor = Colors.green;
@@ -148,9 +169,7 @@ class GenerateReportCard extends StatelessWidget {
               color: isDark ? AppColors.surfaceDark : Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: state is BreedReportAvailable
-                    ? Colors.green
-                    : AppColors.primary.withValues(alpha: 0.3),
+                color: state is BreedReportAvailable ? Colors.green : AppColors.primary.withValues(alpha: 0.3),
                 width: 2,
               ),
               boxShadow: isDark
@@ -171,18 +190,14 @@ class GenerateReportCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color:
-                            (state is BreedReportAvailable
-                                    ? Colors.green
-                                    : AppColors.primary)
-                                .withValues(alpha: 0.1),
+                        color: (state is BreedReportAvailable ? Colors.green : AppColors.primary).withValues(
+                          alpha: 0.1,
+                        ),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
                         buttonIcon,
-                        color: state is BreedReportAvailable
-                            ? Colors.green
-                            : AppColors.primary,
+                        color: state is BreedReportAvailable ? Colors.green : AppColors.primary,
                         size: 24,
                       ),
                     ),
@@ -195,9 +210,7 @@ class GenerateReportCard extends StatelessWidget {
                             title,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: isDark
-                                  ? AppColors.textDarkPrimary
-                                  : AppColors.secondary,
+                              color: isDark ? AppColors.textDarkPrimary : AppColors.secondary,
                             ),
                           ),
                           Text(
@@ -205,9 +218,7 @@ class GenerateReportCard extends StatelessWidget {
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: premiumLabelColor,
                               fontWeight: FontWeight.w600,
-                              letterSpacing: state is BreedReportAvailable
-                                  ? 1
-                                  : 0,
+                              letterSpacing: state is BreedReportAvailable ? 1 : 0,
                             ),
                           ),
                         ],
@@ -219,9 +230,7 @@ class GenerateReportCard extends StatelessWidget {
                 Text(
                   description,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: isDark
-                        ? AppColors.textDarkSecondary
-                        : AppColors.textLightSecondary,
+                    color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary,
                     height: 1.5,
                   ),
                 ),
@@ -233,16 +242,12 @@ class GenerateReportCard extends StatelessWidget {
                         ? null
                         : () async {
                             if (state is BreedReportAvailable) {
-                              context
-                                  .read<BreedReportCubit>()
-                                  .setLoadedBreedReport(state.report);
+                              context.read<BreedReportCubit>().setLoadedBreedReport(state.report);
                             } else {
-                              await context
-                                  .read<BreedReportCubit>()
-                                  .generateBreedReport(
-                                    breedId: breed.id,
-                                    breedName: breed.name,
-                                  );
+                              await context.read<BreedReportCubit>().generateBreedReport(
+                                breedId: breed.id,
+                                breedName: breed.name,
+                              );
                             }
                           },
                     style: ElevatedButton.styleFrom(

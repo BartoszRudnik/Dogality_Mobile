@@ -18,10 +18,9 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
     String breedId,
   ) async {
     try {
-      final cachedData = await _breedReportDataSource
-          .fetchExistingBreedReport(
-            breedId: breedId,
-          );
+      final cachedData = await _breedReportDataSource.fetchExistingBreedReport(
+        breedId: breedId,
+      );
 
       if (cachedData != null) {
         final report = BreedReport.fromJson(cachedData);
@@ -39,6 +38,10 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
       if (e.code == 'resource-exhausted') {
         return const Failure(
           QuotaFailure(),
+        );
+      } else if (e.code == 'unauthenticated') {
+        return const Failure(
+          AuthFailure(),
         );
       }
       return Failure(ServerFailure(e.message ?? 'Server Error'));

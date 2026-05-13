@@ -1,9 +1,9 @@
 import 'package:dogality/core/di/injection_container.dart';
-import 'package:dogality/core/services/auth_service.dart';
 import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/dogality_app.dart';
+import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dogality/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -14,9 +14,9 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final bindings = WidgetsFlutterBinding.ensureInitialized();
 
-  FlutterNativeSplash.preserve(widgetsBinding: WidgetsFlutterBinding.ensureInitialized());
+  FlutterNativeSplash.preserve(widgetsBinding: bindings);
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -40,8 +40,7 @@ void main() async {
   await sl<PurchaseService>().init();
   await sl<StorageService>().init();
   await sl<UpdateService>().init();
-
-  sl<AuthService>().signInAnonymously().ignore();
+  await sl<AuthRepository>().signInWithRevenueCat();
 
   FlutterNativeSplash.remove();
 

@@ -38,7 +38,11 @@ class BreedComparisonScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(child: BreedComparisonHeader(breed: breedA)),
+                Expanded(
+                  child: BreedComparisonHeader(
+                    breed: breedA,
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Text(
@@ -50,11 +54,18 @@ class BreedComparisonScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(child: BreedComparisonHeader(breed: breedB)),
+                Expanded(
+                  child: BreedComparisonHeader(
+                    breed: breedB,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 32),
-            AIReportSection(breedA: breedA, breedB: breedB),
+            AIReportSection(
+              breedA: breedA,
+              breedB: breedB,
+            ),
             const SizedBox(height: 32),
             BreedComparisonRow(
               label: 'Energy Level',
@@ -96,9 +107,7 @@ class BreedComparisonScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.surfaceDark
-                    : AppColors.backgroundLight,
+                color: isDark ? AppColors.surfaceDark : AppColors.backgroundLight,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -115,9 +124,7 @@ class BreedComparisonScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 12,
-                      color: isDark
-                          ? AppColors.textDarkSecondary
-                          : AppColors.textLightSecondary,
+                      color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary,
                     ),
                   ),
                 ],

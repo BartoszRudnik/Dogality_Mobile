@@ -29,11 +29,9 @@ class UserModel extends UserEntity {
     return UserModel(
       id: doc.id,
       email: firebaseUser.email ?? '',
-      isAnonymous: firebaseUser.isAnonymous,
-      // Parsowanie portfela
+      isAnonymous: data?['is_anonymous'] as bool? ?? false,
       reportCredits: (wallet?['report_credits'] as num?)?.toInt() ?? 0,
-      hasUnlimitedComparisons:
-          wallet?['has_unlimited_comparisons'] as bool? ?? false,
+      hasUnlimitedComparisons: wallet?['has_unlimited_comparisons'] as bool? ?? false,
     );
   }
 }

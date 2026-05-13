@@ -5,7 +5,7 @@ class MailLauncherService {
   Future<void> sendFeedback(BuildContext context) async {
     final emailLaunchUri = Uri(
       scheme: 'mailto',
-      path: 'support@dogality.com',
+      path: 'dogality.app@gmail.com',
       query: _encodeQueryParameters(<String, String>{
         'subject': 'Feedback - Dogality App',
       }),
