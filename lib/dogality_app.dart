@@ -117,43 +117,41 @@ class DogalityAppContent extends HookWidget {
                   );
                 }
               },
-              child: FutureBuilder<bool>(
-                future: isUpdateRequired,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Scaffold(
-                      body: Center(child: CircularProgressIndicator()),
+              child: BlocListener<DeepLinkCubit, DeepLinkState>(
+                listener: (context, state) {
+                  if (state is DeepLinkBreedDetected) {
+                    appNavigatorKey.currentState
+                        ?.push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => BreedDetailsPage(
+                              breed: state.breed,
+                              matchPercentage: 0,
+                            ),
+                          ),
+                        )
+                        .ignore();
+                  } else if (state is DeepLinkError) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(state.message)),
                     );
                   }
-
-                  if (snapshot.hasData && (snapshot.data ?? false)) {
-                    return const ForceUpdatePage();
-                  }
-
-                  return seenOnboarding
-                      ? BlocListener<DeepLinkCubit, DeepLinkState>(
-                          listener: (context, state) {
-                            if (state is DeepLinkBreedDetected) {
-                              appNavigatorKey.currentState
-                                  ?.push<void>(
-                                    MaterialPageRoute(
-                                      builder: (_) => BreedDetailsPage(
-                                        breed: state.breed,
-                                        matchPercentage: 0,
-                                      ),
-                                    ),
-                                  )
-                                  .ignore();
-                            } else if (state is DeepLinkError) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(state.message)),
-                              );
-                            }
-                          },
-                          child: const MainWrapperPage(),
-                        )
-                      : const OnboardingPage();
                 },
+                child: FutureBuilder<bool>(
+                  future: isUpdateRequired,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Scaffold(
+                        body: Center(child: CircularProgressIndicator()),
+                      );
+                    }
+
+                    if (snapshot.hasData && (snapshot.data ?? false)) {
+                      return const ForceUpdatePage();
+                    }
+
+                    return seenOnboarding ? const MainWrapperPage() : const OnboardingPage();
+                  },
+                ),
               ),
             ),
           ),
