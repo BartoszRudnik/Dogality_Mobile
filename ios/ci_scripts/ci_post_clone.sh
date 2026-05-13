@@ -14,6 +14,9 @@ cd $CI_PRIMARY_REPOSITORY_PATH
 
 flutter pub get
 
+dart pub global activate flutterfire_cli
+export PATH="$PATH:$HOME/.pub-cache/bin"
+
 cd ios
 pod install
 cd ..
