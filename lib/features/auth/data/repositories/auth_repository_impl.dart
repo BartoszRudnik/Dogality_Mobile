@@ -169,7 +169,10 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = _firebaseAuth.currentUser;
     if (user == null) return;
 
-    await _reauthenticateWithApple(user);
+    final isAppleUser = user.providerData.any((p) => p.providerId == 'apple.com');
+    if (isAppleUser) {
+      await _reauthenticateWithApple(user);
+    }
 
     final uid = user.uid;
 
@@ -251,7 +254,10 @@ class AuthRepositoryImpl implements AuthRepository {
     final nonce = _nonceService.sha256ofString(rawNonce);
 
     final appleCredential = await SignInWithApple.getAppleIDCredential(
-      scopes: [],
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
       nonce: nonce,
     );
 
