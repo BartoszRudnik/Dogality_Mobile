@@ -20,8 +20,10 @@ class BreedDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<BreedDetailsCubit>(
-      create: (context) =>
-          sl<BreedDetailsCubit>(param1: breed, param2: matchPercentage),
+      create: (context) => sl<BreedDetailsCubit>(
+        param1: breed,
+        param2: matchPercentage,
+      ),
       child: BreedDetailsScreen(
         heroTag: heroTag,
         breed: breed,

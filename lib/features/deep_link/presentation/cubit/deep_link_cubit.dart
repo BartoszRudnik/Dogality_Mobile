@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dogality/features/deep_link/domain/repository/deep_link_repository.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'deep_link_state.dart';
@@ -21,13 +22,23 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
   final DeepLinkRepository _deepLinkRepository;
   StreamSubscription<Uri>? _sub;
 
-  Future<void> _initDeepLinks() async {
-    final initialUri = await _deepLinkRepository.getInitialLink();
-    if (initialUri != null) {
-      await _handleUri(initialUri);
-    }
+  bool _isReady = false;
+  DeepLinkState? _pendingState;
 
-    _sub = _deepLinkRepository.linkStream.listen(_handleUri);
+  Future<void> _initDeepLinks() async {
+    await _deepLinkRepository
+        .getInitialLink()
+        .then((uri) async {
+          if (uri != null) await _handleUri(uri);
+        })
+        .catchError((Object e) {
+          _emitOrPend(DeepLinkError('Deep link init error: $e'));
+        });
+
+    _sub = _deepLinkRepository.linkStream.listen(
+      _handleUri,
+      onError: (Object e) => _emitOrPend(DeepLinkError('Deep link stream error: $e')),
+    );
   }
 
   Future<void> _handleUri(Uri uri) async {
@@ -38,15 +49,34 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
         final breed = await _breedRepository.getBreedById(breedId);
 
         if (breed != null) {
-          emit(DeepLinkBreedDetected(breed));
+          _emitOrPend(DeepLinkBreedDetected(breed));
         } else {
-          emit(DeepLinkError('Could not find breed: $breedId'));
+          _emitOrPend(DeepLinkError('Could not find breed: $breedId'));
         }
       } on Exception catch (e) {
-        emit(DeepLinkError('Error fetching breed: $e'));
+        _emitOrPend(DeepLinkError('Error fetching breed: $e'));
       }
     }
   }
+
+  void _emitOrPend(DeepLinkState state) {
+    if (_isReady) {
+      emit(state);
+    } else {
+      _pendingState = state;
+    }
+  }
+
+  void onAppReady() {
+    _isReady = true;
+
+    if (_pendingState != null) {
+      emit(_pendingState!);
+      _pendingState = null;
+    }
+  }
+
+  void reset() => emit(DeepLinkInitial());
 
   @override
   Future<void> close() {

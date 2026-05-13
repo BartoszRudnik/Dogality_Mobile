@@ -1,7 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
-import 'package:dogality/features/history/presentation/cubit/history_cubit.dart';
+import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
+import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/settings/presentation/pages/changelog_page.dart';
 import 'package:dogality/features/settings/presentation/widgets/profile_section.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_section_header.dart';
@@ -70,7 +71,7 @@ class SettingsScreen extends StatelessWidget {
           SettingsPageSettingsTile(
             icon: Icons.delete_outline,
             title: 'Clear Search History',
-            subtitle: 'Remove all saved dogs and results',
+            subtitle: 'Remove all saved breeds and quiz results',
             iconColor: AppColors.error,
             onTap: () => _showClearDataDialog(context),
           ),
@@ -152,7 +153,7 @@ class SettingsScreen extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         title: const Text('Clear all data?'),
         content: const Text(
-          'This will permanently delete all your saved dogs and quiz results. This action cannot be undone.',
+          'This will permanently delete all your saved breeds and quiz results. This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -161,10 +162,13 @@ class SettingsScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () async {
+              final historyCubit = context.read<BreedsHistoryCubit>();
+              final quizSessionHistoryCubit = context.read<QuizSessionHistoryCubit>();
               final navigator = Navigator.of(context);
               final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-              await context.read<HistoryCubit>().clearAll();
+              await historyCubit.clearAll();
+              await quizSessionHistoryCubit.clearAll();
 
               navigator.pop();
               scaffoldMessenger.showSnackBar(

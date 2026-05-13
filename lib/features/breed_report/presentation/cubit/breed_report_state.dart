@@ -16,6 +16,10 @@ class BreedReportError extends BreedReportState {
   final String message;
 }
 
+class BreedReportAccountRequired extends BreedReportState {
+  BreedReportAccountRequired();
+}
+
 class BreedReportPremiumRequired extends BreedReportState {
   BreedReportPremiumRequired();
 }

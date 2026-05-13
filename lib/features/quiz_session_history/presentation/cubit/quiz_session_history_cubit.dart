@@ -40,6 +40,14 @@ class QuizSessionHistoryCubit extends Cubit<QuizSessionHistoryState> {
     }
   }
 
+  Future<void> clearAll() async {
+    try {
+      await _repository.clearAll();
+    } on Exception catch (e) {
+      emit(QuizSessionHistoryError(message: 'Error clearing history: $e'));
+    }
+  }
+
   @override
   Future<void> close() {
     _subscription?.cancel().ignore();

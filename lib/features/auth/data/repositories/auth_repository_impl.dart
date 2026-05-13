@@ -37,7 +37,7 @@ class AuthRepositoryImpl implements AuthRepository {
         if (!snapshot.exists) {
           return UserModel(
             id: firebaseUser.uid,
-            isAnonymous: firebaseUser.isAnonymous,
+            isAnonymous: firebaseUser.uid.contains('RCAnonymousID'),
           );
         }
         return UserModel.fromFirestore(snapshot, firebaseUser);
@@ -46,97 +46,64 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> signInAnonymously() async {
-    try {
-      if (_firebaseAuth.currentUser != null) {
-        return;
-      }
+  Future<void> signInWithRevenueCat() async {
+    final rcUserId = await _purchaseService.getAppUserId();
+    final currentUser = _firebaseAuth.currentUser;
 
-      final rcUserId = await _purchaseService.getAppUserId();
+    if (currentUser != null && currentUser.uid == rcUserId) return;
 
-      final result = await _functions.httpsCallable('loginWithRevenueCat').call<Map<String, dynamic>>({
-        'rcUserId': rcUserId,
-      });
+    final result = await _functions.httpsCallable('loginWithRevenueCat').call<Map<String, dynamic>>({
+      'rcUserId': rcUserId,
+    });
 
-      final token = result.data['token'] as String;
-
-      await _firebaseAuth.signInWithCustomToken(token);
-    } catch (_) {
-      rethrow;
-    }
+    final token = result.data['token'] as String;
+    await _firebaseAuth.signInWithCustomToken(token);
   }
 
   @override
   Future<void> signInWithApple() async {
+    final rawNonce = _nonceService.generateNonce();
+    final nonce = _nonceService.sha256ofString(rawNonce);
+
+    final appleCredential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      nonce: nonce,
+    );
+
+    final oauthCredential = OAuthProvider('apple.com').credential(
+      idToken: appleCredential.identityToken,
+      accessToken: appleCredential.authorizationCode,
+      rawNonce: rawNonce,
+    );
+
+    final oldRcUserId = await _purchaseService.getAppUserId();
+
+    UserCredential userCredential;
     try {
-      final rawNonce = _nonceService.generateNonce();
-      final nonce = _nonceService.sha256ofString(rawNonce);
-
-      final appleCredential = await SignInWithApple.getAppleIDCredential(
-        scopes: [
-          AppleIDAuthorizationScopes.email,
-          AppleIDAuthorizationScopes.fullName,
-        ],
-        nonce: nonce,
-      );
-
-      final oauthCredential = OAuthProvider('apple.com').credential(
-        idToken: appleCredential.identityToken,
-        accessToken: appleCredential.authorizationCode,
-        rawNonce: rawNonce,
-      );
-
-      final currentUser = _firebaseAuth.currentUser;
-      UserCredential userCredential;
-
-      if (currentUser != null && currentUser.isAnonymous) {
-        userCredential = await currentUser.linkWithCredential(oauthCredential);
-      } else {
-        userCredential = await _firebaseAuth.signInWithCredential(oauthCredential);
-      }
-
-      final user = userCredential.user;
-      if (user == null) return;
-
-      final givenName = appleCredential.givenName;
-      final familyName = appleCredential.familyName;
-      final email = appleCredential.email ?? user.email;
-
-      final displayName = [givenName, familyName].where((s) => s != null && s.isNotEmpty).join(' ');
-
-      if (displayName.isNotEmpty) {
-        await user.updateDisplayName(displayName);
-      }
-
-      final docRef = _firestore.collection('users').doc(user.uid);
-      final doc = await docRef.get();
-
-      if (!doc.exists) {
-        await docRef.set({
-          'email': email,
-          'display_name': displayName.isNotEmpty ? displayName : null,
-          'created_at': FieldValue.serverTimestamp(),
-          'wallet': {
-            'report_credits': 0,
-            'has_unlimited_comparisons': false,
-          },
-        });
-      } else if (displayName.isNotEmpty || email != null) {
-        await docRef.set(
-          {
-            if (displayName.isNotEmpty) 'display_name': displayName,
-            'email': email,
-          },
-          SetOptions(merge: true),
+      userCredential = await _firebaseAuth.signInWithCredential(oauthCredential);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'credential-already-in-use' || e.code == 'email-already-in-use') {
+        userCredential = await _firebaseAuth.signInWithCredential(
+          e.credential ?? oauthCredential,
         );
+      } else {
+        rethrow;
       }
-
-      await _purchaseService.logIn(user.uid);
-
-      await _recoverCredits(user.uid);
-    } catch (e) {
-      rethrow;
     }
+
+    final user = userCredential.user;
+    if (user == null) return;
+
+    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+
+    await _purchaseService.logIn(user.uid);
+
+    await signInWithRevenueCat();
+
+    await _upsertAppleUserProfile(user, appleCredential);
   }
 
   @override
@@ -144,21 +111,19 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    try {
-      final credential = await _firebaseAuth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+    final oldRcUserId = await _purchaseService.getAppUserId();
 
-      final user = credential.user;
-      if (user == null) return;
+    final credential = await _firebaseAuth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
 
-      await _purchaseService.logIn(user.uid);
+    final user = credential.user;
+    if (user == null) return;
 
-      await _recoverCredits(user.uid);
-    } catch (e) {
-      rethrow;
-    }
+    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _purchaseService.logIn(user.uid);
+    await signInWithRevenueCat();
   }
 
   @override
@@ -166,40 +131,37 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    try {
-      final credential = await _firebaseAuth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+    final oldRcUserId = await _purchaseService.getAppUserId();
 
-      final user = credential.user;
-      if (user == null) return;
+    final credential = await _firebaseAuth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
 
-      try {
-        await _firestore.collection('users').doc(user.uid).set({
-          'email': email,
-          'created_at': FieldValue.serverTimestamp(),
-          'wallet': {
-            'report_credits': 0,
-            'has_unlimited_comparisons': false,
-          },
-        });
-      } catch (_) {
-        rethrow;
-      }
+    final user = credential.user;
+    if (user == null) return;
 
-      await _purchaseService.logIn(user.uid);
+    await _firestore.collection('users').doc(user.uid).set({
+      'email': email,
+      'created_at': FieldValue.serverTimestamp(),
+      'wallet': {
+        'report_credits': 0,
+        'has_unlimited_comparisons': false,
+      },
+    });
 
-      await _recoverCredits(user.uid);
-    } catch (e) {
-      rethrow;
-    }
+    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _purchaseService.logIn(user.uid);
+    await signInWithRevenueCat();
   }
 
   @override
   Future<void> signOut() async {
-    await _purchaseService.logOut();
     await _firebaseAuth.signOut();
+    await _purchaseService.logOut();
+    try {
+      await signInWithRevenueCat();
+    } on Exception catch (_) {}
   }
 
   @override
@@ -207,35 +169,153 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = _firebaseAuth.currentUser;
     if (user == null) return;
 
-    await _firestore.collection('users').doc(user.uid).delete();
+    final isAppleUser = user.providerData.any((p) => p.providerId == 'apple.com');
+    if (isAppleUser) {
+      await _reauthenticateWithApple(user);
+    }
+
+    final uid = user.uid;
+
+    await _deleteSubcollection(uid, 'unlocked_reports');
+    await _deleteSubcollection(uid, 'unlocked_comparisons');
+
+    await _firestore.collection('users').doc(uid).delete();
+
+    await _firestore.collection('purchases').doc(uid).delete();
 
     await _purchaseService.logOut();
-
     await user.delete();
+
+    await signInWithRevenueCat();
   }
 
-  Future<void> _recoverCredits(String uid) async {
+  Future<void> _migrateAndCleanup({
+    required String fromUid,
+    required String toUid,
+  }) async {
+    if (fromUid == toUid) return;
+
     try {
-      final customerInfo = await _purchaseService.getCustomerInfo();
-      final originalAppUserId = customerInfo.originalAppUserId;
+      final oldDocRef = _firestore.collection('users').doc(fromUid);
+      final newDocRef = _firestore.collection('users').doc(toUid);
+      final oldDoc = await oldDocRef.get();
 
-      final purchasesDoc = await _firestore.collection('purchases').doc(originalAppUserId).get();
+      if (!oldDoc.exists) return;
 
-      if (!purchasesDoc.exists) return;
+      final oldData = oldDoc.data();
+      final oldCredits = (oldData?['wallet'] as Map<String, dynamic>?)?['report_credits'] as int? ?? 0;
 
-      final data = purchasesDoc.data()!;
-      final totalBought = data['total_credits_purchased'] as int? ?? 0;
-      final totalUsed = data['total_credits_used'] as int? ?? 0;
-      final creditsToRecover = (totalBought - totalUsed).clamp(0, 9999);
+      final unlockedReports = await oldDocRef.collection('unlocked_reports').get();
+      final unlockedComparisons = await oldDocRef.collection('unlocked_comparisons').get();
 
-      if (creditsToRecover <= 0) return;
+      final batch = _firestore.batch();
 
-      await _firestore.collection('users').doc(uid).set(
+      if (oldCredits > 0) {
+        batch.set(
+          newDocRef,
+          {
+            'wallet': {'report_credits': FieldValue.increment(oldCredits)},
+          },
+          SetOptions(merge: true),
+        );
+      }
+
+      for (final doc in unlockedReports.docs) {
+        batch.set(
+          newDocRef.collection('unlocked_reports').doc(doc.id),
+          doc.data(),
+          SetOptions(merge: true),
+        );
+      }
+
+      for (final doc in unlockedComparisons.docs) {
+        batch.set(
+          newDocRef.collection('unlocked_comparisons').doc(doc.id),
+          doc.data(),
+          SetOptions(merge: true),
+        );
+      }
+
+      batch.delete(oldDocRef);
+
+      await batch.commit();
+
+      for (final doc in unlockedReports.docs) {
+        await oldDocRef.collection('unlocked_reports').doc(doc.id).delete();
+      }
+      for (final doc in unlockedComparisons.docs) {
+        await oldDocRef.collection('unlocked_comparisons').doc(doc.id).delete();
+      }
+    } on Exception catch (_) {}
+  }
+
+  Future<void> _reauthenticateWithApple(User user) async {
+    final rawNonce = _nonceService.generateNonce();
+    final nonce = _nonceService.sha256ofString(rawNonce);
+
+    final appleCredential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      nonce: nonce,
+    );
+
+    final oauthCredential = OAuthProvider('apple.com').credential(
+      idToken: appleCredential.identityToken,
+      rawNonce: rawNonce,
+      accessToken: appleCredential.authorizationCode,
+    );
+
+    await user.reauthenticateWithCredential(oauthCredential);
+  }
+
+  Future<void> _deleteSubcollection(String uid, String subcollection) async {
+    final snap = await _firestore.collection('users').doc(uid).collection(subcollection).get();
+
+    final batch = _firestore.batch();
+    for (final doc in snap.docs) {
+      batch.delete(doc.reference);
+    }
+    if (snap.docs.isNotEmpty) {
+      await batch.commit();
+    }
+  }
+
+  Future<void> _upsertAppleUserProfile(
+    User user,
+    AuthorizationCredentialAppleID appleCredential,
+  ) async {
+    final givenName = appleCredential.givenName;
+    final familyName = appleCredential.familyName;
+    final email = appleCredential.email ?? user.email;
+    final displayName = [givenName, familyName].where((s) => s != null && s.isNotEmpty).join(' ');
+
+    if (displayName.isNotEmpty) {
+      await user.updateDisplayName(displayName);
+    }
+
+    final docRef = _firestore.collection('users').doc(user.uid);
+    final doc = await docRef.get();
+
+    if (!doc.exists) {
+      await docRef.set({
+        'email': email,
+        'display_name': displayName.isNotEmpty ? displayName : null,
+        'created_at': FieldValue.serverTimestamp(),
+        'wallet': {
+          'report_credits': 0,
+          'has_unlimited_comparisons': false,
+        },
+      });
+    } else {
+      await docRef.set(
         {
-          'wallet': {'report_credits': creditsToRecover},
+          if (displayName.isNotEmpty) 'display_name': displayName,
+          'email': ?email,
         },
         SetOptions(merge: true),
       );
-    } on Exception catch (_) {}
+    }
   }
 }

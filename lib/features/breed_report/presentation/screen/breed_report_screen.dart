@@ -26,6 +26,7 @@ class BreedReportScreen extends StatelessWidget {
           SliverAppBar(
             expandedHeight: 250,
             pinned: true,
+            iconTheme: const IconThemeData(color: Colors.white),
             backgroundColor: AppColors.secondary,
             flexibleSpace: FlexibleSpaceBar(
               title: Text(

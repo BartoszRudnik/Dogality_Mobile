@@ -7,8 +7,8 @@ class ForceUpdatePage extends StatelessWidget {
   const ForceUpdatePage({super.key});
 
   Future<void> _launchStore() async {
-    const androidPackageName = 'com.dogality.app';
-    const iOSAppId = '1234567890';
+    const androidPackageName = 'com.rudnik.dogality';
+    const iOSAppId = '6767219611';
 
     Uri url;
 

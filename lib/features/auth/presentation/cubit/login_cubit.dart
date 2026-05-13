@@ -16,7 +16,7 @@ class LoginCubit extends Cubit<LoginState> {
 
     emit(state.copyWith(status: LoginStatus.submitting));
     try {
-      await _authRepository.signInAnonymously();
+      await _authRepository.signInWithRevenueCat();
       emit(state.copyWith(status: LoginStatus.success));
     } on Exception catch (e) {
       emit(

@@ -30,7 +30,6 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
           OrderingTerm.asc(_db.quizMatches.rank),
         ]);
 
-    // 3. Mapuj w locie (Stream transformation)
     yield* query.watch().map((rows) {
       final groupedData = rows.groupListsBy((row) {
         return row.readTable(_db.quizSessions);
@@ -146,5 +145,10 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
   @override
   Future<void> deleteSession(String sessionId) async {
     await (_db.delete(_db.quizSessions)..where((tbl) => tbl.id.equals(sessionId))).go();
+  }
+
+  @override
+  Future<void> clearAll() async {
+    await _db.delete(_db.quizSessions).go();
   }
 }

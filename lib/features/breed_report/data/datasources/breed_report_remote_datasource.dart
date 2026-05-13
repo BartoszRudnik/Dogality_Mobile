@@ -15,7 +15,9 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
   }) async {
     try {
       final result = await _functions
-          .httpsCallable('generateBreedReport')
+          .httpsCallable(
+            'generateBreedReport',
+          )
           .call<Map<String, dynamic>>({
             'breedName': breedName,
             'breedId': breedId,
@@ -48,10 +50,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
         return null;
       }
 
-      final globalSnap = await _firestore
-          .collection('breed_reports')
-          .doc(breedId)
-          .get();
+      final globalSnap = await _firestore.collection('breed_reports').doc(breedId).get();
 
       if (globalSnap.exists) {
         return globalSnap.data();

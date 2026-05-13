@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/features/breed_report/presentation/widget/pdf_export_button.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -23,10 +24,17 @@ class ComparisonReportScreen extends StatelessWidget {
           SliverAppBar(
             expandedHeight: 250,
             pinned: true,
+            iconTheme: const IconThemeData(color: Colors.white),
             backgroundColor: AppColors.secondary,
             flexibleSpace: FlexibleSpaceBar(
-              title: Text(
+              titlePadding: const EdgeInsets.symmetric(
+                vertical: 8,
+                horizontal: 32,
+              ),
+              centerTitle: true,
+              title: AutoSizeText(
                 title,
+                textAlign: TextAlign.center,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
