@@ -53,41 +53,44 @@ function getGeminiModel(apiKey: string) {
   });
 }
 
-export const loginWithRevenueCat = onCall(async (request) => {
-  const rcUserId = request.data.rcUserId;
+export const loginWithRevenueCat = onCall(
+  { enforceAppCheck: true },
+  async (request) => {
+    const rcUserId = request.data.rcUserId;
 
-  if (
-    !rcUserId ||
-    typeof rcUserId !== "string" ||
-    rcUserId.length < 10 ||
-    rcUserId.length > 128
-  ) {
-    throw new HttpsError(
-      "invalid-argument",
-      "The function must be called with a valid 'rcUserId'."
-    );
+    if (
+      !rcUserId ||
+      typeof rcUserId !== "string" ||
+      rcUserId.length < 10 ||
+      rcUserId.length > 128
+    ) {
+      throw new HttpsError(
+        "invalid-argument",
+        "The function must be called with a valid 'rcUserId'."
+      );
+    }
+
+    const userRef = db.collection("users").doc(rcUserId);
+    const doc = await userRef.get();
+
+    if (!doc.exists) {
+      await userRef.set({
+        created_at: admin.firestore.FieldValue.serverTimestamp(),
+        is_anonymous: rcUserId.includes("RCAnonymousID"),
+        wallet: {
+          report_credits: 0,
+          has_unlimited_comparisons: false,
+        },
+      });
+    }
+
+    const customToken = await admin.auth().createCustomToken(rcUserId);
+    return { token: customToken };
   }
-
-  const userRef = db.collection("users").doc(rcUserId);
-  const doc = await userRef.get();
-
-  if (!doc.exists) {
-    await userRef.set({
-      created_at: admin.firestore.FieldValue.serverTimestamp(),
-      is_anonymous: rcUserId.includes("RCAnonymousID"),
-      wallet: {
-        report_credits: 0,
-        has_unlimited_comparisons: false,
-      },
-    });
-  }
-
-  const customToken = await admin.auth().createCustomToken(rcUserId);
-  return { token: customToken };
-});
+);
 
 export const generateBreedReport = onCall(
-  { secrets: [geminiApiKey], timeoutSeconds: 60 },
+  { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
   async (request) => {
     const { data, auth } = request;
 
@@ -178,7 +181,7 @@ export const generateBreedReport = onCall(
 );
 
 export const compareBreeds = onCall(
-  { secrets: [geminiApiKey], timeoutSeconds: 60 },
+  { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
   async (request) => {
     const { data, auth } = request;
 
