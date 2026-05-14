@@ -63,6 +63,58 @@ class BreedReportCubit extends Cubit<BreedReportState> {
     }
   }
 
+  Future<void> generateBreedReportWithRetry({
+    required String breedName,
+    required String breedId,
+  }) async {
+    emit(BreedReportLoading());
+
+    const maxAttempts = 5;
+    const retryDelays = [2, 4, 8, 15];
+
+    for (var attempt = 0; attempt < maxAttempts; attempt++) {
+      if (attempt > 0) {
+        await Future<void>.delayed(Duration(seconds: retryDelays[attempt - 1]));
+      }
+
+      final result = await _breedReportRepository.generateBreedReport(
+        breedName,
+        breedId,
+      );
+
+      switch (result) {
+        case Success(value: final report):
+          await _analyticsService.logReportGenerated(
+            breedId: breedId,
+            breedName: breedName,
+          );
+
+          emit(
+            BreedReportLoaded(
+              report,
+            ),
+          );
+
+          await _reviewService.logPositiveAction();
+
+          return;
+        case Failure(error: final failure):
+          if (failure is QuotaFailure) {
+            continue;
+          }
+
+          if (failure is AuthFailure) {
+            emit(BreedReportAccountRequired());
+            emit(BreedReportError(failure.message));
+            return;
+          }
+
+          emit(BreedReportError(failure.message));
+          return;
+      }
+    }
+  }
+
   Future<void> checkBreedReportAvailability(String breedId) async {
     emit(BreedReportLoading());
 

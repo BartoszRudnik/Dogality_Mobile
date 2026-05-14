@@ -42,6 +42,8 @@ class GenerateReportCard extends StatelessWidget {
 
             await breedReportCubit.checkBreedReportAvailability(breed.id);
           } else if (state is BreedReportPremiumRequired) {
+            final breedReportCubit = context.read<BreedReportCubit>();
+
             await HapticFeedback.mediumImpact();
 
             if (!context.mounted) return;
@@ -54,8 +56,8 @@ class GenerateReportCard extends StatelessWidget {
               ),
             );
 
-            if ((success ?? false) && context.mounted) {
-              await context.read<BreedReportCubit>().generateBreedReport(
+            if (success ?? false) {
+              await breedReportCubit.generateBreedReportWithRetry(
                 breedId: breed.id,
                 breedName: breed.name,
               );
