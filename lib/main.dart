@@ -5,6 +5,7 @@ import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/dogality_app.dart';
 import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dogality/firebase_options.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -20,6 +21,12 @@ void main() async {
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  await FirebaseAppCheck.instance.activate(
+    providerApple: kDebugMode
+        ? const AppleDebugProvider(debugToken: '***REMOVED***')
+        : const AppleAppAttestProvider(),
   );
 
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
