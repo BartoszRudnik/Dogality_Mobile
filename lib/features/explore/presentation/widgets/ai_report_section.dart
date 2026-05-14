@@ -23,6 +23,8 @@ class AIReportSection extends StatelessWidget {
     return BlocConsumer<ComparisonCubit, ComparisonState>(
       listener: (context, state) async {
         if (state is ComparisonPremiumRequired) {
+          final comparisonCubit = context.read<ComparisonCubit>();
+
           await HapticFeedback.mediumImpact();
           if (!context.mounted) return;
 
@@ -34,10 +36,9 @@ class AIReportSection extends StatelessWidget {
             ),
           );
 
-          if ((success ?? false) && context.mounted) {
-            context
-                .read<ComparisonCubit>()
-                .generateComparison(
+          if (success ?? false) {
+            comparisonCubit
+                .generateComparisonWithRetry(
                   breedA.name,
                   breedB.name,
                 )
