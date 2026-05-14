@@ -39,8 +39,6 @@ class ShareService {
           text: 'I found my perfect dog match on Dogality! Discover yours: $deepLink 🐶 #SoulMutt #Dogality',
         ),
       );
-    } on Exception catch (e) {
-      debugPrint('Error sharing: $e');
-    }
+    } on Exception catch (_) {}
   }
 }

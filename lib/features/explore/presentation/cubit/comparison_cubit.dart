@@ -60,6 +60,66 @@ class ComparisonCubit extends Cubit<ComparisonState> {
     }
   }
 
+  Future<void> generateComparisonWithRetry(
+    String breed1,
+    String breed2,
+  ) async {
+    emit(ComparisonLoading());
+
+    const maxAttempts = 5;
+    const retryDelays = [2, 4, 8, 15];
+
+    for (var attempt = 0; attempt < maxAttempts; attempt++) {
+      if (attempt > 0) {
+        await Future<void>.delayed(Duration(seconds: retryDelays[attempt - 1]));
+      }
+
+      final result = await _repository.getComparison(
+        breed1,
+        breed2,
+      );
+
+      switch (result) {
+        case Success(value: final report):
+          await _analyticsService.logComparisonReportGenerated(
+            breedA: breed1,
+            breedB: breed2,
+          );
+
+          emit(
+            ComparisonSuccess(
+              report: report,
+            ),
+          );
+
+          await _reviewService.logPositiveAction();
+
+          return;
+        case Failure(error: final failure):
+          if (failure is QuotaFailure) {
+            continue;
+          } else if (failure is AuthFailure) {
+            emit(const ComparisonAccountRequired());
+            emit(
+              ComparisonFailure(
+                message: failure.message,
+              ),
+            );
+
+            return;
+          } else {
+            emit(
+              ComparisonFailure(
+                message: failure.message,
+              ),
+            );
+
+            return;
+          }
+      }
+    }
+  }
+
   Future<void> checkAvailability(String breed1, String breed2) async {
     try {
       final report = await _repository.getUnlockedReport(breed1, breed2);
