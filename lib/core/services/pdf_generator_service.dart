@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -9,30 +10,65 @@ class PDFGeneratorService {
   static const String _appName = 'Dogality';
   static const String _appTagline = 'Find Your Perfect Match';
 
+  Future<({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji})> _loadFonts() async {
+    final results = await Future.wait([
+      rootBundle.load('assets/fonts/Roboto-Regular.ttf'),
+      rootBundle.load('assets/fonts/Roboto-Bold.ttf'),
+      rootBundle.load('assets/fonts/Roboto-Italic.ttf'),
+      rootBundle.load('assets/fonts/NotoEmoji-Regular.ttf'),
+    ]);
+
+    return (
+      regular: pw.Font.ttf(results[0]),
+      bold: pw.Font.ttf(results[1]),
+      italic: pw.Font.ttf(results[2]),
+      emoji: pw.Font.ttf(results[3]),
+    );
+  }
+
+  pw.Document _buildDocument({
+    required pw.Font regular,
+    required pw.Font bold,
+    required pw.Font italic,
+    required pw.Font emoji,
+  }) {
+    return pw.Document(
+      theme: pw.ThemeData.withFont(
+        base: regular,
+        bold: bold,
+        italic: italic,
+        boldItalic: italic,
+        fontFallback: [emoji],
+      ),
+    );
+  }
+
   Future<File> generateAndDownloadPDF({
     required String markdownContent,
     required String title,
     String? subtitle,
   }) async {
     try {
-      final pdf = pw.Document();
-
-      final paragraphs = _parseMarkdown(markdownContent);
-
-      pdf.addPage(
-        pw.MultiPage(
-          pageFormat: PdfPageFormat.a4,
-          margin: const pw.EdgeInsets.all(40),
-          header: (context) => _buildHeader(title, subtitle),
-          footer: _buildFooter,
-          build: (context) => paragraphs,
-        ),
-      );
+      final fonts = await _loadFonts();
+      final pdf =
+          _buildDocument(
+            regular: fonts.regular,
+            bold: fonts.bold,
+            italic: fonts.italic,
+            emoji: fonts.emoji,
+          )..addPage(
+            pw.MultiPage(
+              pageFormat: PdfPageFormat.a4,
+              margin: const pw.EdgeInsets.all(40),
+              header: (context) => _buildHeader(title, subtitle, fonts: fonts),
+              footer: (context) => _buildFooter(context, fonts: fonts),
+              build: (context) => _parseMarkdown(markdownContent, fonts: fonts),
+            ),
+          );
 
       final dir = await getApplicationDocumentsDirectory();
       final fileName = _sanitizeFileName('${title}_Report.pdf');
       final file = File('${dir.path}/$fileName');
-
       await file.writeAsBytes(await pdf.save());
       return file;
     } catch (e) {
@@ -46,23 +82,26 @@ class PDFGeneratorService {
     String? subtitle,
   }) async {
     try {
-      final pdf = pw.Document();
-      final paragraphs = _parseMarkdown(markdownContent);
-
-      pdf.addPage(
-        pw.MultiPage(
-          pageFormat: PdfPageFormat.a4,
-          margin: const pw.EdgeInsets.all(40),
-          header: (context) => _buildHeader(title, subtitle),
-          footer: _buildFooter,
-          build: (context) => paragraphs,
-        ),
-      );
+      final fonts = await _loadFonts();
+      final pdf =
+          _buildDocument(
+            regular: fonts.regular,
+            bold: fonts.bold,
+            italic: fonts.italic,
+            emoji: fonts.emoji,
+          )..addPage(
+            pw.MultiPage(
+              pageFormat: PdfPageFormat.a4,
+              margin: const pw.EdgeInsets.all(40),
+              header: (context) => _buildHeader(title, subtitle, fonts: fonts),
+              footer: (context) => _buildFooter(context, fonts: fonts),
+              build: (context) => _parseMarkdown(markdownContent, fonts: fonts),
+            ),
+          );
 
       final dir = await getTemporaryDirectory();
       final fileName = _sanitizeFileName('${title}_Report.pdf');
       final file = File('${dir.path}/$fileName');
-
       await file.writeAsBytes(await pdf.save());
       return file;
     } catch (e) {
@@ -82,11 +121,9 @@ class PDFGeneratorService {
         subtitle: subtitle,
       );
 
-      final xFiles = [XFile(file.path, mimeType: 'application/pdf')];
-
       await SharePlus.instance.share(
         ShareParams(
-          files: xFiles,
+          files: [XFile(file.path, mimeType: 'application/pdf')],
           subject: '$title - Dogality Report',
           text: 'Check out this $title report from Dogality!',
         ),
@@ -96,7 +133,10 @@ class PDFGeneratorService {
     }
   }
 
-  List<pw.Widget> _parseMarkdown(String content) {
+  List<pw.Widget> _parseMarkdown(
+    String content, {
+    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji}) fonts,
+  }) {
     final lines = content.split('\n');
     final widgets = <pw.Widget>[];
     var i = 0;
@@ -106,13 +146,13 @@ class PDFGeneratorService {
 
       if (line.startsWith('# ')) {
         widgets
-          ..add(
-            pw.SizedBox(height: 20),
-          )
+          ..add(pw.SizedBox(height: 20))
           ..add(
             pw.Text(
               line.replaceFirst('# ', ''),
               style: pw.TextStyle(
+                font: fonts.bold,
+                fontFallback: [fonts.emoji],
                 fontSize: 28,
                 fontWeight: pw.FontWeight.bold,
                 color: const PdfColor.fromInt(0xFF2180A8),
@@ -120,21 +160,19 @@ class PDFGeneratorService {
             ),
           )
           ..add(pw.SizedBox(height: 12));
-
         i++;
-
         continue;
       }
 
       if (line.startsWith('## ')) {
         widgets
-          ..add(
-            pw.SizedBox(height: 16),
-          )
+          ..add(pw.SizedBox(height: 16))
           ..add(
             pw.Text(
               line.replaceFirst('## ', ''),
               style: pw.TextStyle(
+                font: fonts.bold,
+                fontFallback: [fonts.emoji],
                 fontSize: 20,
                 fontWeight: pw.FontWeight.bold,
                 color: const PdfColor.fromInt(0xFF2180A8),
@@ -142,21 +180,19 @@ class PDFGeneratorService {
             ),
           )
           ..add(pw.SizedBox(height: 10));
-
         i++;
-
         continue;
       }
 
       if (line.startsWith('### ')) {
         widgets
-          ..add(
-            pw.SizedBox(height: 12),
-          )
+          ..add(pw.SizedBox(height: 12))
           ..add(
             pw.Text(
               line.replaceFirst('### ', ''),
               style: pw.TextStyle(
+                font: fonts.bold,
+                fontFallback: [fonts.emoji],
                 fontSize: 16,
                 fontWeight: pw.FontWeight.bold,
                 color: const PdfColor.fromInt(0xFF2180A8),
@@ -164,9 +200,7 @@ class PDFGeneratorService {
             ),
           )
           ..add(pw.SizedBox(height: 8));
-
         i++;
-
         continue;
       }
 
@@ -179,22 +213,28 @@ class PDFGeneratorService {
               children: [
                 pw.Text(
                   '• ',
-                  style: const pw.TextStyle(fontSize: 12),
+                  style: pw.TextStyle(
+                    font: fonts.regular,
+                    fontFallback: [fonts.emoji],
+                    fontSize: 12,
+                  ),
                 ),
                 pw.SizedBox(width: 8),
                 pw.Expanded(
                   child: pw.Text(
                     line.replaceFirst('- ', ''),
-                    style: const pw.TextStyle(fontSize: 11),
+                    style: pw.TextStyle(
+                      font: fonts.regular,
+                      fontFallback: [fonts.emoji],
+                      fontSize: 11,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
         );
-
         i++;
-
         continue;
       }
 
@@ -209,13 +249,21 @@ class PDFGeneratorService {
                 children: [
                   pw.Text(
                     '${match.group(1)}. ',
-                    style: const pw.TextStyle(fontSize: 11),
+                    style: pw.TextStyle(
+                      font: fonts.regular,
+                      fontFallback: [fonts.emoji],
+                      fontSize: 11,
+                    ),
                   ),
                   pw.SizedBox(width: 8),
                   pw.Expanded(
                     child: pw.Text(
                       match.group(2) ?? '',
-                      style: const pw.TextStyle(fontSize: 11),
+                      style: pw.TextStyle(
+                        font: fonts.regular,
+                        fontFallback: [fonts.emoji],
+                        fontSize: 11,
+                      ),
                     ),
                   ),
                 ],
@@ -223,9 +271,7 @@ class PDFGeneratorService {
             ),
           );
         }
-
         i++;
-
         continue;
       }
 
@@ -236,29 +282,31 @@ class PDFGeneratorService {
             child: pw.Text(
               line,
               textAlign: pw.TextAlign.justify,
-              style: const pw.TextStyle(fontSize: 11, height: 1.5),
+              style: pw.TextStyle(
+                font: fonts.regular,
+                fontFallback: [fonts.emoji],
+                fontSize: 11,
+                lineSpacing: 1.5,
+              ),
             ),
           ),
         );
-
-        i++;
-
-        continue;
-      }
-
-      if (line.isEmpty) {
-        widgets.add(pw.SizedBox(height: 6));
         i++;
         continue;
       }
 
+      widgets.add(pw.SizedBox(height: 6));
       i++;
     }
 
     return widgets;
   }
 
-  pw.Widget _buildHeader(String title, String? subtitle) {
+  pw.Widget _buildHeader(
+    String title,
+    String? subtitle, {
+    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji}) fonts,
+  }) {
     return pw.Container(
       padding: const pw.EdgeInsets.only(bottom: 20),
       decoration: const pw.BoxDecoration(
@@ -275,6 +323,8 @@ class PDFGeneratorService {
           pw.Text(
             _appName,
             style: pw.TextStyle(
+              font: fonts.bold,
+              fontFallback: [fonts.emoji],
               fontSize: 24,
               fontWeight: pw.FontWeight.bold,
               color: const PdfColor.fromInt(0xFF2180A8),
@@ -283,15 +333,19 @@ class PDFGeneratorService {
           pw.Text(
             _appTagline,
             style: pw.TextStyle(
+              font: fonts.italic,
+              fontFallback: [fonts.emoji],
               fontSize: 10,
-              color: const PdfColor.fromInt(0xFF626C7C),
               fontStyle: pw.FontStyle.italic,
+              color: const PdfColor.fromInt(0xFF626C7C),
             ),
           ),
           pw.SizedBox(height: 12),
           pw.Text(
             title,
             style: pw.TextStyle(
+              font: fonts.bold,
+              fontFallback: [fonts.emoji],
               fontSize: 18,
               fontWeight: pw.FontWeight.bold,
               color: const PdfColor.fromInt(0xFF1F2121),
@@ -300,7 +354,9 @@ class PDFGeneratorService {
           if (subtitle != null)
             pw.Text(
               subtitle,
-              style: const pw.TextStyle(
+              style: pw.TextStyle(
+                font: fonts.regular,
+                fontFallback: [fonts.emoji],
                 fontSize: 10,
                 color: PdfColors.grey700,
               ),
@@ -310,7 +366,10 @@ class PDFGeneratorService {
     );
   }
 
-  pw.Widget _buildFooter(pw.Context context) {
+  pw.Widget _buildFooter(
+    pw.Context context, {
+    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji}) fonts,
+  }) {
     return pw.Container(
       alignment: pw.Alignment.centerRight,
       margin: const pw.EdgeInsets.only(top: 20),
@@ -324,7 +383,9 @@ class PDFGeneratorService {
       ),
       child: pw.Text(
         'Page ${context.pageNumber} of ${context.pagesCount}',
-        style: const pw.TextStyle(
+        style: pw.TextStyle(
+          font: fonts.regular,
+          fontFallback: [fonts.emoji],
           fontSize: 9,
           color: PdfColors.grey700,
         ),
@@ -333,8 +394,6 @@ class PDFGeneratorService {
   }
 
   String _sanitizeFileName(String fileName) {
-    return fileName
-        .replaceAll(RegExp(r'[<>:"/\\|?*]'), '_')
-        .replaceAll(' ', '_');
+    return fileName.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_').replaceAll(' ', '_');
   }
 }
