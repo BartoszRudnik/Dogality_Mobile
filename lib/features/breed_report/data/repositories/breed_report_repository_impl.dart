@@ -33,6 +33,7 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
       );
 
       final report = BreedReport.fromJson(newData);
+
       return Success(report);
     } on FirebaseFunctionsException catch (e) {
       if (e.code == 'resource-exhausted') {
@@ -44,9 +45,13 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
           AuthFailure(),
         );
       }
-      return Failure(ServerFailure(e.message ?? 'Server Error'));
+      return Failure(
+        ServerFailure(e.message ?? 'Server Error'),
+      );
     } on Exception catch (e) {
-      return Failure(ServerFailure(e.toString()));
+      return Failure(
+        ServerFailure(e.toString()),
+      );
     }
   }
 }
