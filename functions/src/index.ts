@@ -48,8 +48,8 @@ async function consumeCreditInTransaction(
 function getGeminiModel(apiKey: string) {
   const genAI = new GoogleGenerativeAI(apiKey);
   return genAI.getGenerativeModel({
-    model: "gemini-2.5-flash",
-    generationConfig: { temperature: 0.7, maxOutputTokens: 2048 },
+    model: "gemini-3.1-flash-lite",
+    generationConfig: { temperature: 0.7, maxOutputTokens: 4096 },
   });
 }
 
@@ -124,19 +124,23 @@ export const generateBreedReport = onCall(
       const model = getGeminiModel(geminiApiKey.value());
 
       const prompt = `
-        You are an expert cynologist working for the 'Dogality' app.
-        Generate a detailed profile for the dog breed: ${breedName}.
-        Structure your response in strict Markdown format.
-        Use emojis liberally to make it engaging.
-        Include these exact sections:
-        1. 🏆 **At a Glance** (2-sentence summary)
-        2. 🧠 **Temperament & Training**
-        3. 🏠 **Living with a ${breedName}**
-        4. 🩺 **Health & Grooming**
-        5. 💰 **Cost Estimates**
-        6. 💡 **Fun Fact**
-        7. 🏷️ **Name Ideas** (5 creative names)
-        Start directly with Markdown.
+        You are an expert cynologist for the 'Dogality' app. Respond in English only.
+        Generate a detailed breed profile for: ${breedName}.
+        
+        Format the entire response in Markdown. Use emojis to make it engaging.
+        Keep each section to 3–5 sentences maximum.
+        Use exactly these sections in this order:
+
+        ## 🏆 At a Glance
+        ## 🧠 Temperament & Training
+        ## 🏠 Living with a ${breedName}
+        ## 🩺 Health & Grooming
+        ## 💰 Cost Estimates
+        ## 💡 Fun Fact
+        ## 🏷️ Name Ideas
+        (Provide exactly 5 creative name suggestions as a bullet list)
+
+        Start directly with the first Markdown heading.
       `;
 
       const result = await model.generateContent(prompt).catch((error) => {
@@ -216,12 +220,22 @@ export const compareBreeds = onCall(
       const model = getGeminiModel(geminiApiKey.value());
 
       const prompt = `
-        You are an expert cynologist working for the 'Dogality' app.
-        Compare the following two dog breeds: ${sortedBreeds[0]} and ${sortedBreeds[1]}.
-        Structure your response in strict Markdown format. Use emojis liberally.
-        Include sections: 🏆 At a Glance, 🏠 Living Conditions, ⚡ Energy & Activity,
-        🧠 Trainability, 🛁 Grooming & Health, 💡 Final Verdict.
-        Start directly with Markdown.
+        You are an expert cynologist for the 'Dogality' app. Respond in English only.
+        Compare these two dog breeds: ${sortedBreeds[0]} vs ${sortedBreeds[1]}.
+
+        Format the entire response in Markdown. Use emojis to make it engaging.
+        Keep each section to 3–5 sentences maximum.
+        Use exactly these sections in this order:
+
+        ## 🏆 Quick Comparison
+        (A Markdown table with rows: Size, Energy Level, Grooming Needs, Trainability, Good with Kids, Best for)
+        ## 🏠 Living Conditions
+        ## ⚡ Energy & Activity
+        ## 🧠 Trainability
+        ## 🛁 Grooming & Health
+        ## 💡 Final Verdict
+        (Clearly recommend which breed suits which type of owner)
+        Start directly with the first Markdown heading.
       `;
 
       const result = await model.generateContent(prompt).catch((error) => {
