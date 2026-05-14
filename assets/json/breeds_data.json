@@ -1913,5 +1913,105 @@
     ],
     "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/cotondetulear/IMG_20160830_202631573.jpg"
+  },
+  {
+    "id": "maltese",
+    "name": "Maltese",
+    "api_breed_key": "maltese",
+    "specs": {
+      "protectiveness": 1,
+      "energy_level": 2,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 5,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 2
+    },
+    "description": "Gentle, lively, and affectionate. A classic small companion dog.",
+    "tags": [
+      "toy",
+      "hypoallergenic",
+      "companion"
+    ],
+    "hypoallergenic": true,
+    "image_url_endpoint": "https://images.dog.ceo/breeds/maltese/n02085936_5404.jpg"
+  },
+  {
+    "id": "kerryblue",
+    "name": "Kerry Blue Terrier",
+    "api_breed_key": "terrier-kerryblue",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Smart, spirited, and devoted. A versatile terrier with style.",
+    "tags": [
+      "terrier",
+      "hypoallergenic",
+      "smart"
+    ],
+    "hypoallergenic": true,
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-kerryblue/n02093859_262.jpg"
+  },
+  {
+    "id": "irishwaterspaniel",
+    "name": "Irish Water Spaniel",
+    "api_breed_key": "spaniel-irish",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Curly-coated, clever, and energetic. A bold water-loving retriever.",
+    "tags": [
+      "sporting",
+      "hypoallergenic",
+      "waterlover"
+    ],
+    "hypoallergenic": true,
+    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-irish/n02102973_2449.jpg"
+  },
+  {
+    "id": "softcoatedwheaten",
+    "name": "Soft Coated Wheaten Terrier",
+    "api_breed_key": "terrier-wheaten",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Friendly, joyful, and adaptable. A happy terrier with a soft coat.",
+    "tags": [
+      "terrier",
+      "hypoallergenic",
+      "family"
+    ],
+    "hypoallergenic": true,
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-wheaten/n02098105_1024.jpg"
   }
 ]

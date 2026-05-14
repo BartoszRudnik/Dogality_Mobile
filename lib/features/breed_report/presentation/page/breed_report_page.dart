@@ -24,22 +24,25 @@ class BreedReportPage extends HookWidget {
       create: (context) => sl<BreedReportCubit>(),
       child: HookBuilder(
         builder: (context) {
-          useEffect(() {
-            final cubit = context.read<BreedReportCubit>();
+          useEffect(
+            () {
+              final cubit = context.read<BreedReportCubit>();
 
-            if (initialReport != null) {
-              cubit.setLoadedBreedReport(initialReport!);
-            } else {
-              cubit
-                  .generateBreedReport(
-                    breedName: breed.name,
-                    breedId: breed.id,
-                  )
-                  .ignore();
-            }
+              if (initialReport != null) {
+                cubit.setLoadedBreedReport(initialReport!);
+              } else {
+                cubit
+                    .generateBreedReport(
+                      breedName: breed.name,
+                      breedId: breed.id,
+                    )
+                    .ignore();
+              }
 
-            return null;
-          }, []);
+              return null;
+            },
+            [],
+          );
 
           return Scaffold(
             body: BlocBuilder<BreedReportCubit, BreedReportState>(

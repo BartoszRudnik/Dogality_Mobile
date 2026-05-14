@@ -81,11 +81,14 @@ class PaywallPage extends HookWidget {
       }
     }
 
-    useEffect(() {
-      fetchOfferings().ignore();
-      sl<AnalyticsService>().logViewPaywall(source: 'breed_details').ignore();
-      return null;
-    }, []);
+    useEffect(
+      () {
+        fetchOfferings().ignore();
+        sl<AnalyticsService>().logViewPaywall(source: 'breed_details').ignore();
+        return null;
+      },
+      [],
+    );
 
     final packagesReady = starterPackage.value != null || decisionPackage.value != null;
 
@@ -250,6 +253,7 @@ class PaywallPage extends HookWidget {
 
   Future<void> _launchUrl(String url, BuildContext context) async {
     final uri = Uri.parse(url);
+
     try {
       if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
         throw Exception('Could not launch $url');
