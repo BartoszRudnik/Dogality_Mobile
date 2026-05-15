@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dogality Support</title>
+    <meta name="description" content="Support page for Dogality, the dog breed finder app." />
+    <style>
+        :root {
+            --bg: #f7f6f2;
+            --surface: #fff;
+            --text: #1f1f1f;
+            --muted: #666;
+            --line: #e7e2da;
+            --primary: #111;
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .wrap {
+            width: min(860px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 64px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        a {
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .hero,
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 1.15rem;
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        ul {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        li+li {
+            margin-top: 8px;
+        }
+
+        .faq {
+            display: grid;
+            gap: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a href="/index.html">← Back to Dogality</a>
+            <a class="btn" href="https://apps.apple.com/app/id6767219611" target="_blank" rel="noopener noreferrer">
+                Download the app
+            </a>
+        </div>
+
+        <section class="hero">
+            <h1>Dogality Support</h1>
+            <p>
+                Need help with Dogality, report credits, AI reports, or your account?
+                Contact support at
+                <a href="mailto:dogality.app@gmail.com">dogality.app@gmail.com</a>.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Contact</h2>
+            <p>Email: <a href="mailto:dogality.app@gmail.com">dogality.app@gmail.com</a></p>
+        </section>
+
+        <section class="section faq">
+            <div>
+                <h2>How do report credits work?</h2>
+                <p>
+                    One report credit unlocks one premium AI report. You can use a credit
+                    for either an AI Breed Report or an AI Compare Report.
+                </p>
+            </div>
+
+            <div>
+                <h2>Do I need an account?</h2>
+                <p>
+                    You can explore core app features without an account, but account
+                    creation may be required to save paid value permanently and complete
+                    purchase flows safely.
+                </p>
+            </div>
+
+            <div>
+                <h2>I found a bug or incorrect breed info</h2>
+                <p>
+                    Please send the issue, your device model, iOS version, and screenshots
+                    to <a href="mailto:dogality.app@gmail.com">dogality.app@gmail.com</a>.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Links</h2>
+            <ul>
+                <li>
+                    <a href="https://apps.apple.com/app/id6767219611" target="_blank" rel="noopener noreferrer">
+                        App Store listing
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </div>
+</body>
+
+</html>
