@@ -27,14 +27,11 @@ class DogImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final placeholderBgColor = isDark
-        ? AppColors.surfaceDark
-        : AppColors.backgroundLight;
-    final iconColor = isDark
-        ? AppColors.textDarkSecondary
-        : AppColors.textLightSecondary;
+    final placeholderBgColor = isDark ? AppColors.surfaceDark : AppColors.backgroundLight;
+    final iconColor = isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary;
 
     Widget imageWidget = CachedNetworkImage(
+      filterQuality: FilterQuality.high,
       cacheKey: imageUrl,
       imageUrl: imageUrl,
       width: width,

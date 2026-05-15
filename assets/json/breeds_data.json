@@ -140,7 +140,7 @@
       "smart"
     ],
     "hypoallergenic": true,
-    "image_url_endpoint": "https://images.dog.ceo/breeds/poodle-standard/n02113799_2369.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/poodle-standard/n02113799_5976.jpg"
   },
   {
     "id": "beagle",
@@ -164,7 +164,7 @@
       "vocal",
       "family"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/beagle/n02088364_4527.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/beagle/n02088364_2502.jpg"
   },
   {
     "id": "rottweiler",
@@ -306,7 +306,7 @@
       "apartment"
     ],
     "hypoallergenic": true,
-    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-yorkshire/n02094433_2401.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-yorkshire/n02094433_2041.jpg"
   },
   {
     "id": "boxer",
@@ -422,7 +422,7 @@
       "companion",
       "gentle"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-blenheim/n02086646_1342.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-blenheim/n02086646_3234.jpg"
   },
   {
     "id": "minischnauzer",
@@ -470,7 +470,7 @@
       "companion"
     ],
     "hypoallergenic": true,
-    "image_url_endpoint": "https://images.dog.ceo/breeds/shihtzu/n02086240_3582.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/shihtzu/n02086240_4252.jpg"
   },
   {
     "id": "bostonterrier",
@@ -1124,7 +1124,7 @@
       "quiet",
       "apartment"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/greyhound-italian/n02091032_11088.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/greyhound-italian/n02091032_7406.jpg"
   },
   {
     "id": "papillon",
@@ -1427,7 +1427,7 @@
       "guard",
       "giant"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/mastiff-bull/n02108422_1548.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/mastiff-bull/n02108422_1701.jpg"
   },
   {
     "id": "heeler",
@@ -1496,7 +1496,7 @@
       "companion",
       "fluffy"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/keeshond/n02112350_1312.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/keeshond/n02112350_4005.jpg"
   },
   {
     "id": "komondor",
@@ -1703,7 +1703,7 @@
       "herding",
       "guard"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/bouvier/n02106382_312.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/bouvier/n02106382_611.jpg"
   },
   {
     "id": "kuvasz",
@@ -1819,7 +1819,7 @@
       "giant",
       "gentle"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/wolfhound-irish/n02090721_1653.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/wolfhound-irish/n02090721_537.jpg"
   },
   {
     "id": "italian",
@@ -1865,7 +1865,7 @@
       "giant",
       "family"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/leonberg/n02111129_970.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/leonberg/n02111129_4878.jpg"
   },
   {
     "id": "tibetan",
@@ -1888,7 +1888,7 @@
       "companion",
       "hairy"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-tibetan/n02097474_393.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-tibetan/n02097474_4266.jpg"
   },
   {
     "id": "coton",
