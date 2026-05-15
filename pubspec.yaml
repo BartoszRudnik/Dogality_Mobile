@@ -55,6 +55,7 @@ dependencies:
   flutter_native_splash: ^2.4.7
   crypto: ^3.0.7
   auto_size_text: ^3.0.0
+  firebase_app_check: ^0.4.4+1
 
 dev_dependencies:
   flutter_test:
