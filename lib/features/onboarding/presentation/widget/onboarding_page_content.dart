@@ -57,9 +57,7 @@ class OnboardingPageContent extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: isDark
-                        ? AppColors.textDarkPrimary
-                        : AppColors.secondary,
+                    color: isDark ? AppColors.textDarkPrimary : AppColors.secondary,
                   ),
                 ),
                 const SizedBox(height: 16),
