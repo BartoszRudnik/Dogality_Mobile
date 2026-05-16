@@ -132,14 +132,14 @@
       "cold_tolerance": 3,
       "heat_tolerance": 3,
       "kids_friendly": 4,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Proud, active, and very smart. Hypoallergenic but requires professional grooming.",
     "tags": [
       "hypoallergenic",
       "smart"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/poodle-standard/n02113799_5976.jpg"
   },
   {
@@ -297,7 +297,8 @@
       "cold_tolerance": 2,
       "heat_tolerance": 3,
       "kids_friendly": 2,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Sprightly, tomboyish, and affectionate. A lap dog with a terrier attitude.",
     "tags": [
@@ -305,7 +306,6 @@
       "hypoallergenic",
       "apartment"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-yorkshire/n02094433_2041.jpg"
   },
   {
@@ -438,14 +438,14 @@
       "cold_tolerance": 3,
       "heat_tolerance": 3,
       "kids_friendly": 4,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Friendly, smart, and obedient. Alert watchdog with a big personality.",
     "tags": [
       "apartment",
       "smart"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/schnauzer-miniature/n02097047_6567.jpg"
   },
   {
@@ -462,14 +462,14 @@
       "cold_tolerance": 2,
       "heat_tolerance": 2,
       "kids_friendly": 5,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Affectionate, playful, and outgoing. Bred solely to be a companion.",
     "tags": [
       "toy",
       "companion"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/shihtzu/n02086240_4252.jpg"
   },
   {
@@ -532,14 +532,14 @@
       "cold_tolerance": 2,
       "heat_tolerance": 3,
       "kids_friendly": 5,
-      "independence_level": 2
+      "independence_level": 2,
+      "hypoallergenic": true
     },
     "description": "Intelligent, outgoing, and funny. Sturdy little charm dogs.",
     "tags": [
       "toy",
       "hypoallergenic"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/havanese/00100trPORTRAIT_00100_BURST20191126134713895_COVER.jpg"
   },
   {
@@ -1233,14 +1233,14 @@
       "cold_tolerance": 2,
       "heat_tolerance": 3,
       "kids_friendly": 5,
-      "independence_level": 2
+      "independence_level": 2,
+      "hypoallergenic": true
     },
     "description": "Playful, curious, and peppy. Hypoallergenic fluffball.",
     "tags": [
       "toy",
       "hypoallergenic"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/frise-bichon/1.jpg"
   },
   {
@@ -1373,14 +1373,14 @@
       "cold_tolerance": 1,
       "heat_tolerance": 5,
       "kids_friendly": 3,
-      "independence_level": 5
+      "independence_level": 5,
+      "hypoallergenic": true
     },
     "description": "Independent, smart, and poised. The barkless dog.",
     "tags": [
       "primitive",
       "quiet"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/basenji/n02110806_3056.jpg"
   },
   {
@@ -1788,14 +1788,14 @@
       "cold_tolerance": 3,
       "heat_tolerance": 3,
       "kids_friendly": 4,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Loyal, charming, and frolicking. Looks like a lamb.",
     "tags": [
       "terrier",
       "hypoallergenic"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-bedlington/n02093647_322.jpg"
   },
   {
@@ -1904,14 +1904,14 @@
       "cold_tolerance": 2,
       "heat_tolerance": 3,
       "kids_friendly": 5,
-      "independence_level": 2
+      "independence_level": 2,
+      "hypoallergenic": true
     },
     "description": "Bright, happy-go-lucky, and charming. Royal dog of Madagascar.",
     "tags": [
       "toy",
       "hypoallergenic"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/cotondetulear/IMG_20160830_202631573.jpg"
   },
   {
@@ -1928,7 +1928,8 @@
       "cold_tolerance": 2,
       "heat_tolerance": 3,
       "kids_friendly": 4,
-      "independence_level": 2
+      "independence_level": 2,
+      "hypoallergenic": true
     },
     "description": "Gentle, lively, and affectionate. A classic small companion dog.",
     "tags": [
@@ -1936,7 +1937,6 @@
       "hypoallergenic",
       "companion"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/maltese/n02085936_5404.jpg"
   },
   {
@@ -1953,7 +1953,8 @@
       "cold_tolerance": 3,
       "heat_tolerance": 3,
       "kids_friendly": 4,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Smart, spirited, and devoted. A versatile terrier with style.",
     "tags": [
@@ -1961,7 +1962,6 @@
       "hypoallergenic",
       "smart"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-kerryblue/n02093859_262.jpg"
   },
   {
@@ -1978,7 +1978,8 @@
       "cold_tolerance": 4,
       "heat_tolerance": 3,
       "kids_friendly": 4,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Curly-coated, clever, and energetic. A bold water-loving retriever.",
     "tags": [
@@ -1986,7 +1987,6 @@
       "hypoallergenic",
       "waterlover"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-irish/n02102973_2449.jpg"
   },
   {
@@ -2003,7 +2003,8 @@
       "cold_tolerance": 3,
       "heat_tolerance": 3,
       "kids_friendly": 5,
-      "independence_level": 3
+      "independence_level": 3,
+      "hypoallergenic": true
     },
     "description": "Friendly, joyful, and adaptable. A happy terrier with a soft coat.",
     "tags": [
@@ -2011,7 +2012,6 @@
       "hypoallergenic",
       "family"
     ],
-    "hypoallergenic": true,
     "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-wheaten/n02098105_1024.jpg"
   }
 ]
