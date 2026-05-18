@@ -10,13 +10,15 @@ import 'package:firebase_storage/firebase_storage.dart';
 
 class DogProfileRepositoryImpl implements DogProfileRepository {
   const DogProfileRepositoryImpl({
-    required this.firestore,
-    required this.storage,
-  });
-  final FirebaseFirestore firestore;
-  final FirebaseStorage storage;
+    required FirebaseFirestore firestore,
+    required FirebaseStorage storage,
+  }) : _storage = storage,
+       _firestore = firestore;
 
-  CollectionReference _col(String userId) => firestore
+  final FirebaseFirestore _firestore;
+  final FirebaseStorage _storage;
+
+  CollectionReference _col(String userId) => _firestore
       .collection(
         'users',
       )
@@ -102,7 +104,7 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
           .delete();
 
       try {
-        await storage
+        await _storage
             .ref(
               'users/$userId/dogs/$dogId',
             )
@@ -121,7 +123,7 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
   @override
   Future<Result<String, AppFailure>> uploadDogPhoto(String userId, String dogId, File photo) async {
     try {
-      final ref = storage.ref('users/$userId/dogs/$dogId');
+      final ref = _storage.ref('users/$userId/dogs/$dogId');
       await ref.putFile(photo);
 
       final url = await ref.getDownloadURL();
