@@ -5,8 +5,13 @@ import 'package:dogality/features/history/domain/repositories/reports_history_re
 import 'package:firebase_auth/firebase_auth.dart';
 
 class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  ReportsHistoryRepositoryImpl({
+    required FirebaseAuth auth,
+    required FirebaseFirestore firestore,
+  }) : _auth = auth, _firestore = firestore;
+
+  final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
 
   @override
   Future<List<UnlockedReportItem>> getUnlockedBreedReports() async {
