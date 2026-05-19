@@ -29,7 +29,8 @@ class MainWrapperPage extends HookWidget {
       final screenName = switch (index) {
         0 => 'Home_Tab',
         1 => 'Explore_Tab',
-        2 => 'Profile_Tab',
+        2 => 'My_Dogs_Tab',
+        3 => 'Profile_Tab',
         _ => 'Unknown_Tab',
       };
 
@@ -80,6 +81,11 @@ class MainWrapperPage extends HookWidget {
               icon: Icon(Icons.explore_outlined),
               selectedIcon: Icon(Icons.explore, color: selectedIconColor),
               label: 'Explore',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.workspace_premium_outlined),
+              selectedIcon: Icon(Icons.workspace_premium, color: selectedIconColor),
+              label: 'My Dogs',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline),
