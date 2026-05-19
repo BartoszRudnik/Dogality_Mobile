@@ -2,6 +2,7 @@ import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.d
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:dogality/features/my_dogs/presentation/page/my_dogs_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
@@ -41,6 +42,7 @@ class MainWrapperPage extends HookWidget {
       () => <Widget>[
         const HomePage(),
         const ExplorePage(),
+        const MyDogsPage(),
         HistoryPage(onItemTapped: onItemTapped),
       ],
       [],
