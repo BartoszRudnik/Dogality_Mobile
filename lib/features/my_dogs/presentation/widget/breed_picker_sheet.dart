@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -103,30 +104,28 @@ class BreedPickerSheet extends HookWidget {
                       itemCount: filtered.value.length,
                       itemBuilder: (_, index) {
                         final breed = filtered.value[index];
-                        return ListTile(
-                          leading: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.asset(
-                              'assets/breeds/${breed.id}.jpg',
-                              width: 44,
-                              height: 44,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) => const SizedBox(
-                                width: 44,
-                                height: 44,
-                                child: Icon(
-                                  Icons.pets,
+
+                        return Material(
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: ListTile(
+                              leading: ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: DogImage(
+                                  imageUrl: breed.imageUrlEndpoint,
+                                  width: 64,
+                                  fit: BoxFit.fill,
                                 ),
                               ),
+                              title: Text(
+                                breed.name,
+                              ),
+                              onTap: () {
+                                Navigator.pop(context);
+                                onSelected(breed.id, breed.name);
+                              },
                             ),
                           ),
-                          title: Text(
-                            breed.name,
-                          ),
-                          onTap: () {
-                            Navigator.pop(context);
-                            onSelected(breed.id, breed.name);
-                          },
                         );
                       },
                     ),

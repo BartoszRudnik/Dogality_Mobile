@@ -89,10 +89,9 @@ class _DogCardSkeletonState extends State<_DogCardSkeleton> with SingleTickerPro
                   ),
                 ),
               ),
-              // Text placeholders
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -107,7 +106,7 @@ class _DogCardSkeletonState extends State<_DogCardSkeleton> with SingleTickerPro
                       ),
                       const SizedBox(height: 8),
                       Container(
-                        height: 11,
+                        height: 12,
                         width: 70,
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.3),
@@ -116,8 +115,8 @@ class _DogCardSkeletonState extends State<_DogCardSkeleton> with SingleTickerPro
                       ),
                       const SizedBox(height: 8),
                       Container(
-                        height: 22,
-                        width: 90,
+                        height: 24,
+                        width: 88,
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(20),

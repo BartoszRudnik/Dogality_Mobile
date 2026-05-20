@@ -15,6 +15,7 @@ class AddDogBottomSheet extends HookWidget {
     this.prefilledBreedId,
     this.prefilledBreedName,
   });
+
   final String? prefilledBreedId;
   final String? prefilledBreedName;
 
@@ -78,6 +79,7 @@ class AddDogBottomSheet extends HookWidget {
     void onNextStep() {
       if (formKey.currentState?.validate() != true) return;
       if (selectedBreedId.value == null) return;
+
       step.value = 2;
     }
 

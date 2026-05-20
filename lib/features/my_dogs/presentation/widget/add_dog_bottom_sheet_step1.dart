@@ -10,10 +10,13 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
     required this.formKey,
     required this.onBreedSelected,
     required this.onNext,
+
     super.key,
   });
+
   final String? selectedBreedId;
   final String? selectedBreedName;
+
   final TextEditingController nameController;
   final GlobalKey<FormState> formKey;
   final void Function(String id, String name) onBreedSelected;
@@ -79,9 +82,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
               ),
               validator: (v) => v == null || v.trim().isEmpty ? 'Enter a name' : null,
             ),
-
             const SizedBox(height: 24),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
