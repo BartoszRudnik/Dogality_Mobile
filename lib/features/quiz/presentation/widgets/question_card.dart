@@ -28,14 +28,11 @@ class QuestionCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
-    final titleColor = isDark
-        ? AppColors.textDarkPrimary
-        : AppColors.secondary;
+    final titleColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
     final handleBarColor = isDark ? Colors.grey[700] : Colors.grey[200];
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: cardBg,
         borderRadius: BorderRadius.circular(28),
@@ -54,7 +51,7 @@ class QuestionCard extends StatelessWidget {
           Container(
             width: 48,
             height: 4,
-            margin: const EdgeInsets.only(bottom: 32),
+            margin: const EdgeInsets.only(bottom: 24),
             decoration: BoxDecoration(
               color: handleBarColor,
               borderRadius: BorderRadius.circular(2),
@@ -63,7 +60,6 @@ class QuestionCard extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            // Styl: Poppins 22px W600 (headlineSmall)
             style: theme.textTheme.headlineSmall?.copyWith(
               fontSize: 22,
               fontWeight: FontWeight.w600,
@@ -72,19 +68,22 @@ class QuestionCard extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: options.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final option = options[index];
+          Expanded(
+            flex: 18,
+            child: ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: options.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 16),
+              itemBuilder: (context, index) {
+                final option = options[index];
 
-              return OptionButton(
-                option: option,
-                onTap: () => onAnswerSelected(option.value),
-              );
-            },
+                return OptionButton(
+                  option: option,
+                  onTap: () => onAnswerSelected(option.value),
+                );
+              },
+            ),
           ),
           const Spacer(),
         ],

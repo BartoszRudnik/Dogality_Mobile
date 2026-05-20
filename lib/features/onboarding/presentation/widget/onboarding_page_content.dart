@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/features/onboarding/presentation/helpers/onboarding_item.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ class OnboardingPageContent extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          flex: 6,
+          flex: 65,
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
@@ -47,12 +48,12 @@ class OnboardingPageContent extends StatelessWidget {
           ),
         ),
         Expanded(
-          flex: 4,
+          flex: 35,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(32, 40, 32, 100),
+            padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                Text(
+                AutoSizeText(
                   item.title,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.headlineMedium?.copyWith(
@@ -61,7 +62,7 @@ class OnboardingPageContent extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(
+                AutoSizeText(
                   item.description,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(

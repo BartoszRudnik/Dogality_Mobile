@@ -12,7 +12,9 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class QuizScreen extends HookWidget {
-  const QuizScreen({super.key});
+  const QuizScreen({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +55,7 @@ class QuizScreen extends HookWidget {
                     isDisabled: true,
                     controller: swiperController,
                     cardsCount: quizQuestions.length,
-                    numberOfCardsDisplayed: 3,
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(8),
                     cardBuilder:
                         (
                           context,
@@ -113,7 +114,6 @@ class QuizScreen extends HookWidget {
                       foregroundColor: AppColors.primary,
                     ),
                   ),
-                const SizedBox(height: 16),
               ],
             );
           },
