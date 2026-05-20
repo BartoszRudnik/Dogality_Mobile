@@ -36,6 +36,12 @@ class DogProfileCubit extends Cubit<DogProfileState> {
 
     await _subscription?.cancel();
 
+    emit(
+      const DogProfileLoaded(
+        dogs: [],
+      ),
+    );
+
     _subscription = _watchDogProfiles(userId).listen(
       (dogs) => emit(
         DogProfileLoaded(

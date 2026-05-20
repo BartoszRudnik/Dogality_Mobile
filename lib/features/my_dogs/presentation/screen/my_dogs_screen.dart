@@ -15,6 +15,8 @@ class MyDogsScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<DogProfileCubit, DogProfileState>(
           builder: (context, state) {
+            print(state);
+
             return switch (state) {
               DogProfileInitial() || DogProfileLoading() => const MyDogsLoadingView(),
               DogProfileLoaded(:final dogs) || DogProfileSaving(:final dogs) =>
