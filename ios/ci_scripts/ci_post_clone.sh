@@ -17,13 +17,9 @@ flutter pub get
 dart pub global activate flutterfire_cli
 export PATH="$PATH:$HOME/.pub-cache/bin"
 
+which flutterfire || echo "WARNING: flutterfire not in PATH"
+
 cd ios
 pod install
 cd ..
 
-flutter build ipa --release \
-  --obfuscate \
-  --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info
-
-mkdir -p $CI_DERIVED_DATA_PATH/debug-symbols
-cp -r $CI_PRIMARY_REPOSITORY_PATH/debug-info $CI_DERIVED_DATA_PATH/debug-symbols
