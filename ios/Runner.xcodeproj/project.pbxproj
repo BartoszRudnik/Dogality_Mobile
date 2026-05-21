@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -11,6 +11,21 @@
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		226436082FACC7E500A7810C /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 226436072FACC7E500A7810C /* StoreKit.framework */; };
 		22AE711B2FAE05A5008981FC /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 22AE711A2FAE05A5008981FC /* GoogleService-Info.plist */; };
+		22E5716E2FBF286400844358 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 22E5716D2FBF286400844358 /* FirebaseAnalytics */; };
+		22E571702FBF286400844358 /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 22E5716F2FBF286400844358 /* FirebaseAnalyticsCore */; };
+		22E571722FBF286400844358 /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571712FBF286400844358 /* FirebaseAnalyticsIdentitySupport */; };
+		22E571742FBF286400844358 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571732FBF286400844358 /* FirebaseAppCheck */; };
+		22E571762FBF286400844358 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571752FBF286400844358 /* FirebaseAuth */; };
+		22E571782FBF286400844358 /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571772FBF286400844358 /* FirebaseAuthCombine-Community */; };
+		22E5717A2FBF286400844358 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571792FBF286400844358 /* FirebaseCore */; };
+		22E5717C2FBF286400844358 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 22E5717B2FBF286400844358 /* FirebaseCrashlytics */; };
+		22E5717E2FBF286400844358 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 22E5717D2FBF286400844358 /* FirebaseFirestore */; };
+		22E571802FBF286400844358 /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 22E5717F2FBF286400844358 /* FirebaseFirestoreCombine-Community */; };
+		22E571822FBF286400844358 /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571812FBF286400844358 /* FirebaseFunctions */; };
+		22E571842FBF286400844358 /* FirebaseFunctionsCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571832FBF286400844358 /* FirebaseFunctionsCombine-Community */; };
+		22E571862FBF286400844358 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571852FBF286400844358 /* FirebaseRemoteConfig */; };
+		22E571882FBF286400844358 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571872FBF286400844358 /* FirebaseStorage */; };
+		22E5718A2FBF286400844358 /* FirebaseStorageCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 22E571892FBF286400844358 /* FirebaseStorageCombine-Community */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
@@ -87,9 +102,24 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				22E571802FBF286400844358 /* FirebaseFirestoreCombine-Community in Frameworks */,
+				22E571822FBF286400844358 /* FirebaseFunctions in Frameworks */,
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
+				22E571782FBF286400844358 /* FirebaseAuthCombine-Community in Frameworks */,
 				226436082FACC7E500A7810C /* StoreKit.framework in Frameworks */,
+				22E571722FBF286400844358 /* FirebaseAnalyticsIdentitySupport in Frameworks */,
+				22E571702FBF286400844358 /* FirebaseAnalyticsCore in Frameworks */,
+				22E571862FBF286400844358 /* FirebaseRemoteConfig in Frameworks */,
+				22E5717E2FBF286400844358 /* FirebaseFirestore in Frameworks */,
+				22E571842FBF286400844358 /* FirebaseFunctionsCombine-Community in Frameworks */,
+				22E5717C2FBF286400844358 /* FirebaseCrashlytics in Frameworks */,
+				22E571742FBF286400844358 /* FirebaseAppCheck in Frameworks */,
+				22E571882FBF286400844358 /* FirebaseStorage in Frameworks */,
+				22E5717A2FBF286400844358 /* FirebaseCore in Frameworks */,
+				22E5716E2FBF286400844358 /* FirebaseAnalytics in Frameworks */,
 				05E3C45FED0B709661FA2FBE /* Pods_Runner.framework in Frameworks */,
+				22E5718A2FBF286400844358 /* FirebaseStorageCombine-Community in Frameworks */,
+				22E571762FBF286400844358 /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,7 +154,6 @@
 				75858364DAC4E242CE6A6B84 /* Pods-RunnerTests.release.xcconfig */,
 				4215C2381939EC19857CD0B5 /* Pods-RunnerTests.profile.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -211,7 +240,6 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				FFE024F9FDD270062CD210C2 /* FlutterFire: "flutterfire upload-crashlytics-symbols" */,
 			);
 			buildRules = (
 			);
@@ -220,6 +248,21 @@
 			name = Runner;
 			packageProductDependencies = (
 				78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */,
+				22E5716D2FBF286400844358 /* FirebaseAnalytics */,
+				22E5716F2FBF286400844358 /* FirebaseAnalyticsCore */,
+				22E571712FBF286400844358 /* FirebaseAnalyticsIdentitySupport */,
+				22E571732FBF286400844358 /* FirebaseAppCheck */,
+				22E571752FBF286400844358 /* FirebaseAuth */,
+				22E571772FBF286400844358 /* FirebaseAuthCombine-Community */,
+				22E571792FBF286400844358 /* FirebaseCore */,
+				22E5717B2FBF286400844358 /* FirebaseCrashlytics */,
+				22E5717D2FBF286400844358 /* FirebaseFirestore */,
+				22E5717F2FBF286400844358 /* FirebaseFirestoreCombine-Community */,
+				22E571812FBF286400844358 /* FirebaseFunctions */,
+				22E571832FBF286400844358 /* FirebaseFunctionsCombine-Community */,
+				22E571852FBF286400844358 /* FirebaseRemoteConfig */,
+				22E571872FBF286400844358 /* FirebaseStorage */,
+				22E571892FBF286400844358 /* FirebaseStorageCombine-Community */,
 			);
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
@@ -255,7 +298,8 @@
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
-				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */,
+				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */,
+				22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
@@ -364,24 +408,6 @@
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
-		};
-		FFE024F9FDD270062CD210C2 /* FlutterFire: "flutterfire upload-crashlytics-symbols" */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "FlutterFire: \"flutterfire upload-crashlytics-symbols\"";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\n#!/bin/bash\nPATH=\"${PATH}:$FLUTTER_ROOT/bin:${PUB_CACHE}/bin:$HOME/.pub-cache/bin\"\n\nif [ -z \"$PODS_ROOT\" ] || [ ! -d \"$PODS_ROOT/FirebaseCrashlytics\" ]; then\n  DERIVED_DATA_PATH=$(echo \"$BUILD_ROOT\" | sed -E 's|(.*DerivedData/[^/]+).*|\\1|')\n  PATH_TO_CRASHLYTICS_UPLOAD_SCRIPT=\"${DERIVED_DATA_PATH}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\nelse\n  PATH_TO_CRASHLYTICS_UPLOAD_SCRIPT=\"$PODS_ROOT/FirebaseCrashlytics/run\"\nfi\n\nflutterfire upload-crashlytics-symbols \\\n  --upload-symbols-script-path=\"$PATH_TO_CRASHLYTICS_UPLOAD_SCRIPT\" \\\n  --platform=ios \\\n  --apple-project-path=\"${SRCROOT}\" \\\n  --env-platform-name=\"${PLATFORM_NAME}\" \\\n  --env-configuration=\"${CONFIGURATION}\" \\\n  --env-project-dir=\"${PROJECT_DIR}\" \\\n  --env-built-products-dir=\"${BUILT_PRODUCTS_DIR}\" \\\n  --env-dwarf-dsym-folder-path=\"${DWARF_DSYM_FOLDER_PATH}\" \\\n  --env-dwarf-dsym-file-name=\"${DWARF_DSYM_FILE_NAME}\" \\\n  --env-infoplist-path=\"${INFOPLIST_PATH}\" \\\n  --default-config=default\n\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -791,13 +817,99 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */ = {
+		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage;
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		22E5716D2FBF286400844358 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		22E5716F2FBF286400844358 /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		22E571712FBF286400844358 /* FirebaseAnalyticsIdentitySupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsIdentitySupport;
+		};
+		22E571732FBF286400844358 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		22E571752FBF286400844358 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		22E571772FBF286400844358 /* FirebaseAuthCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseAuthCombine-Community";
+		};
+		22E571792FBF286400844358 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		22E5717B2FBF286400844358 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		22E5717D2FBF286400844358 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		22E5717F2FBF286400844358 /* FirebaseFirestoreCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseFirestoreCombine-Community";
+		};
+		22E571812FBF286400844358 /* FirebaseFunctions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFunctions;
+		};
+		22E571832FBF286400844358 /* FirebaseFunctionsCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseFunctionsCombine-Community";
+		};
+		22E571852FBF286400844358 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+		22E571872FBF286400844358 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		22E571892FBF286400844358 /* FirebaseStorageCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E5716C2FBF286400844358 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseStorageCombine-Community";
+		};
 		78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlutterGeneratedPluginSwiftPackage;
