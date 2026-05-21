@@ -27,5 +27,4 @@ export PATH="$PATH:$HOME/.pub-cache/bin"
 
 flutterfire --version
 
-# Regenerate iOS configs
 flutter build ios --config-only --no-codesign
