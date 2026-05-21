@@ -1,30 +1,29 @@
 #!/bin/zsh
 
 set -e
-set -x
 
-rm -rf $HOME/flutter
+git clone https://github.com/flutter/flutter.git --depth 1 -b stable $HOME/flutter
 
-git clone https://github.com/flutter/flutter.git \
-  --branch stable \
-  $HOME/flutter
+export PATH="$PATH:$HOME/flutter/bin"
 
-export PATH="$HOME/flutter/bin:$HOME/flutter/bin/cache/dart-sdk/bin:$PATH"
-
-flutter --version
-dart --version
-
+flutter doctor -v
 flutter config --no-analytics
 flutter precache --ios
 
 cd $CI_PRIMARY_REPOSITORY_PATH
 
-flutter clean
 flutter pub get
 
 dart pub global activate flutterfire_cli
 export PATH="$PATH:$HOME/.pub-cache/bin"
 
-flutterfire --version
+cd ios
+pod install
+cd ..
 
-flutter build ios --config-only --no-codesign
+flutter build ipa --release \
+  --obfuscate \
+  --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info
+
+mkdir -p $CI_DERIVED_DATA_PATH/debug-symbols
+cp -r $CI_PRIMARY_REPOSITORY_PATH/debug-info $CI_DERIVED_DATA_PATH/debug-symbols
