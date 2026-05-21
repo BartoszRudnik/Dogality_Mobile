@@ -2,7 +2,6 @@
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/utils/open_add_dog_sheet.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card.dart';
-import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_header.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -18,23 +17,16 @@ class MyDogsLoadedView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const MyDogsHeader(),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
-            itemCount: dogs.length + 1,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              if (index == dogs.length) {
-                return _AddAnotherCard(isSaving: isSaving);
-              }
-              return DogProfileCard(dog: dogs[index]);
-            },
-          ),
-        ),
-      ],
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+      itemCount: dogs.length + 1,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (context, index) {
+        if (index == dogs.length) {
+          return _AddAnotherCard(isSaving: isSaving);
+        }
+        return DogProfileCard(dog: dogs[index]);
+      },
     );
   }
 }
