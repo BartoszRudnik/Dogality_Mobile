@@ -38,36 +38,37 @@ class SettingsPageSettingsTile extends StatelessWidget {
             ),
         ],
       ),
-      child: ListTile(
-        onTap: onTap,
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: (iconColor ?? theme.primaryColor).withValues(
-              alpha: 0.1,
+      child: Material(
+        child: ListTile(
+          onTap: onTap,
+          leading: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: (iconColor ?? theme.primaryColor).withValues(
+                alpha: 0.1,
+              ),
+              shape: BoxShape.circle,
             ),
-            shape: BoxShape.circle,
+            child: Icon(
+              icon,
+              color: iconColor ?? theme.primaryColor,
+              size: 20,
+            ),
           ),
-          child: Icon(
-            icon,
-            color: iconColor ?? theme.primaryColor,
-            size: 20,
+          title: Text(
+            title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
           ),
+          subtitle: subtitle != null
+              ? Text(
+                  subtitle!,
+                  style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
+                )
+              : null,
+          trailing: trailing ?? Icon(Icons.chevron_right, color: chevronColor),
         ),
-        title: Text(
-          title,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        subtitle: subtitle != null
-            ? Text(
-                subtitle!,
-                style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
-              )
-            : null,
-        trailing:
-            trailing ?? Icon(Icons.chevron_right, color: chevronColor),
       ),
     );
   }
