@@ -23,7 +23,7 @@ cd ..
 
 flutter build ipa --release \
   --obfuscate \
-  --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info
+  --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info \
 
 mkdir -p $CI_DERIVED_DATA_PATH/debug-symbols
 cp -r $CI_PRIMARY_REPOSITORY_PATH/debug-info $CI_DERIVED_DATA_PATH/debug-symbols
