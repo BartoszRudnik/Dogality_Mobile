@@ -1,55 +1,198 @@
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
+import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
+import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class BreedDetailsFAB extends StatelessWidget {
-  const BreedDetailsFAB({super.key});
+class BreedDetailsFAB extends HookWidget {
+  const BreedDetailsFAB({
+    required this.breed,
+    super.key,
+  });
+
+  final Breed breed;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isOpen = useState(false);
 
     return BlocBuilder<BreedDetailsCubit, BreedDetailsState>(
       builder: (context, state) {
         final isFav = state is BreedDetailsLoaded && state.isFavorite;
 
-        return FloatingActionButton.extended(
-          onPressed: () async {
-            final cubit = context.read<BreedDetailsCubit>();
-            final scaffoldMessenger = ScaffoldMessenger.of(context);
-            final wasFavorite = isFav;
+        Future<void> closeMenu() async {
+          isOpen.value = false;
+        }
 
-            await cubit.toggleFavorite();
+        Future<void> toggleMenu() async {
+          isOpen.value = !isOpen.value;
+        }
 
-            scaffoldMessenger
-              ..clearSnackBars()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text(
-                    wasFavorite
-                        ? 'Removed from favorites'
-                        : 'Saved to My Dogality!',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.white,
-                    ),
+        Future<void> onSaveBreedTap() async {
+          final cubit = context.read<BreedDetailsCubit>();
+          final scaffoldMessenger = ScaffoldMessenger.of(context);
+          final wasFavorite = isFav;
+
+          await closeMenu();
+          await cubit.toggleFavorite();
+
+          if (!context.mounted) return;
+
+          scaffoldMessenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  wasFavorite ? 'Removed from My Dogality' : 'Saved to My Dogality!',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
                   ),
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: AppColors.secondary,
                 ),
-              );
-          },
-          backgroundColor: isFav ? AppColors.error : AppColors.secondary,
-          foregroundColor: Colors.white,
-          icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
-          label: Text(
-            isFav ? 'Saved' : 'Save Breed',
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: Colors.white,
+                behavior: SnackBarBehavior.fixed,
+                backgroundColor: AppColors.success,
+              ),
+            );
+        }
+
+        Future<void> onAddMyDogTap() async {
+          await closeMenu();
+
+          if (!context.mounted) return;
+
+          await showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (_) => BlocProvider<DogProfileCubit>(
+              create: (context) => sl(),
+              child: Builder(
+                builder: (context) {
+                  return AddDogBottomSheet(
+                    prefilledBreedId: breed.id,
+                    prefilledBreedName: breed.name,
+                  );
+                },
+              ),
             ),
-          ),
+          );
+        }
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            IgnorePointer(
+              ignoring: !isOpen.value,
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOut,
+                opacity: isOpen.value ? 1 : 0,
+                child: AnimatedSlide(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  offset: isOpen.value ? Offset.zero : const Offset(0, 0.12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      _FabMenuAction(
+                        icon: Icons.pets_outlined,
+                        label: 'Add as My Dog',
+                        backgroundColor: AppColors.secondary,
+                        onTap: onAddMyDogTap,
+                      ),
+                      const SizedBox(height: 16),
+                      _FabMenuAction(
+                        icon: isFav ? Icons.favorite : Icons.favorite_border,
+                        label: isFav ? 'Remove from Saved' : 'Save Breed',
+                        backgroundColor: isFav ? AppColors.error : AppColors.secondary,
+                        onTap: onSaveBreedTap,
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            FloatingActionButton.extended(
+              onPressed: toggleMenu,
+              extendedPadding: const EdgeInsets.all(20),
+              backgroundColor: AppColors.secondary,
+              icon: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                child: Icon(
+                  isOpen.value ? Icons.close : Icons.more_vert_outlined,
+                  key: ValueKey('${isOpen.value}_$isFav'),
+                ),
+              ),
+              label: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                child: Text(
+                  isOpen.value ? 'Close' : 'Actions',
+                  key: ValueKey('${isOpen.value}_$isFav'),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
         );
       },
+    );
+  }
+}
+
+class _FabMenuAction extends StatelessWidget {
+  const _FabMenuAction({
+    required this.icon,
+    required this.label,
+    required this.backgroundColor,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color backgroundColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Material(
+      color: backgroundColor,
+      elevation: 6,
+      borderRadius: BorderRadius.circular(28),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(28),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                color: Colors.white,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: theme.textTheme.labelLarge,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

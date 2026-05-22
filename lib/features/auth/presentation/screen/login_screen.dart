@@ -295,7 +295,7 @@ class LoginScreen extends HookWidget {
               'Could not launch $url',
             ),
             backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
+            behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
               label: 'OK',
               textColor: Colors.white,
