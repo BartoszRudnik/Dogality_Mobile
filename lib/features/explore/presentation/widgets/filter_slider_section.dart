@@ -23,7 +23,10 @@ class FilterSliderSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             Text(
               label,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

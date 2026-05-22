@@ -29,7 +29,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
       floating: true,
       snap: true,
       expandedHeight: isSelectionMode ? 100.0 : 120.0,
-      backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
+      backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       flexibleSpace: FlexibleSpaceBar(
@@ -66,7 +66,9 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                 ),
               ),
               style: TextButton.styleFrom(
-                backgroundColor: isSelectionMode ? cancelColor.withValues(alpha: 0.1) : actionColor.withValues(alpha: 0.1),
+                backgroundColor: isSelectionMode
+                    ? cancelColor.withValues(alpha: 0.1)
+                    : actionColor.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -80,7 +82,7 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
 
-          color: isDark ? AppColors.surfaceDark : Colors.white,
+          color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +130,9 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                             backgroundColor: Theme.of(context).primaryColor,
                             child: Icon(
                               Icons.tune_rounded,
-                              color: isFilterActive ? Theme.of(context).primaryColor : (isDark ? Colors.white : Colors.grey[700]),
+                              color: isFilterActive
+                                  ? Theme.of(context).primaryColor
+                                  : (isDark ? Colors.white : Colors.grey[700]),
                             ),
                           );
                         },

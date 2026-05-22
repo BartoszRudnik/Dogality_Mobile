@@ -16,6 +16,9 @@ class BreedPickerSheet extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     final searchController = useTextEditingController();
 
     final breedsSnapshot = useFuture(
@@ -25,12 +28,15 @@ class BreedPickerSheet extends HookWidget {
     final allBreeds = breedsSnapshot.data ?? [];
     final filtered = useState(<Breed>[]);
 
-    useEffect(() {
-      if (breedsSnapshot.data != null) {
-        filtered.value = breedsSnapshot.data!;
-      }
-      return null;
-    }, [breedsSnapshot.data]);
+    useEffect(
+      () {
+        if (breedsSnapshot.data != null) {
+          filtered.value = breedsSnapshot.data!;
+        }
+        return null;
+      },
+      [breedsSnapshot.data],
+    );
 
     useEffect(
       () {
@@ -50,13 +56,15 @@ class BreedPickerSheet extends HookWidget {
       minChildSize: 0.5,
       maxChildSize: 0.95,
       builder: (_, scrollController) => Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(24),
+          ),
         ),
         child: Column(
           children: [
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Container(
               width: 36,
               height: 4,
@@ -72,6 +80,11 @@ class BreedPickerSheet extends HookWidget {
                 autofocus: true,
                 decoration: InputDecoration(
                   hintText: 'Search breeds...',
+                  hintStyle: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    fontStyle: FontStyle.italic,
+                  ),
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: ValueListenableBuilder(
                     valueListenable: searchController,
@@ -92,13 +105,15 @@ class BreedPickerSheet extends HookWidget {
                     borderRadius: BorderRadius.circular(12),
                     borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),
             ),
             Expanded(
               child: filtered.value.isEmpty
-                  ? _EmptySearch(query: searchController.text)
+                  ? _EmptySearch(
+                      query: searchController.text,
+                    )
                   : ListView.builder(
                       controller: scrollController,
                       itemCount: filtered.value.length,
@@ -146,17 +161,28 @@ class _EmptySearch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('🔍', style: TextStyle(fontSize: 40)),
-            const SizedBox(height: 12),
+            Text(
+              '🔍',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 40,
+              ),
+            ),
+            const SizedBox(height: 16),
             Text(
               'No breeds found for "$query"',
-
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 20,
+              ),
               textAlign: TextAlign.center,
             ),
           ],

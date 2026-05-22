@@ -15,7 +15,7 @@ class ExploreScreenList extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final cardBaseColor = isDark ? AppColors.surfaceDark : Colors.white;
+    final cardBaseColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
     final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
     const selectedBorderColor = AppColors.primary;
 
@@ -78,9 +78,7 @@ class ExploreScreenList extends StatelessWidget {
                       color: isSelected ? selectedBgColor : cardBaseColor,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: isSelected
-                            ? selectedBorderColor
-                            : borderColor,
+                        color: isSelected ? selectedBorderColor : borderColor,
                         width: isSelected ? 2 : 1,
                       ),
                     ),
@@ -90,12 +88,8 @@ class ExploreScreenList extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(left: 16),
                             child: Icon(
-                              isSelected
-                                  ? Icons.check_circle
-                                  : Icons.radio_button_unchecked,
-                              color: isSelected
-                                  ? AppColors.primary
-                                  : Colors.grey[400],
+                              isSelected ? Icons.check_circle : Icons.radio_button_unchecked,
+                              color: isSelected ? AppColors.primary : Colors.grey[400],
                             ),
                           ),
                         Padding(
@@ -126,9 +120,7 @@ class ExploreScreenList extends StatelessWidget {
                             padding: const EdgeInsets.only(right: 16),
                             child: Icon(
                               Icons.chevron_right,
-                              color: isDark
-                                  ? Colors.grey[600]
-                                  : Colors.grey[300],
+                              color: isDark ? Colors.grey[600] : Colors.grey[300],
                             ),
                           ),
                       ],

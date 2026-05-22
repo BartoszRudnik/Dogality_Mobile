@@ -31,7 +31,7 @@ class ScanningRadarPage extends HookWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF5F5F7),
+      backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

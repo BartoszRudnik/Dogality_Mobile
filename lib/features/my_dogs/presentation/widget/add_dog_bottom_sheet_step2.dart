@@ -14,14 +14,10 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
     required this.onSkipAndSave,
     required this.onSave,
     super.key,
-    this.nameController,
-    this.formKey,
   });
 
   final File? photo;
   final DateTime? birthDate;
-  final TextEditingController? nameController;
-  final GlobalKey<FormState>? formKey;
   final bool isSaving;
   final VoidCallback onPickPhoto;
   final VoidCallback onPickDate;
@@ -30,31 +26,17 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: Column(
         children: [
-          if (nameController != null) ...[
-            Form(
-              key: formKey,
-              child: TextFormField(
-                controller: nameController,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(
-                  labelText: "Dog's name",
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                ),
-                validator: (v) => v == null || v.trim().isEmpty ? 'Enter a name' : null,
-              ),
-            ),
-            const SizedBox(height: 20),
-          ],
           GestureDetector(
             onTap: onPickPhoto,
             child: Container(
-              width: 110,
-              height: 110,
+              width: 128,
+              height: 128,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
@@ -64,28 +46,46 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
               ),
               child: photo != null
                   ? ClipOval(
-                      child: Image.file(photo!, fit: BoxFit.cover),
+                      child: Image.file(
+                        photo!,
+                        fit: BoxFit.cover,
+                      ),
                     )
-                  : const Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.add_a_photo_outlined, color: AppColors.primary, size: 28),
-                        SizedBox(height: 4),
-                        Text(
-                          'Add photo',
-                        ),
-                        Text(
-                          'optional',
-                        ),
-                      ],
+                  : Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.add_a_photo_outlined,
+                            color: AppColors.primary,
+                            size: 28,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Add photo',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 16,
+                            ),
+                          ),
+                          Text(
+                            '(optional)',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
           GestureDetector(
             onTap: onPickDate,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 border: Border.all(),
                 borderRadius: BorderRadius.circular(12),
@@ -99,6 +99,10 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                   Expanded(
                     child: Text(
                       birthDate != null ? DateFormat('MMMM yyyy').format(birthDate!) : 'Date of birth (optional)',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16,
+                      ),
                     ),
                   ),
                   const Icon(
@@ -118,13 +122,19 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onSkipAndSave,
                     style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
                       side: const BorderSide(),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
-                    child: const Text('Skip & Save'),
+                    child: Text(
+                      'Skip & Save',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -134,13 +144,19 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.2),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
-                    child: const Text('Save with photo'),
+                    child: Text(
+                      'Save with photo',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
                 ),
               ],

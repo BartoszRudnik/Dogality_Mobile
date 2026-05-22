@@ -51,7 +51,7 @@ class MainWrapperPage extends HookWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final navBgColor = isDark ? AppColors.surfaceDark : Colors.white;
+    final navBgColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
     final indicatorColor = AppColors.primary.withValues(alpha: 0.2);
     const selectedIconColor = AppColors.secondary;
 

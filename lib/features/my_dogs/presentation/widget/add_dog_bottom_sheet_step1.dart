@@ -16,7 +16,6 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
 
   final String? selectedBreedId;
   final String? selectedBreedName;
-
   final TextEditingController nameController;
   final GlobalKey<FormState> formKey;
   final void Function(String id, String name) onBreedSelected;
@@ -24,6 +23,8 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: Form(
@@ -31,14 +32,18 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Breed',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+              ),
             ),
             const SizedBox(height: 8),
             GestureDetector(
               onTap: () => _openBreedPicker(context),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   border: Border.all(),
                   borderRadius: BorderRadius.circular(12),
@@ -48,6 +53,16 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                     Expanded(
                       child: Text(
                         selectedBreedName ?? 'Select a breed',
+                        style: selectedBreedName == null
+                            ? theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 14,
+                                fontStyle: FontStyle.italic,
+                              )
+                            : theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 16,
+                              ),
                       ),
                     ),
                     const Icon(
@@ -57,17 +72,29 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
-            const Text(
+            const SizedBox(height: 24),
+            Text(
               "Dog's name",
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+              ),
             ),
             const SizedBox(height: 8),
             TextFormField(
               controller: nameController,
               textCapitalization: TextCapitalization.words,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+                fontSize: 16,
+              ),
               decoration: InputDecoration(
-                hintText: 'e.g. Burek',
-
+                hintText: 'e.g. Buddy',
+                hintStyle: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  fontStyle: FontStyle.italic,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -78,7 +105,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                 ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                contentPadding: const EdgeInsets.all(16),
               ),
               validator: (v) => v == null || v.trim().isEmpty ? 'Enter a name' : null,
             ),
@@ -90,13 +117,19 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.2),
+                  padding: const EdgeInsets.symmetric(vertical: 20),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
                 ),
-                child: const Text('Next →'),
+                child: Text(
+                  'Next →',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
           ],

@@ -28,13 +28,9 @@ class SavedDogCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
-    final titleColor = isDark
-        ? AppColors.textDarkPrimary
-        : AppColors.secondary;
-    final dateColor = isDark
-        ? AppColors.textDarkSecondary
-        : Colors.grey[500];
+    final cardBg = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final titleColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
+    final dateColor = isDark ? AppColors.textDarkSecondary : Colors.grey[500];
 
     final badgeBg = AppColors.primary.withValues(alpha: 0.15);
     final badgeText = isDark ? AppColors.primary : const Color(0xFF009E91);
@@ -132,9 +128,7 @@ class SavedDogCard extends StatelessWidget {
                   },
                 ),
                 BlocProvider(
-                  create: (_) =>
-                      sl<BreedReportCubit>()
-                        ..checkBreedReportAvailability(breed.id).ignore(),
+                  create: (_) => sl<BreedReportCubit>()..checkBreedReportAvailability(breed.id).ignore(),
                   child: BlocBuilder<BreedReportCubit, BreedReportState>(
                     builder: (context, state) {
                       if (state is BreedReportAvailable) {
