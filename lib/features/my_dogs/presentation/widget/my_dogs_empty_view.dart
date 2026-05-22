@@ -12,6 +12,8 @@ class MyDogsEmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -20,14 +22,20 @@ class MyDogsEmptyView extends StatelessWidget {
           children: [
             const Text('🐾', style: TextStyle(fontSize: 56)),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Meet your future dog.',
               textAlign: TextAlign.center,
+              style: textTheme.bodyMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            const SizedBox(height: 8),
-            const Text(
+            const SizedBox(height: 16),
+            Text(
               "Add your current dog or one\nyou're considering.",
-
+              style: textTheme.bodyMedium?.copyWith(
+                fontSize: 16,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
@@ -37,11 +45,17 @@ class MyDogsEmptyView extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: () => openAddDogSheet(context),
                 icon: const Icon(Icons.add),
-                label: const Text('Add my dog'),
+                label: Text(
+                  'Add my dog',
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),

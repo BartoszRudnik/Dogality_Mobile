@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -14,9 +15,12 @@ class DogProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -32,18 +36,20 @@ class DogProfileCard extends StatelessWidget {
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(16),
             ),
-            child: _DogAvatar(dog: dog),
+            child: _DogAvatar(
+              dog: dog,
+            ),
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     dog.name,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Text(
                     _subtitle(dog),
                   ),
@@ -56,7 +62,7 @@ class DogProfileCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: 8),
             child: _CardMenu(dog: dog),
           ),
         ],
@@ -66,7 +72,9 @@ class DogProfileCard extends StatelessWidget {
 
   String _subtitle(DogProfile dog) {
     final age = dog.ageInYears;
+
     if (age != null) return '${dog.breedName} · $age ${_yearLabel(age)}';
+
     return dog.breedName;
   }
 
@@ -82,6 +90,8 @@ class _DogAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(dog);
+
     return SizedBox(
       width: 90,
       height: 90,
@@ -89,29 +99,28 @@ class _DogAvatar extends StatelessWidget {
           ? Image.network(
               dog.photoUrl!,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => _BreedFallback(dog.breedId),
+              errorBuilder: (_, _, _) => const _BreedFallback(),
             )
-          : _BreedFallback(dog.breedId),
+          : dog.breedImageEndpointUrl != null
+          ? DogImage(
+              imageUrl: dog.breedImageEndpointUrl!,
+            )
+          : const _BreedFallback(),
     );
   }
 }
 
 class _BreedFallback extends StatelessWidget {
-  const _BreedFallback(this.breedId);
-  final String breedId;
+  const _BreedFallback();
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/breeds/$breedId.jpg',
-      fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => const ColoredBox(
-        color: AppColors.secondary,
-        child: Icon(
-          Icons.pets,
-          color: AppColors.primary,
-          size: 36,
-        ),
+    return const ColoredBox(
+      color: AppColors.secondary,
+      child: Icon(
+        Icons.pets,
+        color: AppColors.primary,
+        size: 36,
       ),
     );
   }
@@ -176,7 +185,10 @@ class _CardMenu extends StatelessWidget {
               Navigator.pop(context);
               await cubit.deleteDog(dog.userId, dog.id);
             },
-            child: const Text('Remove', style: TextStyle(color: Colors.red)),
+            child: const Text(
+              'Remove',
+              style: TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),

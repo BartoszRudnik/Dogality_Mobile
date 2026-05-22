@@ -146,7 +146,10 @@ Future<void> initInjectionContainer() async {
       () => DeepLinkRepositoryImpl(appLinks: sl()),
     )
     ..registerLazySingleton<QuizSessionHistoryRepository>(
-      () => QuizSessionHistoryRepositoryImpl(db: sl(), breedsLocalDataSource: sl()),
+      () => QuizSessionHistoryRepositoryImpl(
+        db: sl(),
+        breedsLocalDataSource: sl(),
+      ),
     )
     ..registerLazySingleton<DogProfileRepository>(
       () => DogProfileRepositoryImpl(
@@ -230,6 +233,7 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactory(
       () => DogProfileCubit(
+        breedsRepository: sl(),
         watchDogProfiles: sl(),
         saveDogProfile: sl(),
         deleteDogProfile: sl(),

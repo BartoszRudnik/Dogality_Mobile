@@ -8,6 +8,7 @@ class DogProfile extends Equatable {
     required this.breedName,
     required this.name,
     required this.createdAt,
+    this.breedImageEndpointUrl,
     this.photoUrl,
     this.birthDate,
     this.matchPercent,
@@ -19,6 +20,7 @@ class DogProfile extends Equatable {
   final String breedId;
   final String breedName;
   final String name;
+  final String? breedImageEndpointUrl;
   final String? photoUrl;
   final DateTime? birthDate;
   final int? matchPercent;

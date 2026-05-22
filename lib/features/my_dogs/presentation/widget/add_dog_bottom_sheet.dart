@@ -52,7 +52,7 @@ class AddDogBottomSheet extends HookWidget {
     Future<void> pickDate() async {
       final picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now().subtract(const Duration(days: 365)),
+        initialDate: DateTime.now(),
         firstDate: DateTime(2000),
         lastDate: DateTime.now(),
         helpText: "Dog's birth date",

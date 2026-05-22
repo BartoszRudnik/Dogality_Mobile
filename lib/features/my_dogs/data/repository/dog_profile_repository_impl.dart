@@ -53,6 +53,7 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
         matchPercent: profile.matchPercent,
         quizSessionId: profile.quizSessionId,
         createdAt: profile.createdAt,
+        breedImageEndpointUrl: profile.breedImageEndpointUrl,
       );
 
       final docRef = profile.id.isEmpty
@@ -81,6 +82,7 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
           matchPercent: profile.matchPercent,
           quizSessionId: profile.quizSessionId,
           createdAt: profile.createdAt,
+          breedImageEndpointUrl: profile.breedImageEndpointUrl,
         ),
       );
     } on Exception catch (e) {

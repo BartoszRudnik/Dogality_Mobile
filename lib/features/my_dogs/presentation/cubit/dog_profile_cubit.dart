@@ -7,6 +7,7 @@ import 'package:dogality/features/my_dogs/domain/usecases/delete_dog_profie.dart
 import 'package:dogality/features/my_dogs/domain/usecases/save_dog_profile.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/upload_dog_photo.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/watch_dog_profiles.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,7 +19,9 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     required SaveDogProfile saveDogProfile,
     required DeleteDogProfile deleteDogProfile,
     required UploadDogPhoto uploadDogPhoto,
-  }) : _watchDogProfiles = watchDogProfiles,
+    required BreedsRepository breedsRepository,
+  }) : _breedsRepository = breedsRepository,
+       _watchDogProfiles = watchDogProfiles,
        _saveDogProfile = saveDogProfile,
        _deleteDogProfile = deleteDogProfile,
        _uploadDogPhoto = uploadDogPhoto,
@@ -28,6 +31,7 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   final SaveDogProfile _saveDogProfile;
   final DeleteDogProfile _deleteDogProfile;
   final UploadDogPhoto _uploadDogPhoto;
+  final BreedsRepository _breedsRepository;
 
   StreamSubscription<List<DogProfile>>? _subscription;
 
@@ -35,12 +39,6 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     emit(DogProfileLoading());
 
     await _subscription?.cancel();
-
-    emit(
-      const DogProfileLoaded(
-        dogs: [],
-      ),
-    );
 
     _subscription = _watchDogProfiles(userId).listen(
       (dogs) => emit(
@@ -74,12 +72,17 @@ class DogProfileCubit extends Cubit<DogProfileState> {
       ),
     );
 
+    final breedData = await _breedsRepository.getBreedById(breedId);
+
+    print(breedData!.imageUrlEndpoint);
+
     final profile = DogProfile(
       id: '',
       userId: userId,
       breedId: breedId,
       breedName: breedName,
       name: name,
+      breedImageEndpointUrl: breedData.imageUrlEndpoint,
       birthDate: birthDate,
       matchPercent: matchPercent,
       quizSessionId: quizSessionId,
