@@ -27,10 +27,8 @@ class QuestionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
-    final titleColor = isDark
-        ? AppColors.textDarkPrimary
-        : AppColors.secondary;
+    final cardBg = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final titleColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
     final handleBarColor = isDark ? Colors.grey[700] : Colors.grey[200];
 
     return Container(

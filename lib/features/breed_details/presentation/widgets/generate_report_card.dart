@@ -168,7 +168,7 @@ class GenerateReportCard extends StatelessWidget {
           return Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDark : Colors.white,
+              color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: state is BreedReportAvailable ? Colors.green : AppColors.primary.withValues(alpha: 0.3),

@@ -4,6 +4,7 @@ import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -21,6 +22,9 @@ class AddDogBottomSheet extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     final nameController = useTextEditingController();
     final formKey = useMemoized(GlobalKey<FormState>.new);
 
@@ -39,7 +43,7 @@ class AddDogBottomSheet extends HookWidget {
       final image = await picker.pickImage(
         source: ImageSource.gallery,
         maxWidth: 800,
-        imageQuality: 85,
+        imageQuality: 95,
       );
 
       if (image != null) photo.value = File(image.path);
@@ -57,13 +61,12 @@ class AddDogBottomSheet extends HookWidget {
     }
 
     Future<void> save() async {
-      if (formKey.currentState?.validate() != true) return;
-
+      final navigator = Navigator.of(context);
       final userId = context.read<AuthCubit>().state.user.id;
 
       isSaving.value = true;
 
-      final success = await context.read<DogProfileCubit>().saveDog(
+      await context.read<DogProfileCubit>().saveDog(
         userId: userId,
         breedId: selectedBreedId.value!,
         breedName: selectedBreedName.value!,
@@ -73,7 +76,8 @@ class AddDogBottomSheet extends HookWidget {
       );
 
       isSaving.value = false;
-      if (success && context.mounted) Navigator.pop(context);
+
+      navigator.pop();
     }
 
     void onNextStep() {
@@ -86,20 +90,23 @@ class AddDogBottomSheet extends HookWidget {
     final showStepIndicator = !isPrefilled;
     final isStep1 = step.value == 1 && !isPrefilled;
 
-    return Padding(
+    return Container(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
       child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        padding: const EdgeInsets.symmetric(
+          vertical: 16,
+        ),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(24),
+          ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Handle
-            const SizedBox(height: 12),
             Container(
               width: 36,
               height: 4,
@@ -108,16 +115,17 @@ class AddDogBottomSheet extends HookWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            const SizedBox(height: 8),
-
-            // Header
+            const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Add your dog',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   if (showStepIndicator)
                     Text(
@@ -126,7 +134,9 @@ class AddDogBottomSheet extends HookWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 8),
             const Divider(height: 1),
+            const SizedBox(height: 16),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
               transitionBuilder: (child, animation) => SlideTransition(
@@ -134,7 +144,10 @@ class AddDogBottomSheet extends HookWidget {
                   begin: const Offset(0.1, 0),
                   end: Offset.zero,
                 ).animate(animation),
-                child: FadeTransition(opacity: animation, child: child),
+                child: FadeTransition(
+                  opacity: animation,
+                  child: child,
+                ),
               ),
               child: isStep1
                   ? AddDogBottomSheetStep1(
@@ -153,8 +166,6 @@ class AddDogBottomSheet extends HookWidget {
                       key: const ValueKey(2),
                       photo: photo.value,
                       birthDate: birthDate.value,
-                      nameController: isPrefilled ? nameController : null,
-                      formKey: isPrefilled ? formKey : null,
                       isSaving: isSaving.value,
                       onPickPhoto: pickPhoto,
                       onPickDate: pickDate,
