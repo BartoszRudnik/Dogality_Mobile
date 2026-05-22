@@ -61,7 +61,7 @@ class PaywallPage extends HookWidget {
         scaffoldMessenger.showSnackBar(
           const SnackBar(
             content: Text('Credits added to your account! 🎉'),
-            behavior: SnackBarBehavior.floating,
+            behavior: SnackBarBehavior.fixed,
           ),
         );
 
@@ -71,7 +71,7 @@ class PaywallPage extends HookWidget {
           scaffoldMessenger.showSnackBar(
             SnackBar(
               content: Text('Purchase failed: ${e.name}'),
-              behavior: SnackBarBehavior.floating,
+              behavior: SnackBarBehavior.fixed,
               backgroundColor: Colors.red,
             ),
           );
@@ -266,7 +266,7 @@ class PaywallPage extends HookWidget {
               'Could not launch $url',
             ),
             backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
+            behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
               label: 'OK',
               textColor: Colors.white,

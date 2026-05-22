@@ -35,8 +35,6 @@ class AddDogBottomSheet extends HookWidget {
     final photo = useState<File?>(null);
     final isSaving = useState(false);
 
-    final isPrefilled = prefilledBreedId != null;
-
     Future<void> pickPhoto() async {
       final picker = ImagePicker();
 
@@ -87,8 +85,8 @@ class AddDogBottomSheet extends HookWidget {
       step.value = 2;
     }
 
-    final showStepIndicator = !isPrefilled;
-    final isStep1 = step.value == 1 && !isPrefilled;
+    const showStepIndicator = true;
+    final isStep1 = step.value == 1;
 
     return Container(
       padding: EdgeInsets.only(
@@ -169,7 +167,6 @@ class AddDogBottomSheet extends HookWidget {
                       isSaving: isSaving.value,
                       onPickPhoto: pickPhoto,
                       onPickDate: pickDate,
-                      onSkipAndSave: save,
                       onSave: save,
                     ),
             ),

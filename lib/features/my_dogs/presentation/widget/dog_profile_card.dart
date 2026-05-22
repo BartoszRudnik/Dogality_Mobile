@@ -48,10 +48,17 @@ class DogProfileCard extends StatelessWidget {
                 children: [
                   Text(
                     dog.name,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     _subtitle(dog),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: 14,
+                    ),
                   ),
                   if (dog.matchPercent != null) ...[
                     const SizedBox(height: 8),
@@ -90,8 +97,6 @@ class _DogAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(dog);
-
     return SizedBox(
       width: 90,
       height: 90,
@@ -206,7 +211,10 @@ class _MatchBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 4,
+      ),
       decoration: BoxDecoration(
         color: AppColors.primary.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),

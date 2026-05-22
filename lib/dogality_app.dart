@@ -113,7 +113,7 @@ class DogalityAppContent extends HookWidget {
                             ],
                           ),
                           backgroundColor: Colors.green,
-                          behavior: SnackBarBehavior.floating,
+                          behavior: SnackBarBehavior.fixed,
                           duration: Duration(seconds: 2),
                         ),
                       );
