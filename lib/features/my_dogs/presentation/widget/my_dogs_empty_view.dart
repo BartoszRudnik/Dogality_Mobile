@@ -12,7 +12,8 @@ class MyDogsEmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
 
     return Center(
       child: Padding(
@@ -50,6 +51,7 @@ class MyDogsEmptyView extends StatelessWidget {
                   style: textTheme.bodyMedium?.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
+                    color: Colors.white,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(

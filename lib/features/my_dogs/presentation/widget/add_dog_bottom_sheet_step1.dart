@@ -128,6 +128,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
+                    color: Colors.white,
                   ),
                 ),
               ),
