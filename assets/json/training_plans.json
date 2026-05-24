@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "plans": [
         {
             "id": "leash_pulling_basic",
@@ -6,24 +7,388 @@
             "category": "leash",
             "difficulty": "beginner",
             "durationMinutes": 5,
-            "applicableBreedTags": [
-                "high_energy",
-                "hound",
-                "working"
+            "emoji": "🦮",
+            "description": "Teach your dog to walk calmly beside you without pulling.",
+            "targetBreedTags": [
+                "active",
+                "runner",
+                "working",
+                "herding",
+                "hunting",
+                "hound"
             ],
+            "targetBreedSpecsMin": {
+                "energy_level": 3
+            },
+            "isFree": true,
             "sessions": [
                 {
                     "id": "leash_001",
                     "day": 1,
                     "title": "The Stop & Wait",
+                    "tip": "Silence is the message. Don't repeat commands.",
                     "steps": [
-                        "Put your dog on a standard leash in a quiet area.",
-                        "Start walking. The moment your dog pulls, stop completely.",
-                        "Wait silently until the leash goes slack.",
-                        "The moment there's slack — mark with 'Yes!' and keep walking.",
-                        "Repeat 10 times in 5 minutes."
-                    ],
-                    "tip": "No need to say anything when they pull. Silence is the message."
+                        "Attach the leash and head to a quiet area with minimal distractions.",
+                        "Start walking at a normal pace.",
+                        "The moment your dog pulls — stop completely. Don't yank, don't speak.",
+                        "Wait silently until the leash goes slack and your dog looks back at you.",
+                        "The instant there's slack — say 'Yes!' and keep walking as the reward.",
+                        "Repeat 10 times. End on a success."
+                    ]
+                },
+                {
+                    "id": "leash_002",
+                    "day": 2,
+                    "title": "Direction Change",
+                    "tip": "You become unpredictable — your dog has to watch you.",
+                    "steps": [
+                        "Start walking with your dog on a loose leash.",
+                        "Without warning, turn in the opposite direction.",
+                        "If your dog follows without pulling — say 'Yes!' and give a treat.",
+                        "If they pull — stop, wait for slack, then try again.",
+                        "Do 15 direction changes in 5 minutes.",
+                        "Finish the session with a 1-minute calm walk."
+                    ]
+                },
+                {
+                    "id": "leash_003",
+                    "day": 3,
+                    "title": "The Magic Heel",
+                    "tip": "Feed treats at your hip to build the heel position muscle memory.",
+                    "steps": [
+                        "Hold a treat at your left hip, dog on your left side.",
+                        "Say 'heel' once and start walking.",
+                        "Feed the treat every 3-4 steps as long as your dog stays at your hip.",
+                        "If they forge ahead — stop, reset, start again.",
+                        "Practice for 5 minutes in 30-second bursts.",
+                        "End with a jackpot: 3 treats in a row for a perfect heel."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "recall_basic",
+            "title": "Reliable Recall",
+            "category": "recall",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "📣",
+            "description": "Train your dog to come to you every single time you call.",
+            "targetBreedTags": [
+                "active",
+                "hunting",
+                "hound",
+                "scent_hound",
+                "working",
+                "herding",
+                "vocal"
+            ],
+            "targetBreedSpecsMin": {
+                "independence_level": 3
+            },
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "recall_001",
+                    "day": 1,
+                    "title": "The Party Trick",
+                    "tip": "Coming to you should always be the best thing that ever happened to your dog.",
+                    "steps": [
+                        "Get 10 small, high-value treats (chicken, cheese — not kibble).",
+                        "Call your dog's name + 'come!' in a happy, excited voice.",
+                        "The moment they start moving toward you — keep cheering them on.",
+                        "When they reach you — throw a treat party: 5 treats, one by one, big praise.",
+                        "Never call 'come' for anything unpleasant today.",
+                        "Repeat 10 times in the house before trying outdoors."
+                    ]
+                },
+                {
+                    "id": "recall_002",
+                    "day": 2,
+                    "title": "Recall on a Long Line",
+                    "tip": "The long line gives freedom without the risk of your dog ignoring you.",
+                    "steps": [
+                        "Attach a 5-10 meter training line to your dog's harness.",
+                        "Let your dog sniff and explore freely.",
+                        "When they're distracted, call 'come!' once in your happy voice.",
+                        "If they don't respond within 3 seconds — gently reel in the line.",
+                        "When they arrive — big treat party, every time.",
+                        "Practice 8 recalls. End the session before they get bored."
+                    ]
+                },
+                {
+                    "id": "recall_003",
+                    "day": 3,
+                    "title": "The Runaway Game",
+                    "tip": "Dogs love to chase. Use their instinct against distraction.",
+                    "steps": [
+                        "Call 'come!' and immediately turn and jog away from your dog.",
+                        "Your dog should chase you — reward the chase instinct.",
+                        "When they catch you — treat party and big celebration.",
+                        "Practice in a safely enclosed area.",
+                        "Do 10 repetitions, varying your direction each time.",
+                        "Finish by sitting on the ground — your dog should come climb on you."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "focus_basic",
+            "title": "Focus & Eye Contact",
+            "category": "focus",
+            "difficulty": "beginner",
+            "durationMinutes": 3,
+            "emoji": "👁️",
+            "description": "Teach your dog to look at you on command — the foundation of all training.",
+            "targetBreedTags": [
+                "smart",
+                "working",
+                "herding",
+                "guard",
+                "active",
+                "intense"
+            ],
+            "targetBreedSpecsMin": {
+                "trainability": 3
+            },
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "focus_001",
+                    "day": 1,
+                    "title": "The Name Game",
+                    "tip": "Say the name once. Never repeat it. Repetition teaches your dog to ignore it.",
+                    "steps": [
+                        "Sit with your dog in a quiet room. No distractions.",
+                        "Wait until your dog looks away from you.",
+                        "Say their name once — just their name, nothing else.",
+                        "The instant they make eye contact — say 'Yes!' and give a treat.",
+                        "Look away. Wait for them to look away too. Repeat.",
+                        "Do 20 repetitions. Session complete."
+                    ]
+                },
+                {
+                    "id": "focus_002",
+                    "day": 2,
+                    "title": "Watch Me",
+                    "tip": "Build duration slowly. 1 second this week, 5 seconds next week.",
+                    "steps": [
+                        "Hold a treat at your eye level between two fingers.",
+                        "Your dog will stare at the treat — wait them out.",
+                        "The moment they flick their eyes from the treat to YOUR eyes — 'Yes!' and treat.",
+                        "Gradually increase the time between eye contact and reward.",
+                        "Goal: 3 seconds of eye contact by end of this session.",
+                        "Practice 15 repetitions."
+                    ]
+                },
+                {
+                    "id": "focus_003",
+                    "day": 3,
+                    "title": "Focus Under Distraction",
+                    "tip": "If they fail, you made it too hard too fast. Step back to an easier environment.",
+                    "steps": [
+                        "Take the focus exercise outside or to a mildly distracting environment.",
+                        "Ask for eye contact with 'watch me'.",
+                        "Reward quickly at first — even 1 second of focus counts.",
+                        "Build up to 5 seconds of sustained eye contact outdoors.",
+                        "If your dog cannot focus — move further from the distraction.",
+                        "10 successful reps = session done."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "calm_greetings",
+            "title": "Calm Greetings",
+            "category": "behavior",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🤝",
+            "description": "Stop jumping on guests and teach your dog to greet people politely.",
+            "targetBreedTags": [
+                "family",
+                "playful",
+                "active",
+                "companion",
+                "friendly"
+            ],
+            "targetBreedSpecsMin": {
+                "kids_friendly": 4,
+                "energy_level": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "greetings_001",
+                    "day": 1,
+                    "title": "Four Paws on the Floor",
+                    "tip": "Every person in the household must follow this rule. Inconsistency kills progress.",
+                    "steps": [
+                        "Walk toward your dog calmly.",
+                        "If they jump up — turn your back immediately. Zero eye contact, zero touch.",
+                        "The moment all four paws hit the floor — turn around, crouch down, and give calm praise.",
+                        "If they jump again — turn away again instantly.",
+                        "Repeat until they understand: four paws = attention, jumping = nothing.",
+                        "Practice 10 approaches."
+                    ]
+                },
+                {
+                    "id": "greetings_002",
+                    "day": 2,
+                    "title": "Sit to Say Hello",
+                    "tip": "Sitting is physically incompatible with jumping. Use it.",
+                    "steps": [
+                        "Approach your dog with a treat hidden in your hand.",
+                        "Before they can jump — ask for a 'sit'.",
+                        "If they sit — reward immediately and give calm affection.",
+                        "If they jump before sitting — reset. Wait. Ask again.",
+                        "Gradually reduce the treat, replace with touch as the reward.",
+                        "15 repetitions with different family members if possible."
+                    ]
+                },
+                {
+                    "id": "greetings_003",
+                    "day": 3,
+                    "title": "The Door Drill",
+                    "tip": "Practice makes the real moment easier. Fake the doorbell if needed.",
+                    "steps": [
+                        "Ring your own doorbell or knock on the door.",
+                        "Your dog will likely react — wait for them to calm down.",
+                        "Ask for a sit before opening the door.",
+                        "Open the door a crack. If they hold the sit — open more.",
+                        "If they break — close door, reset, try again.",
+                        "Repeat 8 times until the sit at the door becomes automatic."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "separation_anxiety_intro",
+            "title": "Alone Time Basics",
+            "category": "anxiety",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🏠",
+            "description": "Help your dog feel safe and calm when left alone.",
+            "targetBreedTags": [
+                "companion",
+                "gentle",
+                "family",
+                "toy",
+                "apartment",
+                "apartment_friendly"
+            ],
+            "targetBreedSpecsMax": {
+                "independence_level": 2
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "separation_001",
+                    "day": 1,
+                    "title": "Short Departures",
+                    "tip": "No big goodbye rituals. They amplify anxiety. Leave calmly, like it is nothing.",
+                    "steps": [
+                        "Prepare a Kong or chew filled with something delicious.",
+                        "Give your dog the treat and immediately step out of the room for 10 seconds.",
+                        "Return calmly — do not make it a big event.",
+                        "Repeat, gradually increasing time: 30 seconds, 1 minute, 2 minutes.",
+                        "Stop before any signs of stress. Always end while they are still calm.",
+                        "5 repetitions today."
+                    ]
+                },
+                {
+                    "id": "separation_002",
+                    "day": 2,
+                    "title": "Building a Safe Space",
+                    "tip": "The crate or mat should be a place they choose to go — never a punishment.",
+                    "steps": [
+                        "Designate a specific spot: crate, mat, or corner.",
+                        "Toss treats into the spot randomly throughout the day without asking anything.",
+                        "Let your dog choose to enter and investigate.",
+                        "Once they are comfortable going in — add a cue word: 'place' or 'bed'.",
+                        "Feed them their meal inside the space today.",
+                        "Never force them in."
+                    ]
+                },
+                {
+                    "id": "separation_003",
+                    "day": 3,
+                    "title": "Departure Cues",
+                    "tip": "The goal is for your keys or coat to mean nothing — not panic.",
+                    "steps": [
+                        "Pick up your keys and sit back down. Do not leave.",
+                        "Repeat 10 times until your dog stops reacting to the keys.",
+                        "Now put on your coat and sit down. Do not leave.",
+                        "Repeat until neutral.",
+                        "Finally, put on coat, pick up keys, step outside for 30 seconds, return.",
+                        "Treat generously when you return — for being calm, not for the reunion itself."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "barking_control",
+            "title": "Quiet on Command",
+            "category": "barking",
+            "difficulty": "intermediate",
+            "durationMinutes": 5,
+            "emoji": "🔇",
+            "description": "Teach your dog to stop barking when asked.",
+            "targetBreedTags": [
+                "vocal",
+                "scent_hound",
+                "herding",
+                "guard",
+                "terrier",
+                "watchdog"
+            ],
+            "targetBreedSpecsMin": {
+                "barking_level": 4
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "barking_001",
+                    "day": 1,
+                    "title": "Teach Bark First",
+                    "tip": "You cannot teach quiet without first teaching bark. Counterintuitive but true.",
+                    "steps": [
+                        "Find what triggers barking: doorbell, knock, or a toy.",
+                        "Trigger the bark deliberately. Let them bark 2-3 times.",
+                        "Say 'quiet' calmly once — then hold a treat to their nose.",
+                        "They will stop barking to sniff. The moment they are silent — 'Yes!' and treat.",
+                        "Gradually increase the duration of silence before rewarding.",
+                        "10 repetitions."
+                    ]
+                },
+                {
+                    "id": "barking_002",
+                    "day": 2,
+                    "title": "Quiet Stays Quiet",
+                    "tip": "Reward the continuation of silence, not just the first moment of quiet.",
+                    "steps": [
+                        "Trigger the bark. Say 'quiet' once.",
+                        "When they stop — start counting silently.",
+                        "Reward at 2 seconds of silence. Then 4. Then 8.",
+                        "If they bark again before you reward — reset without punishment.",
+                        "Goal: 10 seconds of quiet on cue by end of session.",
+                        "12 repetitions."
+                    ]
+                },
+                {
+                    "id": "barking_003",
+                    "day": 3,
+                    "title": "Real World Quiet",
+                    "tip": "Practice at the actual trigger location — window, door, fence.",
+                    "steps": [
+                        "Position yourself near the trigger (door, window, etc.).",
+                        "When barking starts — say 'quiet' once.",
+                        "Reward the first moment of silence — do not wait for perfect duration yet.",
+                        "Gradually ask for more silence before rewarding.",
+                        "If they cannot stop — reduce the intensity of the trigger.",
+                        "8 successful 'quiet' responses = session done."
+                    ]
                 }
             ]
         }

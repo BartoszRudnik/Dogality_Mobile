@@ -54,6 +54,7 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
         quizSessionId: profile.quizSessionId,
         createdAt: profile.createdAt,
         breedImageEndpointUrl: profile.breedImageEndpointUrl,
+        completedSessionIds: profile.completedSessionIds,
       );
 
       final docRef = profile.id.isEmpty
@@ -83,6 +84,7 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
           quizSessionId: profile.quizSessionId,
           createdAt: profile.createdAt,
           breedImageEndpointUrl: profile.breedImageEndpointUrl,
+          completedSessionIds: profile.completedSessionIds,
         ),
       );
     } on Exception catch (e) {
