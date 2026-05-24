@@ -25,6 +25,9 @@ import 'package:dogality/features/breed_report/presentation/cubit/breed_report_c
 import 'package:dogality/features/deep_link/data/repository/deep_link_repository_impl.dart';
 import 'package:dogality/features/deep_link/domain/repository/deep_link_repository.dart';
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
+import 'package:dogality/features/dog_training/data/datasources/training_local_datasource.dart';
+import 'package:dogality/features/dog_training/data/repository/training_repository_impl.dart';
+import 'package:dogality/features/dog_training/domain/repository/training_repository.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
@@ -101,6 +104,14 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<ComparisonDataSource>(
       ComparisonRemoteDataSource.new,
+    )
+    ..registerLazySingleton<TrainingLocalDataSource>(
+      () => const TrainingLocalDataSourceImpl(),
+    )
+    ..registerLazySingleton<TrainingRepository>(
+      () => TrainingRepositoryImpl(
+        localDataSource: sl(),
+      ),
     )
     ..registerLazySingleton<BreedsRepository>(
       () => BreedsRepositoryImpl(dataSource: sl()),
