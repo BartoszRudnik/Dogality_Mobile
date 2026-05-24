@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyDogsScreen extends StatelessWidget {
-  const MyDogsScreen({super.key});
+  const MyDogsScreen({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

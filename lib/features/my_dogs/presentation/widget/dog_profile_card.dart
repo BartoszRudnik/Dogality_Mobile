@@ -1,6 +1,9 @@
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/features/dog_training/presentation/page/dog_profile_page.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,61 +21,89 @@ class DogProfileCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(16),
-            ),
-            child: _DogAvatar(
-              dog: dog,
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    dog.name,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _subtitle(dog),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                  if (dog.matchPercent != null) ...[
-                    const SizedBox(height: 8),
-                    _MatchBadge(percent: dog.matchPercent!),
-                  ],
-                ],
+    return InkWell(
+      onTap: () async {
+        final navigator = Navigator.of(context);
+        final scaffoldMessenger = ScaffoldMessenger.of(context);
+
+        final breed = await sl<BreedsRepository>().getBreedById(
+          dog.breedId,
+        );
+
+        if (breed != null) {
+          await navigator.push(
+            MaterialPageRoute<void>(
+              builder: (context) => DogProfilePage(
+                dog: dog,
+                breed: breed,
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: _CardMenu(dog: dog),
-          ),
-        ],
+          );
+        } else {
+          scaffoldMessenger.showSnackBar(
+            const SnackBar(
+              content: Text('Could not find your breed'),
+              backgroundColor: AppColors.error,
+            ),
+          );
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 12,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.horizontal(
+                left: Radius.circular(16),
+              ),
+              child: _DogAvatar(
+                dog: dog,
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      dog.name,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _subtitle(dog),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontSize: 14,
+                      ),
+                    ),
+                    if (dog.matchPercent != null) ...[
+                      const SizedBox(height: 8),
+                      _MatchBadge(percent: dog.matchPercent!),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: _CardMenu(dog: dog),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -132,7 +163,10 @@ class _BreedFallback extends StatelessWidget {
 }
 
 class _CardMenu extends StatelessWidget {
-  const _CardMenu({required this.dog});
+  const _CardMenu({
+    required this.dog,
+  });
+
   final DogProfile dog;
 
   @override

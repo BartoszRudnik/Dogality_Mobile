@@ -1,5 +1,6 @@
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/domain/usecases/get_recommended_training_plans.dart';
+import 'package:dogality/features/quiz/domain/entities/breed_specs.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,7 +18,7 @@ class DogTrainingCubit extends Cubit<DogTrainingState> {
 
   Future<void> load({
     required List<String> breedTags,
-    required Map<String, int> breedSpecs,
+    required BreedSpecs breedSpecs,
     required List<String> completedSessionIds,
   }) async {
     emit(

@@ -1,4 +1,3 @@
-// Loaded state — lista psów
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_add_another_dog.dart';
