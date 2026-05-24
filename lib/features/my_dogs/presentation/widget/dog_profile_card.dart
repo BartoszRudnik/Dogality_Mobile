@@ -139,24 +139,17 @@ class _CardMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
       icon: const Icon(Icons.more_vert, color: AppColors.primary),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
       onSelected: (value) async {
         switch (value) {
           case 'report':
-          //  Navigator.of(context).push'/report', extra: dog.breedId);
           case 'delete':
             await _confirmDelete(context, dog);
         }
       },
       itemBuilder: (_) => [
-        const PopupMenuItem(
-          value: 'report',
-          child: ListTile(
-            leading: Icon(Icons.auto_awesome, color: AppColors.primary),
-            title: Text('AI Report'),
-            contentPadding: EdgeInsets.zero,
-          ),
-        ),
         const PopupMenuItem(
           value: 'delete',
           child: ListTile(
