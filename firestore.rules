@@ -50,6 +50,10 @@ service cloud.firestore {
         allow delete: if isOwner(userId);
         allow create, update: if false; // tylko Cloud Functions
       }
+
+      match /dogs/{dogId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
     }
 
     // ─────────────────────────────────────────────

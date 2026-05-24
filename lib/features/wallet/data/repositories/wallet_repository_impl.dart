@@ -4,10 +4,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 class WalletRepositoryImpl implements WalletRepository {
   WalletRepositoryImpl({
-    FirebaseFirestore? firestore,
-    FirebaseAuth? auth,
-  }) : _firestore = firestore ?? FirebaseFirestore.instance,
-       _auth = auth ?? FirebaseAuth.instance;
+    required FirebaseFirestore firestore,
+    required FirebaseAuth auth,
+  }) : _firestore = firestore,
+       _auth = auth;
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;

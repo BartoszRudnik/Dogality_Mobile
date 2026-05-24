@@ -2,6 +2,7 @@ import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.d
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:dogality/features/my_dogs/presentation/page/my_dogs_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,8 @@ class MainWrapperPage extends HookWidget {
       final screenName = switch (index) {
         0 => 'Home_Tab',
         1 => 'Explore_Tab',
-        2 => 'Profile_Tab',
+        2 => 'My_Dogs_Tab',
+        3 => 'Profile_Tab',
         _ => 'Unknown_Tab',
       };
 
@@ -40,6 +42,7 @@ class MainWrapperPage extends HookWidget {
       () => <Widget>[
         const HomePage(),
         const ExplorePage(),
+        const MyDogsPage(),
         HistoryPage(onItemTapped: onItemTapped),
       ],
       [],
@@ -48,7 +51,7 @@ class MainWrapperPage extends HookWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final navBgColor = isDark ? AppColors.surfaceDark : Colors.white;
+    final navBgColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
     final indicatorColor = AppColors.primary.withValues(alpha: 0.2);
     const selectedIconColor = AppColors.secondary;
 
@@ -80,6 +83,11 @@ class MainWrapperPage extends HookWidget {
               icon: Icon(Icons.explore_outlined),
               selectedIcon: Icon(Icons.explore, color: selectedIconColor),
               label: 'Explore',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.workspace_premium_outlined),
+              selectedIcon: Icon(Icons.workspace_premium, color: selectedIconColor),
+              label: 'My Dogs',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline),
