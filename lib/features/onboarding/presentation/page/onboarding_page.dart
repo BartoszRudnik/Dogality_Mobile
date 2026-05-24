@@ -59,88 +59,99 @@ class OnboardingPage extends HookWidget {
     }
 
     return Scaffold(
-      body: Stack(
-        children: [
-          PageView.builder(
-            controller: pageController,
-            onPageChanged: (index) => currentPage.value = index,
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              return OnboardingPageContent(
-                item: items[index],
-              );
-            },
-          ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [
-                    if (isDark) Colors.black else Colors.white,
-                    (isDark ? Colors.black : Colors.white).withValues(
-                      alpha: 0,
-                    ),
-                  ],
-                  stops: const [0.6, 1.0],
-                ),
+      body: SafeArea(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              flex: 75,
+              child: PageView.builder(
+                controller: pageController,
+                onPageChanged: (index) => currentPage.value = index,
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  return OnboardingPageContent(
+                    item: items[index],
+                  );
+                },
               ),
-              child: SafeArea(
+            ),
+            Flexible(
+              flex: 25,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                      if (isDark) Colors.black else Colors.white,
+                      (isDark ? Colors.black : Colors.white).withValues(
+                        alpha: 0,
+                      ),
+                    ],
+                    stops: const [0.6, 1.0],
+                  ),
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(
-                        items.length,
-                        (index) => AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          height: 8,
-                          width: currentPage.value == index ? 24 : 8,
-                          decoration: BoxDecoration(
-                            color: currentPage.value == index ? AppColors.primary : Colors.grey.withValues(alpha: 0.5),
-                            borderRadius: BorderRadius.circular(4),
+                    Flexible(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(
+                          items.length,
+                          (index) => AnimatedContainer(
+                            duration: const Duration(milliseconds: 300),
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            height: 8,
+                            width: currentPage.value == index ? 24 : 8,
+                            decoration: BoxDecoration(
+                              color: currentPage.value == index
+                                  ? AppColors.primary
+                                  : Colors.grey.withValues(alpha: 0.5),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: onNextPressed,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                    Flexible(
+                      flex: 4,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: onNextPressed,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            elevation: 0,
                           ),
-                          elevation: 0,
-                        ),
-                        child: Text(
-                          currentPage.value == items.length - 1 ? 'Get Started' : 'Next',
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                          child: Text(
+                            currentPage.value == items.length - 1 ? 'Get Started' : 'Next',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
                     ),
                     const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: finishOnboarding,
-                      child: Text(
-                        'Skip',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: InkWell(
+                        onTap: finishOnboarding,
+                        child: Text(
+                          'Skip',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
@@ -148,8 +159,8 @@ class OnboardingPage extends HookWidget {
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

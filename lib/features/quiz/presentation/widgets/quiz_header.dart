@@ -23,7 +23,7 @@ class QuizHeader extends StatelessWidget {
     final progressBgColor = isDark ? Colors.grey[800] : Colors.grey[200];
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       child: Column(
         children: [
           Row(
