@@ -12,6 +12,7 @@ class BreedSpecs {
     required this.protectiveness,
     this.hypoallergenic = false,
   });
+  
   final int energyLevel;
   final int size;
   final int trainability;

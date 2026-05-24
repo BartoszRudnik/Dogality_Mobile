@@ -27,7 +27,11 @@ import 'package:dogality/features/deep_link/domain/repository/deep_link_reposito
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
 import 'package:dogality/features/dog_training/data/datasources/training_local_datasource.dart';
 import 'package:dogality/features/dog_training/data/repository/training_repository_impl.dart';
+import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:dogality/features/dog_training/domain/repository/training_repository.dart';
+import 'package:dogality/features/dog_training/domain/usecases/get_recommended_training_plans.dart';
+import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
+import 'package:dogality/features/dog_training/presentation/cubit/training_session_cubit.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
@@ -174,6 +178,11 @@ Future<void> initInjectionContainer() async {
         matchingEngine: sl(),
       ),
     )
+    ..registerLazySingleton<GetRecommendedTrainingPlans>(
+      () => GetRecommendedTrainingPlans(
+        repository: sl(),
+      ),
+    )
     ..registerLazySingleton(() => WatchDogProfiles(repository: sl()))
     ..registerLazySingleton(() => SaveDogProfile(repository: sl()))
     ..registerLazySingleton(() => DeleteDogProfile(repository: sl()))
@@ -242,13 +251,24 @@ Future<void> initInjectionContainer() async {
         matchPercentage: matchPercentage,
       ),
     )
-    ..registerFactory(
+    ..registerFactory<DogProfileCubit>(
       () => DogProfileCubit(
         breedsRepository: sl(),
         watchDogProfiles: sl(),
         saveDogProfile: sl(),
         deleteDogProfile: sl(),
         uploadDogPhoto: sl(),
+      ),
+    )
+    ..registerFactory<DogTrainingCubit>(
+      () => DogTrainingCubit(
+        getRecommendedTrainingPlans: sl(),
+      ),
+    )
+    ..registerFactoryParam<TrainingSessionCubit, TrainingSession, String>(
+      (session, sessionId) => TrainingSessionCubit(
+        session: session,
+        onComplete: (sessionId) async {},
       ),
     );
 }
