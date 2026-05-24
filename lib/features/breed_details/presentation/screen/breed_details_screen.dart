@@ -28,12 +28,15 @@ class BreedDetailsScreen extends HookWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final paletteFuture = useMemoized(() async {
-      return PaletteGenerator.fromImageProvider(
-        NetworkImage(breed.imageUrlEndpoint),
-        maximumColorCount: 20,
-      );
-    }, [breed.imageUrlEndpoint]);
+    final paletteFuture = useMemoized(
+      () async {
+        return PaletteGenerator.fromImageProvider(
+          NetworkImage(breed.imageUrlEndpoint),
+          maximumColorCount: 20,
+        );
+      },
+      [breed.imageUrlEndpoint],
+    );
 
     final paletteSnapshot = useFuture(paletteFuture);
 
@@ -89,9 +92,9 @@ class BreedDetailsScreen extends HookWidget {
                   ),
                   const SizedBox(height: 16),
                   TagsWrap(breed: breed),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16),
                   GenerateReportCard(breed: breed),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16),
                   Text(
                     'Essential Starter Pack',
                     style: Theme.of(context).textTheme.headlineSmall,
@@ -114,7 +117,9 @@ class BreedDetailsScreen extends HookWidget {
           ),
         ],
       ),
-      floatingActionButton: const BreedDetailsFAB(),
+      floatingActionButton: BreedDetailsFAB(
+        breed: breed,
+      ),
     );
   }
 }

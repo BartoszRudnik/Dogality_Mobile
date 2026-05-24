@@ -38,6 +38,13 @@ import 'package:dogality/features/history/domain/repositories/breeds_history_rep
 import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
+import 'package:dogality/features/my_dogs/data/repository/dog_profile_repository_impl.dart';
+import 'package:dogality/features/my_dogs/domain/repository/dog_profile_repository.dart';
+import 'package:dogality/features/my_dogs/domain/usecases/delete_dog_profie.dart';
+import 'package:dogality/features/my_dogs/domain/usecases/save_dog_profile.dart';
+import 'package:dogality/features/my_dogs/domain/usecases/upload_dog_photo.dart';
+import 'package:dogality/features/my_dogs/domain/usecases/watch_dog_profiles.dart';
+import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/network_access/data/repository/network_access_repository_impl.dart';
 import 'package:dogality/features/network_access/domain/repository/network_access_repository.dart';
 import 'package:dogality/features/network_access/presentation/cubit/network_access_cubit.dart';
@@ -58,6 +65,7 @@ import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:dogality/features/wallet/data/repositories/wallet_repository_impl.dart';
 import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
@@ -65,7 +73,11 @@ final GetIt sl = GetIt.instance;
 
 Future<void> initInjectionContainer() async {
   final appDatabase = AppDatabase();
+
   sl
+    ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
+    ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    ..registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance)
     ..registerLazySingleton<AppLinks>(AppLinks.new)
     ..registerLazySingleton<AppDatabase>(() => appDatabase)
     ..registerLazySingleton<MatchingEngine>(MatchingEngine.new)
@@ -99,8 +111,8 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(
         nonceService: sl<NonceService>(),
-        firebaseAuth: FirebaseAuth.instance,
-        firestore: FirebaseFirestore.instance,
+        firebaseAuth: sl(),
+        firestore: sl(),
         purchaseService: sl(),
       ),
     )
@@ -116,10 +128,16 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerLazySingleton<WalletRepository>(
-      WalletRepositoryImpl.new,
+      () => WalletRepositoryImpl(
+        firestore: sl(),
+        auth: sl(),
+      ),
     )
     ..registerLazySingleton<ReportsHistoryRepository>(
-      ReportsHistoryRepositoryImpl.new,
+      () => ReportsHistoryRepositoryImpl(
+        auth: sl(),
+        firestore: sl(),
+      ),
     )
     ..registerLazySingleton<NetworkAccessRepository>(
       () => NetworkAccessRepositoryImpl(connectionChecker: sl()),
@@ -128,7 +146,16 @@ Future<void> initInjectionContainer() async {
       () => DeepLinkRepositoryImpl(appLinks: sl()),
     )
     ..registerLazySingleton<QuizSessionHistoryRepository>(
-      () => QuizSessionHistoryRepositoryImpl(db: sl(), breedsLocalDataSource: sl()),
+      () => QuizSessionHistoryRepositoryImpl(
+        db: sl(),
+        breedsLocalDataSource: sl(),
+      ),
+    )
+    ..registerLazySingleton<DogProfileRepository>(
+      () => DogProfileRepositoryImpl(
+        firestore: sl(),
+        storage: sl(),
+      ),
     )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
@@ -136,6 +163,10 @@ Future<void> initInjectionContainer() async {
         matchingEngine: sl(),
       ),
     )
+    ..registerLazySingleton(() => WatchDogProfiles(repository: sl()))
+    ..registerLazySingleton(() => SaveDogProfile(repository: sl()))
+    ..registerLazySingleton(() => DeleteDogProfile(repository: sl()))
+    ..registerLazySingleton(() => UploadDogPhoto(repository: sl()))
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
     ..registerFactory<QuizCubit>(
       () => QuizCubit(
@@ -198,6 +229,15 @@ Future<void> initInjectionContainer() async {
         historyRepository: sl(),
         breed: breed,
         matchPercentage: matchPercentage,
+      ),
+    )
+    ..registerFactory(
+      () => DogProfileCubit(
+        breedsRepository: sl(),
+        watchDogProfiles: sl(),
+        saveDogProfile: sl(),
+        deleteDogProfile: sl(),
+        uploadDogPhoto: sl(),
       ),
     );
 }

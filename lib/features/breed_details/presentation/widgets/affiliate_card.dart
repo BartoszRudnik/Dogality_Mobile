@@ -37,7 +37,7 @@ class AffiliateCard extends StatelessWidget {
               ],
             ),
             backgroundColor: Colors.red.shade700,
-            behavior: SnackBarBehavior.floating,
+            behavior: SnackBarBehavior.fixed,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
@@ -59,13 +59,9 @@ class AffiliateCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final backgroundColor = isDark
-        ? AppColors.surfaceDark
-        : AppColors.backgroundLight;
+    final backgroundColor = isDark ? AppColors.surfaceDark : AppColors.backgroundLight;
     final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
-    final subtitleColor = isDark
-        ? AppColors.textDarkSecondary
-        : AppColors.textLightSecondary;
+    final subtitleColor = isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary;
 
     return GestureDetector(
       onTap: () => _launchUrl(context),

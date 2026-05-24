@@ -108,7 +108,7 @@ class SavedBreedsList extends StatelessWidget {
                           await historyCubit.add(result);
                         },
                       ),
-                      behavior: SnackBarBehavior.floating,
+                      behavior: SnackBarBehavior.fixed,
                       backgroundColor: AppColors.error,
                     ),
                   );

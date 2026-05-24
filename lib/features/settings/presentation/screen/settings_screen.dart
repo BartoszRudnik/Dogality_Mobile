@@ -87,7 +87,7 @@ class SettingsScreen extends StatelessWidget {
                     'Quiz reset successful',
                     style: TextStyle(color: AppColors.textDarkPrimary),
                   ),
-                  behavior: SnackBarBehavior.floating,
+                  behavior: SnackBarBehavior.fixed,
                   backgroundColor: AppColors.secondary,
                 ),
               );
@@ -177,7 +177,7 @@ class SettingsScreen extends StatelessWidget {
                     'Data cleared',
                     style: TextStyle(color: AppColors.textDarkPrimary),
                   ),
-                  behavior: SnackBarBehavior.floating,
+                  behavior: SnackBarBehavior.fixed,
                   backgroundColor: AppColors.secondary,
                 ),
               );
@@ -204,7 +204,7 @@ class SettingsScreen extends StatelessWidget {
               'Could not launch $url',
             ),
             backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
+            behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
               label: 'OK',
               textColor: Colors.white,

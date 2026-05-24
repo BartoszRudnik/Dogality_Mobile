@@ -30,7 +30,18 @@ class HistoryScreen extends HookWidget {
           automaticallyImplyLeading: false,
           actions: [
             IconButton(
-              icon: const Icon(Icons.settings_outlined),
+              icon: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.settings_outlined,
+                  color: AppColors.primary,
+                  size: 24,
+                ),
+              ),
               color: theme.appBarTheme.iconTheme?.color,
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(

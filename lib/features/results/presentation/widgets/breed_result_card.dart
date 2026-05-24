@@ -21,11 +21,9 @@ class BreedResultCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final cardBg = isDark ? AppColors.surfaceDark : Colors.white;
+    final cardBg = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
     const borderColor = AppColors.primary;
-    final titleColor = isDark
-        ? AppColors.textDarkPrimary
-        : AppColors.secondary;
+    final titleColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
 
     final tagBg = AppColors.primary.withValues(alpha: 0.15);
     final tagText = isDark ? AppColors.primary : const Color(0xFF009E91);
@@ -47,9 +45,7 @@ class BreedResultCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: cardBg,
           borderRadius: BorderRadius.circular(16),
-          border: isTopMatch
-              ? Border.all(color: borderColor, width: 2)
-              : null,
+          border: isTopMatch ? Border.all(color: borderColor, width: 2) : null,
           boxShadow: [
             if (!isDark)
               BoxShadow(
@@ -81,9 +77,7 @@ class BreedResultCard extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: isTopMatch
-                          ? AppColors.primary
-                          : Colors.black87,
+                      color: isTopMatch ? AppColors.primary : Colors.black87,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
