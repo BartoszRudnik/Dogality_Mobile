@@ -1,0 +1,31 @@
+{
+    "plans": [
+        {
+            "id": "leash_pulling_basic",
+            "title": "Stop Pulling on Leash",
+            "category": "leash",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "applicableBreedTags": [
+                "high_energy",
+                "hound",
+                "working"
+            ],
+            "sessions": [
+                {
+                    "id": "leash_001",
+                    "day": 1,
+                    "title": "The Stop & Wait",
+                    "steps": [
+                        "Put your dog on a standard leash in a quiet area.",
+                        "Start walking. The moment your dog pulls, stop completely.",
+                        "Wait silently until the leash goes slack.",
+                        "The moment there's slack — mark with 'Yes!' and keep walking.",
+                        "Repeat 10 times in 5 minutes."
+                    ],
+                    "tip": "No need to say anything when they pull. Silence is the message."
+                }
+            ]
+        }
+    ]
+}
