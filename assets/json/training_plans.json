@@ -391,6 +391,527 @@
                     ]
                 }
             ]
+        },
+        {
+            "id": "settle_on_mat",
+            "title": "Settle on Mat",
+            "category": "calm",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🛏️",
+            "description": "Teach your dog to relax on a mat instead of pacing, whining, or following you everywhere.",
+            "targetBreedTags": [
+                "companion",
+                "family",
+                "apartment",
+                "apartment_friendly",
+                "gentle",
+                "friendly"
+            ],
+            "targetBreedSpecsMax": {
+                "independence_level": 3
+            },
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "mat_001",
+                    "day": 1,
+                    "title": "Mat Means Relax",
+                    "tip": "The mat should feel magnetic. Reward the choice to step on it.",
+                    "steps": [
+                        "Place a mat or small blanket on the floor in a quiet room.",
+                        "The moment your dog looks at it, sniffs it, or steps on it — say 'Yes!' and toss a treat onto the mat.",
+                        "Keep rewarding every interaction with the mat.",
+                        "Do not ask for a sit or down yet. Let curiosity do the work.",
+                        "Repeat for 5 minutes until your dog starts returning to the mat on purpose.",
+                        "End while your dog still wants more."
+                    ]
+                },
+                {
+                    "id": "mat_002",
+                    "day": 2,
+                    "title": "Down on the Mat",
+                    "tip": "Reward lower and calmer behavior more heavily than excited movement.",
+                    "steps": [
+                        "Wait for your dog to step onto the mat.",
+                        "Lure them gently into a down if needed.",
+                        "The moment elbows hit the mat — say 'Yes!' and reward between their paws.",
+                        "Feed slowly to keep the body low and calm.",
+                        "Pause between treats to encourage staying relaxed.",
+                        "Practice 10 successful downs on the mat."
+                    ]
+                },
+                {
+                    "id": "mat_003",
+                    "day": 3,
+                    "title": "Real Life Settle",
+                    "tip": "Calmness is the goal, not obedience for obedience's sake.",
+                    "steps": [
+                        "Send or lure your dog to the mat while you sit nearby.",
+                        "Reward every few seconds for staying calm on the mat.",
+                        "Gradually increase the time between rewards.",
+                        "If your dog leaves, calmly reset and start again.",
+                        "Practice while you read, work, or drink coffee.",
+                        "Finish after 3 successful calm minutes."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "impulse_control_basic",
+            "title": "Impulse Control Basics",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🧠",
+            "description": "Teach your dog to pause and think before grabbing, lunging, or bursting forward.",
+            "targetBreedTags": [
+                "active",
+                "working",
+                "herding",
+                "guard",
+                "smart",
+                "intense"
+            ],
+            "targetBreedSpecsMin": {
+                "energy_level": 4
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "impulse_001",
+                    "day": 1,
+                    "title": "Wait for the Hand to Open",
+                    "tip": "Self-control starts when your dog learns that pushing never works.",
+                    "steps": [
+                        "Place a treat in your closed fist and let your dog investigate.",
+                        "Stay still and silent while they lick, paw, or nose your hand.",
+                        "The moment they back off even slightly — say 'Yes!' and open your hand.",
+                        "If they dive for the treat, close your hand again.",
+                        "Repeat until your dog quickly learns that backing off makes rewards appear.",
+                        "Practice 15 repetitions."
+                    ]
+                },
+                {
+                    "id": "impulse_002",
+                    "day": 2,
+                    "title": "Food Bowl Patience",
+                    "tip": "Lowering the bowl is the reward. Rushing makes it go away.",
+                    "steps": [
+                        "Prepare your dog's food bowl and hold it at chest height.",
+                        "Lower it slowly toward the floor.",
+                        "If your dog jumps or surges forward, lift it back up immediately.",
+                        "Lower it again only when they are calmer.",
+                        "Put the bowl down only when they can wait without lunging.",
+                        "Practice 5 calm bowl placements."
+                    ]
+                },
+                {
+                    "id": "impulse_003",
+                    "day": 3,
+                    "title": "Doorway Pause",
+                    "tip": "A dog who can pause at a doorway is easier to manage everywhere else.",
+                    "steps": [
+                        "Walk to a closed door with your dog on leash.",
+                        "Reach for the handle and begin opening the door slowly.",
+                        "If your dog surges forward, close the door again.",
+                        "If they pause — say 'Yes!' and open the door a little more.",
+                        "Release them through only when they stay calm.",
+                        "Repeat 10 times at different doors."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "leave_it_basic",
+            "title": "Leave It Essentials",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "✋",
+            "description": "Teach your dog to back off from food, trash, and tempting objects on cue.",
+            "targetBreedTags": [
+                "hunting",
+                "hound",
+                "scent_hound",
+                "active",
+                "working",
+                "terrier"
+            ],
+            "targetBreedSpecsMin": {
+                "energy_level": 3
+            },
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "leaveit_001",
+                    "day": 1,
+                    "title": "Closed Fist Leave It",
+                    "tip": "Reward from the other hand so your dog learns to disengage instead of fighting harder.",
+                    "steps": [
+                        "Put a treat in your closed fist and present it to your dog.",
+                        "Let them sniff, lick, and investigate without moving your hand.",
+                        "The moment they pull away or stop trying — say 'Yes!' and reward from the other hand.",
+                        "Repeat until they immediately back off when they see the closed fist.",
+                        "Keep the rhythm fast and clear.",
+                        "Do 15 repetitions."
+                    ]
+                },
+                {
+                    "id": "leaveit_002",
+                    "day": 2,
+                    "title": "Open Palm Test",
+                    "tip": "Only make it harder when your dog is winning the easy version.",
+                    "steps": [
+                        "Hold a treat on your open palm.",
+                        "If your dog moves toward it, close your hand immediately.",
+                        "If they hesitate or look away — say 'Yes!' and reward from the other hand.",
+                        "Gradually increase how long the treat stays visible.",
+                        "Do not rush to verbal cue yet unless they are succeeding easily.",
+                        "Practice for 5 minutes."
+                    ]
+                },
+                {
+                    "id": "leaveit_003",
+                    "day": 3,
+                    "title": "Floor Leave It",
+                    "tip": "Your foot is your safety net. Use it to prevent mistakes, not to scare the dog.",
+                    "steps": [
+                        "Place a treat on the floor and cover it lightly with your foot.",
+                        "Wait for your dog to stop trying to get it.",
+                        "The moment they disengage and look away — say 'Yes!' and reward from your hand.",
+                        "Repeat until your dog reliably backs off from the floor item.",
+                        "Add the cue 'leave it' once the pattern is clear.",
+                        "Practice 12 successful reps."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "door_manners",
+            "title": "Door Manners",
+            "category": "behavior",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🚪",
+            "description": "Teach your dog to stop rushing doors and wait calmly before exiting.",
+            "targetBreedTags": [
+                "active",
+                "guard",
+                "working",
+                "herding",
+                "companion",
+                "family"
+            ],
+            "targetBreedSpecsMin": {
+                "energy_level": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "door_001",
+                    "day": 1,
+                    "title": "Crack the Door",
+                    "tip": "The opening door is the reward. Calmness keeps it open.",
+                    "steps": [
+                        "Put your dog on leash and stand at the door.",
+                        "Begin opening the door just an inch.",
+                        "If your dog moves forward, close it immediately.",
+                        "If they stay back or hesitate, say 'Yes!' and open it a little more.",
+                        "Repeat until your dog understands that rushing closes doors.",
+                        "Do 10 repetitions."
+                    ]
+                },
+                {
+                    "id": "door_002",
+                    "day": 2,
+                    "title": "Wait at the Threshold",
+                    "tip": "Teach the line at the doorway like it matters.",
+                    "steps": [
+                        "Open the door halfway while your dog waits inside.",
+                        "Mark and reward any pause before crossing the threshold.",
+                        "If your dog steps through uninvited, calmly guide them back and reset.",
+                        "Gradually build a 2 to 3 second pause.",
+                        "Keep your body calm and predictable.",
+                        "Practice 10 clean reps."
+                    ]
+                },
+                {
+                    "id": "door_003",
+                    "day": 3,
+                    "title": "Release Through the Door",
+                    "tip": "A release cue makes the rule clear: wait first, then go.",
+                    "steps": [
+                        "Ask your dog to pause at the open door.",
+                        "Count to two silently.",
+                        "Say a release word like 'okay' and walk through together.",
+                        "If they break early, reset without frustration.",
+                        "Reward the best calm exits heavily.",
+                        "Practice with front door, yard gate, and crate if possible."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "drop_it_basic",
+            "title": "Drop It Basics",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🦴",
+            "description": "Teach your dog to release toys and objects without tugging, guarding, or chasing.",
+            "targetBreedTags": [
+                "playful",
+                "retriever",
+                "hunting",
+                "working",
+                "family",
+                "active"
+            ],
+            "targetBreedSpecsMin": {
+                "energy_level": 3
+            },
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "dropit_001",
+                    "day": 1,
+                    "title": "Trade Up",
+                    "tip": "Dropping should feel profitable, not like losing the prize.",
+                    "steps": [
+                        "Give your dog a low-value toy.",
+                        "Present a high-value treat at their nose.",
+                        "The moment they release the toy — say 'Yes!' and give the treat.",
+                        "Return the toy right after to show that releasing does not always end the game.",
+                        "Repeat 10 times.",
+                        "Keep it playful and easy."
+                    ]
+                },
+                {
+                    "id": "dropit_002",
+                    "day": 2,
+                    "title": "Add the Cue",
+                    "tip": "Say the cue right before the release, not after it already happened.",
+                    "steps": [
+                        "Offer the toy again.",
+                        "Say 'drop it' once, then present the treat.",
+                        "When your dog lets go — say 'Yes!' and reward.",
+                        "Return the toy after a few repetitions.",
+                        "Repeat until the cue starts predicting the release.",
+                        "Practice for 5 minutes."
+                    ]
+                },
+                {
+                    "id": "dropit_003",
+                    "day": 3,
+                    "title": "Drop During Play",
+                    "tip": "The real test is mid-excitement, not in a quiet drill.",
+                    "steps": [
+                        "Play a short game of tug or fetch.",
+                        "Pause the game and say 'drop it' once.",
+                        "Reward the release with a treat or by restarting the game.",
+                        "Keep sessions short so arousal stays manageable.",
+                        "If your dog gets stuck, go back to easier object trades.",
+                        "Practice 8 successful drops."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "confidence_builder",
+            "title": "Confidence Builder",
+            "category": "confidence",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🌟",
+            "description": "Help sensitive or cautious dogs feel safer, braver, and more willing to explore.",
+            "targetBreedTags": [
+                "gentle",
+                "companion",
+                "primitive",
+                "toy",
+                "family",
+                "apartment"
+            ],
+            "targetBreedSpecsMax": {
+                "protectiveness": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "confidence_001",
+                    "day": 1,
+                    "title": "Easy Wins",
+                    "tip": "Confidence grows from success, not pressure.",
+                    "steps": [
+                        "Start with 3 cues your dog already knows well.",
+                        "Reward each success generously with praise and treats.",
+                        "Keep your voice calm and upbeat.",
+                        "Avoid introducing anything difficult today.",
+                        "The goal is for your dog to feel competent and successful.",
+                        "End after 5 minutes of easy wins."
+                    ]
+                },
+                {
+                    "id": "confidence_002",
+                    "day": 2,
+                    "title": "Explore Something New",
+                    "tip": "Let the dog choose curiosity. Never force approach.",
+                    "steps": [
+                        "Place one new, non-scary object in the room, like a box or umbrella on the floor.",
+                        "Let your dog notice it from a distance.",
+                        "Reward any glance, step toward it, or sniff.",
+                        "If your dog backs away, that's okay — reduce pressure and keep rewarding observation.",
+                        "Allow exploration at your dog's pace.",
+                        "Finish before they feel overwhelmed."
+                    ]
+                },
+                {
+                    "id": "confidence_003",
+                    "day": 3,
+                    "title": "Confidence Walk",
+                    "tip": "Short, successful outings beat long stressful ones.",
+                    "steps": [
+                        "Take your dog to a calm environment with space to move freely.",
+                        "Reward voluntary check-ins and curious sniffing.",
+                        "Let your dog choose the pace whenever possible.",
+                        "Avoid crowded or noisy places for now.",
+                        "Leave while your dog still feels comfortable.",
+                        "Celebrate calm bravery, not forced exposure."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "polite_passing",
+            "title": "Polite Passing",
+            "category": "walking",
+            "difficulty": "intermediate",
+            "durationMinutes": 5,
+            "emoji": "🚶",
+            "description": "Teach your dog to stay calm when passing people, dogs, bikes, or distractions on walks.",
+            "targetBreedTags": [
+                "active",
+                "guard",
+                "herding",
+                "working",
+                "smart",
+                "intense"
+            ],
+            "targetBreedSpecsMin": {
+                "protectiveness": 3,
+                "energy_level": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "passing_001",
+                    "day": 1,
+                    "title": "Mark the Trigger",
+                    "tip": "Distance is your friend. Start far enough away that your dog can still think.",
+                    "steps": [
+                        "Spot a mild distraction at a comfortable distance.",
+                        "The moment your dog notices it, say 'Yes!' and feed a treat.",
+                        "Repeat every time they look calmly at the trigger.",
+                        "If your dog gets too excited, create more distance immediately.",
+                        "Your goal is calm noticing, not perfect obedience.",
+                        "Do 10 successful trigger-mark-reward reps."
+                    ]
+                },
+                {
+                    "id": "passing_002",
+                    "day": 2,
+                    "title": "Look Then Look Back",
+                    "tip": "The win is re-engagement with you after noticing the world.",
+                    "steps": [
+                        "Stand far from a passing trigger.",
+                        "Let your dog look at it briefly.",
+                        "The moment they look back at you — say 'Yes!' and reward.",
+                        "If they cannot disengage, the trigger is too close.",
+                        "Keep reps short and easy.",
+                        "Practice for 5 minutes."
+                    ]
+                },
+                {
+                    "id": "passing_003",
+                    "day": 3,
+                    "title": "Walk Past Calmly",
+                    "tip": "Movement makes it harder. Lower the difficulty if needed.",
+                    "steps": [
+                        "Begin walking parallel to a mild distraction at a safe distance.",
+                        "Reward your dog for checking in with you while moving.",
+                        "If they stay calm, gradually reduce distance slightly.",
+                        "If they tense up, arc away and create space.",
+                        "Keep the leash loose and your voice neutral.",
+                        "End after 6 calm passes."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "place_command_basic",
+            "title": "Place Command",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "📍",
+            "description": "Teach your dog to go to a specific spot and stay there calmly until released.",
+            "targetBreedTags": [
+                "smart",
+                "working",
+                "herding",
+                "family",
+                "companion",
+                "guard"
+            ],
+            "targetBreedSpecsMin": {
+                "trainability": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "place_001",
+                    "day": 1,
+                    "title": "Go to Place",
+                    "tip": "The place should become clear and rewarding before you ask for duration.",
+                    "steps": [
+                        "Choose a bed, mat, or low platform as the place target.",
+                        "Lure your dog onto it with a treat.",
+                        "The moment all four paws are on — say 'Yes!' and reward.",
+                        "Release them off and repeat.",
+                        "Keep reps quick and clear.",
+                        "Practice 15 repetitions."
+                    ]
+                },
+                {
+                    "id": "place_002",
+                    "day": 2,
+                    "title": "Add the Cue",
+                    "tip": "Say the cue before the movement once the pattern is obvious.",
+                    "steps": [
+                        "Point to the place and say 'place' once.",
+                        "Lure if needed, then reward on the mat or bed.",
+                        "Pause briefly before releasing.",
+                        "Reduce the lure little by little.",
+                        "Reward heavily for fast, confident responses.",
+                        "Practice 12 reps."
+                    ]
+                },
+                {
+                    "id": "place_003",
+                    "day": 3,
+                    "title": "Build Duration",
+                    "tip": "Reward calm staying, not just arriving.",
+                    "steps": [
+                        "Send your dog to place.",
+                        "Wait 2 seconds, then reward on the spot.",
+                        "Gradually increase duration to 5, then 10 seconds.",
+                        "If your dog leaves early, calmly reset and make it easier.",
+                        "Add a release word when finished.",
+                        "End after 5 strong holds."
+                    ]
+                }
+            ]
         }
     ]
 }
