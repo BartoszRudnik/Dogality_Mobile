@@ -1,5 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
-import 'package:dogality/features/dog_training/presentation/page/dog_profile_page.dart';
+import 'package:dogality/features/dog_training/presentation/page/dog_details_page.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_menu.dart';
@@ -41,7 +41,7 @@ class DogProfileCard extends HookWidget {
         if (breed != null) {
           await navigator.push(
             MaterialPageRoute<void>(
-              builder: (context) => DogProfilePage(
+              builder: (context) => DogDetailsPage(
                 dog: dog,
                 breed: breed,
               ),

@@ -6,17 +6,19 @@ import 'package:flutter/material.dart';
 class DogProfileCardMenu extends StatelessWidget {
   const DogProfileCardMenu({
     required this.dog,
+    this.iconColor,
     super.key,
   });
 
   final DogProfile dog;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
-      icon: const Icon(
+      icon:  Icon(
         Icons.more_vert,
-        color: AppColors.primary,
+        color: iconColor ?? AppColors.primary,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),

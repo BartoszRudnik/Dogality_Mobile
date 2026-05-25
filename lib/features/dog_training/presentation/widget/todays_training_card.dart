@@ -22,7 +22,7 @@ class TodaysTrainingCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
-          color: Theme.of(context).colorScheme.primaryContainer,
+          color: Theme.of(context).cardColor,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,7 +30,7 @@ class TodaysTrainingCard extends StatelessWidget {
             Text('${plan.emoji} ${plan.title}'),
             const SizedBox(height: 8),
             Text('${plan.durationMinutes} min · ${plan.difficulty}'),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             FilledButton(
               onPressed: onTap,
               child: Text(isCompleted ? 'Repeat Session' : 'Start Today’s Training'),

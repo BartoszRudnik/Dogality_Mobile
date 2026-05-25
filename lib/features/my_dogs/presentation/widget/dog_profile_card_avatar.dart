@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 class DogProfileCardAvatar extends StatelessWidget {
   const DogProfileCardAvatar({
     required this.dog,
+    this.borderRadius,
     super.key,
   });
 
   final DogProfile dog;
+  final BorderRadius? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +24,13 @@ class DogProfileCardAvatar extends StatelessWidget {
               errorBuilder: (_, _, _) => DogImage(
                 imageUrl: dog.breedImageEndpointUrl,
                 heroTag: '${dog.id}_my_dogs_avatar',
+                borderRadius: borderRadius,
               ),
             )
           : DogImage(
               imageUrl: dog.breedImageEndpointUrl,
               heroTag: '${dog.id}_my_dogs_avatar',
+              borderRadius: borderRadius,
             ),
     );
   }
