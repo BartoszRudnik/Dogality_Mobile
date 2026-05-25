@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
 import 'package:dogality/features/dog_training/presentation/page/training_session_page.dart';
@@ -141,16 +142,15 @@ class DogProfileScreen extends HookWidget {
     required TrainingPlan plan,
     required List<String> completedSessionIds,
   }) async {
-    final session = plan.sessions.firstWhere(
-      (item) => !completedSessionIds.contains(item.id),
-      orElse: () => plan.sessions.first,
+    final todaysSession = plan.sessions.firstWhereOrNull(
+      (session) => !completedSessionIds.contains(session.id),
     );
 
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => TrainingSessionPage(
           title: plan.title,
-          session: session,
+          session: todaysSession ?? plan.sessions.first,
         ),
       ),
     );
