@@ -80,7 +80,7 @@ class DogProfileCubit extends Cubit<DogProfileState> {
       breedId: breedId,
       breedName: breedName,
       name: name,
-      breedImageEndpointUrl: breedData?.imageUrlEndpoint,
+      breedImageEndpointUrl: breedData!.imageUrlEndpoint,
       birthDate: birthDate,
       matchPercent: matchPercent,
       quizSessionId: quizSessionId,

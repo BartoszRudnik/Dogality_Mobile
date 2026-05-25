@@ -12,19 +12,21 @@ class MyDogsLoadingView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
       itemCount: 3,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (_, _) => const _DogCardSkeleton(),
+      itemBuilder: (_, _) => const DogCardSkeleton(),
     );
   }
 }
 
-class _DogCardSkeleton extends StatefulWidget {
-  const _DogCardSkeleton();
+class DogCardSkeleton extends StatefulWidget {
+  const DogCardSkeleton({
+    super.key,
+  });
 
   @override
-  State<_DogCardSkeleton> createState() => _DogCardSkeletonState();
+  State<DogCardSkeleton> createState() => DogCardSkeletonState();
 }
 
-class _DogCardSkeletonState extends State<_DogCardSkeleton> with SingleTickerProviderStateMixin {
+class DogCardSkeletonState extends State<DogCardSkeleton> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _animation;
 
