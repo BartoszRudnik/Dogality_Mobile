@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
 import 'package:dogality/features/dog_training/presentation/page/training_session_page.dart';
@@ -25,19 +26,24 @@ class DogProfileScreen extends HookWidget {
     final theme = Theme.of(context);
     final cubit = context.read<DogTrainingCubit>();
 
+    final userId = useMemoized(
+      () => context.read<AuthCubit>().state.user.id,
+    );
+
     useEffect(
       () {
         cubit
             .load(
+              dogId: dog.id,
               breedTags: breed.tags,
               breedSpecs: breed.specs,
-              completedSessionIds: dog.completedSessionIds,
+              userId: userId,
             )
             .ignore();
 
         return null;
       },
-      [breed.id, dog.id],
+      [cubit, dog.id, breed.id, userId],
     );
 
     return Scaffold(
@@ -151,6 +157,7 @@ class DogProfileScreen extends HookWidget {
         builder: (context) => TrainingSessionPage(
           title: plan.title,
           session: todaysSession ?? plan.sessions.first,
+          dogProfile: dog,
         ),
       ),
     );

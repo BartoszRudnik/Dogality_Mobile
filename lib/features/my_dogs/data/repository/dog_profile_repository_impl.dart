@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
+import 'package:dogality/features/my_dogs/data/datasource/dog_remote_datasource.dart';
 import 'package:dogality/features/my_dogs/data/models/dog_profile_model.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/domain/repository/dog_profile_repository.dart';
@@ -12,11 +13,14 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
   const DogProfileRepositoryImpl({
     required FirebaseFirestore firestore,
     required FirebaseStorage storage,
-  }) : _storage = storage,
+    required DogRemoteDataSource dogRemoteDataSource,
+  }) : _dogRemoteDataSource = dogRemoteDataSource,
+       _storage = storage,
        _firestore = firestore;
 
   final FirebaseFirestore _firestore;
   final FirebaseStorage _storage;
+  final DogRemoteDataSource _dogRemoteDataSource;
 
   CollectionReference _col(String userId) => _firestore
       .collection(
@@ -28,6 +32,28 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
       .collection(
         'dogs',
       );
+
+  @override
+  Future<void> completeSession(
+    String dogId,
+    String sessionId,
+    String userId,
+  ) {
+    return _dogRemoteDataSource.completeSession(
+      dogId: dogId,
+      sessionId: sessionId,
+      userId: userId,
+    );
+  }
+
+  @override
+  Stream<DogProfile> watchDog(
+    String dogId,
+    String userId,
+  ) => _dogRemoteDataSource.watchDog(
+    dogId: dogId,
+    userId: userId,
+  );
 
   @override
   Stream<List<DogProfile>> watchDogProfiles(String userId) {
