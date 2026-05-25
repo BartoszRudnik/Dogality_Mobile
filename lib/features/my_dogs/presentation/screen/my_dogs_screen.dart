@@ -25,26 +25,16 @@ class MyDogsScreen extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () => openAddDogSheet(context),
-            icon: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.add,
-                color: AppColors.primary,
-                size: 24,
-              ),
-            ),
-          ),
-        ],
+
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.transparent,
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => openAddDogSheet(context),
+        label: const Text('Add another Dog'),
+        icon: const Icon(Icons.add),
+        backgroundColor: AppColors.primary,
       ),
       body: SafeArea(
         child: BlocBuilder<DogProfileCubit, DogProfileState>(
