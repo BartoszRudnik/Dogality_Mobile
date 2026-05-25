@@ -56,6 +56,10 @@ class MyDogsScreen extends StatelessWidget {
                     ? MyDogsEmptyView(isSaving: state is DogProfileSaving)
                     : MyDogsLoadedView(dogs: dogs, isSaving: state is DogProfileSaving),
               DogProfileError(:final message) => MyDogsErrorView(message: message),
+              DogProfileDeleting(:final dogs, :final deletingDogId) =>
+                dogs.isEmpty
+                    ? MyDogsEmptyView(isSaving: deletingDogId.isNotEmpty)
+                    : MyDogsLoadedView(dogs: dogs, isSaving: deletingDogId.isNotEmpty),
             };
           },
         ),
