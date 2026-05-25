@@ -74,15 +74,13 @@ class DogProfileCubit extends Cubit<DogProfileState> {
 
     final breedData = await _breedsRepository.getBreedById(breedId);
 
-    print(breedData!.imageUrlEndpoint);
-
     final profile = DogProfile(
       id: '',
       userId: userId,
       breedId: breedId,
       breedName: breedName,
       name: name,
-      breedImageEndpointUrl: breedData.imageUrlEndpoint,
+      breedImageEndpointUrl: breedData?.imageUrlEndpoint,
       birthDate: birthDate,
       matchPercent: matchPercent,
       quizSessionId: quizSessionId,

@@ -32,7 +32,9 @@ class DogProfileModel extends DogProfile {
       matchPercent: data['matchPercent'] as int?,
       quizSessionId: data['quizSessionId'] as String?,
       createdAt: (data['createdAt'] as Timestamp).toDate(),
-      completedSessionIds: data['completedSessionIds'] as List<String>? ?? [],
+      completedSessionIds: List<String>.from(
+        (data['completedSessionIds'] as List<dynamic>?) ?? const [],
+      ),
     );
   }
 
