@@ -1,5 +1,6 @@
 import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/training_session_cubit.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,6 +16,8 @@ class TrainingSessionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
@@ -47,17 +50,19 @@ class TrainingSessionScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   if (state.session.tip.isNotEmpty)
                     Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
                         color: Theme.of(context).cardColor,
                       ),
-                      child: Text('💡 ${state.session.tip}'),
+                      child: Text(
+                        '💡 ${state.session.tip}',
+                      ),
                     ),
                   const Spacer(),
                   SizedBox(
                     width: double.infinity,
-                    child: FilledButton(
+                    child: ElevatedButton(
                       onPressed: state.isCompleting
                           ? null
                           : () async {
@@ -68,8 +73,21 @@ class TrainingSessionScreen extends StatelessWidget {
                                 context.read<TrainingSessionCubit>().nextStep();
                               }
                             },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
                       child: Text(
                         state.isLastStep ? 'Complete Session' : 'Got it, next step',
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
