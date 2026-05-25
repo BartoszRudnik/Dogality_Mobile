@@ -22,6 +22,20 @@ class DogProfileLoaded extends DogProfileState {
   List<Object?> get props => [dogs];
 }
 
+class DogProfileDeleting extends DogProfileState {
+  const DogProfileDeleting({
+    required this.dogs,
+    required this.deletingDogId,
+  });
+
+  final List<DogProfile> dogs;
+  final String deletingDogId;
+
+  @override
+  @override
+  List<Object?> get props => [dogs, deletingDogId];
+}
+
 class DogProfileSaving extends DogProfileState {
   const DogProfileSaving({
     required this.dogs,

@@ -107,6 +107,15 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   }
 
   Future<bool> deleteDog(String userId, String dogId) async {
+    final currentDogs = state is DogProfileLoaded ? (state as DogProfileLoaded).dogs : <DogProfile>[];
+
+    emit(
+      DogProfileDeleting(
+        dogs: currentDogs,
+        deletingDogId: dogId,
+      ),
+    );
+
     final result = await _deleteDogProfile(userId, dogId);
 
     switch (result) {

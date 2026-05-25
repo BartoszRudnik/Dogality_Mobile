@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
@@ -6,6 +7,8 @@ import 'package:dogality/features/dog_training/presentation/page/training_sessio
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
 import 'package:dogality/features/dog_training/presentation/widget/training_plan_card.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
+import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
+import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_menu.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,7 +53,28 @@ class DogProfileScreen extends HookWidget {
       appBar: AppBar(
         title: Text(
           dog.name,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
+        centerTitle: true,
+        backgroundColor: theme.scaffoldBackgroundColor,
+        elevation: 0,
+        actions: [
+          BlocProvider<DogProfileCubit>(
+            create: (context) => sl(),
+            child: BlocListener<DogProfileCubit, DogProfileState>(
+              listener: (context, state) {
+                if (state is DogProfileDeleting) {
+                  Navigator.of(context).pop();
+                }
+              },
+              child: DogProfileCardMenu(
+                dog: dog,
+              ),
+            ),
+          ),
+        ],
       ),
       body: BlocBuilder<DogTrainingCubit, DogTrainingState>(
         builder: (context, state) {
