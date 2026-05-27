@@ -151,31 +151,34 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
   }
 
   @override
-  Future<Result<String, AppFailure>> uploadDogPhoto(String userId, String dogId, File photo) async {
+  Future<Result<String, AppFailure>> uploadDogPhoto(
+    String userId,
+    String dogId,
+    File photo,
+  ) async {
     try {
-      final ref = _storage.ref('users/$userId/dogs/$dogId');
-      await ref.putFile(photo);
+      final path = 'users/$userId/dogs/$dogId/profile.jpg';
+      final ref = _storage.ref(path);
+
+      await ref.putFile(
+        photo,
+        SettableMetadata(
+          contentType: 'image/jpeg',
+        ),
+      );
 
       final url = await ref.getDownloadURL();
 
-      await _col(
-            userId,
-          )
-          .doc(
-            dogId,
-          )
-          .update(
-            {
-              'photoUrl': url,
-            },
-          );
+      await _col(userId).doc(dogId).update({
+        'photoUrl': url,
+        'photoPath': path,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
 
       return Success(url);
     } on Exception catch (e) {
       return Failure(
-        ServerFailure(
-          e.toString(),
-        ),
+        ServerFailure(e.toString()),
       );
     }
   }
