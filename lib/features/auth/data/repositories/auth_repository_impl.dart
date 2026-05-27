@@ -170,23 +170,14 @@ class AuthRepositoryImpl implements AuthRepository {
     if (user == null) return;
 
     final isAppleUser = user.providerData.any((p) => p.providerId == 'apple.com');
+
     if (isAppleUser) {
       await _reauthenticateWithApple(user);
     }
 
-    final uid = user.uid;
-
-    await _deleteSubcollection(uid, 'unlocked_reports');
-    await _deleteSubcollection(uid, 'unlocked_comparisons');
-    await _deleteSubcollection(uid, 'dogs');
-
-    await _firestore.collection('users').doc(uid).delete();
-
-    await _firestore.collection('purchases').doc(uid).delete();
+    await _functions.httpsCallable('deleteUserAccount').call<void>();
 
     await _purchaseService.logOut();
-    await user.delete();
-
     await signInWithRevenueCat();
   }
 
@@ -221,18 +212,6 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     await user.reauthenticateWithCredential(oauthCredential);
-  }
-
-  Future<void> _deleteSubcollection(String uid, String subcollection) async {
-    final snap = await _firestore.collection('users').doc(uid).collection(subcollection).get();
-
-    final batch = _firestore.batch();
-    for (final doc in snap.docs) {
-      batch.delete(doc.reference);
-    }
-    if (snap.docs.isNotEmpty) {
-      await batch.commit();
-    }
   }
 
   Future<void> _upsertAppleUserProfile(
