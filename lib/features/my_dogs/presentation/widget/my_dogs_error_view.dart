@@ -58,6 +58,7 @@ class MyDogsErrorView extends StatelessWidget {
                 style: textTheme.bodyMedium?.copyWith(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
+                  color: Colors.white,
                 ),
               ),
               style: ElevatedButton.styleFrom(

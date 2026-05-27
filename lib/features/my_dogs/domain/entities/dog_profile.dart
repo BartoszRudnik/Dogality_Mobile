@@ -8,7 +8,8 @@ class DogProfile extends Equatable {
     required this.breedName,
     required this.name,
     required this.createdAt,
-    this.breedImageEndpointUrl,
+    required this.breedImageEndpointUrl,
+    this.completedSessionIds = const [],
     this.photoUrl,
     this.birthDate,
     this.matchPercent,
@@ -20,7 +21,8 @@ class DogProfile extends Equatable {
   final String breedId;
   final String breedName;
   final String name;
-  final String? breedImageEndpointUrl;
+  final List<String> completedSessionIds;
+  final String breedImageEndpointUrl;
   final String? photoUrl;
   final DateTime? birthDate;
   final int? matchPercent;
@@ -38,5 +40,5 @@ class DogProfile extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, userId, breedId, name, photoUrl, birthDate];
+  List<Object?> get props => [id, userId, breedId, name, photoUrl, birthDate, completedSessionIds];
 }

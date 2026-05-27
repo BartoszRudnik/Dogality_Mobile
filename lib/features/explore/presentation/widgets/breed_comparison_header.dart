@@ -20,6 +20,7 @@ class BreedComparisonHeader extends StatelessWidget {
             breed: breed,
             matchPercentage: 0,
           ),
+          settings: const RouteSettings(name: 'BreedDetailsPage'),
         ),
       ),
       child: Column(

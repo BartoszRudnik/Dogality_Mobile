@@ -97,7 +97,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = userCredential.user;
     if (user == null) return;
 
-    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _migrateUserData(fromUid: oldRcUserId, toUid: user.uid);
 
     await _purchaseService.logIn(user.uid);
 
@@ -121,7 +121,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = credential.user;
     if (user == null) return;
 
-    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _migrateUserData(fromUid: oldRcUserId, toUid: user.uid);
     await _purchaseService.logIn(user.uid);
     await signInWithRevenueCat();
   }
@@ -150,7 +150,7 @@ class AuthRepositoryImpl implements AuthRepository {
       },
     });
 
-    await _migrateAndCleanup(fromUid: oldRcUserId, toUid: user.uid);
+    await _migrateUserData(fromUid: oldRcUserId, toUid: user.uid);
     await _purchaseService.logIn(user.uid);
     await signInWithRevenueCat();
   }
@@ -170,83 +170,27 @@ class AuthRepositoryImpl implements AuthRepository {
     if (user == null) return;
 
     final isAppleUser = user.providerData.any((p) => p.providerId == 'apple.com');
+
     if (isAppleUser) {
       await _reauthenticateWithApple(user);
     }
 
-    final uid = user.uid;
-
-    await _deleteSubcollection(uid, 'unlocked_reports');
-    await _deleteSubcollection(uid, 'unlocked_comparisons');
-
-    await _firestore.collection('users').doc(uid).delete();
-
-    await _firestore.collection('purchases').doc(uid).delete();
+    await _functions.httpsCallable('deleteUserAccount').call<void>();
 
     await _purchaseService.logOut();
-    await user.delete();
-
     await signInWithRevenueCat();
   }
 
-  Future<void> _migrateAndCleanup({
+  Future<void> _migrateUserData({
     required String fromUid,
     required String toUid,
   }) async {
     if (fromUid == toUid) return;
 
-    try {
-      final oldDocRef = _firestore.collection('users').doc(fromUid);
-      final newDocRef = _firestore.collection('users').doc(toUid);
-      final oldDoc = await oldDocRef.get();
-
-      if (!oldDoc.exists) return;
-
-      final oldData = oldDoc.data();
-      final oldCredits = (oldData?['wallet'] as Map<String, dynamic>?)?['report_credits'] as int? ?? 0;
-
-      final unlockedReports = await oldDocRef.collection('unlocked_reports').get();
-      final unlockedComparisons = await oldDocRef.collection('unlocked_comparisons').get();
-
-      final batch = _firestore.batch();
-
-      if (oldCredits > 0) {
-        batch.set(
-          newDocRef,
-          {
-            'wallet': {'report_credits': FieldValue.increment(oldCredits)},
-          },
-          SetOptions(merge: true),
-        );
-      }
-
-      for (final doc in unlockedReports.docs) {
-        batch.set(
-          newDocRef.collection('unlocked_reports').doc(doc.id),
-          doc.data(),
-          SetOptions(merge: true),
-        );
-      }
-
-      for (final doc in unlockedComparisons.docs) {
-        batch.set(
-          newDocRef.collection('unlocked_comparisons').doc(doc.id),
-          doc.data(),
-          SetOptions(merge: true),
-        );
-      }
-
-      batch.delete(oldDocRef);
-
-      await batch.commit();
-
-      for (final doc in unlockedReports.docs) {
-        await oldDocRef.collection('unlocked_reports').doc(doc.id).delete();
-      }
-      for (final doc in unlockedComparisons.docs) {
-        await oldDocRef.collection('unlocked_comparisons').doc(doc.id).delete();
-      }
-    } on Exception catch (_) {}
+    await _functions.httpsCallable('migrateUserData').call<void>({
+      'fromUid': fromUid,
+      'toUid': toUid,
+    });
   }
 
   Future<void> _reauthenticateWithApple(User user) async {
@@ -268,18 +212,6 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     await user.reauthenticateWithCredential(oauthCredential);
-  }
-
-  Future<void> _deleteSubcollection(String uid, String subcollection) async {
-    final snap = await _firestore.collection('users').doc(uid).collection(subcollection).get();
-
-    final batch = _firestore.batch();
-    for (final doc in snap.docs) {
-      batch.delete(doc.reference);
-    }
-    if (snap.docs.isNotEmpty) {
-      await batch.commit();
-    }
   }
 
   Future<void> _upsertAppleUserProfile(

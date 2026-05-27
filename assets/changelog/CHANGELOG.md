@@ -3,3 +3,12 @@
 ## v1.0.0
 *   Initial release of Dogality!
 *   Browse over 85 dog breeds.
+
+## v1.0.1
+- Added **My Dogs** — create and manage profiles for your own dogs with photo, name, and breed.
+- Added **Training Plans** — personalized training programs, each with daily step-by-step sessions.
+- Training plans are matched to your dog's breed and personality traits.
+- Improved account linking — your dogs, credits, and unlocked reports are now safely transferred when you sign in after using the app anonymously.
+- Bug fixes and performance improvements.
+
+

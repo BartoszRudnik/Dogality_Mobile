@@ -1,0 +1,172 @@
+import 'dart:io';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dogality/features/my_dogs/data/models/dog_profile_model.dart';
+import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+
+abstract class DogRemoteDataSource {
+  Future<void> completeSession({
+    required String userId,
+    required String dogId,
+    required String sessionId,
+  });
+
+  Stream<DogProfile> watchDog({
+    required String userId,
+    required String dogId,
+  });
+
+  Stream<List<DogProfile>> watchDogProfiles({
+    required String userId,
+  });
+
+  Future<DogProfile> saveDogProfile(DogProfile profile);
+
+  Future<void> deleteDogProfile({
+    required String userId,
+    required String dogId,
+  });
+
+  Future<String> uploadDogPhoto({
+    required String userId,
+    required String dogId,
+    required File photo,
+  });
+}
+
+class DogRemoteDataSourceImpl implements DogRemoteDataSource {
+  const DogRemoteDataSourceImpl({
+    required FirebaseFirestore firestore,
+    required FirebaseStorage storage,
+  }) : _firestore = firestore,
+       _storage = storage;
+
+  final FirebaseFirestore _firestore;
+  final FirebaseStorage _storage;
+
+  CollectionReference<Map<String, dynamic>> _dogsCollection(String userId) =>
+      _firestore.collection('users').doc(userId).collection('dogs');
+
+  DocumentReference<Map<String, dynamic>> _dogDoc({
+    required String userId,
+    required String dogId,
+  }) => _dogsCollection(userId).doc(dogId);
+
+  Reference _dogPhotoRef({
+    required String userId,
+    required String dogId,
+  }) => _storage.ref('users/$userId/dogs/$dogId/profile.jpg');
+
+  @override
+  Future<void> completeSession({
+    required String userId,
+    required String dogId,
+    required String sessionId,
+  }) {
+    return _dogDoc(userId: userId, dogId: dogId).update({
+      'completedSessionIds': FieldValue.arrayUnion([sessionId]),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  @override
+  Stream<DogProfile> watchDog({
+    required String userId,
+    required String dogId,
+  }) {
+    return _dogDoc(
+      userId: userId,
+      dogId: dogId,
+    ).snapshots().map(DogProfileModel.fromFirestore);
+  }
+
+  @override
+  Stream<List<DogProfile>> watchDogProfiles({
+    required String userId,
+  }) {
+    return _dogsCollection(userId)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map(
+          (snap) => snap.docs.map(DogProfileModel.fromFirestore).toList(),
+        );
+  }
+
+  @override
+  Future<DogProfile> saveDogProfile(DogProfile profile) async {
+    final model = DogProfileModel(
+      id: profile.id,
+      userId: profile.userId,
+      breedId: profile.breedId,
+      breedName: profile.breedName,
+      name: profile.name,
+      photoUrl: profile.photoUrl,
+      birthDate: profile.birthDate,
+      matchPercent: profile.matchPercent,
+      quizSessionId: profile.quizSessionId,
+      createdAt: profile.createdAt,
+      breedImageEndpointUrl: profile.breedImageEndpointUrl,
+      completedSessionIds: profile.completedSessionIds,
+    );
+
+    final docRef = profile.id.isEmpty
+        ? _dogsCollection(profile.userId).doc()
+        : _dogDoc(userId: profile.userId, dogId: profile.id);
+
+    await docRef.set(model.toFirestore());
+
+    return DogProfileModel(
+      id: docRef.id,
+      userId: profile.userId,
+      breedId: profile.breedId,
+      breedName: profile.breedName,
+      name: profile.name,
+      photoUrl: profile.photoUrl,
+      birthDate: profile.birthDate,
+      matchPercent: profile.matchPercent,
+      quizSessionId: profile.quizSessionId,
+      createdAt: profile.createdAt,
+      breedImageEndpointUrl: profile.breedImageEndpointUrl,
+      completedSessionIds: profile.completedSessionIds,
+    );
+  }
+
+  @override
+  Future<void> deleteDogProfile({
+    required String userId,
+    required String dogId,
+  }) async {
+    await _dogDoc(userId: userId, dogId: dogId).delete();
+
+    try {
+      await _dogPhotoRef(userId: userId, dogId: dogId).delete();
+    } on Exception catch (_) {}
+  }
+
+  @override
+  Future<String> uploadDogPhoto({
+    required String userId,
+    required String dogId,
+    required File photo,
+  }) async {
+    final ref = _dogPhotoRef(userId: userId, dogId: dogId);
+
+    await ref.putFile(
+      photo,
+      SettableMetadata(
+        contentType: 'image/jpeg',
+      ),
+    );
+
+    final url = await ref.getDownloadURL();
+
+    await _dogDoc(userId: userId, dogId: dogId).update({
+      'photoUrl': url,
+      'photoPath': ref.fullPath,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+
+    return url;
+  }
+}

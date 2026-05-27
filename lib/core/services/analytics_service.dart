@@ -106,4 +106,47 @@ class AnalyticsService {
       parameters: {'breed_id': breedId},
     );
   }
+
+  Future<void> logTrainingSessionStarted({
+    required String sessionId,
+    required String title,
+    required int day,
+  }) async {
+    await _analytics.logEvent(
+      name: 'training_session_started',
+      parameters: {
+        'session_id': sessionId,
+        'title': title,
+        'day': day,
+      },
+    );
+  }
+
+  Future<void> logTrainingSessionCompleted({
+    required String sessionId,
+    required String title,
+    required int day,
+  }) async {
+    await _analytics.logEvent(
+      name: 'training_session_completed',
+      parameters: {
+        'session_id': sessionId,
+        'title': title,
+        'day': day,
+      },
+    );
+  }
+
+  Future<void> logDogPhotoUploaded({
+    required String dogId,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'dog_photo_uploaded',
+      parameters: {
+        'dog_id': dogId,
+        'source': source,
+      },
+    );
+  }
 }

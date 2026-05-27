@@ -48,7 +48,10 @@ class QuizSessionHistoryListItem extends StatelessWidget {
           onTap: () => Navigator.of(context)
               .push(
                 MaterialPageRoute<void>(
-                  builder: (context) => QuizSessionDetailsPage(sessionId: session.id),
+                  builder: (context) => QuizSessionDetailsPage(
+                    sessionId: session.id,
+                  ),
+                  settings: const RouteSettings(name: 'QuizSessionDetailsPage'),
                 ),
               )
               .ignore(),
