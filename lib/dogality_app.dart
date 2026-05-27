@@ -131,6 +131,9 @@ class DogalityAppContent extends HookWidget {
                             breed: state.breed,
                             matchPercentage: 0,
                           ),
+                          settings: const RouteSettings(
+                            name: 'BreedDetailsPage',
+                          ),
                         ),
                       );
 

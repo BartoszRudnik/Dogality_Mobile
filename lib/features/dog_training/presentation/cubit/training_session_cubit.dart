@@ -1,3 +1,4 @@
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,16 +9,29 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
   TrainingSessionCubit({
     required TrainingSession session,
     required this.onComplete,
-  }) : super(
+    required AnalyticsService analyticsService,
+  }) : _analyticsService = analyticsService,
+       super(
          TrainingSessionState(
            session: session,
            currentStepIndex: 0,
          ),
        );
 
+  final AnalyticsService _analyticsService;
   final Future<void> Function(String sessionId) onComplete;
 
-  void nextStep() {
+  Future<void> nextStep() async {
+    if (state.currentStepIndex == 0) {
+      try {
+        await _analyticsService.logTrainingSessionStarted(
+          sessionId: state.session.id,
+          title: state.session.title,
+          day: state.session.day,
+        );
+      } on Exception catch (_) {}
+    }
+
     if (!state.isLastStep) {
       emit(
         state.copyWith(
@@ -37,7 +51,15 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
     await onComplete(
       state.session.id,
     );
-    
+
+    try {
+      await _analyticsService.logTrainingSessionCompleted(
+        sessionId: state.session.id,
+        title: state.session.title,
+        day: state.session.day,
+      );
+    } on Exception catch (_) {}
+
     emit(
       state.copyWith(
         isCompleting: false,

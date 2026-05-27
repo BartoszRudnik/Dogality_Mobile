@@ -146,7 +146,7 @@ class SavedDogCard extends StatelessWidget {
                                   initialReport: state.report,
                                 ),
                                 settings: const RouteSettings(
-                                  name: 'PremiumReportPage',
+                                  name: 'BreedReportPage',
                                 ),
                               ),
                             );
