@@ -140,6 +140,7 @@ class BreedDetailsFAB extends HookWidget {
                   style: theme.textTheme.labelLarge?.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -187,7 +188,9 @@ class _FabMenuAction extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 label,
-                style: theme.textTheme.labelLarge,
+                style: theme.textTheme.labelLarge!.copyWith(
+                  color: Colors.white,
+                ),
               ),
             ],
           ),
