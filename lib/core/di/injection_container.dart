@@ -119,6 +119,7 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<DogRemoteDataSource>(
       () => DogRemoteDataSourceImpl(
         firestore: sl(),
+        storage: sl(),
       ),
     )
     ..registerLazySingleton<TrainingRepository>(
@@ -177,8 +178,6 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<DogProfileRepository>(
       () => DogProfileRepositoryImpl(
-        firestore: sl(),
-        storage: sl(),
         dogRemoteDataSource: sl(),
       ),
     )
