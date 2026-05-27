@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: "none"
 
-version: 1.0.0+27
+version: 1.0.1+1
 
 environment:
   sdk: ^3.10.1
@@ -75,6 +75,7 @@ flutter:
 
   assets:
     - assets/json/breeds_data.json
+    - assets/json/training_plans.json
     - assets/changelog/CHANGELOG.md
     - assets/images/app_icon.png
     - assets/images/splash_screen.png

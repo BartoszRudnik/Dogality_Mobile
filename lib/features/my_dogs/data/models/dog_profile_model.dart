@@ -9,11 +9,12 @@ class DogProfileModel extends DogProfile {
     required super.breedName,
     required super.name,
     required super.createdAt,
+    required super.breedImageEndpointUrl,
     super.photoUrl,
     super.birthDate,
     super.matchPercent,
     super.quizSessionId,
-    super.breedImageEndpointUrl,
+    super.completedSessionIds,
   });
 
   factory DogProfileModel.fromFirestore(DocumentSnapshot doc) {
@@ -25,12 +26,15 @@ class DogProfileModel extends DogProfile {
       breedId: data['breedId'] as String,
       breedName: data['breedName'] as String,
       name: data['name'] as String,
-      breedImageEndpointUrl: data['breedImageEndpointUrl'] as String?,
+      breedImageEndpointUrl: data['breedImageEndpointUrl'] as String,
       photoUrl: data['photoUrl'] as String?,
       birthDate: (data['birthDate'] as Timestamp?)?.toDate(),
       matchPercent: data['matchPercent'] as int?,
       quizSessionId: data['quizSessionId'] as String?,
       createdAt: (data['createdAt'] as Timestamp).toDate(),
+      completedSessionIds: List<String>.from(
+        (data['completedSessionIds'] as List<dynamic>?) ?? const [],
+      ),
     );
   }
 
@@ -39,7 +43,8 @@ class DogProfileModel extends DogProfile {
     'breedId': breedId,
     'breedName': breedName,
     'name': name,
-    if (breedImageEndpointUrl != null) 'breedImageEndpointUrl': breedImageEndpointUrl,
+    'completedSessionIds': completedSessionIds,
+    'breedImageEndpointUrl': breedImageEndpointUrl,
     if (photoUrl != null) 'photoUrl': photoUrl,
     if (birthDate != null) 'birthDate': Timestamp.fromDate(birthDate!),
     if (matchPercent != null) 'matchPercent': matchPercent,

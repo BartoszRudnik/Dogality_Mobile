@@ -69,6 +69,7 @@ class GenerateReportCard extends StatelessWidget {
             await Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (context) => const LoginPage(),
+                settings: const RouteSettings(name: 'LoginPage'),
               ),
             );
 
@@ -256,7 +257,7 @@ class GenerateReportCard extends StatelessWidget {
                       backgroundColor: buttonColor,
                       foregroundColor: Colors.white,
                       elevation: 0,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),

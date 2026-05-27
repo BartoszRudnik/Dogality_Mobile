@@ -25,6 +25,15 @@ import 'package:dogality/features/breed_report/presentation/cubit/breed_report_c
 import 'package:dogality/features/deep_link/data/repository/deep_link_repository_impl.dart';
 import 'package:dogality/features/deep_link/domain/repository/deep_link_repository.dart';
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
+import 'package:dogality/features/dog_training/data/datasources/training_local_datasource.dart';
+import 'package:dogality/features/dog_training/data/repository/training_repository_impl.dart';
+import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
+import 'package:dogality/features/dog_training/domain/repository/training_repository.dart';
+import 'package:dogality/features/dog_training/domain/usecases/complete_training_session.dart';
+import 'package:dogality/features/dog_training/domain/usecases/get_recommended_training_plans.dart';
+import 'package:dogality/features/dog_training/domain/usecases/watch_dog.dart';
+import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
+import 'package:dogality/features/dog_training/presentation/cubit/training_session_cubit.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_data_source.dart';
 import 'package:dogality/features/explore/data/datasources/comparison_remote_data_source.dart';
 import 'package:dogality/features/explore/data/repositories/comparison_repository_impl.dart';
@@ -38,7 +47,9 @@ import 'package:dogality/features/history/domain/repositories/breeds_history_rep
 import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
+import 'package:dogality/features/my_dogs/data/datasource/dog_remote_datasource.dart';
 import 'package:dogality/features/my_dogs/data/repository/dog_profile_repository_impl.dart';
+import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/domain/repository/dog_profile_repository.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/delete_dog_profie.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/save_dog_profile.dart';
@@ -102,6 +113,20 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<ComparisonDataSource>(
       ComparisonRemoteDataSource.new,
     )
+    ..registerLazySingleton<TrainingLocalDataSource>(
+      () => const TrainingLocalDataSourceImpl(),
+    )
+    ..registerLazySingleton<DogRemoteDataSource>(
+      () => DogRemoteDataSourceImpl(
+        firestore: sl(),
+        storage: sl(),
+      ),
+    )
+    ..registerLazySingleton<TrainingRepository>(
+      () => TrainingRepositoryImpl(
+        localDataSource: sl(),
+      ),
+    )
     ..registerLazySingleton<BreedsRepository>(
       () => BreedsRepositoryImpl(dataSource: sl()),
     )
@@ -153,8 +178,7 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton<DogProfileRepository>(
       () => DogProfileRepositoryImpl(
-        firestore: sl(),
-        storage: sl(),
+        dogRemoteDataSource: sl(),
       ),
     )
     ..registerLazySingleton<CalculateMatchUseCase>(
@@ -163,10 +187,17 @@ Future<void> initInjectionContainer() async {
         matchingEngine: sl(),
       ),
     )
+    ..registerLazySingleton<GetRecommendedTrainingPlans>(
+      () => GetRecommendedTrainingPlans(
+        repository: sl(),
+      ),
+    )
     ..registerLazySingleton(() => WatchDogProfiles(repository: sl()))
     ..registerLazySingleton(() => SaveDogProfile(repository: sl()))
     ..registerLazySingleton(() => DeleteDogProfile(repository: sl()))
     ..registerLazySingleton(() => UploadDogPhoto(repository: sl()))
+    ..registerLazySingleton(() => CompleteTrainingSession(repository: sl()))
+    ..registerLazySingleton(() => WatchDog(repository: sl()))
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
     ..registerFactory<QuizCubit>(
       () => QuizCubit(
@@ -231,13 +262,33 @@ Future<void> initInjectionContainer() async {
         matchPercentage: matchPercentage,
       ),
     )
-    ..registerFactory(
+    ..registerFactory<DogProfileCubit>(
       () => DogProfileCubit(
         breedsRepository: sl(),
         watchDogProfiles: sl(),
         saveDogProfile: sl(),
         deleteDogProfile: sl(),
         uploadDogPhoto: sl(),
+        analyticsService: sl(),
+      ),
+    )
+    ..registerFactory<DogTrainingCubit>(
+      () => DogTrainingCubit(
+        getRecommendedTrainingPlans: sl(),
+        watchDog: sl(),
+      ),
+    )
+    ..registerFactoryParam<TrainingSessionCubit, TrainingSession, DogProfile>(
+      (session, dogProfile) => TrainingSessionCubit(
+        analyticsService: sl(),
+        session: session,
+        onComplete: (sessionId) async {
+          await sl<CompleteTrainingSession>().call(
+            dogId: dogProfile.id,
+            sessionId: sessionId,
+            userId: dogProfile.userId,
+          );
+        },
       ),
     );
 }
