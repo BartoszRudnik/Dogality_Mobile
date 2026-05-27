@@ -40,8 +40,8 @@ class AddDogBottomSheet extends HookWidget {
 
       final image = await picker.pickImage(
         source: ImageSource.gallery,
-        maxWidth: 800,
-        imageQuality: 95,
+        maxWidth: 1600,
+        imageQuality: 80,
       );
 
       if (image != null) photo.value = File(image.path);
