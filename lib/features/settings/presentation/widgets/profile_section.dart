@@ -156,7 +156,10 @@ class ProfileSection extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, true),
-                      child: const Text('Confirm'),
+                      child: const Text(
+                        'Confirm',
+                        style: TextStyle(color: Colors.red),
+                      ),
                     ),
                   ],
                 ),

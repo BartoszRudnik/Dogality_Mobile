@@ -89,6 +89,188 @@ export const loginWithRevenueCat = onCall(
   }
 );
 
+export const migrateUserData = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 60 },
+  async (request) => {
+    const auth = request.auth;
+    const fromUid = request.data?.fromUid as string | undefined;
+    const toUid = request.data?.toUid as string | undefined;
+
+    if (!auth?.uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+
+    if (!fromUid || !toUid) {
+      throw new HttpsError("invalid-argument", "Missing fromUid or toUid.");
+    }
+
+    if (auth.uid !== toUid) {
+      throw new HttpsError(
+        "permission-denied",
+        "You can only migrate data into your own account."
+      );
+    }
+
+    if (fromUid === toUid) {
+      return { migrated: false, reason: "same_uid" };
+    }
+
+    const fromUserRef = db.collection("users").doc(fromUid);
+    const toUserRef = db.collection("users").doc(toUid);
+
+    const fromUserSnap = await fromUserRef.get();
+    if (!fromUserSnap.exists) {
+      return { migrated: false, reason: "source_not_found" };
+    }
+
+    const fromData = fromUserSnap.data() || {};
+    const fromWallet = (fromData.wallet || {}) as {
+      report_credits?: number;
+      has_unlimited_comparisons?: boolean;
+    };
+
+    const oldCredits =
+      typeof fromWallet.report_credits === "number"
+        ? fromWallet.report_credits
+        : 0;
+
+    const oldUnlimited = fromWallet.has_unlimited_comparisons === true;
+
+    const [
+      unlockedReportsSnap,
+      unlockedComparisonsSnap,
+      dogsSnap,
+      toUserSnap,
+    ] = await Promise.all([
+      fromUserRef.collection("unlocked_reports").get(),
+      fromUserRef.collection("unlocked_comparisons").get(),
+      fromUserRef.collection("dogs").get(),
+      toUserRef.get(),
+    ]);
+
+    const writeOps =
+      (oldCredits > 0 ? 1 : 0) +
+      (oldUnlimited ? 1 : 0) +
+      unlockedReportsSnap.size +
+      unlockedComparisonsSnap.size +
+      dogsSnap.size +
+      (toUserSnap.exists ? 0 : 1);
+
+    const deleteOps =
+      unlockedReportsSnap.size +
+      unlockedComparisonsSnap.size +
+      dogsSnap.size +
+      1;
+
+    if (writeOps > 500 || deleteOps > 500) {
+      throw new HttpsError(
+        "failed-precondition",
+        "Too many documents to migrate in a single batch."
+      );
+    }
+
+    const writeBatch = db.batch();
+
+    if (!toUserSnap.exists) {
+      writeBatch.set(
+        toUserRef,
+        {
+          created_at: admin.firestore.FieldValue.serverTimestamp(),
+          wallet: {
+            report_credits: 0,
+            has_unlimited_comparisons: false,
+          },
+        },
+        { merge: true }
+      );
+    }
+
+    if (oldCredits > 0) {
+      writeBatch.set(
+        toUserRef,
+        {
+          "wallet.report_credits": admin.firestore.FieldValue.increment(oldCredits),
+        },
+        { merge: true }
+      );
+    }
+
+    if (oldUnlimited) {
+      writeBatch.set(
+        toUserRef,
+        {
+          "wallet.has_unlimited_comparisons": true,
+        },
+        { merge: true }
+      );
+    }
+
+    for (const doc of unlockedReportsSnap.docs) {
+      writeBatch.set(
+        toUserRef.collection("unlocked_reports").doc(doc.id),
+        doc.data(),
+        { merge: true }
+      );
+    }
+
+    for (const doc of unlockedComparisonsSnap.docs) {
+      writeBatch.set(
+        toUserRef.collection("unlocked_comparisons").doc(doc.id),
+        doc.data(),
+        { merge: true }
+      );
+    }
+
+    for (const doc of dogsSnap.docs) {
+      writeBatch.set(
+        toUserRef.collection("dogs").doc(doc.id),
+        doc.data(),
+        { merge: true }
+      );
+    }
+
+    await writeBatch.commit();
+
+    const deleteBatch = db.batch();
+
+    for (const doc of unlockedReportsSnap.docs) {
+      deleteBatch.delete(doc.ref);
+    }
+
+    for (const doc of unlockedComparisonsSnap.docs) {
+      deleteBatch.delete(doc.ref);
+    }
+
+    for (const doc of dogsSnap.docs) {
+      deleteBatch.delete(doc.ref);
+    }
+
+    deleteBatch.delete(fromUserRef);
+
+    await deleteBatch.commit();
+
+    logger.info("User data migrated successfully", {
+      fromUid,
+      toUid,
+      credits: oldCredits,
+      unlimited: oldUnlimited,
+      reports: unlockedReportsSnap.size,
+      comparisons: unlockedComparisonsSnap.size,
+      dogs: dogsSnap.size,
+    });
+
+    return {
+      migrated: true,
+      credits: oldCredits,
+      unlimited: oldUnlimited,
+      reports: unlockedReportsSnap.size,
+      comparisons: unlockedComparisonsSnap.size,
+      dogs: dogsSnap.size,
+    };
+  }
+);
+
+
 export const generateBreedReport = onCall(
   { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
   async (request) => {
