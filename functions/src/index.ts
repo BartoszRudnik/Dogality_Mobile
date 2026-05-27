@@ -1,3 +1,4 @@
+import * as crypto from "crypto";
 import * as admin from "firebase-admin";
 import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
@@ -6,6 +7,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 admin.initializeApp();
 const db = admin.firestore();
+const bucket = admin.storage().bucket();
 
 const geminiApiKey = defineSecret("GEMINI_API_KEY");
 const rcWebhookSecret = defineSecret("RC_WEBHOOK_SECRET");
@@ -18,11 +20,93 @@ function thirtyDaysFromNow(): admin.firestore.Timestamp {
 
 function creditsForProductId(productId: string): number {
   switch (productId) {
-    case "com.rudnik.dogality.starter": return 1;
-    case "com.rudnik.dogality.decision": return 5;
-    default: return 0;
+    case "com.rudnik.dogality.starter":
+      return 1;
+    case "com.rudnik.dogality.decision":
+      return 5;
+    default:
+      return 0;
   }
 }
+
+async function deleteUserStorage(uid: string): Promise<void> {
+  const prefix = `users/${uid}/`;
+
+  try {
+    await bucket.deleteFiles({ prefix });
+  } catch (error) {
+    logger.error("Failed to delete user storage.", { uid, prefix, error });
+    throw new HttpsError("internal", "Failed to delete user storage.");
+  }
+}
+
+export const deleteUserAccount = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 120 },
+  async (request) => {
+    const uid = request.auth?.uid;
+
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+
+    const userRef = db.collection("users").doc(uid);
+    const purchasesRef = db.collection("purchases").doc(uid);
+
+    const [
+      unlockedReportsSnap,
+      unlockedComparisonsSnap,
+      dogsSnap,
+    ] = await Promise.all([
+      userRef.collection("unlocked_reports").get(),
+      userRef.collection("unlocked_comparisons").get(),
+      userRef.collection("dogs").get(),
+    ]);
+
+    const deleteOps =
+      unlockedReportsSnap.size +
+      unlockedComparisonsSnap.size +
+      dogsSnap.size +
+      2;
+
+    if (deleteOps > 500) {
+      throw new HttpsError(
+        "failed-precondition",
+        "Too many documents to delete in a single batch."
+      );
+    }
+
+    const batch = db.batch();
+
+    for (const doc of unlockedReportsSnap.docs) {
+      batch.delete(doc.ref);
+    }
+
+    for (const doc of unlockedComparisonsSnap.docs) {
+      batch.delete(doc.ref);
+    }
+
+    for (const doc of dogsSnap.docs) {
+      batch.delete(doc.ref);
+    }
+
+    batch.delete(userRef);
+    batch.delete(purchasesRef);
+
+    await deleteUserStorage(uid);
+    await batch.commit();
+    await admin.auth().deleteUser(uid);
+
+    logger.info("User account deleted successfully.", {
+      uid,
+      reports: unlockedReportsSnap.size,
+      comparisons: unlockedComparisonsSnap.size,
+      dogs: dogsSnap.size,
+    });
+
+    return { deleted: true };
+  }
+);
+
 
 async function consumeCreditInTransaction(
   userRef: admin.firestore.DocumentReference
@@ -36,11 +120,13 @@ async function consumeCreditInTransaction(
     if (!hasUnlimited && credits <= 0) {
       throw new HttpsError("resource-exhausted", "Insufficient credits.");
     }
+
     if (!hasUnlimited) {
       tx.update(userRef, {
         "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
       });
     }
+
     return hasUnlimited;
   });
 }
@@ -89,8 +175,104 @@ export const loginWithRevenueCat = onCall(
   }
 );
 
+async function getFirebaseDownloadUrl(filePath: string): Promise<string> {
+  const file = bucket.file(filePath);
+  const [metadata] = await file.getMetadata();
+
+  let downloadToken =
+    typeof metadata.metadata?.firebaseStorageDownloadTokens === "string"
+      ? metadata.metadata.firebaseStorageDownloadTokens
+      : "";
+
+  if (!downloadToken) {
+    downloadToken = crypto.randomUUID();
+
+    await file.setMetadata({
+      metadata: {
+        firebaseStorageDownloadTokens: downloadToken,
+      },
+    });
+  }
+
+  const encodedPath = encodeURIComponent(filePath);
+  return `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodedPath}?alt=media&token=${downloadToken}`;
+}
+
+async function moveFileAndGetUrl({
+  oldPath,
+  newPath,
+}: {
+  oldPath: string;
+  newPath: string;
+}): Promise<string> {
+  const oldFile = bucket.file(oldPath);
+  const newFile = bucket.file(newPath);
+
+  await oldFile.copy(newFile);
+  await oldFile.delete();
+
+  return getFirebaseDownloadUrl(newPath);
+}
+
+type DogDocData = FirebaseFirestore.DocumentData;
+
+async function migrateDogDocument({
+  dogId,
+  dogData,
+  fromUid,
+  toUid,
+}: {
+  dogId: string;
+  dogData: DogDocData;
+  fromUid: string;
+  toUid: string;
+}): Promise<DogDocData> {
+  const oldPrefix = `users/${fromUid}/dogs/`;
+  const newPrefix = `users/${toUid}/dogs/`;
+
+  let newPhotoPath = dogData.photoPath;
+  let newPhotoUrl = dogData.photoUrl;
+
+  if (
+    typeof dogData.photoPath === "string" &&
+    dogData.photoPath.startsWith(oldPrefix)
+  ) {
+    newPhotoPath = dogData.photoPath.replace(oldPrefix, newPrefix);
+
+    try {
+      newPhotoUrl = await moveFileAndGetUrl({
+        oldPath: dogData.photoPath,
+        newPath: newPhotoPath,
+      });
+    } catch (error) {
+      logger.error("Failed to move dog photo in Storage.", {
+        dogId,
+        fromUid,
+        toUid,
+        oldPath: dogData.photoPath,
+        newPath: newPhotoPath,
+        error,
+      });
+
+      throw new HttpsError("internal", "Failed to migrate dog photo.");
+    }
+  } else if (
+    typeof newPhotoPath === "string" &&
+    newPhotoPath.startsWith(newPrefix)
+  ) {
+    newPhotoUrl = await getFirebaseDownloadUrl(newPhotoPath);
+  }
+
+  return {
+    ...dogData,
+    userId: toUid,
+    ...(typeof newPhotoPath === "string" ? { photoPath: newPhotoPath } : {}),
+    ...(typeof newPhotoUrl === "string" ? { photoUrl: newPhotoUrl } : {}),
+  };
+}
+
 export const migrateUserData = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 60 },
+  { enforceAppCheck: true, timeoutSeconds: 120 },
   async (request) => {
     const auth = request.auth;
     const fromUid = request.data?.fromUid as string | undefined;
@@ -101,7 +283,10 @@ export const migrateUserData = onCall(
     }
 
     if (!fromUid || !toUid) {
-      throw new HttpsError("invalid-argument", "Missing fromUid or toUid.");
+      throw new HttpsError(
+        "invalid-argument",
+        "Missing fromUid or toUid."
+      );
     }
 
     if (auth.uid !== toUid) {
@@ -148,21 +333,37 @@ export const migrateUserData = onCall(
       toUserRef.get(),
     ]);
 
+    const migratedDogs = await Promise.all(
+      dogsSnap.docs.map(async (doc) => {
+        const migratedData = await migrateDogDocument({
+          dogId: doc.id,
+          dogData: doc.data(),
+          fromUid,
+          toUid,
+        });
+
+        return {
+          id: doc.id,
+          migratedData,
+        };
+      })
+    );
+
     const writeOps =
       (oldCredits > 0 ? 1 : 0) +
       (oldUnlimited ? 1 : 0) +
       unlockedReportsSnap.size +
       unlockedComparisonsSnap.size +
-      dogsSnap.size +
+      migratedDogs.length +
       (toUserSnap.exists ? 0 : 1);
 
-    const deleteOps =
+    const cleanupOps =
       unlockedReportsSnap.size +
       unlockedComparisonsSnap.size +
       dogsSnap.size +
       1;
 
-    if (writeOps > 500 || deleteOps > 500) {
+    if (writeOps > 500 || cleanupOps > 500) {
       throw new HttpsError(
         "failed-precondition",
         "Too many documents to migrate in a single batch."
@@ -221,35 +422,35 @@ export const migrateUserData = onCall(
       );
     }
 
-    for (const doc of dogsSnap.docs) {
+    for (const dog of migratedDogs) {
       writeBatch.set(
-        toUserRef.collection("dogs").doc(doc.id),
-        doc.data(),
+        toUserRef.collection("dogs").doc(dog.id),
+        dog.migratedData,
         { merge: true }
       );
     }
 
     await writeBatch.commit();
 
-    const deleteBatch = db.batch();
+    const cleanupBatch = db.batch();
 
     for (const doc of unlockedReportsSnap.docs) {
-      deleteBatch.delete(doc.ref);
+      cleanupBatch.delete(doc.ref);
     }
 
     for (const doc of unlockedComparisonsSnap.docs) {
-      deleteBatch.delete(doc.ref);
+      cleanupBatch.delete(doc.ref);
     }
 
     for (const doc of dogsSnap.docs) {
-      deleteBatch.delete(doc.ref);
+      cleanupBatch.delete(doc.ref);
     }
 
-    deleteBatch.delete(fromUserRef);
+    cleanupBatch.delete(fromUserRef);
 
-    await deleteBatch.commit();
+    await cleanupBatch.commit();
 
-    logger.info("User data migrated successfully", {
+    logger.info("User data migrated successfully.", {
       fromUid,
       toUid,
       credits: oldCredits,
@@ -269,7 +470,6 @@ export const migrateUserData = onCall(
     };
   }
 );
-
 
 export const generateBreedReport = onCall(
   { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
