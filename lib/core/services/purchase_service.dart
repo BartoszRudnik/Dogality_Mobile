@@ -36,14 +36,4 @@ class PurchaseService {
   Future<String> getAppUserId() async {
     return Purchases.appUserID;
   }
-
-  Future<bool> get isPremium async {
-    try {
-      final customerInfo = await Purchases.getCustomerInfo();
-
-      return customerInfo.entitlements.all['premium']?.isActive ?? false;
-    } on Exception catch (_) {
-      return false;
-    }
-  }
 }
