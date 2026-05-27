@@ -45,6 +45,7 @@ class DogProfileCard extends HookWidget {
                 dog: dog,
                 breed: breed,
               ),
+              settings: const RouteSettings(name: 'DogDetailsPage'),
             ),
           );
         } else {

@@ -84,6 +84,7 @@ class SingleReportCard extends StatelessWidget {
           builder: (_) => BreedReportPage(
             breed: breed,
           ),
+          settings: const RouteSettings(name: 'BreedReportPage'),
         ),
       );
     }

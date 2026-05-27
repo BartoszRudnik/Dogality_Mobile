@@ -270,6 +270,7 @@ Future<void> initInjectionContainer() async {
         saveDogProfile: sl(),
         deleteDogProfile: sl(),
         uploadDogPhoto: sl(),
+        analyticsService: sl(),
       ),
     )
     ..registerFactory<DogTrainingCubit>(
@@ -280,6 +281,7 @@ Future<void> initInjectionContainer() async {
     )
     ..registerFactoryParam<TrainingSessionCubit, TrainingSession, DogProfile>(
       (session, dogProfile) => TrainingSessionCubit(
+        analyticsService: sl(),
         session: session,
         onComplete: (sessionId) async {
           await sl<CompleteTrainingSession>().call(

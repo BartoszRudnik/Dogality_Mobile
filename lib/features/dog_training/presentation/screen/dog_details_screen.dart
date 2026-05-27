@@ -259,6 +259,7 @@ class DogDetailsScreen extends HookWidget {
           session: todaysSession ?? plan.sessions.first,
           dogProfile: dog,
         ),
+        settings: const RouteSettings(name: 'TrainingSessionPage'),
       ),
     );
   }

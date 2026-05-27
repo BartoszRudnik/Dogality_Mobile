@@ -110,6 +110,7 @@ class SettingsScreen extends StatelessWidget {
               context,
               MaterialPageRoute<void>(
                 builder: (context) => const ChangelogPage(),
+                settings: const RouteSettings(name: 'ChangelogPage'),
               ),
             ),
           ),

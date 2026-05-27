@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/delete_dog_profie.dart';
@@ -20,7 +21,9 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     required DeleteDogProfile deleteDogProfile,
     required UploadDogPhoto uploadDogPhoto,
     required BreedsRepository breedsRepository,
-  }) : _breedsRepository = breedsRepository,
+    required AnalyticsService analyticsService,
+  }) : _analyticsService = analyticsService,
+       _breedsRepository = breedsRepository,
        _watchDogProfiles = watchDogProfiles,
        _saveDogProfile = saveDogProfile,
        _deleteDogProfile = deleteDogProfile,
@@ -32,6 +35,7 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   final DeleteDogProfile _deleteDogProfile;
   final UploadDogPhoto _uploadDogPhoto;
   final BreedsRepository _breedsRepository;
+  final AnalyticsService _analyticsService;
 
   StreamSubscription<List<DogProfile>>? _subscription;
 
@@ -92,16 +96,31 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     switch (result) {
       case Success(value: final dogProfile):
         if (photo != null) {
-          await _uploadDogPhoto(
+          final uploadResult = await _uploadDogPhoto(
             userId,
             dogProfile.id,
             photo,
           );
+
+          switch (uploadResult) {
+            case Success(value: _):
+              try {
+                await _analyticsService.logDogPhotoUploaded(
+                  dogId: dogProfile.id,
+                  source: 'profile_creation',
+                );
+              } on Exception catch (_) {}
+            case Failure(error: _):
+          }
         }
 
         return true;
       case Failure(error: final failure):
-        emit(DogProfileError(message: failure.message));
+        emit(
+          DogProfileError(
+            message: failure.message,
+          ),
+        );
         return false;
     }
   }

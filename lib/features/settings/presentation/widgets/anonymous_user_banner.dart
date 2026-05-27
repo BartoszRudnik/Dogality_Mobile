@@ -52,6 +52,7 @@ class AnonymousUserBanner extends StatelessWidget {
                 await Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (context) => const LoginPage(),
+                    settings: const RouteSettings(name: 'LoginPage'),
                   ),
                 );
               },

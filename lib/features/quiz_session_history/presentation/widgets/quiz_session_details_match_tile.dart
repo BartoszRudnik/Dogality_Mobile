@@ -62,6 +62,7 @@ void _navigateToBreed(BuildContext context, QuizMatch match) {
         matchPercentage: match.percentage,
         heroTag: 'history_breed_detail_${match.breed.id}',
       ),
+      settings: const RouteSettings(name: 'BreedDetailsPage'),
     ),
   ).ignore();
 }
