@@ -1,5 +1,5 @@
 import 'package:dogality/features/premium/domain/entities/premium_status.dart';
-import 'package:dogality/features/premium/domain/repository/premium_repository.dart';
+import 'package:dogality/features/premium/domain/repositories/premium_repository.dart';
 
 class GetPremiumStatus {
   GetPremiumStatus({
