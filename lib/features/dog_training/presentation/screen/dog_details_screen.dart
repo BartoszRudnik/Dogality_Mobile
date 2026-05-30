@@ -214,7 +214,7 @@ class DogDetailsScreen extends HookWidget {
                       const SizedBox(height: 12),
                       ...loaded.plans.map(
                         (plan) => Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.only(bottom: 16),
                           child: TrainingPlanCard(
                             hasPremiumAccess: hasPremiumAccess,
                             plan: plan,
@@ -227,11 +227,21 @@ class DogDetailsScreen extends HookWidget {
                               completedSessionIds: loaded.completedSessionIds,
                             ),
                             onLockedTap: () async {
-                              await Navigator.of(context).push(
-                                MaterialPageRoute<void>(
+                              final result = await Navigator.of(context).push<bool>(
+                                MaterialPageRoute<bool>(
                                   builder: (context) => const PremiumPaywallPage(),
                                 ),
                               );
+
+                              if (result == true && context.mounted) {
+                                await _openPlanSession(
+                                  context: context,
+                                  dog: dog,
+                                  breed: breed,
+                                  plan: plan,
+                                  completedSessionIds: loaded.completedSessionIds,
+                                );
+                              }
                             },
                           ),
                         ),
