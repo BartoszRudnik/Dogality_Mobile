@@ -5,7 +5,7 @@ import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_error_view
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_loaded_view.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_loading_view.dart';
 import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
-import 'package:dogality/features/premium/presentation/utils/show_premium_paywall.dart';
+import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +38,12 @@ class MyDogsScreen extends StatelessWidget {
           final hasPremium = context.read<PremiumCubit>().state.hasAccess;
 
           if (!canAddAnotherDog(dogsCount: dogsCount, hasPremium: hasPremium)) {
-            await showPremiumPaywall(context);
+            await Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const PremiumPaywallPage(),
+                fullscreenDialog: true,
+              ),
+            );
             return;
           }
 

@@ -12,6 +12,8 @@ import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_menu.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
+import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +78,9 @@ class DogDetailsScreen extends HookWidget {
 
           final loaded = state as DogTrainingLoaded;
           final todaysPlan = loaded.todaysPlan;
+          final hasPremiumAccess = context.select<PremiumCubit, bool>(
+            (cubit) => cubit.state.hasAccess,
+          );
 
           return CustomScrollView(
             slivers: [
@@ -211,6 +216,7 @@ class DogDetailsScreen extends HookWidget {
                         (plan) => Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: TrainingPlanCard(
+                            hasPremiumAccess: hasPremiumAccess,
                             plan: plan,
                             completedSessionIds: loaded.completedSessionIds,
                             onTap: () => _openPlanSession(
@@ -220,10 +226,10 @@ class DogDetailsScreen extends HookWidget {
                               plan: plan,
                               completedSessionIds: loaded.completedSessionIds,
                             ),
-                            onLockedTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Premium trainings coming soon.'),
+                            onLockedTap: () async {
+                              await Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (context) => const PremiumPaywallPage(),
                                 ),
                               );
                             },
