@@ -6,19 +6,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'premium_state.dart';
 
-class MyDogsPremiumCubit extends Cubit<PremiumState> {
-  MyDogsPremiumCubit({
-    required GetPremiumStatus getMyDogsPremiumStatus,
-    required PurchasePremium purchaseMyDogsPremium,
-    required RestorePremium restoreMyDogsPremium,
-  }) : _getMyDogsPremiumStatus = getMyDogsPremiumStatus,
-       _purchaseMyDogsPremium = purchaseMyDogsPremium,
-       _restoreMyDogsPremium = restoreMyDogsPremium,
+class PremiumCubit extends Cubit<PremiumState> {
+  PremiumCubit({
+    required GetPremiumStatus getPremiumStatus,
+    required PurchasePremium purchasePremium,
+    required RestorePremium restorePremium,
+  }) : _getPremiumStatus = getPremiumStatus,
+       _purchasePremium = purchasePremium,
+       _restorePremium = restorePremium,
        super(PremiumState.initial());
 
-  final GetPremiumStatus _getMyDogsPremiumStatus;
-  final PurchasePremium _purchaseMyDogsPremium;
-  final RestorePremium _restoreMyDogsPremium;
+  final GetPremiumStatus _getPremiumStatus;
+  final PurchasePremium _purchasePremium;
+  final RestorePremium _restorePremium;
 
   Future<void> load() async {
     emit(
@@ -28,7 +28,7 @@ class MyDogsPremiumCubit extends Cubit<PremiumState> {
     );
 
     try {
-      final status = await _getMyDogsPremiumStatus();
+      final status = await _getPremiumStatus();
       emit(
         state.copyWith(
           isLoading: false,
@@ -49,8 +49,8 @@ class MyDogsPremiumCubit extends Cubit<PremiumState> {
     emit(state.copyWith(isLoading: true));
 
     try {
-      await _purchaseMyDogsPremium();
-      final status = await _getMyDogsPremiumStatus();
+      await _purchasePremium();
+      final status = await _getPremiumStatus();
 
       emit(
         state.copyWith(
@@ -72,8 +72,8 @@ class MyDogsPremiumCubit extends Cubit<PremiumState> {
     emit(state.copyWith(isLoading: true));
 
     try {
-      await _restoreMyDogsPremium();
-      final status = await _getMyDogsPremiumStatus();
+      await _restorePremium();
+      final status = await _getPremiumStatus();
 
       emit(
         state.copyWith(
