@@ -1,4 +1,5 @@
 import 'package:dogality/features/premium/domain/repositories/premium_repository.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PurchasePremium {
   PurchasePremium({
@@ -7,7 +8,7 @@ class PurchasePremium {
 
   final PremiumRepository repository;
 
-  Future<void> call() {
-    return repository.purchase();
+  Future<void> call(Package package) {
+    return repository.purchase(package);
   }
 }

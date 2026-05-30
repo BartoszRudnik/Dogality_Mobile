@@ -11,13 +11,13 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class PremiumPaywallSheet extends HookWidget {
-  const PremiumPaywallSheet({
+class PremiumPaywallScreen extends HookWidget {
+  const PremiumPaywallScreen({
     super.key,
   });
 
   static const String _monthlyProductId = 'com.rudnik.dogality.premium.monthly';
-  static const String _yearlyProductId = 'com.rudnik.dogality.premium.yearly';
+  static const String _yearlyProductId = 'com.rudnik.dogality.premium.annually';
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +33,7 @@ class PremiumPaywallSheet extends HookWidget {
 
       try {
         final offerings = await Purchases.getOfferings();
+
         final packages =
             offerings.getOffering('my_dogs')?.availablePackages ?? offerings.current?.availablePackages ?? [];
 
@@ -59,7 +60,7 @@ class PremiumPaywallSheet extends HookWidget {
       if (pkg == null) return;
 
       final cubit = context.read<PremiumCubit>();
-      await cubit.purchase();
+      await cubit.purchase(pkg);
     }
 
     useEffect(() {
@@ -128,7 +129,7 @@ class PremiumPaywallSheet extends HookWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Build your dog’s routine with full access to plans, profiles, and progress.',
+                        "Build your dog's routine with full access to plans, profiles, and progress.",
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: Colors.white60,
                         ),
@@ -211,7 +212,7 @@ class PremiumPaywallSheet extends HookWidget {
                         child: Text(
                           'Auto-renewable. Cancel anytime in App Store settings.',
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: Colors.white38,
+                            color: Colors.white70,
                           ),
                           textAlign: TextAlign.center,
                         ),

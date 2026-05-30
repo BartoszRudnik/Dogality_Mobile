@@ -2,13 +2,14 @@ import 'package:dogality/features/premium/data/datasources/premium_remote_data_s
 import 'package:dogality/features/premium/data/models/premium_status_model.dart';
 import 'package:dogality/features/premium/domain/entities/premium_status.dart';
 import 'package:dogality/features/premium/domain/repositories/premium_repository.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PremiumRepositoryImpl implements PremiumRepository {
   PremiumRepositoryImpl({
     required this.remoteDataSource,
   });
+
   static const String _entitlementId = 'my_dogs_premium';
-  static const String _offeringId = 'my_dogs';
 
   final PremiumRemoteDataSource remoteDataSource;
 
@@ -28,15 +29,7 @@ class PremiumRepositoryImpl implements PremiumRepository {
   }
 
   @override
-  Future<void> purchase() async {
-    final offerings = await remoteDataSource.getOfferings();
-    final offering = offerings.getOffering(_offeringId) ?? offerings.current;
-
-    if (offering == null || offering.availablePackages.isEmpty) {
-      throw Exception('My Dogs offering not found');
-    }
-
-    final package = offering.availablePackages.first;
+  Future<void> purchase(Package package) async {
     await remoteDataSource.purchasePackage(package);
   }
 
