@@ -38,12 +38,16 @@ class MyDogsScreen extends StatelessWidget {
           final hasPremium = context.read<PremiumCubit>().state.hasAccess;
 
           if (!canAddAnotherDog(dogsCount: dogsCount, hasPremium: hasPremium)) {
-            await Navigator.of(context).push(
-              MaterialPageRoute<void>(
+            final result = await Navigator.of(context).push<bool>(
+              MaterialPageRoute<bool>(
                 builder: (_) => const PremiumPaywallPage(),
-                fullscreenDialog: true,
               ),
             );
+
+            if (result == true && context.mounted) {
+              await openAddDogSheet(context);
+            }
+
             return;
           }
 

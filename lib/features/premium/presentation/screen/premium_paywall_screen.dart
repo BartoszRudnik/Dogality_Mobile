@@ -63,11 +63,14 @@ class PremiumPaywallScreen extends HookWidget {
       await cubit.purchase(pkg);
     }
 
-    useEffect(() {
-      fetchOfferings().ignore();
-      sl<AnalyticsService>().logViewPaywall(source: 'my_dogs').ignore();
-      return null;
-    }, []);
+    useEffect(
+      () {
+        fetchOfferings().ignore();
+        sl<AnalyticsService>().logViewPaywall(source: 'my_dogs').ignore();
+        return null;
+      },
+      [],
+    );
 
     final packagesReady = monthlyPackage.value != null || yearlyPackage.value != null;
 
@@ -80,6 +83,7 @@ class PremiumPaywallScreen extends HookWidget {
               behavior: SnackBarBehavior.fixed,
             ),
           );
+          
           Navigator.of(context).pop(true);
         }
 
