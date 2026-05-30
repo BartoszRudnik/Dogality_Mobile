@@ -4,6 +4,8 @@ import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_empty_view
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_error_view.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_loaded_view.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_loading_view.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
+import 'package:dogality/features/premium/presentation/utils/show_premium_paywall.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,7 +33,17 @@ class MyDogsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => openAddDogSheet(context),
+        onPressed: () async {
+          final dogsCount = (context.read<DogProfileCubit>().state as DogProfileLoaded).dogs.length;
+          final hasPremium = context.read<PremiumCubit>().state.hasAccess;
+
+          if (!canAddAnotherDog(dogsCount: dogsCount, hasPremium: hasPremium)) {
+            await showPremiumPaywall(context);
+            return;
+          }
+
+          await openAddDogSheet(context);
+        },
         label: const Text('Add another Dog'),
         icon: const Icon(Icons.add),
         backgroundColor: AppColors.primary,
@@ -55,5 +67,13 @@ class MyDogsScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  bool canAddAnotherDog({
+    required int dogsCount,
+    required bool hasPremium,
+  }) {
+    if (hasPremium) return true;
+    return dogsCount < 1;
   }
 }

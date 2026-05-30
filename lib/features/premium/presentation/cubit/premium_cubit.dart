@@ -3,6 +3,7 @@ import 'package:dogality/features/premium/domain/usecases/get_premium_status.dar
 import 'package:dogality/features/premium/domain/usecases/purchase_premium.dart';
 import 'package:dogality/features/premium/domain/usecases/restore_premium.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 part 'premium_state.dart';
 
@@ -29,6 +30,7 @@ class PremiumCubit extends Cubit<PremiumState> {
 
     try {
       final status = await _getPremiumStatus();
+
       emit(
         state.copyWith(
           isLoading: false,
@@ -45,11 +47,11 @@ class PremiumCubit extends Cubit<PremiumState> {
     }
   }
 
-  Future<void> purchase() async {
+  Future<void> purchase(Package package) async {
     emit(state.copyWith(isLoading: true));
 
     try {
-      await _purchasePremium();
+      await _purchasePremium(package);
       final status = await _getPremiumStatus();
 
       emit(
