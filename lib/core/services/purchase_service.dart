@@ -36,4 +36,26 @@ class PurchaseService {
   Future<String> getAppUserId() async {
     return Purchases.appUserID;
   }
+
+  Future<Offerings> getOfferings() async {
+    return Purchases.getOfferings();
+  }
+
+  Future<PurchaseResult> purchasePackage(Package package) async {
+    return Purchases.purchase(
+      PurchaseParams.package(
+        package,
+      ),
+    );
+  }
+
+  Future<CustomerInfo> restorePurchases() async {
+    return Purchases.restorePurchases();
+  }
+
+  Future<Offering?> getOfferingById(String offeringId) async {
+    final offerings = await getOfferings();
+
+    return offerings.getOffering(offeringId);
+  }
 }
