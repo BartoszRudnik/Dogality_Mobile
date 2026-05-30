@@ -12,6 +12,7 @@ class PremiumRemoteDataSourceImpl implements PremiumRemoteDataSource {
   PremiumRemoteDataSourceImpl({
     required this.purchaseService,
   });
+
   final PurchaseService purchaseService;
 
   @override
@@ -21,20 +22,16 @@ class PremiumRemoteDataSourceImpl implements PremiumRemoteDataSource {
 
   @override
   Future<Offerings> getOfferings() {
-    return Purchases.getOfferings();
+    return purchaseService.getOfferings();
   }
 
   @override
   Future<void> purchasePackage(Package package) async {
-    await Purchases.purchase(
-      PurchaseParams.package(
-        package,
-      ),
-    );
+    await purchaseService.purchasePackage(package);
   }
 
   @override
   Future<void> restorePurchases() async {
-    await Purchases.restorePurchases();
+    await purchaseService.restorePurchases();
   }
 }
