@@ -59,6 +59,13 @@ import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.d
 import 'package:dogality/features/network_access/data/repository/network_access_repository_impl.dart';
 import 'package:dogality/features/network_access/domain/repository/network_access_repository.dart';
 import 'package:dogality/features/network_access/presentation/cubit/network_access_cubit.dart';
+import 'package:dogality/features/premium/data/datasources/premium_remote_data_source.dart';
+import 'package:dogality/features/premium/data/repositories/premium_repository_impl.dart';
+import 'package:dogality/features/premium/domain/repositories/premium_repository.dart';
+import 'package:dogality/features/premium/domain/usecases/get_premium_status.dart';
+import 'package:dogality/features/premium/domain/usecases/purchase_premium.dart';
+import 'package:dogality/features/premium/domain/usecases/restore_premium.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source_impl.dart';
 import 'package:dogality/features/quiz/data/repositories/breeds_repository_impl.dart';
@@ -122,6 +129,11 @@ Future<void> initInjectionContainer() async {
         storage: sl(),
       ),
     )
+    ..registerLazySingleton<PremiumRemoteDataSource>(
+      () => PremiumRemoteDataSourceImpl(
+        purchaseService: sl<PurchaseService>(),
+      ),
+    )
     ..registerLazySingleton<TrainingRepository>(
       () => TrainingRepositoryImpl(
         localDataSource: sl(),
@@ -181,6 +193,11 @@ Future<void> initInjectionContainer() async {
         dogRemoteDataSource: sl(),
       ),
     )
+    ..registerLazySingleton<PremiumRepository>(
+      () => PremiumRepositoryImpl(
+        remoteDataSource: sl<PremiumRemoteDataSource>(),
+      ),
+    )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
         breedsRepository: sl(),
@@ -198,6 +215,15 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton(() => UploadDogPhoto(repository: sl()))
     ..registerLazySingleton(() => CompleteTrainingSession(repository: sl()))
     ..registerLazySingleton(() => WatchDog(repository: sl()))
+    ..registerLazySingleton(
+      () => GetPremiumStatus(repository: sl<PremiumRepository>()),
+    )
+    ..registerLazySingleton(
+      () => PurchasePremium(repository: sl<PremiumRepository>()),
+    )
+    ..registerLazySingleton(
+      () => RestorePremium(repository: sl<PremiumRepository>()),
+    )
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
     ..registerFactory<QuizCubit>(
       () => QuizCubit(
@@ -289,6 +315,13 @@ Future<void> initInjectionContainer() async {
             userId: dogProfile.userId,
           );
         },
+      ),
+    )
+    ..registerFactory<PremiumCubit>(
+      () => PremiumCubit(
+        getPremiumStatus: sl<GetPremiumStatus>(),
+        purchasePremium: sl<PurchasePremium>(),
+        restorePremium: sl<RestorePremium>(),
       ),
     );
 }

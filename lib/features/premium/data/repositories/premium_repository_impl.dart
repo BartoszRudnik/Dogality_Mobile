@@ -3,8 +3,8 @@ import 'package:dogality/features/premium/data/models/premium_status_model.dart'
 import 'package:dogality/features/premium/domain/entities/premium_status.dart';
 import 'package:dogality/features/premium/domain/repositories/premium_repository.dart';
 
-class MyDogsPremiumRepositoryImpl implements PremiumRepository {
-  MyDogsPremiumRepositoryImpl({
+class PremiumRepositoryImpl implements PremiumRepository {
+  PremiumRepositoryImpl({
     required this.remoteDataSource,
   });
   static const String _entitlementId = 'my_dogs_premium';
