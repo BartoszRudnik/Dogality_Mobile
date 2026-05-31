@@ -207,7 +207,7 @@ class AnalyticsService {
       parameters: {
         'source': source,
         'package_id': packageId,
-        'is_authenticated': isAuthenticated,
+        'is_authenticated': isAuthenticated.toString(),
       },
     );
   }

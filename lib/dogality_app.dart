@@ -10,6 +10,7 @@ import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart'
 import 'package:dogality/features/network_access/domain/entities/network_access_status.dart';
 import 'package:dogality/features/network_access/presentation/cubit/network_access_cubit.dart';
 import 'package:dogality/features/onboarding/presentation/page/onboarding_page.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_theme.dart';
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -35,6 +36,9 @@ class DogalityApp extends StatelessWidget {
         ),
         BlocProvider<DeepLinkCubit>(
           create: (context) => sl<DeepLinkCubit>(),
+        ),
+        BlocProvider<PremiumCubit>(
+          create: (_) => sl<PremiumCubit>(),
         ),
       ],
       child: const DogalityAppContent(),

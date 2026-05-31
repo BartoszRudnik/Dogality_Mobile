@@ -43,7 +43,7 @@ class TrainingPlanCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (isLocked) ...[
+                  if (!plan.isFree) ...[
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.06),
