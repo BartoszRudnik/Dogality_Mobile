@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
@@ -67,7 +68,7 @@ class PremiumPaywallScreen extends HookWidget {
 
       await sl<AnalyticsService>().logMyDogsPurchaseStarted(
         source: 'Premium Paywall',
-        packageId: selectedPackage.value!.storeProduct.identifier,
+        packageId: pkg.storeProduct.identifier,
         isAuthenticated: context.read<AuthCubit>().state.status == AuthStatus.authenticated,
       );
 
@@ -143,21 +144,22 @@ class PremiumPaywallScreen extends HookWidget {
               ),
               SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
                         icon: const Icon(Icons.close, color: Colors.white),
                         onPressed: () => Navigator.of(context).pop(false),
                       ),
-                      const Spacer(),
-                      Text(
+                      AutoSizeText(
                         'Unlock My Dogs Premium',
                         style: theme.textTheme.displaySmall?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),
+                        maxLines: 1,
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -166,12 +168,12 @@ class PremiumPaywallScreen extends HookWidget {
                           color: Colors.white60,
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 16),
                       const BenefitRow(text: 'Unlimited dog profiles'),
                       const BenefitRow(text: 'All training plans unlocked'),
                       const BenefitRow(text: 'Full progress and insights'),
                       const BenefitRow(text: 'Premium access renews automatically'),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 20),
                       if (isBusy)
                         const Center(
                           child: CircularProgressIndicator(
@@ -211,7 +213,7 @@ class PremiumPaywallScreen extends HookWidget {
                               selectedPackage.value = yearlyPackage.value;
                             },
                           ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 20),
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
@@ -259,7 +261,7 @@ class PremiumPaywallScreen extends HookWidget {
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       Center(
                         child: Text(
                           'Auto-renewable. Cancel anytime in App Store settings.',
@@ -269,7 +271,7 @@ class PremiumPaywallScreen extends HookWidget {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       Center(
                         child: RichText(
                           textAlign: TextAlign.center,

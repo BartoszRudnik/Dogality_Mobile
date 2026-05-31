@@ -11,8 +11,9 @@ import 'package:dogality/features/premium/presentation/page/premium_paywall_page
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class MyDogsScreen extends StatelessWidget {
+class MyDogsScreen extends HookWidget {
   const MyDogsScreen({
     super.key,
   });
@@ -20,6 +21,14 @@ class MyDogsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
+    useEffect(
+      () {
+        context.read<PremiumCubit>().load().ignore();
+        return null;
+      },
+      const [],
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -93,6 +102,7 @@ class MyDogsScreen extends StatelessWidget {
     required bool hasPremium,
   }) {
     if (hasPremium) return true;
+
     return dogsCount < 1;
   }
 }
