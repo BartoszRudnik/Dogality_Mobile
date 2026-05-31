@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
@@ -227,10 +228,23 @@ class DogDetailsScreen extends HookWidget {
                               completedSessionIds: loaded.completedSessionIds,
                             ),
                             onLockedTap: () async {
-                              final result = await Navigator.of(context).push<bool>(
+                              final navigator = Navigator.of(context);
+
+                              await sl<AnalyticsService>().logMyDogsLockedPlanTapped(
+                                dogId: dog.id,
+                                planId: plan.id,
+                              );
+
+                              final result = await navigator.push<bool>(
                                 MaterialPageRoute<bool>(
                                   builder: (context) => const PremiumPaywallPage(),
                                 ),
+                              );
+
+                              await sl<AnalyticsService>().logMyDogsPaywallViewed(
+                                source: 'training_plan',
+                                dogId: dog.id,
+                                planId: plan.id,
                               );
 
                               if (result == true && context.mounted) {

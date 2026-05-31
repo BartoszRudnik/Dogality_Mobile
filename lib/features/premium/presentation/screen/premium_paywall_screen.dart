@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/widget/benefit_row.dart';
 import 'package:dogality/features/breed_report/presentation/widget/package_card.dart';
 import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
@@ -57,9 +58,19 @@ class PremiumPaywallScreen extends HookWidget {
 
     Future<void> onPurchaseTap() async {
       final pkg = selectedPackage.value;
-      if (pkg == null) return;
+
+      if (pkg == null) {
+        return;
+      }
 
       final cubit = context.read<PremiumCubit>();
+
+      await sl<AnalyticsService>().logMyDogsPurchaseStarted(
+        source: 'Premium Paywall',
+        packageId: selectedPackage.value!.storeProduct.identifier,
+        isAuthenticated: context.read<AuthCubit>().state.status == AuthStatus.authenticated,
+      );
+
       await cubit.purchase(pkg);
     }
 
@@ -75,20 +86,37 @@ class PremiumPaywallScreen extends HookWidget {
     final packagesReady = monthlyPackage.value != null || yearlyPackage.value != null;
 
     return BlocConsumer<PremiumCubit, PremiumState>(
-      listener: (context, state) {
+      listener: (context, state) async {
+        final scaffoldMessenger = ScaffoldMessenger.of(context);
+
         if (state.hasAccess) {
-          ScaffoldMessenger.of(context).showSnackBar(
+          scaffoldMessenger.showSnackBar(
             const SnackBar(
               content: Text('My Dogs Premium unlocked! 🎉'),
               behavior: SnackBarBehavior.fixed,
             ),
           );
-          
-          Navigator.of(context).pop(true);
+
+          final navigator = Navigator.of(context);
+
+          await sl<AnalyticsService>().logMyDogsPurchaseSuccess(
+            source: 'Premium Paywall',
+            productId: selectedPackage.value!.storeProduct.identifier,
+            price: selectedPackage.value!.storeProduct.price,
+            currency: selectedPackage.value!.storeProduct.currencyCode,
+          );
+
+          navigator.pop(true);
         }
 
         if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
+          await sl<AnalyticsService>().logMyDogsPurchaseFailed(
+            source: 'Premium Paywall',
+            packageId: selectedPackage.value!.storeProduct.identifier,
+            errorCode: state.errorMessage ?? 'Unknown Error',
+          );
+
+          scaffoldMessenger.showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
               behavior: SnackBarBehavior.fixed,
@@ -157,7 +185,14 @@ class PremiumPaywallScreen extends HookWidget {
                             subtitle: 'Flexible monthly access',
                             priceString: monthlyPackage.value!.storeProduct.priceString,
                             isSelected: selectedPackage.value == monthlyPackage.value,
-                            onTap: () => selectedPackage.value = monthlyPackage.value,
+                            onTap: () async {
+                              await sl<AnalyticsService>().logMyDogsPlanSelected(
+                                source: 'Premium Paywall',
+                                packageId: monthlyPackage.value!.storeProduct.identifier,
+                              );
+
+                              selectedPackage.value = monthlyPackage.value;
+                            },
                           ),
                         const SizedBox(height: 12),
                         if (yearlyPackage.value != null)
@@ -167,7 +202,14 @@ class PremiumPaywallScreen extends HookWidget {
                             priceString: yearlyPackage.value!.storeProduct.priceString,
                             isSelected: selectedPackage.value == yearlyPackage.value,
                             badge: 'BEST VALUE',
-                            onTap: () => selectedPackage.value = yearlyPackage.value,
+                            onTap: () async {
+                              await sl<AnalyticsService>().logMyDogsPlanSelected(
+                                source: 'Premium Paywall',
+                                packageId: yearlyPackage.value!.storeProduct.identifier,
+                              );
+
+                              selectedPackage.value = yearlyPackage.value;
+                            },
                           ),
                         const SizedBox(height: 24),
                         SizedBox(
@@ -197,7 +239,13 @@ class PremiumPaywallScreen extends HookWidget {
                         const SizedBox(height: 8),
                         Center(
                           child: TextButton(
-                            onPressed: () => context.read<PremiumCubit>().restore(),
+                            onPressed: () async {
+                              final premiumCubit = context.read<PremiumCubit>();
+
+                              await sl<AnalyticsService>().logMyDogsRestoreTapped(source: 'Premium Paywall');
+
+                              await premiumCubit.restore();
+                            },
                             child: const Text(
                               'Restore purchases',
                               style: TextStyle(color: AppColors.primary),
