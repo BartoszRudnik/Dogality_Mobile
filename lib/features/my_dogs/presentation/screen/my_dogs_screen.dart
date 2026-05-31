@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/utils/open_add_dog_sheet.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_empty_view.dart';
@@ -38,10 +40,18 @@ class MyDogsScreen extends StatelessWidget {
           final hasPremium = context.read<PremiumCubit>().state.hasAccess;
 
           if (!canAddAnotherDog(dogsCount: dogsCount, hasPremium: hasPremium)) {
-            final result = await Navigator.of(context).push<bool>(
+            final navigator = Navigator.of(context);
+
+            await sl<AnalyticsService>().logMyDogsSecondDogLocked();
+
+            final result = await navigator.push<bool>(
               MaterialPageRoute<bool>(
                 builder: (_) => const PremiumPaywallPage(),
               ),
+            );
+
+            await sl<AnalyticsService>().logMyDogsPaywallViewed(
+              source: 'add_another_dog',
             );
 
             if (result == true && context.mounted) {
