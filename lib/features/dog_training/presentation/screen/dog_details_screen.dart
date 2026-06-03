@@ -193,6 +193,7 @@ class DogDetailsScreen extends HookWidget {
                       const SizedBox(height: 12),
                       if (todaysPlan != null)
                         TodaysTrainingCard(
+                          hasPremiumAccess: hasPremiumAccess,
                           plan: todaysPlan,
                           isCompleted: todaysPlan.sessions.every(
                             (session) => loaded.completedSessionIds.contains(session.id),
@@ -204,6 +205,36 @@ class DogDetailsScreen extends HookWidget {
                             plan: todaysPlan,
                             completedSessionIds: loaded.completedSessionIds,
                           ),
+                          onLockedTap: () async {
+                            final navigator = Navigator.of(context);
+
+                            await sl<AnalyticsService>().logMyDogsLockedPlanTapped(
+                              dogId: dog.id,
+                              planId: todaysPlan.id,
+                            );
+
+                            final result = await navigator.push<bool>(
+                              MaterialPageRoute<bool>(
+                                builder: (context) => const PremiumPaywallPage(),
+                              ),
+                            );
+
+                            await sl<AnalyticsService>().logMyDogsPaywallViewed(
+                              source: 'training_plan',
+                              dogId: dog.id,
+                              planId: todaysPlan.id,
+                            );
+
+                            if (result == true && context.mounted) {
+                              await _openPlanSession(
+                                context: context,
+                                dog: dog,
+                                breed: breed,
+                                plan: todaysPlan,
+                                completedSessionIds: loaded.completedSessionIds,
+                              );
+                            }
+                          },
                         )
                       else
                         const DogDetailsEmptyTrainingState(),
