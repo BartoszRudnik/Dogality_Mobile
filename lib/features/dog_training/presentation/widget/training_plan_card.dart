@@ -5,6 +5,7 @@ class TrainingPlanCard extends StatelessWidget {
   const TrainingPlanCard({
     required this.plan,
     required this.completedSessionIds,
+    required this.hasPremiumAccess,
     required this.onTap,
     required this.onLockedTap,
     super.key,
@@ -12,6 +13,7 @@ class TrainingPlanCard extends StatelessWidget {
 
   final TrainingPlan plan;
   final List<String> completedSessionIds;
+  final bool hasPremiumAccess;
   final VoidCallback onTap;
   final VoidCallback onLockedTap;
 
@@ -19,7 +21,7 @@ class TrainingPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final completed = plan.sessions.where((s) => completedSessionIds.contains(s.id)).length;
 
-    final isLocked = !plan.isFree;
+    final isLocked = !plan.isFree && !hasPremiumAccess;
 
     return InkWell(
       onTap: isLocked ? onLockedTap : onTap,
@@ -32,14 +34,36 @@ class TrainingPlanCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Text(plan.emoji, style: const TextStyle(fontSize: 24)),
+            Text(
+              plan.emoji,
+              style: const TextStyle(fontSize: 24),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (!plan.isFree) ...[
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          'Premium',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   Text(plan.title),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 8),
                   Text('$completed/${plan.sessions.length} sessions completed'),
                 ],
               ),

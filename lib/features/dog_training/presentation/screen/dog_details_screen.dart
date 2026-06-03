@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
@@ -12,6 +13,8 @@ import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_menu.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
+import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +79,9 @@ class DogDetailsScreen extends HookWidget {
 
           final loaded = state as DogTrainingLoaded;
           final todaysPlan = loaded.todaysPlan;
+          final hasPremiumAccess = context.select<PremiumCubit, bool>(
+            (cubit) => cubit.state.hasAccess,
+          );
 
           return CustomScrollView(
             slivers: [
@@ -187,6 +193,7 @@ class DogDetailsScreen extends HookWidget {
                       const SizedBox(height: 12),
                       if (todaysPlan != null)
                         TodaysTrainingCard(
+                          hasPremiumAccess: hasPremiumAccess,
                           plan: todaysPlan,
                           isCompleted: todaysPlan.sessions.every(
                             (session) => loaded.completedSessionIds.contains(session.id),
@@ -198,6 +205,36 @@ class DogDetailsScreen extends HookWidget {
                             plan: todaysPlan,
                             completedSessionIds: loaded.completedSessionIds,
                           ),
+                          onLockedTap: () async {
+                            final navigator = Navigator.of(context);
+
+                            await sl<AnalyticsService>().logMyDogsLockedPlanTapped(
+                              dogId: dog.id,
+                              planId: todaysPlan.id,
+                            );
+
+                            final result = await navigator.push<bool>(
+                              MaterialPageRoute<bool>(
+                                builder: (context) => const PremiumPaywallPage(),
+                              ),
+                            );
+
+                            await sl<AnalyticsService>().logMyDogsPaywallViewed(
+                              source: 'training_plan',
+                              dogId: dog.id,
+                              planId: todaysPlan.id,
+                            );
+
+                            if (result == true && context.mounted) {
+                              await _openPlanSession(
+                                context: context,
+                                dog: dog,
+                                breed: breed,
+                                plan: todaysPlan,
+                                completedSessionIds: loaded.completedSessionIds,
+                              );
+                            }
+                          },
                         )
                       else
                         const DogDetailsEmptyTrainingState(),
@@ -209,8 +246,9 @@ class DogDetailsScreen extends HookWidget {
                       const SizedBox(height: 12),
                       ...loaded.plans.map(
                         (plan) => Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.only(bottom: 16),
                           child: TrainingPlanCard(
+                            hasPremiumAccess: hasPremiumAccess,
                             plan: plan,
                             completedSessionIds: loaded.completedSessionIds,
                             onTap: () => _openPlanSession(
@@ -220,12 +258,35 @@ class DogDetailsScreen extends HookWidget {
                               plan: plan,
                               completedSessionIds: loaded.completedSessionIds,
                             ),
-                            onLockedTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Premium trainings coming soon.'),
+                            onLockedTap: () async {
+                              final navigator = Navigator.of(context);
+
+                              await sl<AnalyticsService>().logMyDogsLockedPlanTapped(
+                                dogId: dog.id,
+                                planId: plan.id,
+                              );
+
+                              final result = await navigator.push<bool>(
+                                MaterialPageRoute<bool>(
+                                  builder: (context) => const PremiumPaywallPage(),
                                 ),
                               );
+
+                              await sl<AnalyticsService>().logMyDogsPaywallViewed(
+                                source: 'training_plan',
+                                dogId: dog.id,
+                                planId: plan.id,
+                              );
+
+                              if (result == true && context.mounted) {
+                                await _openPlanSession(
+                                  context: context,
+                                  dog: dog,
+                                  breed: breed,
+                                  plan: plan,
+                                  completedSessionIds: loaded.completedSessionIds,
+                                );
+                              }
                             },
                           ),
                         ),

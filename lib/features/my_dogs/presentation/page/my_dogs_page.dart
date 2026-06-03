@@ -18,10 +18,16 @@ class MyDogsPage extends StatelessWidget {
 
         final userId = state.user.id;
 
-        return BlocProvider(
+        return KeyedSubtree(
           key: ValueKey(userId),
-          create: (_) => sl<DogProfileCubit>()..watchProfiles(userId).ignore(),
-          child: const MyDogsScreen(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) => sl<DogProfileCubit>()..watchProfiles(userId).ignore(),
+              ),
+            ],
+            child: const MyDogsScreen(),
+          ),
         );
       },
     );

@@ -1,7 +1,7 @@
 import 'package:dogality/features/dog_training/data/datasources/training_local_datasource.dart';
+import 'package:dogality/features/dog_training/data/utils/breed_specs_training_extension.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/domain/repository/training_repository.dart';
-import 'package:dogality/features/dog_training/data/utils/breed_specs_training_extension.dart';
 import 'package:dogality/features/quiz/domain/entities/breed_specs.dart';
 
 class TrainingRepositoryImpl implements TrainingRepository {
@@ -22,6 +22,8 @@ class TrainingRepositoryImpl implements TrainingRepository {
     required BreedSpecs breedSpecs,
   }) async {
     final plans = await localDataSource.getTrainingPlans();
+
+    plans.sort((a, b) => a.isFree ? -1 : 1);
 
     return plans.where((plan) {
       final tagMatch = plan.targetBreedTags.isEmpty || plan.targetBreedTags.any(breedTags.contains);
