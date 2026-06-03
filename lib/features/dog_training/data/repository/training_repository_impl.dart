@@ -23,6 +23,8 @@ class TrainingRepositoryImpl implements TrainingRepository {
   }) async {
     final plans = await localDataSource.getTrainingPlans();
 
+    plans.sort((a, b) => a.isFree ? -1 : 1);
+
     return plans.where((plan) {
       final tagMatch = plan.targetBreedTags.isEmpty || plan.targetBreedTags.any(breedTags.contains);
 
