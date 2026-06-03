@@ -70,7 +70,7 @@ class TrainingSessionScreen extends StatelessWidget {
                                 await context.read<TrainingSessionCubit>().finish();
                                 if (context.mounted) Navigator.of(context).pop(true);
                               } else {
-                                context.read<TrainingSessionCubit>().nextStep();
+                                await context.read<TrainingSessionCubit>().nextStep();
                               }
                             },
                       style: ElevatedButton.styleFrom(

@@ -149,4 +149,155 @@ class AnalyticsService {
       },
     );
   }
+
+  Future<void> logMyDogsPaywallViewed({
+    required String source,
+    String? dogId,
+    String? planId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_paywall_viewed',
+      parameters: {
+        'source': source,
+        'dog_id': ?dogId,
+        'plan_id': ?planId,
+      },
+    );
+  }
+
+  Future<void> logMyDogsLockedPlanTapped({
+    required String dogId,
+    required String planId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_locked_plan_tapped',
+      parameters: {
+        'dog_id': dogId,
+        'plan_id': planId,
+      },
+    );
+  }
+
+  Future<void> logMyDogsSecondDogLocked() async {
+    await _analytics.logEvent(
+      name: 'my_dogs_second_dog_locked',
+    );
+  }
+
+  Future<void> logMyDogsPlanSelected({
+    required String source,
+    required String packageId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_plan_selected',
+      parameters: {
+        'source': source,
+        'package_id': packageId,
+      },
+    );
+  }
+
+  Future<void> logMyDogsPurchaseStarted({
+    required String source,
+    required String packageId,
+    required bool isAuthenticated,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_purchase_started',
+      parameters: {
+        'source': source,
+        'package_id': packageId,
+        'is_authenticated': isAuthenticated.toString(),
+      },
+    );
+  }
+
+  Future<void> logMyDogsPurchaseSuccess({
+    required String source,
+    required String productId,
+    required double price,
+    required String currency,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_purchase_success',
+      parameters: {
+        'source': source,
+        'product_id': productId,
+        'price': price,
+        'currency': currency,
+      },
+    );
+  }
+
+  Future<void> logMyDogsPurchaseFailed({
+    required String source,
+    required String packageId,
+    required String errorCode,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_purchase_failed',
+      parameters: {
+        'source': source,
+        'package_id': packageId,
+        'error_code': errorCode,
+      },
+    );
+  }
+
+  Future<void> logMyDogsPurchaseCancelled({
+    required String source,
+    required String packageId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_purchase_cancelled',
+      parameters: {
+        'source': source,
+        'package_id': packageId,
+      },
+    );
+  }
+
+  Future<void> logMyDogsRestoreTapped({
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_restore_tapped',
+      parameters: {
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logMyDogsRestoreSuccess({
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_restore_success',
+      parameters: {
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logMyDogsRestoreNoAccess({
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_restore_no_access',
+      parameters: {
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logMyDogsAuthRequiredShown({
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'my_dogs_auth_required_shown',
+      parameters: {
+        'source': source,
+      },
+    );
+  }
 }

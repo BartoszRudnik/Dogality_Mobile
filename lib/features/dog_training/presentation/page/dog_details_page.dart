@@ -18,8 +18,12 @@ class DogDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<DogTrainingCubit>(
-      create: (context) => sl(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<DogTrainingCubit>(
+          create: (context) => sl<DogTrainingCubit>(),
+        ),
+      ],
       child: DogDetailsScreen(
         dog: dog,
         breed: breed,
