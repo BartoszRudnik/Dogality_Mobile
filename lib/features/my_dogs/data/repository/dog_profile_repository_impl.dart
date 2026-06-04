@@ -18,11 +18,13 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
     String dogId,
     String sessionId,
     String userId,
+    String planCategory,
   ) {
     return _dogRemoteDataSource.completeSession(
       userId: userId,
       dogId: dogId,
       sessionId: sessionId,
+      planCategory: planCategory,
     );
   }
 

@@ -9,6 +9,6 @@ abstract class DogProfileRepository {
   Future<Result<DogProfile, AppFailure>> saveDogProfile(DogProfile profile);
   Future<Result<void, AppFailure>> deleteDogProfile(String userId, String dogId);
   Future<Result<String, AppFailure>> uploadDogPhoto(String userId, String dogId, File photo);
-  Future<void> completeSession(String dogId, String sessionId, String userId);
+  Future<void> completeSession(String dogId, String sessionId, String userId, String planCategory);
   Stream<DogProfile> watchDog(String dogId, String userId);
 }
