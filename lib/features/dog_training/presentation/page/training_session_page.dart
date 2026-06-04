@@ -31,6 +31,7 @@ class TrainingSessionPage extends StatelessWidget {
         title: title,
         session: session,
         planCategory: planCategory,
+        dog: dogProfile,
       ),
     );
   }
