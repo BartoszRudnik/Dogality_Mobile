@@ -183,7 +183,6 @@ class DogDetailsScreen extends HookWidget {
                       DogDetailsHeroSection(
                         dog: dog,
                         breed: breed,
-                        completedCount: loaded.completedSessionIds.length,
                       ),
                       const SizedBox(height: 24),
                       Text(
