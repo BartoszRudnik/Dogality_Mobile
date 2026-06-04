@@ -1,3 +1,5 @@
+import 'package:dogality/features/my_dogs/domain/entities/behavior_scores.dart';
+import 'package:dogality/features/my_dogs/domain/entities/dog_level.dart';
 import 'package:equatable/equatable.dart';
 
 class DogProfile extends Equatable {
@@ -14,6 +16,11 @@ class DogProfile extends Equatable {
     this.birthDate,
     this.matchPercent,
     this.quizSessionId,
+    this.currentStreak = 0,
+    this.longestStreak = 0,
+    this.lastSessionDate,
+    this.xp = 0,
+    this.behaviorScores = const BehaviorScores(),
   });
 
   final String id;
@@ -28,6 +35,25 @@ class DogProfile extends Equatable {
   final int? matchPercent;
   final String? quizSessionId;
   final DateTime createdAt;
+  final int currentStreak;
+  final int longestStreak;
+  final String? lastSessionDate;
+  final int xp;
+  final BehaviorScores behaviorScores;
+
+  int get sessionsCompleted => completedSessionIds.length;
+
+  DogLevel get level => DogLevel.fromXp(xp);
+
+  double get levelProgress {
+    final current = level;
+    final next = current.next;
+    if (next == null) return 1;
+    final prevThreshold = current == DogLevel.pup ? 0 : current.xpThreshold;
+    final range = next.xpThreshold - prevThreshold;
+    final progress = xp - prevThreshold;
+    return (progress / range).clamp(0.0, 1.0);
+  }
 
   int? get ageInYears {
     if (birthDate == null) return null;
@@ -39,6 +65,47 @@ class DogProfile extends Equatable {
     return age;
   }
 
+  DogProfile copyWith({
+    String? photoUrl,
+    DateTime? birthDate,
+    int? currentStreak,
+    int? longestStreak,
+    String? lastSessionDate,
+    int? xp,
+    BehaviorScores? behaviorScores,
+    List<String>? completedSessionIds,
+  }) => DogProfile(
+    id: id,
+    userId: userId,
+    breedId: breedId,
+    breedName: breedName,
+    name: name,
+    createdAt: createdAt,
+    breedImageEndpointUrl: breedImageEndpointUrl,
+    photoUrl: photoUrl ?? this.photoUrl,
+    birthDate: birthDate ?? this.birthDate,
+    matchPercent: matchPercent,
+    quizSessionId: quizSessionId,
+    completedSessionIds: completedSessionIds ?? this.completedSessionIds,
+    currentStreak: currentStreak ?? this.currentStreak,
+    longestStreak: longestStreak ?? this.longestStreak,
+    lastSessionDate: lastSessionDate ?? this.lastSessionDate,
+    xp: xp ?? this.xp,
+    behaviorScores: behaviorScores ?? this.behaviorScores,
+  );
+
   @override
-  List<Object?> get props => [id, userId, breedId, name, photoUrl, birthDate, completedSessionIds];
+  List<Object?> get props => [
+    id,
+    userId,
+    breedId,
+    name,
+    photoUrl,
+    birthDate,
+    completedSessionIds,
+    currentStreak,
+    longestStreak,
+    xp,
+    behaviorScores,
+  ];
 }
