@@ -309,12 +309,14 @@ Future<void> initInjectionContainer() async {
         analyticsService: sl(),
         session: session,
         onComplete: (sessionId, planCategory) async {
-          await sl<CompleteTrainingSession>().call(
+          final result = await sl<CompleteTrainingSession>().call(
             dogId: dogProfile.id,
             sessionId: sessionId,
             userId: dogProfile.userId,
             planCategory: planCategory,
           );
+
+          return result;
         },
       ),
     )

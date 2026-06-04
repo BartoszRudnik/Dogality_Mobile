@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
 import 'package:dogality/features/my_dogs/data/models/dog_profile_model.dart';
+import 'package:dogality/features/my_dogs/domain/entities/dog_level.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 abstract class DogRemoteDataSource {
-  Future<void> completeSession({
+  Future<SessionCompletionResult> completeSession({
     required String userId,
     required String dogId,
     required String sessionId,
@@ -60,13 +62,15 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
   }) => _storage.ref('users/$userId/dogs/$dogId/profile.jpg');
 
   @override
-  Future<void> completeSession({
+  Future<SessionCompletionResult> completeSession({
     required String userId,
     required String dogId,
     required String sessionId,
     required String planCategory,
   }) async {
     final ref = _dogDoc(userId: userId, dogId: dogId);
+
+    late SessionCompletionResult result;
 
     await _firestore.runTransaction((tx) async {
       final snap = await tx.get(ref);
@@ -77,7 +81,17 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
       final completed = List<String>.from(
         (data['completedSessionIds'] as List<dynamic>?) ?? [],
       );
-      if (completed.contains(sessionId)) return;
+      if (completed.contains(sessionId)) {
+        final xp = (data['xp'] as num? ?? 0).toInt();
+        result = SessionCompletionResult(
+          xpGained: 0,
+          newStreak: (data['currentStreak'] as num? ?? 0).toInt(),
+          newXp: xp,
+          newLevel: DogLevel.fromXp(xp),
+          leveledUp: false,
+        );
+        return;
+      }
 
       final today = _today();
       final yesterday = _yesterday();
@@ -92,18 +106,21 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
       } else {
         streak = 1;
       }
-
       if (streak > longest) longest = streak;
 
       final streakBonus = streak >= 3 ? 5 : 0;
       final xpGain = 10 + streakBonus;
+      final oldXp = (data['xp'] as num? ?? 0).toInt();
+      final newXp = oldXp + xpGain;
+
+      final oldLevel = DogLevel.fromXp(oldXp);
+      final newLevel = DogLevel.fromXp(newXp);
 
       final scoreKey = _categoryToScoreKey(planCategory);
+      int? newScore;
+
       final currentScores = Map<String, dynamic>.from(
-        (data['behaviorScores'] as Map<dynamic, dynamic>?)?.map(
-              (k, v) => MapEntry(k.toString(), v),
-            ) ??
-            {},
+        (data['behaviorScores'] as Map<dynamic, dynamic>?)?.map((k, v) => MapEntry(k.toString(), v)) ?? {},
       );
 
       final updates = <String, dynamic>{
@@ -111,18 +128,30 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
         'currentStreak': streak,
         'longestStreak': longest,
         'lastSessionDate': today,
-        'xp': FieldValue.increment(xpGain),
+        'xp': newXp,
         'updatedAt': FieldValue.serverTimestamp(),
       };
 
       if (scoreKey != null) {
         final current = (currentScores[scoreKey] as num? ?? 0).toInt();
-        final updated = (current + 8).clamp(0, 100);
-        updates['behaviorScores.$scoreKey'] = updated;
+        newScore = (current + 8).clamp(0, 100);
+        updates['behaviorScores.$scoreKey'] = newScore;
       }
 
       tx.update(ref, updates);
+
+      result = SessionCompletionResult(
+        xpGained: xpGain,
+        newStreak: streak,
+        newXp: newXp,
+        newLevel: newLevel,
+        leveledUp: newLevel != oldLevel,
+        scoreKey: scoreKey,
+        newScore: newScore,
+      );
     });
+
+    return result;
   }
 
   String _today() => _formatDate(DateTime.now());
