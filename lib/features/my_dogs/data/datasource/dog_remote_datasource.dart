@@ -10,6 +10,7 @@ abstract class DogRemoteDataSource {
     required String userId,
     required String dogId,
     required String sessionId,
+    required String planCategory,
   });
 
   Stream<DogProfile> watchDog({
@@ -63,12 +64,82 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
     required String userId,
     required String dogId,
     required String sessionId,
-  }) {
-    return _dogDoc(userId: userId, dogId: dogId).update({
-      'completedSessionIds': FieldValue.arrayUnion([sessionId]),
-      'updatedAt': FieldValue.serverTimestamp(),
+    required String planCategory,
+  }) async {
+    final ref = _dogDoc(userId: userId, dogId: dogId);
+
+    await _firestore.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (!snap.exists) return;
+
+      final data = snap.data()!;
+
+      final completed = List<String>.from(
+        (data['completedSessionIds'] as List<dynamic>?) ?? [],
+      );
+      if (completed.contains(sessionId)) return;
+
+      final today = _today();
+      final yesterday = _yesterday();
+      final lastDate = data['lastSessionDate'] as String?;
+
+      var streak = (data['currentStreak'] as num? ?? 0).toInt();
+      var longest = (data['longestStreak'] as num? ?? 0).toInt();
+
+      if (lastDate == today) {
+      } else if (lastDate == yesterday) {
+        streak += 1;
+      } else {
+        streak = 1;
+      }
+
+      if (streak > longest) longest = streak;
+
+      final streakBonus = streak >= 3 ? 5 : 0;
+      final xpGain = 10 + streakBonus;
+
+      final scoreKey = _categoryToScoreKey(planCategory);
+      final currentScores = Map<String, dynamic>.from(
+        (data['behaviorScores'] as Map<dynamic, dynamic>?)?.map(
+              (k, v) => MapEntry(k.toString(), v),
+            ) ??
+            {},
+      );
+
+      final updates = <String, dynamic>{
+        'completedSessionIds': FieldValue.arrayUnion([sessionId]),
+        'currentStreak': streak,
+        'longestStreak': longest,
+        'lastSessionDate': today,
+        'xp': FieldValue.increment(xpGain),
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+
+      if (scoreKey != null) {
+        final current = (currentScores[scoreKey] as num? ?? 0).toInt();
+        final updated = (current + 8).clamp(0, 100);
+        updates['behaviorScores.$scoreKey'] = updated;
+      }
+
+      tx.update(ref, updates);
     });
   }
+
+  String _today() => _formatDate(DateTime.now());
+
+  String _yesterday() => _formatDate(DateTime.now().subtract(const Duration(days: 1)));
+
+  String _formatDate(DateTime dt) =>
+      '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+
+  String? _categoryToScoreKey(String category) => switch (category) {
+    'leash_pulling' => 'leash',
+    'recall' => 'recall',
+    'focus' => 'focus',
+    'calm_behavior' => 'calm',
+    'impulse_control' => 'impulse',
+    _ => null,
+  };
 
   @override
   Stream<DogProfile> watchDog({

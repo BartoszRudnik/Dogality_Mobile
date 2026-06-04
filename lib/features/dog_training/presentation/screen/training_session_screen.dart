@@ -8,11 +8,13 @@ class TrainingSessionScreen extends StatelessWidget {
   const TrainingSessionScreen({
     required this.title,
     required this.session,
+    required this.planCategory,
     super.key,
   });
 
   final String title;
   final TrainingSession session;
+  final String planCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +69,7 @@ class TrainingSessionScreen extends StatelessWidget {
                           ? null
                           : () async {
                               if (state.isLastStep) {
-                                await context.read<TrainingSessionCubit>().finish();
+                                await context.read<TrainingSessionCubit>().finish(planCategory);
                                 if (context.mounted) Navigator.of(context).pop(true);
                               } else {
                                 await context.read<TrainingSessionCubit>().nextStep();
