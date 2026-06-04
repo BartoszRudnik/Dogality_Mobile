@@ -1,5 +1,7 @@
 import 'package:confetti/confetti.dart';
 import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
+import 'package:dogality/features/dog_training/presentation/widget/session_completion_sheet_score_update.dart';
+import 'package:dogality/features/dog_training/presentation/widget/session_completion_sheet_stat_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -80,16 +82,16 @@ class SessionCompletionSheet extends HookWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _StatPill(
+                  SessionCompletionSheetStatPill(
                     icon: '⚡',
                     label: '+${result.xpGained} XP',
                     highlight: true,
                   ),
-                  _StatPill(
+                  SessionCompletionSheetStatPill(
                     icon: '🔥',
                     label: '${result.newStreak}-day streak',
                   ),
-                  _StatPill(
+                  SessionCompletionSheetStatPill(
                     icon: '⭐',
                     label: result.newLevel.label,
                   ),
@@ -141,7 +143,7 @@ class SessionCompletionSheet extends HookWidget {
               ],
               if (result.scoreKey != null && result.newScore != null) ...[
                 const SizedBox(height: 20),
-                _ScoreUpdate(
+                SessionCompletionSheetScoreUpdate(
                   scoreKey: result.scoreKey!,
                   newScore: result.newScore!,
                 ),
@@ -168,100 +170,6 @@ class SessionCompletionSheet extends HookWidget {
                 ),
               ),
             ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _StatPill extends StatelessWidget {
-  const _StatPill({
-    required this.icon,
-    required this.label,
-    this.highlight = false,
-  });
-
-  final String icon;
-  final String label;
-  final bool highlight;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 12,
-      ),
-      decoration: BoxDecoration(
-        color: highlight ? const Color(0xFF00B4AB).withValues(alpha: 0.1) : Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        children: [
-          Text(
-            icon,
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: highlight ? const Color(0xFF00B4AB) : Colors.black87,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ScoreUpdate extends StatelessWidget {
-  const _ScoreUpdate({
-    required this.scoreKey,
-    required this.newScore,
-  });
-
-  final String scoreKey;
-  final int newScore;
-
-  static const _labels = {
-    'leash': ('🦮', 'Leash Score'),
-    'recall': ('📣', 'Recall Score'),
-    'focus': ('👁', 'Focus Score'),
-    'calm': ('😌', 'Calm Score'),
-    'impulse': ('🧠', 'Impulse Control'),
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final meta = _labels[scoreKey] ?? ('📊', 'Behavior Score');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(meta.$1, style: const TextStyle(fontSize: 16)),
-            const SizedBox(width: 8),
-            Text(
-              '${meta.$2}  $newScore / 100',
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-            value: newScore / 100,
-            minHeight: 6,
-            backgroundColor: Colors.grey.shade200,
-            valueColor: const AlwaysStoppedAnimation(Color(0xFF00B4AB)),
           ),
         ),
       ],
