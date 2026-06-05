@@ -24,9 +24,40 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 class DogDetailsScreen extends HookWidget {
   const DogDetailsScreen({
-    required this.dog,
+    required this.dogId,
     required this.breed,
     super.key,
+  });
+
+  final String dogId;
+  final Breed breed;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<DogProfileCubit, DogProfileState, DogProfile?>(
+      selector: (state) => state is DogProfileLoaded ? state.dogs.firstWhereOrNull((dog) => dog.id == dogId) : null,
+      builder: (context, dog) {
+        if (dog == null) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        return _DogDetailsContent(
+          dog: dog,
+          breed: breed,
+        );
+      },
+    );
+  }
+}
+
+class _DogDetailsContent extends HookWidget {
+  const _DogDetailsContent({
+    required this.dog,
+    required this.breed,
   });
 
   final DogProfile dog;
@@ -92,9 +123,7 @@ class DogDetailsScreen extends HookWidget {
                 backgroundColor: AppColors.secondary,
                 leading: IconButton(
                   icon: CircleAvatar(
-                    backgroundColor: Colors.black.withValues(
-                      alpha: 0.3,
-                    ),
+                    backgroundColor: Colors.black.withValues(alpha: 0.3),
                     child: const Icon(
                       Icons.arrow_back_ios_new,
                       color: Colors.white,
@@ -106,26 +135,21 @@ class DogDetailsScreen extends HookWidget {
                 centerTitle: true,
                 elevation: 0,
                 actions: [
-                  BlocProvider<DogProfileCubit>(
-                    create: (context) => sl(),
-                    child: BlocListener<DogProfileCubit, DogProfileState>(
-                      listener: (context, state) {
-                        if (state is DogProfileDeleting) {
-                          Navigator.of(context).pop();
-                        }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(
-                            alpha: 0.3,
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: DogProfileCardMenu(
-                          dog: dog,
-                          iconColor: Colors.white,
-                        ),
+                  BlocListener<DogProfileCubit, DogProfileState>(
+                    listener: (context, state) {
+                      if (state is DogProfileDeleting) {
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.3),
+                        shape: BoxShape.circle,
+                      ),
+                      child: DogProfileCardMenu(
+                        dog: dog,
+                        iconColor: Colors.white,
                       ),
                     ),
                   ),
@@ -149,9 +173,7 @@ class DogDetailsScreen extends HookWidget {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      DogProfileCardAvatar(
-                        dog: dog,
-                      ),
+                      DogProfileCardAvatar(dog: dog),
                       const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(

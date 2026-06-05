@@ -6,26 +6,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyDogsPage extends StatelessWidget {
-  const MyDogsPage({super.key});
+  const MyDogsPage({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthCubit, AuthState>(
-      builder: (context, state) {
-        if (state.status != AuthStatus.authenticated) {
+    return BlocSelector<AuthCubit, AuthState, String?>(
+      selector: (state) {
+        if (state.status != AuthStatus.authenticated) return null;
+
+        return state.user.id;
+      },
+      builder: (context, userId) {
+        if (userId == null) {
           return const SizedBox.shrink();
         }
 
-        final userId = state.user.id;
-
         return KeyedSubtree(
           key: ValueKey(userId),
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider(
-                create: (_) => sl<DogProfileCubit>()..watchProfiles(userId).ignore(),
-              ),
-            ],
+          child: BlocProvider<DogProfileCubit>(
+            create: (_) => sl<DogProfileCubit>()..watchProfiles(userId).ignore(),
             child: const MyDogsScreen(),
           ),
         );

@@ -161,7 +161,7 @@ class SessionCompletionSheet extends HookWidget {
                     ),
                   ),
                   child: const Text(
-                    "See Tomorrow's Plan",
+                    'Continue',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
