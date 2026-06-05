@@ -1,6 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/dog_training/presentation/page/dog_details_page.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
+import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_menu.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_match_badge.dart';
@@ -8,6 +9,7 @@ import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_loading_vi
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class DogProfileCard extends HookWidget {
@@ -39,11 +41,16 @@ class DogProfileCard extends HookWidget {
         final breed = breedFuture.data;
 
         if (breed != null) {
+          final dogProfileCubit = context.read<DogProfileCubit>();
+
           await navigator.push(
             MaterialPageRoute<void>(
-              builder: (context) => DogDetailsPage(
-                dog: dog,
-                breed: breed,
+              builder: (_) => BlocProvider.value(
+                value: dogProfileCubit,
+                child: DogDetailsPage(
+                  dogId: dog.id,
+                  breed: breed,
+                ),
               ),
               settings: const RouteSettings(name: 'DogDetailsPage'),
             ),
