@@ -5,6 +5,7 @@ import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
 import 'package:dogality/features/dog_training/presentation/page/training_session_page.dart';
+import 'package:dogality/features/dog_training/presentation/widget/dog_details_badges_section.dart';
 import 'package:dogality/features/dog_training/presentation/widget/dog_details_empty_training_state.dart';
 import 'package:dogality/features/dog_training/presentation/widget/dog_details_hero_section.dart';
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
@@ -102,7 +103,6 @@ class DogDetailsScreen extends HookWidget {
                   ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
-
                 centerTitle: true,
                 elevation: 0,
                 actions: [
@@ -184,6 +184,8 @@ class DogDetailsScreen extends HookWidget {
                         dog: dog,
                         breed: breed,
                       ),
+                      const SizedBox(height: 24),
+                      DogDetailsBadgesSection(dog: dog),
                       const SizedBox(height: 24),
                       Text(
                         "Today's Training",
