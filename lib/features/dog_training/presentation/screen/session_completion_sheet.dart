@@ -18,7 +18,9 @@ class SessionCompletionSheet extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final confetti = useMemoized(
-      () => ConfettiController(duration: const Duration(seconds: 2)),
+      () => ConfettiController(
+        duration: const Duration(seconds: 2),
+      ),
     );
 
     useEffect(

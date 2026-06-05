@@ -207,8 +207,6 @@ class _DogDetailsContent extends HookWidget {
                         breed: breed,
                       ),
                       const SizedBox(height: 24),
-                      DogDetailsBadgesSection(dog: dog),
-                      const SizedBox(height: 24),
                       Text(
                         "Today's Training",
                         style: theme.textTheme.titleLarge,
@@ -261,6 +259,10 @@ class _DogDetailsContent extends HookWidget {
                         )
                       else
                         const DogDetailsEmptyTrainingState(),
+
+                      const SizedBox(height: 24),
+
+                      DogDetailsBadgesSection(dog: dog),
                       const SizedBox(height: 24),
                       Text(
                         'All Plans',
