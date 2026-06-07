@@ -57,17 +57,16 @@ class DogDetailsHeroSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (dog.ageInYears != null) ...[
+          if (dog.ageInYears != null)
             Text(
-              'Age: ${dog.ageInYears} ${_yearLabel(dog.ageInYears!)}',
+              '${breed.name} · ${dog.ageInYears} ${_yearLabel(dog.ageInYears!)}',
+              style: theme.textTheme.bodyLarge,
+            )
+          else
+            Text(
+              breed.name,
               style: theme.textTheme.bodyLarge,
             ),
-            const SizedBox(height: 8),
-          ],
-          Text(
-            'Breed: ${breed.name}',
-            style: theme.textTheme.bodyLarge,
-          ),
           const SizedBox(height: 20),
           Row(
             children: [
