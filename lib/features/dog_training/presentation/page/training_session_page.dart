@@ -11,12 +11,14 @@ class TrainingSessionPage extends StatelessWidget {
     required this.title,
     required this.session,
     required this.dogProfile,
+    required this.planCategory,
     super.key,
   });
 
   final String title;
   final TrainingSession session;
   final DogProfile dogProfile;
+  final String planCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,8 @@ class TrainingSessionPage extends StatelessWidget {
       child: TrainingSessionScreen(
         title: title,
         session: session,
+        planCategory: planCategory,
+        dog: dogProfile,
       ),
     );
   }

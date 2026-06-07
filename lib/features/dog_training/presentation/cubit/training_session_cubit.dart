@@ -1,4 +1,5 @@
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +20,7 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
        );
 
   final AnalyticsService _analyticsService;
-  final Future<void> Function(String sessionId) onComplete;
+  final Future<SessionCompletionResult> Function(String sessionId, String planCategory) onComplete;
 
   Future<void> nextStep() async {
     if (state.currentStepIndex == 0) {
@@ -41,15 +42,22 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
     }
   }
 
-  Future<void> finish() async {
+  Future<void> finish(String planCategory) async {
     emit(
       state.copyWith(
         isCompleting: true,
       ),
     );
 
-    await onComplete(
+    final completionResult = await onComplete(
       state.session.id,
+      planCategory,
+    );
+
+    emit(
+      state.copyWith(
+        lastCompletion: completionResult,
+      ),
     );
 
     try {
@@ -65,6 +73,12 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
         isCompleting: false,
         isCompleted: true,
       ),
+    );
+  }
+
+  void clearLastCompletion() {
+    emit(
+      state.copyWith(),
     );
   }
 }

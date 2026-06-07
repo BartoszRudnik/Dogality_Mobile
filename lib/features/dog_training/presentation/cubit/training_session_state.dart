@@ -6,12 +6,14 @@ class TrainingSessionState extends Equatable {
     required this.currentStepIndex,
     this.isCompleting = false,
     this.isCompleted = false,
+    this.lastCompletion,
   });
 
   final TrainingSession session;
   final int currentStepIndex;
   final bool isCompleting;
   final bool isCompleted;
+  final SessionCompletionResult? lastCompletion;
 
   bool get isLastStep => currentStepIndex == session.steps.length - 1;
   String get currentStep => session.steps[currentStepIndex];
@@ -20,12 +22,14 @@ class TrainingSessionState extends Equatable {
     int? currentStepIndex,
     bool? isCompleting,
     bool? isCompleted,
+    SessionCompletionResult? lastCompletion,
   }) {
     return TrainingSessionState(
       session: session,
       currentStepIndex: currentStepIndex ?? this.currentStepIndex,
       isCompleting: isCompleting ?? this.isCompleting,
       isCompleted: isCompleted ?? this.isCompleted,
+      lastCompletion: lastCompletion,
     );
   }
 
@@ -35,5 +39,6 @@ class TrainingSessionState extends Equatable {
     currentStepIndex,
     isCompleting,
     isCompleted,
+    lastCompletion,
   ];
 }

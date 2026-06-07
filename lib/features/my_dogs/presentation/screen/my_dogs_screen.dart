@@ -38,7 +38,6 @@ class MyDogsScreen extends HookWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.transparent,

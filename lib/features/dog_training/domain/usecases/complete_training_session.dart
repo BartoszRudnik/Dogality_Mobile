@@ -1,3 +1,4 @@
+import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
 import 'package:dogality/features/my_dogs/domain/repository/dog_profile_repository.dart';
 
 class CompleteTrainingSession {
@@ -7,15 +8,17 @@ class CompleteTrainingSession {
 
   final DogProfileRepository repository;
 
-  Future<void> call({
+  Future<SessionCompletionResult> call({
     required String dogId,
     required String sessionId,
     required String userId,
+    required String planCategory,
   }) {
     return repository.completeSession(
       dogId,
       sessionId,
       userId,
+      planCategory,
     );
   }
 }

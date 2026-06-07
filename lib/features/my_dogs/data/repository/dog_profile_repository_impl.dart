@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
+import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
 import 'package:dogality/features/my_dogs/data/datasource/dog_remote_datasource.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/domain/repository/dog_profile_repository.dart';
@@ -14,15 +15,17 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
   final DogRemoteDataSource _dogRemoteDataSource;
 
   @override
-  Future<void> completeSession(
+  Future<SessionCompletionResult> completeSession(
     String dogId,
     String sessionId,
     String userId,
+    String planCategory,
   ) {
     return _dogRemoteDataSource.completeSession(
       userId: userId,
       dogId: dogId,
       sessionId: sessionId,
+      planCategory: planCategory,
     );
   }
 
