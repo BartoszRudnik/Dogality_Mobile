@@ -912,6 +912,202 @@
                     ]
                 }
             ]
+        },
+        {
+            "id": "crate_home_alone_routine",
+            "title": "Crate & Home Alone Routine",
+            "category": "calm",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🧺",
+            "description": "Teach your dog to relax in their safe space and stay calm during short alone-time routines.",
+            "targetBreedTags": [
+                "companion",
+                "family",
+                "toy",
+                "apartment",
+                "apartment_friendly",
+                "gentle"
+            ],
+            "targetBreedSpecsMax": {
+                "independence_level": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "crate_001",
+                    "day": 1,
+                    "title": "Safe Space = Good Things",
+                    "tip": "The crate or bed should feel chosen, never forced.",
+                    "steps": [
+                        "Place a few treats inside the crate, pen, or rest spot while your dog watches.",
+                        "Let your dog go in freely. Do not close the door yet.",
+                        "Each time they step in — say 'Yes!' and drop another treat inside.",
+                        "Toss treats out to reset, then let them choose to go back in again.",
+                        "Keep your body relaxed and avoid hovering over the space.",
+                        "Practice 10 easy entries. End while your dog still feels confident."
+                    ]
+                },
+                {
+                    "id": "crate_002",
+                    "day": 2,
+                    "title": "Short Calm Stays",
+                    "tip": "Duration comes after comfort. Do not rush the closed-door part.",
+                    "steps": [
+                        "Guide your dog into the safe space with a treat or chew.",
+                        "Once they settle, close the door or step away for just 5 to 10 seconds.",
+                        "Return calmly and open before your dog gets restless.",
+                        "Repeat, slowly building to 20 to 30 seconds of calm staying.",
+                        "If your dog whines or pops up fast, make the next rep easier.",
+                        "Do 5 successful calm reps today."
+                    ]
+                },
+                {
+                    "id": "crate_003",
+                    "day": 3,
+                    "title": "Mini Leaving Routine",
+                    "tip": "Practice the routine, not a long absence. Calm repetition beats big jumps.",
+                    "steps": [
+                        "Give your dog a chew or stuffed toy in their safe space.",
+                        "Pick up your keys, put on shoes, and walk to the door calmly.",
+                        "Step out for 10 to 20 seconds, then return without excitement.",
+                        "Wait a moment before greeting so calmness stays normal.",
+                        "Repeat 4 to 6 times, keeping every rep easy and quiet.",
+                        "Finish before your dog shows stress. Success today means they stayed settled."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "settle_in_public",
+            "title": "Settle in Public",
+            "category": "calm",
+            "difficulty": "intermediate",
+            "durationMinutes": 5,
+            "emoji": "☕",
+            "description": "Teach your dog to relax beside you in cafes, parks, benches, and other real-world places.",
+            "targetBreedTags": [
+                "family",
+                "companion",
+                "friendly",
+                "active",
+                "smart",
+                "apartment"
+            ],
+            "targetBreedSpecsMin": {
+                "energy_level": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "publicsettle_001",
+                    "day": 1,
+                    "title": "Mat Outside the Front Door",
+                    "tip": "New place, same calm pattern. Start close to home.",
+                    "steps": [
+                        "Bring your dog's mat or blanket just outside your home or building.",
+                        "Cue your dog onto the mat or lure them onto it.",
+                        "Reward any calm sit, down, or soft body posture on the mat.",
+                        "If your dog gets up often, reward sooner and lower the difficulty.",
+                        "Keep the session quiet and short — this is about settling, not obedience.",
+                        "End after 2 calm minutes total."
+                    ]
+                },
+                {
+                    "id": "publicsettle_002",
+                    "day": 2,
+                    "title": "Bench Settle",
+                    "tip": "Your dog does not need to do nothing. Calm observation counts.",
+                    "steps": [
+                        "Go to a quiet bench, building entrance, or calm park edge.",
+                        "Stand or sit with your dog on leash beside you.",
+                        "Reward every check-in, relaxed sit, or down.",
+                        "If your dog stares hard, whines, or scans too much, move farther from activity.",
+                        "Feed low and slow to encourage calm body language.",
+                        "Practice for 5 minutes, aiming for more calm than movement."
+                    ]
+                },
+                {
+                    "id": "publicsettle_003",
+                    "day": 3,
+                    "title": "Calm at a Real Stop",
+                    "tip": "Pick an easy real-life location, not the hardest one first.",
+                    "steps": [
+                        "Choose a simple real-world stop like a quiet cafe edge, park bench, or outside shop.",
+                        "Ask for a settle on the mat or next to your chair.",
+                        "Reward calmness every few seconds at first, then stretch the time between treats.",
+                        "If your dog becomes restless, stand up, create space, and reset before trying again.",
+                        "Keep the leash loose and your own energy calm.",
+                        "Finish after 3 successful calm minutes in the real location."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "loose_leash_around_triggers",
+            "title": "Loose Leash Around Triggers",
+            "category": "leash",
+            "difficulty": "intermediate",
+            "durationMinutes": 5,
+            "emoji": "🎯",
+            "description": "Teach your dog to stay connected to you on leash when people, dogs, bikes, or smells appear.",
+            "targetBreedTags": [
+                "active",
+                "herding",
+                "working",
+                "hound",
+                "guard",
+                "intense"
+            ],
+            "targetBreedSpecsMin": {
+                "energy_level": 3,
+                "trainability": 3
+            },
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "triggerleash_001",
+                    "day": 1,
+                    "title": "See Trigger, Find Heel",
+                    "tip": "Do not wait for pulling. Reward the first good choice.",
+                    "steps": [
+                        "Walk in an area where mild distractions may appear at a distance.",
+                        "The moment your dog notices a trigger, bring a treat to your hip.",
+                        "If your dog comes into position near you, say 'Yes!' and reward at your side.",
+                        "Take 3 to 5 calm steps together, then release with a neutral voice.",
+                        "If your dog locks on or surges, create more distance and make it easier.",
+                        "Practice 8 calm trigger-to-heel moments."
+                    ]
+                },
+                {
+                    "id": "triggerleash_002",
+                    "day": 2,
+                    "title": "Arc Away, Then Reconnect",
+                    "tip": "Distance is not failure. Distance is training strategy.",
+                    "steps": [
+                        "When a trigger appears, calmly curve your path away instead of walking straight at it.",
+                        "As you arc away, reward your dog for staying with you on a loose leash.",
+                        "Keep your pace steady and your leash quiet.",
+                        "If your dog checks in with you, reward again at your hip.",
+                        "The goal is smooth movement, not standing still and battling through it.",
+                        "Do 6 to 8 successful arcs around mild triggers."
+                    ]
+                },
+                {
+                    "id": "triggerleash_003",
+                    "day": 3,
+                    "title": "Pass and Recover",
+                    "tip": "The pass is only half the skill. Recovery after the pass matters too.",
+                    "steps": [
+                        "Set up one easy pass at a manageable distance from a person, dog, or bike.",
+                        "Feed at your hip as you move past, one treat every few steps if needed.",
+                        "Once you are past the trigger, keep walking and reward the moment your dog relaxes again.",
+                        "Look for loose leash, softer body language, or a check-in after passing.",
+                        "If the pass was messy, increase distance on the next rep instead of repeating the same mistake.",
+                        "End after 5 calm pass-and-recover reps."
+                    ]
+                }
+            ]
         }
     ]
 }
