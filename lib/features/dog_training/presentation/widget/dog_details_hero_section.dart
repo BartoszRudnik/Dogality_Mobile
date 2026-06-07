@@ -67,7 +67,7 @@ class DogDetailsHeroSection extends StatelessWidget {
               breed.name,
               style: theme.textTheme.bodyLarge,
             ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
