@@ -5,6 +5,7 @@ import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/dog_training_cubit.dart';
 import 'package:dogality/features/dog_training/presentation/page/training_session_page.dart';
+import 'package:dogality/features/dog_training/presentation/widget/dog_details_badges_section.dart';
 import 'package:dogality/features/dog_training/presentation/widget/dog_details_empty_training_state.dart';
 import 'package:dogality/features/dog_training/presentation/widget/dog_details_hero_section.dart';
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
@@ -23,9 +24,40 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 class DogDetailsScreen extends HookWidget {
   const DogDetailsScreen({
-    required this.dog,
+    required this.dogId,
     required this.breed,
     super.key,
+  });
+
+  final String dogId;
+  final Breed breed;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<DogProfileCubit, DogProfileState, DogProfile?>(
+      selector: (state) => state is DogProfileLoaded ? state.dogs.firstWhereOrNull((dog) => dog.id == dogId) : null,
+      builder: (context, dog) {
+        if (dog == null) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        return _DogDetailsContent(
+          dog: dog,
+          breed: breed,
+        );
+      },
+    );
+  }
+}
+
+class _DogDetailsContent extends HookWidget {
+  const _DogDetailsContent({
+    required this.dog,
+    required this.breed,
   });
 
   final DogProfile dog;
@@ -91,9 +123,7 @@ class DogDetailsScreen extends HookWidget {
                 backgroundColor: AppColors.secondary,
                 leading: IconButton(
                   icon: CircleAvatar(
-                    backgroundColor: Colors.black.withValues(
-                      alpha: 0.3,
-                    ),
+                    backgroundColor: Colors.black.withValues(alpha: 0.3),
                     child: const Icon(
                       Icons.arrow_back_ios_new,
                       color: Colors.white,
@@ -102,30 +132,24 @@ class DogDetailsScreen extends HookWidget {
                   ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
-
                 centerTitle: true,
                 elevation: 0,
                 actions: [
-                  BlocProvider<DogProfileCubit>(
-                    create: (context) => sl(),
-                    child: BlocListener<DogProfileCubit, DogProfileState>(
-                      listener: (context, state) {
-                        if (state is DogProfileDeleting) {
-                          Navigator.of(context).pop();
-                        }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(
-                            alpha: 0.3,
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: DogProfileCardMenu(
-                          dog: dog,
-                          iconColor: Colors.white,
-                        ),
+                  BlocListener<DogProfileCubit, DogProfileState>(
+                    listener: (context, state) {
+                      if (state is DogProfileDeleting) {
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.3),
+                        shape: BoxShape.circle,
+                      ),
+                      child: DogProfileCardMenu(
+                        dog: dog,
+                        iconColor: Colors.white,
                       ),
                     ),
                   ),
@@ -149,9 +173,7 @@ class DogDetailsScreen extends HookWidget {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      DogProfileCardAvatar(
-                        dog: dog,
-                      ),
+                      DogProfileCardAvatar(dog: dog),
                       const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -183,7 +205,6 @@ class DogDetailsScreen extends HookWidget {
                       DogDetailsHeroSection(
                         dog: dog,
                         breed: breed,
-                        completedCount: loaded.completedSessionIds.length,
                       ),
                       const SizedBox(height: 24),
                       Text(
@@ -238,6 +259,10 @@ class DogDetailsScreen extends HookWidget {
                         )
                       else
                         const DogDetailsEmptyTrainingState(),
+
+                      const SizedBox(height: 24),
+
+                      DogDetailsBadgesSection(dog: dog),
                       const SizedBox(height: 24),
                       Text(
                         'All Plans',
@@ -319,6 +344,7 @@ class DogDetailsScreen extends HookWidget {
           title: plan.title,
           session: todaysSession ?? plan.sessions.first,
           dogProfile: dog,
+          planCategory: plan.category,
         ),
         settings: const RouteSettings(name: 'TrainingSessionPage'),
       ),
