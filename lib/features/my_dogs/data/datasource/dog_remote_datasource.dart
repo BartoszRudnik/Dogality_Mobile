@@ -162,11 +162,16 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
       '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
 
   String? _categoryToScoreKey(String category) => switch (category) {
-    'leash_pulling' => 'leash',
+    'leash' => 'leash',
+    'walking' => 'leash',
     'recall' => 'recall',
     'focus' => 'focus',
-    'calm_behavior' => 'calm',
-    'impulse_control' => 'impulse',
+    'calm' => 'calm',
+    'behavior' => 'calm',
+    'anxiety' => 'calm',
+    'barking' => 'calm',
+    'obedience' => 'impulse',
+    'confidence' => 'focus',
     _ => null,
   };
 
