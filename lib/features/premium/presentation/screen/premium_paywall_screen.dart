@@ -144,7 +144,7 @@ class PremiumPaywallScreen extends HookWidget {
               ),
               SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -172,8 +172,7 @@ class PremiumPaywallScreen extends HookWidget {
                       const BenefitRow(text: 'Unlimited dog profiles'),
                       const BenefitRow(text: 'All training plans unlocked'),
                       const BenefitRow(text: 'Full progress and insights'),
-                      const BenefitRow(text: 'Premium access renews automatically'),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 16),
                       if (isBusy)
                         const Center(
                           child: CircularProgressIndicator(
@@ -196,7 +195,7 @@ class PremiumPaywallScreen extends HookWidget {
                               selectedPackage.value = monthlyPackage.value;
                             },
                           ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 8),
                         if (yearlyPackage.value != null)
                           PackageCard(
                             title: '🏆 Yearly',
@@ -213,7 +212,7 @@ class PremiumPaywallScreen extends HookWidget {
                               selectedPackage.value = yearlyPackage.value;
                             },
                           ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 16),
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
@@ -238,7 +237,7 @@ class PremiumPaywallScreen extends HookWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 4),
                         Center(
                           child: TextButton(
                             onPressed: () async {
@@ -261,7 +260,7 @@ class PremiumPaywallScreen extends HookWidget {
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 4),
                       Center(
                         child: Text(
                           'Auto-renewable. Cancel anytime in App Store settings.',

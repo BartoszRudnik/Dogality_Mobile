@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -17,14 +18,15 @@ class BenefitRow extends StatelessWidget {
             color: AppColors.primary,
             size: 24,
           ),
-          const SizedBox(width: 12),
-          Text(
+          const SizedBox(width: 8),
+          AutoSizeText(
             text,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 16,
               fontWeight: FontWeight.w500,
+              fontSize: 16,
             ),
+            maxLines: 1,
           ),
         ],
       ),
