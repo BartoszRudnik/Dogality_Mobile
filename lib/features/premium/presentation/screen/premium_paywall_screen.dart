@@ -18,8 +18,8 @@ class PremiumPaywallScreen extends HookWidget {
     super.key,
   });
 
-  static const String _monthlyProductId = 'com.rudnik.dogality.premium.monthly';
-  static const String _yearlyProductId = 'com.rudnik.dogality.premium.annually';
+  static const String _monthlyProductId = 'com.rudnik.dogality.subscription.premium.monthly';
+  static const String _yearlyProductId = 'com.rudnik.dogality.subscription.premium.annually';
 
   @override
   Widget build(BuildContext context) {
