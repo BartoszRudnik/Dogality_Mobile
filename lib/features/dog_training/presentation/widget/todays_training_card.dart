@@ -38,7 +38,7 @@ class TodaysTrainingCard extends StatelessWidget {
             Text('${plan.durationMinutes} min · ${plan.difficulty}'),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: onTap,
+              onPressed: isLocked ? onLockedTap : onTap,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 spacing: 8,

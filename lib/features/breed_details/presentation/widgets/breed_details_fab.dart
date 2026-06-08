@@ -1,7 +1,11 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
+import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -62,26 +66,69 @@ class BreedDetailsFAB extends HookWidget {
         }
 
         Future<void> onAddMyDogTap() async {
+          final userId = context.read<AuthCubit>().state.user.id;
+          final hasPremium = context.read<PremiumCubit>().state.hasAccess;
+          final navigator = Navigator.of(context);
+
           await closeMenu();
 
-          if (!context.mounted) return;
+          final dogCubit = sl<DogProfileCubit>()..watchProfiles(userId).ignore();
 
-          await showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (_) => BlocProvider<DogProfileCubit>(
-              create: (context) => sl(),
-              child: Builder(
-                builder: (context) {
-                  return AddDogBottomSheet(
+          await dogCubit.stream.firstWhere(
+            (s) => s is DogProfileLoaded || s is DogProfileError,
+          );
+
+          final dogsCount = dogCubit.state is DogProfileLoaded ? (dogCubit.state as DogProfileLoaded).dogs.length : 0;
+
+          if (!canAddAnotherDog(dogsCount: dogsCount, hasPremium: hasPremium)) {
+            await sl<AnalyticsService>().logMyDogsSecondDogLocked();
+
+            final result = await navigator.push<bool>(
+              MaterialPageRoute<bool>(
+                builder: (_) => const PremiumPaywallPage(),
+              ),
+            );
+
+            await sl<AnalyticsService>().logMyDogsPaywallViewed(
+              source: 'add_another_dog',
+            );
+
+            if (result == true && context.mounted) {
+              await showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (_) => BlocProvider<DogProfileCubit>.value(
+                  value: dogCubit,
+                  child: AddDogBottomSheet(
                     prefilledBreedId: breed.id,
                     prefilledBreedName: breed.name,
-                  );
-                },
+                  ),
+                ),
+              );
+            } else {
+              await dogCubit.close();
+            }
+
+            return;
+          }
+
+          if (context.mounted) {
+            await showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (_) => BlocProvider<DogProfileCubit>.value(
+                value: dogCubit,
+                child: AddDogBottomSheet(
+                  prefilledBreedId: breed.id,
+                  prefilledBreedName: breed.name,
+                ),
               ),
-            ),
-          );
+            );
+          }
+
+          await dogCubit.close();
         }
 
         return Column(
@@ -149,6 +196,15 @@ class BreedDetailsFAB extends HookWidget {
         );
       },
     );
+  }
+
+  bool canAddAnotherDog({
+    required int dogsCount,
+    required bool hasPremium,
+  }) {
+    if (hasPremium) return true;
+
+    return dogsCount < 1;
   }
 }
 
