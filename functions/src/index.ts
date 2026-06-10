@@ -766,3 +766,89 @@ export const onRevenueCatEvent = onRequest(
     }
   }
 );
+
+function generateSessionCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let out = "";
+  for (let i = 0; i < 6; i++) {
+    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+  }
+  return out;
+}
+
+
+exports.createFamilyQuizSession = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const displayName = String(request.data?.displayName || "").trim();
+    const rawDeviceId = String(request.data?.deviceId || "").trim();
+    const deviceId = request.auth?.uid || rawDeviceId;
+
+    if (!displayName || displayName.length < 2 || displayName.length > 30) {
+      throw new HttpsError("invalid-argument", "Valid displayName is required.");
+    }
+
+    if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
+      throw new HttpsError("invalid-argument", "Valid deviceId is required.");
+    }
+
+    const now = admin.firestore.Timestamp.now();
+    const expiresAt = admin.firestore.Timestamp.fromDate(
+      new Date(Date.now() + 1000 * 60 * 60 * 12)
+    );
+
+    const sessionRef = db.collection("family_quiz_sessions").doc();
+    const participantId = `p_${db.collection("_").doc().id}`;
+
+    let code = "";
+    for (let i = 0; i < 5; i++) {
+      const candidate = generateSessionCode();
+      const existing = await db
+        .collection("family_quiz_sessions")
+        .where("code", "==", candidate)
+        .where("status", "in", ["lobby", "in_progress"])
+        .limit(1)
+        .get();
+
+      if (existing.empty) {
+        code = candidate;
+        break;
+      }
+    }
+
+    if (!code) {
+      throw new HttpsError("resource-exhausted", "Could not allocate session code.");
+    }
+
+    await sessionRef.set({
+      code,
+      status: "lobby",
+      hostParticipantId: participantId,
+      createdAt: now,
+      updatedAt: now,
+      expiresAt,
+      participantCount: 1,
+      participants: [
+        {
+          id: participantId,
+          deviceId,
+          displayName,
+          status: "joined",
+          joinedAt: now,
+          startedAt: null,
+          completedAt: null,
+          answers: null,
+        },
+      ],
+      result: null,
+    });
+
+    return {
+      sessionId: sessionRef.id,
+      code,
+      participantId,
+      role: "host",
+    };
+  }
+);
+
