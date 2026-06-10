@@ -66,8 +66,8 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
     required String questionSetVersion,
   }) async {
     final response = await _functions.httpsCallable('createFamilyQuizSession').call<Map<String, dynamic>>({
-      'hostDeviceId': hostDeviceId,
-      'hostDisplayName': hostDisplayName,
+      'deviceId': hostDeviceId,
+      'displayName': hostDisplayName,
       'questionSetVersion': questionSetVersion,
     });
 
