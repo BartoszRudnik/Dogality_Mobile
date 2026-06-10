@@ -12,9 +12,9 @@ class FamilyQuizEntryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<FamilyQuizSessionCubit, FamilyQuizSessionState>(
       listenWhen: (_, current) => current is FamilyQuizSessionLobby || current is FamilyQuizSessionError,
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state is FamilyQuizSessionLobby) {
-          Navigator.of(context).pushReplacement(
+          await Navigator.of(context).pushReplacement(
             MaterialPageRoute<void>(
               builder: (_) => BlocProvider.value(
                 value: context.read<FamilyQuizSessionCubit>(),
@@ -22,8 +22,7 @@ class FamilyQuizEntryScreen extends StatelessWidget {
               ),
             ),
           );
-        }
-        if (state is FamilyQuizSessionError) {
+        } else if (state is FamilyQuizSessionError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.message),
@@ -65,7 +64,7 @@ class _EntryBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 16),
-          Icon(
+          const Icon(
             Icons.people_rounded,
             size: 72,
             color: AppColors.primary,
@@ -124,11 +123,11 @@ class _EntryBody extends StatelessWidget {
     );
   }
 
-  void _showCreateDialog(BuildContext context) {
+  Future<void> _showCreateDialog(BuildContext context) async {
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
 
-    showModalBottomSheet<void>(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -165,12 +164,14 @@ class _EntryBody extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () {
+              onPressed: () async {
                 final name = nameController.text.trim();
                 if (name.isEmpty) return;
                 Navigator.of(sheetContext).pop();
+
                 final deviceId = FirebaseAuth.instance.currentUser?.uid ?? '';
-                cubit.createAndHostSession(
+
+                await cubit.createAndHostSession(
                   deviceId: deviceId,
                   displayName: name,
                 );
@@ -190,12 +191,12 @@ class _EntryBody extends StatelessWidget {
     );
   }
 
-  void _showJoinDialog(BuildContext context) {
+  Future<void> _showJoinDialog(BuildContext context) async {
     final nameController = TextEditingController();
     final codeController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
 
-    showModalBottomSheet<void>(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -244,13 +245,17 @@ class _EntryBody extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () {
+              onPressed: () async {
                 final code = codeController.text.trim();
                 final name = nameController.text.trim();
+
                 if (code.isEmpty || name.isEmpty) return;
+
                 Navigator.of(sheetContext).pop();
+
                 final deviceId = FirebaseAuth.instance.currentUser?.uid ?? '';
-                cubit.joinWithCode(
+
+                await cubit.joinWithCode(
                   sessionCode: code,
                   deviceId: deviceId,
                   displayName: name,
