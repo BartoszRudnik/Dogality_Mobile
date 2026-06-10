@@ -102,6 +102,11 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    match /family_quiz_sessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if false;
+    }
+
     // ─────────────────────────────────────────────
     // FALLBACK
     // Blokuj wszystko co nie jest explicite wymienione.
