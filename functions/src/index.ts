@@ -4,6 +4,8 @@ import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import breedsData from "../../assets/json/breeds_data.json";
+
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -766,18 +768,665 @@ export const onRevenueCatEvent = onRequest(
     }
   }
 );
+type FamilyQuizAnswers = Record<string, unknown>;
 
-function generateSessionCode() {
+type FamilyQuizParticipantStatus = "joined" | "started" | "completed";
+
+type FamilyQuizParticipant = {
+  id: string;
+  deviceId: string;
+  displayName: string;
+  status: FamilyQuizParticipantStatus;
+  joinedAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
+  startedAt: admin.firestore.Timestamp | null;
+  completedAt: admin.firestore.Timestamp | null;
+  answers: FamilyQuizAnswers | null;
+};
+
+type FamilyQuizConflict = {
+  questionKey: string;
+  values: unknown[];
+};
+
+type FamilyQuizResult = {
+  participantCount: number;
+  aggregateProfile: Record<string, unknown>;
+  matches: BackendMatchResult[];
+  conflicts: FamilyQuizConflict[];
+};
+
+type FamilyQuizSessionStatus =
+  | "lobby"
+  | "in_progress"
+  | "completed"
+  | "expired";
+
+type FamilyQuizSessionDoc = {
+  code: string;
+  status: FamilyQuizSessionStatus;
+  hostParticipantId: string;
+  createdAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
+  updatedAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
+  expiresAt: admin.firestore.Timestamp;
+  participantCount: number;
+  participants: FamilyQuizParticipant[];
+  result: FamilyQuizResult | null;
+};
+
+type RawBreed = {
+  id: string;
+  name: string;
+  api_breed_key: string;
+  specs?: {
+    energy_level?: number;
+    size?: number;
+    trainability?: number;
+    barking_level?: number;
+    grooming_needs?: number;
+    cold_tolerance?: number;
+    heat_tolerance?: number;
+    kids_friendly?: number;
+    independence_level?: number;
+    protectiveness?: number;
+    hypoallergenic?: boolean;
+  };
+  description?: string;
+  tags?: string[];
+  image_url_endpoint?: string;
+};
+
+type BackendBreedSpecs = {
+  energyLevel: number;
+  size: number;
+  trainability: number;
+  barkingLevel: number;
+  groomingNeeds: number;
+  coldTolerance: number;
+  heatTolerance: number;
+  kidsFriendly: number;
+  independenceLevel: number;
+  protectiveness: number;
+  hypoallergenic: boolean;
+};
+
+type BackendBreed = {
+  id: string;
+  name: string;
+  apiBreedKey: string;
+  specs: BackendBreedSpecs;
+  description: string;
+  tags: string[];
+  imageUrlEndpoint: string;
+};
+
+type BackendMatchResult = {
+  breed: BackendBreed;
+  matchPercentage: number;
+  matchReasons: string[];
+  warnings: string[];
+};
+
+type BackendScoredBreed = {
+  breed: BackendBreed;
+  matchPercentage: number;
+  matchReasons: string[];
+  warnings: string[];
+  exactMatches: number;
+  softMatches: number;
+  penalty: number;
+  perfectCoreMatch: boolean;
+};
+
+const MATCHING_MIN_SCORE = 10;
+const MATCHING_MAX_SCORE = 100;
+const MATCHING_NON_PERFECT_CAP = 95;
+const MATCHING_MAX_RESULTS = 20;
+const MATCHING_SOFT_MATCH_THRESHOLD = 40;
+
+const backendBreeds: BackendBreed[] = (
+  Array.isArray(breedsData) ? breedsData : []
+).map(mapRawBreedToBackendBreed);
+
+function mapRawBreedToBackendBreed(raw: RawBreed): BackendBreed {
+  const specs = raw.specs || {};
+
+  return {
+    id: raw.id,
+    name: raw.name,
+    apiBreedKey: raw.api_breed_key,
+    specs: {
+      energyLevel: asInt(specs.energy_level, 3),
+      size: asInt(specs.size, 3),
+      trainability: asInt(specs.trainability, 3),
+      barkingLevel: asInt(specs.barking_level, 3),
+      groomingNeeds: asInt(specs.grooming_needs, 3),
+      coldTolerance: asInt(specs.cold_tolerance, 3),
+      heatTolerance: asInt(specs.heat_tolerance, 3),
+      kidsFriendly: asInt(specs.kids_friendly, 3),
+      independenceLevel: asInt(specs.independence_level, 3),
+      protectiveness: asInt(specs.protectiveness, 3),
+      hypoallergenic: specs.hypoallergenic === true,
+    },
+    description: raw.description || "",
+    tags: Array.isArray(raw.tags) ? raw.tags : [],
+    imageUrlEndpoint: raw.image_url_endpoint || "",
+  };
+}
+
+function asBool(value: unknown): boolean {
+  return value === true || value === 1;
+}
+
+function asInt(value: unknown, fallback: number): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function addUniqueString(target: string[], value: string): void {
+  if (!target.includes(value)) {
+    target.push(value);
+  }
+}
+
+function isTimestamp(value: unknown): value is admin.firestore.Timestamp {
+  return value instanceof admin.firestore.Timestamp;
+}
+
+function generateSessionCode(): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let out = "";
+
   for (let i = 0; i < 6; i++) {
     out += alphabet[Math.floor(Math.random() * alphabet.length)];
   }
+
   return out;
 }
 
+function aggregateFamilyAnswers(
+  answersList: FamilyQuizAnswers[]
+): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  const allKeys = new Set(
+    answersList.flatMap((answers) => Object.keys(answers))
+  );
 
-exports.createFamilyQuizSession = onCall(
+  for (const key of allKeys) {
+    const values = answersList
+      .map((answers) => answers[key])
+      .filter((value) => value !== undefined && value !== null);
+
+    if (values.length === 0) {
+      continue;
+    }
+
+    if (key === "hypoallergenic" || key === "kids") {
+      result[key] = values.some((value) => value === true);
+      continue;
+    }
+
+    if (key === "living_space" || key === "budget") {
+      const numericValues = values.filter(
+        (value): value is number => typeof value === "number"
+      );
+
+      if (numericValues.length > 0) {
+        result[key] = Math.min(...numericValues);
+        continue;
+      }
+    }
+
+    if (key === "experience") {
+      const numericValues = values.filter(
+        (value): value is number => typeof value === "number"
+      );
+
+      if (numericValues.length > 0) {
+        const average =
+          numericValues.reduce((sum, value) => sum + value, 0) /
+          numericValues.length;
+        result[key] = Math.max(1, Math.min(5, Math.floor(average)));
+        continue;
+      }
+    }
+
+    if (
+      key === "activity_level" ||
+      key === "grooming" ||
+      key === "trainability_preference" ||
+      key === "dog_size"
+    ) {
+      const numericValues = values.filter(
+        (value): value is number => typeof value === "number"
+      );
+
+      if (numericValues.length > 0) {
+        result[key] = Math.round(
+          numericValues.reduce((sum, value) => sum + value, 0) /
+          numericValues.length
+        );
+        continue;
+      }
+    }
+
+    const first = values[0];
+
+    if (typeof first === "boolean") {
+      result[key] = values.some((value) => value === true);
+      continue;
+    }
+
+    if (typeof first === "number") {
+      const numericValues = values.filter(
+        (value): value is number => typeof value === "number"
+      );
+
+      if (numericValues.length > 0) {
+        result[key] = Math.round(
+          numericValues.reduce((sum, value) => sum + value, 0) /
+          numericValues.length
+        );
+        continue;
+      }
+    }
+
+    const counts = new Map<unknown, number>();
+
+    for (const value of values) {
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
+
+    result[key] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  }
+
+  return result;
+}
+
+function detectFamilyConflicts(
+  answersList: FamilyQuizAnswers[]
+): FamilyQuizConflict[] {
+  const conflicts: FamilyQuizConflict[] = [];
+  const allKeys = new Set(
+    answersList.flatMap((answers) => Object.keys(answers))
+  );
+
+  for (const key of allKeys) {
+    const uniqueValues = [
+      ...new Set(
+        answersList
+          .map((answers) => answers[key])
+          .filter((value) => value !== undefined && value !== null)
+      ),
+    ];
+
+    if (uniqueValues.length > 1) {
+      conflicts.push({
+        questionKey: key,
+        values: uniqueValues,
+      });
+    }
+  }
+
+  return conflicts;
+}
+
+function scoreSingleBreedForFamily(
+  breed: BackendBreed,
+  answers: Record<string, unknown>
+): BackendScoredBreed | null {
+  const specs = breed.specs;
+
+  const livingSpace = asInt(answers["living_space"], 3);
+  const activityLevel = asInt(answers["activity_level"], 3);
+  const experience = asInt(answers["experience"], 3);
+  const timeCommitment = asInt(answers["time_commitment"], 3);
+  const hasKids = asBool(answers["kids"]);
+  const climate = asInt(answers["climate"], 3);
+  const noiseTolerance = asInt(answers["barking"], 3);
+  const groomingTime = asInt(answers["grooming"], 3);
+  const trainingPreference = asInt(answers["trainability_preference"], 5);
+  const preferredSize = asInt(answers["dog_size"], 3);
+  const dogRole = asInt(answers["dog_role"], 3);
+  const budget = asInt(answers["budget"], 3);
+  const needsHypoallergenic = asBool(answers["hypoallergenic"]);
+
+  const reasons: string[] = [];
+  const warnings: string[] = [];
+
+  let penalty = 0.0;
+  let bonus = 0.0;
+  let exactMatches = 0;
+  let softMatches = 0;
+
+  if (needsHypoallergenic && !specs.hypoallergenic) {
+    return null;
+  }
+
+  if (hasKids && specs.kidsFriendly <= 2) {
+    return null;
+  }
+
+  const energyDiff = Math.abs(activityLevel - specs.energyLevel);
+  penalty += energyDiff * 3.0;
+  if (energyDiff === 0) {
+    exactMatches++;
+    addUniqueString(reasons, "Perfect energy match");
+  } else if (energyDiff === 1) {
+    softMatches++;
+  } else if (energyDiff >= 2) {
+    addUniqueString(warnings, "Activity level mismatch");
+  }
+
+  if (livingSpace === 1 && specs.energyLevel >= 5) {
+    penalty += 12.0;
+    addUniqueString(warnings, "Needs a lot of daily exercise");
+  }
+
+  const sizeDiff = Math.abs(preferredSize - specs.size);
+  penalty += sizeDiff * 4.0;
+  if (sizeDiff === 0) {
+    exactMatches++;
+    addUniqueString(reasons, "Ideal size");
+  } else if (sizeDiff === 1) {
+    softMatches++;
+  } else if (sizeDiff >= 2) {
+    addUniqueString(warnings, "Different size than preferred");
+  }
+
+  if (livingSpace === 1 && specs.size >= 4) {
+    penalty += 25.0;
+    addUniqueString(warnings, "Large breed for apartment living");
+  } else if (livingSpace <= 3 && specs.size === 5) {
+    penalty += 10.0;
+    addUniqueString(warnings, "Needs more room than average");
+  } else {
+    softMatches++;
+  }
+
+  if (experience === 1 && specs.trainability <= 1) {
+    penalty += 20.0;
+    addUniqueString(warnings, "Very challenging for first-time owners");
+  } else if (experience === 1 && specs.trainability === 2) {
+    penalty += 10.0;
+    addUniqueString(warnings, "May be harder for a beginner");
+  } else if (experience === 1 && specs.trainability >= 4) {
+    bonus += 3.0;
+    softMatches++;
+    addUniqueString(reasons, "Beginner friendly");
+  }
+
+  if (trainingPreference === 5) {
+    if (specs.trainability >= 4) {
+      bonus += 2.0;
+      exactMatches++;
+      addUniqueString(reasons, "Highly trainable");
+    } else if (specs.trainability < 3) {
+      penalty += 10.0;
+      addUniqueString(warnings, "Harder to train");
+    }
+  } else if (trainingPreference === 1 && specs.trainability <= 2) {
+    bonus += 2.0;
+    exactMatches++;
+    addUniqueString(reasons, "Matches your training style");
+  } else {
+    softMatches++;
+  }
+
+  if (timeCommitment === 5) {
+    if (specs.independenceLevel < 3) {
+      penalty += 20.0;
+      addUniqueString(warnings, "Separation anxiety risk");
+    } else if (specs.independenceLevel >= 4) {
+      bonus += 2.0;
+      exactMatches++;
+      addUniqueString(reasons, "Independent nature");
+    } else {
+      softMatches++;
+    }
+  } else if (timeCommitment === 1 && specs.independenceLevel <= 2) {
+    bonus += 1.0;
+    exactMatches++;
+    addUniqueString(reasons, "Enjoys close companionship");
+  } else {
+    softMatches++;
+  }
+
+  if (hasKids) {
+    if (specs.kidsFriendly >= 4) {
+      bonus += 2.0;
+      exactMatches++;
+      addUniqueString(reasons, "Good with children");
+    } else if (specs.kidsFriendly === 3) {
+      softMatches++;
+    }
+  }
+
+  if (climate === 1) {
+    if (specs.heatTolerance < 3) {
+      penalty += (3 - specs.heatTolerance) * 5.0;
+      addUniqueString(warnings, "Sensitive to heat");
+    } else if (specs.heatTolerance >= 4) {
+      bonus += 1.0;
+      exactMatches++;
+      addUniqueString(reasons, "Handles warm weather well");
+    } else {
+      softMatches++;
+    }
+  } else if (climate === 5) {
+    if (specs.coldTolerance < 3) {
+      penalty += (3 - specs.coldTolerance) * 5.0;
+      addUniqueString(warnings, "Sensitive to cold");
+    } else if (specs.coldTolerance >= 4) {
+      bonus += 1.0;
+      exactMatches++;
+      addUniqueString(reasons, "Handles cold weather well");
+    } else {
+      softMatches++;
+    }
+  } else {
+    softMatches++;
+  }
+
+  if (noiseTolerance === 1) {
+    if (specs.barkingLevel > 3) {
+      penalty += (specs.barkingLevel - 2) * 4.0;
+      addUniqueString(warnings, "Can be vocal");
+    } else if (specs.barkingLevel <= 2) {
+      bonus += 1.0;
+      exactMatches++;
+      addUniqueString(reasons, "Quiet breed");
+    } else {
+      softMatches++;
+    }
+  }
+
+  if (groomingTime === 1) {
+    if (specs.groomingNeeds > 3) {
+      penalty += (specs.groomingNeeds - 2) * 3.0;
+      addUniqueString(warnings, "High grooming needs");
+    } else if (specs.groomingNeeds <= 2) {
+      bonus += 1.0;
+      exactMatches++;
+      addUniqueString(reasons, "Low grooming needs");
+    } else {
+      softMatches++;
+    }
+  }
+
+  if (dogRole === 5) {
+    if (specs.protectiveness >= 4) {
+      bonus += 2.0;
+      exactMatches++;
+      addUniqueString(reasons, "Good guardian");
+    } else if (specs.protectiveness < 3) {
+      penalty += 10.0;
+      addUniqueString(warnings, "Less protective than expected");
+    } else {
+      softMatches++;
+    }
+  } else if (dogRole === 1) {
+    if (specs.protectiveness > 4) {
+      penalty += 5.0;
+      addUniqueString(warnings, "Strong guarding instincts");
+    } else if (specs.protectiveness <= 2) {
+      bonus += 1.0;
+      exactMatches++;
+      addUniqueString(reasons, "Companion-oriented temperament");
+    } else {
+      softMatches++;
+    }
+  } else {
+    softMatches++;
+  }
+
+  if (budget === 1) {
+    if (specs.size >= 4) {
+      penalty += 12.0;
+      addUniqueString(warnings, "Higher food costs");
+    } else {
+      softMatches++;
+    }
+
+    if (specs.groomingNeeds >= 4) {
+      penalty += 8.0;
+      addUniqueString(warnings, "Higher grooming costs");
+    } else {
+      softMatches++;
+    }
+  } else {
+    softMatches++;
+  }
+
+  if (specs.hypoallergenic) {
+    addUniqueString(reasons, "Hypoallergenic");
+    if (needsHypoallergenic) {
+      bonus += 1.0;
+      exactMatches++;
+    }
+  }
+
+  let finalScore = 100.0 - penalty + bonus * 0.35;
+
+  const perfectCoreMatch =
+    energyDiff === 0 &&
+    sizeDiff === 0 &&
+    (!hasKids || specs.kidsFriendly >= 4) &&
+    (!needsHypoallergenic || specs.hypoallergenic) &&
+    !(livingSpace === 1 && specs.size >= 4) &&
+    !(timeCommitment === 5 && specs.independenceLevel < 3) &&
+    !(noiseTolerance === 1 && specs.barkingLevel > 3) &&
+    !(groomingTime === 1 && specs.groomingNeeds > 3);
+
+  if (!perfectCoreMatch || penalty > 0) {
+    finalScore = Math.min(
+      MATCHING_NON_PERFECT_CAP,
+      Math.max(MATCHING_MIN_SCORE, finalScore)
+    );
+  } else {
+    finalScore = Math.min(
+      MATCHING_MAX_SCORE,
+      Math.max(MATCHING_MIN_SCORE, finalScore)
+    );
+  }
+
+  return {
+    breed,
+    matchPercentage: Math.round(finalScore),
+    matchReasons: reasons.slice(0, 3),
+    warnings: warnings.slice(0, 2),
+    exactMatches,
+    softMatches,
+    penalty,
+    perfectCoreMatch,
+  };
+}
+
+function compareBackendScoredBreeds(
+  a: BackendScoredBreed,
+  b: BackendScoredBreed
+): number {
+  const byPercentage = b.matchPercentage - a.matchPercentage;
+  if (byPercentage !== 0) {
+    return byPercentage;
+  }
+
+  if (a.perfectCoreMatch !== b.perfectCoreMatch) {
+    return a.perfectCoreMatch ? -1 : 1;
+  }
+
+  const byExactMatches = b.exactMatches - a.exactMatches;
+  if (byExactMatches !== 0) {
+    return byExactMatches;
+  }
+
+  const bySoftMatches = b.softMatches - a.softMatches;
+  if (bySoftMatches !== 0) {
+    return bySoftMatches;
+  }
+
+  const byPenalty = a.penalty - b.penalty;
+  if (byPenalty !== 0) {
+    return byPenalty;
+  }
+
+  return a.breed.name.localeCompare(b.breed.name);
+}
+
+function scoreBreedsForFamily(
+  aggregateProfile: Record<string, unknown>
+): BackendMatchResult[] {
+  const scored: BackendScoredBreed[] = [];
+
+  for (const breed of backendBreeds) {
+    const result = scoreSingleBreedForFamily(breed, aggregateProfile);
+    if (result) {
+      scored.push(result);
+    }
+  }
+
+  scored.sort(compareBackendScoredBreeds);
+
+  const strongMatches = scored
+    .filter((item) => item.matchPercentage >= MATCHING_SOFT_MATCH_THRESHOLD)
+    .slice(0, MATCHING_MAX_RESULTS)
+    .map((item) => ({
+      breed: item.breed,
+      matchPercentage: item.matchPercentage,
+      matchReasons: item.matchReasons,
+      warnings: item.warnings,
+    }));
+
+  if (strongMatches.length > 0) {
+    return strongMatches;
+  }
+
+  return scored.slice(0, MATCHING_MAX_RESULTS).map((item) => ({
+    breed: item.breed,
+    matchPercentage: item.matchPercentage,
+    matchReasons: item.matchReasons,
+    warnings: item.warnings,
+  }));
+}
+
+function buildFamilyQuizResult(
+  participants: FamilyQuizParticipant[]
+): FamilyQuizResult {
+  const normalizedAnswers = participants
+    .map((p: FamilyQuizParticipant) => p.answers || {})
+    .filter((a: FamilyQuizAnswers) => Object.keys(a).length > 0);
+
+  const aggregateProfile = aggregateFamilyAnswers(normalizedAnswers);
+  const matches = scoreBreedsForFamily(aggregateProfile);
+  const conflicts = detectFamilyConflicts(normalizedAnswers);
+
+  return {
+    participantCount: participants.length,
+    aggregateProfile,
+    matches,
+    conflicts,
+  };
+}
+
+export const createFamilyQuizSession = onCall(
   { enforceAppCheck: true, timeoutSeconds: 30 },
   async (request) => {
     const displayName = String(request.data?.displayName || "").trim();
@@ -785,7 +1434,10 @@ exports.createFamilyQuizSession = onCall(
     const deviceId = request.auth?.uid || rawDeviceId;
 
     if (!displayName || displayName.length < 2 || displayName.length > 30) {
-      throw new HttpsError("invalid-argument", "Valid displayName is required.");
+      throw new HttpsError(
+        "invalid-argument",
+        "Valid displayName is required."
+      );
     }
 
     if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
@@ -801,6 +1453,7 @@ exports.createFamilyQuizSession = onCall(
     const participantId = `p_${db.collection("_").doc().id}`;
 
     let code = "";
+
     for (let i = 0; i < 5; i++) {
       const candidate = generateSessionCode();
       const existing = await db
@@ -817,10 +1470,13 @@ exports.createFamilyQuizSession = onCall(
     }
 
     if (!code) {
-      throw new HttpsError("resource-exhausted", "Could not allocate session code.");
+      throw new HttpsError(
+        "resource-exhausted",
+        "Could not allocate session code."
+      );
     }
 
-    await sessionRef.set({
+    const sessionData: FamilyQuizSessionDoc = {
       code,
       status: "lobby",
       hostParticipantId: participantId,
@@ -841,7 +1497,9 @@ exports.createFamilyQuizSession = onCall(
         },
       ],
       result: null,
-    });
+    };
+
+    await sessionRef.set(sessionData);
 
     return {
       sessionId: sessionRef.id,
@@ -851,4 +1509,253 @@ exports.createFamilyQuizSession = onCall(
     };
   }
 );
+
+export const joinFamilyQuizSession = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const code = String(request.data?.sessionCode || "")
+      .trim()
+      .toUpperCase();
+    const displayName = String(request.data?.displayName || "").trim();
+    const rawDeviceId = String(request.data?.deviceId || "").trim();
+    const deviceId = request.auth?.uid || rawDeviceId;
+
+    if (!code || code.length < 4 || code.length > 8) {
+      throw new HttpsError(
+        "invalid-argument",
+        "Valid session code is required."
+      );
+    }
+
+    if (!displayName || displayName.length < 2 || displayName.length > 30) {
+      throw new HttpsError(
+        "invalid-argument",
+        "Valid displayName is required."
+      );
+    }
+
+    if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
+      throw new HttpsError("invalid-argument", "Valid deviceId is required.");
+    }
+
+    const querySnap = await db
+      .collection("family_quiz_sessions")
+      .where("code", "==", code)
+      .limit(1)
+      .get();
+
+    if (querySnap.empty) {
+      throw new HttpsError("not-found", "Session not found.");
+    }
+
+    const sessionRef = querySnap.docs[0].ref;
+
+    const result = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(sessionRef);
+
+      if (!snap.exists) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+
+      const data = snap.data() as FamilyQuizSessionDoc | undefined;
+
+      if (!data) {
+        throw new HttpsError("internal", "Session data missing.");
+      }
+
+      const status = data.status;
+      const expiresAt = data.expiresAt;
+
+      if (isTimestamp(expiresAt) && expiresAt.toMillis() < Date.now()) {
+        tx.update(sessionRef, {
+          status: "expired",
+          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
+
+        throw new HttpsError("failed-precondition", "Session expired.");
+      }
+
+      if (status === "completed" || status === "expired") {
+        throw new HttpsError(
+          "failed-precondition",
+          "Session is no longer active."
+        );
+      }
+
+      const participants: FamilyQuizParticipant[] = Array.isArray(
+        data.participants
+      )
+        ? data.participants
+        : [];
+
+      const existing = participants.find(
+        (p: FamilyQuizParticipant) => p.deviceId === deviceId
+      );
+
+      if (existing) {
+        return {
+          sessionId: snap.id,
+          code: data.code,
+          participantId: existing.id,
+          role: existing.id === data.hostParticipantId ? "host" : "member",
+          reused: true,
+        };
+      }
+
+      if (participants.length >= 8) {
+        throw new HttpsError("resource-exhausted", "Session is full.");
+      }
+
+      const now = admin.firestore.Timestamp.now();
+      const participantId = `p_${db.collection("_").doc().id}`;
+
+      const newParticipant: FamilyQuizParticipant = {
+        id: participantId,
+        deviceId,
+        displayName,
+        status: "joined",
+        joinedAt: now,
+        startedAt: null,
+        completedAt: null,
+        answers: null,
+      };
+
+      tx.update(sessionRef, {
+        participants: [...participants, newParticipant],
+        participantCount: participants.length + 1,
+        updatedAt: now,
+      });
+
+      return {
+        sessionId: snap.id,
+        code: data.code,
+        participantId,
+        role: "member",
+        reused: false,
+      };
+    });
+
+    return result;
+  }
+);
+
+export const completeFamilyQuizParticipant = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 60 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const participantId = String(request.data?.participantId || "").trim();
+    const answers = request.data?.answers;
+    const rawDeviceId = String(request.data?.deviceId || "").trim();
+    const deviceId = request.auth?.uid || rawDeviceId;
+
+    if (!sessionId || !participantId || !deviceId) {
+      throw new HttpsError(
+        "invalid-argument",
+        "sessionId, participantId and deviceId are required."
+      );
+    }
+
+    if (!answers || typeof answers !== "object" || Array.isArray(answers)) {
+      throw new HttpsError("invalid-argument", "answers object is required.");
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+
+    return db.runTransaction(async (tx) => {
+      const snap = await tx.get(sessionRef);
+
+      if (!snap.exists) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+
+      const data = snap.data() as FamilyQuizSessionDoc | undefined;
+
+      if (!data) {
+        throw new HttpsError("internal", "Session data missing.");
+      }
+
+      const participants: FamilyQuizParticipant[] = Array.isArray(
+        data.participants
+      )
+        ? data.participants
+        : [];
+
+      const participantIndex = participants.findIndex(
+        (p: FamilyQuizParticipant) => p.id === participantId
+      );
+
+      if (participantIndex === -1) {
+        throw new HttpsError("not-found", "Participant not found.");
+      }
+
+      const participant = participants[participantIndex];
+
+      if (participant.deviceId !== deviceId) {
+        throw new HttpsError(
+          "permission-denied",
+          "Participant does not belong to this device."
+        );
+      }
+
+      if (data.status === "completed") {
+        return {
+          status: "completed",
+          result: data.result || null,
+        };
+      }
+
+      const now = admin.firestore.Timestamp.now();
+
+      participants[participantIndex] = {
+        ...participant,
+        status: "completed",
+        startedAt: participant.startedAt || now,
+        completedAt: now,
+        answers: answers as FamilyQuizAnswers,
+      };
+
+      const completedCount = participants.filter(
+        (p: FamilyQuizParticipant) => p.status === "completed"
+      ).length;
+
+      const everyoneCompleted =
+        participants.length > 0 && completedCount === participants.length;
+
+      if (!everyoneCompleted) {
+        tx.update(sessionRef, {
+          participants,
+          participantCount: participants.length,
+          status: "in_progress",
+          updatedAt: now,
+        });
+
+        return {
+          status: "waiting_for_others",
+          completedCount,
+          participantCount: participants.length,
+        };
+      }
+
+      const result = buildFamilyQuizResult(participants);
+
+      tx.update(sessionRef, {
+        participants,
+        participantCount: participants.length,
+        status: "completed",
+        result,
+        updatedAt: now,
+      });
+
+      return {
+        status: "completed",
+        result,
+      };
+    });
+  }
+);
+
+
+
+
+
 
