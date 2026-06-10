@@ -1,0 +1,319 @@
+import 'dart:async';
+
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/create_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/join_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_completed.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_started.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/submit_family_quiz_answers.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/watch_family_quiz_session.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+part 'family_quiz_session_state.dart';
+
+class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
+  FamilyQuizSessionCubit({
+    required CreateFamilyQuizSession createSession,
+    required JoinFamilyQuizSession joinSession,
+    required WatchFamilyQuizSession watchSession,
+    required SubmitFamilyQuizAnswers submitAnswers,
+    required MarkFamilyQuizParticipantStarted markStarted,
+    required MarkFamilyQuizParticipantCompleted markCompleted,
+  }) : _createSession = createSession,
+       _joinSession = joinSession,
+       _watchSession = watchSession,
+       _submitAnswers = submitAnswers,
+       _markStarted = markStarted,
+       _markCompleted = markCompleted,
+
+       super(const FamilyQuizSessionIdle());
+
+  final CreateFamilyQuizSession _createSession;
+  final JoinFamilyQuizSession _joinSession;
+  final WatchFamilyQuizSession _watchSession;
+  final SubmitFamilyQuizAnswers _submitAnswers;
+  final MarkFamilyQuizParticipantStarted _markStarted;
+  final MarkFamilyQuizParticipantCompleted _markCompleted;
+
+  StreamSubscription<FamilyQuizSession>? _sessionSubscription;
+
+  Future<void> createAndHostSession({
+    required String deviceId,
+    required String displayName,
+  }) async {
+    emit(const FamilyQuizSessionLoading());
+
+    try {
+      final session = await _createSession(
+        hostDeviceId: deviceId,
+        hostDisplayName: displayName,
+        questionSetVersion: 'v1',
+      );
+
+      final participantId = _findParticipantId(session, deviceId);
+
+      await _subscribeToSession(
+        sessionId: session.id,
+        participantId: participantId,
+        deviceId: deviceId,
+        role: FamilyQuizSessionRole.host,
+      );
+    } on Exception catch (e) {
+      emit(FamilyQuizSessionError(message: e.toString()));
+    }
+  }
+
+  Future<void> joinWithCode({
+    required String sessionCode,
+    required String deviceId,
+    required String displayName,
+  }) async {
+    emit(const FamilyQuizSessionLoading());
+
+    try {
+      final session = await _joinSession(
+        sessionCode: sessionCode.toUpperCase().trim(),
+        deviceId: deviceId,
+        displayName: displayName,
+      );
+
+      final participantId = _findParticipantId(session, deviceId);
+
+      await _subscribeToSession(
+        sessionId: session.id,
+        participantId: participantId,
+        deviceId: deviceId,
+        role: FamilyQuizSessionRole.participant,
+      );
+    } on Exception catch (e) {
+      final message = _mapJoinError(e.toString());
+      emit(FamilyQuizSessionError(message: message));
+    }
+  }
+
+  Future<void> startMyQuiz() async {
+    final current = state;
+    if (current is! FamilyQuizSessionLobby) return;
+
+    try {
+      await _markStarted(
+        sessionId: current.session.id,
+        participantId: current.participantId,
+      );
+
+      emit(
+        FamilyQuizSessionInProgress(
+          session: current.session,
+          participantId: current.participantId,
+          role: current.role,
+          currentQuestionIndex: 0,
+          answers: const {},
+        ),
+      );
+    } on Exception catch (e) {
+      emit(FamilyQuizSessionError(message: e.toString()));
+    }
+  }
+
+  Future<void> answerQuestion({
+    required String questionId,
+    required Object answer,
+  }) async {
+    final current = state;
+    if (current is! FamilyQuizSessionInProgress) return;
+
+    final updatedAnswers = Map<String, dynamic>.from(current.answers)..[questionId] = answer;
+
+    if (current.isLastQuestion) {
+      emit(current.copyWith(answers: updatedAnswers));
+      await _submitAndComplete(updatedAnswers);
+    } else {
+      emit(
+        current.copyWith(
+          currentQuestionIndex: current.currentQuestionIndex + 1,
+          answers: updatedAnswers,
+        ),
+      );
+    }
+  }
+
+  void goBack() {
+    final current = state;
+    if (current is! FamilyQuizSessionInProgress) return;
+    if (current.currentQuestionIndex == 0) return;
+
+    emit(
+      current.copyWith(
+        currentQuestionIndex: current.currentQuestionIndex - 1,
+      ),
+    );
+  }
+
+  Future<void> reset() async {
+    await _sessionSubscription?.cancel();
+    _sessionSubscription = null;
+    emit(const FamilyQuizSessionIdle());
+  }
+
+  Future<void> _subscribeToSession({
+    required String sessionId,
+    required String participantId,
+    required String deviceId,
+    required FamilyQuizSessionRole role,
+  }) async {
+    await _sessionSubscription?.cancel();
+
+    _sessionSubscription =
+        _watchSession(
+          sessionId: sessionId,
+          deviceId: deviceId,
+        ).listen(
+          (session) => _onSessionUpdate(
+            session: session,
+            participantId: participantId,
+            role: role,
+          ),
+          onError: (Object e) => emit(FamilyQuizSessionError(message: e.toString())),
+        );
+  }
+
+  void _onSessionUpdate({
+    required FamilyQuizSession session,
+    required String participantId,
+    required FamilyQuizSessionRole role,
+  }) {
+    if (isClosed) return;
+
+    if (session.status == FamilyQuizSessionStatus.expired) {
+      emit(const FamilyQuizSessionExpired());
+      return;
+    }
+
+    if (session.status == FamilyQuizSessionStatus.completed && session.result != null) {
+      emit(
+        FamilyQuizSessionCompleted(
+          session: session,
+          participantId: participantId,
+          role: role,
+          result: session.result!,
+        ),
+      );
+      return;
+    }
+
+    if (session.status == FamilyQuizSessionStatus.analyzing) {
+      emit(
+        FamilyQuizSessionAnalyzing(
+          session: session,
+          participantId: participantId,
+          role: role,
+        ),
+      );
+      return;
+    }
+
+    final current = state;
+    switch (current) {
+      case FamilyQuizSessionLobby():
+        emit(
+          FamilyQuizSessionLobby(
+            session: session,
+            participantId: participantId,
+            role: role,
+          ),
+        );
+
+      case FamilyQuizSessionInProgress():
+        emit(current.copyWith(session: session));
+
+      case FamilyQuizSessionWaitingForOthers():
+        emit(
+          FamilyQuizSessionWaitingForOthers(
+            session: session,
+            participantId: participantId,
+            role: role,
+          ),
+        );
+
+      default:
+        if (session.status == FamilyQuizSessionStatus.waiting || session.status == FamilyQuizSessionStatus.inProgress) {
+          emit(
+            FamilyQuizSessionLobby(
+              session: session,
+              participantId: participantId,
+              role: role,
+            ),
+          );
+        }
+    }
+  }
+
+  Future<void> _submitAndComplete(Map<String, dynamic> answers) async {
+    final current = state;
+    if (current is! FamilyQuizSessionInProgress) return;
+
+    final sessionId = current.session.id;
+    final participantId = current.participantId;
+    final role = current.role;
+    final session = current.session;
+
+    try {
+      await _submitAnswers(
+        sessionId: sessionId,
+        participantId: participantId,
+        answers: answers,
+      );
+
+      await _markCompleted(
+        sessionId: sessionId,
+        participantId: participantId,
+      );
+
+      emit(
+        FamilyQuizSessionWaitingForOthers(
+          session: session,
+          participantId: participantId,
+          role: role,
+        ),
+      );
+    } on Exception catch (e) {
+      emit(FamilyQuizSessionError(message: e.toString()));
+    }
+  }
+
+  String _findParticipantId(FamilyQuizSession session, String deviceId) {
+    return session.participants
+        .firstWhere(
+          (p) => p.deviceId == deviceId,
+          orElse: () => throw StateError(
+            'Participant with deviceId $deviceId not found in session.',
+          ),
+        )
+        .id;
+  }
+
+  String _mapJoinError(String rawError) {
+    if (rawError.contains('not-found')) {
+      return 'Session not found. Please check the code and try again.';
+    }
+    if (rawError.contains('deadline-exceeded')) {
+      return 'This session has expired.';
+    }
+    if (rawError.contains('failed-precondition')) {
+      return 'This session has already started and cannot be joined.';
+    }
+    if (rawError.contains('already-exists')) {
+      return 'You are already in this session.';
+    }
+    return 'An error occurred. Please check your connection and try again.';
+  }
+
+  @override
+  Future<void> close() async {
+    await _sessionSubscription?.cancel();
+    return super.close();
+  }
+}

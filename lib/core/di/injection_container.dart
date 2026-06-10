@@ -51,6 +51,7 @@ import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_p
 import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_started.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/submit_family_quiz_answers.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/watch_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart';
 import 'package:dogality/features/history/data/repositories/breeds_history_repository_impl.dart';
 import 'package:dogality/features/history/data/repositories/reports_history_repository_impl.dart';
@@ -388,7 +389,6 @@ Future<void> initInjectionContainer() async {
         submitAnswers: sl(),
         markStarted: sl(),
         markCompleted: sl(),
-        getResults: sl(),
       ),
     );
 }
