@@ -50,11 +50,13 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
+    required String deviceId,
     required Map<String, dynamic> answers,
   }) {
     return _remoteDataSource.submitAnswers(
       sessionId: sessionId,
       participantId: participantId,
+      deviceId: deviceId,
       answers: answers,
     );
   }

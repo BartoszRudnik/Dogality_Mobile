@@ -22,6 +22,7 @@ abstract class FamilyQuizRepository {
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
+    required String deviceId,
     required Map<String, dynamic> answers,
   });
 

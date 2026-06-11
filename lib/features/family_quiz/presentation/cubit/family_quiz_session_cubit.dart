@@ -28,7 +28,6 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
        _submitAnswers = submitAnswers,
        _markStarted = markStarted,
        _markCompleted = markCompleted,
-
        super(const FamilyQuizSessionIdle());
 
   final CreateFamilyQuizSession _createSession;
@@ -44,6 +43,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     required String deviceId,
     required String displayName,
   }) async {
+    if (isClosed) return;
     emit(const FamilyQuizSessionLoading());
 
     try {
@@ -52,6 +52,8 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         hostDisplayName: displayName,
         questionSetVersion: 'v1',
       );
+
+      if (isClosed) return;
 
       final participantId = _findParticipantId(session, deviceId);
 
@@ -62,6 +64,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         role: FamilyQuizSessionRole.host,
       );
     } on Exception catch (e) {
+      if (isClosed) return;
       emit(FamilyQuizSessionError(message: e.toString()));
     }
   }
@@ -71,6 +74,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     required String deviceId,
     required String displayName,
   }) async {
+    if (isClosed) return;
     emit(const FamilyQuizSessionLoading());
 
     try {
@@ -79,6 +83,8 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         deviceId: deviceId,
         displayName: displayName,
       );
+
+      if (isClosed) return;
 
       final participantId = _findParticipantId(session, deviceId);
 
@@ -89,6 +95,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         role: FamilyQuizSessionRole.participant,
       );
     } on Exception catch (e) {
+      if (isClosed) return;
       final message = _mapJoinError(e.toString());
       emit(FamilyQuizSessionError(message: message));
     }
@@ -97,12 +104,15 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   Future<void> startMyQuiz() async {
     final current = state;
     if (current is! FamilyQuizSessionLobby) return;
+    if (isClosed) return;
 
     try {
       await _markStarted(
         sessionId: current.session.id,
         participantId: current.participantId,
       );
+
+      if (isClosed) return;
 
       emit(
         FamilyQuizSessionInProgress(
@@ -114,6 +124,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         ),
       );
     } on Exception catch (e) {
+      if (isClosed) return;
       emit(FamilyQuizSessionError(message: e.toString()));
     }
   }
@@ -124,13 +135,16 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   }) async {
     final current = state;
     if (current is! FamilyQuizSessionInProgress) return;
+    if (isClosed) return;
 
     final updatedAnswers = Map<String, dynamic>.from(current.answers)..[questionId] = answer;
 
     if (current.isLastQuestion) {
+      if (isClosed) return;
       emit(current.copyWith(answers: updatedAnswers));
       await _submitAndComplete(updatedAnswers);
     } else {
+      if (isClosed) return;
       emit(
         current.copyWith(
           currentQuestionIndex: current.currentQuestionIndex + 1,
@@ -144,6 +158,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     final current = state;
     if (current is! FamilyQuizSessionInProgress) return;
     if (current.currentQuestionIndex == 0) return;
+    if (isClosed) return;
 
     emit(
       current.copyWith(
@@ -152,9 +167,11 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     );
   }
 
-  Future<void> reset() async {
+  Future<void> leaveSession() async {
     await _sessionSubscription?.cancel();
     _sessionSubscription = null;
+
+    if (isClosed) return;
     emit(const FamilyQuizSessionIdle());
   }
 
@@ -166,31 +183,64 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   }) async {
     await _sessionSubscription?.cancel();
 
-    _sessionSubscription =
-        _watchSession(
-          sessionId: sessionId,
-          deviceId: deviceId,
-        ).listen(
-          (session) => _onSessionUpdate(
+    if (isClosed) return;
+
+    _sessionSubscription = _watchSession(sessionId: sessionId, deviceId: deviceId).listen(
+      (session) {
+        if (isClosed) return;
+
+        try {
+          final resolvedParticipantId = _resolveParticipantId(
             session: session,
             participantId: participantId,
+            deviceId: deviceId,
+          );
+
+          _handleIncomingSession(
+            session: session,
+            participantId: resolvedParticipantId,
             role: role,
-          ),
-          onError: (Object e) => emit(FamilyQuizSessionError(message: e.toString())),
-        );
+          );
+        } on Exception catch (e) {
+          if (isClosed) return;
+          emit(FamilyQuizSessionError(message: e.toString()));
+        }
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        if (isClosed) return;
+        emit(FamilyQuizSessionError(message: error.toString()));
+      },
+    );
   }
 
-  void _onSessionUpdate({
+  String _resolveParticipantId({
+    required FamilyQuizSession session,
+    required String participantId,
+    required String deviceId,
+  }) {
+    final exactMatch = session.participants.where((p) => p.id == participantId);
+    if (exactMatch.isNotEmpty) {
+      return exactMatch.first.id;
+    }
+
+    return _findParticipantId(session, deviceId);
+  }
+
+  void _handleIncomingSession({
     required FamilyQuizSession session,
     required String participantId,
     required FamilyQuizSessionRole role,
   }) {
     if (isClosed) return;
 
-    if (session.status == FamilyQuizSessionStatus.expired) {
-      emit(const FamilyQuizSessionExpired());
-      return;
-    }
+    final participant = session.participants.firstWhere(
+      (p) => p.id == participantId,
+      orElse: () => throw StateError(
+        'Participant with id $participantId not found in session.',
+      ),
+    );
+
+    final current = state;
 
     if (session.status == FamilyQuizSessionStatus.completed && session.result != null) {
       emit(
@@ -204,9 +254,9 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       return;
     }
 
-    if (session.status == FamilyQuizSessionStatus.analyzing) {
+    if (participant.status == FamilyQuizParticipantStatus.completed) {
       emit(
-        FamilyQuizSessionAnalyzing(
+        FamilyQuizSessionWaitingForOthers(
           session: session,
           participantId: participantId,
           role: role,
@@ -215,7 +265,11 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       return;
     }
 
-    final current = state;
+    if (current is FamilyQuizSessionInProgress) {
+      emit(current.copyWith(session: session));
+      return;
+    }
+
     switch (current) {
       case FamilyQuizSessionLobby():
         emit(
@@ -225,9 +279,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
             role: role,
           ),
         );
-
-      case FamilyQuizSessionInProgress():
-        emit(current.copyWith(session: session));
+        return;
 
       case FamilyQuizSessionWaitingForOthers():
         emit(
@@ -237,23 +289,33 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
             role: role,
           ),
         );
+        return;
+
+      case FamilyQuizSessionCompleted():
+        emit(
+          FamilyQuizSessionLobby(
+            session: session,
+            participantId: participantId,
+            role: role,
+          ),
+        );
+        return;
 
       default:
-        if (session.status == FamilyQuizSessionStatus.waiting || session.status == FamilyQuizSessionStatus.inProgress) {
-          emit(
-            FamilyQuizSessionLobby(
-              session: session,
-              participantId: participantId,
-              role: role,
-            ),
-          );
-        }
+        emit(
+          FamilyQuizSessionLobby(
+            session: session,
+            participantId: participantId,
+            role: role,
+          ),
+        );
     }
   }
 
   Future<void> _submitAndComplete(Map<String, dynamic> answers) async {
     final current = state;
     if (current is! FamilyQuizSessionInProgress) return;
+    if (isClosed) return;
 
     final sessionId = current.session.id;
     final participantId = current.participantId;
@@ -264,13 +326,18 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       await _submitAnswers(
         sessionId: sessionId,
         participantId: participantId,
+        deviceId: current.session.participants.firstWhere((p) => p.id == participantId).deviceId,
         answers: answers,
       );
+
+      if (isClosed) return;
 
       await _markCompleted(
         sessionId: sessionId,
         participantId: participantId,
       );
+
+      if (isClosed) return;
 
       emit(
         FamilyQuizSessionWaitingForOthers(
@@ -280,6 +347,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         ),
       );
     } on Exception catch (e) {
+      if (isClosed) return;
       emit(FamilyQuizSessionError(message: e.toString()));
     }
   }
@@ -314,6 +382,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   @override
   Future<void> close() async {
     await _sessionSubscription?.cancel();
+    _sessionSubscription = null;
     return super.close();
   }
 }

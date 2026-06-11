@@ -4,8 +4,7 @@ import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import breedsData from "../../assets/json/breeds_data.json";
-
+import breedsData from "./data/breeds_data.json";
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -768,6 +767,7 @@ export const onRevenueCatEvent = onRequest(
     }
   }
 );
+
 type FamilyQuizAnswers = Record<string, unknown>;
 
 type FamilyQuizParticipantStatus = "joined" | "started" | "completed";
@@ -785,13 +785,21 @@ type FamilyQuizParticipant = {
 
 type FamilyQuizConflict = {
   questionKey: string;
-  values: unknown[];
+  values: string[];
+};
+
+type FamilyQuizBreedMatch = {
+  breedId: string;
+  breedName: string;
+  score: number;
+  reasons: string[];
+  warnings: string[];
 };
 
 type FamilyQuizResult = {
   participantCount: number;
   aggregateProfile: Record<string, unknown>;
-  matches: BackendMatchResult[];
+  matches: FamilyQuizBreedMatch[];
   conflicts: FamilyQuizConflict[];
 };
 
@@ -859,13 +867,6 @@ type BackendBreed = {
   imageUrlEndpoint: string;
 };
 
-type BackendMatchResult = {
-  breed: BackendBreed;
-  matchPercentage: number;
-  matchReasons: string[];
-  warnings: string[];
-};
-
 type BackendScoredBreed = {
   breed: BackendBreed;
   matchPercentage: number;
@@ -876,6 +877,18 @@ type BackendScoredBreed = {
   penalty: number;
   perfectCoreMatch: boolean;
 };
+
+type NumericBreedSpecKey =
+  | "energyLevel"
+  | "size"
+  | "trainability"
+  | "barkingLevel"
+  | "groomingNeeds"
+  | "coldTolerance"
+  | "heatTolerance"
+  | "kidsFriendly"
+  | "independenceLevel"
+  | "protectiveness";
 
 const MATCHING_MIN_SCORE = 10;
 const MATCHING_MAX_SCORE = 100;
@@ -927,19 +940,44 @@ function addUniqueString(target: string[], value: string): void {
   }
 }
 
-function isTimestamp(value: unknown): value is admin.firestore.Timestamp {
-  return value instanceof admin.firestore.Timestamp;
-}
-
-function generateSessionCode(): string {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let out = "";
-
-  for (let i = 0; i < 6; i++) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+function toSerializableValue(value: unknown): string {
+  if (value === null || value === undefined) {
+    return "unknown";
   }
 
-  return out;
+  if (
+    typeof value === "string" ||
+    typeof value === "number" ||
+    typeof value === "boolean"
+  ) {
+    return String(value);
+  }
+
+  try {
+    return JSON.stringify(value);
+  } catch (_) {
+    return String(value);
+  }
+}
+
+function toSerializableRecord(
+  input: Record<string, unknown>
+): Record<string, string | number | boolean> {
+  const output: Record<string, string | number | boolean> = {};
+
+  for (const [key, value] of Object.entries(input)) {
+    if (
+      typeof value === "string" ||
+      typeof value === "number" ||
+      typeof value === "boolean"
+    ) {
+      output[key] = value;
+    } else {
+      output[key] = toSerializableValue(value);
+    }
+  }
+
+  return output;
 }
 
 function aggregateFamilyAnswers(
@@ -1029,9 +1067,10 @@ function aggregateFamilyAnswers(
       }
     }
 
-    const counts = new Map<unknown, number>();
+    const normalizedValues = values.map(toSerializableValue);
+    const counts = new Map<string, number>();
 
-    for (const value of values) {
+    for (const value of normalizedValues) {
       counts.set(value, (counts.get(value) ?? 0) + 1);
     }
 
@@ -1050,13 +1089,12 @@ function detectFamilyConflicts(
   );
 
   for (const key of allKeys) {
-    const uniqueValues = [
-      ...new Set(
-        answersList
-          .map((answers) => answers[key])
-          .filter((value) => value !== undefined && value !== null)
-      ),
-    ];
+    const normalizedValues = answersList
+      .map((answers) => answers[key])
+      .filter((value) => value !== undefined && value !== null)
+      .map(toSerializableValue);
+
+    const uniqueValues = [...new Set(normalizedValues)];
 
     if (uniqueValues.length > 1) {
       conflicts.push({
@@ -1129,210 +1167,108 @@ function scoreSingleBreedForFamily(
   } else if (sizeDiff === 1) {
     softMatches++;
   } else if (sizeDiff >= 2) {
-    addUniqueString(warnings, "Different size than preferred");
+    if (preferredSize <= 2 && specs.size >= 4) {
+      addUniqueString(warnings, "Large breed for apartment living");
+    }
   }
 
-  if (livingSpace === 1 && specs.size >= 4) {
-    penalty += 25.0;
-    addUniqueString(warnings, "Large breed for apartment living");
-  } else if (livingSpace <= 3 && specs.size === 5) {
-    penalty += 10.0;
-    addUniqueString(warnings, "Needs more room than average");
-  } else {
+  const trainabilityDiff = Math.abs(trainingPreference - specs.trainability);
+  penalty += trainabilityDiff * 2.5;
+  if (trainabilityDiff === 0) {
+    exactMatches++;
+    addUniqueString(reasons, "Training style aligns well");
+  } else if (trainabilityDiff === 1) {
     softMatches++;
   }
 
-  if (experience === 1 && specs.trainability <= 1) {
-    penalty += 20.0;
+  if (experience <= 2 && specs.trainability <= 2) {
+    penalty += 10.0;
     addUniqueString(warnings, "Very challenging for first-time owners");
-  } else if (experience === 1 && specs.trainability === 2) {
-    penalty += 10.0;
-    addUniqueString(warnings, "May be harder for a beginner");
-  } else if (experience === 1 && specs.trainability >= 4) {
-    bonus += 3.0;
-    softMatches++;
-    addUniqueString(reasons, "Beginner friendly");
   }
 
-  if (trainingPreference === 5) {
-    if (specs.trainability >= 4) {
-      bonus += 2.0;
-      exactMatches++;
-      addUniqueString(reasons, "Highly trainable");
-    } else if (specs.trainability < 3) {
-      penalty += 10.0;
-      addUniqueString(warnings, "Harder to train");
-    }
-  } else if (trainingPreference === 1 && specs.trainability <= 2) {
-    bonus += 2.0;
-    exactMatches++;
-    addUniqueString(reasons, "Matches your training style");
-  } else {
-    softMatches++;
+  const independencePenalty = Math.max(
+    0,
+    timeCommitment - specs.independenceLevel
+  );
+  penalty += independencePenalty * 2.0;
+  if (timeCommitment <= 2 && specs.independenceLevel <= 2) {
+    addUniqueString(warnings, "Separation anxiety risk");
   }
 
-  if (timeCommitment === 5) {
-    if (specs.independenceLevel < 3) {
-      penalty += 20.0;
-      addUniqueString(warnings, "Separation anxiety risk");
-    } else if (specs.independenceLevel >= 4) {
-      bonus += 2.0;
-      exactMatches++;
-      addUniqueString(reasons, "Independent nature");
-    } else {
-      softMatches++;
-    }
-  } else if (timeCommitment === 1 && specs.independenceLevel <= 2) {
-    bonus += 1.0;
-    exactMatches++;
-    addUniqueString(reasons, "Enjoys close companionship");
-  } else {
+  const barkingDiff = Math.abs(noiseTolerance - specs.barkingLevel);
+  penalty += barkingDiff * 1.8;
+  if (barkingDiff === 0) {
+    softMatches++;
+  } else if (barkingDiff >= 2) {
+    addUniqueString(warnings, "Barking tolerance mismatch");
+  }
+
+  const groomingDiff = Math.abs(groomingTime - specs.groomingNeeds);
+  penalty += groomingDiff * 1.6;
+  if (groomingDiff === 0) {
+    softMatches++;
+  } else if (groomingDiff >= 2) {
+    addUniqueString(warnings, "Grooming needs may feel high");
+  }
+
+  const preferredColdTolerance = climate <= 2 ? 4 : 2;
+  const preferredHeatTolerance = climate >= 4 ? 4 : 2;
+  const climatePenalty =
+    Math.abs(preferredColdTolerance - specs.coldTolerance) +
+    Math.abs(preferredHeatTolerance - specs.heatTolerance);
+  penalty += climatePenalty * 1.3;
+  if (climatePenalty <= 1) {
     softMatches++;
   }
 
-  if (hasKids) {
-    if (specs.kidsFriendly >= 4) {
-      bonus += 2.0;
+  const roleTargetMap: Partial<Record<number, NumericBreedSpecKey>> = {
+    1: "protectiveness",
+    2: "trainability",
+    3: "independenceLevel",
+    4: "energyLevel",
+    5: "kidsFriendly",
+  };
+
+  const preferredRoleSpec = roleTargetMap[dogRole];
+  if (preferredRoleSpec) {
+    const roleValue = specs[preferredRoleSpec];
+    if (roleValue >= 4) {
       exactMatches++;
-      addUniqueString(reasons, "Good with children");
-    } else if (specs.kidsFriendly === 3) {
+      bonus += 4.0;
+      addUniqueString(reasons, "Strong fit for preferred dog role");
+    } else if (roleValue >= 3) {
       softMatches++;
+    } else {
+      penalty += 4.0;
     }
   }
 
-  if (climate === 1) {
-    if (specs.heatTolerance < 3) {
-      penalty += (3 - specs.heatTolerance) * 5.0;
-      addUniqueString(warnings, "Sensitive to heat");
-    } else if (specs.heatTolerance >= 4) {
-      bonus += 1.0;
-      exactMatches++;
-      addUniqueString(reasons, "Handles warm weather well");
-    } else {
-      softMatches++;
-    }
-  } else if (climate === 5) {
-    if (specs.coldTolerance < 3) {
-      penalty += (3 - specs.coldTolerance) * 5.0;
-      addUniqueString(warnings, "Sensitive to cold");
-    } else if (specs.coldTolerance >= 4) {
-      bonus += 1.0;
-      exactMatches++;
-      addUniqueString(reasons, "Handles cold weather well");
-    } else {
-      softMatches++;
-    }
-  } else {
-    softMatches++;
+  if (budget <= 2 && specs.groomingNeeds >= 4) {
+    penalty += 6.0;
+    addUniqueString(warnings, "Grooming upkeep may stretch budget");
   }
 
-  if (noiseTolerance === 1) {
-    if (specs.barkingLevel > 3) {
-      penalty += (specs.barkingLevel - 2) * 4.0;
-      addUniqueString(warnings, "Can be vocal");
-    } else if (specs.barkingLevel <= 2) {
-      bonus += 1.0;
-      exactMatches++;
-      addUniqueString(reasons, "Quiet breed");
-    } else {
-      softMatches++;
-    }
+  let rawScore = MATCHING_MAX_SCORE - penalty + bonus;
+
+  if (exactMatches >= 4) {
+    rawScore += 4;
   }
 
-  if (groomingTime === 1) {
-    if (specs.groomingNeeds > 3) {
-      penalty += (specs.groomingNeeds - 2) * 3.0;
-      addUniqueString(warnings, "High grooming needs");
-    } else if (specs.groomingNeeds <= 2) {
-      bonus += 1.0;
-      exactMatches++;
-      addUniqueString(reasons, "Low grooming needs");
-    } else {
-      softMatches++;
-    }
+  const perfectCoreMatch = exactMatches >= 5 && warnings.length === 0;
+  if (!perfectCoreMatch) {
+    rawScore = Math.min(rawScore, MATCHING_NON_PERFECT_CAP);
   }
 
-  if (dogRole === 5) {
-    if (specs.protectiveness >= 4) {
-      bonus += 2.0;
-      exactMatches++;
-      addUniqueString(reasons, "Good guardian");
-    } else if (specs.protectiveness < 3) {
-      penalty += 10.0;
-      addUniqueString(warnings, "Less protective than expected");
-    } else {
-      softMatches++;
-    }
-  } else if (dogRole === 1) {
-    if (specs.protectiveness > 4) {
-      penalty += 5.0;
-      addUniqueString(warnings, "Strong guarding instincts");
-    } else if (specs.protectiveness <= 2) {
-      bonus += 1.0;
-      exactMatches++;
-      addUniqueString(reasons, "Companion-oriented temperament");
-    } else {
-      softMatches++;
-    }
-  } else {
-    softMatches++;
-  }
-
-  if (budget === 1) {
-    if (specs.size >= 4) {
-      penalty += 12.0;
-      addUniqueString(warnings, "Higher food costs");
-    } else {
-      softMatches++;
-    }
-
-    if (specs.groomingNeeds >= 4) {
-      penalty += 8.0;
-      addUniqueString(warnings, "Higher grooming costs");
-    } else {
-      softMatches++;
-    }
-  } else {
-    softMatches++;
-  }
-
-  if (specs.hypoallergenic) {
-    addUniqueString(reasons, "Hypoallergenic");
-    if (needsHypoallergenic) {
-      bonus += 1.0;
-      exactMatches++;
-    }
-  }
-
-  let finalScore = 100.0 - penalty + bonus * 0.35;
-
-  const perfectCoreMatch =
-    energyDiff === 0 &&
-    sizeDiff === 0 &&
-    (!hasKids || specs.kidsFriendly >= 4) &&
-    (!needsHypoallergenic || specs.hypoallergenic) &&
-    !(livingSpace === 1 && specs.size >= 4) &&
-    !(timeCommitment === 5 && specs.independenceLevel < 3) &&
-    !(noiseTolerance === 1 && specs.barkingLevel > 3) &&
-    !(groomingTime === 1 && specs.groomingNeeds > 3);
-
-  if (!perfectCoreMatch || penalty > 0) {
-    finalScore = Math.min(
-      MATCHING_NON_PERFECT_CAP,
-      Math.max(MATCHING_MIN_SCORE, finalScore)
-    );
-  } else {
-    finalScore = Math.min(
-      MATCHING_MAX_SCORE,
-      Math.max(MATCHING_MIN_SCORE, finalScore)
-    );
-  }
+  const matchPercentage = Math.max(
+    MATCHING_MIN_SCORE,
+    Math.min(MATCHING_MAX_SCORE, Math.round(rawScore))
+  );
 
   return {
     breed,
-    matchPercentage: Math.round(finalScore),
-    matchReasons: reasons.slice(0, 3),
-    warnings: warnings.slice(0, 2),
+    matchPercentage,
+    matchReasons: reasons,
+    warnings,
     exactMatches,
     softMatches,
     penalty,
@@ -1344,13 +1280,9 @@ function compareBackendScoredBreeds(
   a: BackendScoredBreed,
   b: BackendScoredBreed
 ): number {
-  const byPercentage = b.matchPercentage - a.matchPercentage;
-  if (byPercentage !== 0) {
-    return byPercentage;
-  }
-
-  if (a.perfectCoreMatch !== b.perfectCoreMatch) {
-    return a.perfectCoreMatch ? -1 : 1;
+  const byScore = b.matchPercentage - a.matchPercentage;
+  if (byScore !== 0) {
+    return byScore;
   }
 
   const byExactMatches = b.exactMatches - a.exactMatches;
@@ -1373,7 +1305,7 @@ function compareBackendScoredBreeds(
 
 function scoreBreedsForFamily(
   aggregateProfile: Record<string, unknown>
-): BackendMatchResult[] {
+): FamilyQuizBreedMatch[] {
   const scored: BackendScoredBreed[] = [];
 
   for (const breed of backendBreeds) {
@@ -1387,22 +1319,18 @@ function scoreBreedsForFamily(
 
   const strongMatches = scored
     .filter((item) => item.matchPercentage >= MATCHING_SOFT_MATCH_THRESHOLD)
-    .slice(0, MATCHING_MAX_RESULTS)
-    .map((item) => ({
-      breed: item.breed,
-      matchPercentage: item.matchPercentage,
-      matchReasons: item.matchReasons,
-      warnings: item.warnings,
-    }));
+    .slice(0, MATCHING_MAX_RESULTS);
 
-  if (strongMatches.length > 0) {
-    return strongMatches;
-  }
+  const source =
+    strongMatches.length > 0
+      ? strongMatches
+      : scored.slice(0, MATCHING_MAX_RESULTS);
 
-  return scored.slice(0, MATCHING_MAX_RESULTS).map((item) => ({
-    breed: item.breed,
-    matchPercentage: item.matchPercentage,
-    matchReasons: item.matchReasons,
+  return source.map((item) => ({
+    breedId: item.breed.id,
+    breedName: item.breed.name,
+    score: item.matchPercentage,
+    reasons: item.matchReasons,
     warnings: item.warnings,
   }));
 }
@@ -1420,224 +1348,11 @@ function buildFamilyQuizResult(
 
   return {
     participantCount: participants.length,
-    aggregateProfile,
+    aggregateProfile: toSerializableRecord(aggregateProfile),
     matches,
     conflicts,
   };
 }
-
-export const createFamilyQuizSession = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
-  async (request) => {
-    const displayName = String(request.data?.displayName || "").trim();
-    const rawDeviceId = String(request.data?.deviceId || "").trim();
-    const deviceId = request.auth?.uid || rawDeviceId;
-
-    if (!displayName || displayName.length < 2 || displayName.length > 30) {
-      throw new HttpsError(
-        "invalid-argument",
-        "Valid displayName is required."
-      );
-    }
-
-    if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
-      throw new HttpsError("invalid-argument", "Valid deviceId is required.");
-    }
-
-    const now = admin.firestore.Timestamp.now();
-    const expiresAt = admin.firestore.Timestamp.fromDate(
-      new Date(Date.now() + 1000 * 60 * 60 * 12)
-    );
-
-    const sessionRef = db.collection("family_quiz_sessions").doc();
-    const participantId = `p_${db.collection("_").doc().id}`;
-
-    let code = "";
-
-    for (let i = 0; i < 5; i++) {
-      const candidate = generateSessionCode();
-      const existing = await db
-        .collection("family_quiz_sessions")
-        .where("code", "==", candidate)
-        .where("status", "in", ["lobby", "in_progress"])
-        .limit(1)
-        .get();
-
-      if (existing.empty) {
-        code = candidate;
-        break;
-      }
-    }
-
-    if (!code) {
-      throw new HttpsError(
-        "resource-exhausted",
-        "Could not allocate session code."
-      );
-    }
-
-    const sessionData: FamilyQuizSessionDoc = {
-      code,
-      status: "lobby",
-      hostParticipantId: participantId,
-      createdAt: now,
-      updatedAt: now,
-      expiresAt,
-      participantCount: 1,
-      participants: [
-        {
-          id: participantId,
-          deviceId,
-          displayName,
-          status: "joined",
-          joinedAt: now,
-          startedAt: null,
-          completedAt: null,
-          answers: null,
-        },
-      ],
-      result: null,
-    };
-
-    await sessionRef.set(sessionData);
-
-    return {
-      sessionId: sessionRef.id,
-      code,
-      participantId,
-      role: "host",
-    };
-  }
-);
-
-export const joinFamilyQuizSession = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
-  async (request) => {
-    const code = String(request.data?.sessionCode || "")
-      .trim()
-      .toUpperCase();
-    const displayName = String(request.data?.displayName || "").trim();
-    const rawDeviceId = String(request.data?.deviceId || "").trim();
-    const deviceId = request.auth?.uid || rawDeviceId;
-
-    if (!code || code.length < 4 || code.length > 8) {
-      throw new HttpsError(
-        "invalid-argument",
-        "Valid session code is required."
-      );
-    }
-
-    if (!displayName || displayName.length < 2 || displayName.length > 30) {
-      throw new HttpsError(
-        "invalid-argument",
-        "Valid displayName is required."
-      );
-    }
-
-    if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
-      throw new HttpsError("invalid-argument", "Valid deviceId is required.");
-    }
-
-    const querySnap = await db
-      .collection("family_quiz_sessions")
-      .where("code", "==", code)
-      .limit(1)
-      .get();
-
-    if (querySnap.empty) {
-      throw new HttpsError("not-found", "Session not found.");
-    }
-
-    const sessionRef = querySnap.docs[0].ref;
-
-    const result = await db.runTransaction(async (tx) => {
-      const snap = await tx.get(sessionRef);
-
-      if (!snap.exists) {
-        throw new HttpsError("not-found", "Session not found.");
-      }
-
-      const data = snap.data() as FamilyQuizSessionDoc | undefined;
-
-      if (!data) {
-        throw new HttpsError("internal", "Session data missing.");
-      }
-
-      const status = data.status;
-      const expiresAt = data.expiresAt;
-
-      if (isTimestamp(expiresAt) && expiresAt.toMillis() < Date.now()) {
-        tx.update(sessionRef, {
-          status: "expired",
-          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-        });
-
-        throw new HttpsError("failed-precondition", "Session expired.");
-      }
-
-      if (status === "completed" || status === "expired") {
-        throw new HttpsError(
-          "failed-precondition",
-          "Session is no longer active."
-        );
-      }
-
-      const participants: FamilyQuizParticipant[] = Array.isArray(
-        data.participants
-      )
-        ? data.participants
-        : [];
-
-      const existing = participants.find(
-        (p: FamilyQuizParticipant) => p.deviceId === deviceId
-      );
-
-      if (existing) {
-        return {
-          sessionId: snap.id,
-          code: data.code,
-          participantId: existing.id,
-          role: existing.id === data.hostParticipantId ? "host" : "member",
-          reused: true,
-        };
-      }
-
-      if (participants.length >= 8) {
-        throw new HttpsError("resource-exhausted", "Session is full.");
-      }
-
-      const now = admin.firestore.Timestamp.now();
-      const participantId = `p_${db.collection("_").doc().id}`;
-
-      const newParticipant: FamilyQuizParticipant = {
-        id: participantId,
-        deviceId,
-        displayName,
-        status: "joined",
-        joinedAt: now,
-        startedAt: null,
-        completedAt: null,
-        answers: null,
-      };
-
-      tx.update(sessionRef, {
-        participants: [...participants, newParticipant],
-        participantCount: participants.length + 1,
-        updatedAt: now,
-      });
-
-      return {
-        sessionId: snap.id,
-        code: data.code,
-        participantId,
-        role: "member",
-        reused: false,
-      };
-    });
-
-    return result;
-  }
-);
 
 export const completeFamilyQuizParticipant = onCall(
   { enforceAppCheck: true, timeoutSeconds: 60 },
@@ -1736,15 +1451,36 @@ export const completeFamilyQuizParticipant = onCall(
         };
       }
 
-      const result = buildFamilyQuizResult(participants);
+      let result: FamilyQuizResult;
 
-      tx.update(sessionRef, {
-        participants,
-        participantCount: participants.length,
-        status: "completed",
-        result,
-        updatedAt: now,
-      });
+      try {
+        result = buildFamilyQuizResult(participants);
+      } catch (error) {
+        logger.error("Family quiz result build failed", {
+          sessionId,
+          participantId,
+          error,
+        });
+        throw new HttpsError("internal", "Failed to build family quiz result.");
+      }
+
+      try {
+        tx.update(sessionRef, {
+          participants,
+          participantCount: participants.length,
+          status: "completed",
+          result,
+          updatedAt: now,
+        });
+      } catch (error) {
+        logger.error("Family quiz result write failed", {
+          sessionId,
+          participantId,
+          result,
+          error,
+        });
+        throw new HttpsError("internal", "Failed to write family quiz result.");
+      }
 
       return {
         status: "completed",
@@ -1753,6 +1489,7 @@ export const completeFamilyQuizParticipant = onCall(
     });
   }
 );
+
 
 
 

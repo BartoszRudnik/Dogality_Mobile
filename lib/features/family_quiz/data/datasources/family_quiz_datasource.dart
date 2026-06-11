@@ -26,6 +26,7 @@ abstract class FamilyQuizRemoteDataSource {
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
+    required String deviceId,
     required Map<String, dynamic> answers,
   });
 
@@ -55,9 +56,6 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
   final FirebaseFunctions _functions;
 
   CollectionReference<Map<String, dynamic>> get _sessions => _firestore.collection('family_quiz_sessions');
-
-  CollectionReference<Map<String, dynamic>> _participants(String sessionId) =>
-      _sessions.doc(sessionId).collection('participants');
 
   @override
   Future<FamilyQuizSessionModel> createSession({
@@ -95,23 +93,13 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
   Stream<FamilyQuizSessionModel> watchSession({
     required String sessionId,
   }) {
-    return _sessions.doc(sessionId).snapshots().asyncMap((sessionDoc) async {
-      final participantSnapshot = await _participants(sessionId).get();
-
-      final participants =
-          participantSnapshot.docs
-              .map(
-                (doc) => FamilyQuizParticipantModel.fromFirestore(
-                  doc,
-                  sessionId: sessionId,
-                ),
-              )
-              .toList()
-            ..sort((a, b) => a.joinedAt.compareTo(b.joinedAt));
-
+    return _sessions.doc(sessionId).snapshots().map((sessionDoc) {
       return FamilyQuizSessionModel.fromFirestore(
         sessionDoc,
-        participants: participants,
+        participants: _parseParticipants(
+          sessionId: sessionId,
+          rawParticipants: sessionDoc.data()?['participants'],
+        ),
       );
     });
   }
@@ -120,9 +108,13 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
+    required String deviceId,
     required Map<String, dynamic> answers,
   }) async {
-    await _participants(sessionId).doc(participantId).update({
+    await _functions.httpsCallable('completeFamilyQuizParticipant').call<Map<String, dynamic>>({
+      'sessionId': sessionId,
+      'participantId': participantId,
+      'deviceId': deviceId,
       'answers': answers,
     });
   }
@@ -132,10 +124,7 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
     required String sessionId,
     required String participantId,
   }) async {
-    await _participants(sessionId).doc(participantId).update({
-      'status': 'started',
-      'started_at': FieldValue.serverTimestamp(),
-    });
+    return;
   }
 
   @override
@@ -143,10 +132,7 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
     required String sessionId,
     required String participantId,
   }) async {
-    await _functions.httpsCallable('completeFamilyQuizParticipant').call<Map<String, dynamic>>({
-      'sessionId': sessionId,
-      'participantId': participantId,
-    });
+    return;
   }
 
   @override
@@ -171,22 +157,36 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
 
   Future<FamilyQuizSessionModel> _fetchSession(String sessionId) async {
     final sessionDoc = await _sessions.doc(sessionId).get();
-    final participantSnapshot = await _participants(sessionId).get();
+
+    return FamilyQuizSessionModel.fromFirestore(
+      sessionDoc,
+      participants: _parseParticipants(
+        sessionId: sessionId,
+        rawParticipants: sessionDoc.data()?['participants'],
+      ),
+    );
+  }
+
+  List<FamilyQuizParticipantModel> _parseParticipants({
+    required String sessionId,
+    required dynamic rawParticipants,
+  }) {
+    if (rawParticipants is! List) {
+      return const [];
+    }
 
     final participants =
-        participantSnapshot.docs
+        rawParticipants
+            .whereType<Map<String, dynamic>>()
             .map(
-              (doc) => FamilyQuizParticipantModel.fromFirestore(
-                doc,
+              (item) => FamilyQuizParticipantModel.fromMap(
+                Map<String, dynamic>.from(item),
                 sessionId: sessionId,
               ),
             )
             .toList()
           ..sort((a, b) => a.joinedAt.compareTo(b.joinedAt));
 
-    return FamilyQuizSessionModel.fromFirestore(
-      sessionDoc,
-      participants: participants,
-    );
+    return participants;
   }
 }

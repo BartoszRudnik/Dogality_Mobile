@@ -15,37 +15,27 @@ class FamilyQuizParticipantModel extends FamilyQuizParticipant {
     super.completedAt,
   });
 
-  factory FamilyQuizParticipantModel.fromFirestore(
-    DocumentSnapshot<Map<String, dynamic>> doc, {
+  factory FamilyQuizParticipantModel.fromMap(
+    Map<String, dynamic> data, {
     required String sessionId,
   }) {
-    final data = doc.data() ?? <String, dynamic>{};
+    DateTime parseTimestamp(dynamic value) {
+      if (value is Timestamp) return value.toDate();
+      if (value is DateTime) return value;
+      return DateTime.now();
+    }
 
     return FamilyQuizParticipantModel(
-      id: doc.id,
       sessionId: sessionId,
-      deviceId: data['device_id'] as String? ?? '',
-      displayName: data['display_name'] as String? ?? '',
+      id: data['id'] as String? ?? '',
+      deviceId: data['deviceId'] as String? ?? '',
+      displayName: data['displayName'] as String? ?? '',
       status: _statusFromString(data['status'] as String?),
-      answers: Map<String, dynamic>.from(
-        data['answers'] as Map<String, dynamic>? ?? <String, dynamic>{},
-      ),
-      joinedAt: (data['joined_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
-      startedAt: (data['started_at'] as Timestamp?)?.toDate(),
-      completedAt: (data['completed_at'] as Timestamp?)?.toDate(),
+      joinedAt: parseTimestamp(data['joinedAt']),
+      startedAt: data['startedAt'] is Timestamp ? (data['startedAt'] as Timestamp).toDate() : null,
+      completedAt: data['completedAt'] is Timestamp ? (data['completedAt'] as Timestamp).toDate() : null,
+      answers: Map<String, dynamic>.from(data['answers'] as Map? ?? const {}),
     );
-  }
-
-  Map<String, dynamic> toFirestore() {
-    return {
-      'device_id': deviceId,
-      'display_name': displayName,
-      'status': _statusToString(status),
-      'answers': answers,
-      'joined_at': Timestamp.fromDate(joinedAt),
-      'started_at': startedAt == null ? null : Timestamp.fromDate(startedAt!),
-      'completed_at': completedAt == null ? null : Timestamp.fromDate(completedAt!),
-    };
   }
 
   static FamilyQuizParticipantStatus _statusFromString(String? value) {
@@ -57,17 +47,6 @@ class FamilyQuizParticipantModel extends FamilyQuizParticipant {
       case 'joined':
       default:
         return FamilyQuizParticipantStatus.joined;
-    }
-  }
-
-  static String _statusToString(FamilyQuizParticipantStatus status) {
-    switch (status) {
-      case FamilyQuizParticipantStatus.joined:
-        return 'joined';
-      case FamilyQuizParticipantStatus.started:
-        return 'started';
-      case FamilyQuizParticipantStatus.completed:
-        return 'completed';
     }
   }
 }

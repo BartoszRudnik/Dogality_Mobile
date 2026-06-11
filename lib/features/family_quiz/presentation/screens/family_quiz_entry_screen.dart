@@ -1,5 +1,4 @@
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
-import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_lobby_screen.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -10,41 +9,19 @@ class FamilyQuizEntryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-      listenWhen: (_, current) => current is FamilyQuizSessionLobby || current is FamilyQuizSessionError,
-      listener: (context, state) async {
-        if (state is FamilyQuizSessionLobby) {
-          await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (_) => BlocProvider.value(
-                value: context.read<FamilyQuizSessionCubit>(),
-                child: const FamilyQuizLobbyScreen(),
-              ),
-            ),
-          );
-        } else if (state is FamilyQuizSessionError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: AppColors.error,
-            ),
-          );
-        }
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text('Family Quiz'),
-        ),
-        body: BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-          builder: (context, state) {
-            if (state is FamilyQuizSessionLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            return const _EntryBody();
-          },
-        ),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Text('Family Quiz'),
+      ),
+      body: BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
+        builder: (context, state) {
+          if (state is FamilyQuizSessionLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return const _EntryBody();
+        },
       ),
     );
   }
@@ -145,43 +122,44 @@ class _EntryBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Your name in the session',
-              style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+              'Create Family Session',
+              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            Text(
+              'Enter your name so others know who created the session.',
+              style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
+                color: Colors.grey[600],
+              ),
+            ),
+            const SizedBox(height: 20),
             TextField(
               controller: nameController,
               autofocus: true,
               textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                hintText: 'e.g. Mom, Dad, Anna…',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+              decoration: const InputDecoration(
+                labelText: 'Your name',
+                hintText: 'e.g. Anna',
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
             FilledButton(
               onPressed: () async {
-                final name = nameController.text.trim();
-                if (name.isEmpty) return;
+                final displayName = nameController.text.trim();
+                if (displayName.isEmpty) return;
+
                 Navigator.of(sheetContext).pop();
 
-                final deviceId = FirebaseAuth.instance.currentUser?.uid ?? '';
-
                 await cubit.createAndHostSession(
-                  deviceId: deviceId,
-                  displayName: name,
+                  deviceId: _deviceId(),
+                  displayName: displayName,
                 );
               },
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: const Text('Create'),
             ),
@@ -214,59 +192,56 @@ class _EntryBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Join a session',
-              style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+              'Join Family Session',
+              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            Text(
+              'Enter your name and session code.',
+              style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
+                color: Colors.grey[600],
+              ),
+            ),
+            const SizedBox(height: 20),
+            TextField(
+              controller: nameController,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(
+                labelText: 'Your name',
+                hintText: 'e.g. Tom',
+              ),
+            ),
+            const SizedBox(height: 12),
             TextField(
               controller: codeController,
               autofocus: true,
               textCapitalization: TextCapitalization.characters,
-              maxLength: 6,
-              decoration: InputDecoration(
-                hintText: 'Session code (e.g. WOLF47)',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+              decoration: const InputDecoration(
+                labelText: 'Session code',
+                hintText: 'e.g. WOLF47',
               ),
             ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: nameController,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                hintText: 'Your name (e.g. Mom, Dad…)',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
             FilledButton(
               onPressed: () async {
-                final code = codeController.text.trim();
-                final name = nameController.text.trim();
+                final displayName = nameController.text.trim();
+                final sessionCode = codeController.text.trim();
 
-                if (code.isEmpty || name.isEmpty) return;
+                if (displayName.isEmpty || sessionCode.isEmpty) return;
 
                 Navigator.of(sheetContext).pop();
 
-                final deviceId = FirebaseAuth.instance.currentUser?.uid ?? '';
-
                 await cubit.joinWithCode(
-                  sessionCode: code,
-                  deviceId: deviceId,
-                  displayName: name,
+                  sessionCode: sessionCode,
+                  deviceId: _deviceId(),
+                  displayName: displayName,
                 );
               },
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: const Text('Join'),
             ),
@@ -274,5 +249,10 @@ class _EntryBody extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _deviceId() {
+    final user = FirebaseAuth.instance.currentUser;
+    return user?.uid ?? 'guest-device';
   }
 }
