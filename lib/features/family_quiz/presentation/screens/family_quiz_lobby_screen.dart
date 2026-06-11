@@ -1,6 +1,4 @@
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
-import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_in_progress_screen.dart';
-import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_results_screen.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -12,47 +10,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-      listenWhen: (_, current) =>
-          current is FamilyQuizSessionInProgress ||
-          current is FamilyQuizSessionCompleted ||
-          current is FamilyQuizSessionExpired ||
-          current is FamilyQuizSessionError,
-      listener: (context, state) async {
-        if (state is FamilyQuizSessionInProgress) {
-          await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (_) => BlocProvider.value(
-                value: context.read<FamilyQuizSessionCubit>(),
-                child: const FamilyQuizInProgressScreen(),
-              ),
-            ),
-          );
-        } else if (state is FamilyQuizSessionCompleted) {
-          await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (_) => BlocProvider.value(
-                value: context.read<FamilyQuizSessionCubit>(),
-                child: const FamilyQuizResultsScreen(),
-              ),
-            ),
-          );
-        } else if (state is FamilyQuizSessionExpired) {
-          Navigator.of(context)
-            ..pop()
-            ..pop();
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Session expired.')),
-          );
-        } else if (state is FamilyQuizSessionError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: AppColors.error,
-            ),
-          );
-        }
-      },
+    return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
       builder: (context, state) {
         if (state is! FamilyQuizSessionLobby) {
           return const Scaffold(
@@ -77,7 +35,6 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 16),
-                  // Kod sesji
                   _SessionCodeCard(code: session.code),
                   const SizedBox(height: 28),
                   Text(
@@ -114,16 +71,16 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                         ),
                       ),
                       child: const Text(
-                        "I'm ready — start my quiz",
+                        "I'm ready - start my quiz",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
                     Text(
-                      "Others can join and start whenever they're ready.",
+                      'Others can join using the code above and start on their own devices.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Colors.grey[500],
                       ),
@@ -140,15 +97,23 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                         ),
                       ),
                       child: const Text(
-                        'Start my quiz',
+                        "I'm ready - start my quiz",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Your answers stay separate. We combine everyone’s preferences into one family result.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Colors.grey[500],
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ],
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
@@ -172,46 +137,51 @@ class _SessionCodeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
+        color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.25),
+          color: AppColors.primary.withValues(alpha: 0.2),
         ),
       ),
       child: Column(
         children: [
           Text(
-            'Share this code with your family',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: isDark ? Colors.grey[400] : Colors.grey[600],
+            'Session Code',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: Colors.grey[500],
+              letterSpacing: 0.6,
             ),
           ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                code,
-                style: theme.textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
-                  letterSpacing: 8,
-                ),
+          const SizedBox(height: 10),
+          SelectableText(
+            code,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: 3,
+              color: AppColors.primary,
+            ),
+          ),
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: code));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Code copied to clipboard')),
+                );
+              }
+            },
+            icon: const Icon(Icons.copy_rounded, size: 18),
+            label: const Text('Copy Code'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.primary,
+              side: BorderSide(
+                color: AppColors.primary.withValues(alpha: 0.35),
               ),
-              const SizedBox(width: 12),
-              IconButton(
-                onPressed: () async {
-                  final scaffoldMessenger = ScaffoldMessenger.of(context);
-
-                  await Clipboard.setData(ClipboardData(text: code));
-                  scaffoldMessenger.showSnackBar(
-                    const SnackBar(content: Text('Code copied!')),
-                  );
-                },
-                icon: const Icon(Icons.copy_rounded),
-                color: AppColors.primary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
-            ],
+            ),
           ),
         ],
       ),

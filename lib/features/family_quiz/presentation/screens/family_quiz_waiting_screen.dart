@@ -1,5 +1,4 @@
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
-import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_results_screen.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -7,46 +6,25 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FamilyQuizWaitingScreen extends StatelessWidget {
-  const FamilyQuizWaitingScreen({super.key});
+  const FamilyQuizWaitingScreen({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-      listenWhen: (_, current) =>
-          current is FamilyQuizSessionCompleted ||
-          current is FamilyQuizSessionExpired ||
-          current is FamilyQuizSessionError,
-      listener: (context, state) async {
-        if (state is FamilyQuizSessionCompleted) {
-          await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (_) => BlocProvider.value(
-                value: context.read<FamilyQuizSessionCubit>(),
-                child: const FamilyQuizResultsScreen(),
-              ),
-            ),
-          );
-        } else if (state is FamilyQuizSessionExpired) {
-          Navigator.of(context)
-            ..pop()
-            ..pop()
-            ..pop();
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Session expired.')),
-          );
-        } else if (state is FamilyQuizSessionError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: AppColors.error,
-            ),
-          );
-        }
-      },
+    return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
       builder: (context, state) {
         final (session, participantId) = switch (state) {
-          FamilyQuizSessionWaitingForOthers(:final session, :final participantId) => (session, participantId),
-          FamilyQuizSessionAnalyzing(:final session, :final participantId) => (session, participantId),
+          FamilyQuizSessionWaitingForOthers(
+            :final session,
+            :final participantId,
+          ) =>
+            (session, participantId),
+          FamilyQuizSessionAnalyzing(
+            :final session,
+            :final participantId,
+          ) =>
+            (session, participantId),
           _ => (null, null),
         };
 
@@ -73,7 +51,6 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 16),
-                  // Animowana ikona
                   Center(
                     child: isAnalyzing
                         ? const Icon(
@@ -87,10 +64,15 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                                 color: AppColors.primary.withValues(alpha: 0.6),
                               )
                         : const Icon(
-                            Icons.hourglass_bottom_rounded,
-                            size: 64,
-                            color: AppColors.primary,
-                          ).animate(onPlay: (c) => c.repeat()).rotate(duration: 2000.ms, curve: Curves.easeInOut),
+                                Icons.hourglass_bottom_rounded,
+                                size: 64,
+                                color: AppColors.primary,
+                              )
+                              .animate(onPlay: (c) => c.repeat())
+                              .rotate(
+                                duration: 2000.ms,
+                                curve: Curves.easeInOut,
+                              ),
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -104,9 +86,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   if (!isAnalyzing)
                     Text(
-                      '${state is FamilyQuizSessionWaitingForOthers ? state.completedCount : 0}'
-                      ' of '
-                      '${session.participants.length} completed',
+                      '${state is FamilyQuizSessionWaitingForOthers ? state.completedCount : 0} of ${session.participants.length} completed',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: Colors.grey[500],
                       ),
@@ -130,9 +110,6 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                         return FamilyQuizParticipantTile(
                           participant: participant,
                           isMe: participant.id == participantId,
-                        ).animate().fadeIn(
-                          duration: 300.ms,
-                          delay: (40 * index).ms,
                         );
                       },
                     ),

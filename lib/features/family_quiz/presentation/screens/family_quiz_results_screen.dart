@@ -1,6 +1,5 @@
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_conflict.dart';
-import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -101,8 +100,10 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                 onPressed: () async {
                   final navigator = Navigator.of(context);
 
-                  await context.read<FamilyQuizSessionCubit>().reset();
-                  navigator.popUntil((route) => route.isFirst);
+                  await context.read<FamilyQuizSessionCubit>().leaveSession();
+                  if (context.mounted) {
+                    navigator.popUntil((route) => route.isFirst);
+                  }
                 },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primary,
@@ -149,125 +150,113 @@ class _FamilyBreedResultCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: isTopMatch ? Border.all(color: AppColors.primary, width: 2) : null,
         boxShadow: [
-          if (!isDark)
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.06),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
+          ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                // Rank
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: isTopMatch ? AppColors.primary : AppColors.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
+                    color: tagBg,
+                    borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    '#$rank',
-                    style: TextStyle(
-                      color: isTopMatch ? Colors.white : AppColors.primary,
+                    isTopMatch ? '#1 Best Match' : '#$rank Match',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: tagText,
                       fontWeight: FontWeight.w700,
-                      fontSize: 13,
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    match.breedName,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: titleColor,
-                    ),
-                  ),
-                ),
-                // Match %
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isTopMatch ? AppColors.primary : Colors.black.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    '${match.matchPercentage}% Match',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
-                    ),
+                const Spacer(),
+                Text(
+                  '${match.matchPercentage}%',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primary,
                   ),
                 ),
               ],
             ),
-            if (match.strengths.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                children: match.strengths
-                    .map(
-                      (s) => Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: tagBg,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          s,
-                          style: TextStyle(
-                            color: tagText,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    )
-                    .toList(),
+            const SizedBox(height: 14),
+            Text(
+              match.breedName,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: titleColor,
               ),
+            ),
+            const SizedBox(height: 10),
+            if (match.strengths.isNotEmpty) ...[
+              ...match.strengths
+                  .take(3)
+                  .map(
+                    (strength) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(top: 4),
+                            child: Icon(
+                              Icons.check_circle_rounded,
+                              size: 16,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              strength,
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
             ],
             if (match.warnings.isNotEmpty) ...[
               const SizedBox(height: 8),
-              ...match.warnings.map(
-                (w) => Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.warning_amber_rounded,
-                        size: 16,
-                        color: Colors.orange,
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          w,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: Colors.orange[700],
+              ...match.warnings
+                  .take(2)
+                  .map(
+                    (warning) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Icon(
+                              Icons.info_rounded,
+                              size: 16,
+                              color: isDark ? Colors.orange[200] : Colors.orange[800],
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              warning,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: isDark ? Colors.orange[200] : Colors.orange[800],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
             ],
           ],
         ),
@@ -286,59 +275,36 @@ class _ConflictTile extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final (bgColor, iconColor, borderColor) = switch (conflict.severity) {
-      FamilyQuizConflictSeverity.high => (
-        Colors.red.withValues(alpha: 0.08),
-        Colors.red,
-        Colors.red.withValues(alpha: 0.3),
-      ),
-      FamilyQuizConflictSeverity.medium => (
-        Colors.orange.withValues(alpha: 0.08),
-        Colors.orange,
-        Colors.orange.withValues(alpha: 0.3),
-      ),
-      FamilyQuizConflictSeverity.low => (
-        AppColors.primary.withValues(alpha: 0.06),
-        AppColors.primary,
-        AppColors.primary.withValues(alpha: 0.2),
-      ),
-    };
-
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: borderColor),
+        color: isDark ? AppColors.surfaceDark.withValues(alpha: 0.9) : Colors.orange.shade50,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark ? Colors.orange.withValues(alpha: 0.25) : Colors.orange.shade200,
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: iconColor),
+          Icon(
+            Icons.groups_rounded,
+            color: isDark ? Colors.orange[200] : Colors.orange[800],
+            size: 20,
+          ),
           const SizedBox(width: 10),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  conflict.title,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white : Colors.black87,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  conflict.description,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: isDark ? Colors.grey[400] : Colors.grey[700],
-                  ),
-                ),
-              ],
+            child: Text(
+              _buildConflictText(conflict),
+              style: theme.textTheme.bodyMedium,
             ),
           ),
         ],
       ),
     );
+  }
+
+  String _buildConflictText(FamilyQuizConflict conflict) {
+    return '${conflict.title}: ${conflict.description}';
   }
 }

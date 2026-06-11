@@ -4,7 +4,7 @@
     "noImplicitReturns": true,
     "noUnusedLocals": true,
     "outDir": "lib",
-    "rootDir": "..",
+    "rootDir": "src",
     "sourceMap": true,
     "strict": true,
     "target": "es2017",
@@ -15,6 +15,6 @@
   "compileOnSave": true,
   "include": [
     "src/**/*.ts",
-    "../assets/json/**/*.json"
+    "src/**/*.json"
   ]
 }

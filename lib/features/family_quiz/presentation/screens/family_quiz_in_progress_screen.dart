@@ -1,6 +1,5 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
-import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_waiting_screen.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -15,29 +14,9 @@ class FamilyQuizInProgressScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final swiperController = useState(CardSwiperController()).value;
+    final swiperController = useMemoized(CardSwiperController.new);
 
-    return BlocConsumer<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-      listenWhen: (_, current) => current is FamilyQuizSessionWaitingForOthers || current is FamilyQuizSessionError,
-      listener: (context, state) async {
-        if (state is FamilyQuizSessionWaitingForOthers) {
-          await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (_) => BlocProvider.value(
-                value: context.read<FamilyQuizSessionCubit>(),
-                child: const FamilyQuizWaitingScreen(),
-              ),
-            ),
-          );
-        } else if (state is FamilyQuizSessionError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: AppColors.error,
-            ),
-          );
-        }
-      },
+    return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
       builder: (context, state) {
         if (state is! FamilyQuizSessionInProgress) {
           return const Scaffold(
@@ -73,16 +52,14 @@ class FamilyQuizInProgressScreen extends HookWidget {
                         type: question['type'] as String,
                         options:
                             List<Map<String, dynamic>>.from(
-                                  question['options'] as List<dynamic>,
-                                )
-                                .map(
-                                  (option) => QuizOption(
-                                    label: option['label'] as String,
-                                    value: option['value'] as Object,
-                                    icon: option['icon'] as IconData?,
-                                  ),
-                                )
-                                .toList(),
+                              question['options'] as List<dynamic>,
+                            ).map((option) {
+                              return QuizOption(
+                                label: option['label'] as String,
+                                value: option['value'] as Object,
+                                icon: option['icon'] as IconData?,
+                              );
+                            }).toList(),
                         onAnswerSelected: (value) async {
                           final familyQuizCubit = context.read<FamilyQuizSessionCubit>();
 
@@ -93,9 +70,11 @@ class FamilyQuizInProgressScreen extends HookWidget {
                             answer: value,
                           );
 
-                          swiperController.swipe(
-                            CardSwiperDirection.right,
-                          );
+                          if (context.mounted) {
+                            swiperController.swipe(
+                              CardSwiperDirection.right,
+                            );
+                          }
                         },
                       );
                     },
@@ -115,6 +94,7 @@ class FamilyQuizInProgressScreen extends HookWidget {
                       foregroundColor: AppColors.primary,
                     ),
                   ),
+                const SizedBox(height: 8),
               ],
             ),
           ),
