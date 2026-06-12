@@ -101,6 +101,26 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     }
   }
 
+  Future<void> resumeSession({
+    required String sessionId,
+    required String deviceId,
+  }) async {
+    if (isClosed) return;
+    emit(const FamilyQuizSessionLoading());
+
+    try {
+      await _subscribeToSession(
+        sessionId: sessionId,
+        participantId: '',
+        deviceId: deviceId,
+        role: FamilyQuizSessionRole.participant,
+      );
+    } on Exception catch (e) {
+      if (isClosed) return;
+      emit(FamilyQuizSessionError(message: e.toString()));
+    }
+  }
+
   Future<void> startMyQuiz() async {
     final current = state;
     if (current is! FamilyQuizSessionLobby) return;
