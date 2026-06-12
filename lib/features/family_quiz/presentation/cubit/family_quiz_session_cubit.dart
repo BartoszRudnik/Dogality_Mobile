@@ -319,8 +319,6 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
 
     final sessionId = current.session.id;
     final participantId = current.participantId;
-    final role = current.role;
-    final session = current.session;
 
     try {
       await _submitAnswers(
@@ -335,16 +333,6 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       await _markCompleted(
         sessionId: sessionId,
         participantId: participantId,
-      );
-
-      if (isClosed) return;
-
-      emit(
-        FamilyQuizSessionWaitingForOthers(
-          session: session,
-          participantId: participantId,
-          role: role,
-        ),
       );
     } on Exception catch (e) {
       if (isClosed) return;
