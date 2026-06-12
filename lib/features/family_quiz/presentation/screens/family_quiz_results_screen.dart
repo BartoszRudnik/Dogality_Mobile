@@ -56,6 +56,7 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                 final navigator = Navigator.of(context);
 
                 await context.read<FamilyQuizSessionCubit>().leaveSession();
+                
                 if (context.mounted) {
                   navigator.popUntil((route) => route.isFirst);
                 }

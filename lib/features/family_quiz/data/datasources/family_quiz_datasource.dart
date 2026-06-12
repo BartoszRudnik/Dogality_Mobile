@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/features/family_quiz/data/models/family_quiz_participant_model.dart';
 import 'package:dogality/features/family_quiz/data/models/family_quiz_result_model.dart';
+import 'package:dogality/features/family_quiz/data/models/family_quiz_session_lookup_model.dart';
 import 'package:dogality/features/family_quiz/data/models/family_quiz_session_model.dart';
 
 abstract class FamilyQuizRemoteDataSource {
@@ -21,6 +22,10 @@ abstract class FamilyQuizRemoteDataSource {
 
   Stream<FamilyQuizSessionModel> watchSession({
     required String sessionId,
+  });
+
+  Stream<List<FamilyQuizSessionLookupModel>> watchActiveSessions({
+    required String userId,
   });
 
   Future<void> submitAnswers({
@@ -105,6 +110,22 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
   }
 
   @override
+  Stream<List<FamilyQuizSessionLookupModel>> watchActiveSessions({
+    required String userId,
+  }) {
+    return _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('familyQuizSessions')
+        .where('status', whereIn: const ['lobby', 'in_progress', 'analyzing'])
+        .orderBy('updatedAt', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs.map(FamilyQuizSessionLookupModel.fromFirestore).toList(growable: false),
+        );
+  }
+
+  @override
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
@@ -175,18 +196,14 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
       return const [];
     }
 
-    final participants =
-        rawParticipants
-            .whereType<Map<String, dynamic>>()
-            .map(
-              (item) => FamilyQuizParticipantModel.fromMap(
-                Map<String, dynamic>.from(item),
-                sessionId: sessionId,
-              ),
-            )
-            .toList()
-          ..sort((a, b) => a.joinedAt.compareTo(b.joinedAt));
-
-    return participants;
+    return rawParticipants
+        .whereType<Map<String, dynamic>>()
+        .map(
+          (participant) => FamilyQuizParticipantModel.fromMap(
+            Map<String, dynamic>.from(participant),
+            sessionId: sessionId,
+          ),
+        )
+        .toList(growable: false);
   }
 }
