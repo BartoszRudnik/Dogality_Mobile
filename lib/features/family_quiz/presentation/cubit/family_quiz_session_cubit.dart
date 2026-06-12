@@ -141,8 +141,13 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
 
     if (current.isLastQuestion) {
       if (isClosed) return;
-      emit(current.copyWith(answers: updatedAnswers));
-      await _submitAndComplete(updatedAnswers);
+
+      await _submitAndComplete(
+        answers: updatedAnswers,
+        session: current.session,
+        participantId: current.participantId,
+        role: current.role,
+      );
     } else {
       if (isClosed) return;
       emit(
@@ -242,6 +247,11 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
 
     final current = state;
 
+    if (session.status == FamilyQuizSessionStatus.expired) {
+      emit(const FamilyQuizSessionExpired());
+      return;
+    }
+
     if (session.status == FamilyQuizSessionStatus.completed && session.result != null) {
       emit(
         FamilyQuizSessionCompleted(
@@ -249,6 +259,17 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
           participantId: participantId,
           role: role,
           result: session.result!,
+        ),
+      );
+      return;
+    }
+
+    if (session.status == FamilyQuizSessionStatus.analyzing) {
+      emit(
+        FamilyQuizSessionAnalyzing(
+          session: session,
+          participantId: participantId,
+          role: role,
         ),
       );
       return;
@@ -270,68 +291,56 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       return;
     }
 
-    switch (current) {
-      case FamilyQuizSessionLobby():
-        emit(
-          FamilyQuizSessionLobby(
-            session: session,
-            participantId: participantId,
-            role: role,
-          ),
-        );
-        return;
-
-      case FamilyQuizSessionWaitingForOthers():
-        emit(
-          FamilyQuizSessionWaitingForOthers(
-            session: session,
-            participantId: participantId,
-            role: role,
-          ),
-        );
-        return;
-
-      case FamilyQuizSessionCompleted():
-        emit(
-          FamilyQuizSessionLobby(
-            session: session,
-            participantId: participantId,
-            role: role,
-          ),
-        );
-        return;
-
-      default:
-        emit(
-          FamilyQuizSessionLobby(
-            session: session,
-            participantId: participantId,
-            role: role,
-          ),
-        );
+    if (participant.status == FamilyQuizParticipantStatus.started) {
+      emit(
+        FamilyQuizSessionInProgress(
+          session: session,
+          participantId: participantId,
+          role: role,
+          currentQuestionIndex: current is FamilyQuizSessionInProgress ? current.currentQuestionIndex : 0,
+          answers: current is FamilyQuizSessionInProgress ? current.answers : const {},
+        ),
+      );
+      return;
     }
+
+    emit(
+      FamilyQuizSessionLobby(
+        session: session,
+        participantId: participantId,
+        role: role,
+      ),
+    );
   }
 
-  Future<void> _submitAndComplete(Map<String, dynamic> answers) async {
-    final current = state;
-    if (current is! FamilyQuizSessionInProgress) return;
+  Future<void> _submitAndComplete({
+    required Map<String, dynamic> answers,
+    required FamilyQuizSession session,
+    required String participantId,
+    required FamilyQuizSessionRole role,
+  }) async {
     if (isClosed) return;
 
-    final sessionId = current.session.id;
-    final participantId = current.participantId;
-
     try {
+      emit(
+        FamilyQuizSessionAnalyzing(
+          session: session,
+          participantId: participantId,
+          role: role,
+        ),
+      );
+
       await _submitAnswers(
-        sessionId: sessionId,
+        sessionId: session.id,
         participantId: participantId,
-        deviceId: current.session.participants.firstWhere((p) => p.id == participantId).deviceId,
+        deviceId: session.participants.firstWhere((p) => p.id == participantId).deviceId,
         answers: answers,
       );
 
       if (isClosed) return;
 
       await _markCompleted(
-        sessionId: sessionId,
+        sessionId: session.id,
         participantId: participantId,
       );
     } on Exception catch (e) {
