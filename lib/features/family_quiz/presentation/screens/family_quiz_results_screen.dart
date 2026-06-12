@@ -49,8 +49,29 @@ class FamilyQuizResultsScreen extends StatelessWidget {
             title: const Text('Your Family SoulMutts'),
             centerTitle: true,
           ),
+          bottomNavigationBar: SafeArea(
+            minimum: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+            child: ElevatedButton(
+              onPressed: () async {
+                final navigator = Navigator.of(context);
+
+                await context.read<FamilyQuizSessionCubit>().leaveSession();
+                if (context.mounted) {
+                  navigator.popUntil((route) => route.isFirst);
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                side: const BorderSide(color: AppColors.primary),
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: const Text('Start a New Family Quiz'),
+            ),
+          ),
           body: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
             children: [
               Text(
                 '${result.participantCount} family members · ${result.matches.length} matches found',
@@ -60,27 +81,29 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
-              ...result.matches.asMap().entries.map((entry) {
-                final index = entry.key;
-                final match = entry.value;
+              ...result.matches.asMap().entries.map(
+                (entry) {
+                  final index = entry.key;
+                  final match = entry.value;
 
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child:
-                      FamilyQuizBreedResultCard(
-                            match: match,
-                            rank: index + 1,
-                          )
-                          .animate()
-                          .fadeIn(duration: 400.ms, delay: (50 * index).ms)
-                          .slideX(
-                            begin: 0.2,
-                            end: 0,
-                            duration: 400.ms,
-                            curve: Curves.easeOutQuad,
-                          ),
-                );
-              }),
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child:
+                        FamilyQuizBreedResultCard(
+                              match: match,
+                              rank: index + 1,
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: (50 * index).ms)
+                            .slideX(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 400.ms,
+                              curve: Curves.easeOutQuad,
+                            ),
+                  );
+                },
+              ),
               if (result.conflicts.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(
@@ -99,27 +122,6 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 32),
-              OutlinedButton(
-                onPressed: () async {
-                  final navigator = Navigator.of(context);
-
-                  await context.read<FamilyQuizSessionCubit>().leaveSession();
-                  if (context.mounted) {
-                    navigator.popUntil((route) => route.isFirst);
-                  }
-                },
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text('Start a New Family Quiz'),
-              ),
-              const SizedBox(height: 16),
             ],
           ),
         );
