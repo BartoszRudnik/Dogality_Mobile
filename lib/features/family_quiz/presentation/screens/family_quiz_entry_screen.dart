@@ -40,70 +40,78 @@ class _EntryBody extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final user = FirebaseAuth.instance.currentUser;
 
-    return SingleChildScrollView(
+    return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const SizedBox(height: 16),
-          const Icon(
-            Icons.people_rounded,
-            size: 72,
-            color: AppColors.primary,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            'Find Your Family\nSoulMutt',
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              height: 1.2,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Everyone answers the quiz on their own device.\nWe find the breed that fits your whole family.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: isDark ? Colors.grey[400] : Colors.grey[600],
-            ),
-            textAlign: TextAlign.center,
+          Column(
+            children: [
+              const SizedBox(height: 16),
+              const Icon(
+                Icons.people_rounded,
+                size: 72,
+                color: AppColors.primary,
+              ),
+              const SizedBox(height: 24),
+              Text(
+                'Find Your Family\nSoulMutt',
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  height: 1.2,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Everyone answers the quiz on their own device.\nWe find the breed that fits your whole family.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: isDark ? Colors.grey[400] : Colors.grey[600],
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
           if (user != null) ...[
-            const SizedBox(height: 24),
             _ActiveSessionsSection(userId: user.uid),
           ],
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: () => _showCreateDialog(context),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FilledButton(
+                onPressed: () => _showCreateDialog(context),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  'Create Session',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
               ),
-            ),
-            child: const Text(
-              'Create Session',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            onPressed: () => _showJoinDialog(context),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.primary,
-              side: const BorderSide(color: AppColors.primary),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => _showJoinDialog(context),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  side: const BorderSide(color: AppColors.primary),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  'Join with Code',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
               ),
-            ),
-            child: const Text(
-              'Join with Code',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
+              const SizedBox(height: 16),
+            ],
           ),
-          const SizedBox(height: 32),
         ],
       ),
     );
@@ -394,10 +402,13 @@ class _ActiveSessionCard extends StatelessWidget {
             width: double.infinity,
             child: FilledButton(
               onPressed: () async {
-                await cubit.joinWithCode(
-                  sessionCode: session.code,
-                  deviceId: _deviceId(),
-                  displayName: '',
+                final user = FirebaseAuth.instance.currentUser;
+                final deviceId = user?.uid;
+                if (deviceId == null || deviceId.isEmpty) return;
+
+                await cubit.resumeSession(
+                  sessionId: session.sessionId,
+                  deviceId: deviceId,
                 );
               },
               style: FilledButton.styleFrom(
