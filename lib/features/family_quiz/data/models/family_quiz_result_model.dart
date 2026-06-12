@@ -13,8 +13,8 @@ class FamilyQuizResultModel extends FamilyQuizResult {
 
   factory FamilyQuizResultModel.fromMap(Map<String, dynamic> map) {
     return FamilyQuizResultModel(
-      sessionId: map['session_id'] as String? ?? '',
-      participantCount: (map['participant_count'] as num?)?.toInt() ?? 0,
+      sessionId: map['sessionId'] as String? ?? map['session_id'] as String? ?? '',
+      participantCount: (map['participantCount'] as num?)?.toInt() ?? (map['participant_count'] as num?)?.toInt() ?? 0,
       matches: (map['matches'] as List<dynamic>? ?? const [])
           .map(
             (item) => FamilyQuizBreedMatchModel.fromMap(
@@ -29,14 +29,18 @@ class FamilyQuizResultModel extends FamilyQuizResult {
             ),
           )
           .toList(),
-      generatedAt: DateTime.tryParse(map['generated_at'] as String? ?? '') ?? DateTime.now(),
+      generatedAt:
+          DateTime.tryParse(
+            map['generatedAt'] as String? ?? map['generated_at'] as String? ?? '',
+          ) ??
+          DateTime.now(),
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
-      'session_id': sessionId,
-      'participant_count': participantCount,
+      'sessionId': sessionId,
+      'participantCount': participantCount,
       'matches': matches
           .map(
             (match) => FamilyQuizBreedMatchModel(
@@ -59,7 +63,7 @@ class FamilyQuizResultModel extends FamilyQuizResult {
             ).toMap(),
           )
           .toList(),
-      'generated_at': generatedAt.toIso8601String(),
+      'generatedAt': generatedAt.toIso8601String(),
     };
   }
 }

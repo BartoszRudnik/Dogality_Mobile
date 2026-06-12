@@ -27,12 +27,18 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
     return FamilyQuizSessionModel(
       id: doc.id,
       code: data['code'] as String? ?? '',
-      hostDeviceId: data['host_device_id'] as String? ?? '',
+      hostDeviceId:
+          data['hostDeviceId'] as String? ??
+          data['host_device_id'] as String? ??
+          data['hostParticipantId'] as String? ??
+          '',
       status: _statusFromString(data['status'] as String?),
-      questionSetVersion: data['question_set_version'] as String? ?? 'v1',
+      questionSetVersion: data['questionSetVersion'] as String? ?? data['question_set_version'] as String? ?? 'v1',
       participants: participants,
-      createdAt: (data['created_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
-      expiresAt: (data['expires_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      createdAt:
+          (data['createdAt'] as Timestamp?)?.toDate() ?? (data['created_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      expiresAt:
+          (data['expiresAt'] as Timestamp?)?.toDate() ?? (data['expires_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
       result: resultMap == null
           ? null
           : FamilyQuizResultModel.fromMap(
@@ -44,11 +50,11 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
   Map<String, dynamic> toFirestore() {
     return {
       'code': code,
-      'host_device_id': hostDeviceId,
+      'hostDeviceId': hostDeviceId,
       'status': _statusToString(status),
-      'question_set_version': questionSetVersion,
-      'created_at': Timestamp.fromDate(createdAt),
-      'expires_at': Timestamp.fromDate(expiresAt),
+      'questionSetVersion': questionSetVersion,
+      'createdAt': Timestamp.fromDate(createdAt),
+      'expiresAt': Timestamp.fromDate(expiresAt),
       'result': result == null
           ? null
           : FamilyQuizResultModel(
@@ -63,6 +69,9 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
 
   static FamilyQuizSessionStatus _statusFromString(String? value) {
     switch (value) {
+      case 'lobby':
+      case 'waiting':
+        return FamilyQuizSessionStatus.waiting;
       case 'in_progress':
         return FamilyQuizSessionStatus.inProgress;
       case 'analyzing':
@@ -71,7 +80,6 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
         return FamilyQuizSessionStatus.completed;
       case 'expired':
         return FamilyQuizSessionStatus.expired;
-      case 'waiting':
       default:
         return FamilyQuizSessionStatus.waiting;
     }
