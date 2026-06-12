@@ -1,5 +1,6 @@
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
 
 abstract class FamilyQuizRepository {
   Future<FamilyQuizSession> createSession({
@@ -17,6 +18,10 @@ abstract class FamilyQuizRepository {
   Stream<FamilyQuizSession> watchSession({
     required String sessionId,
     required String deviceId,
+  });
+
+  Stream<List<FamilyQuizSessionLookup>> watchActiveSessions({
+    required String userId,
   });
 
   Future<void> submitAnswers({

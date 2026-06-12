@@ -1,3 +1,7 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/watch_active_family_quiz_sessions.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -34,8 +38,9 @@ class _EntryBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final user = FirebaseAuth.instance.currentUser;
 
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,7 +68,11 @@ class _EntryBody extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          const Spacer(),
+          if (user != null) ...[
+            const SizedBox(height: 24),
+            _ActiveSessionsSection(userId: user.uid),
+          ],
+          const SizedBox(height: 24),
           FilledButton(
             onPressed: () => _showCreateDialog(context),
             style: FilledButton.styleFrom(
@@ -170,8 +179,8 @@ class _EntryBody extends StatelessWidget {
   }
 
   Future<void> _showJoinDialog(BuildContext context) async {
-    final nameController = TextEditingController();
     final codeController = TextEditingController();
+    final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
 
     await showModalBottomSheet<void>(
@@ -199,44 +208,45 @@ class _EntryBody extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Enter your name and session code.',
+              'Enter the session code and your name to join.',
               style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
                 color: Colors.grey[600],
               ),
             ),
             const SizedBox(height: 20),
             TextField(
-              controller: nameController,
-              textCapitalization: TextCapitalization.words,
+              controller: codeController,
+              textCapitalization: TextCapitalization.characters,
+              maxLength: 8,
               decoration: const InputDecoration(
-                labelText: 'Your name',
-                hintText: 'e.g. Tom',
+                labelText: 'Session code',
+                hintText: 'e.g. AB12CD',
+                counterText: '',
               ),
             ),
             const SizedBox(height: 12),
             TextField(
-              controller: codeController,
-              autofocus: true,
-              textCapitalization: TextCapitalization.characters,
+              controller: nameController,
+              textCapitalization: TextCapitalization.words,
               decoration: const InputDecoration(
-                labelText: 'Session code',
-                hintText: 'e.g. WOLF47',
+                labelText: 'Your name',
+                hintText: 'e.g. Chris',
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             FilledButton(
               onPressed: () async {
-                final displayName = nameController.text.trim();
-                final sessionCode = codeController.text.trim();
+                final code = codeController.text.trim();
+                final name = nameController.text.trim();
 
-                if (displayName.isEmpty || sessionCode.isEmpty) return;
+                if (code.isEmpty || name.isEmpty) return;
 
                 Navigator.of(sheetContext).pop();
 
                 await cubit.joinWithCode(
-                  sessionCode: sessionCode,
+                  sessionCode: code,
                   deviceId: _deviceId(),
-                  displayName: displayName,
+                  displayName: name,
                 );
               },
               style: FilledButton.styleFrom(
@@ -250,9 +260,205 @@ class _EntryBody extends StatelessWidget {
       ),
     );
   }
+}
 
-  String _deviceId() {
-    final user = FirebaseAuth.instance.currentUser;
-    return user?.uid ?? 'guest-device';
+String _deviceId() {
+  final user = FirebaseAuth.instance.currentUser;
+  return user?.uid ?? 'guest-device';
+}
+
+class _ActiveSessionsSection extends StatelessWidget {
+  const _ActiveSessionsSection({
+    required this.userId,
+  });
+
+  final String userId;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return StreamBuilder<List<FamilyQuizSessionLookup>>(
+      stream: sl<WatchActiveFamilyQuizSessions>().call(userId: userId),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final sessions = snapshot.data ?? const <FamilyQuizSessionLookup>[];
+        if (sessions.isEmpty) {
+          return Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E1E1E) : Colors.grey.shade50,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isDark ? Colors.white12 : Colors.black12,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Your active sessions',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Your active family sessions will appear here once you create or join one while signed in.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: isDark ? Colors.grey[400] : Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Your active sessions',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ...sessions.map((session) => _ActiveSessionCard(session: session)),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ActiveSessionCard extends StatelessWidget {
+  const _ActiveSessionCard({
+    required this.session,
+  });
+
+  final FamilyQuizSessionLookup session;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final cubit = context.read<FamilyQuizSessionCubit>();
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? Colors.white12 : Colors.black12,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Code ${session.code}',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              _StatusChip(status: session.status),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${session.participantCount} participant${session.participantCount == 1 ? '' : 's'} • ${session.role}',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: isDark ? Colors.grey[400] : Colors.grey[600],
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Expires ${_formatDateTime(session.expiresAt)}',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: isDark ? Colors.grey[500] : Colors.grey[700],
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: () async {
+                await cubit.joinWithCode(
+                  sessionCode: session.code,
+                  deviceId: _deviceId(),
+                  displayName: '',
+                );
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+              child: const Text('Resume session'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _formatDateTime(DateTime value) {
+    final date = value.toLocal();
+    final hour = date.hour.toString().padLeft(2, '0');
+    final minute = date.minute.toString().padLeft(2, '0');
+    return '${date.day}.${date.month}.${date.year} $hour:$minute';
+  }
+}
+
+class _StatusChip extends StatelessWidget {
+  const _StatusChip({
+    required this.status,
+  });
+
+  final FamilyQuizSessionStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = switch (status) {
+      FamilyQuizSessionStatus.waiting => Colors.orange,
+      FamilyQuizSessionStatus.inProgress => AppColors.primary,
+      FamilyQuizSessionStatus.analyzing => Colors.purple,
+      FamilyQuizSessionStatus.completed => Colors.green,
+      FamilyQuizSessionStatus.expired => Colors.red,
+    };
+
+    final label = switch (status) {
+      FamilyQuizSessionStatus.waiting => 'Lobby',
+      FamilyQuizSessionStatus.inProgress => 'In progress',
+      FamilyQuizSessionStatus.analyzing => 'Analyzing',
+      FamilyQuizSessionStatus.completed => 'Completed',
+      FamilyQuizSessionStatus.expired => 'Expired',
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
+      ),
+    );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:dogality/features/family_quiz/data/datasources/family_quiz_datasource.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
 import 'package:dogality/features/family_quiz/domain/repositories/family_quiz_repository.dart';
 
 class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
@@ -44,6 +45,13 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
     return _remoteDataSource.watchSession(
       sessionId: sessionId,
     );
+  }
+
+  @override
+  Stream<List<FamilyQuizSessionLookup>> watchActiveSessions({
+    required String userId,
+  }) {
+    return _remoteDataSource.watchActiveSessions(userId: userId);
   }
 
   @override
