@@ -3,6 +3,7 @@ import * as admin from "firebase-admin";
 import * as logger from "firebase-functions/logger";
 import { defineSecret } from "firebase-functions/params";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
+import { onSchedule } from "firebase-functions/v2/scheduler";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import breedsData from "./data/breeds_data.json";
 
@@ -1875,9 +1876,80 @@ export const joinFamilyQuizSession = onCall(
   }
 );
 
+export const expireFamilyQuizSessions = onSchedule(
+  { schedule: "every 30 minutes", timeoutSeconds: 540, memory: "256MiB" },
+  async () => {
+    const now = admin.firestore.Timestamp.now();
 
+    const expiredSnap = await db
+      .collection("family_quiz_sessions")
+      .where("status", "in", ["lobby", "in_progress"])
+      .where("expiresAt", "<", now)
+      .limit(200)
+      .get();
 
+    if (expiredSnap.empty) {
+      logger.info("expireFamilyQuizSessions: nothing to expire");
+      return;
+    }
 
+    logger.info(`expireFamilyQuizSessions: expiring ${expiredSnap.size} sessions`);
 
+    const BATCH_SIZE = 400;
+    let batch = db.batch();
+    let opCount = 0;
 
+    const flushBatch = async () => {
+      if (opCount > 0) {
+        await batch.commit();
+        batch = db.batch();
+        opCount = 0;
+      }
+    };
 
+    for (const sessionDoc of expiredSnap.docs) {
+      const sessionId = sessionDoc.id;
+      const data = sessionDoc.data() as FamilyQuizSessionDoc;
+
+      batch.update(sessionDoc.ref, {
+        status: "expired",
+        updatedAt: now,
+      });
+      opCount++;
+
+      if (opCount >= BATCH_SIZE) await flushBatch();
+
+      const participants: FamilyQuizParticipant[] = Array.isArray(data.participants)
+        ? data.participants
+        : [];
+
+      const uidsToSync = participants
+        .map((p) => p.deviceId)
+        .filter((id) => id && id.length > 0);
+
+      for (const uid of uidsToSync) {
+        const lookupRef = db
+          .collection("users")
+          .doc(uid)
+          .collection("familyQuizSessions")
+          .doc(sessionId);
+
+        batch.set(
+          lookupRef,
+          {
+            status: "expired",
+            updatedAt: now,
+          },
+          { merge: true }
+        );
+        opCount++;
+
+        if (opCount >= BATCH_SIZE) await flushBatch();
+      }
+    }
+
+    await flushBatch();
+
+    logger.info(`expireFamilyQuizSessions: done — ${expiredSnap.size} sessions expired`);
+  }
+);
