@@ -99,4 +99,11 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
       sessionId: sessionId,
     );
   }
+
+  @override
+  Stream<List<FamilyQuizSessionLookup>> watchPastSessions({
+    required String userId,
+  }) {
+    return _remoteDataSource.watchPastSessions(userId: userId);
+  }
 }

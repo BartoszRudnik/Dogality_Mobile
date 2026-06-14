@@ -28,6 +28,10 @@ abstract class FamilyQuizRemoteDataSource {
     required String userId,
   });
 
+  Stream<List<FamilyQuizSessionLookupModel>> watchPastSessions({
+    required String userId,
+  });
+
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
@@ -118,6 +122,22 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
         .doc(userId)
         .collection('familyQuizSessions')
         .where('status', whereIn: const ['lobby', 'in_progress', 'analyzing'])
+        .orderBy('updatedAt', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs.map(FamilyQuizSessionLookupModel.fromFirestore).toList(growable: false),
+        );
+  }
+
+  @override
+  Stream<List<FamilyQuizSessionLookupModel>> watchPastSessions({
+    required String userId,
+  }) {
+    return _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('familyQuizSessions')
+        .where('status', isEqualTo: 'completed')
         .orderBy('updatedAt', descending: true)
         .snapshots()
         .map(

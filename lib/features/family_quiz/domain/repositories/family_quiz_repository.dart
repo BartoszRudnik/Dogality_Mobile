@@ -24,6 +24,10 @@ abstract class FamilyQuizRepository {
     required String userId,
   });
 
+  Stream<List<FamilyQuizSessionLookup>> watchPastSessions({
+    required String userId,
+  });
+
   Future<void> submitAnswers({
     required String sessionId,
     required String participantId,
