@@ -35,6 +35,12 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
         }
 
         final isAnalyzing = state is FamilyQuizSessionAnalyzing;
+        final completedCount = state is FamilyQuizSessionWaitingForOthers
+            ? state.completedCount
+            : session.participants.where((participant) => participant.completedAt != null).length;
+        final remainingCount = (session.participants.length - completedCount).clamp(0, session.participants.length);
+        final expiryMessage = _buildExpiryMessage(session.expiresAt);
+        final isExpiringSoon = _isExpiringSoon(session.expiresAt);
 
         return Scaffold(
           appBar: AppBar(
@@ -84,14 +90,45 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
-                  if (!isAnalyzing)
-                    Text(
-                      '${state is FamilyQuizSessionWaitingForOthers ? state.completedCount : 0} of ${session.participants.length} completed',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey[500],
-                      ),
-                      textAlign: TextAlign.center,
+                  Text(
+                    isAnalyzing
+                        ? 'Everyone is done. We are combining your answers into one family result now.'
+                        : '$completedCount of ${session.participants.length} people finished · $remainingCount left',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey[500],
                     ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.18),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 18,
+                          color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            expiryMessage,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 32),
                   Text(
                     'Participants',
@@ -122,4 +159,24 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
       },
     );
   }
+}
+
+bool _isExpiringSoon(DateTime expiresAt) {
+  return expiresAt.difference(DateTime.now()).inMinutes <= 60;
+}
+
+String _buildExpiryMessage(DateTime expiresAt) {
+  final remaining = expiresAt.difference(DateTime.now());
+  if (remaining.inMinutes <= 0) {
+    return 'Session is about to expire.';
+  }
+
+  final hours = remaining.inHours;
+  final minutes = remaining.inMinutes.remainder(60);
+
+  if (hours > 0) {
+    return 'Session expires in ${hours}h ${minutes}m';
+  }
+
+  return 'Session expires in ${remaining.inMinutes} min';
 }
