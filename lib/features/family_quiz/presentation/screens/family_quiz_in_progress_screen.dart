@@ -20,82 +20,117 @@ class FamilyQuizInProgressScreen extends HookWidget {
       builder: (context, state) {
         if (state is! FamilyQuizSessionInProgress) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
           );
         }
 
-        return Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            title: const Text('Family Quiz'),
-          ),
-          body: SafeArea(
-            child: Column(
-              children: [
-                QuizHeader(
-                  progress: (state.currentQuestionIndex + 1) / state.totalQuestions,
-                  currentIndex: state.currentQuestionIndex,
-                  quizQuestionsLength: state.totalQuestions,
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) async {
+            if (didPop || !context.mounted) return;
+
+            final shouldLeave = await showDialog<bool>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                title: const Text('Leave quiz?'),
+                content: const Text(
+                  'Your Family Quiz is still in progress. You can come back later with Resume session, but your current screen will close now.',
                 ),
-                Expanded(
-                  child: CardSwiper(
-                    isDisabled: true,
-                    controller: swiperController,
-                    cardsCount: quizQuestions.length,
-                    padding: const EdgeInsets.all(8),
-                    cardBuilder: (context, index, _, _) {
-                      final question = quizQuestions[index];
-
-                      return QuestionCard(
-                        title: question['title'] as String,
-                        type: question['type'] as String,
-                        options:
-                            List<Map<String, dynamic>>.from(
-                              question['options'] as List<dynamic>,
-                            ).map((option) {
-                              return QuizOption(
-                                label: option['label'] as String,
-                                value: option['value'] as Object,
-                                icon: option['icon'] as IconData?,
-                              );
-                            }).toList(),
-                        onAnswerSelected: (value) async {
-                          final familyQuizCubit = context.read<FamilyQuizSessionCubit>();
-
-                          await HapticFeedback.lightImpact();
-
-                          await familyQuizCubit.answerQuestion(
-                            questionId: question['id'] as String,
-                            answer: value,
-                          );
-
-                          if (context.mounted) {
-                            swiperController.swipe(
-                              CardSwiperDirection.right,
-                            );
-                          }
-                        },
-                      );
-                    },
-                    isLoop: false,
-                    allowedSwipeDirection: const AllowedSwipeDirection.only(right: true),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(false),
+                    child: const Text('Stay'),
                   ),
-                ),
-                if (state.currentQuestionIndex > 0)
-                  TextButton.icon(
-                    onPressed: () {
-                      swiperController.undo();
-                      context.read<FamilyQuizSessionCubit>().goBack();
-                    },
-                    icon: const Icon(Icons.undo_rounded, size: 18),
-                    label: const Text('Previous Question'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primary,
+                  FilledButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(true),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                    ),
+                    child: const Text('Leave'),
+                  ),
+                ],
+              ),
+            );
+
+            if (shouldLeave == true && context.mounted) {
+              Navigator.of(context).pop();
+            }
+          },
+          child: Scaffold(
+            appBar: AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              title: const Text('Family Quiz'),
+            ),
+            body: SafeArea(
+              child: Column(
+                children: [
+                  QuizHeader(
+                    progress: (state.currentQuestionIndex + 1) / state.totalQuestions,
+                    currentIndex: state.currentQuestionIndex,
+                    quizQuestionsLength: state.totalQuestions,
+                  ),
+                  Expanded(
+                    child: CardSwiper(
+                      isDisabled: true,
+                      controller: swiperController,
+                      cardsCount: quizQuestions.length,
+                      padding: const EdgeInsets.all(8),
+                      cardBuilder: (context, index, _, _) {
+                        final question = quizQuestions[index];
+
+                        return QuestionCard(
+                          title: question['title'] as String,
+                          type: question['type'] as String,
+                          options:
+                              List<Map<String, dynamic>>.from(
+                                question['options'] as List<dynamic>,
+                              ).map((option) {
+                                return QuizOption(
+                                  label: option['label'] as String,
+                                  value: option['value'] as Object,
+                                  icon: option['icon'] as IconData?,
+                                );
+                              }).toList(),
+                          onAnswerSelected: (value) async {
+                            final familyQuizCubit = context.read<FamilyQuizSessionCubit>();
+
+                            await HapticFeedback.lightImpact();
+
+                            await familyQuizCubit.answerQuestion(
+                              questionId: question['id'] as String,
+                              answer: value,
+                            );
+
+                            if (context.mounted) {
+                              swiperController.swipe(
+                                CardSwiperDirection.right,
+                              );
+                            }
+                          },
+                        );
+                      },
+                      isLoop: false,
+                      allowedSwipeDirection: const AllowedSwipeDirection.only(right: true),
                     ),
                   ),
-                const SizedBox(height: 8),
-              ],
+                  if (state.currentQuestionIndex > 0)
+                    TextButton.icon(
+                      onPressed: () {
+                        swiperController.undo();
+                        context.read<FamilyQuizSessionCubit>().goBack();
+                      },
+                      icon: const Icon(Icons.undo_rounded, size: 18),
+                      label: const Text('Previous Question'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                ],
+              ),
             ),
           ),
         );
