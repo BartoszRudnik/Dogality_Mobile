@@ -20,6 +20,8 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
 
         final session = state.session;
         final isHost = state.role == FamilyQuizSessionRole.host;
+        final expiryMessage = _buildExpiryMessage(session.expiresAt);
+        final isExpiringSoon = _isExpiringSoon(session.expiresAt);
 
         return Scaffold(
           appBar: AppBar(
@@ -36,6 +38,36 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                 children: [
                   const SizedBox(height: 16),
                   _SessionCodeCard(code: session.code),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.18),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 18,
+                          color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            expiryMessage,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 28),
                   Text(
                     'Participants (${session.participants.length})',
@@ -80,7 +112,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Others can join using the code above and start on their own devices.',
+                      'Others can join using the code above and start on their own devices before the session expires.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Colors.grey[500],
                       ),
@@ -106,7 +138,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Your answers stay separate. We combine everyone’s preferences into one family result.',
+                      'Your answers stay separate. We combine everyone’s preferences into one family result before the session expires.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Colors.grey[500],
                       ),
@@ -122,6 +154,26 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
       },
     );
   }
+}
+
+bool _isExpiringSoon(DateTime expiresAt) {
+  return expiresAt.difference(DateTime.now()).inMinutes <= 60;
+}
+
+String _buildExpiryMessage(DateTime expiresAt) {
+  final remaining = expiresAt.difference(DateTime.now());
+  if (remaining.inMinutes <= 0) {
+    return 'Session is about to expire.';
+  }
+
+  final hours = remaining.inHours;
+  final minutes = remaining.inMinutes.remainder(60);
+
+  if (hours > 0) {
+    return 'Session expires in ${hours}h ${minutes}m';
+  }
+
+  return 'Session expires in ${remaining.inMinutes} min';
 }
 
 class _SessionCodeCard extends StatelessWidget {
