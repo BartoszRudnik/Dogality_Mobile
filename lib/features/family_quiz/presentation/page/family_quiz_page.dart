@@ -49,11 +49,7 @@ class FamilyQuizPage extends StatelessWidget {
           FamilyQuizSessionWaitingForOthers() => const FamilyQuizWaitingScreen(),
           FamilyQuizSessionAnalyzing() => const FamilyQuizWaitingScreen(),
           FamilyQuizSessionCompleted() => const FamilyQuizResultsScreen(),
-          FamilyQuizSessionExpired() => const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
-          ),
+          FamilyQuizSessionExpired() => const FamilyQuizEntryScreen(),
           FamilyQuizSessionError() => const FamilyQuizEntryScreen(),
         },
       ),

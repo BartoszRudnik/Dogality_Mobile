@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/watch_active_family_quiz_sessions.dart';
@@ -80,7 +81,14 @@ class _EntryBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               FilledButton(
-                onPressed: () => _showCreateDialog(context),
+                onPressed: () async {
+                  if (FirebaseAuth.instance.currentUser == null) {
+                    await _showLoginGate(context);
+                    return;
+                  }
+
+                  await _showCreateDialog(context);
+                },
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -95,7 +103,14 @@ class _EntryBody extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               OutlinedButton(
-                onPressed: () => _showJoinDialog(context),
+                onPressed: () async {
+                  if (FirebaseAuth.instance.currentUser == null) {
+                    await _showLoginGate(context);
+                    return;
+                  }
+
+                  await _showJoinDialog(context);
+                },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primary,
                   side: const BorderSide(color: AppColors.primary),
@@ -113,6 +128,59 @@ class _EntryBody extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _showLoginGate(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) => Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Icon(Icons.lock_outline_rounded, size: 40, color: AppColors.primary),
+            const SizedBox(height: 16),
+            Text(
+              'Sign in required',
+              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Family Quiz requires an account so your session is saved and you can resume it later.',
+              style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
+                color: Colors.grey[600],
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: () async {
+                Navigator.of(sheetContext).pop();
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LoginPage(),
+                    settings: const RouteSettings(name: 'LoginPage'),
+                  ),
+                );
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: const Text('Sign in / Create account'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -272,7 +340,7 @@ class _EntryBody extends StatelessWidget {
 
 String _deviceId() {
   final user = FirebaseAuth.instance.currentUser;
-  return user?.uid ?? 'guest-device';
+  return user!.uid;
 }
 
 class _ActiveSessionsSection extends StatelessWidget {
@@ -292,6 +360,33 @@ class _ActiveSessionsSection extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
+        }
+
+        if (snapshot.hasError) {
+          return Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E1E1E) : Colors.grey.shade50,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isDark ? Colors.white12 : Colors.black12,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.error_outline_rounded, color: Colors.red[400], size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Could not load active sessions.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: isDark ? Colors.grey[400] : Colors.grey[600],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
         }
 
         final sessions = snapshot.data ?? const <FamilyQuizSessionLookup>[];
