@@ -12,7 +12,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class FamilyQuizPage extends StatelessWidget {
   const FamilyQuizPage({
     super.key,
+    this.prefilledSessionCode,
+    this.autoOpenJoinDialog = false,
   });
+
+  final String? prefilledSessionCode;
+  final bool autoOpenJoinDialog;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +43,10 @@ class FamilyQuizPage extends StatelessWidget {
           }
         },
         builder: (context, state) => switch (state) {
-          FamilyQuizSessionIdle() => const FamilyQuizEntryScreen(),
+          FamilyQuizSessionIdle() => FamilyQuizEntryScreen(
+            prefilledSessionCode: prefilledSessionCode,
+            autoOpenJoinDialog: autoOpenJoinDialog,
+          ),
           FamilyQuizSessionLoading() => const Scaffold(
             body: Center(
               child: CircularProgressIndicator(),
