@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -92,6 +94,30 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   if (isHost) ...[
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        await sl<ShareService>().shareFamilyQuizInvite(
+                          sessionCode: session.code,
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      icon: const Icon(Icons.share_rounded),
+                      label: const Text(
+                        'Invite family',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     FilledButton(
                       onPressed: state.canStartQuiz ? () => context.read<FamilyQuizSessionCubit>().startMyQuiz() : null,
                       style: FilledButton.styleFrom(
