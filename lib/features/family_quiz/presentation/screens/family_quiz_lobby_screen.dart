@@ -1,6 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
+import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_lobby_footer.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_session_code_card.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_solo_host_warning_banner.dart';
@@ -34,11 +35,10 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
             title: const Text('Waiting Room'),
             centerTitle: true,
           ),
-          bottomNavigationBar: _FamilyQuizLobbyFooter(
+          bottomNavigationBar: FamilyQuizLobbyFooter(
             isHost: isHost,
             isSoloHost: isSoloHost,
             canStartQuiz: state.canStartQuiz,
-            sessionCode: session.code,
           ),
           body: SafeArea(
             child: LayoutBuilder(
@@ -52,11 +52,40 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                       children: [
                         const SizedBox(height: 16),
                         FamilyQuizSessionCodeCard(code: session.code),
+                        if (isHost) ...[
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: () async {
+                              await sl<ShareService>().shareFamilyQuizInvite(
+                                sessionCode: session.code,
+                              );
+                            },
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                              side: const BorderSide(color: AppColors.primary),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            icon: const Icon(Icons.share_rounded),
+                            label: const Text(
+                              'Invite family',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 12),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
                           decoration: BoxDecoration(
-                            color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.08),
+                            color: isExpiringSoon ? const Color(0xFFFFE0B2) : AppColors.primary.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: isExpiringSoon
@@ -69,7 +98,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                               Icon(
                                 Icons.schedule_rounded,
                                 size: 18,
-                                color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                                color: isExpiringSoon ? const Color(0xFF8A5A00) : AppColors.primary,
                               ),
                               const SizedBox(width: 10),
                               Expanded(
@@ -77,18 +106,18 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                                   expiryMessage,
                                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                                    color: isExpiringSoon ? const Color(0xFF8A5A00) : AppColors.primary,
                                   ),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 16),
                         if (isSoloHost) ...[
+                          const SizedBox(height: 12),
                           FamilyQuizSoloHostWarningBanner(sessionCode: session.code),
-                          const SizedBox(height: 16),
                         ],
+                        const SizedBox(height: 24),
                         Text(
                           'Participants (${session.participants.length})',
                           style: Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -123,138 +152,15 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
   }
 }
 
-class _FamilyQuizLobbyFooter extends StatelessWidget {
-  const _FamilyQuizLobbyFooter({
-    required this.isHost,
-    required this.isSoloHost,
-    required this.canStartQuiz,
-    required this.sessionCode,
-  });
-
-  final bool isHost;
-  final bool isSoloHost;
-  final bool canStartQuiz;
-  final String sessionCode;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 16,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (isHost) ...[
-              OutlinedButton.icon(
-                onPressed: () async {
-                  await sl<ShareService>().shareFamilyQuizInvite(
-                    sessionCode: sessionCode,
-                  );
-                },
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                icon: const Icon(Icons.share_rounded),
-                label: const Text(
-                  'Invite family',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-            ],
-            FilledButton(
-              onPressed: canStartQuiz
-                  ? () async {
-                      if (isHost && isSoloHost) {
-                        final shouldStart = await showDialog<bool>(
-                          context: context,
-                          builder: (dialogContext) => AlertDialog(
-                            title: const Text('Start alone?'),
-                            content: const Text(
-                              'You are the only participant in this session right now. If you start now, nobody else will be able to join this session later.',
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.of(dialogContext).pop(false),
-                                child: const Text('Invite family first'),
-                              ),
-                              FilledButton(
-                                onPressed: () => Navigator.of(dialogContext).pop(true),
-                                child: const Text('Start anyway'),
-                              ),
-                            ],
-                          ),
-                        );
-
-                        if (shouldStart != true || !context.mounted) {
-                          return;
-                        }
-                      }
-
-                      await context.read<FamilyQuizSessionCubit>().startMyQuiz();
-                    }
-                  : null,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: const Text(
-                "I'm ready - start quiz",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              isHost
-                  ? 'Others can join using the code above and start on their own devices before the session expires.'
-                  : 'Your answers stay separate. We combine everyone’s preferences into one family result before the session expires.',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey[500],
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 bool _isExpiringSoon(DateTime expiresAt) {
-  return expiresAt.difference(DateTime.now()).inMinutes <= 60;
+  return expiresAt.difference(DateTime.now()).inHours < 2;
 }
 
 String _buildExpiryMessage(DateTime expiresAt) {
   final remaining = expiresAt.difference(DateTime.now());
-  if (remaining.inMinutes <= 0) {
-    return 'Session is about to expire.';
+
+  if (remaining.isNegative) {
+    return 'Session expired';
   }
 
   final hours = remaining.inHours;
