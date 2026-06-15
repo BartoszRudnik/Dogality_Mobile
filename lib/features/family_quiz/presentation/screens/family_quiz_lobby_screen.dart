@@ -2,6 +2,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
+import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_solo_host_warning_banner.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,6 +23,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
 
         final session = state.session;
         final isHost = state.role == FamilyQuizSessionRole.host;
+        final isSoloHost = isHost && session.participants.length == 1;
         final expiryMessage = _buildExpiryMessage(session.expiresAt);
         final isExpiringSoon = _isExpiringSoon(session.expiresAt);
 
@@ -71,6 +73,10 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 28),
+                  if (isSoloHost) ...[
+                    FamilyQuizSoloHostWarningBanner(sessionCode: session.code),
+                    const SizedBox(height: 16),
+                  ],
                   Text(
                     'Participants (${session.participants.length})',
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -119,7 +125,37 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     FilledButton(
-                      onPressed: state.canStartQuiz ? () => context.read<FamilyQuizSessionCubit>().startMyQuiz() : null,
+                      onPressed: state.canStartQuiz
+                          ? () async {
+                              if (isSoloHost) {
+                                final shouldStart = await showDialog<bool>(
+                                  context: context,
+                                  builder: (dialogContext) => AlertDialog(
+                                    title: const Text('Start alone?'),
+                                    content: const Text(
+                                      'You are the only participant in this session right now. If you start now, nobody else will be able to join this session later.',
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () => Navigator.of(dialogContext).pop(false),
+                                        child: const Text('Invite family first'),
+                                      ),
+                                      FilledButton(
+                                        onPressed: () => Navigator.of(dialogContext).pop(true),
+                                        child: const Text('Start anyway'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+
+                                if (shouldStart != true || !context.mounted) {
+                                  return;
+                                }
+                              }
+
+                              await context.read<FamilyQuizSessionCubit>().startMyQuiz();
+                            }
+                          : null,
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
