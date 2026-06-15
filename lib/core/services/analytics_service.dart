@@ -300,4 +300,83 @@ class AnalyticsService {
       },
     );
   }
+
+  Future<void> logFamilyQuizSessionCreated() async {
+    await _analytics.logEvent(name: 'family_quiz_session_created');
+  }
+
+  Future<void> logFamilyQuizInviteShared({
+    required String sessionCode,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_invite_shared',
+      parameters: {'session_code': sessionCode},
+    );
+  }
+
+  Future<void> logFamilyQuizInviteOpened({
+    required String sessionCode,
+    required bool isAuthenticated,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_invite_opened',
+      parameters: {
+        'session_code': sessionCode,
+        'is_authenticated': isAuthenticated.toString(),
+      },
+    );
+  }
+
+  Future<void> logFamilyQuizJoinStarted({
+    required String sessionCode,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_join_started',
+      parameters: {'session_code': sessionCode},
+    );
+  }
+
+  Future<void> logFamilyQuizJoinSucceeded({
+    required String sessionCode,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_join_succeeded',
+      parameters: {'session_code': sessionCode},
+    );
+  }
+
+  Future<void> logFamilyQuizJoinFailed({
+    required String sessionCode,
+    required String errorType,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_join_failed',
+      parameters: {
+        'session_code': sessionCode,
+        'error_type': errorType,
+      },
+    );
+  }
+
+  Future<void> logFamilyQuizStarted({
+    required String role,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_started',
+      parameters: {'role': role},
+    );
+  }
+
+  Future<void> logFamilyQuizCompleted({
+    required String role,
+    required int participantCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_completed',
+      parameters: {
+        'role': role,
+        'participant_count': participantCount,
+      },
+    );
+  }
 }
