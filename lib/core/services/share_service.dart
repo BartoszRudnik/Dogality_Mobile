@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/sharing/presentation/widgets/social_share_card.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,9 @@ import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ShareService {
+  ShareService({required AnalyticsService analyticsService}) : _analyticsService = analyticsService;
+
+  final AnalyticsService _analyticsService;
   final ScreenshotController _screenshotController = ScreenshotController();
 
   String buildFamilyQuizInviteLink(String sessionCode) {
@@ -31,6 +35,10 @@ class ShareService {
         ShareParams(
           text: buildFamilyQuizInviteMessage(sessionCode),
         ),
+      );
+
+      await _analyticsService.logFamilyQuizInviteShared(
+        sessionCode: sessionCode,
       );
     } on Exception catch (_) {}
   }

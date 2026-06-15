@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
@@ -22,12 +23,14 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     required SubmitFamilyQuizAnswers submitAnswers,
     required MarkFamilyQuizParticipantStarted markStarted,
     required MarkFamilyQuizParticipantCompleted markCompleted,
+    required AnalyticsService analyticsService,
   }) : _createSession = createSession,
        _joinSession = joinSession,
        _watchSession = watchSession,
        _submitAnswers = submitAnswers,
        _markStarted = markStarted,
        _markCompleted = markCompleted,
+       _analyticsService = analyticsService,
        super(const FamilyQuizSessionIdle());
 
   final CreateFamilyQuizSession _createSession;
@@ -36,6 +39,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   final SubmitFamilyQuizAnswers _submitAnswers;
   final MarkFamilyQuizParticipantStarted _markStarted;
   final MarkFamilyQuizParticipantCompleted _markCompleted;
+  final AnalyticsService _analyticsService;
 
   StreamSubscription<FamilyQuizSession>? _sessionSubscription;
 
@@ -77,14 +81,27 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     if (isClosed) return;
     emit(const FamilyQuizSessionLoading());
 
+    final normalizedSessionCode = sessionCode.toUpperCase().trim();
+    unawaited(
+      _analyticsService.logFamilyQuizJoinStarted(
+        sessionCode: normalizedSessionCode,
+      ),
+    );
+
     try {
       final session = await _joinSession(
-        sessionCode: sessionCode.toUpperCase().trim(),
+        sessionCode: normalizedSessionCode,
         deviceId: deviceId,
         displayName: displayName,
       );
 
       if (isClosed) return;
+
+      unawaited(
+        _analyticsService.logFamilyQuizJoinSucceeded(
+          sessionCode: normalizedSessionCode,
+        ),
+      );
 
       final participantId = _findParticipantId(session, deviceId);
 
@@ -96,6 +113,12 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       );
     } on Exception catch (e) {
       if (isClosed) return;
+      unawaited(
+        _analyticsService.logFamilyQuizJoinFailed(
+          sessionCode: normalizedSessionCode,
+          errorType: e.runtimeType.toString(),
+        ),
+      );
       final message = _mapJoinError(e.toString());
       emit(FamilyQuizSessionError(message: message));
     }
@@ -133,6 +156,12 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       );
 
       if (isClosed) return;
+
+      unawaited(
+        _analyticsService.logFamilyQuizStarted(
+          role: current.role.name,
+        ),
+      );
 
       emit(
         FamilyQuizSessionInProgress(
@@ -362,6 +391,15 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       await _markCompleted(
         sessionId: session.id,
         participantId: participantId,
+      );
+
+      if (isClosed) return;
+
+      unawaited(
+        _analyticsService.logFamilyQuizCompleted(
+          role: role.name,
+          participantCount: session.participants.length,
+        ),
       );
     } on Exception catch (e) {
       if (isClosed) return;

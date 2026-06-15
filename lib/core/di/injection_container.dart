@@ -122,7 +122,9 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<PurchaseService>(PurchaseService.new)
     ..registerLazySingleton<StorageService>(StorageService.new)
     ..registerLazySingleton<MailLauncherService>(MailLauncherService.new)
-    ..registerLazySingleton<ShareService>(ShareService.new)
+    ..registerLazySingleton<ShareService>(
+      () => ShareService(analyticsService: sl<AnalyticsService>()),
+    )
     ..registerLazySingleton<UpdateService>(UpdateService.new)
     ..registerLazySingleton<PDFGeneratorService>(PDFGeneratorService.new)
     ..registerLazySingleton<NonceService>(NonceService.new)
@@ -397,6 +399,7 @@ Future<void> initInjectionContainer() async {
         submitAnswers: sl(),
         markStarted: sl(),
         markCompleted: sl(),
+        analyticsService: sl(),
       ),
     );
 }
