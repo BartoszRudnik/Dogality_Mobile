@@ -84,7 +84,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 16),
                         if (isSoloHost) ...[
                           FamilyQuizSoloHostWarningBanner(sessionCode: session.code),
                           const SizedBox(height: 16),
