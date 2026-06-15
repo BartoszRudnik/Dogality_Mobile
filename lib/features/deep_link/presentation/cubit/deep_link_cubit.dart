@@ -56,6 +56,18 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
       } on Exception catch (e) {
         _emitOrPend(DeepLinkError('Error fetching breed: $e'));
       }
+      return;
+    }
+
+    if (uri.pathSegments.isNotEmpty && uri.pathSegments[0] == 'family-quiz') {
+      final code = uri.queryParameters['code']?.trim().toUpperCase() ?? '';
+
+      if (code.isEmpty) {
+        _emitOrPend(DeepLinkError('Invalid family quiz invite link — missing session code.'));
+        return;
+      }
+
+      _emitOrPend(DeepLinkFamilyQuizInviteDetected(code));
     }
   }
 

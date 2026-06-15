@@ -9,12 +9,35 @@ import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class FamilyQuizEntryScreen extends StatelessWidget {
-  const FamilyQuizEntryScreen({super.key});
+class FamilyQuizEntryScreen extends HookWidget {
+  const FamilyQuizEntryScreen({
+    super.key,
+    this.prefilledSessionCode,
+    this.autoOpenJoinDialog = false,
+  });
+
+  final String? prefilledSessionCode;
+  final bool autoOpenJoinDialog;
 
   @override
   Widget build(BuildContext context) {
+    useEffect(
+      () {
+        if (autoOpenJoinDialog && prefilledSessionCode != null && prefilledSessionCode!.isNotEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            if (context.mounted) {
+              await _EntryBody(prefilledSessionCode: prefilledSessionCode).showJoinDialog(context);
+            }
+          });
+        }
+
+        return null;
+      },
+      [autoOpenJoinDialog, prefilledSessionCode],
+    );
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -26,7 +49,7 @@ class FamilyQuizEntryScreen extends StatelessWidget {
           if (state is FamilyQuizSessionLoading) {
             return const Center(child: CircularProgressIndicator());
           }
-          return const _EntryBody();
+          return _EntryBody(prefilledSessionCode: prefilledSessionCode);
         },
       ),
       bottomNavigationBar: const _EntryActionsBar(),
@@ -35,7 +58,9 @@ class FamilyQuizEntryScreen extends StatelessWidget {
 }
 
 class _EntryBody extends StatelessWidget {
-  const _EntryBody();
+  const _EntryBody({this.prefilledSessionCode});
+
+  final String? prefilledSessionCode;
 
   @override
   Widget build(BuildContext context) {
@@ -211,7 +236,7 @@ class _EntryBody extends StatelessWidget {
     );
   }
 
-  Future<void> _showJoinDialog(BuildContext context) async {
+  Future<void> showJoinDialog(BuildContext context) async {
     final codeController = TextEditingController();
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
@@ -449,7 +474,7 @@ class _EntryActionsBar extends StatelessWidget {
                   return;
                 }
 
-                await const _EntryBody()._showJoinDialog(context);
+                await const _EntryBody().showJoinDialog(context);
               },
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
