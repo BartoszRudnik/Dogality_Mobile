@@ -3,8 +3,10 @@ import 'package:dogality/core/navigation/app_navigator_key.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
+import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/home/presentation/page/force_update_page.dart';
 import 'package:dogality/features/home/presentation/page/main_wrapper_page.dart';
 import 'package:dogality/features/network_access/domain/entities/network_access_status.dart';
@@ -53,8 +55,43 @@ class DogalityAppContent extends HookWidget {
   Widget build(BuildContext context) {
     final seenOnboarding = useState(sl<StorageService>().isOnboardingSeen);
     final updateService = sl<UpdateService>();
+    final pendingFamilyQuizInviteCode = useState<String?>(null);
 
     final isUpdateRequired = useMemoized(updateService.isUpdateRequired);
+
+    Future<void> openFamilyQuizInviteFlow(String sessionCode) async {
+      await appNavigatorKey.currentState?.push<void>(
+        MaterialPageRoute(
+          builder: (_) => FamilyQuizPage(
+            prefilledSessionCode: sessionCode,
+            autoOpenJoinDialog: true,
+          ),
+          settings: const RouteSettings(name: 'FamilyQuizPage'),
+        ),
+      );
+    }
+
+    useEffect(
+      () {
+        final authStatus = context.read<AuthCubit>().state.status;
+        final sessionCode = pendingFamilyQuizInviteCode.value;
+
+        if (authStatus == AuthStatus.authenticated && sessionCode != null && sessionCode.isNotEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            pendingFamilyQuizInviteCode.value = null;
+
+            await openFamilyQuizInviteFlow(sessionCode);
+
+            if (context.mounted) {
+              context.read<DeepLinkCubit>().reset();
+            }
+          });
+        }
+
+        return null;
+      },
+      [context.watch<AuthCubit>().state.status, pendingFamilyQuizInviteCode.value],
+    );
 
     return BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (context, themeModeState) {
@@ -142,6 +179,22 @@ class DogalityAppContent extends HookWidget {
                       );
 
                       deepLinkCubit.reset();
+                    } else if (state is DeepLinkFamilyQuizInviteDetected) {
+                      final isAuthenticated = context.read<AuthCubit>().state.status == AuthStatus.authenticated;
+
+                      if (isAuthenticated) {
+                        await openFamilyQuizInviteFlow(state.sessionCode);
+                        deepLinkCubit.reset();
+                      } else {
+                        pendingFamilyQuizInviteCode.value = state.sessionCode;
+
+                        await appNavigatorKey.currentState?.push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => const LoginPage(),
+                            settings: const RouteSettings(name: 'LoginPage'),
+                          ),
+                        );
+                      }
                     } else if (state is DeepLinkError) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(state.message)),
