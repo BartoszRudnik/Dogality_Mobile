@@ -10,6 +10,31 @@ import 'package:share_plus/share_plus.dart';
 class ShareService {
   final ScreenshotController _screenshotController = ScreenshotController();
 
+  String buildFamilyQuizInviteLink(String sessionCode) {
+    final normalizedCode = sessionCode.trim().toUpperCase();
+    return 'https://dogality-2c71d.web.app/family-quiz?code=$normalizedCode';
+  }
+
+  String buildFamilyQuizInviteMessage(String sessionCode) {
+    final normalizedCode = sessionCode.trim().toUpperCase();
+    final inviteLink = buildFamilyQuizInviteLink(normalizedCode);
+
+    return 'Join our Dogality Family Quiz to find our best family dog match. '
+        'Use code $normalizedCode or open: $inviteLink';
+  }
+
+  Future<void> shareFamilyQuizInvite({
+    required String sessionCode,
+  }) async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          text: buildFamilyQuizInviteMessage(sessionCode),
+        ),
+      );
+    } on Exception catch (_) {}
+  }
+
   Future<void> shareBreedResult({
     required BuildContext context,
     required Breed breed,
