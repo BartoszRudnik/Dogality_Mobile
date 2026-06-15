@@ -1,4 +1,5 @@
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
+import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_past_results_screen.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_status_chip.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,15 @@ class FamilyQuizPastSessionCard extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: () async {},
+              onPressed: () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => FamilyQuizPastResultsScreen(
+                      sessionId: session.sessionId,
+                    ),
+                  ),
+                );
+              },
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.primary,
               ),
