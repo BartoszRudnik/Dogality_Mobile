@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_participant.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/create_family_quiz_session.dart';

@@ -31,10 +31,25 @@ final class FamilyQuizSessionLobby extends FamilyQuizSessionState {
   final String participantId;
   final FamilyQuizSessionRole role;
 
-  bool get canStartQuiz =>
-      role == FamilyQuizSessionRole.host &&
-      session.participants.isNotEmpty &&
-      session.status == FamilyQuizSessionStatus.waiting;
+  FamilyQuizParticipant? get currentParticipant {
+    try {
+      return session.participants.firstWhere(
+        (participant) => participant.id == participantId,
+      );
+    } on Exception catch (_) {
+      return null;
+    }
+  }
+
+  bool get canStartQuiz {
+    final participant = currentParticipant;
+
+    return participant != null &&
+        participant.status == FamilyQuizParticipantStatus.joined &&
+        session.participants.isNotEmpty &&
+        (session.status == FamilyQuizSessionStatus.waiting ||
+            session.status == FamilyQuizSessionStatus.inProgress);
+  }
 
   @override
   List<Object?> get props => [session, participantId, role];

@@ -74,7 +74,7 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
               ),
             ),
             child: const Text(
-              "I'm ready - start my quiz",
+              "I'm ready - start quiz",
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
