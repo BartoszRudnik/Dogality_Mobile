@@ -4,9 +4,17 @@ import 'package:dogality/features/explore/data/datasources/comparison_data_sourc
 import 'package:firebase_auth/firebase_auth.dart';
 
 class ComparisonRemoteDataSource implements ComparisonDataSource {
-  final FirebaseFunctions _functions = FirebaseFunctions.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  ComparisonRemoteDataSource({
+    required FirebaseFunctions functions,
+    required FirebaseFirestore firestore,
+    required FirebaseAuth auth,
+  }) : _functions = functions,
+       _firestore = firestore,
+       _auth = auth;
+
+  final FirebaseFunctions _functions;
+  final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
 
   @override
   Future<Map<String, dynamic>> compareBreeds(

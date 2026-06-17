@@ -1,5 +1,6 @@
 import 'package:app_links/app_links.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
@@ -40,6 +41,19 @@ import 'package:dogality/features/explore/data/repositories/comparison_repositor
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
 import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/family_quiz/data/datasources/family_quiz_datasource.dart';
+import 'package:dogality/features/family_quiz/data/repositories/family_quiz_repository_impl.dart';
+import 'package:dogality/features/family_quiz/domain/repositories/family_quiz_repository.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/create_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_results.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/join_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_completed.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_started.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/submit_family_quiz_answers.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/watch_active_family_quiz_sessions.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/watch_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/watch_past_family_quiz_sessions.dart';
+import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/history/data/local/db/app_database.dart';
 import 'package:dogality/features/history/data/repositories/breeds_history_repository_impl.dart';
 import 'package:dogality/features/history/data/repositories/reports_history_repository_impl.dart';
@@ -93,6 +107,7 @@ Future<void> initInjectionContainer() async {
   final appDatabase = AppDatabase();
 
   sl
+    ..registerLazySingleton<FirebaseFunctions>(() => FirebaseFunctions.instance)
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
     ..registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance)
@@ -107,7 +122,9 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<PurchaseService>(PurchaseService.new)
     ..registerLazySingleton<StorageService>(StorageService.new)
     ..registerLazySingleton<MailLauncherService>(MailLauncherService.new)
-    ..registerLazySingleton<ShareService>(ShareService.new)
+    ..registerLazySingleton<ShareService>(
+      () => ShareService(analyticsService: sl<AnalyticsService>()),
+    )
     ..registerLazySingleton<UpdateService>(UpdateService.new)
     ..registerLazySingleton<PDFGeneratorService>(PDFGeneratorService.new)
     ..registerLazySingleton<NonceService>(NonceService.new)
@@ -115,10 +132,18 @@ Future<void> initInjectionContainer() async {
       BreedsLocalDataSourceImpl.new,
     )
     ..registerLazySingleton<BreedReportDatasource>(
-      BreedReportRemoteDatasource.new,
+      () => BreedReportRemoteDatasource(
+        functions: sl(),
+        firestore: sl(),
+        auth: sl(),
+      ),
     )
     ..registerLazySingleton<ComparisonDataSource>(
-      ComparisonRemoteDataSource.new,
+      () => ComparisonRemoteDataSource(
+        functions: sl(),
+        firestore: sl(),
+        auth: sl(),
+      ),
     )
     ..registerLazySingleton<TrainingLocalDataSource>(
       () => const TrainingLocalDataSourceImpl(),
@@ -132,6 +157,12 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<PremiumRemoteDataSource>(
       () => PremiumRemoteDataSourceImpl(
         purchaseService: sl<PurchaseService>(),
+      ),
+    )
+    ..registerLazySingleton<FamilyQuizRemoteDataSource>(
+      () => FamilyQuizRemoteDataSourceImpl(
+        firestore: sl(),
+        functions: sl(),
       ),
     )
     ..registerLazySingleton<TrainingRepository>(
@@ -151,6 +182,7 @@ Future<void> initInjectionContainer() async {
         firebaseAuth: sl(),
         firestore: sl(),
         purchaseService: sl(),
+        functions: sl(),
       ),
     )
     ..registerLazySingleton<BreedsHistoryRepository>(
@@ -198,6 +230,11 @@ Future<void> initInjectionContainer() async {
         remoteDataSource: sl<PremiumRemoteDataSource>(),
       ),
     )
+    ..registerLazySingleton<FamilyQuizRepository>(
+      () => FamilyQuizRepositoryImpl(
+        remoteDataSource: sl(),
+      ),
+    )
     ..registerLazySingleton<CalculateMatchUseCase>(
       () => CalculateMatchUseCase(
         breedsRepository: sl(),
@@ -223,6 +260,33 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton(
       () => RestorePremium(repository: sl<PremiumRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CreateFamilyQuizSession(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => JoinFamilyQuizSession(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => WatchFamilyQuizSession(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => WatchActiveFamilyQuizSessions(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => WatchPastFamilyQuizSessions(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => SubmitFamilyQuizAnswers(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => MarkFamilyQuizParticipantStarted(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => MarkFamilyQuizParticipantCompleted(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => GetFamilyQuizResults(repository: sl()),
     )
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
     ..registerFactory<QuizCubit>(
@@ -325,6 +389,17 @@ Future<void> initInjectionContainer() async {
         getPremiumStatus: sl<GetPremiumStatus>(),
         purchasePremium: sl<PurchasePremium>(),
         restorePremium: sl<RestorePremium>(),
+      ),
+    )
+    ..registerFactory(
+      () => FamilyQuizSessionCubit(
+        createSession: sl(),
+        joinSession: sl(),
+        watchSession: sl(),
+        submitAnswers: sl(),
+        markStarted: sl(),
+        markCompleted: sl(),
+        analyticsService: sl(),
       ),
     );
 }

@@ -1,0 +1,159 @@
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
+import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_breed_result_tile.dart';
+import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_conflict_tile.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+
+class FamilyQuizResultsBody extends StatelessWidget {
+  const FamilyQuizResultsBody({
+    required this.result,
+    super.key,
+  });
+
+  final FamilyQuizResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final conflictCount = result.conflicts.length;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      children: [
+        Text(
+          '${result.participantCount} family members · ${result.matches.length} matches found',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Colors.grey[500],
+          ),
+          textAlign: TextAlign.center,
+        ),
+        if (result.conflicts.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          _FamilyQuizConflictsSummaryCard(
+            conflictCount: conflictCount,
+          ),
+          const SizedBox(height: 16),
+        ] else
+          const SizedBox(height: 16),
+        ...result.matches.asMap().entries.map(
+          (entry) {
+            final index = entry.key;
+            final match = entry.value;
+
+            return Padding(
+              padding: EdgeInsets.only(bottom: index == result.matches.length - 1 ? 0 : 16),
+              child:
+                  FamilyQuizBreedResultCard(
+                        match: match,
+                        rank: index + 1,
+                      )
+                      .animate()
+                      .fadeIn(
+                        duration: 400.ms,
+                        delay: (50 * index).ms,
+                      )
+                      .slideX(
+                        begin: 0.2,
+                        end: 0,
+                        duration: 400.ms,
+                        curve: Curves.easeOutQuad,
+                      ),
+            );
+          },
+        ),
+        if (result.conflicts.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Family Preferences That Differ',
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 12),
+              ...result.conflicts.map(
+                (conflict) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: FamilyQuizConflictTile(
+                    conflict: conflict,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
+  const _FamilyQuizConflictsSummaryCard({
+    required this.conflictCount,
+  });
+
+  final int conflictCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final title = conflictCount == 1
+        ? 'Your family differs on 1 preference'
+        : 'Your family differs on $conflictCount preferences';
+    final subtitle = conflictCount == 1
+        ? 'Keep this in mind while reviewing the match list below. The full list of differences can be found at the bottom of the page.'
+        : 'Keep these differences in mind while reviewing the match list below. The full list of differences can be found at the bottom of the page.';
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF6EB),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: const Color(0xFFF5D4A8),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFE8CB),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.people_alt_rounded,
+              color: Color(0xFFF08A00),
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: Colors.grey[700],
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: 350.ms).slideY(begin: -0.08, end: 0, duration: 350.ms);
+  }
+}
