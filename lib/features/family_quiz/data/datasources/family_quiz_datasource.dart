@@ -125,7 +125,10 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
         .orderBy('updatedAt', descending: true)
         .snapshots()
         .map(
-          (snapshot) => snapshot.docs.map(FamilyQuizSessionLookupModel.fromFirestore).toList(growable: false),
+          (snapshot) => snapshot.docs
+              .map(FamilyQuizSessionLookupModel.fromFirestore)
+              .where((session) => session.expiresAt.isAfter(DateTime.now()))
+              .toList(growable: false),
         );
   }
 
