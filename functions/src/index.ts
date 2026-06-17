@@ -2057,79 +2057,103 @@ export const joinFamilyQuizSession = onCall(
 );
 
 export const expireFamilyQuizSessions = onSchedule(
-  { schedule: "every 30 minutes", timeoutSeconds: 540, memory: "256MiB" },
+  { schedule: "every 5 minutes", timeoutSeconds: 540, memory: "256MiB" },
   async () => {
     const now = admin.firestore.Timestamp.now();
-
-    const expiredSnap = await db
-      .collection("family_quiz_sessions")
-      .where("status", "in", ["lobby", "in_progress"])
-      .where("expiresAt", "<", now)
-      .limit(200)
-      .get();
-
-    if (expiredSnap.empty) {
-      logger.info("expireFamilyQuizSessions: nothing to expire");
-      return;
-    }
-
-    logger.info(`expireFamilyQuizSessions: expiring ${expiredSnap.size} sessions`);
-
+    const PAGE_SIZE = 200;
     const BATCH_SIZE = 400;
-    let batch = db.batch();
-    let opCount = 0;
 
-    const flushBatch = async () => {
-      if (opCount > 0) {
-        await batch.commit();
-        batch = db.batch();
-        opCount = 0;
+    let totalExpired = 0;
+    let lastDoc: FirebaseFirestore.QueryDocumentSnapshot | undefined;
+
+    while (true) {
+      let query: FirebaseFirestore.Query<FirebaseFirestore.DocumentData> = db
+        .collection("family_quiz_sessions")
+        .where("status", "in", ["lobby", "in_progress", "analyzing"])
+        .where("expiresAt", "<", now)
+        .orderBy("expiresAt")
+        .limit(PAGE_SIZE);
+
+      if (lastDoc) {
+        query = query.startAfter(lastDoc);
       }
-    };
 
-    for (const sessionDoc of expiredSnap.docs) {
-      const sessionId = sessionDoc.id;
-      const data = sessionDoc.data() as FamilyQuizSessionDoc;
+      const expiredSnap = await query.get();
 
-      batch.update(sessionDoc.ref, {
-        status: "expired",
-        updatedAt: now,
-      });
-      opCount++;
+      if (expiredSnap.empty) {
+        if (totalExpired === 0) {
+          logger.info("expireFamilyQuizSessions: nothing to expire");
+        }
+        break;
+      }
 
-      if (opCount >= BATCH_SIZE) await flushBatch();
+      logger.info(`expireFamilyQuizSessions: expiring page of ${expiredSnap.size} sessions`);
 
-      const participants: FamilyQuizParticipant[] = Array.isArray(data.participants)
-        ? data.participants
-        : [];
+      let batch = db.batch();
+      let opCount = 0;
 
-      const uidsToSync = participants
-        .map((p) => p.deviceId)
-        .filter((id) => id && id.length > 0);
+      const flushBatch = async () => {
+        if (opCount > 0) {
+          await batch.commit();
+          batch = db.batch();
+          opCount = 0;
+        }
+      };
 
-      for (const uid of uidsToSync) {
-        const lookupRef = db
-          .collection("users")
-          .doc(uid)
-          .collection("familyQuizSessions")
-          .doc(sessionId);
+      for (const sessionDoc of expiredSnap.docs) {
+        const sessionId = sessionDoc.id;
+        const data = sessionDoc.data() as FamilyQuizSessionDoc;
 
-        batch.set(
-          lookupRef,
-          {
-            status: "expired",
-            updatedAt: now,
-          },
-          { merge: true }
-        );
+        batch.update(sessionDoc.ref, {
+          status: "expired",
+          updatedAt: now,
+        });
         opCount++;
 
         if (opCount >= BATCH_SIZE) await flushBatch();
+
+        const participants: FamilyQuizParticipant[] = Array.isArray(data.participants)
+          ? data.participants
+          : [];
+
+        const uidsToSync = [...new Set(
+          participants
+            .map((p) => p.deviceId)
+            .filter((id) => id && id.length > 0)
+        )];
+
+        for (const uid of uidsToSync) {
+          const lookupRef = db
+            .collection("users")
+            .doc(uid)
+            .collection("familyQuizSessions")
+            .doc(sessionId);
+
+          batch.set(
+            lookupRef,
+            {
+              status: "expired",
+              updatedAt: now,
+              expiresAt: data.expiresAt,
+            },
+            { merge: true }
+          );
+          opCount++;
+
+          if (opCount >= BATCH_SIZE) await flushBatch();
+        }
+      }
+
+      await flushBatch();
+
+      totalExpired += expiredSnap.size;
+      lastDoc = expiredSnap.docs[expiredSnap.docs.length - 1];
+
+      if (expiredSnap.size < PAGE_SIZE) {
+        break;
       }
     }
 
-    await flushBatch();
-
-    logger.info(`expireFamilyQuizSessions: done — ${expiredSnap.size} sessions expired`);
+    logger.info(`expireFamilyQuizSessions: done — ${totalExpired} sessions expired`);
   }
 );
