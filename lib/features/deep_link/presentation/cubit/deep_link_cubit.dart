@@ -17,6 +17,7 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
        super(DeepLinkInitial()) {
     _initDeepLinks().ignore();
   }
+  static final RegExp _familyQuizSessionCodePattern = RegExp(r'^[A-Z0-9]{4,8}$');
 
   final BreedsRepository _breedRepository;
   final DeepLinkRepository _deepLinkRepository;
@@ -56,6 +57,23 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
       } on Exception catch (e) {
         _emitOrPend(DeepLinkError('Error fetching breed: $e'));
       }
+      return;
+    }
+
+    if (uri.pathSegments.isNotEmpty && uri.pathSegments[0] == 'family-quiz') {
+      final code = uri.queryParameters['code']?.trim().toUpperCase() ?? '';
+
+      if (code.isEmpty) {
+        _emitOrPend(DeepLinkError('Invalid family quiz invite link — missing session code.'));
+        return;
+      }
+
+      if (!_familyQuizSessionCodePattern.hasMatch(code)) {
+        _emitOrPend(DeepLinkError('Invalid family quiz invite link — session code format is invalid.'));
+        return;
+      }
+
+      _emitOrPend(DeepLinkFamilyQuizInviteDetected(code));
     }
   }
 

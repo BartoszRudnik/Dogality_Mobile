@@ -1,0 +1,174 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+
+class FamilyQuizBreedResultCard extends HookWidget {
+  const FamilyQuizBreedResultCard({
+    required this.match,
+    required this.rank,
+    super.key,
+  });
+
+  final FamilyQuizBreedMatch match;
+  final int rank;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final isTopMatch = rank == 1;
+
+    final cardBg = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final titleColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
+    final tagBg = AppColors.primary.withValues(alpha: 0.15);
+    final tagText = isDark ? AppColors.primary : const Color(0xFF009E91);
+
+    final breedFuture = useFuture(
+      useMemoized(() => sl<BreedsRepository>().getBreedById(match.breedId)),
+    );
+
+    if (breedFuture.connectionState == ConnectionState.waiting) {
+      return const CircularProgressIndicator();
+    }
+
+    return InkWell(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (context) => BreedDetailsPage(
+            breed: breedFuture.data!,
+            matchPercentage: match.matchPercentage,
+          ),
+          settings: const RouteSettings(name: 'BreedDetailsPage'),
+        ),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: cardBg,
+          borderRadius: BorderRadius.circular(16),
+          border: isTopMatch ? Border.all(color: AppColors.primary, width: 2) : null,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.06),
+              blurRadius: 18,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              children: [
+                DogImage(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(16),
+                  ),
+                  imageUrl: breedFuture.data!.imageUrlEndpoint,
+                  height: 200,
+                  width: double.infinity,
+                ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isTopMatch ? AppColors.primary : Colors.black87,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      '${match.matchPercentage}% Match',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '$rank. ${match.breedName}',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: titleColor,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: match.strengths.map((reason) {
+                      return Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: tagBg,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          reason,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: tagText,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                  if (match.warnings.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    ...match.warnings
+                        .take(2)
+                        .map(
+                          (warning) => Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4),
+                                  child: Icon(
+                                    Icons.info_rounded,
+                                    size: 16,
+                                    color: isDark ? Colors.orange[200] : Colors.orange[800],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    warning,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: isDark ? Colors.orange[200] : Colors.orange[800],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

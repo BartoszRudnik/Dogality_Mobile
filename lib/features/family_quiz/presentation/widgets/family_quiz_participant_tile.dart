@@ -1,0 +1,70 @@
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_participant.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class FamilyQuizParticipantTile extends StatelessWidget {
+  const FamilyQuizParticipantTile({
+    required this.participant,
+    required this.isMe,
+    super.key,
+  });
+
+  final FamilyQuizParticipant participant;
+  final bool isMe;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final (icon, iconColor, label) = switch (participant.status) {
+      FamilyQuizParticipantStatus.joined => (
+        Icons.hourglass_top_rounded,
+        isDark ? Colors.grey[400]! : Colors.grey[500]!,
+        'Waiting',
+      ),
+      FamilyQuizParticipantStatus.started => (
+        Icons.edit_rounded,
+        AppColors.primary,
+        'In progress',
+      ),
+      FamilyQuizParticipantStatus.completed => (
+        Icons.check_circle_rounded,
+        Colors.green,
+        'Done',
+      ),
+    };
+
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 20,
+          backgroundColor: AppColors.primary.withValues(alpha: 0.15),
+          child: Text(
+            participant.displayName.isNotEmpty ? participant.displayName[0].toUpperCase() : '?',
+            style: const TextStyle(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            '${participant.displayName}${isMe ? ' (you)' : ''}',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+        Icon(icon, size: 18, color: iconColor),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: theme.textTheme.labelSmall?.copyWith(color: iconColor),
+        ),
+      ],
+    );
+  }
+}

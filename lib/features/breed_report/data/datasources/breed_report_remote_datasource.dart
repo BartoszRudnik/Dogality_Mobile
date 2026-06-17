@@ -4,9 +4,17 @@ import 'package:dogality/features/breed_report/data/datasources/breed_report_dat
 import 'package:firebase_auth/firebase_auth.dart';
 
 class BreedReportRemoteDatasource implements BreedReportDatasource {
-  final FirebaseFunctions _functions = FirebaseFunctions.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  BreedReportRemoteDatasource({
+    required FirebaseFunctions functions,
+    required FirebaseFirestore firestore,
+    required FirebaseAuth auth,
+  }) : _functions = functions,
+       _firestore = firestore,
+       _auth = auth;
+
+  final FirebaseFunctions _functions;
+  final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
 
   @override
   Future<Map<String, dynamic>> generateBreedReport({

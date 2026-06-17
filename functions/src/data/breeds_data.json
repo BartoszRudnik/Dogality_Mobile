@@ -1,0 +1,2017 @@
+[
+  {
+    "id": "labrador",
+    "name": "Labrador Retriever",
+    "api_breed_key": "labrador",
+    "specs": {
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2,
+      "protectiveness": 2
+    },
+    "description": "Friendly, active, and outgoing. America's most popular breed for a reason.",
+    "tags": [
+      "family",
+      "water_lover",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/labrador/Fury_01.jpg"
+  },
+  {
+    "id": "germanshepherd",
+    "name": "German Shepherd",
+    "api_breed_key": "german/shepherd",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Confident, courageous, and smart. An all-purpose worker requiring mental stimulation.",
+    "tags": [
+      "guard",
+      "smart",
+      "working"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/german-shepherd/n02106662_15107.jpg"
+  },
+  {
+    "id": "goldenretriever",
+    "name": "Golden Retriever",
+    "api_breed_key": "retriever/golden",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Intelligent, friendly, and devoted. They love everyone and everything.",
+    "tags": [
+      "family",
+      "therapy",
+      "popular"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/retriever-golden/n02099601_2796.jpg"
+  },
+  {
+    "id": "frenchbulldog",
+    "name": "French Bulldog",
+    "api_breed_key": "bulldog/french",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 2,
+      "size": 2,
+      "trainability": 3,
+      "barking_level": 1,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 1,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Adaptable, playful, and smart. Perfect for city dwellers.",
+    "tags": [
+      "apartment",
+      "companion",
+      "low_energy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/bulldog-french/n02108915_3640.jpg"
+  },
+  {
+    "id": "bulldog",
+    "name": "Bulldog",
+    "api_breed_key": "bulldog/english",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 2,
+      "size": 3,
+      "trainability": 2,
+      "barking_level": 2,
+      "grooming_needs": 2,
+      "cold_tolerance": 2,
+      "heat_tolerance": 1,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Calm, courageous, and friendly. A dignified couch potato.",
+    "tags": [
+      "calm",
+      "apartment_friendly"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/bulldog-english/mami.jpg"
+  },
+  {
+    "id": "poodle_standard",
+    "name": "Poodle (Standard)",
+    "api_breed_key": "poodle/standard",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Proud, active, and very smart. Hypoallergenic but requires professional grooming.",
+    "tags": [
+      "hypoallergenic",
+      "smart"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/poodle-standard/n02113799_5976.jpg"
+  },
+  {
+    "id": "beagle",
+    "name": "Beagle",
+    "api_breed_key": "beagle",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 2,
+      "trainability": 3,
+      "barking_level": 5,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 4,
+      "kids_friendly": 5,
+      "independence_level": 4
+    },
+    "description": "Merry, curious, and loud. Driven by scent, they can be wanderers.",
+    "tags": [
+      "scent_hound",
+      "vocal",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/beagle/n02088364_2502.jpg"
+  },
+  {
+    "id": "rottweiler",
+    "name": "Rottweiler",
+    "api_breed_key": "rottweiler",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 3
+    },
+    "description": "Loyal, loving, and confident guardian. Needs an experienced owner.",
+    "tags": [
+      "guard",
+      "strong"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/rottweiler/n02106550_5754.jpg"
+  },
+  {
+    "id": "pointer_gs",
+    "name": "German Shorthaired Pointer",
+    "api_breed_key": "pointer/german",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 2
+    },
+    "description": "Friendly, smart, and willing to please. Needs vigorous daily exercise.",
+    "tags": [
+      "hunting",
+      "active",
+      "runner"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/pointer-german/n02100236_4490.jpg"
+  },
+  {
+    "id": "dachshund",
+    "name": "Dachshund",
+    "api_breed_key": "dachshund",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 2,
+      "trainability": 2,
+      "barking_level": 4,
+      "grooming_needs": 2,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Spunky, curious, and friendly. A big dog personality in a small body.",
+    "tags": [
+      "hunting",
+      "apartment_friendly"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/dachshund/gofetchbot_Jubi_20230306T015558.jpg"
+  },
+  {
+    "id": "corgi",
+    "name": "Pembroke Welsh Corgi",
+    "api_breed_key": "corgi/cardigan",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 2,
+      "trainability": 4,
+      "barking_level": 4,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Affectionate, smart, and alert. A herding dog that loves to bark.",
+    "tags": [
+      "herding",
+      "smart"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/corgi-cardigan/n02113186_10475.jpg"
+  },
+  {
+    "id": "australianshepherd",
+    "name": "Australian Shepherd",
+    "api_breed_key": "australian/shepherd",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 5,
+      "size": 3,
+      "trainability": 5,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 2
+    },
+    "description": "Smart, work-oriented, and exuberant. Needs a job to do.",
+    "tags": [
+      "herding",
+      "active",
+      "smart"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/australian-shepherd/pepper.jpg"
+  },
+  {
+    "id": "yorkie",
+    "name": "Yorkshire Terrier",
+    "api_breed_key": "terrier/yorkshire",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 5,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 2,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Sprightly, tomboyish, and affectionate. A lap dog with a terrier attitude.",
+    "tags": [
+      "toy",
+      "hypoallergenic",
+      "apartment"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-yorkshire/n02094433_2041.jpg"
+  },
+  {
+    "id": "boxer",
+    "name": "Boxer",
+    "api_breed_key": "boxer",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 2,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Fun-loving, bright, and active. Eternal puppy behavior.",
+    "tags": [
+      "playful",
+      "guard"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/boxer/n02108089_1367.jpg"
+  },
+  {
+    "id": "greatdane",
+    "name": "Great Dane",
+    "api_breed_key": "dane/great",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Friendly, patient, and dependable. A gentle giant.",
+    "tags": [
+      "giant",
+      "calm"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/dane-great/n02109047_25779.jpg"
+  },
+  {
+    "id": "husky",
+    "name": "Siberian Husky",
+    "api_breed_key": "husky",
+    "specs": {
+      "protectiveness": 1,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 2,
+      "barking_level": 5,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 3,
+      "independence_level": 5
+    },
+    "description": "Loyal, outgoing, and mischievous. An escape artist who loves to run.",
+    "tags": [
+      "active",
+      "cold_weather",
+      "vocal"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/husky/n02110185_4677.jpg"
+  },
+  {
+    "id": "doberman",
+    "name": "Doberman Pinscher",
+    "api_breed_key": "doberman",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 1,
+      "cold_tolerance": 1,
+      "heat_tolerance": 4,
+      "kids_friendly": 3,
+      "independence_level": 2
+    },
+    "description": "Fearless, loyal, and alert. A velcro dog that protects its family.",
+    "tags": [
+      "guard",
+      "athletic"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/doberman/n02107142_7205.jpg"
+  },
+  {
+    "id": "cavalier",
+    "name": "Cavalier King Charles Spaniel",
+    "api_breed_key": "spaniel/blenheim",
+    "specs": {
+      "protectiveness": 1,
+      "energy_level": 2,
+      "size": 2,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 3,
+      "cold_tolerance": 2,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 1
+    },
+    "description": "Affectionate, gentle, and graceful. The ultimate lap dog.",
+    "tags": [
+      "companion",
+      "gentle"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-blenheim/n02086646_3234.jpg"
+  },
+  {
+    "id": "minischnauzer",
+    "name": "Miniature Schnauzer",
+    "api_breed_key": "schnauzer/miniature",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 2,
+      "trainability": 4,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Friendly, smart, and obedient. Alert watchdog with a big personality.",
+    "tags": [
+      "apartment",
+      "smart"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/schnauzer-miniature/n02097047_6567.jpg"
+  },
+  {
+    "id": "shihtzu",
+    "name": "Shih Tzu",
+    "api_breed_key": "shihtzu",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 2,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 5,
+      "cold_tolerance": 2,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Affectionate, playful, and outgoing. Bred solely to be a companion.",
+    "tags": [
+      "toy",
+      "companion"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/shihtzu/n02086240_4252.jpg"
+  },
+  {
+    "id": "bostonterrier",
+    "name": "Boston Terrier",
+    "api_breed_key": "terrier/boston",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 2,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Friendly, bright, and amusing. The American Gentleman.",
+    "tags": [
+      "apartment",
+      "friendly"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-boston/bostonTerrier_000003.jpg"
+  },
+  {
+    "id": "pomeranian",
+    "name": "Pomeranian",
+    "api_breed_key": "pomeranian",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 2,
+      "kids_friendly": 2,
+      "independence_level": 3
+    },
+    "description": "Inquisitive, bold, and lively. A tiny dog with a big attitude.",
+    "tags": [
+      "toy",
+      "fluffy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/pomeranian/n02112018_3097.jpg"
+  },
+  {
+    "id": "havanese",
+    "name": "Havanese",
+    "api_breed_key": "havanese",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2,
+      "hypoallergenic": true
+    },
+    "description": "Intelligent, outgoing, and funny. Sturdy little charm dogs.",
+    "tags": [
+      "toy",
+      "hypoallergenic"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/havanese/00100trPORTRAIT_00100_BURST20191126134713895_COVER.jpg"
+  },
+  {
+    "id": "shetlandsheepdog",
+    "name": "Shetland Sheepdog",
+    "api_breed_key": "sheepdog/shetland",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 4,
+      "size": 2,
+      "trainability": 5,
+      "barking_level": 5,
+      "grooming_needs": 4,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 2
+    },
+    "description": "Bright, playful, and energetic. Very vocal and sensitive.",
+    "tags": [
+      "herding",
+      "smart",
+      "vocal"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/sheepdog-shetland/n02105855_5949.jpg"
+  },
+  {
+    "id": "bernese",
+    "name": "Bernese Mountain Dog",
+    "api_breed_key": "mountain/bernese",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Good-natured, calm, and strong. Loves cold weather and family.",
+    "tags": [
+      "giant",
+      "cold_weather"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/mountain-bernese/n02107683_342.jpg"
+  },
+  {
+    "id": "brittany",
+    "name": "Brittany",
+    "api_breed_key": "spaniel/brittany",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 5,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Bright, fun-loving, and upbeat. Needs lots of exercise.",
+    "tags": [
+      "hunting",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-brittany/n02101388_2773.jpg"
+  },
+  {
+    "id": "spaniel_springer",
+    "name": "English Springer Spaniel",
+    "api_breed_key": "springer/english",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 5,
+      "size": 3,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Friendly, playful, and obedient. Loves water and retrieval.",
+    "tags": [
+      "hunting",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/springer-english/n02102040_113.jpg"
+  },
+  {
+    "id": "mastiff",
+    "name": "Mastiff",
+    "api_breed_key": "mastiff/english",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 2,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 2,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Courageous, dignified, and good-natured. Massive and protective.",
+    "tags": [
+      "giant",
+      "guard"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/mastiff-english/2.jpg"
+  },
+  {
+    "id": "vizsla",
+    "name": "Vizsla",
+    "api_breed_key": "vizsla",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 5,
+      "size": 3,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 4,
+      "kids_friendly": 4,
+      "independence_level": 1
+    },
+    "description": "Affectionate, energetic, and gentle. The ultimate 'Velcro' dog.",
+    "tags": [
+      "hunting",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/vizsla/n02100583_10433.jpg"
+  },
+  {
+    "id": "pug",
+    "name": "Pug",
+    "api_breed_key": "pug",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 2,
+      "size": 2,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 3,
+      "cold_tolerance": 2,
+      "heat_tolerance": 1,
+      "kids_friendly": 4,
+      "independence_level": 2
+    },
+    "description": "Charming, mischievous, and loving. Prone to breathing issues.",
+    "tags": [
+      "apartment",
+      "low_energy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/pug/n02110958_11958.jpg"
+  },
+  {
+    "id": "chihuahua",
+    "name": "Chihuahua",
+    "api_breed_key": "chihuahua",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 1,
+      "cold_tolerance": 1,
+      "heat_tolerance": 4,
+      "kids_friendly": 2,
+      "independence_level": 2
+    },
+    "description": "Charming, graceful, and sassy. Tiny dog, huge personality.",
+    "tags": [
+      "toy",
+      "apartment"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/chihuahua/n02085620_4951.jpg"
+  },
+  {
+    "id": "malinois",
+    "name": "Belgian Malinois",
+    "api_breed_key": "malinois",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 3
+    },
+    "description": "Confident, smart, and hardworking. Not for beginners.",
+    "tags": [
+      "working",
+      "guard",
+      "intense"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/malinois/n02105162_2168.jpg"
+  },
+  {
+    "id": "weimaraner",
+    "name": "Weimaraner",
+    "api_breed_key": "weimaraner",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 2
+    },
+    "description": "Friendly, fearless, and obedient. Needs lots of exercise.",
+    "tags": [
+      "hunting",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/weimaraner/n02092339_4346.jpg"
+  },
+  {
+    "id": "newfoundland",
+    "name": "Newfoundland",
+    "api_breed_key": "newfoundland",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Sweet, patient, and devoted. Excellent swimmer and nanny dog.",
+    "tags": [
+      "giant",
+      "water",
+      "gentle"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/newfoundland/n02111277_7395.jpg"
+  },
+  {
+    "id": "collie",
+    "name": "Collie",
+    "api_breed_key": "collie",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 4,
+      "trainability": 5,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Graceful, devoted, and proud. Famous for being Lassie.",
+    "tags": [
+      "herding",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/collie/n02106030_18040.jpg"
+  },
+  {
+    "id": "basset",
+    "name": "Basset Hound",
+    "api_breed_key": "hound/basset",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 1,
+      "size": 3,
+      "trainability": 2,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 4
+    },
+    "description": "Charming, patient, and low-key. Stubborn but sweet.",
+    "tags": [
+      "hound",
+      "low_energy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/hound-basset/n02088238_10932.jpg"
+  },
+  {
+    "id": "bordercollie",
+    "name": "Border Collie",
+    "api_breed_key": "collie/border",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 5,
+      "size": 3,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 1
+    },
+    "description": "Remarkably bright workaholic. Needs a job or becomes destructive.",
+    "tags": [
+      "smart",
+      "active",
+      "working"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/collie-border/n02106166_4107.jpg"
+  },
+  {
+    "id": "akita",
+    "name": "Akita",
+    "api_breed_key": "akita",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 3,
+      "size": 4,
+      "trainability": 2,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 2,
+      "kids_friendly": 3,
+      "independence_level": 5
+    },
+    "description": "Courageous, dignified, and profoundly loyal. Wary of strangers.",
+    "tags": [
+      "guard",
+      "primitive"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/akita/512px-Ainu-Dog.jpg"
+  },
+  {
+    "id": "stbernard",
+    "name": "St. Bernard",
+    "api_breed_key": "stbernard",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 2,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Playful, charming, and inquisitive. Famous rescue dog.",
+    "tags": [
+      "giant",
+      "gentle",
+      "cold_weather"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/stbernard/n02109525_17025.jpg"
+  },
+  {
+    "id": "bullterrier",
+    "name": "Bull Terrier",
+    "api_breed_key": "bullterrier",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Playful, charming, and mischievous. The 'kid in a dog suit'.",
+    "tags": [
+      "playful",
+      "strong"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/bullterrier-staffordshire/n02093256_4972.jpg"
+  },
+  {
+    "id": "chow",
+    "name": "Chow Chow",
+    "api_breed_key": "chow",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 2,
+      "size": 4,
+      "trainability": 2,
+      "barking_level": 2,
+      "grooming_needs": 5,
+      "cold_tolerance": 4,
+      "heat_tolerance": 1,
+      "kids_friendly": 2,
+      "independence_level": 5
+    },
+    "description": "Dignified, bright, and serious-minded. Very aloof with strangers.",
+    "tags": [
+      "guard",
+      "primitive"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/chow/n02112137_2998.jpg"
+  },
+  {
+    "id": "englishcocker",
+    "name": "English Cocker Spaniel",
+    "api_breed_key": "spaniel/cocker",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Merry, responsive, and active. A great bird dog and companion.",
+    "tags": [
+      "family",
+      "hunting"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-cocker/n02102318_14073.jpg"
+  },
+  {
+    "id": "samoyed",
+    "name": "Samoyed",
+    "api_breed_key": "samoyed",
+    "specs": {
+      "protectiveness": 1,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 3,
+      "barking_level": 5,
+      "grooming_needs": 5,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Friendly, gentle, and adaptable. Famous for the 'Sammy Smile'.",
+    "tags": [
+      "cold_weather",
+      "fluffy",
+      "vocal"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/samoyed/n02111889_1421.jpg"
+  },
+  {
+    "id": "whippet",
+    "name": "Whippet",
+    "api_breed_key": "whippet",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 1,
+      "grooming_needs": 1,
+      "cold_tolerance": 1,
+      "heat_tolerance": 4,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Affectionate, playful, and calm. Fast runner, couch potato at home.",
+    "tags": [
+      "hound",
+      "quiet",
+      "apartment"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/whippet/n02091134_10107.jpg"
+  },
+  {
+    "id": "dalmatian",
+    "name": "Dalmatian",
+    "api_breed_key": "dalmatian",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 2,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 3
+    },
+    "description": "Dignified, smart, and outgoing. Bred to run alongside carriages.",
+    "tags": [
+      "active",
+      "unique"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/dalmatian/cooper1.jpg"
+  },
+  {
+    "id": "malamute",
+    "name": "Alaskan Malamute",
+    "api_breed_key": "malamute",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 5,
+      "trainability": 2,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Affectionate, loyal, and playful. Built for heavy sledding work.",
+    "tags": [
+      "working",
+      "cold_weather",
+      "strong"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/malamute/n02110063_14743.jpg"
+  },
+  {
+    "id": "sharpei",
+    "name": "Chinese Shar-Pei",
+    "api_breed_key": "sharpei",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 2,
+      "size": 4,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 2,
+      "cold_tolerance": 2,
+      "heat_tolerance": 2,
+      "kids_friendly": 3,
+      "independence_level": 5
+    },
+    "description": "Loyal, independent, and calm. Famous for its wrinkles.",
+    "tags": [
+      "guard",
+      "unique"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/sharpei/noel.jpg"
+  },
+  {
+    "id": "greyhound",
+    "name": "Greyhound",
+    "api_breed_key": "greyhound",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 4,
+      "trainability": 3,
+      "barking_level": 1,
+      "grooming_needs": 1,
+      "cold_tolerance": 1,
+      "heat_tolerance": 4,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Gentle, independent, and noble. The 45mph couch potato.",
+    "tags": [
+      "hound",
+      "quiet",
+      "apartment"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/greyhound-italian/n02091032_7406.jpg"
+  },
+  {
+    "id": "papillon",
+    "name": "Papillon",
+    "api_breed_key": "papillon",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 1,
+      "trainability": 5,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Happy, alert, and friendly. A butterfly-eared athlete.",
+    "tags": [
+      "toy",
+      "smart",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/papillon/n02086910_2016.jpg"
+  },
+  {
+    "id": "cairn",
+    "name": "Cairn Terrier",
+    "api_breed_key": "terrier/cairn",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Alert, cheerful, and busy. The dog from The Wizard of Oz.",
+    "tags": [
+      "terrier",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-cairn/n02096177_7617.jpg"
+  },
+  {
+    "id": "westie",
+    "name": "West Highland White Terrier",
+    "api_breed_key": "terrier/westhighland",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 4
+    },
+    "description": "Loyal, happy, and entertaining. A big dog in a small body.",
+    "tags": [
+      "terrier",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-westhighland/n02098286_5080.jpg"
+  },
+  {
+    "id": "rhodesian",
+    "name": "Rhodesian Ridgeback",
+    "api_breed_key": "ridgeback/rhodesian",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 4,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 5,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Dignified, even-tempered, and affectionate. The African Lion Dog.",
+    "tags": [
+      "hound",
+      "strong"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/ridgeback-rhodesian/n02087394_6495.jpg"
+  },
+  {
+    "id": "bichon",
+    "name": "Bichon Frise",
+    "api_breed_key": "frise/bichon",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2,
+      "hypoallergenic": true
+    },
+    "description": "Playful, curious, and peppy. Hypoallergenic fluffball.",
+    "tags": [
+      "toy",
+      "hypoallergenic"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/frise-bichon/1.jpg"
+  },
+  {
+    "id": "shiba",
+    "name": "Shiba Inu",
+    "api_breed_key": "shiba",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 2,
+      "trainability": 2,
+      "barking_level": 2,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 2,
+      "independence_level": 5
+    },
+    "description": "Alert, active, and attentive. Cat-like personality.",
+    "tags": [
+      "primitive",
+      "clean"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/shiba/shiba-3i.jpg"
+  },
+  {
+    "id": "greatpyr",
+    "name": "Great Pyrenees",
+    "api_breed_key": "pyrenees",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 2,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 5,
+      "heat_tolerance": 1,
+      "kids_friendly": 5,
+      "independence_level": 4
+    },
+    "description": "Smart, patient, and calm. A majestic guardian of sheep.",
+    "tags": [
+      "guard",
+      "giant",
+      "cold_weather"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/pyrenees/n02111500_7987.jpg"
+  },
+  {
+    "id": "scottie",
+    "name": "Scottish Terrier",
+    "api_breed_key": "terrier/scottish",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 3,
+      "size": 2,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 5
+    },
+    "description": "Confident, independent, and spirited. The 'Diehard'.",
+    "tags": [
+      "terrier",
+      "independent"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-scottish/n02097298_2671.jpg"
+  },
+  {
+    "id": "staffie",
+    "name": "Staffordshire Bull Terrier",
+    "api_breed_key": "bullterrier/staffordshire",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Clever, brave, and tenacious. Loves children (Nanny Dog).",
+    "tags": [
+      "terrier",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/bullterrier-staffordshire/n02093256_6028.jpg"
+  },
+  {
+    "id": "airedale",
+    "name": "Airedale Terrier",
+    "api_breed_key": "airedale",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Clever, confident, and proud. The King of Terriers.",
+    "tags": [
+      "terrier",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/airedale/n02096051_4322.jpg"
+  },
+  {
+    "id": "basenji",
+    "name": "Basenji",
+    "api_breed_key": "basenji",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 5,
+      "size": 2,
+      "trainability": 1,
+      "barking_level": 1,
+      "grooming_needs": 1,
+      "cold_tolerance": 1,
+      "heat_tolerance": 5,
+      "kids_friendly": 3,
+      "independence_level": 5,
+      "hypoallergenic": true
+    },
+    "description": "Independent, smart, and poised. The barkless dog.",
+    "tags": [
+      "primitive",
+      "quiet"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/basenji/n02110806_3056.jpg"
+  },
+  {
+    "id": "irishsetter",
+    "name": "Irish Setter",
+    "api_breed_key": "setter/irish",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 5,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Active, outgoing, and sweet-natured. Stunning red coat.",
+    "tags": [
+      "hunting",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/setter-irish/n02100877_1542.jpg"
+  },
+  {
+    "id": "bullmastiff",
+    "name": "Bullmastiff",
+    "api_breed_key": "mastiff/bull",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 2,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 1,
+      "grooming_needs": 1,
+      "cold_tolerance": 2,
+      "heat_tolerance": 2,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Brave, affectionate, and loyal. Excellent natural guardian.",
+    "tags": [
+      "guard",
+      "giant"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/mastiff-bull/n02108422_1701.jpg"
+  },
+  {
+    "id": "heeler",
+    "name": "Australian Cattle Dog",
+    "api_breed_key": "cattledog/australian",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 5,
+      "size": 3,
+      "trainability": 5,
+      "barking_level": 2,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 5,
+      "kids_friendly": 3,
+      "independence_level": 3
+    },
+    "description": "Alert, curious, and pleasant. Needs serious work to do.",
+    "tags": [
+      "herding",
+      "active"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/cattledog-australian/IMG_3056.jpg"
+  },
+  {
+    "id": "oldenglish",
+    "name": "Old English Sheepdog",
+    "api_breed_key": "sheepdog/english",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 3
+    },
+    "description": "Adaptable, gentle, and intelligent. The 'Shaggy Dog'.",
+    "tags": [
+      "herding",
+      "fluffy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/sheepdog-english/n02105641_1362.jpg"
+  },
+  {
+    "id": "keeshond",
+    "name": "Keeshond",
+    "api_breed_key": "keeshond",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Friendly, lively, and outgoing. Known for 'spectacles'.",
+    "tags": [
+      "companion",
+      "fluffy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/keeshond/n02112350_4005.jpg"
+  },
+  {
+    "id": "komondor",
+    "name": "Komondor",
+    "api_breed_key": "komondor",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 2,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Dignified, brave, and loyal. The dog with dreadlocks.",
+    "tags": [
+      "guard",
+      "unique"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/komondor/n02105505_2270.jpg"
+  },
+  {
+    "id": "lhasa",
+    "name": "Lhasa Apso",
+    "api_breed_key": "lhasa",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 2,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Confident, smart, and comical. Aristocratic origins.",
+    "tags": [
+      "toy",
+      "apartment"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/lhasa/n02098413_2607.jpg"
+  },
+  {
+    "id": "saluki",
+    "name": "Saluki",
+    "api_breed_key": "saluki",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 3,
+      "barking_level": 1,
+      "grooming_needs": 2,
+      "cold_tolerance": 1,
+      "heat_tolerance": 5,
+      "kids_friendly": 3,
+      "independence_level": 5
+    },
+    "description": "Gentle, dignified, and independent. Ancient desert runner.",
+    "tags": [
+      "hound",
+      "quiet"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/saluki/n02091831_4626.jpg"
+  },
+  {
+    "id": "norwich",
+    "name": "Norwich Terrier",
+    "api_breed_key": "terrier/norwich",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Affectionate, alert, and curious. A perfect small companion.",
+    "tags": [
+      "terrier",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-norwich/n02094258_554.jpg"
+  },
+  {
+    "id": "briard",
+    "name": "Briard",
+    "api_breed_key": "briard",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Confident, smart, and faithful. A heart wrapped in fur.",
+    "tags": [
+      "herding",
+      "guard"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/briard/n02105251_1725.jpg"
+  },
+  {
+    "id": "finnishspitz",
+    "name": "Finnish Spitz",
+    "api_breed_key": "finnish/lapphund",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 3,
+      "barking_level": 5,
+      "grooming_needs": 3,
+      "cold_tolerance": 5,
+      "heat_tolerance": 2,
+      "kids_friendly": 4,
+      "independence_level": 4
+    },
+    "description": "Active, friendly, and faithful. Known as the 'Barking Bird Dog'.",
+    "tags": [
+      "hunting",
+      "vocal"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/finnish-lapphund/mochilamvan.jpg"
+  },
+  {
+    "id": "afghan",
+    "name": "Afghan Hound",
+    "api_breed_key": "hound/afghan",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 2,
+      "barking_level": 1,
+      "grooming_needs": 5,
+      "cold_tolerance": 3,
+      "heat_tolerance": 4,
+      "kids_friendly": 3,
+      "independence_level": 5
+    },
+    "description": "Independent, sweet, and silly. Requires hours of grooming.",
+    "tags": [
+      "hound",
+      "high_maintenance"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/hound-afghan/n02088094_5436.jpg"
+  },
+  {
+    "id": "bloodhound",
+    "name": "Bloodhound",
+    "api_breed_key": "hound/blood",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 4,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 4
+    },
+    "description": "Affectionate, stubborn, and gentle. The world's best nose.",
+    "tags": [
+      "hound",
+      "tracking"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/hound-blood/n02088466_4178.jpg"
+  },
+  {
+    "id": "bouvier",
+    "name": "Bouvier des Flandres",
+    "api_breed_key": "bouvier",
+    "specs": {
+      "protectiveness": 4,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 5,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Strong-willed, brave, and affectionate. A farm dog powerhouse.",
+    "tags": [
+      "herding",
+      "guard"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/bouvier/n02106382_611.jpg"
+  },
+  {
+    "id": "kuvasz",
+    "name": "Kuvasz",
+    "api_breed_key": "kuvasz",
+    "specs": {
+      "protectiveness": 5,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Protective, loyal, and patient. Royal guard dog of Hungary.",
+    "tags": [
+      "guard",
+      "giant"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/kuvasz/n02104029_1278.jpg"
+  },
+  {
+    "id": "schipperke",
+    "name": "Schipperke",
+    "api_breed_key": "schipperke",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 4,
+      "grooming_needs": 2,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Alert, curious, and intense. 'Little Captain' of the barge.",
+    "tags": [
+      "small",
+      "watchdog"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/schipperke/n02104365_7953.jpg"
+  },
+  {
+    "id": "borzoi",
+    "name": "Borzoi",
+    "api_breed_key": "borzoi",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 1,
+      "grooming_needs": 4,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 3,
+      "independence_level": 4
+    },
+    "description": "Quiet, graceful, and cat-like. Russian wolfhound.",
+    "tags": [
+      "hound",
+      "giant"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/borzoi/n02090622_6771.jpg"
+  },
+  {
+    "id": "bedlington",
+    "name": "Bedlington Terrier",
+    "api_breed_key": "terrier/bedlington",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Loyal, charming, and frolicking. Looks like a lamb.",
+    "tags": [
+      "terrier",
+      "hypoallergenic"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-bedlington/n02093647_322.jpg"
+  },
+  {
+    "id": "irishwolfhound",
+    "name": "Irish Wolfhound",
+    "api_breed_key": "wolfhound/irish",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 3,
+      "cold_tolerance": 3,
+      "heat_tolerance": 2,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Calm, dignified, and kindly. The tallest of all dogs.",
+    "tags": [
+      "giant",
+      "gentle"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/wolfhound-irish/n02090721_537.jpg"
+  },
+  {
+    "id": "italian",
+    "name": "Italian Greyhound",
+    "api_breed_key": "greyhound/italian",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 3,
+      "barking_level": 2,
+      "grooming_needs": 1,
+      "cold_tolerance": 1,
+      "heat_tolerance": 4,
+      "kids_friendly": 3,
+      "independence_level": 2
+    },
+    "description": "Alert, playful, and sensitive. A mini greyhound for the lap.",
+    "tags": [
+      "toy",
+      "apartment"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/greyhound-italian/n02091032_1894.jpg"
+  },
+  {
+    "id": "leonberg",
+    "name": "Leonberger",
+    "api_breed_key": "leonberg",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 5,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 4,
+      "cold_tolerance": 4,
+      "heat_tolerance": 2,
+      "kids_friendly": 5,
+      "independence_level": 2
+    },
+    "description": "Friendly, gentle, and playful. A huge family companion.",
+    "tags": [
+      "giant",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/leonberg/n02111129_4878.jpg"
+  },
+  {
+    "id": "tibetan",
+    "name": "Tibetan Terrier",
+    "api_breed_key": "terrier/tibetan",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 3,
+      "size": 3,
+      "trainability": 3,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3
+    },
+    "description": "Affectionate, sensitive, and clever. Not actually a terrier.",
+    "tags": [
+      "companion",
+      "hairy"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-tibetan/n02097474_4266.jpg"
+  },
+  {
+    "id": "coton",
+    "name": "Coton de Tulear",
+    "api_breed_key": "cotondetulear",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 3,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 5,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 2,
+      "hypoallergenic": true
+    },
+    "description": "Bright, happy-go-lucky, and charming. Royal dog of Madagascar.",
+    "tags": [
+      "toy",
+      "hypoallergenic"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/cotondetulear/IMG_20160830_202631573.jpg"
+  },
+  {
+    "id": "maltese",
+    "name": "Maltese",
+    "api_breed_key": "maltese",
+    "specs": {
+      "protectiveness": 1,
+      "energy_level": 2,
+      "size": 1,
+      "trainability": 4,
+      "barking_level": 2,
+      "grooming_needs": 5,
+      "cold_tolerance": 2,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 2,
+      "hypoallergenic": true
+    },
+    "description": "Gentle, lively, and affectionate. A classic small companion dog.",
+    "tags": [
+      "toy",
+      "hypoallergenic",
+      "companion"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/maltese/n02085936_5404.jpg"
+  },
+  {
+    "id": "kerryblue",
+    "name": "Kerry Blue Terrier",
+    "api_breed_key": "terrier-kerryblue",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 4,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Smart, spirited, and devoted. A versatile terrier with style.",
+    "tags": [
+      "terrier",
+      "hypoallergenic",
+      "smart"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-kerryblue/n02093859_262.jpg"
+  },
+  {
+    "id": "irishwaterspaniel",
+    "name": "Irish Water Spaniel",
+    "api_breed_key": "spaniel-irish",
+    "specs": {
+      "protectiveness": 3,
+      "energy_level": 4,
+      "size": 4,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 3,
+      "cold_tolerance": 4,
+      "heat_tolerance": 3,
+      "kids_friendly": 4,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Curly-coated, clever, and energetic. A bold water-loving retriever.",
+    "tags": [
+      "sporting",
+      "hypoallergenic",
+      "waterlover"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/spaniel-irish/n02102973_2449.jpg"
+  },
+  {
+    "id": "softcoatedwheaten",
+    "name": "Soft Coated Wheaten Terrier",
+    "api_breed_key": "terrier-wheaten",
+    "specs": {
+      "protectiveness": 2,
+      "energy_level": 4,
+      "size": 3,
+      "trainability": 4,
+      "barking_level": 3,
+      "grooming_needs": 4,
+      "cold_tolerance": 3,
+      "heat_tolerance": 3,
+      "kids_friendly": 5,
+      "independence_level": 3,
+      "hypoallergenic": true
+    },
+    "description": "Friendly, joyful, and adaptable. A happy terrier with a soft coat.",
+    "tags": [
+      "terrier",
+      "hypoallergenic",
+      "family"
+    ],
+    "image_url_endpoint": "https://images.dog.ceo/breeds/terrier-wheaten/n02098105_1024.jpg"
+  }
+]

@@ -15,16 +15,18 @@ class AuthRepositoryImpl implements AuthRepository {
     required FirebaseFirestore firestore,
     required PurchaseService purchaseService,
     required NonceService nonceService,
+    required FirebaseFunctions functions,
   }) : _nonceService = nonceService,
        _firebaseAuth = firebaseAuth,
        _firestore = firestore,
-       _purchaseService = purchaseService;
+       _purchaseService = purchaseService,
+       _functions = functions;
 
   final FirebaseAuth _firebaseAuth;
   final FirebaseFirestore _firestore;
   final PurchaseService _purchaseService;
   final NonceService _nonceService;
-  final FirebaseFunctions _functions = FirebaseFunctions.instance;
+  final FirebaseFunctions _functions;
 
   @override
   Stream<UserEntity> get user {
