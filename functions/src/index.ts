@@ -1171,89 +1171,172 @@ function aggregateFamilyAnswers(
   return result;
 }
 
+function formatFamilyConflictValues(
+  questionKey: string,
+  values: string[]
+): string[] {
+  const labelsByQuestion: Record<string, Record<string, string>> = {
+    living_space: {
+      "1": "a cozy apartment",
+      "3": "a house with a small yard",
+      "5": "a house with a large garden or farm",
+    },
+    dog_size: {
+      "1": "a small dog",
+      "3": "a medium dog",
+      "5": "a large or giant dog",
+    },
+    activity_level: {
+      "1": "low activity weekends",
+      "3": "casual walks and moderate activity",
+      "5": "hiking, running, and high activity",
+    },
+    experience: {
+      "1": "a first-time owner friendly dog",
+      "3": "a dog suited to someone with past dog experience",
+      "5": "a dog for an experienced owner or trainer",
+    },
+    time_commitment: {
+      "1": "a dog that is almost never alone",
+      "3": "a dog that can stay alone for a few hours",
+      "5": "a dog that can handle a full work day alone",
+    },
+    trainability_preference: {
+      "1": "an independent dog with more training challenge",
+      "5": "an eager-to-please dog that is easier to train",
+    },
+    kids: {
+      "true": "a dog suited to a home with small children",
+      "false": "a dog choice without small-child constraints",
+    },
+    climate: {
+      "1": "a dog suited to a hot climate",
+      "3": "a dog suited to mixed weather",
+      "5": "a dog suited to cold winters",
+    },
+    barking: {
+      "1": "a quiet dog",
+      "5": "a dog where barking is okay",
+    },
+    grooming: {
+      "1": "minimal grooming",
+      "5": "daily brushing or regular groomer visits",
+    },
+    hypoallergenic: {
+      "true": "a hypoallergenic or low-shedding dog",
+      "false": "a dog where shedding is fine",
+    },
+    budget: {
+      "1": "a budget-friendly dog",
+      "5": "a dog with a flexible or high budget",
+    },
+    dog_role: {
+      "1": "a companion or cuddler",
+      "3": "a balanced family dog and active companion",
+      "5": "an active partner or guard dog",
+    },
+  };
+
+  return values
+    .map((value) => String(value).trim())
+    .filter((value) => value.length > 0)
+    .map((value) => labelsByQuestion[questionKey]?.[value] ?? value);
+}
+
+function joinFamilyConflictValues(values: string[]): string {
+  if (values.length == 0) {
+    return "different things";
+  }
+
+  if (values.length == 1) {
+    return values[0];
+  }
+
+  if (values.length == 2) {
+    return `${values[0]} and ${values[1]}`;
+  }
+
+  return `${values.slice(0, -1).join(", ")}, and ${values[values.length - 1]}`;
+}
+
 function buildFamilyConflictMetadata(
   questionKey: string,
   values: string[]
 ): FamilyQuizConflict {
-  const formattedValues = values
-    .map((value) => String(value).trim())
-    .filter((value) => value.length > 0);
-
-  const fallbackDescription = formattedValues.length > 0
-    ? `Family members answered differently: ${formattedValues.join(", ")}.`
-    : "Family members answered differently on this question.";
+  const formattedValues = formatFamilyConflictValues(questionKey, values);
+  const readableValues = joinFamilyConflictValues(formattedValues);
 
   const conflictMap: Record<string, Omit<FamilyQuizConflict, "code">> = {
     living_space: {
       title: "Living space preferences differ",
-      description: fallbackDescription,
+      description: `Family members imagine ${readableValues}.`,
       severity: "medium",
     },
     activity_level: {
       title: "Activity expectations differ",
-      description: fallbackDescription,
+      description: `Family members expect ${readableValues}.`,
       severity: "medium",
     },
     experience: {
       title: "Dog experience levels differ",
-      description: fallbackDescription,
+      description: `Family members feel more comfortable with ${readableValues}.`,
       severity: "medium",
     },
     time_commitment: {
       title: "Daily time commitment differs",
-      description: fallbackDescription,
+      description: `Family members disagree between ${readableValues}.`,
       severity: "high",
     },
     kids: {
-      title: "Family expectations about kids differ",
-      description: fallbackDescription,
+      title: "Family needs around kids differ",
+      description: `Family members need ${readableValues}.`,
       severity: "high",
     },
     climate: {
       title: "Climate preferences differ",
-      description: fallbackDescription,
+      description: `Family members are picturing ${readableValues}.`,
       severity: "low",
     },
     barking: {
       title: "Noise tolerance differs",
-      description: fallbackDescription,
+      description: `Family members disagree between ${readableValues}.`,
       severity: "medium",
     },
     grooming: {
       title: "Grooming expectations differ",
-      description: fallbackDescription,
+      description: `Family members are split between ${readableValues}.`,
       severity: "medium",
     },
     trainability_preference: {
       title: "Training expectations differ",
-      description: fallbackDescription,
+      description: `Family members want ${readableValues}.`,
       severity: "medium",
     },
     dog_size: {
       title: "Preferred dog size differs",
-      description: fallbackDescription,
+      description: `Family members are choosing between ${readableValues}.`,
       severity: "medium",
     },
     dog_role: {
       title: "The dog's role differs between family members",
-      description: fallbackDescription,
+      description: `Family members picture ${readableValues}.`,
       severity: "medium",
     },
     budget: {
       title: "Budget expectations differ",
-      description: fallbackDescription,
+      description: `Family members are split between ${readableValues}.`,
       severity: "high",
     },
     hypoallergenic: {
       title: "Coat and allergy needs differ",
-      description: fallbackDescription,
+      description: `Family members need ${readableValues}.`,
       severity: "high",
     },
   };
 
   const metadata = conflictMap[questionKey] || {
     title: "Family preferences differ",
-    description: fallbackDescription,
+    description: `Family members want ${readableValues}.`,
     severity: "medium" as FamilyQuizConflictSeverity,
   };
 
