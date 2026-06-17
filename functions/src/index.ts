@@ -784,9 +784,13 @@ type FamilyQuizParticipant = {
   answers: FamilyQuizAnswers | null;
 };
 
+type FamilyQuizConflictSeverity = "low" | "medium" | "high";
+
 type FamilyQuizConflict = {
-  questionKey: string;
-  values: string[];
+  code: string;
+  title: string;
+  description: string;
+  severity: FamilyQuizConflictSeverity;
 };
 
 type FamilyQuizBreedMatch = {
@@ -1167,6 +1171,100 @@ function aggregateFamilyAnswers(
   return result;
 }
 
+function buildFamilyConflictMetadata(
+  questionKey: string,
+  values: string[]
+): FamilyQuizConflict {
+  const formattedValues = values
+    .map((value) => String(value).trim())
+    .filter((value) => value.length > 0);
+
+  const fallbackDescription = formattedValues.length > 0
+    ? `Family members answered differently: ${formattedValues.join(", ")}.`
+    : "Family members answered differently on this question.";
+
+  const conflictMap: Record<string, Omit<FamilyQuizConflict, "code">> = {
+    living_space: {
+      title: "Living space preferences differ",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    activity_level: {
+      title: "Activity expectations differ",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    experience: {
+      title: "Dog experience levels differ",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    time_commitment: {
+      title: "Daily time commitment differs",
+      description: fallbackDescription,
+      severity: "high",
+    },
+    kids: {
+      title: "Family expectations about kids differ",
+      description: fallbackDescription,
+      severity: "high",
+    },
+    climate: {
+      title: "Climate preferences differ",
+      description: fallbackDescription,
+      severity: "low",
+    },
+    barking: {
+      title: "Noise tolerance differs",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    grooming: {
+      title: "Grooming expectations differ",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    trainability_preference: {
+      title: "Training expectations differ",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    dog_size: {
+      title: "Preferred dog size differs",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    dog_role: {
+      title: "The dog's role differs between family members",
+      description: fallbackDescription,
+      severity: "medium",
+    },
+    budget: {
+      title: "Budget expectations differ",
+      description: fallbackDescription,
+      severity: "high",
+    },
+    hypoallergenic: {
+      title: "Coat and allergy needs differ",
+      description: fallbackDescription,
+      severity: "high",
+    },
+  };
+
+  const metadata = conflictMap[questionKey] || {
+    title: "Family preferences differ",
+    description: fallbackDescription,
+    severity: "medium" as FamilyQuizConflictSeverity,
+  };
+
+  return {
+    code: questionKey,
+    title: metadata.title,
+    description: metadata.description,
+    severity: metadata.severity,
+  };
+}
+
 function detectFamilyConflicts(
   answersList: FamilyQuizAnswers[]
 ): FamilyQuizConflict[] {
@@ -1179,15 +1277,14 @@ function detectFamilyConflicts(
     const normalizedValues = answersList
       .map((answers) => answers[key])
       .filter((value) => value !== undefined && value !== null)
-      .map(toSerializableValue);
+      .map(toSerializableValue)
+      .map((value) => String(value).trim())
+      .filter((value) => value.length > 0);
 
     const uniqueValues = [...new Set(normalizedValues)];
 
     if (uniqueValues.length > 1) {
-      conflicts.push({
-        questionKey: key,
-        values: uniqueValues,
-      });
+      conflicts.push(buildFamilyConflictMetadata(key, uniqueValues));
     }
   }
 

@@ -90,7 +90,7 @@ class FamilyQuizResultsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       children: [
         Text(
           '${result.participantCount} family members · ${result.matches.length} matches found',
@@ -107,18 +107,22 @@ class FamilyQuizResultsBody extends StatelessWidget {
 
             return Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: FamilyQuizBreedResultCard(
-                match: match,
-                rank: index + 1,
-              ).animate().fadeIn(
-                duration: 400.ms,
-                delay: (50 * index).ms,
-              ).slideX(
-                begin: 0.2,
-                end: 0,
-                duration: 400.ms,
-                curve: Curves.easeOutQuad,
-              ),
+              child:
+                  FamilyQuizBreedResultCard(
+                        match: match,
+                        rank: index + 1,
+                      )
+                      .animate()
+                      .fadeIn(
+                        duration: 400.ms,
+                        delay: (50 * index).ms,
+                      )
+                      .slideX(
+                        begin: 0.2,
+                        end: 0,
+                        duration: 400.ms,
+                        curve: Curves.easeOutQuad,
+                      ),
             );
           },
         ),

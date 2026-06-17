@@ -1,5 +1,6 @@
 import 'package:dogality/features/family_quiz/data/models/family_quiz_breed_match_model.dart';
 import 'package:dogality/features/family_quiz/data/models/family_quiz_conflict_model.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_conflict.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 
 class FamilyQuizResultModel extends FamilyQuizResult {
@@ -28,6 +29,7 @@ class FamilyQuizResultModel extends FamilyQuizResult {
               Map<String, dynamic>.from(item as Map),
             ),
           )
+          .where(_hasVisibleContent)
           .toList(),
       generatedAt:
           DateTime.tryParse(
@@ -35,6 +37,11 @@ class FamilyQuizResultModel extends FamilyQuizResult {
           ) ??
           DateTime.now(),
     );
+  }
+
+  static bool _hasVisibleContent(FamilyQuizConflict conflict) {
+    return conflict.title.trim().isNotEmpty ||
+        conflict.description.trim().isNotEmpty;
   }
 
   Map<String, dynamic> toMap() {
