@@ -34,17 +34,28 @@ class FamilyQuizConflictTile extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              _buildConflictText(conflict),
-              style: theme.textTheme.bodyMedium,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  conflict.title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  conflict.description,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    height: 1.35,
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.82),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
       ),
     );
-  }
-
-  String _buildConflictText(FamilyQuizConflict conflict) {
-    return '${conflict.title}: ${conflict.description}';
   }
 }
