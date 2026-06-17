@@ -1,7 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_results.dart';
-import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_results_screen.dart';
+import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizPastResultsScreen extends StatelessWidget {
