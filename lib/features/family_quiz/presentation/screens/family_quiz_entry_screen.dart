@@ -20,12 +20,22 @@ class FamilyQuizEntryScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final joinDialogAutoOpened = useState(false);
+
     useEffect(
       () {
-        if (autoOpenJoinDialog && prefilledSessionCode != null && prefilledSessionCode!.isNotEmpty) {
+        if (!joinDialogAutoOpened.value &&
+            autoOpenJoinDialog &&
+            prefilledSessionCode != null &&
+            prefilledSessionCode!.isNotEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             if (context.mounted) {
-              await _EntryBody(prefilledSessionCode: prefilledSessionCode).showJoinDialog(context);
+              await const _EntryBody().showJoinDialog(
+                context,
+                prefilledSessionCode: prefilledSessionCode,
+              );
+
+              joinDialogAutoOpened.value = true;
             }
           });
         }
@@ -46,7 +56,7 @@ class FamilyQuizEntryScreen extends HookWidget {
           if (state is FamilyQuizSessionLoading) {
             return const Center(child: CircularProgressIndicator());
           }
-          return _EntryBody(prefilledSessionCode: prefilledSessionCode);
+          return const _EntryBody();
         },
       ),
       bottomNavigationBar: const _EntryActionsBar(),
@@ -55,9 +65,7 @@ class FamilyQuizEntryScreen extends HookWidget {
 }
 
 class _EntryBody extends StatelessWidget {
-  const _EntryBody({this.prefilledSessionCode});
-
-  final String? prefilledSessionCode;
+  const _EntryBody();
 
   @override
   Widget build(BuildContext context) {
@@ -233,8 +241,8 @@ class _EntryBody extends StatelessWidget {
     );
   }
 
-  Future<void> showJoinDialog(BuildContext context) async {
-    final codeController = TextEditingController();
+  Future<void> showJoinDialog(BuildContext context, {String? prefilledSessionCode}) async {
+    final codeController = TextEditingController(text: prefilledSessionCode);
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
 
@@ -270,6 +278,7 @@ class _EntryBody extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             TextField(
+              enabled: prefilledSessionCode == null,
               controller: codeController,
               textCapitalization: TextCapitalization.characters,
               maxLength: 8,

@@ -98,6 +98,14 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final cardBg = isDark ? const Color(0xFF2A1F0E) : const Color(0xFFFFF6EB);
+    final borderColor = isDark ? const Color(0xFF5C3D1A) : const Color(0xFFF5D4A8);
+    final iconBg = isDark ? const Color(0xFF3D2A10) : const Color(0xFFFFE8CB);
+    final subtitleColor = isDark ? const Color(0xFFBBAA99) : Colors.grey.shade700;
+    const iconColor = Color(0xFFF08A00);
+
     final title = conflictCount == 1
         ? 'Your family differs on 1 preference'
         : 'Your family differs on $conflictCount preferences';
@@ -106,13 +114,11 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
         : 'Keep these differences in mind while reviewing the match list below. The full list of differences can be found at the bottom of the page.';
 
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF6EB),
+        color: cardBg,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: const Color(0xFFF5D4A8),
-        ),
+        border: Border.all(color: borderColor),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,13 +126,13 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
           Container(
             width: 36,
             height: 36,
-            decoration: const BoxDecoration(
-              color: Color(0xFFFFE8CB),
+            decoration: BoxDecoration(
+              color: iconBg,
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.people_alt_rounded,
-              color: Color(0xFFF08A00),
+              color: iconColor,
               size: 20,
             ),
           ),
@@ -145,7 +151,7 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
                 Text(
                   subtitle,
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: Colors.grey[700],
+                    color: subtitleColor,
                     height: 1.35,
                   ),
                 ),
