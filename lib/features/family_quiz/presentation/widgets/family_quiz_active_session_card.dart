@@ -86,10 +86,15 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
     );
   }
 
-  static String _formatDateTime(DateTime value) {
-    final date = value.toLocal();
+  String _formatDateTime(DateTime dateTime) {
+    final date = dateTime.toLocal();
+    final day = date.day.toString().padLeft(2, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    final year = date.year;
+    
     final hour = date.hour.toString().padLeft(2, '0');
     final minute = date.minute.toString().padLeft(2, '0');
-    return '${date.day}.${date.month}.${date.year} $hour:$minute';
+
+    return '$day.$month.$year, $hour:$minute';
   }
 }
