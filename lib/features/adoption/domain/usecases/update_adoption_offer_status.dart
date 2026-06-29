@@ -1,23 +1,19 @@
-import 'package:dartz/dartz.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/usecases/usecase.dart';
-import '../entities/adoption_offer.dart';
-import '../repositories/adoption_repository.dart';
+import 'package:dogality/core/errors/failures.dart';
+import 'package:dogality/core/utils/result.dart';
+import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
+import 'package:dogality/features/adoption/domain/repositories/adoption_repository.dart';
 
-class UpdateAdoptionOfferStatus
-    implements UseCase<void, UpdateAdoptionOfferStatusParams> {
+class UpdateAdoptionOfferStatus {
   const UpdateAdoptionOfferStatus(this._repository);
 
   final AdoptionRepository _repository;
 
-  @override
-  Future<Either<Failure, void>> call(UpdateAdoptionOfferStatusParams params) =>
+  Future<Result<void, AppFailure>> call(UpdateAdoptionOfferStatusParams params) =>
       _repository.updateOfferStatus(params.offerId, params.status);
 }
 
 class UpdateAdoptionOfferStatusParams {
-  const UpdateAdoptionOfferStatusParams(
-      {required this.offerId, required this.status});
+  const UpdateAdoptionOfferStatusParams({required this.offerId, required this.status});
 
   final String offerId;
   final AdoptionStatus status;
