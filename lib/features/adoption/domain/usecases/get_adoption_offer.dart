@@ -1,15 +1,12 @@
-import 'package:dartz/dartz.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/usecases/usecase.dart';
-import '../entities/adoption_offer.dart';
-import '../repositories/adoption_repository.dart';
+import 'package:dogality/core/errors/failures.dart';
+import 'package:dogality/core/utils/result.dart';
+import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
+import 'package:dogality/features/adoption/domain/repositories/adoption_repository.dart';
 
-class GetAdoptionOffer implements UseCase<AdoptionOffer, String> {
+class GetAdoptionOffer {
   const GetAdoptionOffer(this._repository);
 
   final AdoptionRepository _repository;
 
-  @override
-  Future<Either<Failure, AdoptionOffer>> call(String offerId) =>
-      _repository.getOffer(offerId);
+  Future<Result<AdoptionOffer, AppFailure>> call(String offerId) => _repository.getOffer(offerId);
 }

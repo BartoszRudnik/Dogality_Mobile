@@ -7,7 +7,7 @@ import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
 import 'package:dogality/features/adoption/domain/entities/shelter.dart';
 
 abstract class AdoptionRepository {
-  Future<Result<AppFailure, List<AdoptionOffer>>> getOffers(
+  Future<Result<List<AdoptionOffer>, AppFailure>> getOffers(
     AdoptionFilter filter, {
     String? cursor,
   });
