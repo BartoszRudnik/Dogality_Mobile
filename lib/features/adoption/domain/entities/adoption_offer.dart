@@ -51,6 +51,29 @@ class AdoptionOffer extends Equatable {
   String? get primaryPhoto => photos.isNotEmpty ? photos.first : null;
   bool get isAvailable => status == AdoptionStatus.active || status == AdoptionStatus.reserved;
 
+  AdoptionOffer copyWithShelter(Shelter shelter) {
+    return AdoptionOffer(
+      id: id,
+      shelterId: shelterId,
+      dogName: dogName,
+      breedTags: breedTags,
+      ageYears: ageYears,
+      ageMonths: ageMonths,
+      size: size,
+      sex: sex,
+      city: city,
+      region: region,
+      temperamentTags: temperamentTags,
+      photos: photos,
+      status: status,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      healthNotes: healthNotes,
+      description: description,
+      shelter: shelter,
+    );
+  }
+
   @override
   List<Object?> get props => [
     id,
