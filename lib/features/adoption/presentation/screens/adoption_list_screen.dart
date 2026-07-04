@@ -16,11 +16,10 @@ class AdoptionListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Adopcja'),
+        title: const Text('Adopt a Dog'),
         actions: [
           IconButton(
             icon: const Icon(Icons.tune),
-            tooltip: 'Filtruj',
             onPressed: () => _showFilterSheet(context),
           ),
         ],
@@ -47,16 +46,22 @@ class AdoptionListScreen extends StatelessWidget {
                 }
                 if (state is AdoptionListError) {
                   return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(state.message),
-                        const SizedBox(height: 16),
-                        ElevatedButton(
-                          onPressed: () => context.read<AdoptionListCubit>().refresh(),
-                          child: const Text('Spróbuj ponownie'),
-                        ),
-                      ],
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            state.message,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: () => context.read<AdoptionListCubit>().refresh(),
+                            child: const Text('Try again'),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 }
@@ -109,7 +114,7 @@ class AdoptionListScreen extends StatelessWidget {
   void _showFilterSheet(BuildContext context) {
     // TODO: implement AdoptionFilterSheet (post-MVP)
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Filtry – wkrótce')),
+      const SnackBar(content: Text('Filters – coming soon')),
     );
   }
 }
