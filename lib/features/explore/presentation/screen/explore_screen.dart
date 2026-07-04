@@ -13,19 +13,15 @@ class ExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ExploreCubit, ExploreState>(
       builder: (context, state) {
-        final isSelectionMode =
-            (state is ExploreLoaded) && state.isSelectionMode;
-        final selectedCount = (state is ExploreLoaded)
-            ? state.selectedIds.length
-            : 0;
+        final isSelectionMode = (state is ExploreLoaded) && state.isSelectionMode;
+        final selectedCount = (state is ExploreLoaded) ? state.selectedIds.length : 0;
         final theme = Theme.of(context);
 
         return Scaffold(
           floatingActionButton: (isSelectionMode && selectedCount == 2)
               ? FloatingActionButton.extended(
                   onPressed: () async {
-                    final cubit = context.read<ExploreCubit>()
-                      ..logComparison().ignore();
+                    final cubit = context.read<ExploreCubit>()..logComparison().ignore();
 
                     final selectedBreeds = cubit.getSelectedBreeds();
 

@@ -13,7 +13,7 @@ class AdoptionDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<AdoptionDetailsCubit>(
-      create: (_) => sl<AdoptionDetailsCubit>()..load(offerId),
+      create: (_) => sl<AdoptionDetailsCubit>()..load(offerId).ignore(),
       child: AdoptionDetailsScreen(offerId: offerId, heroTag: heroTag),
     );
   }

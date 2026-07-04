@@ -52,7 +52,7 @@ class BreedDetailsFAB extends HookWidget {
             ..showSnackBar(
               SnackBar(
                 content: Text(
-                  wasFavorite ? 'Removed from My Dogality' : 'Saved to My Dogality!',
+                  wasFavorite ? 'Removed from your profile' : 'Saved to your profile',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
