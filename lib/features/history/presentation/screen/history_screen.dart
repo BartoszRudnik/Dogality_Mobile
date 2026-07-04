@@ -20,7 +20,7 @@ class HistoryScreen extends HookWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            'My Dogality',
+            'Profile',
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w600,
             ),

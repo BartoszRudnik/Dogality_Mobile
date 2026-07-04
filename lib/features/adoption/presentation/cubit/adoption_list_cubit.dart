@@ -19,6 +19,14 @@ class AdoptionListCubit extends Cubit<AdoptionListState> {
 
   AdoptionFilter _currentFilter = const AdoptionFilter.empty();
 
+  bool _hasLoadedOnce = false;
+
+  Future<void> loadIfNeeded(AdoptionFilter filter) async {
+    if (_hasLoadedOnce) return;
+    _hasLoadedOnce = true;
+    await load(filter);
+  }
+
   Future<void> load(AdoptionFilter filter) async {
     _currentFilter = filter;
     emit(AdoptionListLoading());

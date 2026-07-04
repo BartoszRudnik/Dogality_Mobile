@@ -16,16 +16,20 @@ class AdoptionListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final filter = initialFilter ?? const AdoptionFilter.empty();
+
     return MultiBlocProvider(
       providers: [
         BlocProvider<AdoptionFilterCubit>(
-          create: (_) => sl<AdoptionFilterCubit>(),
+          create: (_) => sl<AdoptionFilterCubit>()..updateFilter(filter),
         ),
         BlocProvider<AdoptionListCubit>(
-          create: (_) => sl<AdoptionListCubit>()..load(initialFilter ?? const AdoptionFilter.empty()).ignore(),
+          create: (_) => sl<AdoptionListCubit>()..load(filter).ignore(),
         ),
       ],
-      child: AdoptionListScreen(initialFilter: initialFilter),
+      child: AdoptionListScreen(
+        initialFilter: filter,
+      ),
     );
   }
 }
