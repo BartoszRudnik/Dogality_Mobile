@@ -1,6 +1,6 @@
 {
-    "name": "adoption_admin_web",
-    "short_name": "adoption_admin_web",
+    "name": "Adoption Admin Web",
+    "short_name": "Admin Web",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
