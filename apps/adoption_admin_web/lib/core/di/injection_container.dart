@@ -1,14 +1,18 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
-import '../../features/shelters/presentation/cubit/shelter_session_cubit.dart';
 import '../../features/offers/presentation/cubit/offers_cubit.dart';
+import '../../features/shelters/presentation/cubit/shelter_session_cubit.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initInjectionContainer() async {
   sl
-    ..registerFactory<AuthCubit>(AuthCubit.new)
-    ..registerFactory<ShelterSessionCubit>(ShelterSessionCubit.new)
+    ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
+    ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    ..registerFactory<AuthCubit>(() => AuthCubit(sl()))
+    ..registerFactory<ShelterSessionCubit>(() => ShelterSessionCubit(sl()))
     ..registerFactory<OffersCubit>(OffersCubit.new);
 }
