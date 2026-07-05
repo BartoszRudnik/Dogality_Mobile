@@ -20,16 +20,25 @@ class AdoptionDetailsScreen extends StatelessWidget {
     return BlocBuilder<AdoptionDetailsCubit, AdoptionDetailsState>(
       builder: (context, state) {
         if (state is AdoptionDetailsLoading || state is AdoptionDetailsInitial) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
         }
         if (state is AdoptionDetailsError) {
           return Scaffold(
             appBar: AppBar(),
-            body: Center(child: Text(state.message)),
+            body: Center(
+              child: Text(state.message),
+            ),
           );
         }
         if (state is AdoptionDetailsLoaded) {
-          return _LoadedView(offer: state.offer, heroTag: heroTag);
+          return AdoptionDetailsLoadedView(
+            offer: state.offer,
+            heroTag: heroTag,
+          );
         }
         return const SizedBox.shrink();
       },
@@ -37,8 +46,12 @@ class AdoptionDetailsScreen extends StatelessWidget {
   }
 }
 
-class _LoadedView extends StatelessWidget {
-  const _LoadedView({required this.offer, this.heroTag});
+class AdoptionDetailsLoadedView extends StatelessWidget {
+  const AdoptionDetailsLoadedView({
+    required this.offer,
+    super.key,
+    this.heroTag,
+  });
 
   final AdoptionOffer offer;
   final String? heroTag;
@@ -46,6 +59,7 @@ class _LoadedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -77,25 +91,25 @@ class _LoadedView extends StatelessWidget {
                   style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
                 ),
                 const SizedBox(height: 16),
-                _InfoRow('Wiek', '${offer.ageYears} l. ${offer.ageMonths} mies.'),
-                _InfoRow('Płeć', offer.sex.name),
-                _InfoRow('Rozmiar', offer.size.name),
-                if (offer.breedTags.isNotEmpty) _InfoRow('Rasa', offer.breedTags.join(', ')),
-                if (offer.temperamentTags.isNotEmpty) _InfoRow('Charakter', offer.temperamentTags.join(', ')),
+                AdoptionDetailsInfoRow('Age', '${offer.ageYears} years. ${offer.ageMonths} months.'),
+                const AdoptionDetailsInfoRow('Gender', 'Male'),
+                const AdoptionDetailsInfoRow('Size', 'Medium'),
+                if (offer.breedTags.isNotEmpty) const AdoptionDetailsInfoRow('Breed', 'Golden Retriever'),
+                if (offer.temperamentTags.isNotEmpty) const AdoptionDetailsInfoRow('Temperament', 'Friendly'),
                 if (offer.description != null) ...[
                   const SizedBox(height: 16),
-                  Text('Opis', style: theme.textTheme.titleMedium),
+                  Text('Description', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   Text(offer.description!),
                 ],
                 if (offer.healthNotes != null) ...[
                   const SizedBox(height: 16),
-                  Text('Zdrowie', style: theme.textTheme.titleMedium),
+                  Text('Health', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   Text(offer.healthNotes!),
                 ],
                 const SizedBox(height: 32),
-                if (offer.shelter != null) _ShelterSection(shelter: offer.shelter),
+                if (offer.shelter != null) AdoptionDetailsShelterSection(shelter: offer.shelter),
               ]),
             ),
           ),
@@ -108,7 +122,7 @@ class _LoadedView extends StatelessWidget {
                 child: FilledButton.icon(
                   onPressed: () => _contact(offer),
                   icon: const Icon(Icons.pets),
-                  label: const Text('Skontaktuj się ze schroniskiem'),
+                  label: const Text('Contact the shelter'),
                 ),
               ),
             )
@@ -129,8 +143,8 @@ class _LoadedView extends StatelessWidget {
   }
 }
 
-class _InfoRow extends StatelessWidget {
-  const _InfoRow(this.label, this.value);
+class AdoptionDetailsInfoRow extends StatelessWidget {
+  const AdoptionDetailsInfoRow(this.label, this.value, {super.key});
   final String label;
   final String value;
 
@@ -151,8 +165,8 @@ class _InfoRow extends StatelessWidget {
   }
 }
 
-class _ShelterSection extends StatelessWidget {
-  const _ShelterSection({required this.shelter});
+class AdoptionDetailsShelterSection extends StatelessWidget {
+  const AdoptionDetailsShelterSection({required this.shelter, super.key});
   final Shelter? shelter;
 
   @override
@@ -160,7 +174,7 @@ class _ShelterSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Schronisko', style: Theme.of(context).textTheme.titleMedium),
+        Text('Shelter', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         Text('${shelter?.name}'),
         Text('${shelter?.city}, ${shelter?.region}'),

@@ -14,11 +14,11 @@ class AdoptionFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chips = <String>[
-      if (filter.breedTag != null) 'Rasa: ${filter.breedTag}',
-      if (filter.city != null) 'Miasto: ${filter.city}',
+      if (filter.breedTag != null) 'Breed: ${filter.breedTag}',
+      if (filter.city != null) 'City: ${filter.city}',
       if (filter.region != null) 'Region: ${filter.region}',
-      if (filter.size != null) 'Rozmiar: ${filter.size!.name}',
-      if (filter.maxAgeYears != null) 'Max wiek: ${filter.maxAgeYears} l.',
+      if (filter.size != null) 'Size: ${filter.size!.name}',
+      if (filter.maxAgeYears != null) 'Max age: ${filter.maxAgeYears} years',
       ...filter.temperamentTags.map((t) => t),
     ];
 
@@ -40,7 +40,7 @@ class AdoptionFilterBar extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.close, size: 20),
-            tooltip: 'Wyczyść filtry',
+            tooltip: 'Clear filters',
             onPressed: onClear,
           ),
         ],
