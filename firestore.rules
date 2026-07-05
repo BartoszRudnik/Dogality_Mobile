@@ -115,6 +115,53 @@ service cloud.firestore {
     }
 
     // ─────────────────────────────────────────────
+    // SHELTERS
+    // Katalog schronisk — tylko odczyt dla zalogowanych.
+    // Zapis wyłącznie przez Cloud Functions/Admin SDK,
+    // bo klient nie zarządza schroniskami samodzielnie.
+    // ─────────────────────────────────────────────
+
+    match /shelters/{shelterId} {
+      allow read: if isSignedIn();
+      allow write: if false; // tylko Admin SDK / panel administracyjny
+    }
+
+    // ─────────────────────────────────────────────
+    // ADOPTION OFFERS
+    // Ogłoszenia adopcyjne — publiczny odczyt dla
+    // zalogowanych. Tworzenie dozwolone dla klienta
+    // z walidacją pól i wartości enumów; status może
+    // być aktualizowany tylko na dozwolone wartości.
+    // ─────────────────────────────────────────────
+
+    match /adoption_offers/{offerId} {
+      allow read: if isSignedIn();
+
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly([
+            'shelterId', 'dogName', 'breedTags', 'ageYears', 'ageMonths',
+            'size', 'sex', 'city', 'region', 'temperamentTags',
+            'healthNotes', 'description', 'photos', 'status',
+            'createdAt', 'updatedAt'
+          ])
+        && request.resource.data.keys().hasAll([
+            'shelterId', 'dogName', 'breedTags', 'ageYears', 'ageMonths',
+            'size', 'sex', 'city', 'region', 'temperamentTags',
+            'photos', 'status', 'createdAt', 'updatedAt'
+          ])
+        && request.resource.data.size in ['small', 'medium', 'large', 'giant']
+        && request.resource.data.sex in ['male', 'female', 'unknown']
+        && request.resource.data.status == 'active';
+
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden'];
+
+      allow delete: if false; // brak usuwania z klienta
+    }
+
+    // ─────────────────────────────────────────────
     // FALLBACK
     // Blokuj wszystko co nie jest explicite wymienione.
     // ─────────────────────────────────────────────
