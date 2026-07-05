@@ -16,20 +16,20 @@ class AdoptionEmptyState extends StatelessWidget {
             const Icon(Icons.search_off, size: 64, color: Colors.grey),
             const SizedBox(height: 16),
             const Text(
-              'Brak ofert',
+              'No dogs found',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             const Text(
-              'Nie znaleźliśmy psów spełniających te kryteria.\nSpróbuj zmienić filtry.',
+              "We didn't find any dogs matching your criteria.\nTry changing the filters.",
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey),
             ),
             if (onResetFilter != null) ...[
               const SizedBox(height: 24),
-              OutlinedButton(
+              ElevatedButton(
                 onPressed: onResetFilter,
-                child: const Text('Wyczyść filtry'),
+                child: const Text('Clear filters'),
               ),
             ],
           ],

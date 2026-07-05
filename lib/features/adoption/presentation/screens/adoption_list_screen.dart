@@ -2,6 +2,7 @@ import 'package:dogality/features/adoption/domain/entities/adoption_filter.dart'
 import 'package:dogality/features/adoption/presentation/cubit/adoption_filter_cubit.dart';
 import 'package:dogality/features/adoption/presentation/cubit/adoption_list_cubit.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_empty_state.dart';
+import 'package:dogality/features/adoption/presentation/widgets/adoption_error_view.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_filter_bar.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_offer_card.dart';
 import 'package:flutter/material.dart';
@@ -45,25 +46,7 @@ class AdoptionListScreen extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (state is AdoptionListError) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            state.message,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            onPressed: () => context.read<AdoptionListCubit>().refresh(),
-                            child: const Text('Try again'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
+                  return AdoptionErrorView(message: state.message);
                 }
                 if (state is AdoptionListLoaded) {
                   if (state.offers.isEmpty) {
@@ -74,6 +57,7 @@ class AdoptionListScreen extends StatelessWidget {
                       },
                     );
                   }
+                  
                   return NotificationListener<ScrollNotification>(
                     onNotification: (notification) {
                       if (notification.metrics.pixels >= notification.metrics.maxScrollExtent - 200) {

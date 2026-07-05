@@ -90,12 +90,12 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (status) {
-      AdoptionStatus.active => ('Dostępny', Colors.green),
-      AdoptionStatus.reserved => ('Zarezerwowany', Colors.orange),
-      AdoptionStatus.adopted => ('Adoptowany', Colors.grey),
-      AdoptionStatus.hidden => ('Ukryty', Colors.red),
+      AdoptionStatus.active => ('Available', Colors.green),
+      AdoptionStatus.reserved => ('Reserved', Colors.orange),
+      AdoptionStatus.adopted => ('Adopted', Colors.grey),
+      AdoptionStatus.hidden => ('Hidden', Colors.red),
     };
-    
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
