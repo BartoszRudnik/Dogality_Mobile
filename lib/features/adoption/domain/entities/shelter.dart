@@ -10,6 +10,8 @@ class Shelter extends Equatable {
     required this.verified,
     required this.createdAt,
     required this.updatedAt,
+    required this.ownerId,
+    required this.adminIds,
     this.address,
     this.contactEmail,
     this.contactPhone,
@@ -24,6 +26,8 @@ class Shelter extends Equatable {
   final bool verified;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String ownerId;
+  final List<String> adminIds;
   final String? address;
   final String? contactEmail;
   final String? contactPhone;
@@ -43,5 +47,7 @@ class Shelter extends Equatable {
     contactEmail,
     contactPhone,
     websiteUrl,
+    ownerId,
+    adminIds,
   ];
 }
