@@ -11,6 +11,8 @@ class ShelterModel extends Shelter {
     required super.verified,
     required super.createdAt,
     required super.updatedAt,
+    required super.ownerId,
+    required super.adminIds,
     super.address,
     super.contactEmail,
     super.contactPhone,
@@ -19,6 +21,7 @@ class ShelterModel extends Shelter {
 
   factory ShelterModel.fromFirestore(DocumentSnapshot doc) {
     final d = doc.data()! as Map<String, dynamic>;
+
     return ShelterModel(
       id: doc.id,
       name: d['name'] as String,
@@ -32,6 +35,8 @@ class ShelterModel extends Shelter {
       contactEmail: d['contactEmail'] as String?,
       contactPhone: d['contactPhone'] as String?,
       websiteUrl: d['websiteUrl'] as String?,
+      ownerId: d['ownerId'] as String,
+      adminIds: List<String>.from(d['adminIds'] as List? ?? const []),
     );
   }
 
@@ -43,6 +48,9 @@ class ShelterModel extends Shelter {
     'verified': verified,
     'createdAt': Timestamp.fromDate(createdAt),
     'updatedAt': Timestamp.fromDate(updatedAt),
+    'ownerId': ownerId,
+    'adminIds': adminIds,
+
     if (address != null) 'address': address,
     if (contactEmail != null) 'contactEmail': contactEmail,
     if (contactPhone != null) 'contactPhone': contactPhone,
