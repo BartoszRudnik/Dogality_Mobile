@@ -50,10 +50,69 @@ class OffersListPage extends StatelessWidget {
   }
 }
 
-class _OffersListView extends StatelessWidget {
+enum _OfferSortMode {
+  newestFirst,
+  missingPhotosFirst,
+}
+
+class _OffersListView extends StatefulWidget {
   const _OffersListView({required this.shelterId});
 
   final String shelterId;
+
+  @override
+  State<_OffersListView> createState() => _OffersListViewState();
+}
+
+class _OffersListViewState extends State<_OffersListView> {
+  String? _statusFilter;
+  bool _attentionFilter = false;
+  _OfferSortMode _sortMode = _OfferSortMode.newestFirst;
+  int _attentionHiddenDays = 14;
+
+  bool _isHiddenOlderThanXDays(AdoptionOfferVm item) {
+    if (item.status != 'hidden' || item.createdAt == null) return false;
+    final cutoff = DateTime.now().subtract(Duration(days: _attentionHiddenDays));
+    return item.createdAt!.isBefore(cutoff);
+  }
+
+  List<AdoptionOfferVm> _attentionCandidates(List<AdoptionOfferVm> items) {
+    return items.where((item) {
+      if (item.photoCount == 0) return true;
+      if (_isHiddenOlderThanXDays(item)) return true;
+      return false;
+    }).toList();
+  }
+
+  List<AdoptionOfferVm> _applyFilterAndSort(List<AdoptionOfferVm> items) {
+    Iterable<AdoptionOfferVm> filtered = items;
+
+    if (_attentionFilter) {
+      filtered = _attentionCandidates(filtered.toList());
+    }
+
+    if (_statusFilter != null) {
+      filtered = filtered.where((item) => item.status == _statusFilter);
+    }
+
+    final result = filtered.toList();
+
+    result.sort((a, b) {
+      if (_sortMode == _OfferSortMode.missingPhotosFirst) {
+        final aMissing = a.photoCount == 0 ? 0 : 1;
+        final bMissing = b.photoCount == 0 ? 0 : 1;
+        if (aMissing != bMissing) {
+          return aMissing.compareTo(bMissing);
+        }
+      }
+
+      final aDate = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+      final bDate = b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+      return bDate.compareTo(aDate);
+    });
+
+    return result;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,128 +121,250 @@ class _OffersListView extends StatelessWidget {
       body: BlocBuilder<OffersCubit, OffersState>(
         builder: (context, state) {
           final stats = _DashboardStats.fromItems(state.items);
+          final visibleItems = _applyFilterAndSort(state.items);
+          final attentionItems = _attentionCandidates(state.items);
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'My adoption offers',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Manage active, reserved, adopted and hidden dogs.',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 24),
-              _StatsGrid(stats: stats),
-              const SizedBox(height: 24),
-              Expanded(
-                child: Builder(
-                  builder: (_) {
-                    if (state.status == OffersStatus.loading) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-
-                    if (state.status == OffersStatus.failure) {
-                      return Center(
-                        child: Text(state.errorMessage ?? 'Failed to load offers'),
-                      );
-                    }
-
-                    if (state.items.isEmpty) {
-                      return const Center(child: Text('No offers yet.'));
-                    }
-
-                    return ListView.separated(
-                      itemCount: state.items.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
-                      itemBuilder: (context, index) {
-                        final item = state.items[index];
-
-                        return Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFFE5E7EB)),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 72,
-                                height: 72,
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFF3F4F6),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: item.photoUrl != null
-                                    ? ClipRRect(
-                                        borderRadius: BorderRadius.circular(12),
-                                        child: Image.network(
-                                          item.photoUrl!,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      )
-                                    : const Icon(Icons.pets),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      item.dogName,
-                                      style: Theme.of(context).textTheme.titleMedium,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text('${item.city}, ${item.region}'),
-                                    const SizedBox(height: 6),
-                                    Row(
-                                      children: [
-                                        _StatusChip(status: item.status),
-                                        const SizedBox(width: 8),
-                                        Flexible(child: Text(item.createdAtLabel)),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text('Photos: ${item.photoCount}'),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  OutlinedButton(
-                                    onPressed: () => context.go('/offers/${item.id}'),
-                                    child: const Text('Open'),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  OutlinedButton(
-                                    onPressed: () => context.go('/offers/${item.id}/edit'),
-                                    child: const Text('Edit'),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  OutlinedButton(
-                                    onPressed: () => context.go(
-                                      '/offers/${item.id}/photos?shelterId=$shelterId',
-                                    ),
-                                    child: const Text('Photos'),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        );
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'My adoption offers',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Manage active, reserved, adopted and hidden dogs.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 24),
+                _StatsGrid(
+                  stats: stats,
+                  onFilterSelected: (status) {
+                    setState(() {
+                      _statusFilter = _statusFilter == status ? null : status;
+                      _attentionFilter = false;
+                    });
+                  },
+                  selectedStatus: _statusFilter,
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    _SortButton(
+                      label: 'Newest first',
+                      selected: _sortMode == _OfferSortMode.newestFirst,
+                      onTap: () {
+                        setState(() {
+                          _sortMode = _OfferSortMode.newestFirst;
+                        });
                       },
-                    );
+                    ),
+                    const SizedBox(width: 12),
+                    _SortButton(
+                      label: 'Missing photos first',
+                      selected: _sortMode == _OfferSortMode.missingPhotosFirst,
+                      onTap: () {
+                        setState(() {
+                          _sortMode = _OfferSortMode.missingPhotosFirst;
+                        });
+                      },
+                    ),
+                    const Spacer(),
+                    DropdownButton<int>(
+                      value: _attentionHiddenDays,
+                      items: const [
+                        DropdownMenuItem(value: 7, child: Text('Hidden > 7 days')),
+                        DropdownMenuItem(value: 14, child: Text('Hidden > 14 days')),
+                        DropdownMenuItem(value: 30, child: Text('Hidden > 30 days')),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() => _attentionHiddenDays = value);
+                        }
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                _AttentionSection(
+                  items: attentionItems,
+                  hiddenDays: _attentionHiddenDays,
+                  active: _attentionFilter,
+                  onTap: () {
+                    setState(() {
+                      _attentionFilter = !_attentionFilter;
+                      if (_attentionFilter) {
+                        _statusFilter = null;
+                      }
+                    });
                   },
                 ),
-              ),
-            ],
+                const SizedBox(height: 24),
+                if (state.status == OffersStatus.loading)
+                  const Center(child: CircularProgressIndicator())
+                else if (state.status == OffersStatus.failure)
+                  Center(
+                    child: Text(state.errorMessage ?? 'Failed to load offers'),
+                  )
+                else if (visibleItems.isEmpty)
+                  const Center(child: Text('No offers yet.'))
+                else
+                  ListView.separated(
+                    itemCount: visibleItems.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final item = visibleItems[index];
+
+                      return Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: const Color(0xFFE5E7EB)),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 72,
+                              height: 72,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF3F4F6),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: item.photoUrl != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.network(
+                                        item.photoUrl!,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : const Icon(Icons.pets),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item.dogName,
+                                    style: Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text('${item.city}, ${item.region}'),
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    children: [
+                                      _StatusChip(status: item.status),
+                                      const SizedBox(width: 8),
+                                      Flexible(child: Text(item.createdAtLabel)),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text('Photos: ${item.photoCount}'),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                OutlinedButton(
+                                  onPressed: () => context.go('/offers/${item.id}'),
+                                  child: const Text('Open'),
+                                ),
+                                const SizedBox(height: 8),
+                                OutlinedButton(
+                                  onPressed: () => context.go('/offers/${item.id}/edit'),
+                                  child: const Text('Edit'),
+                                ),
+                                const SizedBox(height: 8),
+                                OutlinedButton(
+                                  onPressed: () => context.go(
+                                    '/offers/${item.id}/photos?shelterId=${widget.shelterId}',
+                                  ),
+                                  child: const Text('Photos'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _AttentionSection extends StatelessWidget {
+  const _AttentionSection({
+    required this.items,
+    required this.hiddenDays,
+    required this.active,
+    required this.onTap,
+  });
+
+  final List<AdoptionOfferVm> items;
+  final int hiddenDays;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: active ? const Color(0xFFFEF3C7) : const Color(0xFFFFFBEB),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: active ? const Color(0xFFF59E0B) : const Color(0xFFFDE68A),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Requires attention',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            if (items.isEmpty)
+              const Text('No urgent items right now.')
+            else
+              Column(
+                children: items.map((item) {
+                  final reason = item.photoCount == 0 ? 'No photos' : 'Hidden for more than $hiddenDays days';
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.warning_amber_outlined,
+                          color: Color(0xFFB45309),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text('${item.dogName} • $reason'),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -221,9 +402,15 @@ class _DashboardStats {
 }
 
 class _StatsGrid extends StatelessWidget {
-  const _StatsGrid({required this.stats});
+  const _StatsGrid({
+    required this.stats,
+    required this.onFilterSelected,
+    required this.selectedStatus,
+  });
 
   final _DashboardStats stats;
+  final ValueChanged<String> onFilterSelected;
+  final String? selectedStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -232,31 +419,37 @@ class _StatsGrid extends StatelessWidget {
         label: 'Total offers',
         value: stats.total.toString(),
         icon: Icons.dashboard_outlined,
+        status: null,
       ),
       _StatCardData(
         label: 'Active',
         value: stats.active.toString(),
         icon: Icons.pets_outlined,
+        status: 'active',
       ),
       _StatCardData(
         label: 'Reserved',
         value: stats.reserved.toString(),
         icon: Icons.schedule_outlined,
+        status: 'reserved',
       ),
       _StatCardData(
         label: 'Adopted',
         value: stats.adopted.toString(),
         icon: Icons.favorite_outline,
+        status: 'adopted',
       ),
       _StatCardData(
         label: 'Hidden',
         value: stats.hidden.toString(),
         icon: Icons.visibility_off_outlined,
+        status: 'hidden',
       ),
       _StatCardData(
         label: 'Missing photos',
         value: stats.missingPhotos.toString(),
         icon: Icons.image_not_supported_outlined,
+        status: null,
       ),
     ];
 
@@ -283,29 +476,36 @@ class _StatsGrid extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final card = cards[index];
+            final isSelected = card.status != null && card.status == selectedStatus;
 
-            return Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5E7EB)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(card.icon, color: const Color(0xFF6B7280)),
-                  const Spacer(),
-                  Text(
-                    card.value,
-                    style: Theme.of(context).textTheme.headlineSmall,
+            return InkWell(
+              onTap: card.status == null ? null : () => onFilterSelected(card.status!),
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: isSelected ? const Color(0xFFEFF6FF) : Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: isSelected ? const Color(0xFF3B82F6) : const Color(0xFFE5E7EB),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    card.label,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(card.icon, color: const Color(0xFF6B7280)),
+                    const Spacer(),
+                    Text(
+                      card.value,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      card.label,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
               ),
             );
           },
@@ -320,11 +520,36 @@ class _StatCardData {
     required this.label,
     required this.value,
     required this.icon,
+    required this.status,
   });
 
   final String label;
   final String value;
   final IconData icon;
+  final String? status;
+}
+
+class _SortButton extends StatelessWidget {
+  const _SortButton({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: selected ? const Color(0xFFEFF6FF) : null,
+      ),
+      child: Text(label),
+    );
+  }
 }
 
 class _StatusChip extends StatelessWidget {

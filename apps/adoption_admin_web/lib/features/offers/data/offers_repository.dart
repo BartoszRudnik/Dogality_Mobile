@@ -144,8 +144,10 @@ class OffersRepository {
   }
 
   AdoptionOfferVm _mapToListVm(Map<String, dynamic> json) {
-    final createdAt = json['createdAt'];
-    final createdAtLabel = createdAt is Timestamp ? createdAt.toDate().toLocal().toString() : 'Unknown date';
+    final createdAtValue = json['createdAt'];
+    final createdAt = createdAtValue is Timestamp ? createdAtValue.toDate().toLocal() : null;
+
+    final createdAtLabel = createdAt != null ? createdAt.toString() : 'Unknown date';
 
     final photos = List<String>.from(json['photos'] as List? ?? const []);
 
@@ -155,6 +157,7 @@ class OffersRepository {
       city: json['city'] as String? ?? '',
       region: json['region'] as String? ?? '',
       status: json['status'] as String? ?? 'hidden',
+      createdAt: createdAt,
       createdAtLabel: createdAtLabel,
       photoCount: photos.length,
       photoUrl: photos.isNotEmpty ? photos.first : null,
@@ -169,6 +172,9 @@ class OffersRepository {
       return 'Unknown date';
     }
 
+    final createdAtValue = json['createdAt'];
+    final createdAt = createdAtValue is Timestamp ? createdAtValue.toDate().toLocal() : null;
+
     return AdoptionOfferDetailVm(
       id: json['id'] as String,
       shelterId: json['shelterId'] as String? ?? '',
@@ -176,15 +182,14 @@ class OffersRepository {
       breedTags: List<String>.from(json['breedTags'] as List? ?? const []),
       ageYears: (json['ageYears'] as num?)?.toInt() ?? 0,
       ageMonths: (json['ageMonths'] as num?)?.toInt() ?? 0,
-      size: json['size'] as String? ?? 'unknown',
-      sex: json['sex'] as String? ?? 'unknown',
+      size: json['size'] as String? ?? '',
+      sex: json['sex'] as String? ?? '',
       city: json['city'] as String? ?? '',
       region: json['region'] as String? ?? '',
-      temperamentTags: List<String>.from(
-        json['temperamentTags'] as List? ?? const [],
-      ),
+      temperamentTags: List<String>.from(json['temperamentTags'] as List? ?? const []),
       photos: List<String>.from(json['photos'] as List? ?? const []),
       status: json['status'] as String? ?? 'hidden',
+      createdAt: createdAt,
       createdAtLabel: mapTimestamp(json['createdAt']),
       updatedAtLabel: mapTimestamp(json['updatedAt']),
       description: json['description'] as String?,
