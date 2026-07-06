@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/features/offers/domain/adoption_offer_detail_vm.dart';
 import 'package:adoption_admin_web/features/offers/domain/adoption_offer_vm.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -10,8 +11,12 @@ class OffersRepository {
 
   Future<List<AdoptionOfferVm>> getShelterOffers(String shelterId) async {
     final items = await _remoteDataSource.fetchShelterOffers(shelterId);
+    return items.map(_mapToListVm).toList();
+  }
 
-    return items.map(_mapToVm).toList();
+  Future<AdoptionOfferDetailVm> getOfferById(String offerId) async {
+    final json = await _remoteDataSource.fetchOfferById(offerId);
+    return _mapToDetailVm(json);
   }
 
   Future<void> createOffer({
@@ -60,7 +65,85 @@ class OffersRepository {
     );
   }
 
-  AdoptionOfferVm _mapToVm(Map<String, dynamic> json) {
+  Future<void> updateOfferPhotos({
+    required String offerId,
+    required List<String> photos,
+  }) {
+    return _remoteDataSource.updateOfferPhotos(
+      offerId: offerId,
+      photos: photos,
+    );
+  }
+
+  Future<void> setPrimaryPhoto({
+    required String offerId,
+    required List<String> currentPhotos,
+    required int index,
+  }) async {
+    if (index <= 0 || index >= currentPhotos.length) return;
+
+    final updated = [...currentPhotos];
+    final selected = updated.removeAt(index);
+    updated.insert(0, selected);
+
+    await updateOfferPhotos(
+      offerId: offerId,
+      photos: updated,
+    );
+  }
+
+  Future<void> movePhotoLeft({
+    required String offerId,
+    required List<String> currentPhotos,
+    required int index,
+  }) async {
+    if (index <= 0 || index >= currentPhotos.length) return;
+
+    final updated = [...currentPhotos];
+    final temp = updated[index - 1];
+    updated[index - 1] = updated[index];
+    updated[index] = temp;
+
+    await updateOfferPhotos(
+      offerId: offerId,
+      photos: updated,
+    );
+  }
+
+  Future<void> movePhotoRight({
+    required String offerId,
+    required List<String> currentPhotos,
+    required int index,
+  }) async {
+    if (index < 0 || index >= currentPhotos.length - 1) return;
+
+    final updated = [...currentPhotos];
+    final temp = updated[index + 1];
+    updated[index + 1] = updated[index];
+    updated[index] = temp;
+
+    await updateOfferPhotos(
+      offerId: offerId,
+      photos: updated,
+    );
+  }
+
+  Future<void> removePhoto({
+    required String offerId,
+    required List<String> currentPhotos,
+    required int index,
+  }) async {
+    if (index < 0 || index >= currentPhotos.length) return;
+
+    final updated = [...currentPhotos]..removeAt(index);
+
+    await updateOfferPhotos(
+      offerId: offerId,
+      photos: updated,
+    );
+  }
+
+  AdoptionOfferVm _mapToListVm(Map<String, dynamic> json) {
     final createdAt = json['createdAt'];
     final createdAtLabel = createdAt is Timestamp ? createdAt.toDate().toLocal().toString() : 'Unknown date';
 
@@ -75,6 +158,37 @@ class OffersRepository {
       createdAtLabel: createdAtLabel,
       photoCount: photos.length,
       photoUrl: photos.isNotEmpty ? photos.first : null,
+    );
+  }
+
+  AdoptionOfferDetailVm _mapToDetailVm(Map<String, dynamic> json) {
+    String mapTimestamp(dynamic value) {
+      if (value is Timestamp) {
+        return value.toDate().toLocal().toString();
+      }
+      return 'Unknown date';
+    }
+
+    return AdoptionOfferDetailVm(
+      id: json['id'] as String,
+      shelterId: json['shelterId'] as String? ?? '',
+      dogName: json['dogName'] as String? ?? 'Unnamed dog',
+      breedTags: List<String>.from(json['breedTags'] as List? ?? const []),
+      ageYears: (json['ageYears'] as num?)?.toInt() ?? 0,
+      ageMonths: (json['ageMonths'] as num?)?.toInt() ?? 0,
+      size: json['size'] as String? ?? 'unknown',
+      sex: json['sex'] as String? ?? 'unknown',
+      city: json['city'] as String? ?? '',
+      region: json['region'] as String? ?? '',
+      temperamentTags: List<String>.from(
+        json['temperamentTags'] as List? ?? const [],
+      ),
+      photos: List<String>.from(json['photos'] as List? ?? const []),
+      status: json['status'] as String? ?? 'hidden',
+      createdAtLabel: mapTimestamp(json['createdAt']),
+      updatedAtLabel: mapTimestamp(json['updatedAt']),
+      description: json['description'] as String?,
+      healthNotes: json['healthNotes'] as String?,
     );
   }
 }

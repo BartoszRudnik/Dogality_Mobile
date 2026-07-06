@@ -11,12 +11,17 @@ class OffersRemoteDataSource {
     final snapshot =
         await _offers.where('shelterId', isEqualTo: shelterId).orderBy('createdAt', descending: true).get();
 
-    return snapshot.docs
-        .map((doc) => {
-              'id': doc.id,
-              ...doc.data(),
-            })
-        .toList();
+    return snapshot.docs.map((doc) => {'id': doc.id, ...doc.data()}).toList();
+  }
+
+  Future<Map<String, dynamic>> fetchOfferById(String offerId) async {
+    final doc = await _offers.doc(offerId).get();
+
+    if (!doc.exists || doc.data() == null) {
+      throw Exception('Offer not found');
+    }
+
+    return {'id': doc.id, ...doc.data()!};
   }
 
   Future<void> createOffer(Map<String, dynamic> data) async {
@@ -29,6 +34,16 @@ class OffersRemoteDataSource {
   }) async {
     await _offers.doc(offerId).update({
       'status': status,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  Future<void> updateOfferPhotos({
+    required String offerId,
+    required List<String> photos,
+  }) async {
+    await _offers.doc(offerId).update({
+      'photos': photos,
       'updatedAt': FieldValue.serverTimestamp(),
     });
   }

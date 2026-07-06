@@ -161,6 +161,12 @@ class _OffersListView extends StatelessWidget {
                               PopupMenuItem(value: 'hidden', child: Text('Hide')),
                             ],
                           ),
+                          const SizedBox(width: 8),
+                          OutlinedButton(
+                            onPressed: () => context.go('/offers/${item.id}'),
+                            child: const Text('Details'),
+                          ),
+                          const SizedBox(width: 8),
                         ],
                       ),
                     );
