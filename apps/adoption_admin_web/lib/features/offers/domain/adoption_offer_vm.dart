@@ -7,6 +7,7 @@ class AdoptionOfferVm extends Equatable {
     required this.city,
     required this.region,
     required this.status,
+    required this.createdAt,
     required this.createdAtLabel,
     required this.photoCount,
     required this.photoUrl,
@@ -17,6 +18,7 @@ class AdoptionOfferVm extends Equatable {
   final String city;
   final String region;
   final String status;
+  final DateTime? createdAt;
   final String createdAtLabel;
   final int photoCount;
   final String? photoUrl;
@@ -28,6 +30,7 @@ class AdoptionOfferVm extends Equatable {
         city,
         region,
         status,
+        createdAt,
         createdAtLabel,
         photoCount,
         photoUrl,

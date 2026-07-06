@@ -15,6 +15,7 @@ class AdoptionOfferDetailVm extends Equatable {
     required this.temperamentTags,
     required this.photos,
     required this.status,
+    required this.createdAt,
     required this.createdAtLabel,
     required this.updatedAtLabel,
     this.description,
@@ -34,6 +35,7 @@ class AdoptionOfferDetailVm extends Equatable {
   final List<String> temperamentTags;
   final List<String> photos;
   final String status;
+  final DateTime? createdAt;
   final String createdAtLabel;
   final String updatedAtLabel;
   final String? description;
@@ -56,6 +58,7 @@ class AdoptionOfferDetailVm extends Equatable {
         temperamentTags,
         photos,
         status,
+        createdAt,
         createdAtLabel,
         updatedAtLabel,
         description,
