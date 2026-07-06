@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/features/shelters/presentation/cubit/shelter_session_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +29,8 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state.status == AuthStatus.authenticated) {
+          if (state.status == AuthStatus.authenticated && state.userId != null) {
+            context.read<ShelterSessionCubit>().resolveForUser(state.userId!);
             context.go('/offers');
           }
 

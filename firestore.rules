@@ -155,7 +155,7 @@ service cloud.firestore {
 
       allow update: if isSignedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['status', 'updatedAt'])
+            .hasOnly(['status', 'photos', 'updatedAt'])
         && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden'];
 
       allow delete: if false; // brak usuwania z klienta
