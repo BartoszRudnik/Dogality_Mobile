@@ -10,6 +10,19 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function shelterDoc(shelterId) {
+      return get(/databases/$(database)/documents/shelters/$(shelterId));
+    }
+
+    function isShelterMember(shelterId) {
+      return isSignedIn()
+        && shelterDoc(shelterId).data != null
+        && (
+          shelterDoc(shelterId).data.ownerId == request.auth.uid
+          || request.auth.uid in shelterDoc(shelterId).data.adminIds
+        );
+    }
+
     // ─────────────────────────────────────────────
     // USERS
     // Tylko właściciel może czytać i pisać swoje dane.
@@ -17,48 +30,43 @@ service cloud.firestore {
     // samodzielnie modyfikować wallet ani tworzyć nowych pól.
     // ─────────────────────────────────────────────
 
-      match /users/{userId} {
-        allow read: if isOwner(userId);
+    match /users/{userId} {
+      allow read: if isOwner(userId);
 
-        // Klient może stworzyć własny dokument tylko z dozwolonymi polami
-        allow create: if isOwner(userId)
-          && request.resource.data.keys().hasOnly([
-              'email', 'display_name', 'created_at', 'wallet'
-            ])
-          && request.resource.data.wallet.keys().hasOnly([
-              'report_credits', 'has_unlimited_comparisons'
-            ])
-          && request.resource.data.wallet.report_credits == 0
-          && request.resource.data.wallet.has_unlimited_comparisons == false;
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+            'email', 'display_name', 'created_at', 'wallet'
+          ])
+        && request.resource.data.wallet.keys().hasOnly([
+            'report_credits', 'has_unlimited_comparisons'
+          ])
+        && request.resource.data.wallet.report_credits == 0
+        && request.resource.data.wallet.has_unlimited_comparisons == false;
 
-        allow update: if isOwner(userId)
-          && request.resource.data.diff(resource.data).affectedKeys()
-              .hasOnly(['display_name', 'email', 'photo_url', 'updated_at']);
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['display_name', 'email', 'photo_url', 'updated_at']);
 
-        allow delete: if isOwner(userId);
+      allow delete: if isOwner(userId);
 
-      // ── Subkolekcja: odblokowane raporty ──────
       match /unlocked_reports/{breedId} {
         allow read: if isOwner(userId);
         allow delete: if isOwner(userId);
-        allow create, update: if false; // tylko Cloud Functions
+        allow create, update: if false;
       }
 
-      // ── Subkolekcja: odblokowane porównania ───
       match /unlocked_comparisons/{docId} {
         allow read: if isOwner(userId);
         allow delete: if isOwner(userId);
-        allow create, update: if false; // tylko Cloud Functions
+        allow create, update: if false;
       }
 
-      // ── Subkolekcja: aktywne sesje Family Quiz ───
       match /familyQuizSessions/{sessionId} {
         allow read: if isOwner(userId);
         allow delete: if isOwner(userId);
-        allow create, update: if false; // tylko Cloud Functions
+        allow create, update: if false;
       }
 
-      // ── Subkolekcja: dodane psy ───
       match /dogs/{dogId} {
         allow read, write: if isOwner(userId);
       }
@@ -66,43 +74,34 @@ service cloud.firestore {
 
     // ─────────────────────────────────────────────
     // PURCHASES
-    // Audit log zakupów z RevenueCat.
-    // Klient może czytać własny dokument (do wyświetlenia
-    // historii zakupów), ale nigdy nie może pisać.
     // ─────────────────────────────────────────────
 
     match /purchases/{userId} {
       allow read: if isOwner(userId);
       allow delete: if isOwner(userId);
-      allow create, update: if false; // tylko webhook (Admin SDK)
+      allow create, update: if false;
     }
 
     // ─────────────────────────────────────────────
     // BREED REPORTS
-    // Globalny cache raportów AI — współdzielony między
-    // wszystkimi użytkownikami. Tylko odczyt dla
-    // zalogowanych; zapis wyłącznie przez Cloud Functions.
     // ─────────────────────────────────────────────
 
     match /breed_reports/{breedId} {
       allow read: if isSignedIn();
-      allow write: if false; // tylko generateBreedReport (Admin SDK)
+      allow write: if false;
     }
 
     // ─────────────────────────────────────────────
     // BREED COMPARISONS
-    // Globalny cache porównań AI — jak wyżej.
     // ─────────────────────────────────────────────
 
     match /breed_comparisons/{docId} {
       allow read: if isSignedIn();
-      allow write: if false; // tylko compareBreeds (Admin SDK)
+      allow write: if false;
     }
 
     // ─────────────────────────────────────────────
     // PROCESSED WEBHOOK EVENTS
-    // Tabela idempotentności — wyłącznie Admin SDK.
-    // Klient nie ma dostępu w żadnym kierunku.
     // ─────────────────────────────────────────────
 
     match /processed_webhook_events/{eventId} {
@@ -116,64 +115,64 @@ service cloud.firestore {
 
     // ─────────────────────────────────────────────
     // SHELTERS
-    // Katalog schronisk — tylko odczyt dla zalogowanych.
-    // Zapis wyłącznie przez Cloud Functions/Admin SDK,
-    // bo klient nie zarządza schroniskami samodzielnie.
     // ─────────────────────────────────────────────
 
     match /shelters/{shelterId} {
-      allow read: if isSignedIn();
-      allow write: if false; // tylko Admin SDK / panel administracyjny
+      allow read: if isShelterMember(shelterId);
+      allow write: if false;
     }
 
     // ─────────────────────────────────────────────
     // ADOPTION OFFERS
-    // Ogłoszenia adopcyjne — publiczny odczyt dla
-    // zalogowanych. Tworzenie dozwolone dla klienta
-    // z walidacją pól i wartości enumów; status może
-    // być aktualizowany tylko na dozwolone wartości.
     // ─────────────────────────────────────────────
 
     match /adoption_offers/{offerId} {
-      allow read: if isSignedIn();
+      allow read: if isSignedIn()
+        && isShelterMember(resource.data.shelterId);
 
       allow create: if isSignedIn()
         && request.resource.data.keys().hasOnly([
             'shelterId', 'dogName', 'breedTags', 'ageYears', 'ageMonths',
             'size', 'sex', 'city', 'region', 'temperamentTags',
-            'healthNotes', 'description', 'photos', 'status',
-            'createdAt', 'updatedAt'
+            'healthNotes', 'description', 'status', 'photos', 'createdAt', 'updatedAt'
           ])
-        && request.resource.data.keys().hasAll([
-            'shelterId', 'dogName', 'breedTags', 'ageYears', 'ageMonths',
-            'size', 'sex', 'city', 'region', 'temperamentTags',
-            'photos', 'status', 'createdAt', 'updatedAt'
-          ])
+        && isShelterMember(request.resource.data.shelterId)
+        && request.resource.data.shelterId is string
+        && request.resource.data.dogName is string
+        && request.resource.data.breedTags is list
+        && request.resource.data.ageYears is int
+        && request.resource.data.ageMonths is int
         && request.resource.data.size in ['small', 'medium', 'large', 'giant']
         && request.resource.data.sex in ['male', 'female', 'unknown']
-        && request.resource.data.status == 'active';
+        && request.resource.data.city is string
+        && request.resource.data.region is string
+        && request.resource.data.temperamentTags is list
+        && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden']
+        && request.resource.data.photos is list;
 
       allow update: if isSignedIn()
+        && isShelterMember(resource.data.shelterId)
+        && request.resource.data.shelterId == resource.data.shelterId
         && request.resource.data.diff(resource.data).affectedKeys()
             .hasOnly([
               'dogName', 'breedTags', 'ageYears', 'ageMonths',
               'size', 'sex', 'city', 'region', 'temperamentTags',
               'healthNotes', 'description', 'status', 'photos', 'updatedAt'
             ])
+        && request.resource.data.dogName is string
+        && request.resource.data.breedTags is list
+        && request.resource.data.ageYears is int
+        && request.resource.data.ageMonths is int
         && request.resource.data.size in ['small', 'medium', 'large', 'giant']
         && request.resource.data.sex in ['male', 'female', 'unknown']
-        && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden'];
+        && request.resource.data.city is string
+        && request.resource.data.region is string
+        && request.resource.data.temperamentTags is list
+        && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden']
+        && request.resource.data.photos is list;
 
-      allow delete: if false; // brak usuwania z klienta
-    }
-
-    // ─────────────────────────────────────────────
-    // FALLBACK
-    // Blokuj wszystko co nie jest explicite wymienione.
-    // ─────────────────────────────────────────────
-
-    match /{document=**} {
-      allow read, write: if false;
+      allow delete: if isSignedIn()
+        && isShelterMember(resource.data.shelterId);
     }
   }
 }
