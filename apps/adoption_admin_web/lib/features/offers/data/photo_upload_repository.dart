@@ -47,4 +47,22 @@ class PhotoUploadRepository {
       photoUrls: photoUrls,
     );
   }
+
+  Future<void> removePhotoPermanently({
+    required String offerId,
+    required List<String> currentPhotos,
+    required int index,
+  }) async {
+    if (index < 0 || index >= currentPhotos.length) return;
+
+    final updated = [...currentPhotos];
+    final removedUrl = updated.removeAt(index);
+
+    await _remoteDataSource.replacePhotos(
+      offerId: offerId,
+      photoUrls: updated,
+    );
+
+    await _remoteDataSource.deletePhotoByUrl(removedUrl);
+  }
 }
