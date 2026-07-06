@@ -50,4 +50,9 @@ class PhotoUploadRemoteDataSource {
       'updatedAt': FieldValue.serverTimestamp(),
     });
   }
+
+  Future<void> deletePhotoByUrl(String photoUrl) async {
+    final ref = _storage.refFromURL(photoUrl);
+    await ref.delete();
+  }
 }

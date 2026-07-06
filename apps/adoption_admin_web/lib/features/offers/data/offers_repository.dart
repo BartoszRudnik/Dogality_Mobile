@@ -191,4 +191,39 @@ class OffersRepository {
       healthNotes: json['healthNotes'] as String?,
     );
   }
+
+  Future<void> updateOfferDetails({
+    required String offerId,
+    required String dogName,
+    required List<String> breedTags,
+    required int ageYears,
+    required int ageMonths,
+    required String size,
+    required String sex,
+    required String city,
+    required String region,
+    required List<String> temperamentTags,
+    required String status,
+    String? description,
+    String? healthNotes,
+  }) {
+    return _remoteDataSource.updateOfferDetails(
+      offerId: offerId,
+      data: {
+        'dogName': dogName,
+        'breedTags': breedTags,
+        'ageYears': ageYears,
+        'ageMonths': ageMonths,
+        'size': size,
+        'sex': sex,
+        'city': city,
+        'region': region,
+        'temperamentTags': temperamentTags,
+        'status': status,
+        'description': description?.trim().isEmpty ?? true ? null : description!.trim(),
+        'healthNotes': healthNotes?.trim().isEmpty ?? true ? null : healthNotes!.trim(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+    );
+  }
 }

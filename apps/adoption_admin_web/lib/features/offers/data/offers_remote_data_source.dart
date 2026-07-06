@@ -47,4 +47,11 @@ class OffersRemoteDataSource {
       'updatedAt': FieldValue.serverTimestamp(),
     });
   }
+
+  Future<void> updateOfferDetails({
+    required String offerId,
+    required Map<String, dynamic> data,
+  }) async {
+    await _offers.doc(offerId).update(data);
+  }
 }
