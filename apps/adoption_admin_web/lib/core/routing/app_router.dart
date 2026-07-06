@@ -1,4 +1,5 @@
 import 'package:adoption_admin_web/features/offers/presentation/page/create_offer_page.dart';
+import 'package:adoption_admin_web/features/offers/presentation/page/edit_offer_page.dart';
 import 'package:adoption_admin_web/features/offers/presentation/page/offer_detail_page.dart';
 import 'package:adoption_admin_web/features/offers/presentation/page/offers_list_page.dart';
 import 'package:adoption_admin_web/features/offers/presentation/page/offers_photo_page.dart';
@@ -43,6 +44,13 @@ final appRouter = GoRouter(
           builder: (context, state) {
             final offerId = state.pathParameters['offerId']!;
             return OfferDetailPage(offerId: offerId);
+          },
+        ),
+        GoRoute(
+          path: '/offers/:offerId/edit',
+          builder: (context, state) {
+            final offerId = state.pathParameters['offerId']!;
+            return EditOfferPage(offerId: offerId);
           },
         ),
       ],

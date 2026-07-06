@@ -1,4 +1,5 @@
 import 'package:adoption_admin_web/features/offers/data/offers_repository.dart';
+import 'package:adoption_admin_web/features/offers/data/photo_upload_repository.dart';
 import 'package:adoption_admin_web/features/offers/domain/adoption_offer_detail_vm.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,15 +7,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'offer_detail_state.dart';
 
 class OfferDetailCubit extends Cubit<OfferDetailState> {
-  OfferDetailCubit(this._repository) : super(const OfferDetailState());
+  OfferDetailCubit(
+    this._offersRepository,
+    this._photoUploadRepository,
+  ) : super(const OfferDetailState());
 
-  final OffersRepository _repository;
+  final OffersRepository _offersRepository;
+  final PhotoUploadRepository _photoUploadRepository;
 
   Future<void> load(String offerId) async {
     try {
       emit(state.copyWith(status: OfferDetailStatus.loading));
 
-      final offer = await _repository.getOfferById(offerId);
+      final offer = await _offersRepository.getOfferById(offerId);
 
       emit(
         state.copyWith(
@@ -41,21 +46,17 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
 
     try {
       emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
-
-      await _repository.setPrimaryPhoto(
+      await _offersRepository.setPrimaryPhoto(
         offerId: offerId,
         currentPhotos: offer.photos,
         index: index,
       );
-
       await load(offerId);
     } catch (e) {
-      emit(
-        state.copyWith(
-          status: OfferDetailStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(
+        status: OfferDetailStatus.failure,
+        errorMessage: e.toString(),
+      ));
     }
   }
 
@@ -68,21 +69,17 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
 
     try {
       emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
-
-      await _repository.movePhotoLeft(
+      await _offersRepository.movePhotoLeft(
         offerId: offerId,
         currentPhotos: offer.photos,
         index: index,
       );
-
       await load(offerId);
     } catch (e) {
-      emit(
-        state.copyWith(
-          status: OfferDetailStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(
+        status: OfferDetailStatus.failure,
+        errorMessage: e.toString(),
+      ));
     }
   }
 
@@ -95,21 +92,17 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
 
     try {
       emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
-
-      await _repository.movePhotoRight(
+      await _offersRepository.movePhotoRight(
         offerId: offerId,
         currentPhotos: offer.photos,
         index: index,
       );
-
       await load(offerId);
     } catch (e) {
-      emit(
-        state.copyWith(
-          status: OfferDetailStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(
+        status: OfferDetailStatus.failure,
+        errorMessage: e.toString(),
+      ));
     }
   }
 
@@ -123,7 +116,7 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
     try {
       emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
 
-      await _repository.removePhoto(
+      await _photoUploadRepository.removePhotoPermanently(
         offerId: offerId,
         currentPhotos: offer.photos,
         index: index,
@@ -131,12 +124,10 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
 
       await load(offerId);
     } catch (e) {
-      emit(
-        state.copyWith(
-          status: OfferDetailStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(
+        status: OfferDetailStatus.failure,
+        errorMessage: e.toString(),
+      ));
     }
   }
 }

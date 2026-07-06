@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/core/di/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -14,8 +15,8 @@ class OfferDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => OfferDetailCubit(context.read())..load(offerId),
+    return BlocProvider<OfferDetailCubit>(
+      create: (_) => sl()..load(offerId),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: BlocBuilder<OfferDetailCubit, OfferDetailState>(
@@ -55,6 +56,12 @@ class OfferDetailPage extends StatelessWidget {
                             offer.dogName,
                             style: Theme.of(context).textTheme.headlineMedium,
                           ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton.icon(
+                          onPressed: () => context.go('/offers/${offer.id}/edit'),
+                          icon: const Icon(Icons.edit_outlined),
+                          label: const Text('Edit'),
                         ),
                       ],
                     ),
