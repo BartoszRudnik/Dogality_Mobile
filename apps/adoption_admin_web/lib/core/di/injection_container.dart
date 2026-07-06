@@ -3,6 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/offers/data/offers_remote_data_source.dart';
+import '../../features/offers/data/offers_repository.dart';
+import '../../features/offers/presentation/cubit/create_offer_cubit.dart';
 import '../../features/offers/presentation/cubit/offers_cubit.dart';
 import '../../features/shelters/presentation/cubit/shelter_session_cubit.dart';
 
@@ -12,7 +15,14 @@ Future<void> initInjectionContainer() async {
   sl
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    ..registerLazySingleton<OffersRemoteDataSource>(
+      () => OffersRemoteDataSource(sl()),
+    )
+    ..registerLazySingleton<OffersRepository>(
+      () => OffersRepository(sl()),
+    )
     ..registerFactory<AuthCubit>(() => AuthCubit(sl()))
     ..registerFactory<ShelterSessionCubit>(() => ShelterSessionCubit(sl()))
-    ..registerFactory<OffersCubit>(OffersCubit.new);
+    ..registerFactory<OffersCubit>(() => OffersCubit(sl()))
+    ..registerFactory<CreateOfferCubit>(() => CreateOfferCubit(sl()));
 }
