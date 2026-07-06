@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/core/di/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -16,8 +17,8 @@ class EditOfferPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => OfferDetailCubit(context.read())..load(offerId),
+    return BlocProvider<OfferDetailCubit>(
+      create: (_) => sl()..load(offerId),
       child: BlocBuilder<OfferDetailCubit, OfferDetailState>(
         builder: (context, detailState) {
           if (detailState.status == OfferDetailStatus.loading || detailState.status == OfferDetailStatus.initial) {
@@ -36,8 +37,8 @@ class EditOfferPage extends StatelessWidget {
             );
           }
 
-          return BlocProvider(
-            create: (_) => EditOfferCubit(context.read()),
+          return BlocProvider<EditOfferCubit>(
+            create: (_) => sl(),
             child: _EditOfferForm(offer: detailState.offer!),
           );
         },

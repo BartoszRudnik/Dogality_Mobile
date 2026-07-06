@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/features/offers/presentation/cubit/edit_offer_cubit.dart';
 import 'package:adoption_admin_web/features/offers/presentation/cubit/offer_detail_cubit.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -38,5 +39,6 @@ Future<void> initInjectionContainer() async {
     ..registerFactory<OffersCubit>(() => OffersCubit(sl()))
     ..registerFactory<CreateOfferCubit>(() => CreateOfferCubit(sl()))
     ..registerFactory<PhotoUploadCubit>(() => PhotoUploadCubit(sl()))
-    ..registerFactory<OfferDetailCubit>(() => OfferDetailCubit(sl()));
+    ..registerFactory<OfferDetailCubit>(() => OfferDetailCubit(sl(), sl()))
+    ..registerFactory<EditOfferCubit>(() => EditOfferCubit(sl()));
 }
