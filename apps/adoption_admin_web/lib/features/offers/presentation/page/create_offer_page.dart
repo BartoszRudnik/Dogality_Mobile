@@ -1,45 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../shelters/presentation/cubit/shelter_session_cubit.dart';
 import '../cubit/create_offer_cubit.dart';
 
-class CreateOfferPage extends StatefulWidget {
+class CreateOfferPage extends HookWidget {
   const CreateOfferPage({super.key});
-
-  @override
-  State<CreateOfferPage> createState() => _CreateOfferPageState();
-}
-
-class _CreateOfferPageState extends State<CreateOfferPage> {
-  final _formKey = GlobalKey<FormState>();
-  final _dogNameController = TextEditingController();
-  final _breedTagsController = TextEditingController();
-  final _ageYearsController = TextEditingController(text: '0');
-  final _ageMonthsController = TextEditingController(text: '0');
-  final _cityController = TextEditingController();
-  final _regionController = TextEditingController();
-  final _temperamentTagsController = TextEditingController();
-  final _descriptionController = TextEditingController();
-  final _healthNotesController = TextEditingController();
-
-  String _sex = 'male';
-  String _size = 'medium';
-
-  @override
-  void dispose() {
-    _dogNameController.dispose();
-    _breedTagsController.dispose();
-    _ageYearsController.dispose();
-    _ageMonthsController.dispose();
-    _cityController.dispose();
-    _regionController.dispose();
-    _temperamentTagsController.dispose();
-    _descriptionController.dispose();
-    _healthNotesController.dispose();
-    super.dispose();
-  }
 
   List<String> _splitTags(String raw) {
     return raw.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
@@ -47,6 +15,21 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
 
   @override
   Widget build(BuildContext context) {
+    final formKey = useMemoized(GlobalKey<FormState>.new);
+
+    final dogNameController = useTextEditingController();
+    final breedTagsController = useTextEditingController();
+    final ageYearsController = useTextEditingController(text: '0');
+    final ageMonthsController = useTextEditingController(text: '0');
+    final cityController = useTextEditingController();
+    final regionController = useTextEditingController();
+    final temperamentTagsController = useTextEditingController();
+    final descriptionController = useTextEditingController();
+    final healthNotesController = useTextEditingController();
+
+    final sex = useState('male');
+    final size = useState('medium');
+
     return BlocBuilder<ShelterSessionCubit, ShelterSessionState>(
       builder: (context, shelterState) {
         final shelter = shelterState.shelter;
@@ -101,14 +84,14 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                           border: Border.all(color: const Color(0xFFE5E7EB)),
                         ),
                         child: Form(
-                          key: _formKey,
+                          key: formKey,
                           child: Column(
                             children: [
                               Row(
                                 children: [
                                   Expanded(
                                     child: TextFormField(
-                                      controller: _dogNameController,
+                                      controller: dogNameController,
                                       decoration: const InputDecoration(
                                         labelText: 'Dog name',
                                       ),
@@ -119,7 +102,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                   const SizedBox(width: 16),
                                   Expanded(
                                     child: TextFormField(
-                                      controller: _breedTagsController,
+                                      controller: breedTagsController,
                                       decoration: const InputDecoration(
                                         labelText: 'Breed tags',
                                         hintText: 'e.g. beagle,mix',
@@ -133,7 +116,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                 children: [
                                   Expanded(
                                     child: TextFormField(
-                                      controller: _ageYearsController,
+                                      controller: ageYearsController,
                                       decoration: const InputDecoration(
                                         labelText: 'Age years',
                                       ),
@@ -143,7 +126,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                   const SizedBox(width: 16),
                                   Expanded(
                                     child: TextFormField(
-                                      controller: _ageMonthsController,
+                                      controller: ageMonthsController,
                                       decoration: const InputDecoration(
                                         labelText: 'Age months',
                                       ),
@@ -157,7 +140,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                 children: [
                                   Expanded(
                                     child: DropdownButtonFormField<String>(
-                                      initialValue: _sex,
+                                      initialValue: sex.value,
                                       decoration: const InputDecoration(
                                         labelText: 'Sex',
                                       ),
@@ -177,7 +160,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                       ],
                                       onChanged: (value) {
                                         if (value != null) {
-                                          setState(() => _sex = value);
+                                          sex.value = value;
                                         }
                                       },
                                     ),
@@ -185,7 +168,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                   const SizedBox(width: 16),
                                   Expanded(
                                     child: DropdownButtonFormField<String>(
-                                      initialValue: _size,
+                                      initialValue: size.value,
                                       decoration: const InputDecoration(
                                         labelText: 'Size',
                                       ),
@@ -209,7 +192,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                       ],
                                       onChanged: (value) {
                                         if (value != null) {
-                                          setState(() => _size = value);
+                                          size.value = value;
                                         }
                                       },
                                     ),
@@ -221,7 +204,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                 children: [
                                   Expanded(
                                     child: TextFormField(
-                                      controller: _cityController,
+                                      controller: cityController,
                                       decoration: const InputDecoration(
                                         labelText: 'City',
                                       ),
@@ -232,7 +215,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                   const SizedBox(width: 16),
                                   Expanded(
                                     child: TextFormField(
-                                      controller: _regionController,
+                                      controller: regionController,
                                       decoration: const InputDecoration(
                                         labelText: 'Region',
                                       ),
@@ -244,7 +227,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                               ),
                               const SizedBox(height: 16),
                               TextFormField(
-                                controller: _temperamentTagsController,
+                                controller: temperamentTagsController,
                                 decoration: const InputDecoration(
                                   labelText: 'Temperament tags',
                                   hintText: 'e.g. friendly,calm,good with kids',
@@ -252,7 +235,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                               ),
                               const SizedBox(height: 16),
                               TextFormField(
-                                controller: _descriptionController,
+                                controller: descriptionController,
                                 maxLines: 4,
                                 decoration: const InputDecoration(
                                   labelText: 'Description',
@@ -261,7 +244,7 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                               ),
                               const SizedBox(height: 16),
                               TextFormField(
-                                controller: _healthNotesController,
+                                controller: healthNotesController,
                                 maxLines: 3,
                                 decoration: const InputDecoration(
                                   labelText: 'Health notes',
@@ -279,33 +262,33 @@ class _CreateOfferPageState extends State<CreateOfferPage> {
                                       onPressed: isSubmitting
                                           ? null
                                           : () {
-                                              if (!_formKey.currentState!.validate()) {
+                                              if (!formKey.currentState!.validate()) {
                                                 return;
                                               }
 
                                               context.read<CreateOfferCubit>().submit(
                                                     shelterId: shelter.id,
-                                                    dogName: _dogNameController.text.trim(),
+                                                    dogName: dogNameController.text.trim(),
                                                     breedTags: _splitTags(
-                                                      _breedTagsController.text,
+                                                      breedTagsController.text,
                                                     ),
                                                     ageYears: int.tryParse(
-                                                          _ageYearsController.text.trim(),
+                                                          ageYearsController.text.trim(),
                                                         ) ??
                                                         0,
                                                     ageMonths: int.tryParse(
-                                                          _ageMonthsController.text.trim(),
+                                                          ageMonthsController.text.trim(),
                                                         ) ??
                                                         0,
-                                                    size: _size,
-                                                    sex: _sex,
-                                                    city: _cityController.text.trim(),
-                                                    region: _regionController.text.trim(),
+                                                    size: size.value,
+                                                    sex: sex.value,
+                                                    city: cityController.text.trim(),
+                                                    region: regionController.text.trim(),
                                                     temperamentTags: _splitTags(
-                                                      _temperamentTagsController.text,
+                                                      temperamentTagsController.text,
                                                     ),
-                                                    description: _descriptionController.text,
-                                                    healthNotes: _healthNotesController.text,
+                                                    description: descriptionController.text,
+                                                    healthNotes: healthNotesController.text,
                                                   );
                                             },
                                       child: Text(

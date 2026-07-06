@@ -27,7 +27,32 @@ Future<void> main() async {
           create: (_) => sl<ShelterSessionCubit>(),
         ),
       ],
-      child: const AdoptionAdminWebApp(),
+      child: const _AuthToShelterBridge(
+        child: AdoptionAdminWebApp(),
+      ),
     ),
   );
+}
+
+class _AuthToShelterBridge extends StatelessWidget {
+  const _AuthToShelterBridge({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<AuthCubit, AuthState>(
+      listenWhen: (previous, current) => previous.status != current.status || previous.userId != current.userId,
+      listener: (context, state) {
+        if (state.status == AuthStatus.authenticated && state.userId != null) {
+          context.read<ShelterSessionCubit>().resolveForUser(state.userId!);
+        }
+
+        if (state.status == AuthStatus.unauthenticated) {
+          context.read<ShelterSessionCubit>().clear();
+        }
+      },
+      child: child,
+    );
+  }
 }
