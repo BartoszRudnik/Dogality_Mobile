@@ -1,5 +1,5 @@
 import 'package:adoption_admin_web/features/offers/data/offers_repository.dart';
-import 'package:adoption_admin_web/features/offers/domain/adoption_offer_vw.dart';
+import 'package:adoption_admin_web/features/offers/domain/adoption_offer_vm.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

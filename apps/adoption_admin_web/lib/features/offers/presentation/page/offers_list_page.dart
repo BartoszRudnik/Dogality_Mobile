@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shelters/presentation/cubit/shelter_session_cubit.dart';
 import '../cubit/offers_cubit.dart';
@@ -134,6 +135,17 @@ class _OffersListView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 12),
+                          OutlinedButton(
+                            onPressed: () {
+                              final uri = Uri(
+                                path: '/offers/${item.id}/photos',
+                                queryParameters: {'shelterId': shelterId},
+                              );
+                              context.go(uri.toString());
+                            },
+                            child: const Text('Photos'),
+                          ),
+                          const SizedBox(width: 8),
                           PopupMenuButton<String>(
                             onSelected: (value) {
                               context.read<OffersCubit>().changeStatus(

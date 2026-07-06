@@ -1,4 +1,4 @@
-import 'package:adoption_admin_web/features/offers/domain/adoption_offer_vw.dart';
+import 'package:adoption_admin_web/features/offers/domain/adoption_offer_vm.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'offers_remote_data_source.dart';
@@ -73,6 +73,7 @@ class OffersRepository {
       region: json['region'] as String? ?? '',
       status: json['status'] as String? ?? 'hidden',
       createdAtLabel: createdAtLabel,
+      photoCount: photos.length,
       photoUrl: photos.isNotEmpty ? photos.first : null,
     );
   }
