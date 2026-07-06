@@ -155,7 +155,13 @@ service cloud.firestore {
 
       allow update: if isSignedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['status', 'photos', 'updatedAt'])
+            .hasOnly([
+              'dogName', 'breedTags', 'ageYears', 'ageMonths',
+              'size', 'sex', 'city', 'region', 'temperamentTags',
+              'healthNotes', 'description', 'status', 'photos', 'updatedAt'
+            ])
+        && request.resource.data.size in ['small', 'medium', 'large', 'giant']
+        && request.resource.data.sex in ['male', 'female', 'unknown']
         && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden'];
 
       allow delete: if false; // brak usuwania z klienta

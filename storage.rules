@@ -28,9 +28,10 @@ service firebase.storage {
 
     match /adoption_photos/{shelterId}/{offerId}/{fileName} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn()
-                   && isImage()
-                   && isUnder5MB();
+      allow create, update: if isSignedIn()
+                            && isImage()
+                            && isUnder5MB();
+      allow delete: if isSignedIn();
     }
 
     match /{allPaths=**} {
