@@ -8,6 +8,7 @@ class AdoptionOfferVm extends Equatable {
     required this.region,
     required this.status,
     required this.createdAtLabel,
+    required this.photoCount,
     required this.photoUrl,
   });
 
@@ -17,6 +18,7 @@ class AdoptionOfferVm extends Equatable {
   final String region;
   final String status;
   final String createdAtLabel;
+  final int photoCount;
   final String? photoUrl;
 
   @override
@@ -27,6 +29,7 @@ class AdoptionOfferVm extends Equatable {
         region,
         status,
         createdAtLabel,
+        photoCount,
         photoUrl,
       ];
 }
