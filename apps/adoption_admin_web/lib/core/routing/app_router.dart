@@ -1,4 +1,5 @@
 import 'package:adoption_admin_web/features/offers/presentation/page/create_offer_page.dart';
+import 'package:adoption_admin_web/features/offers/presentation/page/offer_detail_page.dart';
 import 'package:adoption_admin_web/features/offers/presentation/page/offers_list_page.dart';
 import 'package:adoption_admin_web/features/offers/presentation/page/offers_photo_page.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +36,13 @@ final appRouter = GoRouter(
               offerId: offerId,
               shelterId: shelterId,
             );
+          },
+        ),
+        GoRoute(
+          path: '/offers/:offerId',
+          builder: (context, state) {
+            final offerId = state.pathParameters['offerId']!;
+            return OfferDetailPage(offerId: offerId);
           },
         ),
       ],
