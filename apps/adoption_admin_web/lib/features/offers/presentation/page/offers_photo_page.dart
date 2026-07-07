@@ -16,6 +16,9 @@ class OfferPhotosPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return BlocProvider<PhotoUploadCubit>(
       create: (_) => sl(),
       child: Scaffold(
@@ -89,9 +92,9 @@ class OfferPhotosPage extends StatelessWidget {
                         return Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: colorScheme.surface,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFFE5E7EB)),
+                            border: Border.all(color: colorScheme.outline),
                           ),
                           child: Row(
                             children: [

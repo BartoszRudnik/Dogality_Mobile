@@ -18,7 +18,7 @@ class ShellPage extends StatelessWidget {
           const AppSidebar(),
           Expanded(
             child: Container(
-              color: const Color(0xFFF7F8FA),
+              color: Theme.of(context).scaffoldBackgroundColor,
               padding: const EdgeInsets.all(24),
               child: child,
             ),

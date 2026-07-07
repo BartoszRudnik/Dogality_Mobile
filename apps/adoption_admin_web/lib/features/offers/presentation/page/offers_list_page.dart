@@ -117,6 +117,9 @@ class _OffersListViewState extends State<_OffersListView> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: BlocBuilder<OffersCubit, OffersState>(
@@ -224,9 +227,9 @@ class _OffersListViewState extends State<_OffersListView> {
                         child: Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: colorScheme.surface,
+                            border: Border.all(color: colorScheme.outline),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFFE5E7EB)),
                           ),
                           child: Row(
                             children: [
@@ -373,6 +376,14 @@ class _AttentionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    final backgroundColor = active ? colorScheme.secondaryContainer : colorScheme.surfaceContainerHighest;
+    final borderColor = active ? colorScheme.secondary : colorScheme.outline;
+    final iconColor = active ? colorScheme.onSecondaryContainer : colorScheme.onSurfaceVariant;
+    final textColor = active ? colorScheme.onSecondaryContainer : colorScheme.onSurface;
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
@@ -380,37 +391,49 @@ class _AttentionSection extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: active ? const Color(0xFFFEF3C7) : const Color(0xFFFFFBEB),
+          color: backgroundColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: active ? const Color(0xFFF59E0B) : const Color(0xFFFDE68A),
-          ),
+          border: Border.all(color: borderColor),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               'Requires attention',
-              style: Theme.of(context).textTheme.titleMedium,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: textColor,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 8),
             if (items.isEmpty)
-              const Text('No urgent items right now.')
+              Text(
+                'No urgent items right now.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: active ? textColor : colorScheme.onSurfaceVariant,
+                ),
+              )
             else
               Column(
                 children: items.map((item) {
                   final reason = item.photoCount == 0 ? 'No photos' : 'Hidden for more than $hiddenDays days';
+
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.warning_amber_outlined,
-                          color: Color(0xFFB45309),
+                          color: iconColor,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text('${item.dogName} • $reason'),
+                          child: Text(
+                            '${item.dogName} • $reason',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: textColor,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -468,6 +491,9 @@ class _StatsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     final cards = [
       _StatCardData(
         label: 'Total offers',
@@ -538,16 +564,16 @@ class _StatsGrid extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: isSelected ? const Color(0xFFEFF6FF) : Colors.white,
+                  color: isSelected ? colorScheme.primaryContainer : colorScheme.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: isSelected ? const Color(0xFF3B82F6) : const Color(0xFFE5E7EB),
+                    color: isSelected ? colorScheme.primary : colorScheme.outline,
                   ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(card.icon, color: const Color(0xFF6B7280)),
+                    Icon(card.icon, color: colorScheme.onSurfaceVariant),
                     const Spacer(),
                     Text(
                       card.value,
@@ -596,10 +622,12 @@ class _SortButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return OutlinedButton(
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
-        backgroundColor: selected ? const Color(0xFFEFF6FF) : null,
+        backgroundColor: selected ? colorScheme.primaryContainer : null,
       ),
       child: Text(label),
     );

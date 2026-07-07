@@ -9,14 +9,16 @@ class AppSidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.toString();
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Container(
       width: 260,
       padding: const EdgeInsets.all(20),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
         border: Border(
-          right: BorderSide(color: Color(0xFFE5E7EB)),
+          right: BorderSide(color: colorScheme.outline),
         ),
       ),
       child: Column(
@@ -24,7 +26,7 @@ class AppSidebar extends StatelessWidget {
         children: [
           Text(
             'Dogality Admin',
-            style: Theme.of(context).textTheme.titleLarge,
+            style: theme.textTheme.titleLarge,
           ),
           const SizedBox(height: 24),
           _NavItem(
@@ -64,8 +66,10 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Material(
-      color: isActive ? const Color(0xFFE6FFFB) : Colors.transparent,
+      color: isActive ? colorScheme.primaryContainer : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
@@ -77,14 +81,14 @@ class _NavItem extends StatelessWidget {
               Icon(
                 Icons.pets_outlined,
                 size: 18,
-                color: isActive ? const Color(0xFF0F766E) : const Color(0xFF6B7280),
+                color: isActive ? colorScheme.primary : colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 10),
               Text(
                 label,
                 style: TextStyle(
                   fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
-                  color: isActive ? const Color(0xFF0F766E) : const Color(0xFF374151),
+                  color: isActive ? colorScheme.primary : colorScheme.onSurface,
                 ),
               ),
             ],

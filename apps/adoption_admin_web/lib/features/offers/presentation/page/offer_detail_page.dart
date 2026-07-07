@@ -15,6 +15,8 @@ class OfferDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return BlocProvider<OfferDetailCubit>(
       create: (_) => sl()..load(offerId),
       child: Scaffold(
@@ -146,9 +148,9 @@ class OfferDetailPage extends StatelessWidget {
                           width: 520,
                           padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: colorScheme.surface,
+                            border: Border.all(color: colorScheme.outline),
                             borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: const Color(0xFFE5E7EB)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,9 +178,9 @@ class OfferDetailPage extends StatelessWidget {
                           width: 520,
                           padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: colorScheme.surface,
+                            border: Border.all(color: colorScheme.outline),
                             borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: const Color(0xFFE5E7EB)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,7 +244,7 @@ class OfferDetailPage extends StatelessWidget {
                                             color: const Color(0xFFF9FAFB),
                                             borderRadius: BorderRadius.circular(16),
                                             border: Border.all(
-                                              color: isPrimary ? const Color(0xFF2563EB) : const Color(0xFFE5E7EB),
+                                              color: isPrimary ? colorScheme.primary : colorScheme.outline,
                                             ),
                                           ),
                                           child: Column(
@@ -361,6 +363,8 @@ class _DetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -370,9 +374,9 @@ class _DetailRow extends StatelessWidget {
             width: 120,
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF6B7280),
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -394,6 +398,8 @@ class _DetailBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(
@@ -401,9 +407,9 @@ class _DetailBlock extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w600,
-              color: Color(0xFF6B7280),
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 6),
