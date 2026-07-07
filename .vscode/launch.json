@@ -1,12 +1,27 @@
 {
-    "version":"0.2.0",
+    "version": "0.2.0",
     "configurations": [
         {
             "name": "prod",
             "request": "launch",
             "type": "dart",
             "program": "lib/main.dart",
-            "args": ["--target", "lib/main.dart"]
+            "args": [
+                "--target",
+                "lib/main.dart"
+            ]
         },
+        {
+            "name": "adoption_admin_web (Chrome)",
+            "request": "launch",
+            "type": "dart",
+            "cwd": "apps/adoption_admin_web",
+            "program": "lib/main.dart",
+            "deviceId": "chrome",
+            "args": [
+                "--target",
+                "lib/main.dart",
+            ]
+        }
     ]
 }
