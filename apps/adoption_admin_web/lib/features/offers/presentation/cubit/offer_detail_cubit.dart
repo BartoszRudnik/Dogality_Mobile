@@ -17,7 +17,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
 
   Future<void> load(String offerId) async {
     try {
-      emit(state.copyWith(status: OfferDetailStatus.loading));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.loading,
+          clearError: true,
+          clearDeleteSuccess: true,
+        ),
+      );
 
       final offer = await _offersRepository.getOfferById(offerId);
 
@@ -25,6 +31,7 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
         state.copyWith(
           status: OfferDetailStatus.success,
           offer: offer,
+          clearError: true,
         ),
       );
     } catch (e) {
@@ -32,6 +39,7 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
         state.copyWith(
           status: OfferDetailStatus.failure,
           errorMessage: e.toString(),
+          clearDeleteSuccess: true,
         ),
       );
     }
@@ -45,7 +53,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
     if (offer == null) return;
 
     try {
-      emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.updatingPhotos,
+          clearError: true,
+          clearDeleteSuccess: true,
+        ),
+      );
       await _offersRepository.setPrimaryPhoto(
         offerId: offerId,
         currentPhotos: offer.photos,
@@ -53,10 +67,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
       );
       await load(offerId);
     } catch (e) {
-      emit(state.copyWith(
-        status: OfferDetailStatus.failure,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.failure,
+          errorMessage: e.toString(),
+          clearDeleteSuccess: true,
+        ),
+      );
     }
   }
 
@@ -68,7 +85,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
     if (offer == null) return;
 
     try {
-      emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.updatingPhotos,
+          clearError: true,
+          clearDeleteSuccess: true,
+        ),
+      );
       await _offersRepository.movePhotoLeft(
         offerId: offerId,
         currentPhotos: offer.photos,
@@ -76,10 +99,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
       );
       await load(offerId);
     } catch (e) {
-      emit(state.copyWith(
-        status: OfferDetailStatus.failure,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.failure,
+          errorMessage: e.toString(),
+          clearDeleteSuccess: true,
+        ),
+      );
     }
   }
 
@@ -91,7 +117,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
     if (offer == null) return;
 
     try {
-      emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.updatingPhotos,
+          clearError: true,
+          clearDeleteSuccess: true,
+        ),
+      );
       await _offersRepository.movePhotoRight(
         offerId: offerId,
         currentPhotos: offer.photos,
@@ -99,10 +131,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
       );
       await load(offerId);
     } catch (e) {
-      emit(state.copyWith(
-        status: OfferDetailStatus.failure,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.failure,
+          errorMessage: e.toString(),
+          clearDeleteSuccess: true,
+        ),
+      );
     }
   }
 
@@ -114,7 +149,13 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
     if (offer == null) return;
 
     try {
-      emit(state.copyWith(status: OfferDetailStatus.updatingPhotos));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.updatingPhotos,
+          clearError: true,
+          clearDeleteSuccess: true,
+        ),
+      );
 
       await _photoUploadRepository.removePhotoPermanently(
         offerId: offerId,
@@ -124,10 +165,44 @@ class OfferDetailCubit extends Cubit<OfferDetailState> {
 
       await load(offerId);
     } catch (e) {
-      emit(state.copyWith(
-        status: OfferDetailStatus.failure,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.failure,
+          errorMessage: e.toString(),
+          clearDeleteSuccess: true,
+        ),
+      );
+    }
+  }
+
+  Future<void> deleteOffer(String offerId) async {
+    try {
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.deleting,
+          clearError: true,
+          clearDeleteSuccess: true,
+        ),
+      );
+
+      await _offersRepository.deleteOffer(offerId);
+
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.deleted,
+          offer: null,
+          deleteSuccess: true,
+          clearError: true,
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: OfferDetailStatus.failure,
+          errorMessage: e.toString(),
+          clearDeleteSuccess: true,
+        ),
+      );
     }
   }
 }

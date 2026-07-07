@@ -176,7 +176,8 @@ service cloud.firestore {
         && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden']
         && request.resource.data.photos is list;
 
-      allow delete: if false;
+      allow delete: if isSignedIn()
+        && isShelterMember(resource.data.shelterId);
     }
   }
 }

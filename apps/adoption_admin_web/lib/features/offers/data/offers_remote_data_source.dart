@@ -54,4 +54,8 @@ class OffersRemoteDataSource {
   }) async {
     await _offers.doc(offerId).update(data);
   }
+
+  Future<void> deleteOffer(String offerId) async {
+    await _offers.doc(offerId).delete();
+  }
 }

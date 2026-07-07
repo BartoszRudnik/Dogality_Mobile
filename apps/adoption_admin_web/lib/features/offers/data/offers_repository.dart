@@ -231,4 +231,8 @@ class OffersRepository {
       },
     );
   }
+
+  Future<void> deleteOffer(String offerId) {
+    return _remoteDataSource.deleteOffer(offerId);
+  }
 }

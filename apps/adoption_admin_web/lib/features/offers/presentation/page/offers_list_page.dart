@@ -284,6 +284,56 @@ class _OffersListViewState extends State<_OffersListView> {
                                 ),
                                 const SizedBox(height: 8),
                                 OutlinedButton(
+                                  onPressed: () async {
+                                    final confirmed = await showDialog<bool>(
+                                      context: context,
+                                      builder: (dialogContext) {
+                                        return AlertDialog(
+                                          title: const Text('Delete offer'),
+                                          content: Text(
+                                            'Are you sure you want to delete "${item.dogName}"? This action cannot be undone.',
+                                          ),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.of(dialogContext).pop(false),
+                                              child: const Text('Cancel'),
+                                            ),
+                                            FilledButton(
+                                              onPressed: () => Navigator.of(dialogContext).pop(true),
+                                              style: FilledButton.styleFrom(
+                                                backgroundColor: const Color(0xFFDC2626),
+                                              ),
+                                              child: const Text('Delete'),
+                                            ),
+                                          ],
+                                        );
+                                      },
+                                    );
+
+                                    if (confirmed == true && context.mounted) {
+                                      await context.read<OffersCubit>().deleteOffer(
+                                            shelterId: widget.shelterId,
+                                            offerId: item.id,
+                                          );
+
+                                      if (context.mounted) {
+                                        final state = context.read<OffersCubit>().state;
+                                        final message = state.successMessage ?? state.errorMessage;
+                                        if (message != null) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            SnackBar(content: Text(message)),
+                                          );
+                                        }
+                                      }
+                                    }
+                                  },
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: const Color(0xFFDC2626),
+                                  ),
+                                  child: const Text('Delete'),
+                                ),
+                                const SizedBox(height: 8),
+                                OutlinedButton(
                                   onPressed: () => context.go(
                                     '/offers/${item.id}/photos?shelterId=${widget.shelterId}',
                                   ),
