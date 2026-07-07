@@ -241,7 +241,7 @@ class OfferDetailPage extends StatelessWidget {
                                         return Container(
                                           padding: const EdgeInsets.all(12),
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFF9FAFB),
+                                            color: colorScheme.surface,
                                             borderRadius: BorderRadius.circular(16),
                                             border: Border.all(
                                               color: isPrimary ? colorScheme.primary : colorScheme.outline,
@@ -268,7 +268,7 @@ class OfferDetailPage extends StatelessWidget {
                                                     vertical: 4,
                                                   ),
                                                   decoration: BoxDecoration(
-                                                    color: const Color(0xFFDBEAFE),
+                                                    color: colorScheme.primaryContainer,
                                                     borderRadius: BorderRadius.circular(999),
                                                   ),
                                                   child: const Text(
