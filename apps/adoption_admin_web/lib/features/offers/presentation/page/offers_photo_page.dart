@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/core/di/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,8 +16,8 @@ class OfferPhotosPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => PhotoUploadCubit(context.read()),
+    return BlocProvider<PhotoUploadCubit>(
+      create: (_) => sl(),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: BlocConsumer<PhotoUploadCubit, PhotoUploadState>(
