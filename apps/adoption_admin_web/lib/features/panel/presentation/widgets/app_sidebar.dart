@@ -1,4 +1,6 @@
+import 'package:adoption_admin_web/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppSidebar extends StatelessWidget {
@@ -38,7 +40,9 @@ class AppSidebar extends StatelessWidget {
           ),
           const Spacer(),
           OutlinedButton(
-            onPressed: () => context.go('/login'),
+            onPressed: () async {
+              await context.read<AuthCubit>().signOut();
+            },
             child: const Text('Log out'),
           ),
         ],

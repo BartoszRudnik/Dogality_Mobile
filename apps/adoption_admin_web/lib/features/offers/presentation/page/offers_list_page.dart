@@ -219,129 +219,132 @@ class _OffersListViewState extends State<_OffersListView> {
                     itemBuilder: (context, index) {
                       final item = visibleItems[index];
 
-                      return Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFE5E7EB)),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 72,
-                              height: 72,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFF3F4F6),
-                                borderRadius: BorderRadius.circular(12),
+                      return InkWell(
+                        onTap: () => context.go('/offers/${item.id}'),
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: const Color(0xFFE5E7EB)),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 72,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFF3F4F6),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: item.photoUrl != null
+                                    ? ClipRRect(
+                                        borderRadius: BorderRadius.circular(12),
+                                        child: Image.network(
+                                          item.photoUrl!,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      )
+                                    : const Icon(Icons.pets),
                               ),
-                              child: item.photoUrl != null
-                                  ? ClipRRect(
-                                      borderRadius: BorderRadius.circular(12),
-                                      child: Image.network(
-                                        item.photoUrl!,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    )
-                                  : const Icon(Icons.pets),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.dogName,
+                                      style: Theme.of(context).textTheme.titleMedium,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text('${item.city}, ${item.region}'),
+                                    const SizedBox(height: 6),
+                                    Row(
+                                      children: [
+                                        _StatusChip(status: item.status),
+                                        const SizedBox(width: 8),
+                                        Flexible(child: Text(item.createdAtLabel)),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text('Photos: ${item.photoCount}'),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  Text(
-                                    item.dogName,
-                                    style: Theme.of(context).textTheme.titleMedium,
+                                  OutlinedButton(
+                                    onPressed: () => context.go('/offers/${item.id}'),
+                                    child: const Text('Open'),
                                   ),
-                                  const SizedBox(height: 4),
-                                  Text('${item.city}, ${item.region}'),
-                                  const SizedBox(height: 6),
-                                  Row(
-                                    children: [
-                                      _StatusChip(status: item.status),
-                                      const SizedBox(width: 8),
-                                      Flexible(child: Text(item.createdAtLabel)),
-                                    ],
+                                  const SizedBox(height: 8),
+                                  OutlinedButton(
+                                    onPressed: () => context.go('/offers/${item.id}/edit'),
+                                    child: const Text('Edit'),
                                   ),
-                                  const SizedBox(height: 6),
-                                  Text('Photos: ${item.photoCount}'),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                OutlinedButton(
-                                  onPressed: () => context.go('/offers/${item.id}'),
-                                  child: const Text('Open'),
-                                ),
-                                const SizedBox(height: 8),
-                                OutlinedButton(
-                                  onPressed: () => context.go('/offers/${item.id}/edit'),
-                                  child: const Text('Edit'),
-                                ),
-                                const SizedBox(height: 8),
-                                OutlinedButton(
-                                  onPressed: () async {
-                                    final confirmed = await showDialog<bool>(
-                                      context: context,
-                                      builder: (dialogContext) {
-                                        return AlertDialog(
-                                          title: const Text('Delete offer'),
-                                          content: Text(
-                                            'Are you sure you want to delete "${item.dogName}"? This action cannot be undone.',
-                                          ),
-                                          actions: [
-                                            TextButton(
-                                              onPressed: () => Navigator.of(dialogContext).pop(false),
-                                              child: const Text('Cancel'),
+                                  const SizedBox(height: 8),
+                                  OutlinedButton(
+                                    onPressed: () async {
+                                      final confirmed = await showDialog<bool>(
+                                        context: context,
+                                        builder: (dialogContext) {
+                                          return AlertDialog(
+                                            title: const Text('Delete offer'),
+                                            content: Text(
+                                              'Are you sure you want to delete "${item.dogName}"? This action cannot be undone.',
                                             ),
-                                            FilledButton(
-                                              onPressed: () => Navigator.of(dialogContext).pop(true),
-                                              style: FilledButton.styleFrom(
-                                                backgroundColor: const Color(0xFFDC2626),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.of(dialogContext).pop(false),
+                                                child: const Text('Cancel'),
                                               ),
-                                              child: const Text('Delete'),
-                                            ),
-                                          ],
-                                        );
-                                      },
-                                    );
-
-                                    if (confirmed == true && context.mounted) {
-                                      await context.read<OffersCubit>().deleteOffer(
-                                            shelterId: widget.shelterId,
-                                            offerId: item.id,
+                                              FilledButton(
+                                                onPressed: () => Navigator.of(dialogContext).pop(true),
+                                                style: FilledButton.styleFrom(
+                                                  backgroundColor: const Color(0xFFDC2626),
+                                                ),
+                                                child: const Text('Delete'),
+                                              ),
+                                            ],
                                           );
+                                        },
+                                      );
 
-                                      if (context.mounted) {
-                                        final state = context.read<OffersCubit>().state;
-                                        final message = state.successMessage ?? state.errorMessage;
-                                        if (message != null) {
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(content: Text(message)),
-                                          );
+                                      if (confirmed == true && context.mounted) {
+                                        await context.read<OffersCubit>().deleteOffer(
+                                              shelterId: widget.shelterId,
+                                              offerId: item.id,
+                                            );
+
+                                        if (context.mounted) {
+                                          final state = context.read<OffersCubit>().state;
+                                          final message = state.successMessage ?? state.errorMessage;
+                                          if (message != null) {
+                                            ScaffoldMessenger.of(context).showSnackBar(
+                                              SnackBar(content: Text(message)),
+                                            );
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: const Color(0xFFDC2626),
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: const Color(0xFFDC2626),
+                                    ),
+                                    child: const Text('Delete'),
                                   ),
-                                  child: const Text('Delete'),
-                                ),
-                                const SizedBox(height: 8),
-                                OutlinedButton(
-                                  onPressed: () => context.go(
-                                    '/offers/${item.id}/photos?shelterId=${widget.shelterId}',
+                                  const SizedBox(height: 8),
+                                  OutlinedButton(
+                                    onPressed: () => context.go(
+                                      '/offers/${item.id}/photos?shelterId=${widget.shelterId}',
+                                    ),
+                                    child: const Text('Photos'),
                                   ),
-                                  child: const Text('Photos'),
-                                ),
-                              ],
-                            ),
-                          ],
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     },
