@@ -1,3 +1,4 @@
+import 'package:adoption_admin_web/core/di/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -41,8 +42,8 @@ class OffersListPage extends StatelessWidget {
 
         final shelterId = shelterState.shelter!.id;
 
-        return BlocProvider(
-          create: (_) => OffersCubit(context.read())..loadOffers(shelterId),
+        return BlocProvider<OffersCubit>(
+          create: (_) => sl()..loadOffers(shelterId),
           child: _OffersListView(shelterId: shelterId),
         );
       },
@@ -205,7 +206,7 @@ class _OffersListViewState extends State<_OffersListView> {
                   const Center(child: CircularProgressIndicator())
                 else if (state.status == OffersStatus.failure)
                   Center(
-                    child: Text(state.errorMessage ?? 'Failed to load offers'),
+                    child: SelectableText(state.errorMessage ?? 'Failed to load offers'),
                   )
                 else if (visibleItems.isEmpty)
                   const Center(child: Text('No offers yet.'))
