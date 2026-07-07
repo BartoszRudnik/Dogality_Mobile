@@ -44,4 +44,39 @@ class OffersCubit extends Cubit<OffersState> {
 
     await loadOffers(shelterId);
   }
+
+   Future<void> deleteOffer({
+    required String shelterId,
+    required String offerId,
+  }) async {
+    try {
+      emit(
+        state.copyWith(
+          status: OffersStatus.loading,
+          clearError: true,
+          clearSuccessMessage: true,
+        ),
+      );
+
+      await _repository.deleteOffer(offerId);
+      final items = await _repository.getShelterOffers(shelterId);
+
+      emit(
+        state.copyWith(
+          status: OffersStatus.success,
+          items: items,
+          successMessage: 'Offer deleted successfully.',
+          clearError: true,
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: OffersStatus.failure,
+          errorMessage: e.toString(),
+          clearSuccessMessage: true,
+        ),
+      );
+    }
+  }
 }

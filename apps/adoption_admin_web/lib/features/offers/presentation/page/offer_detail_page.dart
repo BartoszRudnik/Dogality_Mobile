@@ -19,7 +19,19 @@ class OfferDetailPage extends StatelessWidget {
       create: (_) => sl()..load(offerId),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        body: BlocBuilder<OfferDetailCubit, OfferDetailState>(
+        body: BlocConsumer<OfferDetailCubit, OfferDetailState>(
+          listener: (context, state) {
+            if (state.status == OfferDetailStatus.deleted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Offer deleted successfully.')),
+              );
+              context.go('/offers');
+            } else if (state.status == OfferDetailStatus.failure && (state.errorMessage?.isNotEmpty ?? false)) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.errorMessage!)),
+              );
+            }
+          },
           builder: (context, state) {
             if (state.status == OfferDetailStatus.loading || state.status == OfferDetailStatus.initial) {
               return const Center(child: CircularProgressIndicator());
@@ -47,7 +59,7 @@ class OfferDetailPage extends StatelessWidget {
                     Row(
                       children: [
                         IconButton(
-                          onPressed: () => context.go('/offers'),
+                          onPressed: state.status == OfferDetailStatus.deleting ? null : () => context.go('/offers'),
                           icon: const Icon(Icons.arrow_back),
                         ),
                         const SizedBox(width: 8),
@@ -59,9 +71,64 @@ class OfferDetailPage extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         OutlinedButton.icon(
-                          onPressed: () => context.go('/offers/${offer.id}/edit'),
+                          onPressed: state.status == OfferDetailStatus.deleting
+                              ? null
+                              : () => context.go('/offers/${offer.id}/edit'),
                           icon: const Icon(Icons.edit_outlined),
                           label: const Text('Edit'),
+                        ),
+                        const SizedBox(width: 12),
+                        FilledButton.icon(
+                          onPressed: state.status == OfferDetailStatus.deleting
+                              ? null
+                              : () async {
+                                  final confirmed = await showDialog<bool>(
+                                    context: context,
+                                    builder: (dialogContext) {
+                                      return AlertDialog(
+                                        title: const Text('Delete offer'),
+                                        content: Text(
+                                          'Are you sure you want to delete "${offer.dogName}"? This action cannot be undone.',
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () => Navigator.of(dialogContext).pop(false),
+                                            child: const Text('Cancel'),
+                                          ),
+                                          FilledButton(
+                                            onPressed: () => Navigator.of(dialogContext).pop(true),
+                                            style: FilledButton.styleFrom(
+                                              backgroundColor: const Color(0xFFDC2626),
+                                              foregroundColor: Colors.white,
+                                            ),
+                                            child: const Text('Delete'),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+
+                                  if (confirmed == true && context.mounted) {
+                                    await context.read<OfferDetailCubit>().deleteOffer(offer.id);
+                                  }
+                                },
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFFDC2626),
+                            foregroundColor: Colors.white,
+                          ),
+                          icon: state.status == OfferDetailStatus.deleting
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.delete_outline),
+                          label: Text(
+                            state.status == OfferDetailStatus.deleting ? 'Deleting...' : 'Delete',
+                          ),
                         ),
                       ],
                     ),
