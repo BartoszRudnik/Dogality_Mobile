@@ -31,6 +31,9 @@ class CreateOfferPage extends HookWidget {
     final sex = useState('male');
     final size = useState('medium');
 
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return BlocBuilder<ShelterSessionCubit, ShelterSessionState>(
       builder: (context, shelterState) {
         final shelter = shelterState.shelter;
@@ -80,9 +83,9 @@ class CreateOfferPage extends HookWidget {
                       Container(
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: colorScheme.surface,
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: const Color(0xFFE5E7EB)),
+                          border: Border.all(color: colorScheme.outline),
                         ),
                         child: Form(
                           key: formKey,
