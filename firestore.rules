@@ -118,7 +118,12 @@ service cloud.firestore {
     // ─────────────────────────────────────────────
 
     match /shelters/{shelterId} {
-      allow read: if isShelterMember(shelterId);
+      allow read: if isSignedIn()
+        && (
+          resource.data.ownerId == request.auth.uid
+          || request.auth.uid in resource.data.adminIds
+        );
+
       allow write: if false;
     }
 
@@ -152,13 +157,13 @@ service cloud.firestore {
 
       allow update: if isSignedIn()
         && isShelterMember(resource.data.shelterId)
+        && request.resource.data.keys().hasOnly([
+            'shelterId', 'dogName', 'breedTags', 'ageYears', 'ageMonths',
+            'size', 'sex', 'city', 'region', 'temperamentTags',
+            'healthNotes', 'description', 'status', 'photos', 'createdAt', 'updatedAt'
+          ])
         && request.resource.data.shelterId == resource.data.shelterId
-        && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly([
-              'dogName', 'breedTags', 'ageYears', 'ageMonths',
-              'size', 'sex', 'city', 'region', 'temperamentTags',
-              'healthNotes', 'description', 'status', 'photos', 'updatedAt'
-            ])
+        && request.resource.data.shelterId is string
         && request.resource.data.dogName is string
         && request.resource.data.breedTags is list
         && request.resource.data.ageYears is int
@@ -171,8 +176,7 @@ service cloud.firestore {
         && request.resource.data.status in ['active', 'reserved', 'adopted', 'hidden']
         && request.resource.data.photos is list;
 
-      allow delete: if isSignedIn()
-        && isShelterMember(resource.data.shelterId);
+      allow delete: if false;
     }
   }
 }
