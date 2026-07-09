@@ -220,7 +220,7 @@ class OfferDetailPage extends StatelessWidget {
                                           offer.primaryPhoto!,
                                           height: 260,
                                           width: double.infinity,
-                                          fit: BoxFit.cover,
+                                          fit: BoxFit.contain,
                                         ),
                                       ),
                                     const SizedBox(height: 16),
@@ -256,7 +256,7 @@ class OfferDetailPage extends StatelessWidget {
                                                   child: Image.network(
                                                     photoUrl,
                                                     width: double.infinity,
-                                                    fit: BoxFit.cover,
+                                                    fit: BoxFit.contain,
                                                   ),
                                                 ),
                                               ),
