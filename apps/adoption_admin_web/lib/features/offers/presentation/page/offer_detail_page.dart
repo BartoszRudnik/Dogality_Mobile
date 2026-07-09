@@ -1,4 +1,5 @@
 import 'package:adoption_admin_web/core/di/injection_container.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -216,11 +217,23 @@ class OfferDetailPage extends StatelessWidget {
                                     if (offer.primaryPhoto != null)
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(16),
-                                        child: Image.network(
-                                          offer.primaryPhoto!,
-                                          height: 260,
-                                          width: double.infinity,
-                                          fit: BoxFit.contain,
+                                        child: Center(
+                                          child: CachedNetworkImage(
+                                            imageUrl: offer.primaryPhoto!,
+                                            height: 260,
+                                            width: double.infinity,
+                                            fit: BoxFit.contain,
+                                            placeholder: (context, url) => Container(
+                                              height: 260,
+                                              color: colorScheme.surfaceContainerHighest,
+                                              child: const Center(child: CircularProgressIndicator()),
+                                            ),
+                                            errorWidget: (context, url, error) => Container(
+                                              height: 260,
+                                              color: colorScheme.surfaceContainerHighest,
+                                              child: Icon(Icons.pets, color: colorScheme.onSurfaceVariant, size: 40),
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     const SizedBox(height: 16),
@@ -252,13 +265,28 @@ class OfferDetailPage extends StatelessWidget {
                                             children: [
                                               Expanded(
                                                 child: ClipRRect(
-                                                  borderRadius: BorderRadius.circular(12),
-                                                  child: Image.network(
-                                                    photoUrl,
-                                                    width: double.infinity,
-                                                    fit: BoxFit.contain,
-                                                  ),
-                                                ),
+                                                    borderRadius: BorderRadius.circular(12),
+                                                    child: Center(
+                                                      child: CachedNetworkImage(
+                                                        imageUrl: photoUrl,
+                                                        fit: BoxFit.cover,
+                                                        placeholder: (context, url) => Container(
+                                                          color: colorScheme.surfaceContainerHighest,
+                                                          child: const Center(
+                                                            child: SizedBox(
+                                                              width: 20,
+                                                              height: 20,
+                                                              child: CircularProgressIndicator(strokeWidth: 2),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        errorWidget: (context, url, error) => Container(
+                                                          color: colorScheme.surfaceContainerHighest,
+                                                          child: Icon(Icons.broken_image_outlined,
+                                                              color: colorScheme.onSurfaceVariant),
+                                                        ),
+                                                      ),
+                                                    )),
                                               ),
                                               const SizedBox(height: 12),
                                               if (isPrimary)
