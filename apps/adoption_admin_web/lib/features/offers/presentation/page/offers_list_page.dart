@@ -1,4 +1,5 @@
 import 'package:adoption_admin_web/core/di/injection_container.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -243,9 +244,23 @@ class _OffersListViewState extends State<_OffersListView> {
                                 child: item.photoUrl != null
                                     ? ClipRRect(
                                         borderRadius: BorderRadius.circular(12),
-                                        child: Image.network(
-                                          item.photoUrl!,
-                                          fit: BoxFit.cover,
+                                        child: CachedNetworkImage(
+                                          imageUrl: item.photoUrl!,
+                                          fit: BoxFit.contain,
+                                          placeholder: (context, url) => Container(
+                                            color: colorScheme.surfaceContainerHighest,
+                                            child: const Center(
+                                              child: SizedBox(
+                                                width: 20,
+                                                height: 20,
+                                                child: CircularProgressIndicator(strokeWidth: 2),
+                                              ),
+                                            ),
+                                          ),
+                                          errorWidget: (context, url, error) => Container(
+                                            color: colorScheme.surfaceContainerHighest,
+                                            child: Icon(Icons.pets, color: colorScheme.onSurfaceVariant),
+                                          ),
                                         ),
                                       )
                                     : const Icon(Icons.pets),
