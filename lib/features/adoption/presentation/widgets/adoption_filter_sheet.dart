@@ -25,32 +25,17 @@ class AdoptionFilterSheet extends HookWidget {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
-    final cityController = useTextEditingController(text: initialFilter.city ?? '');
-    final regionController = useTextEditingController(text: initialFilter.region ?? '');
+    final tempFilter = useState<AdoptionFilter>(initialFilter);
 
-    final city = useState<String?>(initialFilter.city);
-    final region = useState<String?>(initialFilter.region);
-    final size = useState<DogSize?>(initialFilter.size);
-    final maxAgeYears = useState<int?>(initialFilter.maxAgeYears);
-    final temperamentTags = useState<List<String>>(List.of(initialFilter.temperamentTags));
-
-    AdoptionFilter buildFilter() {
-      return AdoptionFilter(
-        city: city.value,
-        region: region.value,
-        breedTag: initialFilter.breedTag,
-        size: size.value,
-        maxAgeYears: maxAgeYears.value,
-        temperamentTags: temperamentTags.value,
-      );
-    }
+    final cityController = useTextEditingController(
+      text: initialFilter.city ?? '',
+    );
+    final regionController = useTextEditingController(
+      text: initialFilter.region ?? '',
+    );
 
     void resetAll() {
-      city.value = null;
-      region.value = null;
-      size.value = null;
-      maxAgeYears.value = null;
-      temperamentTags.value = [];
+      tempFilter.value = const AdoptionFilter.empty();
       cityController.clear();
       regionController.clear();
     }
@@ -70,7 +55,6 @@ class AdoptionFilterSheet extends HookWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
-
             Text(
               'Location',
               style: theme.textTheme.labelLarge,
@@ -84,7 +68,9 @@ class AdoptionFilterSheet extends HookWidget {
               ),
               onChanged: (value) {
                 final trimmed = value.trim();
-                city.value = trimmed.isEmpty ? null : trimmed;
+                tempFilter.value = tempFilter.value.copyWith(
+                  city: trimmed.isEmpty ? null : trimmed,
+                );
               },
             ),
             const SizedBox(height: 12),
@@ -96,12 +82,12 @@ class AdoptionFilterSheet extends HookWidget {
               ),
               onChanged: (value) {
                 final trimmed = value.trim();
-                region.value = trimmed.isEmpty ? null : trimmed;
+                tempFilter.value = tempFilter.value.copyWith(
+                  region: trimmed.isEmpty ? null : trimmed,
+                );
               },
             ),
-
             const Divider(height: 32),
-
             Text(
               'Size',
               style: theme.textTheme.labelLarge,
@@ -113,16 +99,16 @@ class AdoptionFilterSheet extends HookWidget {
               children: DogSize.values.map((dogSize) {
                 return ChoiceChip(
                   label: Text(_sizeLabel(dogSize)),
-                  selected: size.value == dogSize,
+                  selected: tempFilter.value.size == dogSize,
                   onSelected: (selected) {
-                    size.value = selected ? dogSize : null;
+                    tempFilter.value = tempFilter.value.copyWith(
+                      size: selected ? dogSize : null,
+                    );
                   },
                 );
               }).toList(),
             ),
-
             const Divider(height: 32),
-
             Text(
               'Max age (years)',
               style: theme.textTheme.labelLarge,
@@ -132,36 +118,40 @@ class AdoptionFilterSheet extends HookWidget {
               children: [
                 Expanded(
                   child: Slider(
-                    value: (maxAgeYears.value ?? 15).toDouble(),
+                    value: (tempFilter.value.maxAgeYears ?? 15).toDouble(),
                     max: 15,
                     divisions: 15,
-                    label: maxAgeYears.value == null ? 'Any' : '${maxAgeYears.value}',
+                    label: tempFilter.value.maxAgeYears == null ? 'Any' : '${tempFilter.value.maxAgeYears}',
                     onChanged: (value) {
-                      maxAgeYears.value = value.round();
+                      tempFilter.value = tempFilter.value.copyWith(
+                        maxAgeYears: value.round(),
+                      );
                     },
                   ),
                 ),
                 SizedBox(
                   width: 48,
                   child: Text(
-                    maxAgeYears.value == null ? 'Any' : '${maxAgeYears.value}',
+                    tempFilter.value.maxAgeYears == null ? 'Any' : '${tempFilter.value.maxAgeYears}',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium,
                   ),
                 ),
               ],
             ),
-            if (maxAgeYears.value != null)
+            if (tempFilter.value.maxAgeYears != null)
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () => maxAgeYears.value = null,
+                  onPressed: () {
+                    tempFilter.value = tempFilter.value.copyWith(
+                      maxAgeYears: null,
+                    );
+                  },
                   child: const Text('Clear age limit'),
                 ),
               ),
-
             const Divider(height: 32),
-
             Text(
               'Temperament',
               style: theme.textTheme.labelLarge,
@@ -171,24 +161,22 @@ class AdoptionFilterSheet extends HookWidget {
               spacing: 8,
               runSpacing: 8,
               children: availableTemperaments.map((tag) {
-                final isSelected = temperamentTags.value.contains(tag);
+                final isSelected = tempFilter.value.temperamentTags.contains(tag);
 
                 return FilterChip(
                   label: Text(tag),
                   selected: isSelected,
                   onSelected: (selected) {
-                    if (selected) {
-                      temperamentTags.value = [...temperamentTags.value, tag];
-                    } else {
-                      temperamentTags.value = temperamentTags.value.where((t) => t != tag).toList();
-                    }
+                    final currentTags = tempFilter.value.temperamentTags;
+
+                    tempFilter.value = tempFilter.value.copyWith(
+                      temperamentTags: selected ? [...currentTags, tag] : currentTags.where((t) => t != tag).toList(),
+                    );
                   },
                 );
               }).toList(),
             ),
-
             const SizedBox(height: 32),
-
             Row(
               children: [
                 Expanded(
@@ -200,7 +188,7 @@ class AdoptionFilterSheet extends HookWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: FilledButton(
-                    onPressed: () => Navigator.of(context).pop(buildFilter()),
+                    onPressed: () => Navigator.of(context).pop(tempFilter.value),
                     child: const Text('Apply filters'),
                   ),
                 ),
