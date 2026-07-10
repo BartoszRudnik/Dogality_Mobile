@@ -1,6 +1,8 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
 import 'package:equatable/equatable.dart';
 
+const _unset = Object();
+
 class AdoptionFilter extends Equatable {
   const AdoptionFilter({
     this.city,
@@ -31,23 +33,30 @@ class AdoptionFilter extends Equatable {
       temperamentTags.isEmpty;
 
   AdoptionFilter copyWith({
-    String? city,
-    String? region,
-    String? breedTag,
-    DogSize? size,
-    int? maxAgeYears,
+    Object? city = _unset,
+    Object? region = _unset,
+    Object? breedTag = _unset,
+    Object? size = _unset,
+    Object? maxAgeYears = _unset,
     List<String>? temperamentTags,
   }) {
     return AdoptionFilter(
-      city: city ?? this.city,
-      region: region ?? this.region,
-      breedTag: breedTag ?? this.breedTag,
-      size: size ?? this.size,
-      maxAgeYears: maxAgeYears ?? this.maxAgeYears,
+      city: identical(city, _unset) ? this.city : city as String?,
+      region: identical(region, _unset) ? this.region : region as String?,
+      breedTag: identical(breedTag, _unset) ? this.breedTag : breedTag as String?,
+      size: identical(size, _unset) ? this.size : size as DogSize?,
+      maxAgeYears: identical(maxAgeYears, _unset) ? this.maxAgeYears : maxAgeYears as int?,
       temperamentTags: temperamentTags ?? this.temperamentTags,
     );
   }
 
   @override
-  List<Object?> get props => [city, region, breedTag, size, maxAgeYears, temperamentTags];
+  List<Object?> get props => [
+    city,
+    region,
+    breedTag,
+    size,
+    maxAgeYears,
+    temperamentTags,
+  ];
 }
