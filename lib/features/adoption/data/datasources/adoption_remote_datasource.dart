@@ -52,6 +52,7 @@ class AdoptionRemoteDataSourceImpl implements AdoptionRemoteDataSource {
         .limit(pageSize);
 
     final params = filter.toQueryParams();
+
     if (params['city'] != null) {
       query = query.where('city', isEqualTo: params['city']);
     }
@@ -63,6 +64,9 @@ class AdoptionRemoteDataSourceImpl implements AdoptionRemoteDataSource {
     }
     if (params['breedTag'] != null) {
       query = query.where('breedTags', arrayContains: params['breedTag']);
+    }
+    if (params['maxAgeYears'] != null) {
+      query = query.where('ageYears', isLessThanOrEqualTo: params['maxAgeYears']);
     }
 
     if (cursor != null) {

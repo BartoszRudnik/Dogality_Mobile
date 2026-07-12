@@ -37,6 +37,10 @@ class AdoptionListScreen extends StatelessWidget {
                   context.read<AdoptionFilterCubit>().resetFilter();
                   await context.read<AdoptionListCubit>().load(const AdoptionFilter.empty());
                 },
+                onFilterChanged: (updatedFilter) async {
+                  context.read<AdoptionFilterCubit>().updateFilter(updatedFilter);
+                  await context.read<AdoptionListCubit>().load(updatedFilter);
+                },
               );
             },
           ),
