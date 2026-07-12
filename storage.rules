@@ -9,6 +9,19 @@ service firebase.storage {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function shelterDoc(shelterId) {
+      return firestore.get(/databases/(default)/documents/shelters/$(shelterId));
+    }
+
+    function isShelterMember(shelterId) {
+      return isSignedIn()
+        && shelterDoc(shelterId).data != null
+        && (
+          shelterDoc(shelterId).data.ownerId == request.auth.uid
+          || request.auth.uid in shelterDoc(shelterId).data.adminIds
+        );
+    }
+
     function isImage() {
       return request.resource != null
         && request.resource.contentType.matches('image/.*');
@@ -24,6 +37,18 @@ service firebase.storage {
       allow write: if isOwner(userId)
                    && isImage()
                    && isUnder5MB();
+    }
+
+    match /adoption_photos/{shelterId}/{offerId}/{fileName} {
+      allow read: if isShelterMember(shelterId);
+
+      allow create: if isShelterMember(shelterId)
+                    && isImage()
+                    && isUnder5MB();
+
+      allow delete: if isShelterMember(shelterId);
+
+      allow update: if false;
     }
 
     match /{allPaths=**} {

@@ -1,3 +1,4 @@
+import 'package:dogality/features/adoption/presentation/pages/adoption_list_page.dart';
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
@@ -30,8 +31,9 @@ class MainWrapperPage extends HookWidget {
       final screenName = switch (index) {
         0 => 'Home_Tab',
         1 => 'Explore_Tab',
-        2 => 'My_Dogs_Tab',
-        3 => 'Profile_Tab',
+        2 => 'Adoption_Tab',
+        3 => 'My_Dogs_Tab',
+        4 => 'Profile_Tab',
         _ => 'Unknown_Tab',
       };
 
@@ -42,6 +44,7 @@ class MainWrapperPage extends HookWidget {
       () => <Widget>[
         const HomePage(),
         const ExplorePage(),
+        const AdoptionListPage(),
         const MyDogsPage(),
         HistoryPage(onItemTapped: onItemTapped),
       ],
@@ -85,6 +88,11 @@ class MainWrapperPage extends HookWidget {
               label: 'Explore',
             ),
             NavigationDestination(
+              icon: Icon(Icons.favorite_border),
+              selectedIcon: Icon(Icons.favorite, color: selectedIconColor),
+              label: 'Adopt',
+            ),
+            NavigationDestination(
               icon: Icon(Icons.workspace_premium_outlined),
               selectedIcon: Icon(Icons.workspace_premium, color: selectedIconColor),
               label: 'My Dogs',
@@ -92,7 +100,7 @@ class MainWrapperPage extends HookWidget {
             NavigationDestination(
               icon: Icon(Icons.person_outline),
               selectedIcon: Icon(Icons.person, color: selectedIconColor),
-              label: 'My Dogality',
+              label: 'Profile',
             ),
           ],
         ),
