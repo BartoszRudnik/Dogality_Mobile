@@ -30,7 +30,13 @@ class AdoptionRepositoryImpl implements AdoptionRepository {
         AdoptionFilterModel(filter),
         cursor: cursor,
       );
-      return Success(models);
+
+      final filtered = _applyTemperamentFilter(
+        models,
+        filter.temperamentTags,
+      );
+
+      return Success(filtered);
     } on Exception catch (e) {
       return Failure(ServerFailure(e.toString()));
     }
@@ -132,6 +138,21 @@ class AdoptionRepositoryImpl implements AdoptionRepository {
     } on Exception catch (e) {
       return Failure(ServerFailure(e.toString()));
     }
+  }
+
+  List<AdoptionOffer> _applyTemperamentFilter(
+    List<AdoptionOffer> offers,
+    List<String> selectedTags,
+  ) {
+    if (selectedTags.isEmpty) return offers;
+
+    final normalizedSelected = selectedTags.map((tag) => tag.trim().toLowerCase()).toSet();
+
+    return offers.where((offer) {
+      final offerTags = offer.temperamentTags.map((tag) => tag.trim().toLowerCase()).toSet();
+
+      return offerTags.any(normalizedSelected.contains);
+    }).toList();
   }
 
   AdoptionOffer _attachShelter(AdoptionOffer offer, Shelter? shelter) {

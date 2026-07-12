@@ -5,36 +5,81 @@ class AdoptionFilterBar extends StatelessWidget {
   const AdoptionFilterBar({
     required this.filter,
     required this.onClear,
+    required this.onFilterChanged,
     super.key,
   });
 
   final AdoptionFilter filter;
   final VoidCallback onClear;
+  final ValueChanged<AdoptionFilter> onFilterChanged;
 
   @override
   Widget build(BuildContext context) {
-    final chips = <String>[
-      if (filter.breedTag != null) 'Breed: ${filter.breedTag}',
-      if (filter.city != null) 'City: ${filter.city}',
-      if (filter.region != null) 'Region: ${filter.region}',
-      if (filter.size != null) 'Size: ${filter.size!.name}',
-      if (filter.maxAgeYears != null) 'Max age: ${filter.maxAgeYears} years',
-      ...filter.temperamentTags.map((t) => t),
+    final chips = <_FilterChipData>[
+      if (filter.breedTag != null)
+        _FilterChipData(
+          label: 'Breed: ${filter.breedTag}',
+          onDeleted: () => onFilterChanged(
+            filter.copyWith(breedTag: null),
+          ),
+        ),
+      if (filter.city != null)
+        _FilterChipData(
+          label: 'City: ${filter.city}',
+          onDeleted: () => onFilterChanged(
+            filter.copyWith(city: null),
+          ),
+        ),
+      if (filter.region != null)
+        _FilterChipData(
+          label: 'Region: ${filter.region}',
+          onDeleted: () => onFilterChanged(
+            filter.copyWith(region: null),
+          ),
+        ),
+      if (filter.size != null)
+        _FilterChipData(
+          label: 'Size: ${filter.size!.name}',
+          onDeleted: () => onFilterChanged(
+            filter.copyWith(size: null),
+          ),
+        ),
+      if (filter.maxAgeYears != null)
+        _FilterChipData(
+          label: 'Max age: ${filter.maxAgeYears} years',
+          onDeleted: () => onFilterChanged(
+            filter.copyWith(maxAgeYears: null),
+          ),
+        ),
+      ...filter.temperamentTags.map(
+        (tag) => _FilterChipData(
+          label: tag,
+          onDeleted: () => onFilterChanged(
+            filter.copyWith(
+              temperamentTags: filter.temperamentTags.where((t) => t != tag).toList(),
+            ),
+          ),
+        ),
+      ),
     ];
 
-    return Container(
+    return SizedBox(
       height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Expanded(
             child: ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               scrollDirection: Axis.horizontal,
               itemCount: chips.length,
               separatorBuilder: (_, _) => const SizedBox(width: 6),
-              itemBuilder: (_, i) => Chip(
-                label: Text(chips[i], style: const TextStyle(fontSize: 12)),
+              itemBuilder: (_, i) => InputChip(
+                label: Text(
+                  chips[i].label,
+                  style: const TextStyle(fontSize: 12),
+                ),
                 visualDensity: VisualDensity.compact,
+                onDeleted: chips[i].onDeleted,
               ),
             ),
           ),
@@ -47,4 +92,14 @@ class AdoptionFilterBar extends StatelessWidget {
       ),
     );
   }
+}
+
+class _FilterChipData {
+  const _FilterChipData({
+    required this.label,
+    required this.onDeleted,
+  });
+
+  final String label;
+  final VoidCallback onDeleted;
 }

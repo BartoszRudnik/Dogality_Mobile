@@ -1,5 +1,6 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_filter.dart';
 import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
+import 'package:dogality/features/adoption/domain/entities/adoption_temperament_tags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -10,15 +11,6 @@ class AdoptionFilterSheet extends HookWidget {
   });
 
   final AdoptionFilter initialFilter;
-
-  static const availableTemperaments = [
-    'Friendly',
-    'Calm',
-    'Playful',
-    'Independent',
-    'Protective',
-    'Energetic',
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -160,7 +152,7 @@ class AdoptionFilterSheet extends HookWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: availableTemperaments.map((tag) {
+              children: adoptionTemperamentTags.map((tag) {
                 final isSelected = tempFilter.value.temperamentTags.contains(tag);
 
                 return FilterChip(
