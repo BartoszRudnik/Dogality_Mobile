@@ -1,0 +1,36 @@
+name: adoption_admin_web
+description: Dogality shelter admin panel in Flutter Web
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
+  cloud_firestore: ^6.3.0
+  firebase_storage: ^13.4.1
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.7
+  get_it: ^8.0.3
+  go_router: ^14.8.1
+  google_fonts: ^6.2.1
+  file_picker: ^8.1.7
+  intl: ^0.19.0
+  flutter_hooks: ^0.21.3+1
+  firebase_app_check: ^0.4.4+1
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

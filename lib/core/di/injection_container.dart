@@ -11,6 +11,19 @@ import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
+import 'package:dogality/features/adoption/data/datasources/adoption_remote_datasource.dart';
+import 'package:dogality/features/adoption/data/datasources/shelters_remote_datasource.dart';
+import 'package:dogality/features/adoption/data/repositories/adoption_repository_impl.dart';
+import 'package:dogality/features/adoption/domain/repositories/adoption_repository.dart';
+import 'package:dogality/features/adoption/domain/usecases/create_adoption_offer.dart';
+import 'package:dogality/features/adoption/domain/usecases/get_adoption_offer.dart';
+import 'package:dogality/features/adoption/domain/usecases/get_adoption_offers.dart';
+import 'package:dogality/features/adoption/domain/usecases/get_recommended_offers_for_breed.dart';
+import 'package:dogality/features/adoption/domain/usecases/update_adoption_offer_status.dart';
+import 'package:dogality/features/adoption/domain/usecases/upload_adoption_photo.dart';
+import 'package:dogality/features/adoption/presentation/cubit/adoption_details_cubit.dart';
+import 'package:dogality/features/adoption/presentation/cubit/adoption_filter_cubit.dart';
+import 'package:dogality/features/adoption/presentation/cubit/adoption_list_cubit.dart';
 import 'package:dogality/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
@@ -148,6 +161,17 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<TrainingLocalDataSource>(
       () => const TrainingLocalDataSourceImpl(),
     )
+    ..registerLazySingleton<AdoptionRemoteDataSource>(
+      () => AdoptionRemoteDataSourceImpl(
+        firestore: sl(),
+        storage: sl(),
+      ),
+    )
+    ..registerLazySingleton<SheltersRemoteDataSource>(
+      () => SheltersRemoteDataSourceImpl(
+        firestore: sl(),
+      ),
+    )
     ..registerLazySingleton<DogRemoteDataSource>(
       () => DogRemoteDataSourceImpl(
         firestore: sl(),
@@ -168,6 +192,12 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<TrainingRepository>(
       () => TrainingRepositoryImpl(
         localDataSource: sl(),
+      ),
+    )
+    ..registerLazySingleton<AdoptionRepository>(
+      () => AdoptionRepositoryImpl(
+        adoptionDataSource: sl(),
+        sheltersDataSource: sl(),
       ),
     )
     ..registerLazySingleton<BreedsRepository>(
@@ -287,6 +317,25 @@ Future<void> initInjectionContainer() async {
     )
     ..registerLazySingleton(
       () => GetFamilyQuizResults(repository: sl()),
+    )
+    ..registerLazySingleton(() => GetAdoptionOffers(sl()))
+    ..registerLazySingleton(() => GetAdoptionOffer(sl()))
+    ..registerLazySingleton(() => GetRecommendedOffersForBreed(sl()))
+    ..registerLazySingleton(() => CreateAdoptionOffer(sl()))
+    ..registerLazySingleton(() => UpdateAdoptionOfferStatus(sl()))
+    ..registerLazySingleton(() => UploadAdoptionPhoto(sl()))
+    ..registerFactory<AdoptionFilterCubit>(AdoptionFilterCubit.new)
+    ..registerFactory<AdoptionListCubit>(
+      () => AdoptionListCubit(
+        getAdoptionOffers: sl(),
+        analyticsService: sl(),
+      ),
+    )
+    ..registerFactory<AdoptionDetailsCubit>(
+      () => AdoptionDetailsCubit(
+        getAdoptionOffer: sl(),
+        analyticsService: sl(),
+      ),
     )
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
     ..registerFactory<QuizCubit>(
