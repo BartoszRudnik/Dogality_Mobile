@@ -11,4 +11,20 @@
 - Improved account linking — your dogs, credits, and unlocked reports are now safely transferred when you sign in after using the app anonymously.
 - Bug fixes and performance improvements.
 
+## v1.0.2
+- Added **Family Quiz** — create a shared quiz session with friends or family and join with a session code.
+- Improved quiz session flow and invite handling.
+- Bug fixes and performance improvements.
 
+## v1.0.3
+- Performance improvements and general stability fixes.
+- Reduced loading friction and smoother navigation.
+
+## v1.0.4
+- Performance improvements and general stability fixes.
+- Better app responsiveness across key screens.
+
+## v1.0.5
+- Added **Adoption** — browse adoption offers and discover dogs looking for a home.
+- Added smarter adoption discovery with breed-based recommendations and filtering.
+- Improved overall stability, polish, and performance.
