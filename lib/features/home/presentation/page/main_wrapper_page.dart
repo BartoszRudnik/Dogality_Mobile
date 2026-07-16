@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/adoption/presentation/pages/adoption_list_page.dart';
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
@@ -26,6 +28,13 @@ class MainWrapperPage extends HookWidget {
     );
 
     Future<void> onItemTapped(int index) async {
+      if (index == 2 && !sl<UpdateService>().isAdoptionEnabled) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('The adoption feature is comming soon!')),
+        );
+        return;
+      }
+
       currentIndex.value = index;
 
       final screenName = switch (index) {

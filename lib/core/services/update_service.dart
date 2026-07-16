@@ -18,8 +18,11 @@ class UpdateService {
     await _remoteConfig.setDefaults({
       'min_version_android': '0.0.0',
       'min_version_ios': '0.0.0',
+      'adoption_enabled': false,
     });
   }
+
+  bool get isAdoptionEnabled => _remoteConfig.getBool('adoption_enabled');
 
   Future<bool> isUpdateRequired() async {
     try {
