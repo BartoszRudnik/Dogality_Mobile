@@ -28,3 +28,6 @@
 - Added **Adoption** — browse adoption offers and discover dogs looking for a home.
 - Added smarter adoption discovery with breed-based recommendations and filtering.
 - Improved overall stability, polish, and performance.
+
+## v1.0.6
+- Added new set of languages to App Store listing page. 
