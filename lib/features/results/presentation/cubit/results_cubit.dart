@@ -91,7 +91,7 @@ class ResultsCubit extends Cubit<ResultsState> {
 
         emit(ResultsLoaded(results));
 
-        await _reviewService.logPositiveAction();
+        await _reviewService.recordPositiveAction();
       }
     } on Exception catch (e) {
       emit(ResultsError('Something went wrong: $e'));
