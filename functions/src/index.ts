@@ -763,51 +763,252 @@ export const generateBreedReport = onCall(
   }
 );
 
+function comparisonDocId(breed1: string, breed2: string): string {
+  return [breed1, breed2]
+    .sort()
+    .join("_vs_")
+    .toLowerCase()
+    .replace(/\s+/g, "_");
+}
+
+function resolveComparisonBreeds(breed1: unknown, breed2: unknown): {
+  sortedBreeds: [BackendBreed, BackendBreed];
+  docId: string;
+} {
+  if (typeof breed1 !== "string" || typeof breed2 !== "string") {
+    throw new HttpsError("invalid-argument", "Missing breeds to compare.");
+  }
+
+  const requestedBreeds = [breed1.trim(), breed2.trim()].sort();
+  if (!requestedBreeds[0] || !requestedBreeds[1] || requestedBreeds[0] === requestedBreeds[1]) {
+    throw new HttpsError("invalid-argument", "Select two different breeds.");
+  }
+
+  const resolvedBreeds = requestedBreeds.map((name) =>
+    backendBreeds.find((breed) => breed.name === name)
+  );
+
+  if (!resolvedBreeds[0] || !resolvedBreeds[1]) {
+    throw new HttpsError("invalid-argument", "Unknown breed requested.");
+  }
+
+  return {
+    sortedBreeds: [resolvedBreeds[0], resolvedBreeds[1]],
+    docId: comparisonDocId(resolvedBreeds[0].name, resolvedBreeds[1].name),
+  };
+}
+
+function comparisonBreedFacts(breed: BackendBreed): string {
+  return `${breed.name}: size ${breed.specs.size}/5, energy ${breed.specs.energyLevel}/5, trainability ${breed.specs.trainability}/5, grooming ${breed.specs.groomingNeeds}/5, child friendliness ${breed.specs.kidsFriendly}/5, barking ${breed.specs.barkingLevel}/5.`;
+}
+
+async function returnUnlockedComparison({
+  userId,
+  breed1,
+  breed2,
+}: {
+  userId: string;
+  breed1: string;
+  breed2: string;
+}): Promise<{ markdown: string; source: string }> {
+  const docId = comparisonDocId(breed1, breed2);
+  const unlockedRef = db
+    .collection("users")
+    .doc(userId)
+    .collection("unlocked_comparisons")
+    .doc(docId);
+  const unlockedSnap = await unlockedRef.get();
+  const unlockedMarkdown = unlockedSnap.data()?.markdown;
+
+  if (typeof unlockedMarkdown === "string" && unlockedMarkdown.trim()) {
+    return { markdown: unlockedMarkdown, source: "unlocked_cache" };
+  }
+
+  if (!unlockedSnap.exists) {
+    throw new HttpsError("permission-denied", "Comparison has not been unlocked.");
+  }
+
+  const comparisonRef = db.collection("breed_comparisons").doc(docId);
+  const comparisonSnap = await comparisonRef.get();
+  const markdown = comparisonSnap.data()?.markdown;
+
+  if (typeof markdown !== "string" || !markdown.trim()) {
+    throw new HttpsError("not-found", "Unlocked comparison is unavailable.");
+  }
+
+  await unlockedRef.set({ markdown }, { merge: true });
+  return { markdown, source: "unlocked_cache" };
+}
+
+export const getUnlockedComparison = onCall(
+  { enforceAppCheck: true },
+  async (request) => {
+    const userId = request.auth?.uid;
+    if (!userId) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+
+    const { sortedBreeds } = resolveComparisonBreeds(
+      request.data?.breed1,
+      request.data?.breed2
+    );
+
+    return returnUnlockedComparison({
+      userId,
+      breed1: sortedBreeds[0].name,
+      breed2: sortedBreeds[1].name,
+    });
+  }
+);
+
 export const compareBreeds = onCall(
   { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
   async (request) => {
-    const { data, auth } = request;
+    const userId = request.auth?.uid;
+    if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
 
-    if (!auth) throw new HttpsError("unauthenticated", "User must be logged in.");
-
-    const { breed1, breed2 } = data;
-    if (!breed1 || !breed2) {
-      throw new HttpsError("invalid-argument", "Please provide two breeds to compare.");
-    }
-
-    const sortedBreeds = [breed1, breed2].sort();
-    const docId = `${sortedBreeds[0]}_vs_${sortedBreeds[1]}`
-      .toLowerCase()
-      .replace(/\s+/g, "_");
-
-    const userId = auth.uid;
+    const { sortedBreeds, docId } = resolveComparisonBreeds(
+      request.data?.breed1,
+      request.data?.breed2
+    );
+    const [breedA, breedB] = sortedBreeds;
     const userRef = db.collection("users").doc(userId);
     const unlockedRef = userRef.collection("unlocked_comparisons").doc(docId);
     const comparisonRef = db.collection("breed_comparisons").doc(docId);
 
-    const unlockedSnap = await unlockedRef.get();
-    if (unlockedSnap.exists) {
-      const globalSnap = await comparisonRef.get();
-      if (globalSnap.exists) {
-        logger.info(`Returning unlocked cached comparison for user ${userId}`);
-        return { markdown: globalSnap.data()?.markdown, source: "unlocked_cache" };
+    const existingUnlock = await unlockedRef.get();
+    if (existingUnlock.exists) {
+      try {
+        return await returnUnlockedComparison({
+          userId,
+          breed1: breedA.name,
+          breed2: breedB.name,
+        });
+      } catch (error) {
+        if (!(error instanceof HttpsError) || error.code !== "not-found") {
+          throw error;
+        }
       }
+
+      throw new HttpsError(
+        "failed-precondition",
+        "Your comparison is still being prepared. Try again shortly."
+      );
     }
 
-    const hasUnlimited = await consumeCreditInTransaction(userRef);
+    const cachedComparison = await comparisonRef.get();
+    const cachedMarkdown = cachedComparison.data()?.markdown;
+    if (cachedComparison.exists &&
+        (typeof cachedMarkdown !== "string" || !cachedMarkdown.trim())) {
+      throw new HttpsError("data-loss", "Cached comparison is invalid.");
+    }
 
-    const comparisonSnap = await comparisonRef.get();
-    let markdownContent: string | undefined = comparisonSnap.data()?.markdown;
-    let source = "cache";
+    if (typeof cachedMarkdown === "string") {
+      const cachedUnlock = await db.runTransaction(async (tx) => {
+        const [userSnap, unlockedSnap] = await Promise.all([
+          tx.get(userRef),
+          tx.get(unlockedRef),
+        ]);
 
-    if (!comparisonSnap.exists) {
+        const existingMarkdown = unlockedSnap.data()?.markdown;
+        if (typeof existingMarkdown === "string" && existingMarkdown.trim()) {
+          return { markdown: existingMarkdown, source: "unlocked_cache" };
+        }
+
+        if (!userSnap.exists) {
+          throw new HttpsError("failed-precondition", "User account is not ready.");
+        }
+
+        const wallet = userSnap.data()?.wallet || {};
+        const hasUnlimited = wallet.has_unlimited_comparisons === true;
+        const credits = typeof wallet.report_credits === "number"
+          ? wallet.report_credits
+          : 0;
+        if (!hasUnlimited && credits <= 0) {
+          throw new HttpsError("resource-exhausted", "Insufficient credits.");
+        }
+
+        if (!hasUnlimited) {
+          tx.update(userRef, {
+            "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+          });
+        }
+
+        tx.set(unlockedRef, {
+          unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
+          breed1: breedA.name,
+          breed2: breedB.name,
+          markdown: cachedMarkdown,
+        });
+
+        return { markdown: cachedMarkdown, source: "cache" };
+      });
+
+      return cachedUnlock;
+    }
+
+    const reservationId = crypto.randomUUID();
+    const reservation = await db.runTransaction(async (tx) => {
+      const [userSnap, unlockedSnap] = await Promise.all([
+        tx.get(userRef),
+        tx.get(unlockedRef),
+      ]);
+
+      const existingMarkdown = unlockedSnap.data()?.markdown;
+      if (typeof existingMarkdown === "string" && existingMarkdown.trim()) {
+        return { alreadyUnlocked: true, markdown: existingMarkdown };
+      }
+
+      if (unlockedSnap.exists) {
+        throw new HttpsError(
+          "failed-precondition",
+          "Your comparison is already being prepared. Try again shortly."
+        );
+      }
+
+      if (!userSnap.exists) {
+        throw new HttpsError("failed-precondition", "User account is not ready.");
+      }
+
+      const wallet = userSnap.data()?.wallet || {};
+      const hasUnlimited = wallet.has_unlimited_comparisons === true;
+      const credits = typeof wallet.report_credits === "number"
+        ? wallet.report_credits
+        : 0;
+      if (!hasUnlimited && credits <= 0) {
+        throw new HttpsError("resource-exhausted", "Insufficient credits.");
+      }
+
+      if (!hasUnlimited) {
+        tx.update(userRef, {
+          "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+        });
+      }
+
+      tx.set(unlockedRef, {
+        status: "generating",
+        reservationId,
+        creditReserved: !hasUnlimited,
+        reservedAt: admin.firestore.FieldValue.serverTimestamp(),
+        breed1: breedA.name,
+        breed2: breedB.name,
+      });
+
+      return { alreadyUnlocked: false, creditReserved: !hasUnlimited };
+    });
+
+    if (reservation.alreadyUnlocked) {
+      return { markdown: reservation.markdown, source: "unlocked_cache" };
+    }
+
+    try {
       logger.info(`Cache miss for ${docId}. Calling Gemini...`);
-
       const model = getGeminiModel(geminiApiKey.value());
-
       const prompt = `
         You are an expert cynologist for the 'Dogality' app. Respond in English only.
-        Compare these two dog breeds: ${sortedBreeds[0]} vs ${sortedBreeds[1]}.
+        Compare these two dog breeds using only the verified data below. Do not invent facts that conflict with it.
+        ${comparisonBreedFacts(breedA)}
+        ${comparisonBreedFacts(breedB)}
 
         Format the entire response in Markdown. Use emojis to make it engaging.
         Keep each section to 3–5 sentences maximum.
@@ -823,37 +1024,60 @@ export const compareBreeds = onCall(
         (Clearly recommend which breed suits which type of owner)
         Start directly with the first Markdown heading.
       `;
-
       const result = await model.generateContent(prompt).catch((error) => {
         logger.error("Gemini error:", error);
         throw new HttpsError("internal", "Failed to generate comparison.");
       });
+      const generatedMarkdown = result.response.text();
+      if (!generatedMarkdown?.trim()) {
+        throw new HttpsError("internal", "Comparison generation returned no content.");
+      }
 
-      markdownContent = result.response.text();
-      source = "gemini";
+      const markdown = await db.runTransaction(async (tx) => {
+        const currentComparison = await tx.get(comparisonRef);
+        const currentMarkdown = currentComparison.data()?.markdown;
+        if (typeof currentMarkdown === "string" && currentMarkdown.trim()) {
+          return currentMarkdown;
+        }
 
-      await comparisonRef.set({
-        breed1: sortedBreeds[0],
-        breed2: sortedBreeds[1],
-        markdown: markdownContent,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-        generatedBy: userId,
+        tx.set(comparisonRef, {
+          breed1: breedA.name,
+          breed2: breedB.name,
+          markdown: generatedMarkdown,
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
+        return generatedMarkdown;
       });
+
+      await unlockedRef.set({
+        unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
+        breed1: breedA.name,
+        breed2: breedB.name,
+        markdown,
+      });
+
+      logger.info(
+        reservation.creditReserved
+          ? `Consumed 1 credit for comparison: ${docId}`
+          : `Unlimited user ${userId} accessed comparison: ${docId}`
+      );
+
+      return { markdown, source: markdown == generatedMarkdown ? "gemini" : "cache" };
+    } catch (error) {
+      await db.runTransaction(async (tx) => {
+        const reservationSnap = await tx.get(unlockedRef);
+        const reservationData = reservationSnap.data();
+        if (reservationData?.reservationId !== reservationId) return;
+
+        if (reservationData.creditReserved === true) {
+          tx.update(userRef, {
+            "wallet.report_credits": admin.firestore.FieldValue.increment(1),
+          });
+        }
+        tx.delete(unlockedRef);
+      });
+      throw error;
     }
-
-    await unlockedRef.set({
-      unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
-      breed1: sortedBreeds[0],
-      breed2: sortedBreeds[1],
-    });
-
-    logger.info(
-      hasUnlimited
-        ? `Unlimited user ${userId} accessed comparison: ${docId}`
-        : `Consumed 1 credit for comparison: ${docId}`
-    );
-
-    return { markdown: markdownContent, source };
   }
 );
 

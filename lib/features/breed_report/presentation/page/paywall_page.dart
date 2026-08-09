@@ -25,15 +25,29 @@ class ReportPaywallPreview {
   final List<String> warnings;
 }
 
+class ComparisonPaywallPreview {
+  const ComparisonPaywallPreview({
+    required this.breedAName,
+    required this.breedBName,
+  });
+
+  final String breedAName;
+  final String breedBName;
+}
+
+enum _PurchaseProgress { purchasing, checkingCredits }
+
 class PaywallPage extends HookWidget {
   const PaywallPage({
     this.analyticsSource = 'breed_details',
     this.reportPreview,
+    this.comparisonPreview,
     super.key,
   });
 
   final String analyticsSource;
   final ReportPaywallPreview? reportPreview;
+  final ComparisonPaywallPreview? comparisonPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +57,10 @@ class PaywallPage extends HookWidget {
     final selectedPackage = useState<Package?>(null);
     final confirmationPending = useState(false);
     final creditsBeforePurchase = useState<int?>(null);
+    final purchaseProgress = useState(_PurchaseProgress.purchasing);
 
     final theme = Theme.of(context);
+    final isComparison = comparisonPreview != null;
 
     Future<void> fetchOfferings() async {
       try {
@@ -90,6 +106,7 @@ class PaywallPage extends HookWidget {
 
       await sl<AnalyticsService>().logCreditGranted(
         packageId: package.storeProduct.identifier,
+        source: analyticsSource,
       );
 
       if (!context.mounted) return false;
@@ -111,6 +128,7 @@ class PaywallPage extends HookWidget {
 
       isLoading.value = true;
       confirmationPending.value = false;
+      purchaseProgress.value = _PurchaseProgress.purchasing;
 
       final scaffoldMessenger = ScaffoldMessenger.of(context);
 
@@ -124,11 +142,13 @@ class PaywallPage extends HookWidget {
         );
 
         await Purchases.purchase(PurchaseParams.package(pkg));
+        purchaseProgress.value = _PurchaseProgress.checkingCredits;
 
         await sl<AnalyticsService>().logPurchaseCompleted(
           productId: pkg.storeProduct.identifier,
           price: pkg.storeProduct.price,
           currency: pkg.storeProduct.currencyCode,
+          source: analyticsSource,
         );
 
         await confirmCredits(package: pkg, previousCredits: credits);
@@ -136,6 +156,7 @@ class PaywallPage extends HookWidget {
         await sl<AnalyticsService>().logPurchaseFailed(
           packageId: pkg.storeProduct.identifier,
           errorCode: e.name,
+          source: analyticsSource,
         );
 
         if (e != PurchasesErrorCode.purchaseCancelledError) {
@@ -151,6 +172,7 @@ class PaywallPage extends HookWidget {
         await sl<AnalyticsService>().logPurchaseFailed(
           packageId: pkg.storeProduct.identifier,
           errorCode: e.runtimeType.toString(),
+          source: analyticsSource,
         );
 
         scaffoldMessenger.showSnackBar(
@@ -172,6 +194,7 @@ class PaywallPage extends HookWidget {
 
       isLoading.value = true;
       confirmationPending.value = false;
+      purchaseProgress.value = _PurchaseProgress.checkingCredits;
 
       try {
         await confirmCredits(package: pkg, previousCredits: credits);
@@ -245,7 +268,9 @@ class PaywallPage extends HookWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Unlock your full decision plan',
+                    isComparison
+                        ? 'Unlock your expert comparison'
+                        : 'Unlock your full decision plan',
                     style: theme.textTheme.displaySmall?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -253,7 +278,9 @@ class PaywallPage extends HookWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'One-time credits. No subscription.',
+                    isComparison
+                        ? 'One credit unlocks this pair. No subscription.'
+                        : 'One-time credits. No subscription.',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white60,
                     ),
@@ -262,24 +289,31 @@ class PaywallPage extends HookWidget {
                     const SizedBox(height: 20),
                     _ReportPreviewCard(preview: reportPreview!),
                   ],
+                  if (comparisonPreview != null) ...[
+                    const SizedBox(height: 20),
+                    _ComparisonPreviewCard(preview: comparisonPreview!),
+                  ],
                   const SizedBox(height: 24),
-                  const BenefitRow(text: 'Personalized fit and deal breakers'),
-                  const BenefitRow(text: 'Training, health and cost guidance'),
-                  const BenefitRow(text: 'First-year ownership checklist'),
+                  BenefitRow(
+                    text: isComparison
+                        ? 'Clear verdict for each owner lifestyle'
+                        : 'Personalized fit and deal breakers',
+                  ),
+                  BenefitRow(
+                    text: isComparison
+                        ? 'Side-by-side energy, training and home needs'
+                        : 'Training, health and cost guidance',
+                  ),
+                  BenefitRow(
+                    text: isComparison
+                        ? 'Practical trade-offs before you decide'
+                        : 'First-year ownership checklist',
+                  ),
                   const SizedBox(height: 28),
                   if (isLoading.value)
-                    const Center(
-                      child: Column(
-                        children: [
-                          CircularProgressIndicator(color: AppColors.primary),
-                          SizedBox(height: 12),
-                          Text(
-                            'Confirming your credits with Dogality...',
-                            style: TextStyle(color: Colors.white70),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
+                    _PurchaseProgressCard(
+                      progress: purchaseProgress.value,
+                      preparesComparison: isComparison,
                     )
                   else if (packagesReady) ...[
                     if (starterPackage.value != null)
@@ -538,6 +572,138 @@ class _ReportPreviewCard extends StatelessWidget {
               height: 1.35,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ComparisonPreviewCard extends StatelessWidget {
+  const _ComparisonPreviewCard({required this.preview});
+
+  final ComparisonPaywallPreview preview;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.7)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'YOUR FREE COMPARISON PREVIEW',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '${preview.breedAName} vs ${preview.breedBName}',
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'You already have the factual snapshot. Unlock the expert verdict, the lifestyle trade-offs and the better fit for your home.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: Colors.white70,
+              height: 1.35,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PurchaseProgressCard extends StatelessWidget {
+  const _PurchaseProgressCard({
+    required this.progress,
+    required this.preparesComparison,
+  });
+
+  final _PurchaseProgress progress;
+  final bool preparesComparison;
+
+  @override
+  Widget build(BuildContext context) {
+    final paymentConfirmed = progress == _PurchaseProgress.checkingCredits;
+    final nextStep = preparesComparison
+        ? 'Preparing your comparison'
+        : 'Preparing your report';
+
+    return Center(
+      child: Column(
+        children: [
+          const CircularProgressIndicator(color: AppColors.primary),
+          const SizedBox(height: 16),
+          Text(
+            paymentConfirmed ? 'Payment confirmed' : 'Completing your purchase',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _PurchaseProgressStep(
+            label: 'Payment confirmed',
+            isComplete: paymentConfirmed,
+            isActive: !paymentConfirmed,
+          ),
+          _PurchaseProgressStep(
+            label: 'Checking your credits',
+            isActive: paymentConfirmed,
+          ),
+          _PurchaseProgressStep(label: nextStep),
+        ],
+      ),
+    );
+  }
+}
+
+class _PurchaseProgressStep extends StatelessWidget {
+  const _PurchaseProgressStep({
+    required this.label,
+    this.isComplete = false,
+    this.isActive = false,
+  });
+
+  final String label;
+  final bool isComplete;
+  final bool isActive;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isComplete || isActive ? AppColors.primary : Colors.white38;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isComplete
+                ? Icons.check_circle_rounded
+                : isActive
+                ? Icons.more_horiz_rounded
+                : Icons.circle_outlined,
+            size: 18,
+            color: color,
+          ),
+          const SizedBox(width: 8),
+          Text(label, style: TextStyle(color: color)),
         ],
       ),
     );

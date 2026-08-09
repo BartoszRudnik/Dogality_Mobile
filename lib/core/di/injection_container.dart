@@ -152,11 +152,7 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerLazySingleton<ComparisonDataSource>(
-      () => ComparisonRemoteDataSource(
-        functions: sl(),
-        firestore: sl(),
-        auth: sl(),
-      ),
+      () => ComparisonRemoteDataSource(functions: sl()),
     )
     ..registerLazySingleton<TrainingLocalDataSource>(
       () => const TrainingLocalDataSourceImpl(),
