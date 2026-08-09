@@ -47,7 +47,7 @@ class ComparisonCubit extends Cubit<ComparisonState> {
           ),
         );
 
-        await _reviewService.logPositiveAction();
+        await _reviewService.recordPositiveAction();
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(const ComparisonPremiumRequired());
@@ -92,7 +92,7 @@ class ComparisonCubit extends Cubit<ComparisonState> {
             ),
           );
 
-          await _reviewService.logPositiveAction();
+          await _reviewService.recordPositiveAction();
 
           return;
         case Failure(error: final failure):
