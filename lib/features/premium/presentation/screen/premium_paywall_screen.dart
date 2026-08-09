@@ -18,8 +18,10 @@ class PremiumPaywallScreen extends HookWidget {
     super.key,
   });
 
-  static const String _monthlyProductId = 'com.rudnik.dogality.subscription.premium.monthly';
-  static const String _yearlyProductId = 'com.rudnik.dogality.subscription.premium.annually';
+  static const String _monthlyProductId =
+      'com.rudnik.dogality.subscription.premium.monthly';
+  static const String _yearlyProductId =
+      'com.rudnik.dogality.subscription.premium.annually';
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +39,9 @@ class PremiumPaywallScreen extends HookWidget {
         final offerings = await Purchases.getOfferings();
 
         final packages =
-            offerings.getOffering('my_dogs')?.availablePackages ?? offerings.current?.availablePackages ?? [];
+            offerings.getOffering('my_dogs')?.availablePackages ??
+            offerings.current?.availablePackages ??
+            [];
 
         for (final pkg in packages) {
           final id = pkg.storeProduct.identifier;
@@ -69,7 +73,8 @@ class PremiumPaywallScreen extends HookWidget {
       await sl<AnalyticsService>().logMyDogsPurchaseStarted(
         source: 'Premium Paywall',
         packageId: pkg.storeProduct.identifier,
-        isAuthenticated: context.read<AuthCubit>().state.status == AuthStatus.authenticated,
+        isAuthenticated:
+            context.read<AuthCubit>().state.status == AuthStatus.authenticated,
       );
 
       await cubit.purchase(pkg);
@@ -78,13 +83,14 @@ class PremiumPaywallScreen extends HookWidget {
     useEffect(
       () {
         fetchOfferings().ignore();
-        sl<AnalyticsService>().logViewPaywall(source: 'my_dogs').ignore();
+        sl<AnalyticsService>().logPaywallViewed(source: 'my_dogs').ignore();
         return null;
       },
       [],
     );
 
-    final packagesReady = monthlyPackage.value != null || yearlyPackage.value != null;
+    final packagesReady =
+        monthlyPackage.value != null || yearlyPackage.value != null;
 
     return BlocConsumer<PremiumCubit, PremiumState>(
       listener: (context, state) async {
@@ -184,13 +190,19 @@ class PremiumPaywallScreen extends HookWidget {
                           PackageCard(
                             title: '📅 Monthly',
                             subtitle: 'Flexible monthly access',
-                            priceString: monthlyPackage.value!.storeProduct.priceString,
-                            isSelected: selectedPackage.value == monthlyPackage.value,
+                            priceString:
+                                monthlyPackage.value!.storeProduct.priceString,
+                            isSelected:
+                                selectedPackage.value == monthlyPackage.value,
                             onTap: () async {
-                              await sl<AnalyticsService>().logMyDogsPlanSelected(
-                                source: 'Premium Paywall',
-                                packageId: monthlyPackage.value!.storeProduct.identifier,
-                              );
+                              await sl<AnalyticsService>()
+                                  .logMyDogsPlanSelected(
+                                    source: 'Premium Paywall',
+                                    packageId: monthlyPackage
+                                        .value!
+                                        .storeProduct
+                                        .identifier,
+                                  );
 
                               selectedPackage.value = monthlyPackage.value;
                             },
@@ -200,14 +212,20 @@ class PremiumPaywallScreen extends HookWidget {
                           PackageCard(
                             title: '🏆 Yearly',
                             subtitle: 'Best value for long-term progress',
-                            priceString: yearlyPackage.value!.storeProduct.priceString,
-                            isSelected: selectedPackage.value == yearlyPackage.value,
+                            priceString:
+                                yearlyPackage.value!.storeProduct.priceString,
+                            isSelected:
+                                selectedPackage.value == yearlyPackage.value,
                             badge: 'BEST VALUE',
                             onTap: () async {
-                              await sl<AnalyticsService>().logMyDogsPlanSelected(
-                                source: 'Premium Paywall',
-                                packageId: yearlyPackage.value!.storeProduct.identifier,
-                              );
+                              await sl<AnalyticsService>()
+                                  .logMyDogsPlanSelected(
+                                    source: 'Premium Paywall',
+                                    packageId: yearlyPackage
+                                        .value!
+                                        .storeProduct
+                                        .identifier,
+                                  );
 
                               selectedPackage.value = yearlyPackage.value;
                             },
@@ -216,10 +234,13 @@ class PremiumPaywallScreen extends HookWidget {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: selectedPackage.value != null ? onPurchaseTap : null,
+                            onPressed: selectedPackage.value != null
+                                ? onPurchaseTap
+                                : null,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
-                              disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
+                              disabledBackgroundColor: AppColors.primary
+                                  .withValues(alpha: 0.4),
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
@@ -243,7 +264,10 @@ class PremiumPaywallScreen extends HookWidget {
                             onPressed: () async {
                               final premiumCubit = context.read<PremiumCubit>();
 
-                              await sl<AnalyticsService>().logMyDogsRestoreTapped(source: 'Premium Paywall');
+                              await sl<AnalyticsService>()
+                                  .logMyDogsRestoreTapped(
+                                    source: 'Premium Paywall',
+                                  );
 
                               await premiumCubit.restore();
                             },

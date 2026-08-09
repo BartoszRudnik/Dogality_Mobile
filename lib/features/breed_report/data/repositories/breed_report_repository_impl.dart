@@ -14,8 +14,7 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
   final BreedReportDatasource _breedReportDataSource;
 
   @override
-  Future<Result<BreedReport, AppFailure>> generateBreedReport(
-    String breedName,
+  Future<Result<BreedReport, AppFailure>> getCachedBreedReport(
     String breedId, [
     BreedReportPersonalization? personalization,
   ]) async {
@@ -30,6 +29,19 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
         return Success(report);
       }
 
+      return const Failure(ServerFailure('Report not found'));
+    } on Exception catch (e) {
+      return Failure(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<BreedReport, AppFailure>> generateBreedReport(
+    String breedName,
+    String breedId, [
+    BreedReportPersonalization? personalization,
+  ]) async {
+    try {
       final newData = await _breedReportDataSource.generateBreedReport(
         breedName: breedName,
         breedId: breedId,

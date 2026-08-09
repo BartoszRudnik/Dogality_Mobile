@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/results/presentation/page/report_preview_page.dart';
 import 'package:dogality/features/results/presentation/widgets/breed_result_card.dart';
@@ -114,6 +115,34 @@ class ResultsScreen extends StatelessWidget {
                       duration: 400.ms,
                       curve: Curves.easeOutQuad,
                     ),
+                const SizedBox(height: 16),
+                _FamilyQuizPromotionCard(
+                      onTap: () {
+                        unawaited(
+                          context
+                              .read<ResultsCubit>()
+                              .logFamilyQuizPromotionTapped(),
+                        );
+                        unawaited(
+                          Navigator.of(context).push<void>(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const FamilyQuizPage(),
+                              settings: const RouteSettings(
+                                name: 'FamilyQuizPage',
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    )
+                    .animate()
+                    .fadeIn(duration: 400.ms, delay: 100.ms)
+                    .slideX(
+                      begin: 0.2,
+                      end: 0,
+                      duration: 400.ms,
+                      curve: Curves.easeOutQuad,
+                    ),
                 for (var index = 1; index < state.matches.length; index++) ...[
                   const SizedBox(height: 16),
                   BreedResultCard(
@@ -137,6 +166,98 @@ class ResultsScreen extends StatelessWidget {
           }
           return const SizedBox.shrink();
         },
+      ),
+    );
+  }
+}
+
+class _FamilyQuizPromotionCard extends StatelessWidget {
+  const _FamilyQuizPromotionCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark
+            ? AppColors.surfaceDark
+            : AppColors.primary.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.35)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.groups_rounded,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Deciding with someone else?',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: isDark
+                              ? AppColors.textDarkPrimary
+                              : AppColors.secondary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Invite your household to answer separately. We will find one shared match and show where your preferences differ.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: isDark
+                        ? AppColors.textDarkSecondary
+                        : AppColors.textLightSecondary,
+                    height: 1.45,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Text(
+                      'Start a Family Quiz',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

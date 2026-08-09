@@ -1,0 +1,73 @@
+import 'package:dogality/core/utils/result.dart';
+import 'package:dogality/features/breed_report/data/datasources/breed_report_datasource.dart';
+import 'package:dogality/features/breed_report/data/repositories/breed_report_repository_impl.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _FakeBreedReportDatasource implements BreedReportDatasource {
+  _FakeBreedReportDatasource({this.cachedReport});
+
+  final Map<String, dynamic>? cachedReport;
+  int generationCalls = 0;
+
+  @override
+  Future<Map<String, dynamic>?> fetchExistingBreedReport({
+    required String breedId,
+    BreedReportPersonalization? personalization,
+  }) async => cachedReport;
+
+  @override
+  Future<Map<String, dynamic>> generateBreedReport({
+    required String breedName,
+    required String breedId,
+    BreedReportPersonalization? personalization,
+  }) async {
+    generationCalls++;
+    return {'markdown': 'Generated report for $breedName'};
+  }
+}
+
+void main() {
+  test(
+    'reads an existing report without requesting a new generation',
+    () async {
+      final datasource = _FakeBreedReportDatasource(
+        cachedReport: {'markdown': 'Cached report'},
+      );
+      final repository = BreedReportRepositoryImpl(
+        breedReportDatasource: datasource,
+      );
+
+      final result = await repository.getCachedBreedReport('maltese');
+
+      expect(result, isA<Success<BreedReport, Object>>());
+      expect(
+        (result as Success<BreedReport, Object>).value.markdownContent,
+        'Cached report',
+      );
+      expect(datasource.generationCalls, 0);
+    },
+  );
+
+  test(
+    'requests generation only through the explicit generation method',
+    () async {
+      final datasource = _FakeBreedReportDatasource(
+        cachedReport: {'markdown': 'Cached report'},
+      );
+      final repository = BreedReportRepositoryImpl(
+        breedReportDatasource: datasource,
+      );
+
+      final result = await repository.generateBreedReport('Maltese', 'maltese');
+
+      expect(result, isA<Success<BreedReport, Object>>());
+      expect(
+        (result as Success<BreedReport, Object>).value.markdownContent,
+        'Generated report for Maltese',
+      );
+      expect(datasource.generationCalls, 1);
+    },
+  );
+}

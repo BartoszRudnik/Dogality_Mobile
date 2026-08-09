@@ -1,10 +1,8 @@
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
-import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ReportPreviewPage extends StatelessWidget {
   const ReportPreviewPage({
@@ -168,15 +166,6 @@ class ReportPreviewPage extends StatelessWidget {
                 'Unlock training, health, and first-year cost guidance tailored to your ${match.matchPercentage}% match.',
             ctaLabel: 'See unlock options',
             personalization: personalization,
-            onGenerateTapped: () {
-              context
-                  .read<ResultsCubit>()
-                  .logReportPreviewCtaTapped(
-                    breedId: match.breed.id,
-                    matchPercentage: match.matchPercentage,
-                  )
-                  .ignore();
-            },
           ),
           const SizedBox(height: 24),
         ],
