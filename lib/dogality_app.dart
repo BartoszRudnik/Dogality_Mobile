@@ -54,6 +54,7 @@ class DogalityAppContent extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final seenOnboarding = useState(sl<StorageService>().isOnboardingSeen);
+    final onboardingDestination = useState(0);
     final updateService = sl<UpdateService>();
     final pendingFamilyQuizInviteCode = useState<String?>(null);
 
@@ -76,7 +77,9 @@ class DogalityAppContent extends HookWidget {
         final authStatus = context.read<AuthCubit>().state.status;
         final sessionCode = pendingFamilyQuizInviteCode.value;
 
-        if (authStatus == AuthStatus.authenticated && sessionCode != null && sessionCode.isNotEmpty) {
+        if (authStatus == AuthStatus.authenticated &&
+            sessionCode != null &&
+            sessionCode.isNotEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             pendingFamilyQuizInviteCode.value = null;
 
@@ -90,7 +93,10 @@ class DogalityAppContent extends HookWidget {
 
         return null;
       },
-      [context.watch<AuthCubit>().state.status, pendingFamilyQuizInviteCode.value],
+      [
+        context.watch<AuthCubit>().state.status,
+        pendingFamilyQuizInviteCode.value,
+      ],
     );
 
     return BlocBuilder<ThemeCubit, ThemeMode>(
@@ -113,7 +119,8 @@ class DogalityAppContent extends HookWidget {
               listeners: [
                 BlocListener<NetworkAccessCubit, NetworkAccessStatus>(
                   listenWhen: (previous, current) =>
-                      !(previous == NetworkAccessStatus.initial && current == NetworkAccessStatus.connected),
+                      !(previous == NetworkAccessStatus.initial &&
+                          current == NetworkAccessStatus.connected),
                   listener: (context, state) {
                     if (state == NetworkAccessStatus.disconnected) {
                       ScaffoldMessenger.of(context).clearMaterialBanners();
@@ -125,7 +132,10 @@ class DogalityAppContent extends HookWidget {
                             'No internet connection. You are operating in offline mode.',
                             style: TextStyle(color: Colors.white),
                           ),
-                          leading: const Icon(Icons.wifi_off, color: Colors.white),
+                          leading: const Icon(
+                            Icons.wifi_off,
+                            color: Colors.white,
+                          ),
                           backgroundColor: Colors.red.shade700,
                           actions: [
                             TextButton(
@@ -180,7 +190,9 @@ class DogalityAppContent extends HookWidget {
 
                       deepLinkCubit.reset();
                     } else if (state is DeepLinkFamilyQuizInviteDetected) {
-                      final isAuthenticated = context.read<AuthCubit>().state.status == AuthStatus.authenticated;
+                      final isAuthenticated =
+                          context.read<AuthCubit>().state.status ==
+                          AuthStatus.authenticated;
 
                       if (isAuthenticated) {
                         await openFamilyQuizInviteFlow(state.sessionCode);
@@ -219,9 +231,13 @@ class DogalityAppContent extends HookWidget {
                   }
 
                   return seenOnboarding.value
-                      ? const MainWrapperPage()
+                      ? MainWrapperPage(
+                          initialIndex: onboardingDestination.value,
+                        )
                       : OnboardingPage(
                           seenOnboarding: seenOnboarding,
+                          onExploreBreeds: () =>
+                              onboardingDestination.value = 1,
                         );
                 },
               ),

@@ -13,17 +13,16 @@ class ScanningRadarPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final defaultMessages = [
-      'Analyzing lifestyle parameters...',
-      'Comparing breed characteristics...',
-      'Checking energy levels...',
-      'Matching personality traits...',
-      'Finding your SoulMutt...',
+      'Matching your home and living space...',
+      'Checking activity and time needs...',
+      'Factoring in your dog experience...',
+      'Highlighting the trade-offs to consider...',
     ];
 
     final statusTexts = messages ?? defaultMessages;
     final textIndex = useState(0);
 
-    useInterval(const Duration(milliseconds: 1500), () {
+    useInterval(const Duration(milliseconds: 650), () {
       textIndex.value = (textIndex.value + 1) % statusTexts.length;
     });
 
@@ -97,7 +96,8 @@ class ScanningRadarPage extends HookWidget {
                         ),
                       )
                       .animate(
-                        onPlay: (controller) => controller.repeat(reverse: true),
+                        onPlay: (controller) =>
+                            controller.repeat(reverse: true),
                       )
                       .scale(
                         begin: const Offset(1, 1),
@@ -112,6 +112,14 @@ class ScanningRadarPage extends HookWidget {
               ),
             ),
             const SizedBox(height: 40),
+            Text(
+              'Building your recommendation',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: isDark ? AppColors.textDarkPrimary : AppColors.secondary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
             SizedBox(
               height: 40,
               child: AnimatedSwitcher(

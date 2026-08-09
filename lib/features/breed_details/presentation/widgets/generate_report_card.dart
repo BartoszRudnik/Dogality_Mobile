@@ -17,6 +17,9 @@ class GenerateReportCard extends StatelessWidget {
     this.onGenerateTapped,
     this.paywallSource = 'breed_details',
     this.personalization,
+    this.reportTitle,
+    this.reportDescription,
+    this.ctaLabel,
     super.key,
   });
 
@@ -24,6 +27,9 @@ class GenerateReportCard extends StatelessWidget {
   final VoidCallback? onGenerateTapped;
   final String paywallSource;
   final BreedReportPersonalization? personalization;
+  final String? reportTitle;
+  final String? reportDescription;
+  final String? ctaLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -170,10 +176,11 @@ class GenerateReportCard extends StatelessWidget {
             );
           }
 
-          var title = 'AI-Powered Report';
+          var title = reportTitle ?? 'AI-Powered Report';
           var description =
+              reportDescription ??
               'Generate a detailed AI report about this breed: training tips, health risks, monthly costs and more.';
-          var buttonText = 'Generate Report';
+          var buttonText = ctaLabel ?? 'Generate Report';
           var buttonIcon = Icons.auto_awesome;
           var buttonColor = AppColors.primary;
           var premiumLabelText = 'Premium Feature';

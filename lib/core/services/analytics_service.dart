@@ -3,6 +3,77 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 class AnalyticsService {
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
+  Future<void> logOnboardingStarted() async {
+    await _analytics.logEvent(name: 'onboarding_started');
+  }
+
+  Future<void> logOnboardingStepViewed({required String stepId}) async {
+    await _analytics.logEvent(
+      name: 'onboarding_step_viewed',
+      parameters: {'step_id': stepId},
+    );
+  }
+
+  Future<void> logOnboardingSkipped({required String stepId}) async {
+    await _analytics.logEvent(
+      name: 'onboarding_skipped',
+      parameters: {'step_id': stepId},
+    );
+  }
+
+  Future<void> logOnboardingCompleted({required String destination}) async {
+    await _analytics.logEvent(
+      name: 'onboarding_completed',
+      parameters: {'destination': destination},
+    );
+  }
+
+  Future<void> logHomeQuizCtaTapped({required String source}) async {
+    await _analytics.logEvent(
+      name: 'home_quiz_cta_tapped',
+      parameters: {'source': source},
+    );
+  }
+
+  Future<void> logQuizQuestionViewed({
+    required String questionId,
+    required int questionNumber,
+  }) async {
+    await _analytics.logEvent(
+      name: 'quiz_question_viewed',
+      parameters: {
+        'question_id': questionId,
+        'question_number': questionNumber,
+      },
+    );
+  }
+
+  Future<void> logQuizAbandoned({
+    required int questionNumber,
+    required int answersCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'quiz_abandoned',
+      parameters: {
+        'question_number': questionNumber,
+        'answers_count': answersCount,
+      },
+    );
+  }
+
+  Future<void> logResultsViewed({
+    required String breedId,
+    required int matchPercentage,
+  }) async {
+    await _analytics.logEvent(
+      name: 'results_viewed',
+      parameters: {
+        'breed_id': breedId,
+        'match_percentage': matchPercentage,
+      },
+    );
+  }
+
   Future<void> logQuizCompleted({required String resultBreed}) async {
     await _analytics.logEvent(
       name: 'quiz_completed',

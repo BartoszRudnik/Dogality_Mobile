@@ -28,7 +28,21 @@ class ResultsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: BlocBuilder<ResultsCubit, ResultsState>(
+      body: BlocConsumer<ResultsCubit, ResultsState>(
+        listenWhen: (previous, current) =>
+            previous is! ResultsLoaded && current is ResultsLoaded,
+        listener: (context, state) {
+          if (state is ResultsLoaded && state.matches.isNotEmpty) {
+            final topMatch = state.matches.first;
+            context
+                .read<ResultsCubit>()
+                .logResultsViewed(
+                  breedId: topMatch.breed.id,
+                  matchPercentage: topMatch.matchPercentage,
+                )
+                .ignore();
+          }
+        },
         builder: (context, state) {
           if (state is ResultsLoading) {
             return const Center(child: CircularProgressIndicator());

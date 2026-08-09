@@ -13,11 +13,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class MainWrapperPage extends HookWidget {
-  const MainWrapperPage({super.key});
+  const MainWrapperPage({this.initialIndex = 0, super.key});
+
+  final int initialIndex;
 
   @override
   Widget build(BuildContext context) {
-    final currentIndex = useState(0);
+    final currentIndex = useState(initialIndex);
 
     useEffect(
       () {
@@ -30,7 +32,9 @@ class MainWrapperPage extends HookWidget {
     Future<void> onItemTapped(int index) async {
       if (index == 2 && !sl<UpdateService>().isAdoptionEnabled) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('The adoption feature is comming soon!')),
+          const SnackBar(
+            content: Text('The adoption feature is comming soon!'),
+          ),
         );
         return;
       }
@@ -103,7 +107,10 @@ class MainWrapperPage extends HookWidget {
             ),
             NavigationDestination(
               icon: Icon(Icons.workspace_premium_outlined),
-              selectedIcon: Icon(Icons.workspace_premium, color: selectedIconColor),
+              selectedIcon: Icon(
+                Icons.workspace_premium,
+                color: selectedIconColor,
+              ),
               label: 'My Dogs',
             ),
             NavigationDestination(

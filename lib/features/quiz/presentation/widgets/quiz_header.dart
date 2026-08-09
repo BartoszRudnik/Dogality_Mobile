@@ -19,7 +19,6 @@ class QuizHeader extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     final textColor = isDark ? Colors.grey[400] : Colors.grey[600];
-    final totalColor = isDark ? Colors.grey[600] : Colors.grey[400];
     final progressBgColor = isDark ? Colors.grey[800] : Colors.grey[200];
 
     return Padding(
@@ -30,20 +29,17 @@ class QuizHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Question ${currentIndex + 1}',
+                'Question ${currentIndex + 1} of $quizQuestionsLength',
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: textColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              Text(
-                '$quizQuestionsLength',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: totalColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+              const Icon(
+                Icons.edit_outlined,
+                size: 18,
+                color: AppColors.primary,
               ),
             ],
           ),
