@@ -1,12 +1,14 @@
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
+import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/presentation/widget/pdf_export_button.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class BreedReportScreen extends StatelessWidget {
+class BreedReportScreen extends StatefulWidget {
   const BreedReportScreen({
     required this.breed,
     required this.report,
@@ -15,6 +17,22 @@ class BreedReportScreen extends StatelessWidget {
 
   final Breed breed;
   final BreedReport report;
+
+  @override
+  State<BreedReportScreen> createState() => _BreedReportScreenState();
+}
+
+class _BreedReportScreenState extends State<BreedReportScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      sl<ReviewService>()
+          .requestReviewIfEligible(ReviewTrigger.reportViewed)
+          .ignore();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +48,7 @@ class BreedReportScreen extends StatelessWidget {
             backgroundColor: AppColors.secondary,
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
-                breed.name,
+                widget.breed.name,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -42,7 +60,7 @@ class BreedReportScreen extends StatelessWidget {
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  DogImage(imageUrl: breed.imageUrlEndpoint),
+                  DogImage(imageUrl: widget.breed.imageUrlEndpoint),
                   const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -62,7 +80,9 @@ class BreedReportScreen extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  DogalityMarkdownViewer(content: report.markdownContent),
+                  DogalityMarkdownViewer(
+                    content: widget.report.markdownContent,
+                  ),
                   const SizedBox(height: 40),
                 ],
               ),
@@ -71,8 +91,8 @@ class BreedReportScreen extends StatelessWidget {
         ],
       ),
       floatingActionButton: PDFExportButton(
-        markdownContent: report.markdownContent,
-        title: breed.name,
+        markdownContent: widget.report.markdownContent,
+        title: widget.breed.name,
       ),
     );
   }
