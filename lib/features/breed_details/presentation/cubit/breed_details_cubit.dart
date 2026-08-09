@@ -73,7 +73,7 @@ class BreedDetailsCubit extends Cubit<BreedDetailsState> {
       );
 
       await analyticsService.logBreedSaved(breedName: breed.apiBreedKey);
-      await reviewService.logPositiveAction();
+      await reviewService.requestReviewIfEligible(ReviewTrigger.topMatchSaved);
 
       emit(BreedDetailsLoaded(isFavorite: true, favoriteId: newId));
     }

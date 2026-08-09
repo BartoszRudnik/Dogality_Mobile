@@ -54,7 +54,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
           ),
         );
 
-        await _reviewService.logPositiveAction();
+        await _reviewService.recordPositiveAction();
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(BreedReportPremiumRequired());
@@ -101,7 +101,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
             ),
           );
 
-          await _reviewService.logPositiveAction();
+          await _reviewService.recordPositiveAction();
 
           return;
         case Failure(error: final failure):
