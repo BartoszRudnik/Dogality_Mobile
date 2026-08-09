@@ -10,7 +10,12 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PaywallPage extends HookWidget {
-  const PaywallPage({super.key});
+  const PaywallPage({
+    this.analyticsSource = 'breed_details',
+    super.key,
+  });
+
+  final String analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -84,13 +89,14 @@ class PaywallPage extends HookWidget {
     useEffect(
       () {
         fetchOfferings().ignore();
-        sl<AnalyticsService>().logViewPaywall(source: 'breed_details').ignore();
+        sl<AnalyticsService>().logViewPaywall(source: analyticsSource).ignore();
         return null;
       },
       [],
     );
 
-    final packagesReady = starterPackage.value != null || decisionPackage.value != null;
+    final packagesReady =
+        starterPackage.value != null || decisionPackage.value != null;
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -137,16 +143,21 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 32),
                   if (isLoading.value)
                     const Center(
-                      child: CircularProgressIndicator(color: AppColors.primary),
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
                     )
                   else if (packagesReady) ...[
                     if (starterPackage.value != null)
                       PackageCard(
                         title: '🐾 Starter Pack',
                         subtitle: '1 AI Report',
-                        priceString: starterPackage.value!.storeProduct.priceString,
-                        isSelected: selectedPackage.value == starterPackage.value,
-                        onTap: () => selectedPackage.value = starterPackage.value,
+                        priceString:
+                            starterPackage.value!.storeProduct.priceString,
+                        isSelected:
+                            selectedPackage.value == starterPackage.value,
+                        onTap: () =>
+                            selectedPackage.value = starterPackage.value,
                       ),
 
                     const SizedBox(height: 12),
@@ -154,19 +165,26 @@ class PaywallPage extends HookWidget {
                       PackageCard(
                         title: '🏆 Decision Pack',
                         subtitle: '5 AI Reports',
-                        priceString: decisionPackage.value!.storeProduct.priceString,
-                        isSelected: selectedPackage.value == decisionPackage.value,
+                        priceString:
+                            decisionPackage.value!.storeProduct.priceString,
+                        isSelected:
+                            selectedPackage.value == decisionPackage.value,
                         badge: 'BEST VALUE',
-                        onTap: () => selectedPackage.value = decisionPackage.value,
+                        onTap: () =>
+                            selectedPackage.value = decisionPackage.value,
                       ),
                     const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: selectedPackage.value != null ? purchase : null,
+                        onPressed: selectedPackage.value != null
+                            ? purchase
+                            : null,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
-                          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
+                          disabledBackgroundColor: AppColors.primary.withValues(
+                            alpha: 0.4,
+                          ),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
