@@ -8,6 +8,8 @@ class BreedReportPersonalization {
     required this.matchPercentage,
     required this.matchReasons,
     required this.warnings,
+    this.decisionContext = BreedReportDecisionContext.individual,
+    this.participantCount,
   });
 
   static const int profileVersion = 1;
@@ -16,6 +18,8 @@ class BreedReportPersonalization {
   final int matchPercentage;
   final List<String> matchReasons;
   final List<String> warnings;
+  final BreedReportDecisionContext decisionContext;
+  final int? participantCount;
 
   String cacheKeyForBreed(String breedId) {
     final digest = sha256
@@ -37,6 +41,12 @@ class BreedReportPersonalization {
       'matchPercentage': matchPercentage,
       'matchReasons': matchReasons,
       'warnings': warnings,
+      if (decisionContext == BreedReportDecisionContext.family) ...{
+        'decisionContext': decisionContext.name,
+        if (participantCount != null) 'participantCount': participantCount,
+      },
     };
   }
 }
+
+enum BreedReportDecisionContext { individual, family }

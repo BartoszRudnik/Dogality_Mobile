@@ -48,13 +48,9 @@ class ResultsCubit extends Cubit<ResultsState> {
     );
   }
 
-  Future<void> logReportPreviewCtaTapped({
-    required String breedId,
-    required int matchPercentage,
-  }) {
-    return _analyticsService.logReportPreviewCtaTapped(
-      breedId: breedId,
-      matchPercentage: matchPercentage,
+  Future<void> logFamilyQuizPromotionTapped() {
+    return _analyticsService.logFamilyQuizPromotionTapped(
+      source: 'solo_results',
     );
   }
 

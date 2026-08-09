@@ -1,4 +1,5 @@
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
+import 'package:dogality/features/family_quiz/presentation/page/family_decision_plan_preview_page.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +70,24 @@ class FamilyQuizResultsScreen extends StatelessWidget {
               child: const Text('Start a New Family Quiz'),
             ),
           ),
-          body: FamilyQuizResultsBody(result: result),
+          body: FamilyQuizResultsBody(
+            result: result,
+            onViewDecisionPlan: result.participantCount > 1
+                ? () async {
+                    await Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => FamilyDecisionPlanPreviewPage(
+                          session: state.session,
+                          result: result,
+                        ),
+                        settings: const RouteSettings(
+                          name: 'FamilyDecisionPlanPreviewPage',
+                        ),
+                      ),
+                    );
+                  }
+                : null,
+          ),
         );
       },
     );

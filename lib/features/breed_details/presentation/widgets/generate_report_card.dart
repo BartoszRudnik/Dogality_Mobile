@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
@@ -14,7 +15,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class GenerateReportCard extends StatelessWidget {
   const GenerateReportCard({
     required this.breed,
-    this.onGenerateTapped,
     this.paywallSource = 'breed_details',
     this.personalization,
     this.reportTitle,
@@ -24,7 +24,6 @@ class GenerateReportCard extends StatelessWidget {
   });
 
   final Breed breed;
-  final VoidCallback? onGenerateTapped;
   final String paywallSource;
   final BreedReportPersonalization? personalization;
   final String? reportTitle;
@@ -49,6 +48,7 @@ class GenerateReportCard extends StatelessWidget {
                 builder: (_) => BreedReportPage(
                   breed: breed,
                   initialReport: state.report,
+                  initialReportSource: state.source,
                   personalization: personalization,
                 ),
                 settings: const RouteSettings(name: 'PremiumReportPage'),
@@ -93,9 +93,13 @@ class GenerateReportCard extends StatelessWidget {
             final breedReportCubit = context.read<BreedReportCubit>();
             final authCubit = context.read<AuthCubit>();
 
+            sl<AnalyticsService>()
+                .logAccountRequiredShown(source: paywallSource)
+                .ignore();
+
             await Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (context) => const LoginPage(),
+                builder: (context) => LoginPage(analyticsSource: paywallSource),
                 settings: const RouteSettings(name: 'LoginPage'),
               ),
             );
@@ -291,7 +295,12 @@ class GenerateReportCard extends StatelessWidget {
                     onPressed: isLoading
                         ? null
                         : () async {
-                            onGenerateTapped?.call();
+                            sl<AnalyticsService>()
+                                .logReportCtaTapped(
+                                  breedId: breed.id,
+                                  source: paywallSource,
+                                )
+                                .ignore();
 
                             if (state is BreedReportAvailable) {
                               context

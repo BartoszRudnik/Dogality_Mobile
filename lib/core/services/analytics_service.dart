@@ -123,20 +123,46 @@ class AnalyticsService {
     );
   }
 
-  Future<void> logViewPaywall({String source = 'unknown'}) async {
+  Future<void> logPaywallViewed({required String source}) async {
     await _analytics.logEvent(
-      name: 'view_paywall',
+      name: 'paywall_viewed',
       parameters: {'source': source},
     );
   }
 
-  Future<void> logPurchaseSuccess({
+  Future<void> logPackageSelected({
+    required String source,
+    required String packageId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'package_selected',
+      parameters: {
+        'source': source,
+        'package_id': packageId,
+      },
+    );
+  }
+
+  Future<void> logPurchaseStarted({
+    required String source,
+    required String packageId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'purchase_started',
+      parameters: {
+        'source': source,
+        'package_id': packageId,
+      },
+    );
+  }
+
+  Future<void> logPurchaseCompleted({
     required String productId,
     required double price,
     required String currency,
   }) async {
     await _analytics.logEvent(
-      name: 'purchase_success',
+      name: 'purchase_completed',
       parameters: {
         'product_id': productId,
         'price': price,
@@ -145,15 +171,105 @@ class AnalyticsService {
     );
   }
 
-  Future<void> logReportGenerated({
-    required String breedId,
-    required String breedName,
+  Future<void> logPurchaseFailed({
+    required String packageId,
+    required String errorCode,
   }) async {
     await _analytics.logEvent(
-      name: 'report_generated',
+      name: 'purchase_failed',
+      parameters: {
+        'package_id': packageId,
+        'error_code': errorCode,
+      },
+    );
+  }
+
+  Future<void> logCreditGranted({
+    required String packageId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'credit_granted',
+      parameters: {'package_id': packageId},
+    );
+  }
+
+  Future<void> logReportCtaTapped({
+    required String breedId,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_cta_tapped',
       parameters: {
         'breed_id': breedId,
-        'breed_name': breedName,
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logAccountRequiredShown({required String source}) async {
+    await _analytics.logEvent(
+      name: 'account_required_shown',
+      parameters: {'source': source},
+    );
+  }
+
+  Future<void> logAccountCompleted({required String source}) async {
+    await _analytics.logEvent(
+      name: 'account_completed',
+      parameters: {'source': source},
+    );
+  }
+
+  Future<void> logReportGenerationStarted({
+    required String breedId,
+    required int attempt,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_generation_started',
+      parameters: {
+        'breed_id': breedId,
+        'attempt': attempt,
+      },
+    );
+  }
+
+  Future<void> logReportGenerationCompleted({
+    required String breedId,
+    required int attempt,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_generation_completed',
+      parameters: {
+        'breed_id': breedId,
+        'attempt': attempt,
+      },
+    );
+  }
+
+  Future<void> logReportGenerationFailed({
+    required String breedId,
+    required int attempt,
+    required String errorCode,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_generation_failed',
+      parameters: {
+        'breed_id': breedId,
+        'attempt': attempt,
+        'error_code': errorCode,
+      },
+    );
+  }
+
+  Future<void> logReportViewed({
+    required String breedId,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_viewed',
+      parameters: {
+        'breed_id': breedId,
+        'source': source,
       },
     );
   }
@@ -171,32 +287,12 @@ class AnalyticsService {
     );
   }
 
-  Future<void> logClickGenerateReport({required String breedId}) async {
-    await _analytics.logEvent(
-      name: 'click_generate_report',
-      parameters: {'breed_id': breedId},
-    );
-  }
-
   Future<void> logReportPreviewViewed({
     required String breedId,
     required int matchPercentage,
   }) async {
     await _analytics.logEvent(
       name: 'report_preview_viewed',
-      parameters: {
-        'breed_id': breedId,
-        'match_percentage': matchPercentage,
-      },
-    );
-  }
-
-  Future<void> logReportPreviewCtaTapped({
-    required String breedId,
-    required int matchPercentage,
-  }) async {
-    await _analytics.logEvent(
-      name: 'report_preview_cta_tapped',
       parameters: {
         'breed_id': breedId,
         'match_percentage': matchPercentage,
@@ -400,6 +496,26 @@ class AnalyticsService {
 
   Future<void> logFamilyQuizSessionCreated() async {
     await _analytics.logEvent(name: 'family_quiz_session_created');
+  }
+
+  Future<void> logFamilyQuizPromotionTapped({required String source}) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_promotion_tapped',
+      parameters: {'source': source},
+    );
+  }
+
+  Future<void> logFamilyDecisionPlanPreviewViewed({
+    required String breedId,
+    required int participantCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_decision_plan_preview_viewed',
+      parameters: {
+        'breed_id': breedId,
+        'participant_count': participantCount,
+      },
+    );
   }
 
   Future<void> logFamilyQuizInviteShared({
