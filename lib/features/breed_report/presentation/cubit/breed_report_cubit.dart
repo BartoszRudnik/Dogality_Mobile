@@ -35,6 +35,50 @@ class BreedReportCubit extends Cubit<BreedReportState> {
   }) async {
     emit(BreedReportLoading());
 
+    final cachedReport = await _loadCachedReport(
+      breedId: breedId,
+      personalization: personalization,
+    );
+
+    if (cachedReport != null) {
+      emit(BreedReportLoaded(cachedReport, source: BreedReportSource.cache));
+      return;
+    }
+
+    await _generateNewReport(
+      breedName: breedName,
+      breedId: breedId,
+      personalization: personalization,
+      attempt: 1,
+    );
+  }
+
+  Future<BreedReport?> _loadCachedReport({
+    required String breedId,
+    BreedReportPersonalization? personalization,
+  }) async {
+    final result = await _breedReportRepository.getCachedBreedReport(
+      breedId,
+      personalization,
+    );
+
+    return switch (result) {
+      Success(value: final report) => report,
+      Failure() => null,
+    };
+  }
+
+  Future<void> _generateNewReport({
+    required String breedName,
+    required String breedId,
+    required int attempt,
+    BreedReportPersonalization? personalization,
+  }) async {
+    await _analyticsService.logReportGenerationStarted(
+      breedId: breedId,
+      attempt: attempt,
+    );
+
     final result = await _breedReportRepository.generateBreedReport(
       breedName,
       breedId,
@@ -43,19 +87,21 @@ class BreedReportCubit extends Cubit<BreedReportState> {
 
     switch (result) {
       case Success(value: final report):
-        await _analyticsService.logReportGenerated(
+        await _analyticsService.logReportGenerationCompleted(
           breedId: breedId,
-          breedName: breedName,
+          attempt: attempt,
         );
 
-        emit(
-          BreedReportLoaded(
-            report,
-          ),
-        );
+        emit(BreedReportLoaded(report, source: BreedReportSource.generated));
 
         await _reviewService.recordPositiveAction();
       case Failure(error: final failure):
+        await _analyticsService.logReportGenerationFailed(
+          breedId: breedId,
+          attempt: attempt,
+          errorCode: _analyticsErrorCode(failure),
+        );
+
         if (failure is QuotaFailure) {
           emit(BreedReportPremiumRequired());
         } else if (failure is AuthFailure) {
@@ -77,10 +123,26 @@ class BreedReportCubit extends Cubit<BreedReportState> {
     const maxAttempts = 5;
     const retryDelays = [2, 4, 8, 15];
 
+    final cachedReport = await _loadCachedReport(
+      breedId: breedId,
+      personalization: personalization,
+    );
+
+    if (cachedReport != null) {
+      emit(BreedReportLoaded(cachedReport, source: BreedReportSource.cache));
+      return;
+    }
+
     for (var attempt = 0; attempt < maxAttempts; attempt++) {
       if (attempt > 0) {
         await Future<void>.delayed(Duration(seconds: retryDelays[attempt - 1]));
       }
+
+      final attemptNumber = attempt + 1;
+      await _analyticsService.logReportGenerationStarted(
+        breedId: breedId,
+        attempt: attemptNumber,
+      );
 
       final result = await _breedReportRepository.generateBreedReport(
         breedName,
@@ -90,21 +152,23 @@ class BreedReportCubit extends Cubit<BreedReportState> {
 
       switch (result) {
         case Success(value: final report):
-          await _analyticsService.logReportGenerated(
+          await _analyticsService.logReportGenerationCompleted(
             breedId: breedId,
-            breedName: breedName,
+            attempt: attemptNumber,
           );
 
-          emit(
-            BreedReportLoaded(
-              report,
-            ),
-          );
+          emit(BreedReportLoaded(report, source: BreedReportSource.generated));
 
           await _reviewService.recordPositiveAction();
 
           return;
         case Failure(error: final failure):
+          await _analyticsService.logReportGenerationFailed(
+            breedId: breedId,
+            attempt: attemptNumber,
+            errorCode: _analyticsErrorCode(failure),
+          );
+
           if (failure is QuotaFailure) {
             continue;
           }
@@ -141,7 +205,19 @@ class BreedReportCubit extends Cubit<BreedReportState> {
     }
   }
 
-  void setLoadedBreedReport(BreedReport report) {
-    emit(BreedReportLoaded(report));
+  void setLoadedBreedReport(
+    BreedReport report, {
+    BreedReportSource source = BreedReportSource.cache,
+  }) {
+    emit(BreedReportLoaded(report, source: source));
+  }
+
+  String _analyticsErrorCode(AppFailure failure) {
+    return switch (failure) {
+      QuotaFailure() => 'quota_exhausted',
+      AuthFailure() => 'unauthenticated',
+      ServerFailure() => 'server_error',
+      _ => 'unknown',
+    };
   }
 }

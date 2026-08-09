@@ -147,6 +147,8 @@ type ReportProfile = {
   matchPercentage: number;
   matchReasons: string[];
   warnings: string[];
+  decisionContext?: "family";
+  participantCount?: number;
 };
 
 const numericProfileAnswerKeys = [
@@ -189,6 +191,8 @@ function sanitizeReportProfile(value: unknown): ReportProfile | undefined {
   }
 
   const matchPercentage = rawProfile.matchPercentage;
+  const isFamilyDecision = rawProfile.decisionContext === "family";
+  const participantCount = rawProfile.participantCount;
   if (
     rawProfile.version !== 1 ||
     Object.keys(answers).length === 0 ||
@@ -210,7 +214,7 @@ function sanitizeReportProfile(value: unknown): ReportProfile | undefined {
       .slice(0, 5);
   };
 
-  return {
+  const profile: ReportProfile = {
     version: 1,
     answers: Object.fromEntries(
       Object.entries(answers).sort(([left], [right]) =>
@@ -221,6 +225,22 @@ function sanitizeReportProfile(value: unknown): ReportProfile | undefined {
     matchReasons: sanitizeInsights(rawProfile.matchReasons),
     warnings: sanitizeInsights(rawProfile.warnings),
   };
+
+  if (isFamilyDecision) {
+    profile.decisionContext = "family";
+  }
+
+  if (
+    isFamilyDecision &&
+    typeof participantCount === "number" &&
+    Number.isInteger(participantCount) &&
+    participantCount >= 2 &&
+    participantCount <= 12
+  ) {
+    profile.participantCount = participantCount;
+  }
+
+  return profile;
 }
 
 function reportProfileCacheKey(breedId: string, profile: ReportProfile): string {
@@ -258,8 +278,18 @@ function reportProfileSummary(profile: ReportProfile): string {
     .map(([key, value]) => answerLabels[key]?.[String(value)])
     .filter((label): label is string => Boolean(label));
 
+  const decisionContext =
+    profile.decisionContext === "family"
+      ? `Decision context: shared household decision${
+          profile.participantCount
+            ? ` for ${profile.participantCount} people`
+            : ""
+        }. Address compromises and differing needs directly.`
+      : "";
+
   return [
     `Quiz fit: ${profile.matchPercentage}% match.`,
+    decisionContext,
     `Lifestyle: ${answers.join("; ")}.`,
     profile.matchReasons.length > 0
       ? `Matching signals: ${profile.matchReasons.join("; ")}.`

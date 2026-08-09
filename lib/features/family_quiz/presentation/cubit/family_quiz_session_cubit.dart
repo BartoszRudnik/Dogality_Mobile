@@ -60,6 +60,8 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
 
       if (isClosed) return;
 
+      unawaited(_analyticsService.logFamilyQuizSessionCreated());
+
       final participantId = _findParticipantId(session, deviceId);
 
       await _subscribeToSession(
@@ -187,7 +189,8 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     if (current is! FamilyQuizSessionInProgress) return;
     if (isClosed) return;
 
-    final updatedAnswers = Map<String, dynamic>.from(current.answers)..[questionId] = answer;
+    final updatedAnswers = Map<String, dynamic>.from(current.answers)
+      ..[questionId] = answer;
 
     if (current.isLastQuestion) {
       if (isClosed) return;
@@ -240,32 +243,33 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
 
     if (isClosed) return;
 
-    _sessionSubscription = _watchSession(sessionId: sessionId, deviceId: deviceId).listen(
-      (session) {
-        if (isClosed) return;
+    _sessionSubscription =
+        _watchSession(sessionId: sessionId, deviceId: deviceId).listen(
+          (session) {
+            if (isClosed) return;
 
-        try {
-          final resolvedParticipantId = _resolveParticipantId(
-            session: session,
-            participantId: participantId,
-            deviceId: deviceId,
-          );
+            try {
+              final resolvedParticipantId = _resolveParticipantId(
+                session: session,
+                participantId: participantId,
+                deviceId: deviceId,
+              );
 
-          _handleIncomingSession(
-            session: session,
-            participantId: resolvedParticipantId,
-            role: role,
-          );
-        } on Exception catch (e) {
-          if (isClosed) return;
-          emit(FamilyQuizSessionError(message: e.toString()));
-        }
-      },
-      onError: (Object error, StackTrace stackTrace) {
-        if (isClosed) return;
-        emit(FamilyQuizSessionError(message: error.toString()));
-      },
-    );
+              _handleIncomingSession(
+                session: session,
+                participantId: resolvedParticipantId,
+                role: role,
+              );
+            } on Exception catch (e) {
+              if (isClosed) return;
+              emit(FamilyQuizSessionError(message: e.toString()));
+            }
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            if (isClosed) return;
+            emit(FamilyQuizSessionError(message: error.toString()));
+          },
+        );
   }
 
   String _resolveParticipantId({
@@ -302,7 +306,8 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       return;
     }
 
-    if (session.status == FamilyQuizSessionStatus.completed && session.result != null) {
+    if (session.status == FamilyQuizSessionStatus.completed &&
+        session.result != null) {
       emit(
         FamilyQuizSessionCompleted(
           session: session,
@@ -347,8 +352,12 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
           session: session,
           participantId: participantId,
           role: role,
-          currentQuestionIndex: current is FamilyQuizSessionInProgress ? current.currentQuestionIndex : 0,
-          answers: current is FamilyQuizSessionInProgress ? current.answers : const {},
+          currentQuestionIndex: current is FamilyQuizSessionInProgress
+              ? current.currentQuestionIndex
+              : 0,
+          answers: current is FamilyQuizSessionInProgress
+              ? current.answers
+              : const {},
         ),
       );
       return;
@@ -383,7 +392,9 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       await _submitAnswers(
         sessionId: session.id,
         participantId: participantId,
-        deviceId: session.participants.firstWhere((p) => p.id == participantId).deviceId,
+        deviceId: session.participants
+            .firstWhere((p) => p.id == participantId)
+            .deviceId,
         answers: answers,
       );
 

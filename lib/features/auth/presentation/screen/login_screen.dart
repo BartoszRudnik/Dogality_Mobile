@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/gestures.dart';
@@ -8,7 +10,9 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class LoginScreen extends HookWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({this.analyticsSource, super.key});
+
+  final String? analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +64,10 @@ class LoginScreen extends HookWidget {
         }
 
         if (state.status == LoginStatus.success) {
+          final source = analyticsSource;
+          if (source != null) {
+            sl<AnalyticsService>().logAccountCompleted(source: source).ignore();
+          }
           Navigator.of(context).pop();
         }
       },
