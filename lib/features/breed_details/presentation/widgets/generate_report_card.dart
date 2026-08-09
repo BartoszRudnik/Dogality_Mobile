@@ -62,7 +62,15 @@ class GenerateReportCard extends StatelessWidget {
 
             final success = await Navigator.of(context).push<bool>(
               MaterialPageRoute(
-                builder: (_) => PaywallPage(analyticsSource: paywallSource),
+                builder: (_) => PaywallPage(
+                  analyticsSource: paywallSource,
+                  reportPreview: ReportPaywallPreview(
+                    breedName: breed.name,
+                    matchPercentage: personalization?.matchPercentage,
+                    matchReasons: personalization?.matchReasons ?? const [],
+                    warnings: personalization?.warnings ?? const [],
+                  ),
+                ),
                 fullscreenDialog: true,
                 settings: const RouteSettings(name: 'PaywallPage'),
               ),

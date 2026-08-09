@@ -3,19 +3,37 @@ import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/presentation/widget/benefit_row.dart';
 import 'package:dogality/features/breed_report/presentation/widget/package_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+class ReportPaywallPreview {
+  const ReportPaywallPreview({
+    required this.breedName,
+    required this.matchPercentage,
+    required this.matchReasons,
+    required this.warnings,
+  });
+
+  final String breedName;
+  final int? matchPercentage;
+  final List<String> matchReasons;
+  final List<String> warnings;
+}
 
 class PaywallPage extends HookWidget {
   const PaywallPage({
     this.analyticsSource = 'breed_details',
+    this.reportPreview,
     super.key,
   });
 
   final String analyticsSource;
+  final ReportPaywallPreview? reportPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +41,8 @@ class PaywallPage extends HookWidget {
     final starterPackage = useState<Package?>(null);
     final decisionPackage = useState<Package?>(null);
     final selectedPackage = useState<Package?>(null);
+    final confirmationPending = useState(false);
+    final creditsBeforePurchase = useState<int?>(null);
 
     final theme = Theme.of(context);
 
@@ -37,10 +57,54 @@ class PaywallPage extends HookWidget {
             starterPackage.value = pkg;
           } else if (id == 'com.rudnik.dogality.decision') {
             decisionPackage.value = pkg;
-            selectedPackage.value = pkg;
           }
         }
+
+        selectedPackage.value ??= starterPackage.value ?? decisionPackage.value;
       } on Exception catch (_) {}
+    }
+
+    Future<bool> confirmCredits({
+      required Package package,
+      required int previousCredits,
+    }) async {
+      final backendConfirmed = await sl<WalletRepository>()
+          .waitForCreditIncrease(
+            previousCredits: previousCredits,
+          );
+
+      if (!context.mounted) return false;
+
+      if (!backendConfirmed) {
+        confirmationPending.value = true;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Purchase completed. We are still confirming your credits — please keep this screen open.',
+            ),
+            behavior: SnackBarBehavior.fixed,
+          ),
+        );
+        return false;
+      }
+
+      await sl<AnalyticsService>().logPurchaseSuccess(
+        productId: package.storeProduct.identifier,
+        price: package.storeProduct.price,
+        currency: package.storeProduct.currencyCode,
+      );
+
+      if (!context.mounted) return false;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Credits added to your account! 🎉'),
+          behavior: SnackBarBehavior.fixed,
+        ),
+      );
+
+      Navigator.of(context).pop(true);
+      return true;
     }
 
     Future<void> purchase() async {
@@ -48,29 +112,17 @@ class PaywallPage extends HookWidget {
       if (pkg == null) return;
 
       isLoading.value = true;
+      confirmationPending.value = false;
 
       final scaffoldMessenger = ScaffoldMessenger.of(context);
 
       try {
-        final navigator = Navigator.of(context);
-        final scaffoldMessenger = ScaffoldMessenger.of(context);
+        final credits = await sl<WalletRepository>().getReportCredits();
+        creditsBeforePurchase.value = credits;
 
         await Purchases.purchase(PurchaseParams.package(pkg));
 
-        await sl<AnalyticsService>().logPurchaseSuccess(
-          productId: pkg.storeProduct.identifier,
-          price: pkg.storeProduct.price,
-          currency: pkg.storeProduct.currencyCode,
-        );
-
-        scaffoldMessenger.showSnackBar(
-          const SnackBar(
-            content: Text('Credits added to your account! 🎉'),
-            behavior: SnackBarBehavior.fixed,
-          ),
-        );
-
-        navigator.pop(true);
+        await confirmCredits(package: pkg, previousCredits: credits);
       } on PurchasesErrorCode catch (e) {
         if (e != PurchasesErrorCode.purchaseCancelledError) {
           scaffoldMessenger.showSnackBar(
@@ -81,6 +133,21 @@ class PaywallPage extends HookWidget {
             ),
           );
         }
+      } finally {
+        isLoading.value = false;
+      }
+    }
+
+    Future<void> recheckCredits() async {
+      final pkg = selectedPackage.value;
+      final credits = creditsBeforePurchase.value;
+      if (pkg == null || credits == null) return;
+
+      isLoading.value = true;
+      confirmationPending.value = false;
+
+      try {
+        await confirmCredits(package: pkg, previousCredits: credits);
       } finally {
         isLoading.value = false;
       }
@@ -97,6 +164,22 @@ class PaywallPage extends HookWidget {
 
     final packagesReady =
         starterPackage.value != null || decisionPackage.value != null;
+    final starterUnitPrice = starterPackage.value == null
+        ? null
+        : _formatPrice(
+            starterPackage.value!.storeProduct.price,
+            starterPackage.value!.storeProduct.currencyCode,
+          );
+    final decisionUnitPrice = decisionPackage.value == null
+        ? null
+        : _formatPrice(
+            decisionPackage.value!.storeProduct.price / 5,
+            decisionPackage.value!.storeProduct.currencyCode,
+          );
+    final decisionSavings = _decisionSavings(
+      starterPackage.value,
+      decisionPackage.value,
+    );
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -112,7 +195,7 @@ class PaywallPage extends HookWidget {
             ),
           ),
           SafeArea(
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,9 +204,9 @@ class PaywallPage extends HookWidget {
                     icon: const Icon(Icons.close, color: Colors.white),
                     onPressed: () => Navigator.of(context).pop(false),
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 16),
                   Text(
-                    'Get AI Breed Reports',
+                    'Unlock your full decision plan',
                     style: theme.textTheme.displaySmall?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -131,35 +214,47 @@ class PaywallPage extends HookWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'One-time purchase. No subscription.',
+                    'One-time credits. No subscription.',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white60,
                     ),
                   ),
+                  if (reportPreview != null) ...[
+                    const SizedBox(height: 20),
+                    _ReportPreviewCard(preview: reportPreview!),
+                  ],
                   const SizedBox(height: 24),
-                  const BenefitRow(text: 'Detailed AI Breed Reports'),
-                  const BenefitRow(text: 'Training & Health Insights'),
-                  const BenefitRow(text: 'Breed Comparisons'),
-                  const SizedBox(height: 32),
+                  const BenefitRow(text: 'Personalized fit and deal breakers'),
+                  const BenefitRow(text: 'Training, health and cost guidance'),
+                  const BenefitRow(text: 'First-year ownership checklist'),
+                  const SizedBox(height: 28),
                   if (isLoading.value)
                     const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
+                      child: Column(
+                        children: [
+                          CircularProgressIndicator(color: AppColors.primary),
+                          SizedBox(height: 12),
+                          Text(
+                            'Confirming your credits with Dogality...',
+                            style: TextStyle(color: Colors.white70),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
                     )
                   else if (packagesReady) ...[
                     if (starterPackage.value != null)
                       PackageCard(
                         title: '🐾 Starter Pack',
-                        subtitle: '1 AI Report',
+                        subtitle: '1 AI Report · the easiest way to start',
                         priceString:
                             starterPackage.value!.storeProduct.priceString,
+                        unitPriceString: '${starterUnitPrice!} per report',
                         isSelected:
                             selectedPackage.value == starterPackage.value,
                         onTap: () =>
                             selectedPackage.value = starterPackage.value,
                       ),
-
                     const SizedBox(height: 12),
                     if (decisionPackage.value != null)
                       PackageCard(
@@ -167,19 +262,23 @@ class PaywallPage extends HookWidget {
                         subtitle: '5 AI Reports',
                         priceString:
                             decisionPackage.value!.storeProduct.priceString,
+                        unitPriceString: '${decisionUnitPrice!} per report',
+                        savingsText: decisionSavings,
                         isSelected:
                             selectedPackage.value == decisionPackage.value,
                         badge: 'BEST VALUE',
                         onTap: () =>
                             selectedPackage.value = decisionPackage.value,
                       ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: selectedPackage.value != null
-                            ? purchase
-                            : null,
+                        onPressed: selectedPackage.value == null
+                            ? null
+                            : confirmationPending.value
+                            ? recheckCredits
+                            : purchase,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
                           disabledBackgroundColor: AppColors.primary.withValues(
@@ -191,7 +290,9 @@ class PaywallPage extends HookWidget {
                           ),
                         ),
                         child: Text(
-                          selectedPackage.value != null
+                          confirmationPending.value
+                              ? 'Check credit confirmation'
+                              : selectedPackage.value != null
                               ? 'Buy for ${selectedPackage.value!.storeProduct.priceString}'
                               : 'Select a pack',
                           style: const TextStyle(
@@ -209,7 +310,7 @@ class PaywallPage extends HookWidget {
                         style: TextStyle(color: Colors.white),
                       ),
                     ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   Center(
                     child: Text(
                       'Credits never expire. No recurring charges.',
@@ -239,9 +340,7 @@ class PaywallPage extends HookWidget {
                                 );
                               },
                           ),
-                          const TextSpan(
-                            text: ' and ',
-                          ),
+                          const TextSpan(text: ' and '),
                           TextSpan(
                             text: 'Privacy Policy',
                             style: const TextStyle(
@@ -267,6 +366,30 @@ class PaywallPage extends HookWidget {
         ],
       ),
     );
+  }
+
+  String _formatPrice(double price, String currencyCode) {
+    return NumberFormat.simpleCurrency(name: currencyCode).format(price);
+  }
+
+  String? _decisionSavings(Package? starterPackage, Package? decisionPackage) {
+    if (starterPackage == null || decisionPackage == null) return null;
+    if (starterPackage.storeProduct.currencyCode !=
+        decisionPackage.storeProduct.currencyCode) {
+      return null;
+    }
+
+    final fiveStarterReports = starterPackage.storeProduct.price * 5;
+    final savings = fiveStarterReports - decisionPackage.storeProduct.price;
+    if (savings <= 0) return null;
+
+    final savingsPercent = (savings / fiveStarterReports * 100).round();
+    final formattedSavings = _formatPrice(
+      savings,
+      decisionPackage.storeProduct.currencyCode,
+    );
+
+    return 'Save $formattedSavings ($savingsPercent%) vs 5 Starter Packs';
   }
 
   Future<void> _launchUrl(String url, BuildContext context) async {
@@ -296,5 +419,90 @@ class PaywallPage extends HookWidget {
         );
       }
     }
+  }
+}
+
+class _ReportPreviewCard extends StatelessWidget {
+  const _ReportPreviewCard({required this.preview});
+
+  final ReportPaywallPreview preview;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final reasons = preview.matchReasons.take(2).toList();
+    final warning = preview.warnings.isEmpty ? null : preview.warnings.first;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.7)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'YOUR FREE REPORT PREVIEW',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            preview.matchPercentage == null
+                ? '${preview.breedName} ownership plan'
+                : '${preview.matchPercentage}% match · ${preview.breedName}',
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          if (reasons.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Why this could work for you',
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 6),
+            ...reasons.map(
+              (reason) => Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  '• $reason',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white70,
+                  ),
+                ),
+              ),
+            ),
+          ],
+          if (warning != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Consider: $warning',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: Colors.orange[200],
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: Colors.white60,
+              height: 1.35,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

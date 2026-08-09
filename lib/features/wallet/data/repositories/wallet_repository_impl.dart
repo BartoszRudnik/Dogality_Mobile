@@ -35,4 +35,44 @@ class WalletRepositoryImpl implements WalletRepository {
       return false;
     }
   }
+
+  @override
+  Future<int> getReportCredits() async {
+    final user = _auth.currentUser;
+    if (user == null) return 0;
+
+    try {
+      final doc = await _firestore.collection('users').doc(user.uid).get();
+      final walletData = doc.data()?['wallet'] as Map<String, dynamic>?;
+      return (walletData?['report_credits'] as num?)?.toInt() ?? 0;
+    } on Exception catch (_) {
+      return 0;
+    }
+  }
+
+  @override
+  Future<bool> waitForCreditIncrease({
+    required int previousCredits,
+    Duration timeout = const Duration(seconds: 90),
+  }) async {
+    final user = _auth.currentUser;
+    if (user == null) return false;
+
+    try {
+      await _firestore
+          .collection('users')
+          .doc(user.uid)
+          .snapshots()
+          .map((snapshot) {
+            final walletData =
+                snapshot.data()?['wallet'] as Map<String, dynamic>?;
+            return (walletData?['report_credits'] as num?)?.toInt() ?? 0;
+          })
+          .firstWhere((credits) => credits > previousCredits)
+          .timeout(timeout);
+      return true;
+    } on Exception catch (_) {
+      return false;
+    }
+  }
 }
