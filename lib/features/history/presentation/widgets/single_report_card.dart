@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/history/domain/entities/unlocked_report_item.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
@@ -27,7 +28,7 @@ class SingleReportCard extends StatelessWidget {
           vertical: 8,
         ),
         leading: FutureBuilder(
-          future: sl<BreedsRepository>().getBreedById(item.id),
+          future: sl<BreedsRepository>().getBreedById(item.breedId),
           builder: (context, asyncSnapshot) {
             if (!asyncSnapshot.hasData) {
               return Container(
@@ -61,7 +62,7 @@ class SingleReportCard extends StatelessWidget {
           size: 16,
           color: Colors.grey,
         ),
-        onTap: () => _openReportViewer(context, item.id, item.breedName),
+        onTap: () => _openReportViewer(context, item),
       ),
     );
   }
@@ -72,17 +73,19 @@ class SingleReportCard extends StatelessWidget {
 
   Future<void> _openReportViewer(
     BuildContext context,
-    String id,
-    String name,
+    UnlockedReportItem item,
   ) async {
     final navigator = Navigator.of(context);
-    final breed = await sl<BreedsRepository>().getBreedById(id);
+    final breed = await sl<BreedsRepository>().getBreedById(item.breedId);
 
     if (breed != null) {
       await navigator.push(
         MaterialPageRoute<void>(
           builder: (_) => BreedReportPage(
             breed: breed,
+            initialReport: item.markdownContent == null
+                ? null
+                : BreedReport(markdownContent: item.markdownContent!),
           ),
           settings: const RouteSettings(name: 'BreedReportPage'),
         ),

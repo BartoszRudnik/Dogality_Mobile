@@ -1,4 +1,5 @@
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -8,10 +9,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class ReportPreviewPage extends StatelessWidget {
   const ReportPreviewPage({
     required this.match,
+    required this.userAnswers,
     super.key,
   });
 
   final MatchResult match;
+  final Map<String, Object> userAnswers;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +22,12 @@ class ReportPreviewPage extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final reasons = match.matchReasons.take(3).toList();
     final warnings = match.warnings.take(2).toList();
+    final personalization = BreedReportPersonalization(
+      userAnswers: userAnswers,
+      matchPercentage: match.matchPercentage,
+      matchReasons: match.matchReasons,
+      warnings: match.warnings,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -134,6 +143,7 @@ class ReportPreviewPage extends StatelessWidget {
           GenerateReportCard(
             breed: match.breed,
             paywallSource: 'quiz_results_preview',
+            personalization: personalization,
             onGenerateTapped: () {
               context
                   .read<ResultsCubit>()

@@ -141,6 +141,137 @@ function getGeminiModel(apiKey: string) {
   });
 }
 
+type ReportProfile = {
+  version: number;
+  answers: Record<string, boolean | number>;
+  matchPercentage: number;
+  matchReasons: string[];
+  warnings: string[];
+};
+
+const numericProfileAnswerKeys = [
+  "living_space",
+  "dog_size",
+  "activity_level",
+  "experience",
+  "time_commitment",
+  "trainability_preference",
+  "climate",
+  "barking",
+  "grooming",
+  "budget",
+  "dog_role",
+];
+const booleanProfileAnswerKeys = ["kids", "hypoallergenic"];
+
+function sanitizeReportProfile(value: unknown): ReportProfile | undefined {
+  if (!value || typeof value !== "object") return undefined;
+
+  const rawProfile = value as Record<string, unknown>;
+  const rawAnswers = rawProfile.answers;
+  if (!rawAnswers || typeof rawAnswers !== "object") return undefined;
+
+  const answers: Record<string, boolean | number> = {};
+  const answerValues = rawAnswers as Record<string, unknown>;
+
+  for (const key of numericProfileAnswerKeys) {
+    const answer = answerValues[key];
+    if (typeof answer === "number" && [1, 3, 5].includes(answer)) {
+      answers[key] = answer;
+    }
+  }
+
+  for (const key of booleanProfileAnswerKeys) {
+    const answer = answerValues[key];
+    if (typeof answer === "boolean") {
+      answers[key] = answer;
+    }
+  }
+
+  const matchPercentage = rawProfile.matchPercentage;
+  if (
+    rawProfile.version !== 1 ||
+    Object.keys(answers).length === 0 ||
+    typeof matchPercentage !== "number" ||
+    !Number.isInteger(matchPercentage) ||
+    matchPercentage < 0 ||
+    matchPercentage > 100
+  ) {
+    return undefined;
+  }
+
+  const sanitizeInsights = (insights: unknown): string[] => {
+    if (!Array.isArray(insights)) return [];
+
+    return insights
+      .filter((insight): insight is string => typeof insight === "string")
+      .map((insight) => insight.replace(/[\r\n]/g, " ").trim().slice(0, 160))
+      .filter(Boolean)
+      .slice(0, 5);
+  };
+
+  return {
+    version: 1,
+    answers: Object.fromEntries(
+      Object.entries(answers).sort(([left], [right]) =>
+        left.localeCompare(right)
+      )
+    ),
+    matchPercentage,
+    matchReasons: sanitizeInsights(rawProfile.matchReasons),
+    warnings: sanitizeInsights(rawProfile.warnings),
+  };
+}
+
+function reportProfileCacheKey(breedId: string, profile: ReportProfile): string {
+  const profileHash = crypto
+    .createHash("sha256")
+    .update(JSON.stringify(profile))
+    .digest("hex")
+    .slice(0, 24);
+
+  return `${breedId}_profile_v${profile.version}_${profileHash}`;
+}
+
+function reportProfileSummary(profile: ReportProfile): string {
+  const answerLabels: Record<string, Record<string, string>> = {
+    living_space: {
+      "1": "cozy apartment",
+      "3": "house with a small yard",
+      "5": "house with a large garden or farm",
+    },
+    dog_size: {"1": "small dog", "3": "medium dog", "5": "large dog"},
+    activity_level: {"1": "low activity", "3": "moderate activity", "5": "high activity"},
+    experience: {"1": "first-time owner", "3": "previous dog owner", "5": "experienced owner"},
+    time_commitment: {"1": "works from home", "3": "dog alone for 4-6 hours", "5": "dog alone for 8+ hours"},
+    trainability_preference: {"1": "comfortable with an independent trainer", "5": "prefers easy training"},
+    climate: {"1": "mostly hot climate", "3": "variable climate", "5": "cold winters"},
+    barking: {"1": "quiet dog is important", "5": "noise is acceptable"},
+    grooming: {"1": "minimal grooming time", "5": "can commit to frequent grooming"},
+    budget: {"1": "budget-conscious", "5": "flexible budget"},
+    dog_role: {"1": "companion role", "3": "family companion", "5": "active or guard role"},
+    kids: {"true": "small children at home", "false": "no small children at home"},
+    hypoallergenic: {"true": "low shedding is required", "false": "shedding is acceptable"},
+  };
+
+  const answers = Object.entries(profile.answers)
+    .map(([key, value]) => answerLabels[key]?.[String(value)])
+    .filter((label): label is string => Boolean(label));
+
+  return [
+    `Quiz fit: ${profile.matchPercentage}% match.`,
+    `Lifestyle: ${answers.join("; ")}.`,
+    profile.matchReasons.length > 0
+      ? `Matching signals: ${profile.matchReasons.join("; ")}.`
+      : "",
+    profile.warnings.length > 0
+      ? `Known trade-offs: ${profile.warnings.join("; ")}.`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
 export const loginWithRevenueCat = onCall(
   { enforceAppCheck: true },
   async (request) => {
@@ -482,17 +613,31 @@ export const generateBreedReport = onCall(
 
     const userId = auth.uid;
     const { breedName, breedId } = data;
+    const profile = sanitizeReportProfile(data.profile);
 
     if (!breedName || !breedId) {
       throw new HttpsError("invalid-argument", "Missing breedName or breedId.");
     }
 
+    if (data.profile && !profile) {
+      throw new HttpsError("invalid-argument", "Invalid report profile.");
+    }
+
     const userRef = db.collection("users").doc(userId);
-    const unlockedRef = userRef.collection("unlocked_reports").doc(breedId);
-    const globalCacheRef = db.collection("breed_reports").doc(breedId);
+    const reportId = profile ? reportProfileCacheKey(breedId, profile) : breedId;
+    const unlockedRef = userRef.collection("unlocked_reports").doc(reportId);
+    const globalCacheRef = profile
+      ? db.collection("personalized_breed_reports").doc(reportId)
+      : db.collection("breed_reports").doc(breedId);
 
     const unlockedSnap = await unlockedRef.get();
     if (unlockedSnap.exists) {
+      const unlockedReport = unlockedSnap.data();
+      if (typeof unlockedReport?.markdown === "string") {
+        logger.info(`Returning unlocked report for user ${userId}`);
+        return { status: "success", report: unlockedReport, source: "unlocked_cache" };
+      }
+
       const globalSnap = await globalCacheRef.get();
       if (globalSnap.exists) {
         logger.info(`Returning unlocked cached report for user ${userId}`);
@@ -510,21 +655,38 @@ export const generateBreedReport = onCall(
 
       const model = getGeminiModel(geminiApiKey.value());
 
-      const prompt = `
-        You are an expert cynologist for the 'Dogality' app. Respond in English only.
-        Generate a detailed breed profile for: ${breedName}.
-        
-        Format the entire response in Markdown. Use emojis to make it engaging.
-        Keep each section to 3–5 sentences maximum.
-        Use exactly these sections in this order:
-
+      const personalizationContext = profile
+        ? `\nUse this structured quiz profile. It contains no personal data. Give practical, specific advice for this profile and do not invent missing facts:\n${reportProfileSummary(profile)}\n`
+        : "";
+      const reportSections = profile
+        ? `
+        ## 🏆 At a Glance
+        ## 🎯 Why This Fits You
+        ## ⚠️ Deal Breakers to Consider
+        ## 🧠 Temperament & Training
+        ## 🏠 Living with a ${breedName}
+        ## 🩺 Health & Grooming
+        ## 💰 Cost Estimates
+        ## ✅ First-Year Checklist
+        ## 💡 Fun Fact
+        ## 🏷️ Name Ideas`
+        : `
         ## 🏆 At a Glance
         ## 🧠 Temperament & Training
         ## 🏠 Living with a ${breedName}
         ## 🩺 Health & Grooming
         ## 💰 Cost Estimates
         ## 💡 Fun Fact
-        ## 🏷️ Name Ideas
+        ## 🏷️ Name Ideas`;
+
+      const prompt = `
+        You are an expert cynologist for the 'Dogality' app. Respond in English only.
+        Generate a detailed breed profile for: ${breedName}.
+        ${personalizationContext}
+        Format the entire response in Markdown. Use emojis to make it engaging.
+        Keep each section to 3–5 sentences maximum.
+        Use exactly these sections in this order:
+        ${reportSections}
         (Provide exactly 5 creative name suggestions as a bullet list)
 
         Start directly with the first Markdown heading.
@@ -539,9 +701,12 @@ export const generateBreedReport = onCall(
       if (!markdownContent) throw new HttpsError("internal", "No content from AI.");
 
       reportData = {
+        reportId,
         breedId,
         breedName,
         markdown: markdownContent,
+        isPersonalized: Boolean(profile),
+        profileVersion: profile?.version ?? null,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
       };
       await globalCacheRef.set(reportData);
@@ -550,8 +715,12 @@ export const generateBreedReport = onCall(
 
     await unlockedRef.set({
       unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
+      reportId,
       breedId,
       breedName,
+      markdown: reportData.markdown,
+      isPersonalized: Boolean(profile),
+      profileVersion: profile?.version ?? null,
     });
 
     logger.info(
