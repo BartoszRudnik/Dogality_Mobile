@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
+import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/results/presentation/page/report_preview_page.dart';
 import 'package:dogality/features/results/presentation/widgets/breed_result_card.dart';
@@ -12,6 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResultsScreen extends StatelessWidget {
   const ResultsScreen({super.key});
+
+  static const _topMatchComparisonThreshold = 7;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +70,12 @@ class ResultsScreen extends StatelessWidget {
             }
 
             final topMatch = state.matches.first;
+            final secondMatch = state.matches.length > 1
+                ? state.matches[1]
+                : null;
+            final shouldPromoteTopMatchComparison = secondMatch != null &&
+                topMatch.matchPercentage - secondMatch.matchPercentage <=
+                    _topMatchComparisonThreshold;
 
             return ListView(
               padding: const EdgeInsets.all(16),
@@ -115,7 +125,64 @@ class ResultsScreen extends StatelessWidget {
                       duration: 400.ms,
                       curve: Curves.easeOutQuad,
                     ),
-                const SizedBox(height: 16),
+                if (shouldPromoteTopMatchComparison) ...[
+                  const SizedBox(height: 16),
+                  _TopMatchesComparisonCard(
+                    topMatch: topMatch,
+                    secondMatch: secondMatch,
+                    onTap: () {
+                      unawaited(
+                        context
+                            .read<ResultsCubit>()
+                            .logTopMatchesComparisonTapped(
+                              breedA: topMatch.breed.name,
+                              breedB: secondMatch.breed.name,
+                            ),
+                      );
+                      unawaited(
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => BreedComparisonPage(
+                              breedA: topMatch.breed,
+                              breedB: secondMatch.breed,
+                              analyticsSource: 'comparison_quiz_results',
+                            ),
+                            settings: const RouteSettings(
+                              name: 'TopMatchesComparisonPage',
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  )
+                      .animate()
+                      .fadeIn(duration: 400.ms, delay: 75.ms)
+                      .slideX(
+                        begin: 0.2,
+                        end: 0,
+                        duration: 400.ms,
+                        curve: Curves.easeOutQuad,
+                      ),
+                ],
+                for (var index = 1; index < state.matches.length; index++) ...[
+                  const SizedBox(height: 16),
+                  BreedResultCard(
+                        match: state.matches[index],
+                        rank: index + 1,
+                      )
+                      .animate()
+                      .fadeIn(
+                        duration: 400.ms,
+                        delay: (50 * (index + 1)).ms,
+                      )
+                      .slideX(
+                        begin: 0.2,
+                        end: 0,
+                        duration: 400.ms,
+                        curve: Curves.easeOutQuad,
+                      ),
+                ],
+                const SizedBox(height: 24),
                 _FamilyQuizPromotionCard(
                       onTap: () {
                         unawaited(
@@ -143,24 +210,6 @@ class ResultsScreen extends StatelessWidget {
                       duration: 400.ms,
                       curve: Curves.easeOutQuad,
                     ),
-                for (var index = 1; index < state.matches.length; index++) ...[
-                  const SizedBox(height: 16),
-                  BreedResultCard(
-                        match: state.matches[index],
-                        rank: index + 1,
-                      )
-                      .animate()
-                      .fadeIn(
-                        duration: 400.ms,
-                        delay: (50 * (index + 1)).ms,
-                      )
-                      .slideX(
-                        begin: 0.2,
-                        end: 0,
-                        duration: 400.ms,
-                        curve: Curves.easeOutQuad,
-                      ),
-                ],
               ],
             );
           }
@@ -241,6 +290,93 @@ class _FamilyQuizPromotionCard extends StatelessWidget {
                   children: [
                     Text(
                       'Start a Family Quiz',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TopMatchesComparisonCard extends StatelessWidget {
+  const _TopMatchesComparisonCard({
+    required this.topMatch,
+    required this.secondMatch,
+    required this.onTap,
+  });
+
+  final MatchResult topMatch;
+  final MatchResult secondMatch;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark
+            ? AppColors.surfaceDark
+            : AppColors.secondary.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.secondary.withValues(alpha: 0.25),
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.compare_arrows_rounded,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Deciding between your top two?',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: isDark
+                        ? AppColors.textDarkPrimary
+                        : AppColors.secondary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${topMatch.breed.name} (${topMatch.matchPercentage}%) vs ${secondMatch.breed.name} (${secondMatch.matchPercentage}%) — see the lifestyle trade-offs side by side.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: isDark
+                        ? AppColors.textDarkSecondary
+                        : AppColors.textLightSecondary,
+                    height: 1.45,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Text(
+                      'Compare your top matches',
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,

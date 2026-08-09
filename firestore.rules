@@ -96,7 +96,8 @@ service cloud.firestore {
     // ─────────────────────────────────────────────
 
     match /breed_comparisons/{docId} {
-      allow read: if isSignedIn();
+      allow read: if isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/unlocked_comparisons/$(docId));
       allow write: if false;
     }
 

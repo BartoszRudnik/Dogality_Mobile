@@ -9,16 +9,19 @@ class BreedComparisonScreen extends StatelessWidget {
   const BreedComparisonScreen({
     required this.breedA,
     required this.breedB,
+    required this.analyticsSource,
     super.key,
   });
 
   final Breed breedA;
   final Breed breedB;
+  final String analyticsSource;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final biggestDifferences = _biggestDifferences(breedA, breedB);
 
     return Scaffold(
       appBar: AppBar(
@@ -65,6 +68,7 @@ class BreedComparisonScreen extends StatelessWidget {
             AIReportSection(
               breedA: breedA,
               breedB: breedB,
+              analyticsSource: analyticsSource,
             ),
             const SizedBox(height: 32),
             BreedComparisonRow(
@@ -103,7 +107,7 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.groomingNeeds,
               icon: Icons.cut,
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -113,20 +117,64 @@ class BreedComparisonScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'Quick Summary',
+                    'What differs most',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${breedA.name} is generally ${_compareText(breedA, breedB)}. Choose ${breedB.name} if you prefer ${_preferenceText(breedB)}.',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontSize: 12,
-                      color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary,
+                  const SizedBox(height: 12),
+                  if (biggestDifferences.isEmpty)
+                    Text(
+                      'Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: isDark
+                            ? AppColors.textDarkSecondary
+                            : AppColors.textLightSecondary,
+                        height: 1.35,
+                      ),
+                    )
+                  else
+                    ...biggestDifferences.map(
+                      (difference) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.compare_arrows_rounded,
+                              color: AppColors.primary,
+                              size: 18,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: '${difference.label}: ',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text:
+                                          '${breedA.name} ${difference.breedAValue}/5 · ${breedB.name} ${difference.breedBValue}/5',
+                                    ),
+                                  ],
+                                ),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: isDark
+                                      ? AppColors.textDarkSecondary
+                                      : AppColors.textLightSecondary,
+                                  height: 1.35,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -137,15 +185,55 @@ class BreedComparisonScreen extends StatelessWidget {
     );
   }
 
-  String _compareText(Breed a, Breed b) {
-    if (a.specs.energyLevel > b.specs.energyLevel) return 'more energetic';
-    if (a.specs.size > b.specs.size) return 'larger';
-    return 'different in style';
+  List<_ComparisonDifference> _biggestDifferences(Breed a, Breed b) {
+    final differences = <_ComparisonDifference>[
+      _ComparisonDifference(
+        label: 'Energy level',
+        breedAValue: a.specs.energyLevel,
+        breedBValue: b.specs.energyLevel,
+      ),
+      _ComparisonDifference(
+        label: 'Size',
+        breedAValue: a.specs.size,
+        breedBValue: b.specs.size,
+      ),
+      _ComparisonDifference(
+        label: 'Trainability',
+        breedAValue: a.specs.trainability,
+        breedBValue: b.specs.trainability,
+      ),
+      _ComparisonDifference(
+        label: 'Good with kids',
+        breedAValue: a.specs.kidsFriendly,
+        breedBValue: b.specs.kidsFriendly,
+      ),
+      _ComparisonDifference(
+        label: 'Barking',
+        breedAValue: a.specs.barkingLevel,
+        breedBValue: b.specs.barkingLevel,
+      ),
+      _ComparisonDifference(
+        label: 'Grooming',
+        breedAValue: a.specs.groomingNeeds,
+        breedBValue: b.specs.groomingNeeds,
+      ),
+    ]
+      ..removeWhere((difference) => difference.delta == 0)
+      ..sort((left, right) => right.delta.compareTo(left.delta));
+    return differences.take(3).toList();
   }
+}
 
-  String _preferenceText(Breed b) {
-    if (b.specs.energyLevel < 3) return 'a calmer companion';
-    if (b.specs.groomingNeeds > 3) return 'grooming routines';
-    return 'something specific';
-  }
+class _ComparisonDifference {
+  const _ComparisonDifference({
+    required this.label,
+    required this.breedAValue,
+    required this.breedBValue,
+  });
+
+  final String label;
+  final int breedAValue;
+  final int breedBValue;
+
+  int get delta => (breedAValue - breedBValue).abs();
 }

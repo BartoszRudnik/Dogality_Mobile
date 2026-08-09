@@ -25,46 +25,25 @@ class ComparisonCubit extends Cubit<ComparisonState> {
 
   Future<void> generateComparison(
     String breed1,
-    String breed2,
-  ) async {
-    emit(ComparisonLoading());
-
-    final result = await _repository.getComparison(
-      breed1,
-      breed2,
+    String breed2, {
+    required String analyticsSource,
+  }) async {
+    emit(const ComparisonLoading());
+    await _requestComparison(
+      breed1: breed1,
+      breed2: breed2,
+      attempt: 1,
+      analyticsSource: analyticsSource,
+      showPaywallOnQuota: true,
     );
-
-    switch (result) {
-      case Success(value: final report):
-        await _analyticsService.logComparisonReportGenerated(
-          breedA: breed1,
-          breedB: breed2,
-        );
-
-        emit(
-          ComparisonSuccess(
-            report: report,
-          ),
-        );
-
-        await _reviewService.recordPositiveAction();
-      case Failure(error: final failure):
-        if (failure is QuotaFailure) {
-          emit(const ComparisonPremiumRequired());
-        } else if (failure is AuthFailure) {
-          emit(const ComparisonAccountRequired());
-          emit(ComparisonFailure(message: failure.message));
-        } else {
-          emit(ComparisonFailure(message: failure.message));
-        }
-    }
   }
 
   Future<void> generateComparisonWithRetry(
     String breed1,
-    String breed2,
-  ) async {
-    emit(ComparisonLoading());
+    String breed2, {
+    required String analyticsSource,
+  }) async {
+    emit(const ComparisonLoading(isPostPurchase: true));
 
     const maxAttempts = 5;
     const retryDelays = [2, 4, 8, 15];
@@ -74,49 +53,81 @@ class ComparisonCubit extends Cubit<ComparisonState> {
         await Future<void>.delayed(Duration(seconds: retryDelays[attempt - 1]));
       }
 
-      final result = await _repository.getComparison(
-        breed1,
-        breed2,
+      final shouldRetry = await _requestComparison(
+        breed1: breed1,
+        breed2: breed2,
+        attempt: attempt + 1,
+        analyticsSource: analyticsSource,
+        showPaywallOnQuota: false,
       );
+      if (!shouldRetry) return;
+    }
 
-      switch (result) {
-        case Success(value: final report):
-          await _analyticsService.logComparisonReportGenerated(
+    emit(
+      const ComparisonFailure(
+        message:
+            'We could not confirm your credits yet. Please try opening the comparison again.',
+      ),
+    );
+  }
+
+  Future<bool> _requestComparison({
+    required String breed1,
+    required String breed2,
+    required int attempt,
+    required String analyticsSource,
+    required bool showPaywallOnQuota,
+  }) async {
+    await _analyticsService.logComparisonReportGenerationStarted(
+      breedA: breed1,
+      breedB: breed2,
+      attempt: attempt,
+      source: analyticsSource,
+    );
+
+    final result = await _repository.getComparison(breed1, breed2);
+
+    switch (result) {
+      case Success(value: final report):
+        if (report.source == 'gemini') {
+          await _analyticsService.logComparisonReportGenerationCompleted(
             breedA: breed1,
             breedB: breed2,
+            attempt: attempt,
+            source: analyticsSource,
           );
-
-          emit(
-            ComparisonSuccess(
-              report: report,
-            ),
-          );
-
           await _reviewService.recordPositiveAction();
+        } else {
+          await _analyticsService.logComparisonReportCacheOpened(
+            breedA: breed1,
+            breedB: breed2,
+            source: analyticsSource,
+            cacheSource: report.source,
+          );
+        }
 
-          return;
-        case Failure(error: final failure):
-          if (failure is QuotaFailure) {
-            continue;
-          } else if (failure is AuthFailure) {
-            emit(const ComparisonAccountRequired());
-            emit(
-              ComparisonFailure(
-                message: failure.message,
-              ),
-            );
+        emit(ComparisonSuccess(report: report));
+        return false;
+      case Failure(error: final failure):
+        await _analyticsService.logComparisonReportGenerationFailed(
+          breedA: breed1,
+          breedB: breed2,
+          attempt: attempt,
+          errorCode: _analyticsErrorCode(failure),
+          source: analyticsSource,
+        );
 
-            return;
-          } else {
-            emit(
-              ComparisonFailure(
-                message: failure.message,
-              ),
-            );
+        if (failure is QuotaFailure) {
+          if (showPaywallOnQuota) emit(const ComparisonPremiumRequired());
+          return true;
+        }
+        if (failure is AuthFailure) {
+          emit(const ComparisonAccountRequired());
+          return false;
+        }
 
-            return;
-          }
-      }
+        emit(ComparisonFailure(message: failure.message));
+        return false;
     }
   }
 
@@ -130,10 +141,61 @@ class ComparisonCubit extends Cubit<ComparisonState> {
     } on Exception catch (_) {}
   }
 
-  void showUnlockedReport() {
-    if (state is ComparisonAvailable) {
-      final report = (state as ComparisonAvailable).report;
-      emit(ComparisonSuccess(report: report));
-    }
+  Future<void> logReportCtaTapped({
+    required String breed1,
+    required String breed2,
+    required String analyticsSource,
+  }) {
+    return _analyticsService.logComparisonReportCtaTapped(
+      breedA: breed1,
+      breedB: breed2,
+      source: analyticsSource,
+    );
+  }
+
+  Future<void> logReportViewed({
+    required String breed1,
+    required String breed2,
+    required String analyticsSource,
+    required String reportSource,
+  }) {
+    return _analyticsService.logComparisonReportViewed(
+      breedA: breed1,
+      breedB: breed2,
+      source: '$analyticsSource:$reportSource',
+    );
+  }
+
+  Future<void> logAccountRequired({required String analyticsSource}) {
+    return _analyticsService.logAccountRequiredShown(source: analyticsSource);
+  }
+
+  Future<void> showUnlockedReport({
+    required String breed1,
+    required String breed2,
+    required String analyticsSource,
+  }) async {
+    final state = this.state;
+    if (state is! ComparisonAvailable) return;
+
+    await _analyticsService.logComparisonReportCacheOpened(
+      breedA: breed1,
+      breedB: breed2,
+      source: analyticsSource,
+      cacheSource: state.report.source,
+    );
+    emit(ComparisonSuccess(report: state.report));
+  }
+
+  void reset() => emit(ComparisonInitial());
+
+  String _analyticsErrorCode(AppFailure failure) {
+    return switch (failure) {
+      QuotaFailure() => 'quota_exhausted',
+      AuthFailure() => 'unauthenticated',
+      NetworkFailure() => 'network_unavailable',
+      ServerFailure() => 'server_error',
+      _ => 'unknown',
+    };
   }
 }

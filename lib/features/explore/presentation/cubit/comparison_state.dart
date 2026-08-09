@@ -8,7 +8,14 @@ sealed class ComparisonState extends Equatable {
 
 final class ComparisonInitial extends ComparisonState {}
 
-final class ComparisonLoading extends ComparisonState {}
+final class ComparisonLoading extends ComparisonState {
+  const ComparisonLoading({this.isPostPurchase = false});
+
+  final bool isPostPurchase;
+
+  @override
+  List<Object?> get props => [isPostPurchase];
+}
 
 final class ComparisonSuccess extends ComparisonState {
   const ComparisonSuccess({required this.report});

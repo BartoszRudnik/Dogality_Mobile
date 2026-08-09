@@ -54,6 +54,17 @@ class ResultsCubit extends Cubit<ResultsState> {
     );
   }
 
+  Future<void> logTopMatchesComparisonTapped({
+    required String breedA,
+    required String breedB,
+  }) {
+    return _analyticsService.logComparisonStarted(
+      breedA: breedA,
+      breedB: breedB,
+      source: 'quiz_results',
+    );
+  }
+
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
     emit(ResultsLoading());
 

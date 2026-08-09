@@ -98,10 +98,15 @@ class AnalyticsService {
   Future<void> logComparisonStarted({
     required String breedA,
     required String breedB,
+    required String source,
   }) async {
     await _analytics.logEvent(
       name: 'comparison_started',
-      parameters: {'breed_a': breedA, 'breed_b': breedB},
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'source': source,
+      },
     );
   }
 
@@ -160,6 +165,7 @@ class AnalyticsService {
     required String productId,
     required double price,
     required String currency,
+    required String source,
   }) async {
     await _analytics.logEvent(
       name: 'purchase_completed',
@@ -167,6 +173,7 @@ class AnalyticsService {
         'product_id': productId,
         'price': price,
         'currency': currency,
+        'source': source,
       },
     );
   }
@@ -174,22 +181,28 @@ class AnalyticsService {
   Future<void> logPurchaseFailed({
     required String packageId,
     required String errorCode,
+    required String source,
   }) async {
     await _analytics.logEvent(
       name: 'purchase_failed',
       parameters: {
         'package_id': packageId,
         'error_code': errorCode,
+        'source': source,
       },
     );
   }
 
   Future<void> logCreditGranted({
     required String packageId,
+    required String source,
   }) async {
     await _analytics.logEvent(
       name: 'credit_granted',
-      parameters: {'package_id': packageId},
+      parameters: {
+        'package_id': packageId,
+        'source': source,
+      },
     );
   }
 
@@ -274,15 +287,102 @@ class AnalyticsService {
     );
   }
 
-  Future<void> logComparisonReportGenerated({
+  Future<void> logComparisonReportCtaTapped({
     required String breedA,
     required String breedB,
+    required String source,
   }) async {
     await _analytics.logEvent(
-      name: 'comparison_report_generated',
+      name: 'comparison_report_cta_tapped',
       parameters: {
-        'breed_A': breedA,
-        'breed_B': breedB,
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logComparisonReportGenerationStarted({
+    required String breedA,
+    required String breedB,
+    required int attempt,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_report_generation_started',
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'attempt': attempt,
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logComparisonReportGenerationCompleted({
+    required String breedA,
+    required String breedB,
+    required int attempt,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_report_generation_completed',
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'attempt': attempt,
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logComparisonReportCacheOpened({
+    required String breedA,
+    required String breedB,
+    required String source,
+    required String cacheSource,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_report_cache_opened',
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'source': source,
+        'cache_source': cacheSource,
+      },
+    );
+  }
+
+  Future<void> logComparisonReportGenerationFailed({
+    required String breedA,
+    required String breedB,
+    required int attempt,
+    required String errorCode,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_report_generation_failed',
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'attempt': attempt,
+        'error_code': errorCode,
+        'source': source,
+      },
+    );
+  }
+
+  Future<void> logComparisonReportViewed({
+    required String breedA,
+    required String breedB,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_report_viewed',
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+        'source': source,
       },
     );
   }

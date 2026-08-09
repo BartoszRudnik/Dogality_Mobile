@@ -100,6 +100,7 @@ class ExploreCubit extends Cubit<ExploreState> {
       await analyticsService.logComparisonStarted(
         breedA: selected[0].name,
         breedB: selected[1].name,
+        source: 'explore',
       );
     }
   }
