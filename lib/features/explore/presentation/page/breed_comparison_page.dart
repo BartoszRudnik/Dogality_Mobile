@@ -9,11 +9,13 @@ class BreedComparisonPage extends StatelessWidget {
   const BreedComparisonPage({
     required this.breedA,
     required this.breedB,
+    this.analyticsSource = 'comparison_explore',
     super.key,
   });
 
   final Breed breedA;
   final Breed breedB;
+  final String analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +28,7 @@ class BreedComparisonPage extends StatelessWidget {
       child: BreedComparisonScreen(
         breedA: breedA,
         breedB: breedB,
+        analyticsSource: analyticsSource,
       ),
     );
   }
