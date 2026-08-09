@@ -12,7 +12,8 @@ part 'breed_report_state.dart';
 class BreedReportCubit extends Cubit<BreedReportState> {
   BreedReportCubit({
     required BreedReportRepository breedReportRepository,
-    required BreedReportAvailabilityRepository breedReportAvailabilityRepository,
+    required BreedReportAvailabilityRepository
+    breedReportAvailabilityRepository,
     required AnalyticsService analyticsService,
     required ReviewService reviewService,
   }) : _reviewService = reviewService,
@@ -50,7 +51,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
           ),
         );
 
-        await _reviewService.logPositiveAction();
+        await _reviewService.recordPositiveAction();
       case Failure(error: final failure):
         if (failure is QuotaFailure) {
           emit(BreedReportPremiumRequired());
@@ -95,7 +96,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
             ),
           );
 
-          await _reviewService.logPositiveAction();
+          await _reviewService.recordPositiveAction();
 
           return;
         case Failure(error: final failure):
@@ -118,9 +119,10 @@ class BreedReportCubit extends Cubit<BreedReportState> {
   Future<void> checkBreedReportAvailability(String breedId) async {
     emit(BreedReportLoading());
 
-    final result = await _breedReportAvailabilityRepository.checkBreedReportAvailability(
-      breedId,
-    );
+    final result = await _breedReportAvailabilityRepository
+        .checkBreedReportAvailability(
+          breedId,
+        );
 
     switch (result) {
       case Success(value: final report):
