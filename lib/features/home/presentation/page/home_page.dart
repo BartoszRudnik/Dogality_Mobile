@@ -1,4 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -16,8 +18,15 @@ class HomePage extends StatelessWidget {
         children: [
           Positioned.fill(
             child: CachedNetworkImage(
-              imageUrl: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=2070&auto=format&fit=crop',
+              imageUrl:
+                  'https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=2070&auto=format&fit=crop',
               fit: BoxFit.cover,
+              placeholder: (_, _) => const ColoredBox(
+                color: AppColors.secondary,
+              ),
+              errorWidget: (_, _, _) => const ColoredBox(
+                color: AppColors.secondary,
+              ),
             ),
           ),
           SafeArea(
@@ -71,6 +80,9 @@ class HomePage extends StatelessWidget {
                     height: 60,
                     child: ElevatedButton(
                       onPressed: () async {
+                        sl<AnalyticsService>()
+                            .logHomeQuizCtaTapped(source: 'home')
+                            .ignore();
                         await Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => const QuizPage(),
@@ -90,7 +102,7 @@ class HomePage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Start Personality Quiz',
+                            'Find my match — 2 min',
                             style: theme.textTheme.titleMedium?.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
@@ -103,43 +115,25 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: OutlinedButton(
+                  const SizedBox(height: 12),
+                  Center(
+                    child: TextButton.icon(
                       onPressed: () async {
                         await Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => const FamilyQuizPage(),
-                            settings: const RouteSettings(name: 'FamilyQuizPage'),
+                            settings: const RouteSettings(
+                              name: 'FamilyQuizPage',
+                            ),
                           ),
                         );
                       },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        side: const BorderSide(color: Colors.white70, width: 1.5),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
+                      icon: const Icon(Icons.people_rounded, size: 20),
+                      label: const Text(
+                        'Taking the quiz together? Try Family Quiz',
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.people_rounded,
-                            size: 24,
-                          ),
-                          const SizedBox(width: 16),
-                          Text(
-                            'Family Quiz',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
                       ),
                     ),
                   ),

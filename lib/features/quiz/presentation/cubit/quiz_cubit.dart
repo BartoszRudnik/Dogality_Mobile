@@ -37,7 +37,7 @@ class QuizCubit extends HydratedCubit<QuizState> {
         ),
       );
 
-      await Future<void>.delayed(const Duration(seconds: 3));
+      await Future<void>.delayed(const Duration(seconds: 2));
 
       emit(state.copyWith(status: QuizStatus.completed));
     } else {
@@ -64,6 +64,23 @@ class QuizCubit extends HydratedCubit<QuizState> {
 
   void resetQuiz() {
     emit(const QuizState());
+  }
+
+  Future<void> logQuestionViewed({
+    required String questionId,
+    required int questionNumber,
+  }) {
+    return analyticsService.logQuizQuestionViewed(
+      questionId: questionId,
+      questionNumber: questionNumber,
+    );
+  }
+
+  Future<void> logQuizAbandoned() {
+    return analyticsService.logQuizAbandoned(
+      questionNumber: state.currentIndex + 1,
+      answersCount: state.userAnswers.length,
+    );
   }
 
   @override

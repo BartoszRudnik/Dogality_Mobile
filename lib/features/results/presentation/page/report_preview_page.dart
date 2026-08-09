@@ -139,10 +139,34 @@ class ReportPreviewPage extends StatelessWidget {
             color: AppColors.primary,
             text: 'Monthly costs and a first-year ownership checklist',
           ),
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.bookmark_border_rounded, color: AppColors.primary),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Your matches are free. Choose a one-time credit pack only if you unlock this plan — no subscription. You can create an account later to keep it on every device.',
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           GenerateReportCard(
             breed: match.breed,
             paywallSource: 'quiz_results_preview',
+            reportTitle: 'Your full plan for ${match.breed.name}',
+            reportDescription:
+                'Unlock training, health, and first-year cost guidance tailored to your ${match.matchPercentage}% match.',
+            ctaLabel: 'See unlock options',
             personalization: personalization,
             onGenerateTapped: () {
               context
