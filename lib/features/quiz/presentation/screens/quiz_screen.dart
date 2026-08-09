@@ -19,106 +19,167 @@ class QuizScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final swiperController = useState(CardSwiperController()).value;
+    final canLeaveQuiz = useState(false);
 
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        title: const Text('Quiz'),
-      ),
-      body: SafeArea(
-        child: BlocConsumer<QuizCubit, QuizState>(
-          listener: (context, state) async {
-            if (state.isCompleted) {
-              await Navigator.of(context).pushReplacement(
-                MaterialPageRoute<void>(
-                  builder: (context) => ResultsPage(userAnswers: state.userAnswers),
-                  settings: const RouteSettings(name: 'ResultsPage'),
-                ),
-              );
-            }
+    return BlocConsumer<QuizCubit, QuizState>(
+      listener: (context, state) async {
+        if (state.isCompleted) {
+          final userAnswers = state.userAnswers;
+          context.read<QuizCubit>().resetQuiz();
+
+          await Navigator.of(context).pushReplacement(
+            MaterialPageRoute<void>(
+              builder: (context) => ResultsPage(userAnswers: userAnswers),
+              settings: const RouteSettings(name: 'ResultsPage'),
+            ),
+          );
+        }
+      },
+      builder: (context, state) {
+        useEffect(
+          () {
+            final question = quizQuestions[state.currentIndex];
+            context
+                .read<QuizCubit>()
+                .logQuestionViewed(
+                  questionId: question['id'] as String,
+                  questionNumber: state.currentIndex + 1,
+                )
+                .ignore();
+            return null;
           },
-          builder: (context, state) {
-            if (state.status == QuizStatus.analyzing) {
-              return const ScanningRadarPage();
+          [state.currentIndex],
+        );
+
+        if (state.status == QuizStatus.analyzing) {
+          return const ScanningRadarPage();
+        }
+
+        return PopScope(
+          canPop: canLeaveQuiz.value,
+          onPopInvokedWithResult: (didPop, _) async {
+            if (didPop) {
+              context.read<QuizCubit>().logQuizAbandoned().ignore();
+              return;
             }
 
-            return Column(
-              children: [
-                QuizHeader(
-                  progress: (state.currentIndex + 1) / quizQuestions.length,
-                  currentIndex: state.currentIndex,
-                  quizQuestionsLength: quizQuestions.length,
+            final shouldLeave = await showDialog<bool>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                title: const Text('Leave quiz?'),
+                content: const Text(
+                  'Your answers are saved, so you can continue from this question later.',
                 ),
-                Expanded(
-                  child: CardSwiper(
-                    isDisabled: true,
-                    controller: swiperController,
-                    cardsCount: quizQuestions.length,
-                    padding: const EdgeInsets.all(8),
-                    cardBuilder:
-                        (
-                          context,
-                          index,
-                          percentThresholdX,
-                          percentThresholdY,
-                        ) {
-                          final question = quizQuestions[index];
-
-                          return QuestionCard(
-                            title: question['title'] as String,
-                            type: question['type'] as String,
-                            options:
-                                List<Map<String, dynamic>>.from(
-                                      question['options'] as List<dynamic>,
-                                    )
-                                    .map(
-                                      (option) => QuizOption(
-                                        label: option['label'] as String,
-                                        value: option['value'] as Object,
-                                        icon: option['icon'] as IconData?,
-                                      ),
-                                    )
-                                    .toList(),
-                            onAnswerSelected: (value) async {
-                              final quizCubit = context.read<QuizCubit>();
-
-                              await HapticFeedback.lightImpact();
-
-                              await quizCubit.selectAnswer(
-                                questionId: question['id'] as String,
-                                answer: value,
-                              );
-
-                              swiperController.swipe(
-                                CardSwiperDirection.right,
-                              );
-                            },
-                          );
-                        },
-                    isLoop: false,
-                    allowedSwipeDirection: const AllowedSwipeDirection.only(
-                      right: true,
-                    ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(false),
+                    child: const Text('Keep going'),
                   ),
-                ),
-                if (state.currentIndex > 0)
-                  TextButton.icon(
-                    onPressed: () {
-                      swiperController.undo();
-                      context.read<QuizCubit>().goBack();
-                    },
-                    icon: const Icon(Icons.undo_rounded, size: 18),
-                    label: const Text('Previous Question'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primary,
-                    ),
+                  FilledButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(true),
+                    child: const Text('Leave'),
                   ),
-              ],
+                ],
+              ),
             );
+
+            if (shouldLeave == true && context.mounted) {
+              canLeaveQuiz.value = true;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (context.mounted) {
+                  Navigator.of(context).pop();
+                }
+              });
+            }
           },
-        ),
-      ),
+          child: Scaffold(
+            appBar: AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              title: const Text('Your dog match'),
+            ),
+            body: SafeArea(
+              child: Column(
+                children: [
+                  QuizHeader(
+                    progress: (state.currentIndex + 1) / quizQuestions.length,
+                    currentIndex: state.currentIndex,
+                    quizQuestionsLength: quizQuestions.length,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      'Quick answers now — change or resume anytime.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: CardSwiper(
+                      isDisabled: true,
+                      controller: swiperController,
+                      initialIndex: state.currentIndex,
+                      cardsCount: quizQuestions.length,
+                      padding: const EdgeInsets.all(8),
+                      cardBuilder: (context, index, _, _) {
+                        final question = quizQuestions[index];
+
+                        return QuestionCard(
+                          title: question['title'] as String,
+                          type: question['type'] as String,
+                          options:
+                              List<Map<String, dynamic>>.from(
+                                    question['options'] as List<dynamic>,
+                                  )
+                                  .map(
+                                    (option) => QuizOption(
+                                      label: option['label'] as String,
+                                      value: option['value'] as Object,
+                                      icon: option['icon'] as IconData?,
+                                    ),
+                                  )
+                                  .toList(),
+                          onAnswerSelected: (value) async {
+                            final quizCubit = context.read<QuizCubit>();
+
+                            await HapticFeedback.lightImpact();
+
+                            await quizCubit.selectAnswer(
+                              questionId: question['id'] as String,
+                              answer: value,
+                            );
+
+                            swiperController.swipe(
+                              CardSwiperDirection.right,
+                            );
+                          },
+                        );
+                      },
+                      isLoop: false,
+                      allowedSwipeDirection: const AllowedSwipeDirection.only(
+                        right: true,
+                      ),
+                    ),
+                  ),
+                  if (state.currentIndex > 0)
+                    TextButton.icon(
+                      onPressed: () {
+                        swiperController.undo();
+                        context.read<QuizCubit>().goBack();
+                      },
+                      icon: const Icon(Icons.undo_rounded, size: 18),
+                      label: const Text('Previous Question'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
