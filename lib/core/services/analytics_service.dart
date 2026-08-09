@@ -107,6 +107,32 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logReportPreviewViewed({
+    required String breedId,
+    required int matchPercentage,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_preview_viewed',
+      parameters: {
+        'breed_id': breedId,
+        'match_percentage': matchPercentage,
+      },
+    );
+  }
+
+  Future<void> logReportPreviewCtaTapped({
+    required String breedId,
+    required int matchPercentage,
+  }) async {
+    await _analytics.logEvent(
+      name: 'report_preview_cta_tapped',
+      parameters: {
+        'breed_id': breedId,
+        'match_percentage': matchPercentage,
+      },
+    );
+  }
+
   Future<void> logTrainingSessionStarted({
     required String sessionId,
     required String title,
