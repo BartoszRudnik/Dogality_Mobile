@@ -20,6 +20,24 @@ class QuizScreen extends HookWidget {
   Widget build(BuildContext context) {
     final swiperController = useState(CardSwiperController()).value;
     final canLeaveQuiz = useState(false);
+    final currentQuestionIndex = context.select<QuizCubit, int>(
+      (cubit) => cubit.state.currentIndex,
+    );
+
+    useEffect(
+      () {
+        final question = quizQuestions[currentQuestionIndex];
+        context
+            .read<QuizCubit>()
+            .logQuestionViewed(
+              questionId: question['id'] as String,
+              questionNumber: currentQuestionIndex + 1,
+            )
+            .ignore();
+        return null;
+      },
+      [currentQuestionIndex],
+    );
 
     return BlocConsumer<QuizCubit, QuizState>(
       listener: (context, state) async {
@@ -36,21 +54,6 @@ class QuizScreen extends HookWidget {
         }
       },
       builder: (context, state) {
-        useEffect(
-          () {
-            final question = quizQuestions[state.currentIndex];
-            context
-                .read<QuizCubit>()
-                .logQuestionViewed(
-                  questionId: question['id'] as String,
-                  questionNumber: state.currentIndex + 1,
-                )
-                .ignore();
-            return null;
-          },
-          [state.currentIndex],
-        );
-
         if (state.status == QuizStatus.analyzing) {
           return const ScanningRadarPage();
         }

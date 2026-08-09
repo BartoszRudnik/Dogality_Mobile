@@ -49,22 +49,12 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
     String breed1,
     String breed2,
   ) async {
-    final sorted = [breed1, breed2]..sort();
-    final docId = '${sorted[0]}_vs_${sorted[1]}'.toLowerCase().replaceAll(
-      RegExp(r'\s+'),
-      '_',
-    );
-
-    final isUnlocked = await _remoteDataSource.checkIfUnlocked(docId);
-
-    if (!isUnlocked) return null;
-
-    final data = await _remoteDataSource.fetchGlobalComparison(docId);
+    final data = await _remoteDataSource.fetchUnlockedComparison(breed1, breed2);
 
     if (data != null) {
       return ComparisonResultModel(
         markdownContent: data['markdown'] as String? ?? '',
-        source: 'cache_local',
+        source: data['source'] as String? ?? 'unlocked_cache',
       );
     }
 
