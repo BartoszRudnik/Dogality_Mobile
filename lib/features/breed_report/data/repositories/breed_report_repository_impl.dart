@@ -3,6 +3,7 @@ import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/breed_report/data/datasources/breed_report_datasource.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
 
 class BreedReportRepositoryImpl implements BreedReportRepository {
@@ -15,11 +16,13 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
   @override
   Future<Result<BreedReport, AppFailure>> generateBreedReport(
     String breedName,
-    String breedId,
-  ) async {
+    String breedId, [
+    BreedReportPersonalization? personalization,
+  ]) async {
     try {
       final cachedData = await _breedReportDataSource.fetchExistingBreedReport(
         breedId: breedId,
+        personalization: personalization,
       );
 
       if (cachedData != null) {
@@ -30,6 +33,7 @@ class BreedReportRepositoryImpl implements BreedReportRepository {
       final newData = await _breedReportDataSource.generateBreedReport(
         breedName: breedName,
         breedId: breedId,
+        personalization: personalization,
       );
 
       final report = BreedReport.fromJson(newData);

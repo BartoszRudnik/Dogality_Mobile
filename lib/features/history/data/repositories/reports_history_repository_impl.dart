@@ -8,7 +8,8 @@ class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
   ReportsHistoryRepositoryImpl({
     required FirebaseAuth auth,
     required FirebaseFirestore firestore,
-  }) : _auth = auth, _firestore = firestore;
+  }) : _auth = auth,
+       _firestore = firestore;
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
@@ -29,8 +30,11 @@ class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
       final data = doc.data();
       return UnlockedReportItem(
         id: doc.id,
+        breedId: data['breedId'] as String? ?? doc.id,
         breedName: data['breedName'] as String? ?? 'Unknown Breed',
-        unlockedAt: (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        unlockedAt:
+            (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        markdownContent: data['markdown'] as String?,
       );
     }).toList();
   }
@@ -53,7 +57,8 @@ class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
         id: doc.id,
         breed1: data['breed1'] as String? ?? 'Unknown',
         breed2: data['breed2'] as String? ?? 'Unknown',
-        unlockedAt: (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        unlockedAt:
+            (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       );
     }).toList();
   }
