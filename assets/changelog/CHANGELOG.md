@@ -1,8 +1,10 @@
 # Changelog
 
 ## v1.0.7
+- Added a Decision Plan preview directly beneath your top quiz match.
 - Added personalized breed reports based on your quiz match and lifestyle preferences.
 - Improved report history so unlocked personalized reports can be reopened.
+- Improved the timing of App Store review requests after meaningful milestones.
 
 ## v1.0.0
 *   Initial release of Dogality!
