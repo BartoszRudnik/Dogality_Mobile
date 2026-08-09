@@ -89,7 +89,12 @@ class ResultsCubit extends Cubit<ResultsState> {
 
         _quizSessionHistoryRepository.saveSession(session).ignore();
 
-        emit(ResultsLoaded(results));
+        emit(
+          ResultsLoaded(
+            matches: results,
+            userAnswers: Map<String, Object>.unmodifiable(userAnswers),
+          ),
+        );
 
         await _reviewService.recordPositiveAction();
       }

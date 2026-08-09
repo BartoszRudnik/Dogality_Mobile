@@ -3,6 +3,7 @@ import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/breed_report/data/datasources/breed_report_datasource.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
 
 class BreedReportAvailabilityRepositoryImpl
@@ -15,13 +16,14 @@ class BreedReportAvailabilityRepositoryImpl
 
   @override
   Future<Result<BreedReport, AppFailure>> checkBreedReportAvailability(
-    String breedId,
-  ) async {
+    String breedId, [
+    BreedReportPersonalization? personalization,
+  ]) async {
     try {
-      final cachedData = await _breedReportDataSource
-          .fetchExistingBreedReport(
-            breedId: breedId,
-          );
+      final cachedData = await _breedReportDataSource.fetchExistingBreedReport(
+        breedId: breedId,
+        personalization: personalization,
+      );
 
       if (cachedData != null) {
         final report = BreedReport.fromJson(cachedData);

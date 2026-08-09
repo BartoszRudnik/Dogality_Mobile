@@ -3,6 +3,7 @@ import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_availability_repository.dart';
 import 'package:dogality/features/breed_report/domain/repositories/breed_report_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,12 +31,14 @@ class BreedReportCubit extends Cubit<BreedReportState> {
   Future<void> generateBreedReport({
     required String breedName,
     required String breedId,
+    BreedReportPersonalization? personalization,
   }) async {
     emit(BreedReportLoading());
 
     final result = await _breedReportRepository.generateBreedReport(
       breedName,
       breedId,
+      personalization,
     );
 
     switch (result) {
@@ -67,6 +70,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
   Future<void> generateBreedReportWithRetry({
     required String breedName,
     required String breedId,
+    BreedReportPersonalization? personalization,
   }) async {
     emit(BreedReportLoading());
 
@@ -81,6 +85,7 @@ class BreedReportCubit extends Cubit<BreedReportState> {
       final result = await _breedReportRepository.generateBreedReport(
         breedName,
         breedId,
+        personalization,
       );
 
       switch (result) {
@@ -116,12 +121,16 @@ class BreedReportCubit extends Cubit<BreedReportState> {
     }
   }
 
-  Future<void> checkBreedReportAvailability(String breedId) async {
+  Future<void> checkBreedReportAvailability(
+    String breedId, [
+    BreedReportPersonalization? personalization,
+  ]) async {
     emit(BreedReportLoading());
 
     final result = await _breedReportAvailabilityRepository
         .checkBreedReportAvailability(
           breedId,
+          personalization,
         );
 
     switch (result) {
