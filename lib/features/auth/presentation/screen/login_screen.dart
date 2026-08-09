@@ -15,7 +15,9 @@ class LoginScreen extends HookWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final headlineColor = isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary;
+    final headlineColor = isDark
+        ? AppColors.textDarkPrimary
+        : AppColors.textLightPrimary;
     final subheadColor = isDark ? Colors.grey[400] : Colors.grey[600];
     final linkTextColor = isDark ? Colors.white : Colors.black;
 
@@ -30,9 +32,15 @@ class LoginScreen extends HookWidget {
         final password = passwordController.text.trim();
 
         if (isLoginMode.value) {
-          context.read<LoginCubit>().logInWithCredentials(email: email, password: password).ignore();
+          context
+              .read<LoginCubit>()
+              .logInWithCredentials(email: email, password: password)
+              .ignore();
         } else {
-          context.read<LoginCubit>().signUpWithCredentials(email: email, password: password).ignore();
+          context
+              .read<LoginCubit>()
+              .signUpWithCredentials(email: email, password: password)
+              .ignore();
         }
       }
     }, [isLoginMode.value, emailController, passwordController]);
@@ -63,7 +71,7 @@ class LoginScreen extends HookWidget {
             children: [
               const SizedBox(height: 16),
               Text(
-                isLoginMode.value ? 'Welcome back!' : 'Protect your data',
+                isLoginMode.value ? 'Welcome back!' : 'Save your decision plan',
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: headlineColor,
@@ -74,7 +82,7 @@ class LoginScreen extends HookWidget {
               Text(
                 isLoginMode.value
                     ? 'Sign in to recover your purchases.'
-                    : "Create an account so you don't lose access to the Decision Package.",
+                    : 'Keep your plan, reports, and purchase available on every device.',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: subheadColor,
                 ),
@@ -198,8 +206,12 @@ class LoginScreen extends HookWidget {
                 onPressed: () => context.read<LoginCubit>().logInWithApple(),
                 height: 50,
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
-                text: isLoginMode.value ? 'Sign in with Apple' : 'Sign up with Apple',
-                style: isDark ? SignInWithAppleButtonStyle.white : SignInWithAppleButtonStyle.black,
+                text: isLoginMode.value
+                    ? 'Sign in with Apple'
+                    : 'Sign up with Apple',
+                style: isDark
+                    ? SignInWithAppleButtonStyle.white
+                    : SignInWithAppleButtonStyle.black,
               ),
               const SizedBox(height: 32),
               TextButton(
@@ -211,7 +223,9 @@ class LoginScreen extends HookWidget {
                     style: TextStyle(color: linkTextColor),
                     children: [
                       TextSpan(
-                        text: isLoginMode.value ? "Don't have an account? " : 'Already have an account? ',
+                        text: isLoginMode.value
+                            ? "Don't have an account? "
+                            : 'Already have an account? ',
                       ),
                       TextSpan(
                         text: isLoginMode.value ? 'Sign up' : 'Sign in',

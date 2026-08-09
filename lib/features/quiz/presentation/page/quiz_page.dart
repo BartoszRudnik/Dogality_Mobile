@@ -15,7 +15,11 @@ class QuizPage extends HookWidget {
       child: HookBuilder(
         builder: (context) {
           useEffect(() {
-            context.read<QuizCubit>().resetQuiz();
+            final quizCubit = context.read<QuizCubit>();
+
+            if (quizCubit.state.isCompleted || quizCubit.state.isAnalyzing) {
+              quizCubit.resetQuiz();
+            }
 
             return null;
           }, []);
