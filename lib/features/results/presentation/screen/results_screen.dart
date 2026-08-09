@@ -80,8 +80,10 @@ class ResultsScreen extends StatelessWidget {
                         unawaited(
                           Navigator.of(context).push<void>(
                             MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  ReportPreviewPage(match: topMatch),
+                              builder: (_) => ReportPreviewPage(
+                                match: topMatch,
+                                userAnswers: state.userAnswers,
+                              ),
                               settings: const RouteSettings(
                                 name: 'ReportPreviewPage',
                               ),

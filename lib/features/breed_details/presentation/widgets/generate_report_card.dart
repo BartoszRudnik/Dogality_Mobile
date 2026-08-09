@@ -1,6 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
@@ -15,12 +16,14 @@ class GenerateReportCard extends StatelessWidget {
     required this.breed,
     this.onGenerateTapped,
     this.paywallSource = 'breed_details',
+    this.personalization,
     super.key,
   });
 
   final Breed breed;
   final VoidCallback? onGenerateTapped;
   final String paywallSource;
+  final BreedReportPersonalization? personalization;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +31,7 @@ class GenerateReportCard extends StatelessWidget {
       create: (_) => sl<BreedReportCubit>()
         ..checkBreedReportAvailability(
           breed.id,
+          personalization,
         ).ignore(),
       child: BlocConsumer<BreedReportCubit, BreedReportState>(
         listener: (context, state) async {
@@ -39,12 +43,16 @@ class GenerateReportCard extends StatelessWidget {
                 builder: (_) => BreedReportPage(
                   breed: breed,
                   initialReport: state.report,
+                  personalization: personalization,
                 ),
                 settings: const RouteSettings(name: 'PremiumReportPage'),
               ),
             );
 
-            await breedReportCubit.checkBreedReportAvailability(breed.id);
+            await breedReportCubit.checkBreedReportAvailability(
+              breed.id,
+              personalization,
+            );
           } else if (state is BreedReportPremiumRequired) {
             final breedReportCubit = context.read<BreedReportCubit>();
 
@@ -64,6 +72,7 @@ class GenerateReportCard extends StatelessWidget {
               await breedReportCubit.generateBreedReportWithRetry(
                 breedId: breed.id,
                 breedName: breed.name,
+                personalization: personalization,
               );
             }
           } else if (state is BreedReportAccountRequired) {
@@ -83,6 +92,7 @@ class GenerateReportCard extends StatelessWidget {
               await breedReportCubit.generateBreedReport(
                 breedId: breed.id,
                 breedName: breed.name,
+                personalization: personalization,
               );
             }
           }
@@ -132,6 +142,7 @@ class GenerateReportCard extends StatelessWidget {
                             .generateBreedReport(
                               breedId: breed.id,
                               breedName: breed.name,
+                              personalization: personalization,
                             );
                       },
                       icon: const Icon(Icons.refresh, size: 20),
@@ -277,6 +288,7 @@ class GenerateReportCard extends StatelessWidget {
                                   .generateBreedReport(
                                     breedId: breed.id,
                                     breedName: breed.name,
+                                    personalization: personalization,
                                   );
                             }
                           },

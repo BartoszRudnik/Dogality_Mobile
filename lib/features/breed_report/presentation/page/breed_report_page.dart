@@ -1,5 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
+import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/screen/breed_report_screen.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
@@ -12,11 +13,13 @@ class BreedReportPage extends HookWidget {
   const BreedReportPage({
     required this.breed,
     this.initialReport,
+    this.personalization,
     super.key,
   });
 
   final Breed breed;
   final BreedReport? initialReport;
+  final BreedReportPersonalization? personalization;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +38,7 @@ class BreedReportPage extends HookWidget {
                     .generateBreedReport(
                       breedName: breed.name,
                       breedId: breed.id,
+                      personalization: personalization,
                     )
                     .ignore();
               }
@@ -75,10 +79,13 @@ class BreedReportPage extends HookWidget {
                         ),
                         const SizedBox(height: 16),
                         TextButton(
-                          onPressed: () => context.read<BreedReportCubit>().generateBreedReport(
-                            breedName: breed.name,
-                            breedId: breed.id,
-                          ),
+                          onPressed: () => context
+                              .read<BreedReportCubit>()
+                              .generateBreedReport(
+                                breedName: breed.name,
+                                breedId: breed.id,
+                                personalization: personalization,
+                              ),
                           child: const Text('Retry'),
                         ),
                       ],
