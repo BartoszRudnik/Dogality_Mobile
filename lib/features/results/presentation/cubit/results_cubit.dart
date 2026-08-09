@@ -28,6 +28,26 @@ class ResultsCubit extends Cubit<ResultsState> {
   final QuizSessionHistoryRepository _quizSessionHistoryRepository;
   final ReviewService _reviewService;
 
+  Future<void> logReportPreviewViewed({
+    required String breedId,
+    required int matchPercentage,
+  }) {
+    return _analyticsService.logReportPreviewViewed(
+      breedId: breedId,
+      matchPercentage: matchPercentage,
+    );
+  }
+
+  Future<void> logReportPreviewCtaTapped({
+    required String breedId,
+    required int matchPercentage,
+  }) {
+    return _analyticsService.logReportPreviewCtaTapped(
+      breedId: breedId,
+      matchPercentage: matchPercentage,
+    );
+  }
+
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
     emit(ResultsLoading());
 

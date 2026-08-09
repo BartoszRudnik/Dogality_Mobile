@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
+import 'package:dogality/features/results/presentation/page/report_preview_page.dart';
 import 'package:dogality/features/results/presentation/widgets/breed_result_card.dart';
+import 'package:dogality/features/results/presentation/widgets/report_preview_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -42,34 +46,120 @@ class ResultsScreen extends StatelessWidget {
               ),
             );
           } else if (state is ResultsLoaded) {
-            return ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: state.matches.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 16),
-              itemBuilder: (context, index) {
-                final match = state.matches[index];
+            if (state.matches.isEmpty) {
+              return const Center(child: Text('No matches available yet.'));
+            }
 
-                return BreedResultCard(
-                      match: match,
-                      rank: index + 1,
-                    )
+            final topMatch = state.matches.first;
+
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                BreedResultCard(match: topMatch, rank: 1)
                     .animate()
-                    .fadeIn(
-                      duration: 400.ms,
-                      delay: (50 * index).ms,
-                    )
+                    .fadeIn(duration: 400.ms)
                     .slideX(
                       begin: 0.2,
                       end: 0,
                       duration: 400.ms,
                       curve: Curves.easeOutQuad,
-                    );
-              },
+                    ),
+                const SizedBox(height: 10),
+                const _TopMatchPlanConnector(),
+                const SizedBox(height: 10),
+                ReportPreviewCard(
+                      match: topMatch,
+                      onTap: () {
+                        unawaited(
+                          context.read<ResultsCubit>().logReportPreviewViewed(
+                            breedId: topMatch.breed.id,
+                            matchPercentage: topMatch.matchPercentage,
+                          ),
+                        );
+
+                        unawaited(
+                          Navigator.of(context).push<void>(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  ReportPreviewPage(match: topMatch),
+                              settings: const RouteSettings(
+                                name: 'ReportPreviewPage',
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    )
+                    .animate()
+                    .fadeIn(duration: 400.ms, delay: 50.ms)
+                    .slideX(
+                      begin: 0.2,
+                      end: 0,
+                      duration: 400.ms,
+                      curve: Curves.easeOutQuad,
+                    ),
+                for (var index = 1; index < state.matches.length; index++) ...[
+                  const SizedBox(height: 16),
+                  BreedResultCard(
+                        match: state.matches[index],
+                        rank: index + 1,
+                      )
+                      .animate()
+                      .fadeIn(
+                        duration: 400.ms,
+                        delay: (50 * (index + 1)).ms,
+                      )
+                      .slideX(
+                        begin: 0.2,
+                        end: 0,
+                        duration: 400.ms,
+                        curve: Curves.easeOutQuad,
+                      ),
+                ],
+              ],
             );
           }
           return const SizedBox.shrink();
         },
       ),
+    );
+  }
+}
+
+class _TopMatchPlanConnector extends StatelessWidget {
+  const _TopMatchPlanConnector();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      children: [
+        Container(
+          width: 4,
+          height: 28,
+          decoration: BoxDecoration(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Text(
+          'NEXT FOR YOUR #1 MATCH',
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: AppColors.primary,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.8,
+          ),
+        ),
+        const SizedBox(width: 8),
+        const Expanded(
+          child: Divider(
+            color: AppColors.primary,
+            thickness: 1,
+          ),
+        ),
+      ],
     );
   }
 }
