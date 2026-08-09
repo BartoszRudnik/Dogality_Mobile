@@ -88,10 +88,8 @@ class PaywallPage extends HookWidget {
         return false;
       }
 
-      await sl<AnalyticsService>().logPurchaseSuccess(
-        productId: package.storeProduct.identifier,
-        price: package.storeProduct.price,
-        currency: package.storeProduct.currencyCode,
+      await sl<AnalyticsService>().logCreditGranted(
+        packageId: package.storeProduct.identifier,
       );
 
       if (!context.mounted) return false;
@@ -120,10 +118,26 @@ class PaywallPage extends HookWidget {
         final credits = await sl<WalletRepository>().getReportCredits();
         creditsBeforePurchase.value = credits;
 
+        await sl<AnalyticsService>().logPurchaseStarted(
+          source: analyticsSource,
+          packageId: pkg.storeProduct.identifier,
+        );
+
         await Purchases.purchase(PurchaseParams.package(pkg));
+
+        await sl<AnalyticsService>().logPurchaseCompleted(
+          productId: pkg.storeProduct.identifier,
+          price: pkg.storeProduct.price,
+          currency: pkg.storeProduct.currencyCode,
+        );
 
         await confirmCredits(package: pkg, previousCredits: credits);
       } on PurchasesErrorCode catch (e) {
+        await sl<AnalyticsService>().logPurchaseFailed(
+          packageId: pkg.storeProduct.identifier,
+          errorCode: e.name,
+        );
+
         if (e != PurchasesErrorCode.purchaseCancelledError) {
           scaffoldMessenger.showSnackBar(
             SnackBar(
@@ -133,6 +147,19 @@ class PaywallPage extends HookWidget {
             ),
           );
         }
+      } on Exception catch (e) {
+        await sl<AnalyticsService>().logPurchaseFailed(
+          packageId: pkg.storeProduct.identifier,
+          errorCode: e.runtimeType.toString(),
+        );
+
+        scaffoldMessenger.showSnackBar(
+          const SnackBar(
+            content: Text('Purchase could not be completed. Please try again.'),
+            behavior: SnackBarBehavior.fixed,
+            backgroundColor: Colors.red,
+          ),
+        );
       } finally {
         isLoading.value = false;
       }
@@ -156,7 +183,9 @@ class PaywallPage extends HookWidget {
     useEffect(
       () {
         fetchOfferings().ignore();
-        sl<AnalyticsService>().logViewPaywall(source: analyticsSource).ignore();
+        sl<AnalyticsService>()
+            .logPaywallViewed(source: analyticsSource)
+            .ignore();
         return null;
       },
       [],
@@ -180,6 +209,16 @@ class PaywallPage extends HookWidget {
       starterPackage.value,
       decisionPackage.value,
     );
+
+    void selectPackage(Package package) {
+      selectedPackage.value = package;
+      sl<AnalyticsService>()
+          .logPackageSelected(
+            source: analyticsSource,
+            packageId: package.storeProduct.identifier,
+          )
+          .ignore();
+    }
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -252,8 +291,7 @@ class PaywallPage extends HookWidget {
                         unitPriceString: '${starterUnitPrice!} per report',
                         isSelected:
                             selectedPackage.value == starterPackage.value,
-                        onTap: () =>
-                            selectedPackage.value = starterPackage.value,
+                        onTap: () => selectPackage(starterPackage.value!),
                       ),
                     const SizedBox(height: 12),
                     if (decisionPackage.value != null)
@@ -267,8 +305,7 @@ class PaywallPage extends HookWidget {
                         isSelected:
                             selectedPackage.value == decisionPackage.value,
                         badge: 'BEST VALUE',
-                        onTap: () =>
-                            selectedPackage.value = decisionPackage.value,
+                        onTap: () => selectPackage(decisionPackage.value!),
                       ),
                     const SizedBox(height: 20),
                     SizedBox(

@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  const LoginPage({this.analyticsSource, super.key});
+
+  final String? analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +24,10 @@ class LoginPage extends StatelessWidget {
             ).pop(),
           ),
         ),
-        body: const SafeArea(
+        body: SafeArea(
           child: Padding(
-            padding: EdgeInsets.all(24),
-            child: LoginScreen(),
+            padding: const EdgeInsets.all(24),
+            child: LoginScreen(analyticsSource: analyticsSource),
           ),
         ),
       ),

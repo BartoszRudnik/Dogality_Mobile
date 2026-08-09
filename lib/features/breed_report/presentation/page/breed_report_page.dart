@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
@@ -13,12 +14,14 @@ class BreedReportPage extends HookWidget {
   const BreedReportPage({
     required this.breed,
     this.initialReport,
+    this.initialReportSource,
     this.personalization,
     super.key,
   });
 
   final Breed breed;
   final BreedReport? initialReport;
+  final BreedReportSource? initialReportSource;
   final BreedReportPersonalization? personalization;
 
   @override
@@ -32,7 +35,10 @@ class BreedReportPage extends HookWidget {
               final cubit = context.read<BreedReportCubit>();
 
               if (initialReport != null) {
-                cubit.setLoadedBreedReport(initialReport!);
+                cubit.setLoadedBreedReport(
+                  initialReport!,
+                  source: initialReportSource ?? BreedReportSource.cache,
+                );
               } else {
                 cubit
                     .generateBreedReport(
@@ -49,7 +55,20 @@ class BreedReportPage extends HookWidget {
           );
 
           return Scaffold(
-            body: BlocBuilder<BreedReportCubit, BreedReportState>(
+            body: BlocConsumer<BreedReportCubit, BreedReportState>(
+              listenWhen: (previous, current) =>
+                  previous is! BreedReportLoaded &&
+                  current is BreedReportLoaded,
+              listener: (context, state) {
+                if (state is BreedReportLoaded) {
+                  sl<AnalyticsService>()
+                      .logReportViewed(
+                        breedId: breed.id,
+                        source: state.source.analyticsValue,
+                      )
+                      .ignore();
+                }
+              },
               builder: (context, state) {
                 if (state is BreedReportLoading) {
                   return const ScanningRadarPage(

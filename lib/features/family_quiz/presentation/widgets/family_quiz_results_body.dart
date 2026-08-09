@@ -1,16 +1,19 @@
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_breed_result_tile.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_conflict_tile.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class FamilyQuizResultsBody extends StatelessWidget {
   const FamilyQuizResultsBody({
     required this.result,
+    this.onViewDecisionPlan,
     super.key,
   });
 
   final FamilyQuizResult result;
+  final VoidCallback? onViewDecisionPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +29,17 @@ class FamilyQuizResultsBody extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
+        if (result.participantCount > 1 &&
+            result.topMatch != null &&
+            onViewDecisionPlan != null) ...[
+          const SizedBox(height: 16),
+          _FamilyDecisionPlanCard(
+            breedName: result.topMatch!.breedName,
+            matchPercentage: result.topMatch!.matchPercentage,
+            participantCount: result.participantCount,
+            onTap: onViewDecisionPlan!,
+          ),
+        ],
         if (result.conflicts.isNotEmpty) ...[
           const SizedBox(height: 16),
           _FamilyQuizConflictsSummaryCard(
@@ -40,7 +54,9 @@ class FamilyQuizResultsBody extends StatelessWidget {
             final match = entry.value;
 
             return Padding(
-              padding: EdgeInsets.only(bottom: index == result.matches.length - 1 ? 0 : 16),
+              padding: EdgeInsets.only(
+                bottom: index == result.matches.length - 1 ? 0 : 16,
+              ),
               child:
                   FamilyQuizBreedResultCard(
                         match: match,
@@ -88,6 +104,101 @@ class FamilyQuizResultsBody extends StatelessWidget {
   }
 }
 
+class _FamilyDecisionPlanCard extends StatelessWidget {
+  const _FamilyDecisionPlanCard({
+    required this.breedName,
+    required this.matchPercentage,
+    required this.participantCount,
+    required this.onTap,
+  });
+
+  final String breedName;
+  final int matchPercentage;
+  final int participantCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark
+            ? const Color(0xFF103331)
+            : AppColors.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.4)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(9),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.groups_rounded,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Your shared decision plan',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '$breedName is your $matchPercentage% family match. See the trade-offs and first-year plan built for $participantCount people.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: isDark ? Colors.grey[300] : Colors.grey[700],
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Text(
+                      'Preview family plan',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
   const _FamilyQuizConflictsSummaryCard({
     required this.conflictCount,
@@ -101,9 +212,13 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     final cardBg = isDark ? const Color(0xFF2A1F0E) : const Color(0xFFFFF6EB);
-    final borderColor = isDark ? const Color(0xFF5C3D1A) : const Color(0xFFF5D4A8);
+    final borderColor = isDark
+        ? const Color(0xFF5C3D1A)
+        : const Color(0xFFF5D4A8);
     final iconBg = isDark ? const Color(0xFF3D2A10) : const Color(0xFFFFE8CB);
-    final subtitleColor = isDark ? const Color(0xFFBBAA99) : Colors.grey.shade700;
+    final subtitleColor = isDark
+        ? const Color(0xFFBBAA99)
+        : Colors.grey.shade700;
     const iconColor = Color(0xFFF08A00);
 
     final title = conflictCount == 1
@@ -114,52 +229,55 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
         : 'Keep these differences in mind while reviewing the match list below. The full list of differences can be found at the bottom of the page.';
 
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: cardBg,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: borderColor),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: iconBg,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.people_alt_rounded,
-              color: iconColor,
-              size: 20,
-            ),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: cardBg,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: borderColor),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: iconBg,
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: subtitleColor,
-                    height: 1.35,
-                  ),
+                child: const Icon(
+                  Icons.people_alt_rounded,
+                  color: iconColor,
+                  size: 20,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: subtitleColor,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    ).animate().fadeIn(duration: 350.ms).slideY(begin: -0.08, end: 0, duration: 350.ms);
+        )
+        .animate()
+        .fadeIn(duration: 350.ms)
+        .slideY(begin: -0.08, end: 0, duration: 350.ms);
   }
 }
