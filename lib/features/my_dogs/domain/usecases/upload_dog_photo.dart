@@ -11,6 +11,9 @@ class UploadDogPhoto {
 
   final DogProfileRepository repository;
 
-  Future<Result<String, AppFailure>> call(String userId, String dogId, File photo) =>
-      repository.uploadDogPhoto(userId, dogId, photo);
+  Future<Result<String, AppFailure>> call(
+    String userId,
+    String dogId,
+    File photo,
+  ) => repository.uploadDogPhoto(userId, dogId, photo);
 }

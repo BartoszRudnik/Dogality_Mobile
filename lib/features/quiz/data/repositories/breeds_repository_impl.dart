@@ -27,10 +27,10 @@ class BreedsRepositoryImpl implements BreedsRepository {
   Future<Breed?> getBreedById(String id) async {
     final list = await getBreeds();
 
-    try {
-      return list.firstWhere((element) => element.id == id);
-    } on Exception catch (_) {
-      return null;
+    for (final breed in list) {
+      if (breed.id == id) return breed;
     }
+
+    return null;
   }
 }

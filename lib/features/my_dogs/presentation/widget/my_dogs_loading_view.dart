@@ -26,7 +26,8 @@ class DogCardSkeleton extends StatefulWidget {
   State<DogCardSkeleton> createState() => DogCardSkeletonState();
 }
 
-class DogCardSkeletonState extends State<DogCardSkeleton> with SingleTickerProviderStateMixin {
+class DogCardSkeletonState extends State<DogCardSkeleton>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _animation;
 

@@ -20,7 +20,11 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
        );
 
   final AnalyticsService _analyticsService;
-  final Future<SessionCompletionResult> Function(String sessionId, String planCategory) onComplete;
+  final Future<SessionCompletionResult> Function(
+    String sessionId,
+    String planCategory,
+  )
+  onComplete;
 
   Future<void> nextStep() async {
     if (state.currentStepIndex == 0) {
@@ -49,36 +53,45 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
       ),
     );
 
-    final completionResult = await onComplete(
-      state.session.id,
-      planCategory,
-    );
-
-    emit(
-      state.copyWith(
-        lastCompletion: completionResult,
-      ),
-    );
-
     try {
-      await _analyticsService.logTrainingSessionCompleted(
-        sessionId: state.session.id,
-        title: state.session.title,
-        day: state.session.day,
+      final completionResult = await onComplete(
+        state.session.id,
+        planCategory,
       );
-    } on Exception catch (_) {}
 
-    emit(
-      state.copyWith(
-        isCompleting: false,
-        isCompleted: true,
-      ),
-    );
+      emit(
+        state.copyWith(
+          lastCompletion: completionResult,
+        ),
+      );
+
+      try {
+        await _analyticsService.logTrainingSessionCompleted(
+          sessionId: state.session.id,
+          title: state.session.title,
+          day: state.session.day,
+        );
+      } on Exception catch (_) {}
+
+      emit(
+        state.copyWith(
+          isCompleting: false,
+          isCompleted: true,
+        ),
+      );
+    } on Exception catch (_) {
+      emit(
+        state.copyWith(
+          isCompleting: false,
+          errorMessage: 'Could not save your progress. Please try again.',
+        ),
+      );
+    }
   }
 
   void clearLastCompletion() {
-    emit(
-      state.copyWith(),
-    );
+    emit(state.copyWith(clearLastCompletion: true));
   }
+
+  void clearError() => emit(state.copyWith(clearError: true));
 }

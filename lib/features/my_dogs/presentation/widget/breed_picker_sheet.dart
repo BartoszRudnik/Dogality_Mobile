@@ -42,7 +42,11 @@ class BreedPickerSheet extends HookWidget {
       () {
         void onSearch() {
           final q = searchController.text.toLowerCase();
-          filtered.value = q.isEmpty ? allBreeds : allBreeds.where((b) => b.name.toLowerCase().contains(q)).toList();
+          filtered.value = q.isEmpty
+              ? allBreeds
+              : allBreeds
+                    .where((b) => b.name.toLowerCase().contains(q))
+                    .toList();
         }
 
         searchController.addListener(onSearch);
@@ -103,12 +107,30 @@ class BreedPickerSheet extends HookWidget {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1.5,
+                    ),
                   ),
                   contentPadding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),
             ),
+            Material(
+              color: Colors.transparent,
+              child: ListTile(
+                leading: const CircleAvatar(child: Icon(Icons.pets_outlined)),
+                title: const Text('Mixed breed / unknown'),
+                subtitle: const Text(
+                  'You can still start a general training plan',
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  onSelected('mixed_unknown', 'Mixed breed / unknown');
+                },
+              ),
+            ),
+            const Divider(height: 1),
             Expanded(
               child: filtered.value.isEmpty
                   ? _EmptySearch(

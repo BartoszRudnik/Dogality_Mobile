@@ -22,7 +22,22 @@ Future<void> confirmDelete(BuildContext context, DogProfile dog) async {
         TextButton(
           onPressed: () async {
             Navigator.pop(context);
-            await cubit.deleteDog(dog.userId, dog.id);
+            final reason = await ScaffoldMessenger.of(context)
+                .showSnackBar(
+                  SnackBar(
+                    content: Text('${dog.name} will be removed in 5 seconds.'),
+                    duration: const Duration(seconds: 5),
+                    action: SnackBarAction(
+                      label: 'UNDO',
+                      onPressed: () {},
+                    ),
+                  ),
+                )
+                .closed;
+
+            if (reason != SnackBarClosedReason.action) {
+              await cubit.deleteDog(dog.userId, dog.id);
+            }
           },
           child: const Text(
             'Remove',

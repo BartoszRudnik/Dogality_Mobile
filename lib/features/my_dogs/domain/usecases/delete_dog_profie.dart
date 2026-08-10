@@ -9,5 +9,6 @@ class DeleteDogProfile {
 
   final DogProfileRepository repository;
 
-  Future<Result<void, AppFailure>> call(String userId, String dogId) => repository.deleteDogProfile(userId, dogId);
+  Future<Result<void, AppFailure>> call(String userId, String dogId) =>
+      repository.deleteDogProfile(userId, dogId);
 }

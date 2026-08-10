@@ -3,11 +3,22 @@ import 'package:flutter/material.dart';
 
 class PremiumPaywallPage extends StatelessWidget {
   const PremiumPaywallPage({
+    this.source = 'my_dogs',
+    this.dogName,
+    this.nextPlanTitle,
     super.key,
   });
 
+  final String source;
+  final String? dogName;
+  final String? nextPlanTitle;
+
   @override
   Widget build(BuildContext context) {
-    return const PremiumPaywallScreen();
+    return PremiumPaywallScreen(
+      source: source,
+      dogName: dogName,
+      nextPlanTitle: nextPlanTitle,
+    );
   }
 }

@@ -14,6 +14,7 @@ class DogProfile extends Equatable {
     this.completedSessionIds = const [],
     this.photoUrl,
     this.birthDate,
+    this.approximateAge,
     this.matchPercent,
     this.quizSessionId,
     this.currentStreak = 0,
@@ -21,6 +22,11 @@ class DogProfile extends Equatable {
     this.lastSessionDate,
     this.xp = 0,
     this.behaviorScores = const BehaviorScores(),
+    this.trainingFocus,
+    this.isConsidering = false,
+    this.ownerExperience,
+    this.dailyTrainingMinutes,
+    this.homeEnvironment,
   });
 
   final String id;
@@ -32,6 +38,7 @@ class DogProfile extends Equatable {
   final String breedImageEndpointUrl;
   final String? photoUrl;
   final DateTime? birthDate;
+  final String? approximateAge;
   final int? matchPercent;
   final String? quizSessionId;
   final DateTime createdAt;
@@ -40,6 +47,11 @@ class DogProfile extends Equatable {
   final String? lastSessionDate;
   final int xp;
   final BehaviorScores behaviorScores;
+  final String? trainingFocus;
+  final bool isConsidering;
+  final String? ownerExperience;
+  final int? dailyTrainingMinutes;
+  final String? homeEnvironment;
 
   int get sessionsCompleted => completedSessionIds.length;
 
@@ -59,31 +71,42 @@ class DogProfile extends Equatable {
     if (birthDate == null) return null;
     final now = DateTime.now();
     var age = now.year - birthDate!.year;
-    if (now.month < birthDate!.month || (now.month == birthDate!.month && now.day < birthDate!.day)) {
+    if (now.month < birthDate!.month ||
+        (now.month == birthDate!.month && now.day < birthDate!.day)) {
       age--;
     }
     return age;
   }
 
   DogProfile copyWith({
+    String? breedId,
+    String? breedName,
+    String? name,
     String? photoUrl,
     DateTime? birthDate,
+    String? approximateAge,
     int? currentStreak,
     int? longestStreak,
     String? lastSessionDate,
     int? xp,
     BehaviorScores? behaviorScores,
     List<String>? completedSessionIds,
+    String? trainingFocus,
+    bool? isConsidering,
+    String? ownerExperience,
+    int? dailyTrainingMinutes,
+    String? homeEnvironment,
   }) => DogProfile(
     id: id,
     userId: userId,
-    breedId: breedId,
-    breedName: breedName,
-    name: name,
+    breedId: breedId ?? this.breedId,
+    breedName: breedName ?? this.breedName,
+    name: name ?? this.name,
     createdAt: createdAt,
     breedImageEndpointUrl: breedImageEndpointUrl,
     photoUrl: photoUrl ?? this.photoUrl,
     birthDate: birthDate ?? this.birthDate,
+    approximateAge: approximateAge ?? this.approximateAge,
     matchPercent: matchPercent,
     quizSessionId: quizSessionId,
     completedSessionIds: completedSessionIds ?? this.completedSessionIds,
@@ -92,6 +115,11 @@ class DogProfile extends Equatable {
     lastSessionDate: lastSessionDate ?? this.lastSessionDate,
     xp: xp ?? this.xp,
     behaviorScores: behaviorScores ?? this.behaviorScores,
+    trainingFocus: trainingFocus ?? this.trainingFocus,
+    isConsidering: isConsidering ?? this.isConsidering,
+    ownerExperience: ownerExperience ?? this.ownerExperience,
+    dailyTrainingMinutes: dailyTrainingMinutes ?? this.dailyTrainingMinutes,
+    homeEnvironment: homeEnvironment ?? this.homeEnvironment,
   );
 
   @override
@@ -102,10 +130,16 @@ class DogProfile extends Equatable {
     name,
     photoUrl,
     birthDate,
+    approximateAge,
     completedSessionIds,
     currentStreak,
     longestStreak,
     xp,
     behaviorScores,
+    trainingFocus,
+    isConsidering,
+    ownerExperience,
+    dailyTrainingMinutes,
+    homeEnvironment,
   ];
 }

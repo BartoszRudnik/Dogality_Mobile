@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
+import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:dogality/features/dog_training/domain/usecases/get_recommended_training_plans.dart';
 import 'package:dogality/features/dog_training/domain/usecases/watch_dog.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
@@ -37,11 +38,26 @@ class DogTrainingCubit extends Cubit<DogTrainingState> {
             breedTags: breedTags,
             breedSpecs: breedSpecs,
           );
+          final orderedPlans = [...plans]
+            ..sort((a, b) {
+              final aRank =
+                  _focusPenalty(a.category, dog.trainingFocus) +
+                  (a.isFree ? 0 : 1) +
+                  _difficultyPenalty(a.difficulty, dog.ownerExperience) +
+                  _durationPenalty(a.durationMinutes, dog.dailyTrainingMinutes);
+              final bRank =
+                  _focusPenalty(b.category, dog.trainingFocus) +
+                  (b.isFree ? 0 : 1) +
+                  _difficultyPenalty(b.difficulty, dog.ownerExperience) +
+                  _durationPenalty(b.durationMinutes, dog.dailyTrainingMinutes);
+              return aRank.compareTo(bRank);
+            });
 
           emit(
             DogTrainingLoaded(
-              plans: plans,
+              plans: orderedPlans,
               completedSessionIds: dog.completedSessionIds,
+              trainingFocus: dog.trainingFocus,
             ),
           );
         } on Exception catch (_) {
@@ -56,6 +72,25 @@ class DogTrainingCubit extends Cubit<DogTrainingState> {
         );
       },
     );
+  }
+
+  int _difficultyPenalty(String difficulty, String? experience) {
+    if (experience == 'new' && difficulty != 'beginner') return 1;
+    return 0;
+  }
+
+  int _focusPenalty(String category, String? focus) {
+    if (focus == null) return 0;
+    final categoryMatchesFocus =
+        category == focus || (focus == 'obedience' && category == 'focus');
+    return categoryMatchesFocus ? 0 : 3;
+  }
+
+  int _durationPenalty(int minutes, int? dailyTrainingMinutes) {
+    if (dailyTrainingMinutes != null && minutes > dailyTrainingMinutes) {
+      return 1;
+    }
+    return 0;
   }
 
   @override

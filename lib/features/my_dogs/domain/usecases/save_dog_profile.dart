@@ -10,5 +10,6 @@ class SaveDogProfile {
 
   final DogProfileRepository repository;
 
-  Future<Result<DogProfile, AppFailure>> call(DogProfile profile) => repository.saveDogProfile(profile);
+  Future<Result<DogProfile, AppFailure>> call(DogProfile profile) =>
+      repository.saveDogProfile(profile);
 }
