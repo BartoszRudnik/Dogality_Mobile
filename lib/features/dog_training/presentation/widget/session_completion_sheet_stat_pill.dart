@@ -20,7 +20,9 @@ class SessionCompletionSheetStatPill extends StatelessWidget {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: highlight ? const Color(0xFF00B4AB).withValues(alpha: 0.1) : Colors.grey.shade100,
+        color: highlight
+            ? const Color(0xFF00B4AB).withValues(alpha: 0.1)
+            : Colors.grey.shade100,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(

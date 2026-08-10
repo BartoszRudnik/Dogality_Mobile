@@ -8,6 +8,9 @@ class TodaysTrainingCard extends StatelessWidget {
     required this.onTap,
     required this.onLockedTap,
     required this.hasPremiumAccess,
+    this.isPreview = false,
+    this.sessionTitle,
+    this.day,
     super.key,
   });
 
@@ -16,6 +19,9 @@ class TodaysTrainingCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onLockedTap;
   final bool hasPremiumAccess;
+  final bool isPreview;
+  final String? sessionTitle;
+  final int? day;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +41,11 @@ class TodaysTrainingCard extends StatelessWidget {
           children: [
             Text('${plan.emoji} ${plan.title}'),
             const SizedBox(height: 8),
-            Text('${plan.durationMinutes} min · ${plan.difficulty}'),
+            Text(
+              sessionTitle == null
+                  ? '${plan.durationMinutes} min · ${plan.difficulty}'
+                  : 'Day $day of ${plan.sessions.length} · $sessionTitle',
+            ),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: isLocked ? onLockedTap : onTap,
@@ -43,7 +53,13 @@ class TodaysTrainingCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 8,
                 children: [
-                  Text(isCompleted ? 'Repeat Session' : 'Start Today’s Training'),
+                  Text(
+                    isPreview
+                        ? 'Preview today’s routine'
+                        : isCompleted
+                        ? 'Repeat Session'
+                        : 'Start Today’s Training',
+                  ),
                   if (isLocked) const Icon(Icons.lock_outline),
                 ],
               ),

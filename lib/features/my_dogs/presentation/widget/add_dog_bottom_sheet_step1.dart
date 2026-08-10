@@ -10,6 +10,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
     required this.formKey,
     required this.onBreedSelected,
     required this.onNext,
+    required this.isConsidering,
+    required this.lockToConsidering,
+    required this.onConsideringChanged,
 
     super.key,
   });
@@ -20,6 +23,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final void Function(String id, String name) onBreedSelected;
   final VoidCallback onNext;
+  final bool isConsidering;
+  final bool lockToConsidering;
+  final ValueChanged<bool> onConsideringChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -40,37 +46,91 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            GestureDetector(
-              onTap: () => _openBreedPicker(context),
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  border: Border.all(),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        selectedBreedName ?? 'Select a breed',
-                        style: selectedBreedName == null
-                            ? theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 14,
-                                fontStyle: FontStyle.italic,
-                              )
-                            : theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 16,
-                              ),
+            Semantics(
+              button: true,
+              label: selectedBreedName == null
+                  ? 'Select breed'
+                  : 'Selected breed: $selectedBreedName',
+              child: GestureDetector(
+                onTap: () => _openBreedPicker(context),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    border: Border.all(),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          selectedBreedName ?? 'Select a breed',
+                          style: selectedBreedName == null
+                              ? theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14,
+                                  fontStyle: FontStyle.italic,
+                                )
+                              : theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 16,
+                                ),
+                        ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right,
-                    ),
-                  ],
+                      const Icon(
+                        Icons.chevron_right,
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'This profile is for',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+              ),
+            ),
+            const SizedBox(height: 8),
+            SegmentedButton<bool>(
+              style: ButtonStyle(
+                foregroundColor: WidgetStateProperty.resolveWith(
+                  (states) => states.contains(WidgetState.selected)
+                      ? Colors.white
+                      : theme.colorScheme.onSurface,
+                ),
+                backgroundColor: WidgetStateProperty.resolveWith(
+                  (states) => states.contains(WidgetState.selected)
+                      ? AppColors.primary
+                      : Colors.transparent,
+                ),
+                side: WidgetStatePropertyAll(
+                  BorderSide(
+                    color: theme.colorScheme.outline,
+                    width: 1.5,
+                  ),
+                ),
+                textStyle: const WidgetStatePropertyAll(
+                  TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+              segments: const [
+                ButtonSegment(
+                  value: false,
+                  label: Text('My dog'),
+                  icon: Icon(Icons.pets_outlined),
+                ),
+                ButtonSegment(
+                  value: true,
+                  label: Text('Considering'),
+                  icon: Icon(Icons.favorite_border),
+                ),
+              ],
+              selected: {isConsidering},
+              onSelectionChanged: lockToConsidering
+                  ? null
+                  : (value) => onConsideringChanged(value.first),
             ),
             const SizedBox(height: 24),
             Text(
@@ -103,11 +163,15 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
                 ),
                 contentPadding: const EdgeInsets.all(16),
               ),
-              validator: (v) => v == null || v.trim().isEmpty ? 'Enter a name' : null,
+              validator: (v) =>
+                  v == null || v.trim().isEmpty ? 'Enter a name' : null,
             ),
             const SizedBox(height: 24),
             SizedBox(
@@ -117,7 +181,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.2),
+                  disabledBackgroundColor: AppColors.primary.withValues(
+                    alpha: 0.2,
+                  ),
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),

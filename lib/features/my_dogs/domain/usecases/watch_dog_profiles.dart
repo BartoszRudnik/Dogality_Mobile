@@ -8,5 +8,6 @@ class WatchDogProfiles {
 
   final DogProfileRepository repository;
 
-  Stream<List<DogProfile>> call(String userId) => repository.watchDogProfiles(userId);
+  Stream<List<DogProfile>> call(String userId) =>
+      repository.watchDogProfiles(userId);
 }
