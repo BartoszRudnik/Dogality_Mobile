@@ -37,3 +37,8 @@
 - Added personalized breed reports based on your quiz match and lifestyle preferences.
 - Improved report history so unlocked personalized reports can be reopened.
 - Improved the timing of App Store review requests after meaningful milestones.
+- Expanded **My Dogs** with editable profiles, photos, mixed-breed support and planning profiles for breeds you are considering.
+- Added personalised 7-day training routines, more training plans and smarter recommendations for every dog, including mixed breeds.
+- Improved training progress, streaks, safe deletion with Undo and the next-plan experience after completing a routine.
+- Added a clearer My Dogs Premium subscription flow with live store pricing, restore purchases and better retry states.
+- Improved accessibility and small-screen usability across the My Dogs setup, training and Premium screens.
