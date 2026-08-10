@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/utils/result.dart';
+import 'package:dogality/features/my_dogs/domain/entities/behavior_scores.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/delete_dog_profie.dart';
 import 'package:dogality/features/my_dogs/domain/usecases/save_dog_profile.dart';
@@ -64,11 +65,18 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     required String breedName,
     required String name,
     DateTime? birthDate,
+    String? approximateAge,
     int? matchPercent,
     String? quizSessionId,
     File? photo,
+    String? trainingFocus,
+    bool isConsidering = false,
+    String? ownerExperience,
+    int? dailyTrainingMinutes,
+    String? homeEnvironment,
+    DogProfile? existingDog,
   }) async {
-    final currentDogs = state is DogProfileLoaded ? (state as DogProfileLoaded).dogs : <DogProfile>[];
+    final currentDogs = _dogsFromState();
 
     emit(
       DogProfileSaving(
@@ -79,16 +87,31 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     final breedData = await _breedsRepository.getBreedById(breedId);
 
     final profile = DogProfile(
-      id: '',
+      id: existingDog?.id ?? '',
       userId: userId,
       breedId: breedId,
       breedName: breedName,
       name: name,
-      breedImageEndpointUrl: breedData!.imageUrlEndpoint,
+      breedImageEndpointUrl:
+          breedData?.imageUrlEndpoint ??
+          existingDog?.breedImageEndpointUrl ??
+          '',
       birthDate: birthDate,
+      approximateAge: approximateAge,
       matchPercent: matchPercent,
       quizSessionId: quizSessionId,
-      createdAt: DateTime.now(),
+      createdAt: existingDog?.createdAt ?? DateTime.now(),
+      completedSessionIds: existingDog?.completedSessionIds ?? const [],
+      currentStreak: existingDog?.currentStreak ?? 0,
+      longestStreak: existingDog?.longestStreak ?? 0,
+      lastSessionDate: existingDog?.lastSessionDate,
+      xp: existingDog?.xp ?? 0,
+      behaviorScores: existingDog?.behaviorScores ?? const BehaviorScores(),
+      trainingFocus: trainingFocus,
+      isConsidering: isConsidering,
+      ownerExperience: ownerExperience,
+      dailyTrainingMinutes: dailyTrainingMinutes,
+      homeEnvironment: homeEnvironment,
     );
 
     final result = await _saveDogProfile(profile);
@@ -126,7 +149,7 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   }
 
   Future<bool> deleteDog(String userId, String dogId) async {
-    final currentDogs = state is DogProfileLoaded ? (state as DogProfileLoaded).dogs : <DogProfile>[];
+    final currentDogs = _dogsFromState();
 
     emit(
       DogProfileDeleting(
@@ -150,6 +173,13 @@ class DogProfileCubit extends Cubit<DogProfileState> {
         return false;
     }
   }
+
+  List<DogProfile> _dogsFromState() => switch (state) {
+    DogProfileLoaded(:final dogs) ||
+    DogProfileSaving(:final dogs) ||
+    DogProfileDeleting(:final dogs) => dogs,
+    _ => const [],
+  };
 
   @override
   Future<void> close() async {

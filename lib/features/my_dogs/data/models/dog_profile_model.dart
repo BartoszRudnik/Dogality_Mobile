@@ -13,6 +13,7 @@ class DogProfileModel extends DogProfile {
     required super.breedImageEndpointUrl,
     super.photoUrl,
     super.birthDate,
+    super.approximateAge,
     super.matchPercent,
     super.quizSessionId,
     super.completedSessionIds,
@@ -21,6 +22,11 @@ class DogProfileModel extends DogProfile {
     super.lastSessionDate,
     super.xp,
     super.behaviorScores,
+    super.trainingFocus,
+    super.isConsidering,
+    super.ownerExperience,
+    super.dailyTrainingMinutes,
+    super.homeEnvironment,
   });
 
   factory DogProfileModel.fromFirestore(DocumentSnapshot doc) {
@@ -47,6 +53,7 @@ class DogProfileModel extends DogProfile {
       breedImageEndpointUrl: data['breedImageEndpointUrl'] as String,
       photoUrl: data['photoUrl'] as String?,
       birthDate: (data['birthDate'] as Timestamp?)?.toDate(),
+      approximateAge: data['approximateAge'] as String?,
       matchPercent: data['matchPercent'] as int?,
       quizSessionId: data['quizSessionId'] as String?,
       createdAt: (data['createdAt'] as Timestamp).toDate(),
@@ -58,6 +65,11 @@ class DogProfileModel extends DogProfile {
       lastSessionDate: data['lastSessionDate'] as String?,
       xp: (data['xp'] as num? ?? 0).toInt(),
       behaviorScores: parseScores(data['behaviorScores']),
+      trainingFocus: data['trainingFocus'] as String?,
+      isConsidering: data['isConsidering'] as bool? ?? false,
+      ownerExperience: data['ownerExperience'] as String?,
+      dailyTrainingMinutes: (data['dailyTrainingMinutes'] as num?)?.toInt(),
+      homeEnvironment: data['homeEnvironment'] as String?,
     );
   }
 
@@ -69,7 +81,8 @@ class DogProfileModel extends DogProfile {
     'completedSessionIds': completedSessionIds,
     'breedImageEndpointUrl': breedImageEndpointUrl,
     if (photoUrl != null) 'photoUrl': photoUrl,
-    if (birthDate != null) 'birthDate': Timestamp.fromDate(birthDate!),
+    'birthDate': birthDate == null ? null : Timestamp.fromDate(birthDate!),
+    'approximateAge': approximateAge,
     if (matchPercent != null) 'matchPercent': matchPercent,
     if (quizSessionId != null) 'quizSessionId': quizSessionId,
     'createdAt': Timestamp.fromDate(createdAt),
@@ -84,5 +97,11 @@ class DogProfileModel extends DogProfile {
       'calm': behaviorScores.calm,
       'impulse': behaviorScores.impulse,
     },
+    if (trainingFocus != null) 'trainingFocus': trainingFocus,
+    'isConsidering': isConsidering,
+    if (ownerExperience != null) 'ownerExperience': ownerExperience,
+    if (dailyTrainingMinutes != null)
+      'dailyTrainingMinutes': dailyTrainingMinutes,
+    if (homeEnvironment != null) 'homeEnvironment': homeEnvironment,
   };
 }

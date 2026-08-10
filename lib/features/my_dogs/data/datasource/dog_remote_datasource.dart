@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
 import 'package:dogality/features/my_dogs/data/models/dog_profile_model.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_level.dart';
@@ -42,11 +43,14 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
   const DogRemoteDataSourceImpl({
     required FirebaseFirestore firestore,
     required FirebaseStorage storage,
+    required FirebaseFunctions functions,
   }) : _firestore = firestore,
-       _storage = storage;
+       _storage = storage,
+       _functions = functions;
 
   final FirebaseFirestore _firestore;
   final FirebaseStorage _storage;
+  final FirebaseFunctions _functions;
 
   CollectionReference<Map<String, dynamic>> _dogsCollection(String userId) =>
       _firestore.collection('users').doc(userId).collection('dogs');
@@ -68,112 +72,25 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
     required String sessionId,
     required String planCategory,
   }) async {
-    final ref = _dogDoc(userId: userId, dogId: dogId);
-
-    late SessionCompletionResult result;
-
-    await _firestore.runTransaction((tx) async {
-      final snap = await tx.get(ref);
-      if (!snap.exists) return;
-
-      final data = snap.data()!;
-
-      final completed = List<String>.from(
-        (data['completedSessionIds'] as List<dynamic>?) ?? [],
-      );
-      if (completed.contains(sessionId)) {
-        final xp = (data['xp'] as num? ?? 0).toInt();
-        result = SessionCompletionResult(
-          xpGained: 0,
-          newStreak: (data['currentStreak'] as num? ?? 0).toInt(),
-          newXp: xp,
-          newLevel: DogLevel.fromXp(xp),
-          leveledUp: false,
-        );
-        return;
-      }
-
-      final today = _today();
-      final yesterday = _yesterday();
-      final lastDate = data['lastSessionDate'] as String?;
-
-      var streak = (data['currentStreak'] as num? ?? 0).toInt();
-      var longest = (data['longestStreak'] as num? ?? 0).toInt();
-
-      if (lastDate == today) {
-      } else if (lastDate == yesterday) {
-        streak += 1;
-      } else {
-        streak = 1;
-      }
-      if (streak > longest) longest = streak;
-
-      final streakBonus = streak >= 3 ? 5 : 0;
-      final xpGain = 10 + streakBonus;
-      final oldXp = (data['xp'] as num? ?? 0).toInt();
-      final newXp = oldXp + xpGain;
-
-      final oldLevel = DogLevel.fromXp(oldXp);
-      final newLevel = DogLevel.fromXp(newXp);
-
-      final scoreKey = _categoryToScoreKey(planCategory);
-      int? newScore;
-
-      final currentScores = Map<String, dynamic>.from(
-        (data['behaviorScores'] as Map<dynamic, dynamic>?)?.map((k, v) => MapEntry(k.toString(), v)) ?? {},
-      );
-
-      final updates = <String, dynamic>{
-        'completedSessionIds': FieldValue.arrayUnion([sessionId]),
-        'currentStreak': streak,
-        'longestStreak': longest,
-        'lastSessionDate': today,
-        'xp': newXp,
-        'updatedAt': FieldValue.serverTimestamp(),
-      };
-
-      if (scoreKey != null) {
-        final current = (currentScores[scoreKey] as num? ?? 0).toInt();
-        newScore = (current + 8).clamp(0, 100);
-        updates['behaviorScores.$scoreKey'] = newScore;
-      }
-
-      tx.update(ref, updates);
-
-      result = SessionCompletionResult(
-        xpGained: xpGain,
-        newStreak: streak,
-        newXp: newXp,
-        newLevel: newLevel,
-        leveledUp: newLevel != oldLevel,
-        scoreKey: scoreKey,
-        newScore: newScore,
-      );
-    });
-
-    return result;
+    final response = await _functions
+        .httpsCallable('completeDogTrainingSession')
+        .call<Map<String, dynamic>>({
+          'dogId': dogId,
+          'sessionId': sessionId,
+          'planCategory': planCategory,
+        });
+    final data = response.data;
+    final newXp = (data['newXp'] as num).toInt();
+    return SessionCompletionResult(
+      xpGained: (data['xpGained'] as num).toInt(),
+      newStreak: (data['newStreak'] as num).toInt(),
+      newXp: newXp,
+      newLevel: DogLevel.fromXp(newXp),
+      leveledUp: data['leveledUp'] as bool? ?? false,
+      scoreKey: data['scoreKey'] as String?,
+      newScore: (data['newScore'] as num?)?.toInt(),
+    );
   }
-
-  String _today() => _formatDate(DateTime.now());
-
-  String _yesterday() => _formatDate(DateTime.now().subtract(const Duration(days: 1)));
-
-  String _formatDate(DateTime dt) =>
-      '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
-
-  String? _categoryToScoreKey(String category) => switch (category) {
-    'leash' => 'leash',
-    'walking' => 'leash',
-    'recall' => 'recall',
-    'focus' => 'focus',
-    'calm' => 'calm',
-    'behavior' => 'calm',
-    'anxiety' => 'calm',
-    'barking' => 'calm',
-    'obedience' => 'impulse',
-    'confidence' => 'focus',
-    _ => null,
-  };
 
   @override
   Stream<DogProfile> watchDog({
@@ -208,18 +125,29 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
       name: profile.name,
       photoUrl: profile.photoUrl,
       birthDate: profile.birthDate,
+      approximateAge: profile.approximateAge,
       matchPercent: profile.matchPercent,
       quizSessionId: profile.quizSessionId,
       createdAt: profile.createdAt,
       breedImageEndpointUrl: profile.breedImageEndpointUrl,
       completedSessionIds: profile.completedSessionIds,
+      currentStreak: profile.currentStreak,
+      longestStreak: profile.longestStreak,
+      lastSessionDate: profile.lastSessionDate,
+      xp: profile.xp,
+      behaviorScores: profile.behaviorScores,
+      trainingFocus: profile.trainingFocus,
+      isConsidering: profile.isConsidering,
+      ownerExperience: profile.ownerExperience,
+      dailyTrainingMinutes: profile.dailyTrainingMinutes,
+      homeEnvironment: profile.homeEnvironment,
     );
 
     final docRef = profile.id.isEmpty
         ? _dogsCollection(profile.userId).doc()
         : _dogDoc(userId: profile.userId, dogId: profile.id);
 
-    await docRef.set(model.toFirestore());
+    await docRef.set(model.toFirestore(), SetOptions(merge: true));
 
     return DogProfileModel(
       id: docRef.id,
@@ -229,11 +157,22 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
       name: profile.name,
       photoUrl: profile.photoUrl,
       birthDate: profile.birthDate,
+      approximateAge: profile.approximateAge,
       matchPercent: profile.matchPercent,
       quizSessionId: profile.quizSessionId,
       createdAt: profile.createdAt,
       breedImageEndpointUrl: profile.breedImageEndpointUrl,
       completedSessionIds: profile.completedSessionIds,
+      currentStreak: profile.currentStreak,
+      longestStreak: profile.longestStreak,
+      lastSessionDate: profile.lastSessionDate,
+      xp: profile.xp,
+      behaviorScores: profile.behaviorScores,
+      trainingFocus: profile.trainingFocus,
+      isConsidering: profile.isConsidering,
+      ownerExperience: profile.ownerExperience,
+      dailyTrainingMinutes: profile.dailyTrainingMinutes,
+      homeEnvironment: profile.homeEnvironment,
     );
   }
 

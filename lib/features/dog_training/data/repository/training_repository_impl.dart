@@ -11,6 +11,8 @@ class TrainingRepositoryImpl implements TrainingRepository {
 
   final TrainingLocalDataSource localDataSource;
 
+  static const _minimumRecommendedPlans = 5;
+
   @override
   Future<List<TrainingPlan>> getTrainingPlans() {
     return localDataSource.getTrainingPlans();
@@ -25,8 +27,10 @@ class TrainingRepositoryImpl implements TrainingRepository {
 
     plans.sort((a, b) => a.isFree ? -1 : 1);
 
-    return plans.where((plan) {
-      final tagMatch = plan.targetBreedTags.isEmpty || plan.targetBreedTags.any(breedTags.contains);
+    final matchedPlans = plans.where((plan) {
+      final tagMatch =
+          plan.targetBreedTags.isEmpty ||
+          plan.targetBreedTags.any(breedTags.contains);
 
       final minSpecsMatch = plan.targetBreedSpecsMin.entries.every((entry) {
         final value = breedSpecs.valueForTrainingKey(entry.key);
@@ -44,5 +48,18 @@ class TrainingRepositoryImpl implements TrainingRepository {
 
       return tagMatch && minSpecsMatch && maxSpecsMatch;
     }).toList();
+
+    if (matchedPlans.length >= _minimumRecommendedPlans) return matchedPlans;
+
+    // A mixed or unknown breed has no reliable tags to filter by. Returning a
+    // broader starter library is more useful than presenting an empty state;
+    // the active plan is still prioritised later by the user's chosen goal.
+    final recommendations = <TrainingPlan>[...matchedPlans];
+    for (final plan in plans) {
+      if (recommendations.any((item) => item.id == plan.id)) continue;
+      recommendations.add(plan);
+    }
+
+    return recommendations;
   }
 }

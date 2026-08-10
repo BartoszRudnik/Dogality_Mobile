@@ -63,6 +63,58 @@
                         "Practice for 5 minutes in 30-second bursts.",
                         "End with a jackpot: 3 treats in a row for a perfect heel."
                     ]
+                },
+                {
+                    "id": "leash_004",
+                    "day": 4,
+                    "title": "Reward the Check-In",
+                    "tip": "A glance back at you is a choice worth paying for.",
+                    "steps": [
+                        "Walk in a quiet area with a loose leash.",
+                        "Each time your dog looks at you on their own, say 'Yes!' and reward at your leg.",
+                        "Keep moving after the reward so checking in does not end the walk.",
+                        "If the leash tightens, stop and wait for slack before continuing.",
+                        "Collect 15 voluntary check-ins."
+                    ]
+                },
+                {
+                    "id": "leash_005",
+                    "day": 5,
+                    "title": "Sniff Breaks on Cue",
+                    "tip": "Giving legal sniff breaks makes polite walking easier to maintain.",
+                    "steps": [
+                        "Walk together for 10 loose-leash steps.",
+                        "Say 'go sniff' and allow your dog to explore for a moment.",
+                        "Call them back to your side with a treat at your hip.",
+                        "Resume the loose walk for another 10 steps.",
+                        "Repeat 6 calm walk-and-sniff cycles."
+                    ]
+                },
+                {
+                    "id": "leash_006",
+                    "day": 6,
+                    "title": "Pass a Mild Distraction",
+                    "tip": "Distance makes practice possible; choose an easy distraction first.",
+                    "steps": [
+                        "Choose a quiet path with a mild distraction at a comfortable distance.",
+                        "Before your dog pulls, feed a treat at your hip and keep walking.",
+                        "Reward every few steps while the leash stays loose.",
+                        "If your dog fixates, make a gentle U-turn and create more space.",
+                        "Finish after 5 relaxed passes."
+                    ]
+                },
+                {
+                    "id": "leash_007",
+                    "day": 7,
+                    "title": "Your Real Walk",
+                    "tip": "Progress is a calmer walk, not a perfect heel for every second.",
+                    "steps": [
+                        "Take your usual short walk using stop-and-wait, check-ins, and sniff breaks.",
+                        "Reward the first few loose-leash steps often.",
+                        "Choose one difficult moment to make easier by adding distance or changing direction.",
+                        "Notice one improvement from day one and celebrate it.",
+                        "End the walk before either of you becomes frustrated."
+                    ]
                 }
             ]
         },
@@ -129,6 +181,58 @@
                         "Do 10 repetitions, varying your direction each time.",
                         "Finish by sitting on the ground — your dog should come climb on you."
                     ]
+                },
+                {
+                    "id": "recall_004",
+                    "day": 4,
+                    "title": "Collar Means Treats",
+                    "tip": "A recall is not complete until you can safely hold your dog.",
+                    "steps": [
+                        "Call your dog from a few steps away indoors.",
+                        "When they arrive, gently touch their collar, then give a treat.",
+                        "Release them immediately to play or sniff again.",
+                        "Keep your touch light and brief so it never predicts something unpleasant.",
+                        "Practice 10 happy recalls with a collar touch."
+                    ]
+                },
+                {
+                    "id": "recall_005",
+                    "day": 5,
+                    "title": "Ping-Pong Recall",
+                    "tip": "Two people make recall a fun chase game with many easy wins.",
+                    "steps": [
+                        "Stand several metres apart with a helper in a safe space.",
+                        "One person calls once, rewards the arrival, then the other person calls.",
+                        "Keep the distance easy enough that your dog succeeds immediately.",
+                        "Use different treats only if your dog needs extra motivation.",
+                        "Complete 12 back-and-forth recalls."
+                    ]
+                },
+                {
+                    "id": "recall_006",
+                    "day": 6,
+                    "title": "Recall Away From Sniffing",
+                    "tip": "Do not compete with the hardest scent yet; start with an easy one.",
+                    "steps": [
+                        "Use a long line in a quiet outdoor area.",
+                        "Let your dog sniff for a few seconds, then call once in a cheerful voice.",
+                        "Move backwards as they turn toward you and reward generously on arrival.",
+                        "Release them back to sniff after the reward.",
+                        "Practice 6 easy recalls from mild sniffing."
+                    ]
+                },
+                {
+                    "id": "recall_007",
+                    "day": 7,
+                    "title": "Your Recall Check",
+                    "tip": "Protect the cue: if success is unlikely, use the long line and make it easier.",
+                    "steps": [
+                        "Choose three familiar, low-distraction locations.",
+                        "Ask for one recall in each location and reward every success.",
+                        "Include a collar touch and then release your dog back to something enjoyable.",
+                        "If one location is hard, move closer and help with the line rather than repeating the cue.",
+                        "Finish with the easiest recall and a treat party."
+                    ]
                 }
             ]
         },
@@ -193,6 +297,58 @@
                         "Build up to 5 seconds of sustained eye contact outdoors.",
                         "If your dog cannot focus — move further from the distraction.",
                         "10 successful reps = session done."
+                    ]
+                },
+                {
+                    "id": "focus_004",
+                    "day": 4,
+                    "title": "Find My Hand",
+                    "tip": "A simple hand target gives your dog an easy way to reconnect with you.",
+                    "steps": [
+                        "Hold out your open palm a few centimetres from your dog's nose.",
+                        "When they touch it with their nose, say 'Yes!' and reward.",
+                        "Move your hand slowly to either side and reward each touch.",
+                        "Keep the exercise short and playful.",
+                        "Do 15 successful hand targets."
+                    ]
+                },
+                {
+                    "id": "focus_005",
+                    "day": 5,
+                    "title": "Leave the Treat",
+                    "tip": "Looking away from a temptation is a powerful form of self-control.",
+                    "steps": [
+                        "Hold a low-value treat in a closed fist.",
+                        "Wait quietly until your dog stops investigating your hand, even for a second.",
+                        "Say 'Yes!' and reward from your other hand.",
+                        "Open the fist only when your dog is consistently looking away.",
+                        "Practice 10 calm repetitions."
+                    ]
+                },
+                {
+                    "id": "focus_006",
+                    "day": 6,
+                    "title": "Focus Before the Door",
+                    "tip": "Practice attention before excitement starts, not after it takes over.",
+                    "steps": [
+                        "Stand a few steps from an interior or exterior door.",
+                        "Ask for eye contact before touching the handle.",
+                        "Reward, then open the door a little and ask again.",
+                        "Close the door and reset if your dog rushes ahead.",
+                        "Complete 6 calm door approaches."
+                    ]
+                },
+                {
+                    "id": "focus_007",
+                    "day": 7,
+                    "title": "Focus in Daily Life",
+                    "tip": "Use small check-ins through the day instead of one long drill.",
+                    "steps": [
+                        "Choose three daily moments: before food, before a walk, and before play.",
+                        "Ask for one second of eye contact at each moment.",
+                        "Reward with the thing your dog was already about to enjoy.",
+                        "Keep the cue simple and say it only once.",
+                        "Notice which moment produces the fastest check-in."
                     ]
                 }
             ]
@@ -1106,6 +1262,450 @@
                         "If the pass was messy, increase distance on the next rep instead of repeating the same mistake.",
                         "End after 5 calm pass-and-recover reps."
                     ]
+                }
+            ]
+        },
+        {
+            "id": "puppy_foundations",
+            "title": "Puppy Foundations",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🐾",
+            "description": "Build the everyday habits that help a young dog feel safe, focused, and easy to live with.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "puppyfoundation_001",
+                    "day": 1,
+                    "title": "Name Means Good Things",
+                    "tip": "Use your puppy's name to invite attention, never as a warning.",
+                    "steps": [
+                        "Choose a quiet room and prepare 10 tiny treats.",
+                        "Say your puppy's name once in a warm voice.",
+                        "The moment they look at you, mark it with 'Yes!' and give a treat.",
+                        "If they do not look, make the exercise easier by moving closer rather than repeating the name.",
+                        "Finish after 10 happy check-ins."
+                    ]
+                },
+                {
+                    "id": "puppyfoundation_002",
+                    "day": 2,
+                    "title": "Follow Me",
+                    "tip": "Following you is the first version of a reliable recall.",
+                    "steps": [
+                        "Walk a few steps away from your puppy in a safe indoor space.",
+                        "When they choose to follow, praise and reward beside your leg.",
+                        "Change direction slowly and reward every time they catch up.",
+                        "Keep it playful; never pull them toward you.",
+                        "Do 8 to 10 short follow-me repetitions."
+                    ]
+                },
+                {
+                    "id": "puppyfoundation_003",
+                    "day": 3,
+                    "title": "Calm Settle",
+                    "tip": "Reward the quiet moments you want to see more often.",
+                    "steps": [
+                        "Sit near your puppy with a small mat or towel beside you.",
+                        "Place a treat on the mat and let them step onto it.",
+                        "When they pause, sit, or lie down, calmly place another treat between their paws.",
+                        "Keep the room boring and the rewards slow.",
+                        "End after one minute of relaxed time on the mat."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "home_enrichment",
+            "title": "Happy Brain at Home",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 10,
+            "emoji": "🧩",
+            "description": "Use simple enrichment games to give your dog a satisfying outlet at home.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "enrichment_001",
+                    "day": 1,
+                    "title": "Find It",
+                    "tip": "Sniffing is work for the brain, not just a way to find food.",
+                    "steps": [
+                        "Let your dog watch you place three treats on the floor nearby.",
+                        "Say 'find it' and let them search.",
+                        "Repeat with treats placed behind a chair leg or beside a cushion.",
+                        "Keep the hiding spots easy enough for quick success.",
+                        "Finish after 5 minutes while your dog still wants more."
+                    ]
+                },
+                {
+                    "id": "enrichment_002",
+                    "day": 2,
+                    "title": "Choice Box",
+                    "tip": "Novel but safe textures can make an ordinary meal more engaging.",
+                    "steps": [
+                        "Put a few treats or part of a meal into a clean cardboard box.",
+                        "Add two safe paper balls or a folded towel, leaving food easy to reach.",
+                        "Let your dog investigate without giving extra instructions.",
+                        "Supervise closely and remove the box if they begin eating cardboard.",
+                        "End the game before frustration appears."
+                    ]
+                },
+                {
+                    "id": "enrichment_003",
+                    "day": 3,
+                    "title": "Toy Rotation",
+                    "tip": "A familiar toy can feel new again after a short break.",
+                    "steps": [
+                        "Choose three safe toys your dog already enjoys.",
+                        "Offer only one toy for a short play session today.",
+                        "Put it away while your dog is still interested.",
+                        "Keep the other toys out of sight until another day.",
+                        "Notice which toy keeps your dog engaged longest."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "jumping_up_basics",
+            "title": "Four Paws on the Floor",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🙌",
+            "description": "Replace jumping up with a calm greeting your guests can enjoy.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "fourpaws_001",
+                    "day": 1,
+                    "title": "Reward the Floor",
+                    "tip": "Attention is a reward; give it only when paws are down.",
+                    "steps": [
+                        "Stand still with treats ready at your side.",
+                        "When all four paws are on the floor, calmly say 'Yes!' and drop a treat down.",
+                        "If your dog jumps, turn away without speaking or pushing them off.",
+                        "Turn back as soon as paws return to the floor.",
+                        "Practice 10 calm repetitions."
+                    ]
+                },
+                {
+                    "id": "fourpaws_002",
+                    "day": 2,
+                    "title": "Greeting With a Sit",
+                    "tip": "Ask for the alternative behaviour before excitement builds.",
+                    "steps": [
+                        "Approach your dog, then pause before they jump.",
+                        "Cue 'sit' once if they know it, or wait quietly for paws to stay down.",
+                        "Give affection and a treat only when they are calm.",
+                        "Step away and repeat from a few paces back.",
+                        "Do 8 short greetings."
+                    ]
+                },
+                {
+                    "id": "fourpaws_003",
+                    "day": 3,
+                    "title": "Practice the Door",
+                    "tip": "Set up an easy rehearsal before using the skill with real visitors.",
+                    "steps": [
+                        "Have a household member step outside and knock softly.",
+                        "Reward your dog for four paws on the floor before the person enters.",
+                        "If excitement rises, ask the person to step back out and make the next repetition easier.",
+                        "Keep the visitor calm and the greeting brief.",
+                        "Finish after 3 successful doorway greetings."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "car_ride_confidence",
+            "title": "Calm Car Rides",
+            "category": "anxiety",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🚗",
+            "description": "Help your dog feel safer and more comfortable around car travel, one small step at a time.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "carride_001",
+                    "day": 1,
+                    "title": "Car Is a Treat Station",
+                    "tip": "Do not start with a journey. First make the parked car predictable.",
+                    "steps": [
+                        "Park safely and open the car door without starting the engine.",
+                        "Let your dog approach at their own pace.",
+                        "Reward calm looking, sniffing, or stepping toward the car.",
+                        "If they are comfortable, offer treats just inside their secured travel spot.",
+                        "Leave before your dog becomes worried."
+                    ]
+                },
+                {
+                    "id": "carride_002",
+                    "day": 2,
+                    "title": "Settle While Parked",
+                    "tip": "Short, calm time in a stationary car builds a stronger foundation than forcing a ride.",
+                    "steps": [
+                        "Secure your dog safely in their usual travel setup.",
+                        "Sit with them for one to two quiet minutes with the engine off.",
+                        "Reward relaxed body language such as a soft face, sitting, or lying down.",
+                        "End while your dog remains comfortable.",
+                        "Repeat once if the first repetition was easy."
+                    ]
+                },
+                {
+                    "id": "carride_003",
+                    "day": 3,
+                    "title": "A Tiny Successful Ride",
+                    "tip": "Build duration slowly and end at somewhere pleasant when possible.",
+                    "steps": [
+                        "Start with a route of only a few minutes.",
+                        "Keep the car cool, smooth, and quiet.",
+                        "Drive to a pleasant location such as a sniff spot, not only the vet.",
+                        "Offer calm praise after safely exiting the car.",
+                        "If your dog shows distress or motion sickness, stop progressing and speak with a vet."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "cooperative_care_basics",
+            "title": "Gentle Handling & Care",
+            "category": "obedience",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🩺",
+            "description": "Make everyday checks, grooming, and vet preparation calmer through consent-based practice.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "care_001",
+                    "day": 1,
+                    "title": "Chin Rest Choice",
+                    "tip": "A voluntary chin rest gives your dog a simple way to opt in to handling.",
+                    "steps": [
+                        "Hold your open palm low and still near your dog's chin.",
+                        "Reward any gentle movement toward or onto your hand.",
+                        "Build up to one second of their chin resting on your palm.",
+                        "Lift your hand away after each reward so your dog can choose again.",
+                        "Stop immediately if your dog moves away or looks uncomfortable."
+                    ]
+                },
+                {
+                    "id": "care_002",
+                    "day": 2,
+                    "title": "Paw Touch",
+                    "tip": "Tiny touches with frequent breaks are kinder and more effective than holding on.",
+                    "steps": [
+                        "Wait for your dog to offer their chin rest or stand calmly.",
+                        "Briefly touch one shoulder, then reward.",
+                        "Gradually move the touch down the leg only while your dog stays comfortable.",
+                        "Touch a paw for one second, reward, and release.",
+                        "Practice only 3 to 5 gentle repetitions per paw."
+                    ]
+                },
+                {
+                    "id": "care_003",
+                    "day": 3,
+                    "title": "Introduce the Tool",
+                    "tip": "The brush or nail file should predict rewards before it does any work.",
+                    "steps": [
+                        "Show the grooming tool from a comfortable distance and give a treat.",
+                        "Touch the tool to your dog's shoulder for one second, then reward.",
+                        "If they remain relaxed, make one gentle brush stroke or touch a nail with the file.",
+                        "Keep the session shorter than you think is necessary.",
+                        "End with an easy success and put the tool away."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "post_walk_settle",
+            "title": "Switch Off After Walks",
+            "category": "anxiety",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🌙",
+            "description": "Create a gentle routine that helps your dog settle after an exciting walk or play session.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": false,
+            "sessions": [
+                {
+                    "id": "postwalk_001",
+                    "day": 1,
+                    "title": "The Landing Routine",
+                    "tip": "A predictable sequence signals that active time has ended.",
+                    "steps": [
+                        "After a walk, offer water and move calmly to the same quiet area at home.",
+                        "Place a mat or bed down and scatter a few treats on it.",
+                        "Keep greetings and conversation low-key for two minutes.",
+                        "Reward your dog for choosing to lie down or relax.",
+                        "Repeat this exact sequence after the next outing."
+                    ]
+                },
+                {
+                    "id": "postwalk_002",
+                    "day": 2,
+                    "title": "Slow Chew Time",
+                    "tip": "Chewing can help a dog decompress when it is safe and supervised.",
+                    "steps": [
+                        "Choose an age-appropriate, safe chew or stuffed food toy your dog already handles well.",
+                        "Offer it on the settle mat after the walk.",
+                        "Let your dog work quietly without adding more play or excitement.",
+                        "Remove it when finished if your dog needs supervision.",
+                        "Notice whether the same setup shortens their settling time."
+                    ]
+                },
+                {
+                    "id": "postwalk_003",
+                    "day": 3,
+                    "title": "Build a Longer Pause",
+                    "tip": "Increase calm time in tiny increments; a restless dog needs an easier step, not a correction.",
+                    "steps": [
+                        "Begin with your usual landing routine.",
+                        "Reward quiet relaxation after 30 seconds, then after one minute.",
+                        "If your dog gets up, calmly guide them back by restarting the routine rather than scolding.",
+                        "Aim for three calm minutes before ending the session.",
+                        "Use the routine after the next walk to make it familiar."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "quiet_home_basics",
+            "title": "Calmer Home, Less Barking",
+            "category": "barking",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🔕",
+            "description": "Build calmer responses to everyday sounds before barking becomes a habit.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "quietbasic_001",
+                    "day": 1,
+                    "title": "Notice the Quiet",
+                    "tip": "Rewarding silence before a trigger is easier than stopping a full barking burst.",
+                    "steps": ["Sit near a usual trigger such as the window or hallway.", "When your dog notices a sound and stays quiet, say 'Yes!' and give a treat.", "Collect 10 quiet notices, then end the session."]
+                },
+                {
+                    "id": "quietbasic_002",
+                    "day": 2,
+                    "title": "Sound at a Distance",
+                    "tip": "Keep sounds soft enough that your dog can still think and eat.",
+                    "steps": ["Play a very quiet recording of a doorbell or street sound.", "Give a treat while your dog remains calm.", "Stop after 5 successful sound-and-treat pairings."]
+                },
+                {
+                    "id": "quietbasic_003",
+                    "day": 3,
+                    "title": "Find Your Mat",
+                    "tip": "A predictable place gives your dog another job when something happens outside.",
+                    "steps": ["Place a mat away from the main trigger.", "Reward your dog for stepping onto it, then for lying down.", "Practice sending them to the mat 8 times with no real trigger present."]
+                },
+                {
+                    "id": "quietbasic_004",
+                    "day": 4,
+                    "title": "Hear It, Then Check In",
+                    "tip": "A check-in replaces scanning and escalating at the window or door.",
+                    "steps": ["Wait for one mild everyday sound.", "The moment your dog looks toward you, reward at your side.", "If barking starts, calmly create distance and make the next repetition easier."]
+                },
+                {
+                    "id": "quietbasic_005",
+                    "day": 5,
+                    "title": "Doorbell Rehearsal",
+                    "tip": "Set up a quiet practice before asking for the skill with a real visitor.",
+                    "steps": ["Ask a helper to knock softly once.", "Guide your dog to the mat and reward calm paws and a quiet mouth.", "Repeat 5 easy knocks, keeping the helper outside."]
+                },
+                {
+                    "id": "quietbasic_006",
+                    "day": 6,
+                    "title": "Reward Recovery",
+                    "tip": "The goal is not zero reaction; it is returning to calm more quickly.",
+                    "steps": ["After a mild trigger, wait for the first pause in barking or relaxed breath.", "Mark the pause and lead your dog to a calm activity such as the mat or a scatter of treats.", "Record one situation where recovery felt easier than before."]
+                },
+                {
+                    "id": "quietbasic_007",
+                    "day": 7,
+                    "title": "Your Calm Home Routine",
+                    "tip": "Use the same short routine each time: distance, mat, reward, recover.",
+                    "steps": ["Choose your most common low-level trigger today.", "Use the mat and reward the first calm choice.", "End by celebrating a faster recovery, even if there was some barking."]
+                }
+            ]
+        },
+        {
+            "id": "confidence_basics",
+            "title": "Everyday Confidence",
+            "category": "anxiety",
+            "difficulty": "beginner",
+            "durationMinutes": 5,
+            "emoji": "🌱",
+            "description": "Help a worried dog build confidence through safe, voluntary everyday wins.",
+            "targetBreedTags": [],
+            "targetBreedSpecsMin": {},
+            "isFree": true,
+            "sessions": [
+                {
+                    "id": "confidencebasic_001",
+                    "day": 1,
+                    "title": "Safe Observation",
+                    "tip": "Confidence begins at a distance where your dog can stay relaxed.",
+                    "steps": ["Choose a quiet place where your dog can observe without being approached.", "Reward calm looking, sniffing, or choosing to stay near you.", "Leave before your dog becomes overwhelmed."]
+                },
+                {
+                    "id": "confidencebasic_002",
+                    "day": 2,
+                    "title": "Choice to Explore",
+                    "tip": "Letting your dog choose the pace builds trust.",
+                    "steps": ["Place a familiar, harmless new object on the floor.", "Reward your dog for looking at, approaching, or sniffing it.", "Never pull them closer; end after a few voluntary investigations."]
+                },
+                {
+                    "id": "confidencebasic_003",
+                    "day": 3,
+                    "title": "Treat Trail",
+                    "tip": "An easy scent trail encourages movement without pressure.",
+                    "steps": ["Place a short trail of treats across a familiar room.", "Let your dog find them at their own speed.", "Repeat once with a slightly different path only if they stay relaxed."]
+                },
+                {
+                    "id": "confidencebasic_004",
+                    "day": 4,
+                    "title": "One New Surface",
+                    "tip": "A towel, yoga mat, or cardboard can become a small confidence challenge.",
+                    "steps": ["Place one stable, non-slip surface on the floor.", "Reward your dog for looking at it and then for stepping on it.", "Stop at the first sign of hesitation; no pushing or luring across."]
+                },
+                {
+                    "id": "confidencebasic_005",
+                    "day": 5,
+                    "title": "Calm Companion",
+                    "tip": "A relaxed person can be a helpful bridge to new situations.",
+                    "steps": ["Ask a calm helper to sit sideways several metres away.", "Reward your dog for choosing to look at you or remain loose-bodied.", "Let your dog approach only if they choose to, then end on a calm moment."]
+                },
+                {
+                    "id": "confidencebasic_006",
+                    "day": 6,
+                    "title": "Tiny Outdoor Win",
+                    "tip": "A short successful outing is more valuable than a long stressful one.",
+                    "steps": ["Visit a quiet outdoor spot for only a few minutes.", "Reward sniffing, checking in, and any relaxed exploration.", "Return home while your dog is still comfortable."]
+                },
+                {
+                    "id": "confidencebasic_007",
+                    "day": 7,
+                    "title": "Repeat the Best Win",
+                    "tip": "Repeating success is how confidence becomes familiar.",
+                    "steps": ["Choose the exercise from this week your dog found easiest.", "Repeat it with the same low-pressure setup.", "Note one thing that now feels easier and use it again tomorrow."]
                 }
             ]
         }

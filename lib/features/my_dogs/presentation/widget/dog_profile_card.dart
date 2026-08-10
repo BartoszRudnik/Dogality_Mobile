@@ -6,6 +6,8 @@ import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_a
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_menu.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_match_badge.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/my_dogs_loading_view.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/quiz/domain/entities/breed_specs.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -36,33 +38,21 @@ class DogProfileCard extends HookWidget {
     return InkWell(
       onTap: () async {
         final navigator = Navigator.of(context);
-        final scaffoldMessenger = ScaffoldMessenger.of(context);
-
         final breed = breedFuture.data;
+        final dogProfileCubit = context.read<DogProfileCubit>();
 
-        if (breed != null) {
-          final dogProfileCubit = context.read<DogProfileCubit>();
-
-          await navigator.push(
-            MaterialPageRoute<void>(
-              builder: (_) => BlocProvider.value(
-                value: dogProfileCubit,
-                child: DogDetailsPage(
-                  dogId: dog.id,
-                  breed: breed,
-                ),
+        await navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) => BlocProvider.value(
+              value: dogProfileCubit,
+              child: DogDetailsPage(
+                dogId: dog.id,
+                breed: breed ?? _genericBreedForMixedDog(dog),
               ),
-              settings: const RouteSettings(name: 'DogDetailsPage'),
             ),
-          );
-        } else {
-          scaffoldMessenger.showSnackBar(
-            const SnackBar(
-              content: Text('Could not find your breed'),
-              backgroundColor: AppColors.error,
-            ),
-          );
-        }
+            settings: const RouteSettings(name: 'DogDetailsPage'),
+          ),
+        );
       },
       child: Container(
         decoration: BoxDecoration(
@@ -112,6 +102,40 @@ class DogProfileCard extends HookWidget {
                         percent: dog.matchPercent!,
                       ),
                     ],
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.play_circle_outline,
+                            color: AppColors.primary,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              dog.isConsidering
+                                  ? 'Explore the training routine this breed needs'
+                                  : dog.trainingFocus == null
+                                  ? 'Set your first 7-day training focus'
+                                  : 'Today: ${_focusLabel(dog.trainingFocus!)} · continue',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -129,12 +153,55 @@ class DogProfileCard extends HookWidget {
   }
 
   String _subtitle(DogProfile dog) {
+    if (dog.isConsidering) return 'Considering · ${dog.breedName}';
+
     final age = dog.ageInYears;
 
     if (age != null) return '${dog.breedName} · $age ${_yearLabel(age)}';
+    if (dog.approximateAge != null) {
+      return '${dog.breedName} · ${_approximateAgeLabel(dog.approximateAge!)}';
+    }
 
     return dog.breedName;
   }
 
   String _yearLabel(int age) => age == 1 ? 'year' : 'years';
+
+  String _approximateAgeLabel(String age) => switch (age) {
+    'puppy' => 'Puppy',
+    'young' => 'Young adult',
+    'adult' => 'Adult',
+    'senior' => 'Senior',
+    _ => 'Age unknown',
+  };
+
+  String _focusLabel(String focus) => switch (focus) {
+    'leash' => 'Leash walking',
+    'recall' => 'Recall',
+    'barking' => 'Calm at home',
+    'anxiety' => 'Confidence',
+    'obedience' => 'Focus',
+    _ => 'Your training plan',
+  };
+
+  Breed _genericBreedForMixedDog(DogProfile dog) => Breed(
+    id: dog.breedId,
+    name: dog.breedName,
+    apiBreedKey: '',
+    description: 'A general training profile for ${dog.name}.',
+    tags: const [],
+    imageUrlEndpoint: dog.breedImageEndpointUrl,
+    specs: const BreedSpecs(
+      energyLevel: 3,
+      size: 3,
+      trainability: 3,
+      barkingLevel: 3,
+      groomingNeeds: 3,
+      coldTolerance: 3,
+      heatTolerance: 3,
+      kidsFriendly: 3,
+      independenceLevel: 3,
+      protectiveness: 3,
+    ),
+  );
 }
