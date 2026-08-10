@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/navigation/app_navigator_key.dart';
+import 'package:dogality/core/services/app_session_sync_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
@@ -58,7 +61,7 @@ class DogalityAppContent extends HookWidget {
     final updateService = sl<UpdateService>();
     final pendingFamilyQuizInviteCode = useState<String?>(null);
 
-    final isUpdateRequired = useMemoized(updateService.isUpdateRequired);
+    final isUpdateRequired = useState(false);
 
     Future<void> openFamilyQuizInviteFlow(String sessionCode) async {
       await appNavigatorKey.currentState?.push<void>(
@@ -97,6 +100,22 @@ class DogalityAppContent extends HookWidget {
         context.watch<AuthCubit>().state.status,
         pendingFamilyQuizInviteCode.value,
       ],
+    );
+
+    useEffect(
+      () {
+        unawaited(sl<AppSessionSyncService>().sync());
+        unawaited(
+          updateService.isUpdateRequired().then((required) {
+            if (context.mounted) {
+              isUpdateRequired.value = required;
+            }
+          }),
+        );
+
+        return null;
+      },
+      [updateService],
     );
 
     return BlocBuilder<ThemeCubit, ThemeMode>(
@@ -153,6 +172,7 @@ class DogalityAppContent extends HookWidget {
                         ),
                       );
                     } else if (state == NetworkAccessStatus.connected) {
+                      unawaited(sl<AppSessionSyncService>().sync());
                       ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
@@ -217,30 +237,14 @@ class DogalityAppContent extends HookWidget {
                   },
                 ),
               ],
-              child: FutureBuilder<bool>(
-                future: isUpdateRequired,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Scaffold(
-                      body: Center(child: CircularProgressIndicator()),
-                    );
-                  }
-
-                  if (snapshot.hasData && (snapshot.data ?? false)) {
-                    return const ForceUpdatePage();
-                  }
-
-                  return seenOnboarding.value
-                      ? MainWrapperPage(
-                          initialIndex: onboardingDestination.value,
-                        )
-                      : OnboardingPage(
-                          seenOnboarding: seenOnboarding,
-                          onExploreBreeds: () =>
-                              onboardingDestination.value = 1,
-                        );
-                },
-              ),
+              child: isUpdateRequired.value
+                  ? const ForceUpdatePage()
+                  : seenOnboarding.value
+                  ? MainWrapperPage(initialIndex: onboardingDestination.value)
+                  : OnboardingPage(
+                      seenOnboarding: seenOnboarding,
+                      onExploreBreeds: () => onboardingDestination.value = 1,
+                    ),
             ),
           ),
         );

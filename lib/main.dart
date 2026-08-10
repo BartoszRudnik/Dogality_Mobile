@@ -1,9 +1,10 @@
+import 'dart:async';
+
 import 'package:dogality/core/di/injection_container.dart';
-import 'package:dogality/core/services/purchase_service.dart';
+import 'package:dogality/core/services/app_session_sync_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/dogality_app.dart';
-import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dogality/firebase_options.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -25,14 +26,18 @@ void main() async {
 
   await FirebaseAppCheck.instance.activate(
     providerApple: kDebugMode
-        ? const AppleDebugProvider(debugToken: '90b27ffd-0dfa-4030-9c2a-26dcbe1e4938')
+        ? const AppleDebugProvider(
+            debugToken: '90b27ffd-0dfa-4030-9c2a-26dcbe1e4938',
+          )
         : const AppleAppAttestProvider(),
   );
 
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
 
   PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true).ignore();
+    FirebaseCrashlytics.instance
+        .recordError(error, stack, fatal: true)
+        .ignore();
     return true;
   };
 
@@ -44,12 +49,11 @@ void main() async {
 
   await initInjectionContainer();
 
-  await sl<PurchaseService>().init();
   await sl<StorageService>().init();
   await sl<UpdateService>().init();
-  await sl<AuthRepository>().signInWithRevenueCat();
 
   FlutterNativeSplash.remove();
 
   runApp(const DogalityApp());
+  unawaited(sl<AppSessionSyncService>().sync());
 }

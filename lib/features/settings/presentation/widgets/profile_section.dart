@@ -1,4 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/purchase_service.dart';
 import 'package:dogality/features/auth/domain/entities/user_entity.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/anonymous_user_banner.dart';
@@ -6,16 +8,23 @@ import 'package:dogality/features/settings/presentation/widgets/settings_page_se
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfileSection extends StatelessWidget {
   const ProfileSection({
     super.key,
   });
 
+  static final Uri _manageSubscriptionsUri = Uri.parse(
+    'https://apps.apple.com/account/subscriptions',
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final user = context.select<AuthCubit, UserEntity>((cubit) => cubit.state.user);
+    final user = context.select<AuthCubit, UserEntity>(
+      (cubit) => cubit.state.user,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,7 +113,11 @@ class ProfileSection extends StatelessWidget {
             title: 'Delete Account',
             iconColor: Colors.red,
             onTap: () async {
-              final credits = context.read<AuthCubit>().state.user.reportCredits;
+              final authCubit = context.read<AuthCubit>();
+              final credits = authCubit.state.user.reportCredits;
+              final hasActiveSubscription = await _hasActiveSubscription();
+
+              if (!context.mounted) return;
 
               final confirm = await showDialog<bool>(
                 context: context,
@@ -118,7 +131,15 @@ class ProfileSection extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('This action is permanent and cannot be undone.'),
+                        const Text(
+                          'This action is permanent and cannot be undone.',
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          hasActiveSubscription
+                              ? 'An active subscription was found. Cancel it in Apple Subscription Settings before deleting your account to avoid future charges.'
+                              : 'Deleting your Dogality account does not cancel Apple subscriptions. If you have one, cancel it in Apple Subscription Settings to avoid future charges.',
+                        ),
                         if (credits > 0) ...[
                           const SizedBox(height: 12),
                           Container(
@@ -126,7 +147,9 @@ class ProfileSection extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: Colors.orange.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.orange.withValues(alpha: 0.3)),
+                              border: Border.all(
+                                color: Colors.orange.withValues(alpha: 0.3),
+                              ),
                             ),
                             child: Row(
                               children: [
@@ -155,9 +178,13 @@ class ProfileSection extends StatelessWidget {
                       child: const Text('Cancel'),
                     ),
                     TextButton(
+                      onPressed: () => _openManageSubscriptions(context),
+                      child: const Text('Manage subscription'),
+                    ),
+                    TextButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text(
-                        'Confirm',
+                        'Delete account',
                         style: TextStyle(color: Colors.red),
                       ),
                     ),
@@ -166,7 +193,7 @@ class ProfileSection extends StatelessWidget {
               );
 
               if ((confirm ?? false) && context.mounted) {
-                await context.read<AuthCubit>().deleteAccount();
+                await authCubit.deleteAccount();
               }
             },
           ),
@@ -215,5 +242,36 @@ class ProfileSection extends StatelessWidget {
         ],
       ],
     );
+  }
+
+  Future<bool> _hasActiveSubscription() async {
+    try {
+      return await sl<PurchaseService>().hasActiveSubscription();
+    } on Exception catch (_) {
+      // Keep the cancellation guidance visible even when RevenueCat is unavailable.
+      return false;
+    }
+  }
+
+  Future<void> _openManageSubscriptions(BuildContext context) async {
+    try {
+      final launched = await launchUrl(
+        _manageSubscriptionsUri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!launched) {
+        throw Exception('Could not open Apple Subscription Settings.');
+      }
+    } on Exception catch (_) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not open Apple Subscription Settings.'),
+          behavior: SnackBarBehavior.fixed,
+        ),
+      );
+    }
   }
 }

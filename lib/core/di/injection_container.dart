@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/app_session_sync_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
 import 'package:dogality/core/services/nonce_service.dart';
 import 'package:dogality/core/services/pdf_generator_service.dart';
@@ -133,6 +134,12 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<ReviewService>(ReviewService.new)
     ..registerLazySingleton<AnalyticsService>(AnalyticsService.new)
     ..registerLazySingleton<PurchaseService>(PurchaseService.new)
+    ..registerLazySingleton<AppSessionSyncService>(
+      () => AppSessionSyncService(
+        purchaseService: sl(),
+        authRepository: sl(),
+      ),
+    )
     ..registerLazySingleton<StorageService>(StorageService.new)
     ..registerLazySingleton<MailLauncherService>(MailLauncherService.new)
     ..registerLazySingleton<ShareService>(
