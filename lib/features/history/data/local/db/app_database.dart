@@ -17,6 +17,7 @@ class QuizHistory extends Table {
 class QuizSessions extends Table {
   TextColumn get id => text()();
   DateTimeColumn get completedAt => dateTime()();
+  TextColumn get userAnswersJson => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -24,20 +25,36 @@ class QuizSessions extends Table {
 
 class QuizMatches extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get sessionId => text().references(QuizSessions, #id, onDelete: KeyAction.cascade)();
+  TextColumn get sessionId =>
+      text().references(QuizSessions, #id, onDelete: KeyAction.cascade)();
   TextColumn get breedId => text()();
   TextColumn get breedName => text()();
   TextColumn get imageUrl => text()();
   IntColumn get percentage => integer()();
   IntColumn get rank => integer()();
+  TextColumn get matchReasonsJson => text().nullable()();
+  TextColumn get warningsJson => text().nullable()();
 }
 
 @DriftDatabase(tables: [QuizHistory, QuizSessions, QuizMatches])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
+  AppDatabase.forTesting(super.e);
+
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(quizSessions, quizSessions.userAnswersJson);
+        await m.addColumn(quizMatches, quizMatches.matchReasonsJson);
+        await m.addColumn(quizMatches, quizMatches.warningsJson);
+      }
+    },
+  );
 
   Future<int> insertQuizResult(QuizHistoryCompanion entry) {
     return into(quizHistory).insert(entry);

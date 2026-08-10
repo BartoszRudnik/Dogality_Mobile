@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/quiz_session_history/presentation/page/quiz_session_details_page.dart';
@@ -29,13 +31,31 @@ class QuizSessionHistoryListItem extends StatelessWidget {
         ),
         child: const Icon(Icons.delete, color: Colors.white),
       ),
-      onDismissed: (_) {
-        context.read<QuizSessionHistoryCubit>().deleteSession(session.id).ignore();
+      onDismissed: (_) async {
+        final historyCubit = context.read<QuizSessionHistoryCubit>();
+        final wasDeleted = await historyCubit.deleteSession(session.id);
+
+        if (!context.mounted || !wasDeleted) return;
+
+        sl<AnalyticsService>()
+            .logHistoryResultDeleted(topBreedId: topMatch.breed.id)
+            .ignore();
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Deleted quiz session from history'),
-            duration: Duration(seconds: 2),
+          SnackBar(
+            content: const Text('Quiz result deleted'),
+            duration: const Duration(seconds: 2),
+            action: SnackBarAction(
+              label: 'Undo',
+              onPressed: () async {
+                final wasRestored = await historyCubit.restoreSession(session);
+                if (wasRestored) {
+                  sl<AnalyticsService>()
+                      .logHistoryResultRestored(topBreedId: topMatch.breed.id)
+                      .ignore();
+                }
+              },
+            ),
           ),
         );
       },
@@ -45,16 +65,23 @@ class QuizSessionHistoryListItem extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: () => Navigator.of(context)
-              .push(
-                MaterialPageRoute<void>(
-                  builder: (context) => QuizSessionDetailsPage(
-                    sessionId: session.id,
+          onTap: () {
+            sl<AnalyticsService>()
+                .logQuizHistorySessionOpened(topBreedId: topMatch.breed.id)
+                .ignore();
+            Navigator.of(context)
+                .push(
+                  MaterialPageRoute<void>(
+                    builder: (context) => QuizSessionDetailsPage(
+                      sessionId: session.id,
+                    ),
+                    settings: const RouteSettings(
+                      name: 'QuizSessionDetailsPage',
+                    ),
                   ),
-                  settings: const RouteSettings(name: 'QuizSessionDetailsPage'),
-                ),
-              )
-              .ignore(),
+                )
+                .ignore();
+          },
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
@@ -64,7 +91,9 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                   child: CircleAvatar(
                     radius: 30,
                     backgroundColor: theme.colorScheme.primaryContainer,
-                    backgroundImage: NetworkImage(topMatch.breed.imageUrlEndpoint),
+                    backgroundImage: NetworkImage(
+                      topMatch.breed.imageUrlEndpoint,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -81,7 +110,11 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.calendar_today, size: 14, color: theme.colorScheme.secondary),
+                          Icon(
+                            Icons.calendar_today,
+                            size: 14,
+                            color: theme.colorScheme.secondary,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             DateFormat.yMMMd().format(session.completedAt),

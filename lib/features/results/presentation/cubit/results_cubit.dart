@@ -87,6 +87,7 @@ class ResultsCubit extends Cubit<ResultsState> {
         final session = QuizSession(
           id: const Uuid().v4(),
           completedAt: DateTime.now(),
+          userAnswers: Map<String, Object>.unmodifiable(userAnswers),
           matches: results
               .asMap()
               .entries
@@ -98,6 +99,8 @@ class ResultsCubit extends Cubit<ResultsState> {
                   breed: breedMatch.breed,
                   percentage: breedMatch.matchPercentage,
                   rank: index + 1,
+                  matchReasons: breedMatch.matchReasons,
+                  warnings: breedMatch.warnings,
                 );
               })
               .take(10)

@@ -5,9 +5,13 @@ class QuizSession {
     required this.id,
     required this.completedAt,
     required this.matches,
+    this.userAnswers = const {},
   });
 
   final String id;
   final DateTime completedAt;
   final List<QuizMatch> matches;
+  final Map<String, Object> userAnswers;
+
+  bool get hasPersonalization => userAnswers.isNotEmpty;
 }
