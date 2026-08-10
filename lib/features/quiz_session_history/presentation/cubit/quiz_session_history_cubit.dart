@@ -32,11 +32,23 @@ class QuizSessionHistoryCubit extends Cubit<QuizSessionHistoryState> {
     );
   }
 
-  Future<void> deleteSession(String sessionId) async {
+  Future<bool> deleteSession(String sessionId) async {
     try {
       await _repository.deleteSession(sessionId);
+      return true;
     } on Exception catch (e) {
       emit(QuizSessionHistoryError(message: 'Error deleting: $e'));
+      return false;
+    }
+  }
+
+  Future<bool> restoreSession(QuizSession session) async {
+    try {
+      await _repository.saveSession(session);
+      return true;
+    } on Exception catch (e) {
+      emit(QuizSessionHistoryError(message: 'Error restoring quiz: $e'));
+      return false;
     }
   }
 

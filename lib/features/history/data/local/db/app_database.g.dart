@@ -337,8 +337,19 @@ class $QuizSessionsTable extends QuizSessions
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _userAnswersJsonMeta = const VerificationMeta(
+    'userAnswersJson',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, completedAt];
+  late final GeneratedColumn<String> userAnswersJson = GeneratedColumn<String>(
+    'user_answers_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, completedAt, userAnswersJson];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -367,6 +378,15 @@ class $QuizSessionsTable extends QuizSessions
     } else if (isInserting) {
       context.missing(_completedAtMeta);
     }
+    if (data.containsKey('user_answers_json')) {
+      context.handle(
+        _userAnswersJsonMeta,
+        userAnswersJson.isAcceptableOrUnknown(
+          data['user_answers_json']!,
+          _userAnswersJsonMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -384,6 +404,10 @@ class $QuizSessionsTable extends QuizSessions
         DriftSqlType.dateTime,
         data['${effectivePrefix}completed_at'],
       )!,
+      userAnswersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_answers_json'],
+      ),
     );
   }
 
@@ -396,12 +420,20 @@ class $QuizSessionsTable extends QuizSessions
 class QuizSession extends DataClass implements Insertable<QuizSession> {
   final String id;
   final DateTime completedAt;
-  const QuizSession({required this.id, required this.completedAt});
+  final String? userAnswersJson;
+  const QuizSession({
+    required this.id,
+    required this.completedAt,
+    this.userAnswersJson,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
     map['completed_at'] = Variable<DateTime>(completedAt);
+    if (!nullToAbsent || userAnswersJson != null) {
+      map['user_answers_json'] = Variable<String>(userAnswersJson);
+    }
     return map;
   }
 
@@ -409,6 +441,9 @@ class QuizSession extends DataClass implements Insertable<QuizSession> {
     return QuizSessionsCompanion(
       id: Value(id),
       completedAt: Value(completedAt),
+      userAnswersJson: userAnswersJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userAnswersJson),
     );
   }
 
@@ -420,6 +455,7 @@ class QuizSession extends DataClass implements Insertable<QuizSession> {
     return QuizSession(
       id: serializer.fromJson<String>(json['id']),
       completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+      userAnswersJson: serializer.fromJson<String?>(json['userAnswersJson']),
     );
   }
   @override
@@ -428,12 +464,20 @@ class QuizSession extends DataClass implements Insertable<QuizSession> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'completedAt': serializer.toJson<DateTime>(completedAt),
+      'userAnswersJson': serializer.toJson<String?>(userAnswersJson),
     };
   }
 
-  QuizSession copyWith({String? id, DateTime? completedAt}) => QuizSession(
+  QuizSession copyWith({
+    String? id,
+    DateTime? completedAt,
+    Value<String?> userAnswersJson = const Value.absent(),
+  }) => QuizSession(
     id: id ?? this.id,
     completedAt: completedAt ?? this.completedAt,
+    userAnswersJson: userAnswersJson.present
+        ? userAnswersJson.value
+        : this.userAnswersJson,
   );
   QuizSession copyWithCompanion(QuizSessionsCompanion data) {
     return QuizSession(
@@ -441,6 +485,9 @@ class QuizSession extends DataClass implements Insertable<QuizSession> {
       completedAt: data.completedAt.present
           ? data.completedAt.value
           : this.completedAt,
+      userAnswersJson: data.userAnswersJson.present
+          ? data.userAnswersJson.value
+          : this.userAnswersJson,
     );
   }
 
@@ -448,44 +495,51 @@ class QuizSession extends DataClass implements Insertable<QuizSession> {
   String toString() {
     return (StringBuffer('QuizSession(')
           ..write('id: $id, ')
-          ..write('completedAt: $completedAt')
+          ..write('completedAt: $completedAt, ')
+          ..write('userAnswersJson: $userAnswersJson')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, completedAt);
+  int get hashCode => Object.hash(id, completedAt, userAnswersJson);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is QuizSession &&
           other.id == this.id &&
-          other.completedAt == this.completedAt);
+          other.completedAt == this.completedAt &&
+          other.userAnswersJson == this.userAnswersJson);
 }
 
 class QuizSessionsCompanion extends UpdateCompanion<QuizSession> {
   final Value<String> id;
   final Value<DateTime> completedAt;
+  final Value<String?> userAnswersJson;
   final Value<int> rowid;
   const QuizSessionsCompanion({
     this.id = const Value.absent(),
     this.completedAt = const Value.absent(),
+    this.userAnswersJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   QuizSessionsCompanion.insert({
     required String id,
     required DateTime completedAt,
+    this.userAnswersJson = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        completedAt = Value(completedAt);
   static Insertable<QuizSession> custom({
     Expression<String>? id,
     Expression<DateTime>? completedAt,
+    Expression<String>? userAnswersJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (completedAt != null) 'completed_at': completedAt,
+      if (userAnswersJson != null) 'user_answers_json': userAnswersJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -493,11 +547,13 @@ class QuizSessionsCompanion extends UpdateCompanion<QuizSession> {
   QuizSessionsCompanion copyWith({
     Value<String>? id,
     Value<DateTime>? completedAt,
+    Value<String?>? userAnswersJson,
     Value<int>? rowid,
   }) {
     return QuizSessionsCompanion(
       id: id ?? this.id,
       completedAt: completedAt ?? this.completedAt,
+      userAnswersJson: userAnswersJson ?? this.userAnswersJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -511,6 +567,9 @@ class QuizSessionsCompanion extends UpdateCompanion<QuizSession> {
     if (completedAt.present) {
       map['completed_at'] = Variable<DateTime>(completedAt.value);
     }
+    if (userAnswersJson.present) {
+      map['user_answers_json'] = Variable<String>(userAnswersJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -522,6 +581,7 @@ class QuizSessionsCompanion extends UpdateCompanion<QuizSession> {
     return (StringBuffer('QuizSessionsCompanion(')
           ..write('id: $id, ')
           ..write('completedAt: $completedAt, ')
+          ..write('userAnswersJson: $userAnswersJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -614,6 +674,28 @@ class $QuizMatchesTable extends QuizMatches
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _matchReasonsJsonMeta = const VerificationMeta(
+    'matchReasonsJson',
+  );
+  @override
+  late final GeneratedColumn<String> matchReasonsJson = GeneratedColumn<String>(
+    'match_reasons_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _warningsJsonMeta = const VerificationMeta(
+    'warningsJson',
+  );
+  @override
+  late final GeneratedColumn<String> warningsJson = GeneratedColumn<String>(
+    'warnings_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -623,6 +705,8 @@ class $QuizMatchesTable extends QuizMatches
     imageUrl,
     percentage,
     rank,
+    matchReasonsJson,
+    warningsJson,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -687,6 +771,24 @@ class $QuizMatchesTable extends QuizMatches
     } else if (isInserting) {
       context.missing(_rankMeta);
     }
+    if (data.containsKey('match_reasons_json')) {
+      context.handle(
+        _matchReasonsJsonMeta,
+        matchReasonsJson.isAcceptableOrUnknown(
+          data['match_reasons_json']!,
+          _matchReasonsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('warnings_json')) {
+      context.handle(
+        _warningsJsonMeta,
+        warningsJson.isAcceptableOrUnknown(
+          data['warnings_json']!,
+          _warningsJsonMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -724,6 +826,14 @@ class $QuizMatchesTable extends QuizMatches
         DriftSqlType.int,
         data['${effectivePrefix}rank'],
       )!,
+      matchReasonsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}match_reasons_json'],
+      ),
+      warningsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}warnings_json'],
+      ),
     );
   }
 
@@ -741,6 +851,8 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
   final String imageUrl;
   final int percentage;
   final int rank;
+  final String? matchReasonsJson;
+  final String? warningsJson;
   const QuizMatche({
     required this.id,
     required this.sessionId,
@@ -749,6 +861,8 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     required this.imageUrl,
     required this.percentage,
     required this.rank,
+    this.matchReasonsJson,
+    this.warningsJson,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -760,6 +874,12 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     map['image_url'] = Variable<String>(imageUrl);
     map['percentage'] = Variable<int>(percentage);
     map['rank'] = Variable<int>(rank);
+    if (!nullToAbsent || matchReasonsJson != null) {
+      map['match_reasons_json'] = Variable<String>(matchReasonsJson);
+    }
+    if (!nullToAbsent || warningsJson != null) {
+      map['warnings_json'] = Variable<String>(warningsJson);
+    }
     return map;
   }
 
@@ -772,6 +892,12 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
       imageUrl: Value(imageUrl),
       percentage: Value(percentage),
       rank: Value(rank),
+      matchReasonsJson: matchReasonsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(matchReasonsJson),
+      warningsJson: warningsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(warningsJson),
     );
   }
 
@@ -788,6 +914,8 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
       imageUrl: serializer.fromJson<String>(json['imageUrl']),
       percentage: serializer.fromJson<int>(json['percentage']),
       rank: serializer.fromJson<int>(json['rank']),
+      matchReasonsJson: serializer.fromJson<String?>(json['matchReasonsJson']),
+      warningsJson: serializer.fromJson<String?>(json['warningsJson']),
     );
   }
   @override
@@ -801,6 +929,8 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
       'imageUrl': serializer.toJson<String>(imageUrl),
       'percentage': serializer.toJson<int>(percentage),
       'rank': serializer.toJson<int>(rank),
+      'matchReasonsJson': serializer.toJson<String?>(matchReasonsJson),
+      'warningsJson': serializer.toJson<String?>(warningsJson),
     };
   }
 
@@ -812,6 +942,8 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     String? imageUrl,
     int? percentage,
     int? rank,
+    Value<String?> matchReasonsJson = const Value.absent(),
+    Value<String?> warningsJson = const Value.absent(),
   }) => QuizMatche(
     id: id ?? this.id,
     sessionId: sessionId ?? this.sessionId,
@@ -820,6 +952,10 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     imageUrl: imageUrl ?? this.imageUrl,
     percentage: percentage ?? this.percentage,
     rank: rank ?? this.rank,
+    matchReasonsJson: matchReasonsJson.present
+        ? matchReasonsJson.value
+        : this.matchReasonsJson,
+    warningsJson: warningsJson.present ? warningsJson.value : this.warningsJson,
   );
   QuizMatche copyWithCompanion(QuizMatchesCompanion data) {
     return QuizMatche(
@@ -832,6 +968,12 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
           ? data.percentage.value
           : this.percentage,
       rank: data.rank.present ? data.rank.value : this.rank,
+      matchReasonsJson: data.matchReasonsJson.present
+          ? data.matchReasonsJson.value
+          : this.matchReasonsJson,
+      warningsJson: data.warningsJson.present
+          ? data.warningsJson.value
+          : this.warningsJson,
     );
   }
 
@@ -844,7 +986,9 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
           ..write('breedName: $breedName, ')
           ..write('imageUrl: $imageUrl, ')
           ..write('percentage: $percentage, ')
-          ..write('rank: $rank')
+          ..write('rank: $rank, ')
+          ..write('matchReasonsJson: $matchReasonsJson, ')
+          ..write('warningsJson: $warningsJson')
           ..write(')'))
         .toString();
   }
@@ -858,6 +1002,8 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
     imageUrl,
     percentage,
     rank,
+    matchReasonsJson,
+    warningsJson,
   );
   @override
   bool operator ==(Object other) =>
@@ -869,7 +1015,9 @@ class QuizMatche extends DataClass implements Insertable<QuizMatche> {
           other.breedName == this.breedName &&
           other.imageUrl == this.imageUrl &&
           other.percentage == this.percentage &&
-          other.rank == this.rank);
+          other.rank == this.rank &&
+          other.matchReasonsJson == this.matchReasonsJson &&
+          other.warningsJson == this.warningsJson);
 }
 
 class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
@@ -880,6 +1028,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
   final Value<String> imageUrl;
   final Value<int> percentage;
   final Value<int> rank;
+  final Value<String?> matchReasonsJson;
+  final Value<String?> warningsJson;
   const QuizMatchesCompanion({
     this.id = const Value.absent(),
     this.sessionId = const Value.absent(),
@@ -888,6 +1038,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     this.imageUrl = const Value.absent(),
     this.percentage = const Value.absent(),
     this.rank = const Value.absent(),
+    this.matchReasonsJson = const Value.absent(),
+    this.warningsJson = const Value.absent(),
   });
   QuizMatchesCompanion.insert({
     this.id = const Value.absent(),
@@ -897,6 +1049,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     required String imageUrl,
     required int percentage,
     required int rank,
+    this.matchReasonsJson = const Value.absent(),
+    this.warningsJson = const Value.absent(),
   }) : sessionId = Value(sessionId),
        breedId = Value(breedId),
        breedName = Value(breedName),
@@ -911,6 +1065,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     Expression<String>? imageUrl,
     Expression<int>? percentage,
     Expression<int>? rank,
+    Expression<String>? matchReasonsJson,
+    Expression<String>? warningsJson,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -920,6 +1076,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
       if (imageUrl != null) 'image_url': imageUrl,
       if (percentage != null) 'percentage': percentage,
       if (rank != null) 'rank': rank,
+      if (matchReasonsJson != null) 'match_reasons_json': matchReasonsJson,
+      if (warningsJson != null) 'warnings_json': warningsJson,
     });
   }
 
@@ -931,6 +1089,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     Value<String>? imageUrl,
     Value<int>? percentage,
     Value<int>? rank,
+    Value<String?>? matchReasonsJson,
+    Value<String?>? warningsJson,
   }) {
     return QuizMatchesCompanion(
       id: id ?? this.id,
@@ -940,6 +1100,8 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
       imageUrl: imageUrl ?? this.imageUrl,
       percentage: percentage ?? this.percentage,
       rank: rank ?? this.rank,
+      matchReasonsJson: matchReasonsJson ?? this.matchReasonsJson,
+      warningsJson: warningsJson ?? this.warningsJson,
     );
   }
 
@@ -967,6 +1129,12 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
     if (rank.present) {
       map['rank'] = Variable<int>(rank.value);
     }
+    if (matchReasonsJson.present) {
+      map['match_reasons_json'] = Variable<String>(matchReasonsJson.value);
+    }
+    if (warningsJson.present) {
+      map['warnings_json'] = Variable<String>(warningsJson.value);
+    }
     return map;
   }
 
@@ -979,7 +1147,9 @@ class QuizMatchesCompanion extends UpdateCompanion<QuizMatche> {
           ..write('breedName: $breedName, ')
           ..write('imageUrl: $imageUrl, ')
           ..write('percentage: $percentage, ')
-          ..write('rank: $rank')
+          ..write('rank: $rank, ')
+          ..write('matchReasonsJson: $matchReasonsJson, ')
+          ..write('warningsJson: $warningsJson')
           ..write(')'))
         .toString();
   }
@@ -1193,12 +1363,14 @@ typedef $$QuizSessionsTableCreateCompanionBuilder =
     QuizSessionsCompanion Function({
       required String id,
       required DateTime completedAt,
+      Value<String?> userAnswersJson,
       Value<int> rowid,
     });
 typedef $$QuizSessionsTableUpdateCompanionBuilder =
     QuizSessionsCompanion Function({
       Value<String> id,
       Value<DateTime> completedAt,
+      Value<String?> userAnswersJson,
       Value<int> rowid,
     });
 
@@ -1247,6 +1419,11 @@ class $$QuizSessionsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get userAnswersJson => $composableBuilder(
+    column: $table.userAnswersJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> quizMatchesRefs(
     Expression<bool> Function($$QuizMatchesTableFilterComposer f) f,
   ) {
@@ -1291,6 +1468,11 @@ class $$QuizSessionsTableOrderingComposer
     column: $table.completedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get userAnswersJson => $composableBuilder(
+    column: $table.userAnswersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$QuizSessionsTableAnnotationComposer
@@ -1307,6 +1489,11 @@ class $$QuizSessionsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get completedAt => $composableBuilder(
     column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get userAnswersJson => $composableBuilder(
+    column: $table.userAnswersJson,
     builder: (column) => column,
   );
 
@@ -1366,20 +1553,24 @@ class $$QuizSessionsTableTableManager
               ({
                 Value<String> id = const Value.absent(),
                 Value<DateTime> completedAt = const Value.absent(),
+                Value<String?> userAnswersJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => QuizSessionsCompanion(
                 id: id,
                 completedAt: completedAt,
+                userAnswersJson: userAnswersJson,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String id,
                 required DateTime completedAt,
+                Value<String?> userAnswersJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => QuizSessionsCompanion.insert(
                 id: id,
                 completedAt: completedAt,
+                userAnswersJson: userAnswersJson,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -1447,6 +1638,8 @@ typedef $$QuizMatchesTableCreateCompanionBuilder =
       required String imageUrl,
       required int percentage,
       required int rank,
+      Value<String?> matchReasonsJson,
+      Value<String?> warningsJson,
     });
 typedef $$QuizMatchesTableUpdateCompanionBuilder =
     QuizMatchesCompanion Function({
@@ -1457,6 +1650,8 @@ typedef $$QuizMatchesTableUpdateCompanionBuilder =
       Value<String> imageUrl,
       Value<int> percentage,
       Value<int> rank,
+      Value<String?> matchReasonsJson,
+      Value<String?> warningsJson,
     });
 
 final class $$QuizMatchesTableReferences
@@ -1519,6 +1714,16 @@ class $$QuizMatchesTableFilterComposer
 
   ColumnFilters<int> get rank => $composableBuilder(
     column: $table.rank,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get matchReasonsJson => $composableBuilder(
+    column: $table.matchReasonsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get warningsJson => $composableBuilder(
+    column: $table.warningsJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1585,6 +1790,16 @@ class $$QuizMatchesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get matchReasonsJson => $composableBuilder(
+    column: $table.matchReasonsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get warningsJson => $composableBuilder(
+    column: $table.warningsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$QuizSessionsTableOrderingComposer get sessionId {
     final $$QuizSessionsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -1637,6 +1852,16 @@ class $$QuizMatchesTableAnnotationComposer
 
   GeneratedColumn<int> get rank =>
       $composableBuilder(column: $table.rank, builder: (column) => column);
+
+  GeneratedColumn<String> get matchReasonsJson => $composableBuilder(
+    column: $table.matchReasonsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get warningsJson => $composableBuilder(
+    column: $table.warningsJson,
+    builder: (column) => column,
+  );
 
   $$QuizSessionsTableAnnotationComposer get sessionId {
     final $$QuizSessionsTableAnnotationComposer composer = $composerBuilder(
@@ -1697,6 +1922,8 @@ class $$QuizMatchesTableTableManager
                 Value<String> imageUrl = const Value.absent(),
                 Value<int> percentage = const Value.absent(),
                 Value<int> rank = const Value.absent(),
+                Value<String?> matchReasonsJson = const Value.absent(),
+                Value<String?> warningsJson = const Value.absent(),
               }) => QuizMatchesCompanion(
                 id: id,
                 sessionId: sessionId,
@@ -1705,6 +1932,8 @@ class $$QuizMatchesTableTableManager
                 imageUrl: imageUrl,
                 percentage: percentage,
                 rank: rank,
+                matchReasonsJson: matchReasonsJson,
+                warningsJson: warningsJson,
               ),
           createCompanionCallback:
               ({
@@ -1715,6 +1944,8 @@ class $$QuizMatchesTableTableManager
                 required String imageUrl,
                 required int percentage,
                 required int rank,
+                Value<String?> matchReasonsJson = const Value.absent(),
+                Value<String?> warningsJson = const Value.absent(),
               }) => QuizMatchesCompanion.insert(
                 id: id,
                 sessionId: sessionId,
@@ -1723,6 +1954,8 @@ class $$QuizMatchesTableTableManager
                 imageUrl: imageUrl,
                 percentage: percentage,
                 rank: rank,
+                matchReasonsJson: matchReasonsJson,
+                warningsJson: warningsJson,
               ),
           withReferenceMapper: (p0) => p0
               .map(
