@@ -30,6 +30,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Dogality uses your camera to add a photo to your dog's profile.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Dogality lets you choose a photo from your library for your dog's profile.</string>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

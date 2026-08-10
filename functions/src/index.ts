@@ -174,6 +174,107 @@ async function deleteUserStorage(uid: string): Promise<void> {
   }
 }
 
+async function deleteProcessedWebhookEvents(uid: string): Promise<number> {
+  const batchSize = 450;
+  let deletedCount = 0;
+
+  while (true) {
+    const snapshot = await db
+      .collection("processed_webhook_events")
+      .where("userId", "==", uid)
+      .limit(batchSize)
+      .get();
+
+    if (snapshot.empty) {
+      return deletedCount;
+    }
+
+    const batch = db.batch();
+    for (const doc of snapshot.docs) {
+      batch.delete(doc.ref);
+    }
+    await batch.commit();
+    deletedCount += snapshot.size;
+
+    if (snapshot.size < batchSize) {
+      return deletedCount;
+    }
+  }
+}
+
+async function removeUserFromFamilyQuizSessions(
+  uid: string,
+  sessionIds: string[]
+): Promise<number> {
+  let updatedSessions = 0;
+
+  for (const sessionId of sessionIds) {
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const transactionResult = await db.runTransaction(async (tx) => {
+      const sessionSnap = await tx.get(sessionRef);
+      if (!sessionSnap.exists) {
+        return null;
+      }
+
+      const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
+      const participants = Array.isArray(data?.participants)
+        ? data.participants
+        : [];
+      const remainingParticipants = participants.filter(
+        (participant) => participant.deviceId !== uid
+      );
+
+      if (remainingParticipants.length === participants.length) {
+        return null;
+      }
+
+      if (remainingParticipants.length === 0) {
+        tx.delete(sessionRef);
+        return null;
+      }
+
+      const now = admin.firestore.Timestamp.now();
+      const previousHostParticipantId = data?.hostParticipantId;
+      const hostParticipantId = previousHostParticipantId && remainingParticipants.some(
+        (participant) => participant.id === previousHostParticipantId
+      )
+        ? previousHostParticipantId
+        : remainingParticipants[0].id;
+      const result = data?.status === "completed"
+        ? buildFamilyQuizResult(remainingParticipants)
+        : data?.result ?? null;
+      const updatedData: FamilyQuizSessionDoc = {
+        ...data!,
+        hostParticipantId,
+        participants: remainingParticipants,
+        participantCount: remainingParticipants.length,
+        result,
+        updatedAt: now,
+      };
+
+      tx.update(sessionRef, {
+        hostParticipantId,
+        participants: remainingParticipants,
+        participantCount: remainingParticipants.length,
+        result,
+        updatedAt: now,
+      });
+
+      return updatedData;
+    });
+
+    if (transactionResult) {
+      await syncFamilyQuizSessionLookups({
+        sessionId,
+        data: transactionResult,
+      });
+      updatedSessions++;
+    }
+  }
+
+  return updatedSessions;
+}
+
 export const deleteUserAccount = onCall(
   { enforceAppCheck: true, timeoutSeconds: 120 },
   async (request) => {
@@ -186,55 +287,28 @@ export const deleteUserAccount = onCall(
     const userRef = db.collection("users").doc(uid);
     const purchasesRef = db.collection("purchases").doc(uid);
 
-    const [
-      unlockedReportsSnap,
-      unlockedComparisonsSnap,
-      dogsSnap,
-    ] = await Promise.all([
-      userRef.collection("unlocked_reports").get(),
-      userRef.collection("unlocked_comparisons").get(),
-      userRef.collection("dogs").get(),
-    ]);
-
-    const deleteOps =
-      unlockedReportsSnap.size +
-      unlockedComparisonsSnap.size +
-      dogsSnap.size +
-      2;
-
-    if (deleteOps > 500) {
-      throw new HttpsError(
-        "failed-precondition",
-        "Too many documents to delete in a single batch."
-      );
-    }
-
-    const batch = db.batch();
-
-    for (const doc of unlockedReportsSnap.docs) {
-      batch.delete(doc.ref);
-    }
-
-    for (const doc of unlockedComparisonsSnap.docs) {
-      batch.delete(doc.ref);
-    }
-
-    for (const doc of dogsSnap.docs) {
-      batch.delete(doc.ref);
-    }
-
-    batch.delete(userRef);
-    batch.delete(purchasesRef);
+    const familyQuizSessionsSnap = await userRef
+      .collection("familyQuizSessions")
+      .get();
+    const familyQuizSessionIds = familyQuizSessionsSnap.docs.map((doc) => doc.id);
 
     await deleteUserStorage(uid);
-    await batch.commit();
+
+    const [updatedFamilySessions, deletedWebhookEvents] = await Promise.all([
+      removeUserFromFamilyQuizSessions(uid, familyQuizSessionIds),
+      deleteProcessedWebhookEvents(uid),
+    ]);
+
+    await Promise.all([
+      db.recursiveDelete(userRef),
+      db.recursiveDelete(purchasesRef),
+    ]);
     await admin.auth().deleteUser(uid);
 
     logger.info("User account deleted successfully.", {
       uid,
-      reports: unlockedReportsSnap.size,
-      comparisons: unlockedComparisonsSnap.size,
-      dogs: dogsSnap.size,
+      familyQuizSessions: updatedFamilySessions,
+      webhookEvents: deletedWebhookEvents,
     });
 
     return { deleted: true };
@@ -1261,11 +1335,8 @@ export const onRevenueCatEvent = onRequest(
       }
 
       const eventRef = db.collection("processed_webhook_events").doc(eventId);
-      const premiumRef = db
-        .collection("users")
-        .doc(userId)
-        .collection("premium_status")
-        .doc("my_dogs");
+      const userRef = db.collection("users").doc(userId);
+      const premiumRef = userRef.collection("premium_status").doc("my_dogs");
       const expirationAtMs = Number(event.expiration_at_ms);
       const expiresAt = Number.isFinite(expirationAtMs)
         ? admin.firestore.Timestamp.fromMillis(expirationAtMs)
@@ -1274,8 +1345,24 @@ export const onRevenueCatEvent = onRequest(
 
       try {
         await db.runTransaction(async (tx) => {
-          const eventDoc = await tx.get(eventRef);
+          const [eventDoc, userDoc] = await Promise.all([
+            tx.get(eventRef),
+            tx.get(userRef),
+          ]);
           if (eventDoc.exists) return;
+
+          if (!userDoc.exists) {
+            tx.set(eventRef, {
+              processedAt: admin.firestore.FieldValue.serverTimestamp(),
+              expireAt: thirtyDaysFromNow(),
+              userId,
+              eventType: type,
+              productId,
+              premiumUpdated: false,
+              error: "user_not_found",
+            });
+            return;
+          }
 
           tx.set(premiumRef, {
             isActive,
