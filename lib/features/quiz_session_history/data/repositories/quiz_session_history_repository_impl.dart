@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:collection/collection.dart';
-import 'package:dogality/features/history/data/local/db/app_database.dart' hide QuizSession;
+import 'package:dogality/features/history/data/local/db/app_database.dart'
+    hide QuizSession;
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
@@ -7,9 +10,11 @@ import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_
 import 'package:drift/drift.dart';
 
 class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
-  QuizSessionHistoryRepositoryImpl({required AppDatabase db, required BreedsLocalDataSource breedsLocalDataSource})
-    : _db = db,
-      _breedsLocalDataSource = breedsLocalDataSource;
+  QuizSessionHistoryRepositoryImpl({
+    required AppDatabase db,
+    required BreedsLocalDataSource breedsLocalDataSource,
+  }) : _db = db,
+       _breedsLocalDataSource = breedsLocalDataSource;
 
   final AppDatabase _db;
   final BreedsLocalDataSource _breedsLocalDataSource;
@@ -35,35 +40,43 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
         return row.readTable(_db.quizSessions);
       });
 
-      return groupedData.entries.map((entry) {
-        final sessionRow = entry.key;
-        final matchRows = entry.value;
+      return groupedData.entries
+          .map((entry) {
+            final sessionRow = entry.key;
+            final matchRows = entry.value;
 
-        final matches = matchRows
-            .map((row) {
-              final matchData = row.readTable(_db.quizMatches);
+            final matches = matchRows
+                .map((row) {
+                  final matchData = row.readTable(_db.quizMatches);
 
-              final breed = breedsMap[matchData.breedId];
+                  final breed = breedsMap[matchData.breedId];
 
-              if (breed == null) {
-                return null;
-              }
+                  if (breed == null) {
+                    return null;
+                  }
 
-              return QuizMatch(
-                breed: breed,
-                percentage: matchData.percentage,
-                rank: matchData.rank,
-              );
-            })
-            .whereType<QuizMatch>()
-            .toList();
+                  return QuizMatch(
+                    breed: breed,
+                    percentage: matchData.percentage,
+                    rank: matchData.rank,
+                    matchReasons: _decodeStringList(matchData.matchReasonsJson),
+                    warnings: _decodeStringList(matchData.warningsJson),
+                  );
+                })
+                .whereType<QuizMatch>()
+                .toList();
 
-        return QuizSession(
-          id: sessionRow.id,
-          completedAt: sessionRow.completedAt,
-          matches: matches,
-        );
-      }).toList();
+            if (matches.isEmpty) return null;
+
+            return QuizSession(
+              id: sessionRow.id,
+              completedAt: sessionRow.completedAt,
+              matches: matches,
+              userAnswers: _decodeAnswers(sessionRow.userAnswersJson),
+            );
+          })
+          .whereType<QuizSession>()
+          .toList();
     });
   }
 
@@ -98,15 +111,20 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
             breed: breed,
             percentage: matchData.percentage,
             rank: matchData.rank,
+            matchReasons: _decodeStringList(matchData.matchReasonsJson),
+            warnings: _decodeStringList(matchData.warningsJson),
           );
         })
         .whereType<QuizMatch>()
         .toList();
 
+    if (matches.isEmpty) return null;
+
     return QuizSession(
       id: sessionRow.id,
       completedAt: sessionRow.completedAt,
       matches: matches,
+      userAnswers: _decodeAnswers(sessionRow.userAnswersJson),
     );
   }
 
@@ -119,6 +137,7 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
             QuizSessionsCompanion.insert(
               id: session.id,
               completedAt: session.completedAt,
+              userAnswersJson: Value(jsonEncode(session.userAnswers)),
             ),
             mode: InsertMode.replace,
           );
@@ -134,6 +153,8 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
               imageUrl: m.breed.imageUrlEndpoint,
               percentage: m.percentage,
               rank: m.rank,
+              matchReasonsJson: Value(jsonEncode(m.matchReasons)),
+              warningsJson: Value(jsonEncode(m.warnings)),
             ),
           ),
           mode: InsertMode.replace,
@@ -144,11 +165,43 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
 
   @override
   Future<void> deleteSession(String sessionId) async {
-    await (_db.delete(_db.quizSessions)..where((tbl) => tbl.id.equals(sessionId))).go();
+    await (_db.delete(
+      _db.quizSessions,
+    )..where((tbl) => tbl.id.equals(sessionId))).go();
   }
 
   @override
   Future<void> clearAll() async {
     await _db.delete(_db.quizSessions).go();
+  }
+
+  List<String> _decodeStringList(String? encoded) {
+    if (encoded == null || encoded.isEmpty) return const [];
+
+    try {
+      final decoded = jsonDecode(encoded);
+      if (decoded is! List) return const [];
+      return decoded.whereType<String>().toList(growable: false);
+    } on FormatException {
+      return const [];
+    }
+  }
+
+  Map<String, Object> _decodeAnswers(String? encoded) {
+    if (encoded == null || encoded.isEmpty) return const {};
+
+    try {
+      final decoded = jsonDecode(encoded);
+      if (decoded is! Map) return const {};
+      return Map<String, Object>.fromEntries(
+        decoded.entries
+            .where((entry) => entry.key is String && entry.value != null)
+            .map(
+              (entry) => MapEntry(entry.key as String, entry.value as Object),
+            ),
+      );
+    } on FormatException {
+      return const {};
+    }
   }
 }

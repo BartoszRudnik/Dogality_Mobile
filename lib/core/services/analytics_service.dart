@@ -81,6 +81,67 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logQuizHistoryViewed() async {
+    await _analytics.logEvent(name: 'quiz_history_viewed');
+  }
+
+  Future<void> logQuizHistorySessionOpened({
+    required String topBreedId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'quiz_history_session_opened',
+      parameters: {'top_breed_id': topBreedId},
+    );
+  }
+
+  Future<void> logHistoryPlanTapped({
+    required String breedId,
+    required String action,
+  }) async {
+    await _analytics.logEvent(
+      name: 'history_plan_tapped',
+      parameters: {
+        'breed_id': breedId,
+        'action': action,
+      },
+    );
+  }
+
+  Future<void> logHistoryComparisonTapped({
+    required String breedA,
+    required String breedB,
+  }) async {
+    await _analytics.logEvent(
+      name: 'history_comparison_tapped',
+      parameters: {
+        'breed_a': breedA,
+        'breed_b': breedB,
+      },
+    );
+  }
+
+  Future<void> logHistoryFamilyQuizTapped() async {
+    await _analytics.logEvent(name: 'history_family_quiz_tapped');
+  }
+
+  Future<void> logHistoryResultDeleted({
+    required String topBreedId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'history_result_deleted',
+      parameters: {'top_breed_id': topBreedId},
+    );
+  }
+
+  Future<void> logHistoryResultRestored({
+    required String topBreedId,
+  }) async {
+    await _analytics.logEvent(
+      name: 'history_result_restored',
+      parameters: {'top_breed_id': topBreedId},
+    );
+  }
+
   Future<void> logBreedRemoved({required String breedName}) async {
     await _analytics.logEvent(
       name: 'breed_removed',
