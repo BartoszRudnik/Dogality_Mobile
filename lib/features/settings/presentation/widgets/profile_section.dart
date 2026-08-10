@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/purchase_service.dart';
@@ -193,7 +195,7 @@ class ProfileSection extends StatelessWidget {
               );
 
               if ((confirm ?? false) && context.mounted) {
-                await authCubit.deleteAccount();
+                unawaited(_deleteAccount(context, authCubit));
               }
             },
           ),
@@ -270,6 +272,61 @@ class ProfileSection extends StatelessWidget {
         const SnackBar(
           content: Text('Could not open Apple Subscription Settings.'),
           behavior: SnackBarBehavior.fixed,
+        ),
+      );
+    }
+  }
+
+  Future<void> _deleteAccount(
+    BuildContext context,
+    AuthCubit authCubit,
+  ) async {
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const AlertDialog.adaptive(
+          content: Row(
+            children: [
+              SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 3),
+              ),
+              SizedBox(width: 16),
+              Expanded(child: Text('Deleting your account…')),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    try {
+      await authCubit.deleteAccount();
+
+      if (!context.mounted) return;
+
+      Navigator.of(context, rootNavigator: true).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Your account has been deleted.'),
+          behavior: SnackBarBehavior.fixed,
+        ),
+      );
+    } on Object catch (_) {
+      if (!context.mounted) return;
+
+      Navigator.of(context, rootNavigator: true).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text(
+            'We could not delete your account. Check your connection and try again.',
+          ),
+          behavior: SnackBarBehavior.fixed,
+          action: SnackBarAction(
+            label: 'Retry',
+            onPressed: () => unawaited(_deleteAccount(context, authCubit)),
+          ),
         ),
       );
     }

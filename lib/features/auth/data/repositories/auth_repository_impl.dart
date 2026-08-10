@@ -6,6 +6,7 @@ import 'package:dogality/features/auth/data/models/user_model.dart';
 import 'package:dogality/features/auth/domain/entities/user_entity.dart';
 import 'package:dogality/features/auth/domain/repositories/auth_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -174,7 +175,16 @@ class AuthRepositoryImpl implements AuthRepository {
     final isAppleUser = user.providerData.any((p) => p.providerId == 'apple.com');
 
     if (isAppleUser) {
-      await _reauthenticateWithApple(user);
+      final authorizationCode = await _reauthenticateWithApple(user);
+
+      // Apple requires the authorization to be revoked when an account is
+      // deleted. Do it before removing the Firebase account so a failure keeps
+      // the account and its data intact for the user to retry.
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.iOS ||
+              defaultTargetPlatform == TargetPlatform.macOS)) {
+        await _firebaseAuth.revokeTokenWithAuthorizationCode(authorizationCode);
+      }
     }
 
     await _functions.httpsCallable('deleteUserAccount').call<void>();
@@ -195,7 +205,7 @@ class AuthRepositoryImpl implements AuthRepository {
     });
   }
 
-  Future<void> _reauthenticateWithApple(User user) async {
+  Future<String> _reauthenticateWithApple(User user) async {
     final rawNonce = _nonceService.generateNonce();
     final nonce = _nonceService.sha256ofString(rawNonce);
 
@@ -214,6 +224,8 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     await user.reauthenticateWithCredential(oauthCredential);
+
+    return appleCredential.authorizationCode;
   }
 
   Future<void> _upsertAppleUserProfile(
