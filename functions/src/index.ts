@@ -31,6 +31,138 @@ function creditsForProductId(productId: string): number {
   }
 }
 
+function isMyDogsPremiumProduct(productId: string): boolean {
+  return productId === "com.rudnik.dogality.subscription.premium.monthly" ||
+    productId === "com.rudnik.dogality.subscription.premium.annually";
+}
+
+function trainingScoreKey(category: string): string | null {
+  switch (category) {
+    case "leash":
+    case "walking":
+      return "leash";
+    case "recall":
+      return "recall";
+    case "focus":
+    case "confidence":
+      return "focus";
+    case "calm":
+    case "behavior":
+    case "anxiety":
+    case "barking":
+      return "calm";
+    case "obedience":
+      return "impulse";
+    default:
+      return null;
+  }
+}
+
+function utcDayKey(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+function dogLevelForXp(xp: number): number {
+  if (xp < 50) return 0;
+  if (xp < 150) return 1;
+  if (xp < 350) return 2;
+  if (xp < 700) return 3;
+  if (xp < 1200) return 4;
+  return 5;
+}
+
+export const completeDogTrainingSession = onCall(
+  { enforceAppCheck: true },
+  async (request) => {
+    const userId = request.auth?.uid;
+    const { dogId, sessionId, planCategory } = request.data ?? {};
+
+    if (!userId) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (
+      typeof dogId !== "string" ||
+      typeof sessionId !== "string" ||
+      typeof planCategory !== "string" ||
+      dogId.length === 0 ||
+      dogId.length > 128 ||
+      sessionId.length === 0 ||
+      sessionId.length > 128
+    ) {
+      throw new HttpsError("invalid-argument", "Invalid training session.");
+    }
+
+    const scoreKey = trainingScoreKey(planCategory);
+    if (!scoreKey) {
+      throw new HttpsError("invalid-argument", "Unknown training category.");
+    }
+
+    const dogRef = db.collection("users").doc(userId).collection("dogs").doc(dogId);
+
+    return db.runTransaction(async (transaction) => {
+      const dogSnapshot = await transaction.get(dogRef);
+      if (!dogSnapshot.exists) {
+        throw new HttpsError("not-found", "Dog profile was not found.");
+      }
+
+      const dog = dogSnapshot.data()!;
+      const completedSessionIds = Array.isArray(dog.completedSessionIds)
+        ? dog.completedSessionIds.filter((id): id is string => typeof id === "string")
+        : [];
+      const oldXp = Number(dog.xp || 0);
+      const oldLevel = dogLevelForXp(oldXp);
+
+      if (completedSessionIds.includes(sessionId)) {
+        return {
+          xpGained: 0,
+          newStreak: Number(dog.currentStreak || 0),
+          newXp: oldXp,
+          leveledUp: false,
+          scoreKey: null,
+          newScore: null,
+        };
+      }
+
+      const today = utcDayKey(new Date());
+      const yesterday = utcDayKey(new Date(Date.now() - 24 * 60 * 60 * 1000));
+      const lastSessionDate = typeof dog.lastSessionDate === "string" ? dog.lastSessionDate : null;
+      const currentStreak = Number(dog.currentStreak || 0);
+      const newStreak =
+        lastSessionDate === today
+          ? currentStreak
+          : lastSessionDate === yesterday
+          ? currentStreak + 1
+          : 1;
+      const xpGained = 10 + (newStreak >= 3 ? 5 : 0);
+      const newXp = oldXp + xpGained;
+      const scores = dog.behaviorScores && typeof dog.behaviorScores === "object"
+        ? dog.behaviorScores as Record<string, unknown>
+        : {};
+      const newScore = Math.min(100, Number(scores[scoreKey] || 0) + 8);
+      const newLevel = dogLevelForXp(newXp);
+
+      transaction.update(dogRef, {
+        completedSessionIds: admin.firestore.FieldValue.arrayUnion(sessionId),
+        currentStreak: newStreak,
+        longestStreak: Math.max(Number(dog.longestStreak || 0), newStreak),
+        lastSessionDate: today,
+        xp: newXp,
+        [`behaviorScores.${scoreKey}`]: newScore,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      });
+
+      return {
+        xpGained,
+        newStreak,
+        newXp,
+        leveledUp: newLevel !== oldLevel,
+        scoreKey,
+        newScore,
+      };
+    });
+  },
+);
+
 async function deleteUserStorage(uid: string): Promise<void> {
   const prefix = `users/${uid}/`;
 
@@ -1111,6 +1243,61 @@ export const onRevenueCatEvent = onRequest(
     if (!eventId || !type || !userId) {
       logger.warn("Missing required event fields", { eventId, type, userId });
       res.status(400).send("Invalid event: missing fields");
+      return;
+    }
+
+    if (isMyDogsPremiumProduct(productId ?? "")) {
+      const premiumEventTypes = [
+        "INITIAL_PURCHASE",
+        "RENEWAL",
+        "PRODUCT_CHANGE",
+        "UNCANCELLATION",
+        "EXPIRATION",
+      ];
+      if (!premiumEventTypes.includes(type)) {
+        logger.info(`Ignored premium event type: ${type}`);
+        res.status(200).send("Ignored event type");
+        return;
+      }
+
+      const eventRef = db.collection("processed_webhook_events").doc(eventId);
+      const premiumRef = db
+        .collection("users")
+        .doc(userId)
+        .collection("premium_status")
+        .doc("my_dogs");
+      const expirationAtMs = Number(event.expiration_at_ms);
+      const expiresAt = Number.isFinite(expirationAtMs)
+        ? admin.firestore.Timestamp.fromMillis(expirationAtMs)
+        : null;
+      const isActive = type !== "EXPIRATION";
+
+      try {
+        await db.runTransaction(async (tx) => {
+          const eventDoc = await tx.get(eventRef);
+          if (eventDoc.exists) return;
+
+          tx.set(premiumRef, {
+            isActive,
+            productId,
+            expiresAt,
+            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          });
+          tx.set(eventRef, {
+            processedAt: admin.firestore.FieldValue.serverTimestamp(),
+            expireAt: thirtyDaysFromNow(),
+            userId,
+            eventType: type,
+            productId,
+            premiumUpdated: true,
+          });
+        });
+        logger.info(`Processed ${type} for My Dogs Premium: ${userId}`);
+        res.status(200).send("OK");
+      } catch (error) {
+        logger.error("Error processing My Dogs Premium event:", error);
+        res.status(500).send("Internal Server Error");
+      }
       return;
     }
 

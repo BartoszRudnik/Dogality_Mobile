@@ -12,6 +12,7 @@ class TrainingSessionScreen extends StatelessWidget {
     required this.session,
     required this.planCategory,
     required this.dog,
+    this.isPreview = false,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class TrainingSessionScreen extends StatelessWidget {
   final TrainingSession session;
   final String planCategory;
   final DogProfile dog;
+  final bool isPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +28,21 @@ class TrainingSessionScreen extends StatelessWidget {
 
     return BlocListener<TrainingSessionCubit, TrainingSessionState>(
       listenWhen: (previous, current) =>
-          previous.lastCompletion != current.lastCompletion && current.lastCompletion != null,
+          (previous.lastCompletion != current.lastCompletion &&
+              current.lastCompletion != null) ||
+          (previous.errorMessage != current.errorMessage &&
+              current.errorMessage != null),
       listener: (context, state) async {
+        if (state.errorMessage != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.errorMessage!),
+              backgroundColor: AppColors.error,
+            ),
+          );
+          context.read<TrainingSessionCubit>().clearError();
+          return;
+        }
         final completion = state.lastCompletion;
         if (completion == null) return;
 
@@ -55,7 +70,8 @@ class TrainingSessionScreen extends StatelessWidget {
         ),
         body: BlocBuilder<TrainingSessionCubit, TrainingSessionState>(
           builder: (context, state) {
-            final progress = (state.currentStepIndex + 1) / state.session.steps.length;
+            final progress =
+                (state.currentStepIndex + 1) / state.session.steps.length;
 
             return SafeArea(
               child: Padding(
@@ -63,42 +79,57 @@ class TrainingSessionScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Step ${state.currentStepIndex + 1} of ${state.session.steps.length}',
-                    ),
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(value: progress),
-                    const SizedBox(height: 24),
-                    Text(
-                      state.session.title,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      state.currentStep,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    const SizedBox(height: 16),
-                    if (state.session.tip.isNotEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          color: Theme.of(context).cardColor,
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Step ${state.currentStepIndex + 1} of ${state.session.steps.length}',
+                            ),
+                            const SizedBox(height: 8),
+                            LinearProgressIndicator(value: progress),
+                            const SizedBox(height: 24),
+                            Text(
+                              state.session.title,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              state.currentStep,
+                              style: Theme.of(context).textTheme.bodyLarge,
+                            ),
+                            const SizedBox(height: 16),
+                            if (state.session.tip.isNotEmpty)
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16),
+                                  color: Theme.of(context).cardColor,
+                                ),
+                                child: Text('💡 ${state.session.tip}'),
+                              ),
+                          ],
                         ),
-                        child: Text('💡 ${state.session.tip}'),
                       ),
-                    const Spacer(),
+                    ),
+                    const SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: state.isCompleting
                             ? null
                             : () async {
-                                if (state.isLastStep) {
-                                  await context.read<TrainingSessionCubit>().finish(planCategory);
+                                if (state.isLastStep && isPreview) {
+                                  Navigator.of(context).pop();
+                                } else if (state.isLastStep) {
+                                  await context
+                                      .read<TrainingSessionCubit>()
+                                      .finish(planCategory);
                                 } else {
-                                  await context.read<TrainingSessionCubit>().nextStep();
+                                  await context
+                                      .read<TrainingSessionCubit>()
+                                      .nextStep();
                                 }
                               },
                         style: ElevatedButton.styleFrom(
@@ -113,7 +144,11 @@ class TrainingSessionScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          state.isLastStep ? 'Complete Session' : 'Got it, next step',
+                          state.isLastStep
+                              ? isPreview
+                                    ? 'Finish preview'
+                                    : 'Complete Session'
+                              : 'Got it, next step',
                           style: textTheme.bodyMedium?.copyWith(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,

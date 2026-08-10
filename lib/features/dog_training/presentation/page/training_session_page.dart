@@ -12,6 +12,7 @@ class TrainingSessionPage extends StatelessWidget {
     required this.session,
     required this.dogProfile,
     required this.planCategory,
+    this.isPreview = false,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class TrainingSessionPage extends StatelessWidget {
   final TrainingSession session;
   final DogProfile dogProfile;
   final String planCategory;
+  final bool isPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,7 @@ class TrainingSessionPage extends StatelessWidget {
         session: session,
         planCategory: planCategory,
         dog: dogProfile,
+        isPreview: isPreview,
       ),
     );
   }

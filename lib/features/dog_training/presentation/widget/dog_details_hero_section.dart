@@ -57,9 +57,28 @@ class DogDetailsHeroSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (dog.isConsidering) ...[
+            Text(
+              'Planning profile',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Explore the routine this breed may need before you bring them home.',
+              style: theme.textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 16),
+          ],
           if (dog.ageInYears != null)
             Text(
               '${breed.name} · ${dog.ageInYears} ${_yearLabel(dog.ageInYears!)}',
+              style: theme.textTheme.bodyLarge,
+            )
+          else if (dog.approximateAge != null)
+            Text(
+              '${breed.name} · ${_approximateAgeLabel(dog.approximateAge!)}',
               style: theme.textTheme.bodyLarge,
             )
           else
@@ -67,35 +86,37 @@ class DogDetailsHeroSection extends StatelessWidget {
               breed.name,
               style: theme.textTheme.bodyLarge,
             ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: StatCard(
-                  emoji: '🔥',
-                  value: '${dog.currentStreak}',
-                  label: 'Streak',
+          if (!dog.isConsidering) ...[
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: StatCard(
+                    emoji: '🔥',
+                    value: '${dog.currentStreak}',
+                    label: 'Streak',
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: StatCard(
-                  emoji: '⭐',
-                  value: '${dog.sessionsCompleted}',
-                  label: 'Sessions',
+                const SizedBox(width: 8),
+                Expanded(
+                  child: StatCard(
+                    emoji: '⭐',
+                    value: '${dog.sessionsCompleted}',
+                    label: 'Sessions',
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: StatCard(
-                  emoji: '🏆',
-                  value: 'Lv. ${dog.level.value}',
-                  label: dog.level.label,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: StatCard(
+                    emoji: '🏆',
+                    value: 'Lv. ${dog.level.value}',
+                    label: dog.level.label,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          if (visibleScores.isNotEmpty) ...[
+              ],
+            ),
+          ],
+          if (!dog.isConsidering && visibleScores.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(
               'Progress',
@@ -117,4 +138,12 @@ class DogDetailsHeroSection extends StatelessWidget {
   }
 
   String _yearLabel(int age) => age == 1 ? 'year' : 'years';
+
+  String _approximateAgeLabel(String age) => switch (age) {
+    'puppy' => 'Puppy',
+    'young' => 'Young adult',
+    'adult' => 'Adult',
+    'senior' => 'Senior',
+    _ => 'Age unknown',
+  };
 }

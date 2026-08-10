@@ -8,6 +8,7 @@ class TrainingPlanCard extends StatelessWidget {
     required this.hasPremiumAccess,
     required this.onTap,
     required this.onLockedTap,
+    this.isPreview = false,
     super.key,
   });
 
@@ -16,10 +17,13 @@ class TrainingPlanCard extends StatelessWidget {
   final bool hasPremiumAccess;
   final VoidCallback onTap;
   final VoidCallback onLockedTap;
+  final bool isPreview;
 
   @override
   Widget build(BuildContext context) {
-    final completed = plan.sessions.where((s) => completedSessionIds.contains(s.id)).length;
+    final completed = plan.sessions
+        .where((s) => completedSessionIds.contains(s.id))
+        .length;
 
     final isLocked = !plan.isFree && !hasPremiumAccess;
 
@@ -43,7 +47,7 @@ class TrainingPlanCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (!plan.isFree) ...[
+                  if (!plan.isFree && !hasPremiumAccess) ...[
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.06),
@@ -64,11 +68,18 @@ class TrainingPlanCard extends StatelessWidget {
                   ],
                   Text(plan.title),
                   const SizedBox(height: 8),
-                  Text('$completed/${plan.sessions.length} sessions completed'),
+                  Text(
+                    isPreview
+                        ? '${plan.sessions.length}-day routine preview'
+                        : '$completed/${plan.sessions.length} sessions completed',
+                  ),
                 ],
               ),
             ),
-            if (isLocked) const Icon(Icons.lock_outline) else const Icon(Icons.chevron_right),
+            if (isLocked)
+              const Icon(Icons.lock_outline)
+            else
+              const Icon(Icons.chevron_right),
           ],
         ),
       ),

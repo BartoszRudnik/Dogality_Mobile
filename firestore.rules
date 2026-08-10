@@ -68,7 +68,45 @@ service cloud.firestore {
       }
 
       match /dogs/{dogId} {
-        allow read, write: if isOwner(userId);
+        allow read: if isOwner(userId);
+
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'userId', 'breedId', 'breedName', 'name', 'completedSessionIds',
+            'breedImageEndpointUrl', 'photoUrl', 'photoPath', 'birthDate', 'approximateAge',
+            'matchPercent', 'quizSessionId', 'createdAt', 'currentStreak',
+            'longestStreak', 'lastSessionDate', 'xp', 'behaviorScores',
+            'trainingFocus', 'isConsidering', 'ownerExperience',
+            'dailyTrainingMinutes', 'homeEnvironment'
+          ])
+          && request.resource.data.userId == userId
+          && request.resource.data.completedSessionIds.size() == 0
+          && request.resource.data.currentStreak == 0
+          && request.resource.data.longestStreak == 0
+          && request.resource.data.xp == 0
+          && request.resource.data.behaviorScores.keys().hasOnly([
+            'leash', 'recall', 'focus', 'calm', 'impulse'
+          ])
+          && request.resource.data.behaviorScores.leash == 0
+          && request.resource.data.behaviorScores.recall == 0
+          && request.resource.data.behaviorScores.focus == 0
+          && request.resource.data.behaviorScores.calm == 0
+          && request.resource.data.behaviorScores.impulse == 0;
+
+        allow update: if isOwner(userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'breedId', 'breedName', 'name', 'breedImageEndpointUrl', 'photoUrl',
+            'photoPath', 'birthDate', 'approximateAge', 'matchPercent', 'quizSessionId',
+            'trainingFocus', 'isConsidering', 'ownerExperience',
+            'dailyTrainingMinutes', 'homeEnvironment', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId);
+      }
+
+      match /premium_status/{statusId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
       }
     }
 

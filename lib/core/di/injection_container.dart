@@ -172,6 +172,7 @@ Future<void> initInjectionContainer() async {
       () => DogRemoteDataSourceImpl(
         firestore: sl(),
         storage: sl(),
+        functions: sl(),
       ),
     )
     ..registerLazySingleton<PremiumRemoteDataSource>(
@@ -351,7 +352,9 @@ Future<void> initInjectionContainer() async {
     ..registerFactory<ExploreCubit>(
       () => ExploreCubit(repository: sl(), analyticsService: sl()),
     )
-    ..registerFactory<BreedsHistoryCubit>(() => BreedsHistoryCubit(repository: sl()))
+    ..registerFactory<BreedsHistoryCubit>(
+      () => BreedsHistoryCubit(repository: sl()),
+    )
     ..registerFactory<BreedReportCubit>(
       () => BreedReportCubit(
         breedReportRepository: sl(),

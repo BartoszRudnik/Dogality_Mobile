@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
@@ -15,31 +16,56 @@ class AddDogBottomSheet extends HookWidget {
     super.key,
     this.prefilledBreedId,
     this.prefilledBreedName,
+    this.existingDog,
+    this.initialIsConsidering = false,
+    this.lockToConsidering = false,
   });
 
   final String? prefilledBreedId;
   final String? prefilledBreedName;
+  final DogProfile? existingDog;
+  final bool initialIsConsidering;
+  final bool lockToConsidering;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final nameController = useTextEditingController();
+    final nameController = useTextEditingController(
+      text: existingDog?.name ?? '',
+    );
     final formKey = useMemoized(GlobalKey<FormState>.new);
 
     final step = useState(1);
-    final selectedBreedId = useState<String?>(prefilledBreedId);
-    final selectedBreedName = useState<String?>(prefilledBreedName);
-    final birthDate = useState<DateTime?>(null);
+    final selectedBreedId = useState<String?>(
+      prefilledBreedId ?? existingDog?.breedId,
+    );
+    final selectedBreedName = useState<String?>(
+      prefilledBreedName ?? existingDog?.breedName,
+    );
+    final birthDate = useState<DateTime?>(existingDog?.birthDate);
+    final approximateAge = useState<String?>(existingDog?.approximateAge);
+    final useExactBirthDate = useState(existingDog?.birthDate != null);
+    final isAgeSkipped = useState(false);
     final photo = useState<File?>(null);
     final isSaving = useState(false);
+    final isConsidering = useState(
+      existingDog?.isConsidering ?? initialIsConsidering,
+    );
+    final trainingFocus = useState<String?>(existingDog?.trainingFocus);
+    final ownerExperience = useState<String?>(existingDog?.ownerExperience);
+    final dailyTrainingMinutes = useState<int?>(
+      existingDog?.dailyTrainingMinutes,
+    );
+    final homeEnvironment = useState<String?>(existingDog?.homeEnvironment);
+    final saveError = useState<String?>(null);
 
-    Future<void> pickPhoto() async {
+    Future<void> pickPhoto(ImageSource source) async {
       final picker = ImagePicker();
 
       final image = await picker.pickImage(
-        source: ImageSource.gallery,
+        source: source,
         maxWidth: 1600,
         imageQuality: 80,
       );
@@ -55,27 +81,54 @@ class AddDogBottomSheet extends HookWidget {
         lastDate: DateTime.now(),
         helpText: "Dog's birth date",
       );
-      if (picked != null) birthDate.value = picked;
+      if (picked != null) {
+        birthDate.value = picked;
+        approximateAge.value = null;
+        useExactBirthDate.value = true;
+        isAgeSkipped.value = false;
+      }
     }
 
     Future<void> save() async {
       final navigator = Navigator.of(context);
       final userId = context.read<AuthCubit>().state.user.id;
 
+      if (trainingFocus.value == null) {
+        saveError.value = 'Choose the first goal for your 7-day plan.';
+        return;
+      }
+
       isSaving.value = true;
-
-      await context.read<DogProfileCubit>().saveDog(
-        userId: userId,
-        breedId: selectedBreedId.value!,
-        breedName: selectedBreedName.value!,
-        name: nameController.text.trim(),
-        birthDate: birthDate.value,
-        photo: photo.value,
-      );
-
-      isSaving.value = false;
-
-      navigator.pop();
+      saveError.value = null;
+      try {
+        final didSave = await context.read<DogProfileCubit>().saveDog(
+          userId: userId,
+          breedId: selectedBreedId.value!,
+          breedName: selectedBreedName.value!,
+          name: nameController.text.trim(),
+          birthDate: birthDate.value,
+          approximateAge: approximateAge.value,
+          photo: photo.value,
+          trainingFocus: trainingFocus.value,
+          isConsidering: isConsidering.value,
+          ownerExperience: ownerExperience.value,
+          dailyTrainingMinutes: dailyTrainingMinutes.value,
+          homeEnvironment: homeEnvironment.value,
+          existingDog: existingDog,
+        );
+        if (didSave && context.mounted) {
+          navigator.pop();
+        }
+        if (!didSave && context.mounted) {
+          saveError.value = 'We could not save this profile. Please try again.';
+        }
+      } on Exception catch (_) {
+        if (context.mounted) {
+          saveError.value = 'We could not save this profile. Please try again.';
+        }
+      } finally {
+        isSaving.value = false;
+      }
     }
 
     void onNextStep() {
@@ -88,9 +141,9 @@ class AddDogBottomSheet extends HookWidget {
     const showStepIndicator = true;
     final isStep1 = step.value == 1;
 
-    return Container(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.9,
       ),
       child: Container(
         padding: const EdgeInsets.symmetric(
@@ -102,76 +155,179 @@ class AddDogBottomSheet extends HookWidget {
             top: Radius.circular(24),
           ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Add your dog',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (showStepIndicator)
-                    Text(
-                      'Step ${step.value} of 2',
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Divider(height: 1),
-            const SizedBox(height: 16),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              transitionBuilder: (child, animation) => SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(0.1, 0),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: FadeTransition(
-                  opacity: animation,
-                  child: child,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey[300],
+                  borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              child: isStep1
-                  ? AddDogBottomSheetStep1(
-                      key: const ValueKey(1),
-                      selectedBreedId: selectedBreedId.value,
-                      selectedBreedName: selectedBreedName.value,
-                      nameController: nameController,
-                      formKey: formKey,
-                      onBreedSelected: (id, name) {
-                        selectedBreedId.value = id;
-                        selectedBreedName.value = name;
-                      },
-                      onNext: onNextStep,
-                    )
-                  : AddDogBottomSheetStep2(
-                      key: const ValueKey(2),
-                      photo: photo.value,
-                      birthDate: birthDate.value,
-                      isSaving: isSaving.value,
-                      onPickPhoto: pickPhoto,
-                      onPickDate: pickDate,
-                      onSave: save,
+              const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      existingDog == null
+                          ? 'Add your dog'
+                          : 'Edit ${existingDog!.name}',
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-            ),
-            const SizedBox(height: 16),
-          ],
+                    if (showStepIndicator)
+                      Text(
+                        'Step ${step.value} of 2',
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Divider(height: 1),
+              const SizedBox(height: 16),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                transitionBuilder: (child, animation) => SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0.1, 0),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: FadeTransition(
+                    opacity: animation,
+                    child: child,
+                  ),
+                ),
+                child: isStep1
+                    ? AddDogBottomSheetStep1(
+                        key: const ValueKey(1),
+                        selectedBreedId: selectedBreedId.value,
+                        selectedBreedName: selectedBreedName.value,
+                        nameController: nameController,
+                        formKey: formKey,
+                        onBreedSelected: (id, name) {
+                          selectedBreedId.value = id;
+                          selectedBreedName.value = name;
+                        },
+                        isConsidering: isConsidering.value,
+                        lockToConsidering: lockToConsidering,
+                        onConsideringChanged: (value) =>
+                            isConsidering.value = value,
+                        onNext: onNextStep,
+                      )
+                    : AddDogBottomSheetStep2(
+                        key: const ValueKey(2),
+                        photo: photo.value,
+                        birthDate: birthDate.value,
+                        approximateAge: approximateAge.value,
+                        useExactBirthDate: useExactBirthDate.value,
+                        isAgeSkipped: isAgeSkipped.value,
+                        isSaving: isSaving.value,
+                        photoUrl: existingDog?.photoUrl,
+                        trainingFocus: trainingFocus.value,
+                        focusError:
+                            saveError.value ==
+                            'Choose the first goal for your 7-day plan.',
+                        ownerExperience: ownerExperience.value,
+                        dailyTrainingMinutes: dailyTrainingMinutes.value,
+                        homeEnvironment: homeEnvironment.value,
+                        saveError: saveError.value,
+                        onPickPhoto: () async {
+                          final source =
+                              await showModalBottomSheet<ImageSource>(
+                                context: context,
+                                builder: (sheetContext) => Material(
+                                  color: Theme.of(
+                                    sheetContext,
+                                  ).colorScheme.surface,
+                                  child: SafeArea(
+                                    child: Wrap(
+                                      children: [
+                                        ListTile(
+                                          leading: const Icon(
+                                            Icons.camera_alt_outlined,
+                                          ),
+                                          title: const Text('Take a photo'),
+                                          onTap: () => Navigator.pop(
+                                            sheetContext,
+                                            ImageSource.camera,
+                                          ),
+                                        ),
+                                        ListTile(
+                                          leading: const Icon(
+                                            Icons.photo_library_outlined,
+                                          ),
+                                          title: const Text(
+                                            'Choose from library',
+                                          ),
+                                          onTap: () => Navigator.pop(
+                                            sheetContext,
+                                            ImageSource.gallery,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                          if (source != null) await pickPhoto(source);
+                        },
+                        onPickDate: pickDate,
+                        onUseExactBirthDate: () {
+                          useExactBirthDate.value = true;
+                          approximateAge.value = null;
+                          isAgeSkipped.value = false;
+                        },
+                        onUseApproximateAge: () {
+                          useExactBirthDate.value = false;
+                          birthDate.value = null;
+                          isAgeSkipped.value = false;
+                        },
+                        onSkipAge: () {
+                          birthDate.value = null;
+                          approximateAge.value = null;
+                          isAgeSkipped.value = true;
+                        },
+                        onAddAge: () {
+                          isAgeSkipped.value = false;
+                          useExactBirthDate.value = false;
+                        },
+                        onApproximateAgeChanged: (value) {
+                          approximateAge.value = value;
+                          if (value != null) {
+                            birthDate.value = null;
+                            useExactBirthDate.value = false;
+                            isAgeSkipped.value = false;
+                          }
+                        },
+                        onFocusChanged: (value) {
+                          trainingFocus.value = value;
+                          if (value != null) saveError.value = null;
+                        },
+                        onOwnerExperienceChanged: (value) =>
+                            ownerExperience.value = value,
+                        onDailyTrainingMinutesChanged: (value) =>
+                            dailyTrainingMinutes.value = value,
+                        onHomeEnvironmentChanged: (value) =>
+                            homeEnvironment.value = value,
+                        onBack: () => step.value = 1,
+                        onSave: save,
+                      ),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
         ),
       ),
     );
