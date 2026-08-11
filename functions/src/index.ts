@@ -861,7 +861,9 @@ export const generateBreedReport = onCall(
 
     const userRef = db.collection("users").doc(userId);
     const reportId = profile ? reportProfileCacheKey(breedId, profile) : breedId;
-    const unlockedRef = userRef.collection("unlocked_reports").doc(reportId);
+    // A report entitlement belongs to a user and a breed, never to a shared
+    // AI-cache entry or a particular set of quiz answers.
+    const unlockedRef = userRef.collection("unlocked_reports").doc(breedId);
     const globalCacheRef = profile
       ? db.collection("personalized_breed_reports").doc(reportId)
       : db.collection("breed_reports").doc(breedId);
@@ -952,6 +954,7 @@ export const generateBreedReport = onCall(
     await unlockedRef.set({
       unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
       reportId,
+      sourceReportId: reportId,
       breedId,
       breedName,
       markdown: reportData.markdown,
