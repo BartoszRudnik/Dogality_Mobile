@@ -52,12 +52,11 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
       final userId = _auth.currentUser?.uid;
       if (userId == null) return null;
 
-      final reportId = personalization?.cacheKeyForBreed(breedId) ?? breedId;
       final unlockedSnap = await _firestore
           .collection('users')
           .doc(userId)
           .collection('unlocked_reports')
-          .doc(reportId)
+          .doc(breedId)
           .get();
 
       if (!unlockedSnap.exists) {
@@ -67,17 +66,6 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
       final unlockedData = unlockedSnap.data();
       if (unlockedData?['markdown'] is String) {
         return unlockedData;
-      }
-
-      if (personalization != null) return null;
-
-      final globalSnap = await _firestore
-          .collection('breed_reports')
-          .doc(breedId)
-          .get();
-
-      if (globalSnap.exists) {
-        return globalSnap.data();
       }
 
       return null;
