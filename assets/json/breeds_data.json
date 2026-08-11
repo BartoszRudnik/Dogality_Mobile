@@ -889,7 +889,7 @@
       "guard",
       "primitive"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/akita/512px-Ainu-Dog.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/akita/512px-ainu-dog.jpg"
   },
   {
     "id": "stbernard",
@@ -1450,7 +1450,7 @@
       "herding",
       "active"
     ],
-    "image_url_endpoint": "https://images.dog.ceo/breeds/cattledog-australian/IMG_3056.jpg"
+    "image_url_endpoint": "https://images.dog.ceo/breeds/cattledog-australian/img_4386.jpg"
   },
   {
     "id": "oldenglish",
