@@ -1,20 +1,42 @@
+import 'dart:async';
+
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
+import 'package:dogality/features/history/domain/entities/quiz_result.dart';
+import 'package:dogality/features/history/domain/repositories/breeds_history_repository.dart';
+import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
+import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
+import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'explore_state.dart';
 
 class ExploreCubit extends Cubit<ExploreState> {
-  ExploreCubit({required this.repository, required this.analyticsService})
-    : super(ExploreLoading()) {
+  ExploreCubit({
+    required this.repository,
+    required this.analyticsService,
+    required this.historyRepository,
+    required this.reportsHistoryRepository,
+    required this.quizSessionHistoryRepository,
+    required this.storageService,
+  }) : super(ExploreLoading()) {
     _loadBreeds().ignore();
   }
 
   final BreedsRepository repository;
   final AnalyticsService analyticsService;
+  final BreedsHistoryRepository historyRepository;
+  final ReportsHistoryRepository reportsHistoryRepository;
+  final QuizSessionHistoryRepository quizSessionHistoryRepository;
+  final StorageService storageService;
+
+  StreamSubscription<List<QuizResult>>? _savedBreedsSubscription;
+  StreamSubscription<List<QuizSession>>? _quizHistorySubscription;
 
   Future<void> _loadBreeds() async {
     try {
@@ -22,14 +44,92 @@ class ExploreCubit extends Cubit<ExploreState> {
       final sortedBreeds = List<Breed>.from(breeds)
         ..sort((first, second) => first.name.compareTo(second.name));
       emit(
-        ExploreLoaded(allBreeds: sortedBreeds, filteredBreeds: sortedBreeds),
+        ExploreLoaded(
+          allBreeds: sortedBreeds,
+          filteredBreeds: sortedBreeds,
+          recentlyViewedBreedIds: storageService.recentlyViewedBreedIds,
+        ),
       );
+      _watchSavedBreeds();
+      _watchQuizHistory();
+      _loadUnlockedReports().ignore();
     } on Object catch (_) {
       emit(const ExploreError());
     }
   }
 
   Future<void> retry() => _loadBreeds();
+
+  void _watchSavedBreeds() {
+    unawaited(_savedBreedsSubscription?.cancel());
+    _savedBreedsSubscription = historyRepository.watchHistory().listen(
+      (history) {
+        final currentState = state;
+        if (currentState is! ExploreLoaded) return;
+        emit(
+          currentState.copyWith(
+            savedBreedIds: history
+                .map((result) => result.topMatchBreed.id)
+                .toSet(),
+          ),
+        );
+      },
+      onError: (_, _) {},
+    );
+  }
+
+  void _watchQuizHistory() {
+    unawaited(_quizHistorySubscription?.cancel());
+    _quizHistorySubscription = quizSessionHistoryRepository
+        .watchHistory()
+        .listen(
+          (sessions) {
+            final currentState = state;
+            if (currentState is! ExploreLoaded) return;
+
+            emit(
+              currentState.copyWith(
+                latestQuizMatches: sessions.isEmpty
+                    ? const []
+                    : sessions.first.matches.take(3).toList(),
+              ),
+            );
+          },
+          onError: (_, _) {},
+        );
+  }
+
+  Future<void> _loadUnlockedReports() async {
+    try {
+      final reports = await reportsHistoryRepository.getUnlockedBreedReports();
+      final currentState = state;
+      if (currentState is! ExploreLoaded) return;
+
+      emit(
+        currentState.copyWith(
+          unlockedReportBreedIds: reports
+              .map((report) => report.breedId)
+              .toSet(),
+        ),
+      );
+    } on Object {
+      // The breed directory remains useful when personal report data is offline.
+    }
+  }
+
+  Future<void> refreshPersonalLibrary() => _loadUnlockedReports();
+
+  Future<void> recordRecentlyViewedBreed(String breedId) async {
+    final recentlyViewedBreedIds = await storageService.addRecentlyViewedBreed(
+      breedId,
+    );
+    final currentState = state;
+    if (currentState is! ExploreLoaded) return;
+
+    emit(
+      currentState.copyWith(recentlyViewedBreedIds: recentlyViewedBreedIds),
+    );
+  }
 
   void searchBreeds(String query) {
     final currentState = state;
@@ -229,5 +329,12 @@ class ExploreCubit extends Cubit<ExploreState> {
     return currentState.allBreeds
         .where((b) => currentState.selectedIds.contains(b.id))
         .toList();
+  }
+
+  @override
+  Future<void> close() async {
+    await _savedBreedsSubscription?.cancel();
+    await _quizHistorySubscription?.cancel();
+    return super.close();
   }
 }
