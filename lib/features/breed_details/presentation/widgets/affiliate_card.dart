@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,6 +11,8 @@ class AffiliateCard extends StatelessWidget {
     required this.imageUrl,
     required this.buttonText,
     required this.affiliateUrl,
+    required this.breedId,
+    required this.productType,
     super.key,
   });
 
@@ -17,8 +21,17 @@ class AffiliateCard extends StatelessWidget {
   final String imageUrl;
   final String buttonText;
   final String affiliateUrl;
+  final String breedId;
+  final String productType;
 
   Future<void> _launchUrl(BuildContext context) async {
+    sl<AnalyticsService>()
+        .logAffiliateProductTapped(
+          breedId: breedId,
+          productType: productType,
+        )
+        .ignore();
+
     try {
       final url = Uri.parse(affiliateUrl);
 
@@ -59,9 +72,13 @@ class AffiliateCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final backgroundColor = isDark ? AppColors.surfaceDark : AppColors.backgroundLight;
+    final backgroundColor = isDark
+        ? AppColors.surfaceDark
+        : AppColors.backgroundLight;
     final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
-    final subtitleColor = isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary;
+    final subtitleColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
 
     return GestureDetector(
       onTap: () => _launchUrl(context),

@@ -10,12 +10,14 @@ class BreedDetailsPage extends StatelessWidget {
     required this.breed,
     required this.matchPercentage,
     this.heroTag,
+    this.analyticsSource = 'breed_details',
     super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
   final String? heroTag;
+  final String analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class BreedDetailsPage extends StatelessWidget {
         heroTag: heroTag,
         breed: breed,
         matchPercentage: matchPercentage,
+        analyticsSource: analyticsSource,
       ),
     );
   }

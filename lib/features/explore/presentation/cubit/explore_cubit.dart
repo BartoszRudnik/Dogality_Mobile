@@ -137,6 +137,13 @@ class ExploreCubit extends Cubit<ExploreState> {
       return;
     }
 
+    final trimmedQuery = query.trim();
+    if (currentState.searchQuery.trim().isEmpty && trimmedQuery.isNotEmpty) {
+      analyticsService
+          .logBreedSearchUsed(queryLength: trimmedQuery.length)
+          .ignore();
+    }
+
     final newState = currentState.copyWith(searchQuery: query);
 
     _applyFilters(newState);
@@ -147,6 +154,13 @@ class ExploreCubit extends Cubit<ExploreState> {
     if (currentState is! ExploreLoaded) {
       return;
     }
+
+    analyticsService
+        .logBreedFilterApplied(
+          filtersCount: newFilter.labels.length,
+          sort: newFilter.sort.name,
+        )
+        .ignore();
 
     final newState = currentState.copyWith(filter: newFilter);
 
@@ -230,6 +244,15 @@ class ExploreCubit extends Cubit<ExploreState> {
 
     result.sort((first, second) => _compareBreeds(first, second, filter.sort));
 
+    if (result.isEmpty && currentState.filteredBreeds.isNotEmpty) {
+      analyticsService
+          .logExploreEmptyResults(
+            hasSearch: currentState.searchQuery.trim().isNotEmpty,
+            filtersCount: filter.labels.length,
+          )
+          .ignore();
+    }
+
     emit(currentState.copyWith(filteredBreeds: result));
   }
 
@@ -282,6 +305,9 @@ class ExploreCubit extends Cubit<ExploreState> {
     if (currentState is! ExploreLoaded) return;
 
     final newMode = !currentState.isSelectionMode;
+    if (newMode) {
+      analyticsService.logComparisonModeStarted(source: 'explore').ignore();
+    }
     emit(
       currentState.copyWith(
         isSelectionMode: newMode,
@@ -295,6 +321,7 @@ class ExploreCubit extends Cubit<ExploreState> {
     if (currentState is! ExploreLoaded) return;
 
     emit(currentState.copyWith(isSelectionMode: true, selectedIds: {}));
+    analyticsService.logComparisonModeStarted(source: 'explore').ignore();
   }
 
   void completeComparisonSelection() {
@@ -320,6 +347,14 @@ class ExploreCubit extends Cubit<ExploreState> {
     }
 
     emit(currentState.copyWith(selectedIds: newSelection));
+    if (newSelection.contains(breedId)) {
+      analyticsService
+          .logComparisonBreedSelected(
+            breedId: breedId,
+            selectedCount: newSelection.length,
+          )
+          .ignore();
+    }
   }
 
   List<Breed> getSelectedBreeds() {

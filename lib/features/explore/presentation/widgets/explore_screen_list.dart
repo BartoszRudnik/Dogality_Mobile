@@ -47,13 +47,25 @@ class ExploreScreenList extends StatelessWidget {
       final loadedState = state as ExploreLoaded;
       final cubit = context.read<ExploreCubit>();
 
-      Future<void> openBreed(Breed breed, {int matchPercentage = 0}) async {
+      Future<void> openBreed(
+        Breed breed, {
+        int matchPercentage = 0,
+        String source = 'explore_catalog',
+      }) async {
         cubit.recordRecentlyViewedBreed(breed.id).ignore();
+        cubit.analyticsService
+            .logBreedDetailsViewed(
+              breedId: breed.id,
+              source: source,
+              matchPercentage: matchPercentage,
+            )
+            .ignore();
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => BreedDetailsPage(
               breed: breed,
               matchPercentage: matchPercentage,
+              analyticsSource: source,
             ),
             settings: const RouteSettings(name: 'BreedDetailsPage'),
           ),
@@ -341,7 +353,12 @@ class _ExplorePersonalSections extends StatelessWidget {
   final List<QuizMatch> latestQuizMatches;
   final List<Breed> savedBreeds;
   final List<Breed> recentlyViewedBreeds;
-  final Future<void> Function(Breed breed, {int matchPercentage}) onBreedTapped;
+  final Future<void> Function(
+    Breed breed, {
+    int matchPercentage,
+    String source,
+  })
+  onBreedTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -353,6 +370,7 @@ class _ExplorePersonalSections extends StatelessWidget {
             _PersonalBreedSection(
               title: 'Your quiz matches',
               subtitle: 'From your latest quiz',
+              source: 'explore_quiz_matches',
               items: latestQuizMatches
                   .map(
                     (match) => _PersonalBreedItem(
@@ -369,6 +387,7 @@ class _ExplorePersonalSections extends StatelessWidget {
             const SizedBox(height: 24),
             _PersonalBreedSection(
               title: 'Recently viewed',
+              source: 'explore_recently_viewed',
               items: recentlyViewedBreeds
                   .map(
                     (breed) => _PersonalBreedItem(
@@ -384,6 +403,7 @@ class _ExplorePersonalSections extends StatelessWidget {
             const SizedBox(height: 24),
             _PersonalBreedSection(
               title: 'Saved breeds',
+              source: 'explore_saved_breeds',
               items: savedBreeds
                   .take(6)
                   .map(
@@ -409,13 +429,20 @@ class _PersonalBreedSection extends StatelessWidget {
     required this.title,
     required this.items,
     required this.onBreedTapped,
+    required this.source,
     this.subtitle,
   });
 
   final String title;
   final String? subtitle;
   final List<_PersonalBreedItem> items;
-  final Future<void> Function(Breed breed, {int matchPercentage}) onBreedTapped;
+  final Future<void> Function(
+    Breed breed, {
+    int matchPercentage,
+    String source,
+  })
+  onBreedTapped;
+  final String source;
 
   @override
   Widget build(BuildContext context) {
@@ -464,6 +491,7 @@ class _PersonalBreedSection extends StatelessWidget {
                 onTap: () => onBreedTapped(
                   item.breed,
                   matchPercentage: item.matchPercentage,
+                  source: source,
                 ),
               );
             },
