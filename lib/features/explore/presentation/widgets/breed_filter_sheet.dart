@@ -21,98 +21,133 @@ class BreedFilterSheet extends HookWidget {
 
     final tempFilter = useState<BreedFilter>(initialFilter);
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            'Filter breeds',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.82,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Filter breeds',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 24),
-          FilterSizeChips(
-            currentSizeFilter: tempFilter.value.sizeFilter,
-            onSizeSelected: (newSize) {
-              if (newSize == null) {
-                tempFilter.value = BreedFilter(
-                  minProtectiveness: tempFilter.value.minProtectiveness,
-                  maxEnergy: tempFilter.value.maxEnergy,
-                );
-              } else {
-                tempFilter.value = tempFilter.value.copyWith(
-                  sizeFilter: newSize,
-                );
-              }
-            },
-          ),
-          const Divider(height: 32),
-          FilterSliderSection(
-            title: 'Min protectiveness level',
-            value: tempFilter.value.minProtectiveness?.toDouble() ?? 0,
-            max: 5,
-            label: tempFilter.value.minProtectiveness?.toString() ?? '',
-            onChanged: (val) {
-              if (val == 0) {
-                tempFilter.value = BreedFilter(
-                  maxEnergy: tempFilter.value.maxEnergy,
-                  sizeFilter: tempFilter.value.sizeFilter,
-                );
-              } else {
-                tempFilter.value = tempFilter.value.copyWith(
-                  minProtectiveness: val.toInt(),
-                );
-              }
-            },
-          ),
-          const Divider(height: 32),
-          FilterSliderSection(
-            title: 'Max energy level',
-            value: tempFilter.value.maxEnergy?.toDouble() ?? 0,
-            max: 5,
-            label: tempFilter.value.maxEnergy?.toString() ?? '',
-            onChanged: (val) {
-              if (val == 0) {
-                tempFilter.value = BreedFilter(
-                  minProtectiveness: tempFilter.value.minProtectiveness,
-                  sizeFilter: tempFilter.value.sizeFilter,
-                );
-              } else {
-                tempFilter.value = tempFilter.value.copyWith(
-                  maxEnergy: val.toInt(),
-                );
-              }
-            },
-          ),
-          const SizedBox(height: 32),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () {
-                    contextCubit.clearFilters();
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Clear filters'),
-                ),
+            const SizedBox(height: 16),
+            Expanded(
+              child: ListView(
+                children: [
+                  Text('Quick picks', style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: BreedQuickFilter.values.map((filter) {
+                      final isSelected = tempFilter.value.quickFilters.contains(
+                        filter,
+                      );
+                      return FilterChip(
+                        label: Text(filter.label),
+                        selected: isSelected,
+                        onSelected: (selected) {
+                          tempFilter.value = tempFilter.value.withQuickFilter(
+                            filter,
+                            enabled: selected,
+                          );
+                        },
+                      );
+                    }).toList(),
+                  ),
+                  const Divider(height: 32),
+                  FilterSizeChips(
+                    currentSizeFilter: tempFilter.value.sizeFilter,
+                    onSizeSelected: (newSize) {
+                      if (newSize == null) {
+                        tempFilter.value = BreedFilter(
+                          maxEnergy: tempFilter.value.maxEnergy,
+                          quickFilters: tempFilter.value.quickFilters,
+                          sort: tempFilter.value.sort,
+                        );
+                      } else {
+                        tempFilter.value = tempFilter.value.copyWith(
+                          sizeFilter: newSize,
+                        );
+                      }
+                    },
+                  ),
+                  const Divider(height: 32),
+                  FilterSliderSection(
+                    title: 'Energy level',
+                    value: tempFilter.value.maxEnergy?.toDouble() ?? 0,
+                    max: 5,
+                    label: tempFilter.value.maxEnergy == null
+                        ? 'Any'
+                        : 'Up to ${tempFilter.value.maxEnergy}/5',
+                    onChanged: (val) {
+                      if (val == 0) {
+                        tempFilter.value = BreedFilter(
+                          sizeFilter: tempFilter.value.sizeFilter,
+                          quickFilters: tempFilter.value.quickFilters,
+                          sort: tempFilter.value.sort,
+                        );
+                      } else {
+                        tempFilter.value = tempFilter.value.copyWith(
+                          maxEnergy: val.toInt(),
+                        );
+                      }
+                    },
+                  ),
+                  const Divider(height: 32),
+                  Text('Sort by', style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: BreedSort.values.map((sort) {
+                      return ChoiceChip(
+                        label: Text(sort.label),
+                        selected: tempFilter.value.sort == sort,
+                        onSelected: (selected) {
+                          if (selected) {
+                            tempFilter.value = tempFilter.value.copyWith(
+                              sort: sort,
+                            );
+                          }
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ],
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: FilledButton(
-                  onPressed: () {
-                    contextCubit.updateFilter(tempFilter.value);
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Show results'),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () {
+                      contextCubit.clearFilters();
+                      Navigator.pop(context);
+                    },
+                    child: const Text('Clear filters'),
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+                const SizedBox(width: 16),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () {
+                      contextCubit.updateFilter(tempFilter.value);
+                      Navigator.pop(context);
+                    },
+                    child: const Text('Show results'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

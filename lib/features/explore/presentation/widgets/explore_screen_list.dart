@@ -1,6 +1,7 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -115,27 +116,50 @@ class ExploreScreenList extends StatelessWidget {
                           child: DogImage(
                             borderRadius: BorderRadius.circular(8),
                             imageUrl: breed.imageUrlEndpoint,
-                            width: 70,
-                            height: 70,
+                            width: 88,
+                            height: 88,
                           ),
                         ),
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
+                            padding: const EdgeInsets.fromLTRB(
+                              12,
+                              10,
+                              8,
+                              10,
                             ),
-                            child: Text(
-                              breed.name,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  breed.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: _cardTraits(breed)
+                                      .map(
+                                        (trait) => _BreedTraitChip(
+                                          label: trait,
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                         if (!isSelectionMode)
                           Padding(
-                            padding: const EdgeInsets.only(right: 16),
+                            padding: const EdgeInsets.only(right: 12),
                             child: Icon(
                               Icons.chevron_right,
                               color: isDark
@@ -155,6 +179,57 @@ class ExploreScreenList extends StatelessWidget {
       );
     }
     return const SizedBox.shrink();
+  }
+
+  List<String> _cardTraits(Breed breed) {
+    final size = switch (breed.specs.size) {
+      <= 2 => 'Small',
+      3 => 'Medium',
+      _ => 'Large',
+    };
+    final energy = switch (breed.specs.energyLevel) {
+      <= 2 => 'Low energy',
+      3 => 'Moderate energy',
+      _ => 'High energy',
+    };
+    final lifestyleTrait = breed.specs.kidsFriendly >= 4
+        ? 'Family-friendly'
+        : breed.specs.trainability >= 4
+        ? 'Easy to train'
+        : breed.specs.groomingNeeds <= 2
+        ? 'Low grooming'
+        : breed.specs.barkingLevel <= 2
+        ? 'Quieter'
+        : 'Independent';
+
+    return [size, energy, lifestyleTrait];
+  }
+}
+
+class _BreedTraitChip extends StatelessWidget {
+  const _BreedTraitChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: isDark
+            ? AppColors.primary.withValues(alpha: 0.18)
+            : const Color(0xFFE0F2F1),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: isDark ? Colors.white : AppColors.primary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
   }
 }
 

@@ -21,12 +21,20 @@ void main() {
       const filter = BreedFilter(
         sizeFilter: BreedSizeFilter.small,
         maxEnergy: 3,
-        minProtectiveness: 4,
+        quickFilters: {
+          BreedQuickFilter.familyFriendly,
+          BreedQuickFilter.lowGrooming,
+        },
       );
 
       expect(
         filter.labels,
-        ['Small size', 'Energy up to 3/5', 'Protectiveness 4+/5'],
+        [
+          'Small size',
+          'Energy up to 3/5',
+          'Good with kids',
+          'Low grooming',
+        ],
       );
     });
   });
