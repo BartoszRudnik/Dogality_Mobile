@@ -53,13 +53,6 @@ class ExploreScreenList extends StatelessWidget {
         String source = 'explore_catalog',
       }) async {
         cubit.recordRecentlyViewedBreed(breed.id).ignore();
-        cubit.analyticsService
-            .logBreedDetailsViewed(
-              breedId: breed.id,
-              source: source,
-              matchPercentage: matchPercentage,
-            )
-            .ignore();
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => BreedDetailsPage(
@@ -167,6 +160,7 @@ class ExploreScreenList extends StatelessWidget {
                                 imageUrl: breed.imageUrlEndpoint,
                                 width: 88,
                                 height: 88,
+                                useHero: false,
                               ),
                             ),
                             Expanded(
@@ -549,6 +543,7 @@ class _PersonalBreedCard extends StatelessWidget {
                   imageUrl: item.breed.imageUrlEndpoint,
                   width: double.infinity,
                   height: double.infinity,
+                  useHero: false,
                 ),
               ),
               Padding(

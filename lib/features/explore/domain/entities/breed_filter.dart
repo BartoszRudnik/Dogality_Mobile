@@ -93,12 +93,16 @@ class BreedFilter extends Equatable {
   }
 
   bool get isActive =>
-      maxEnergy != null || sizeFilter != null || quickFilters.isNotEmpty;
+      maxEnergy != null ||
+      sizeFilter != null ||
+      quickFilters.isNotEmpty ||
+      sort != BreedSort.alphabetical;
 
   List<String> get labels => [
     if (sizeFilter != null) '${sizeFilter!.label} size',
     if (maxEnergy != null) 'Energy up to $maxEnergy/5',
     ...quickFilters.map((filter) => filter.label),
+    if (sort != BreedSort.alphabetical) 'Sort: ${sort.label}',
   ];
 
   @override

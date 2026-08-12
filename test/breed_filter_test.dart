@@ -37,5 +37,12 @@ void main() {
         ],
       );
     });
+
+    test('treats a non-default sort as a visible active choice', () {
+      const filter = BreedFilter(sort: BreedSort.lowGrooming);
+
+      expect(filter.isActive, isTrue);
+      expect(filter.labels, ['Sort: Low grooming']);
+    });
   });
 }
