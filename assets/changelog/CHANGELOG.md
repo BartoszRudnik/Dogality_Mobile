@@ -42,3 +42,9 @@
 - Improved training progress, streaks, safe deletion with Undo and the next-plan experience after completing a routine.
 - Added a clearer My Dogs Premium subscription flow with live store pricing, restore purchases and better retry states.
 - Improved accessibility and small-screen usability across the My Dogs setup, training and Premium screens.
+
+## v1.0.8
+- Improved the reliability of AI breed reports — one unlocked report per breed is now available across your quiz results and breed details.
+- Improved report privacy and purchase protection: reports remain available only to the account that unlocked them.
+- Improved account deletion, photo permissions and offline startup reliability.
+- Bug fixes and stability improvements.
