@@ -357,7 +357,14 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerFactory<ExploreCubit>(
-      () => ExploreCubit(repository: sl(), analyticsService: sl()),
+      () => ExploreCubit(
+        repository: sl(),
+        analyticsService: sl(),
+        historyRepository: sl(),
+        reportsHistoryRepository: sl(),
+        quizSessionHistoryRepository: sl(),
+        storageService: sl(),
+      ),
     )
     ..registerFactory<BreedsHistoryCubit>(
       () => BreedsHistoryCubit(repository: sl()),

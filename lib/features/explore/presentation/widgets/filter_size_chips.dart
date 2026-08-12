@@ -1,19 +1,20 @@
+import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class FilterSizeChips extends StatelessWidget {
   const FilterSizeChips({
-    required this.currentSize,
+    required this.currentSizeFilter,
     required this.onSizeSelected,
     super.key,
   });
-  final int? currentSize;
-  final ValueChanged<int?> onSizeSelected;
+  final BreedSizeFilter? currentSizeFilter;
+  final ValueChanged<BreedSizeFilter?> onSizeSelected;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const sizes = {'Small': 1, 'Medium': 3, 'Large': 5};
+    const sizes = BreedSizeFilter.values;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -22,12 +23,12 @@ class FilterSizeChips extends StatelessWidget {
         const SizedBox(height: 12),
         Wrap(
           spacing: 10,
-          children: sizes.keys.map((size) {
-            final isSelected = currentSize == sizes[size];
+          children: sizes.map((size) {
+            final isSelected = currentSizeFilter == size;
 
             return ChoiceChip(
               label: Text(
-                size,
+                size.label,
                 style: isSelected
                     ? const TextStyle(color: AppColors.surfaceLight)
                     : null,
@@ -35,7 +36,7 @@ class FilterSizeChips extends StatelessWidget {
               checkmarkColor: AppColors.surfaceLight,
               selected: isSelected,
               onSelected: (selected) {
-                onSizeSelected(selected ? sizes[size] : null);
+                onSizeSelected(selected ? size : null);
               },
             );
           }).toList(),

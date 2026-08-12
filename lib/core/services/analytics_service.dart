@@ -156,6 +156,102 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logExploreViewed() async {
+    await _analytics.logEvent(name: 'explore_viewed');
+  }
+
+  Future<void> logBreedSearchUsed({required int queryLength}) async {
+    await _analytics.logEvent(
+      name: 'breed_search_used',
+      parameters: {'query_length': queryLength},
+    );
+  }
+
+  Future<void> logBreedFilterApplied({
+    required int filtersCount,
+    required String sort,
+  }) async {
+    await _analytics.logEvent(
+      name: 'breed_filter_applied',
+      parameters: {'filters_count': filtersCount, 'sort': sort},
+    );
+  }
+
+  Future<void> logExploreEmptyResults({
+    required bool hasSearch,
+    required int filtersCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'explore_empty_results',
+      parameters: {
+        'has_search': hasSearch ? 1 : 0,
+        'filters_count': filtersCount,
+      },
+    );
+  }
+
+  Future<void> logBreedDetailsViewed({
+    required String breedId,
+    required String source,
+    required int matchPercentage,
+  }) async {
+    await _analytics.logEvent(
+      name: 'breed_details_viewed',
+      parameters: {
+        'breed_id': breedId,
+        'source': source,
+        'match_percentage': matchPercentage,
+      },
+    );
+  }
+
+  Future<void> logBreedSavedFromExplore({
+    required String breedId,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'breed_saved_from_explore',
+      parameters: {'breed_id': breedId, 'source': source},
+    );
+  }
+
+  Future<void> logComparisonModeStarted({required String source}) async {
+    await _analytics.logEvent(
+      name: 'comparison_mode_started',
+      parameters: {'source': source},
+    );
+  }
+
+  Future<void> logComparisonBreedSelected({
+    required String breedId,
+    required int selectedCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'comparison_breed_selected',
+      parameters: {'breed_id': breedId, 'selected_count': selectedCount},
+    );
+  }
+
+  Future<void> logAffiliateProductTapped({
+    required String breedId,
+    required String productType,
+  }) async {
+    await _analytics.logEvent(
+      name: 'affiliate_product_tapped',
+      parameters: {'breed_id': breedId, 'product_type': productType},
+    );
+  }
+
+  Future<void> logPersonalizeReportTapped({
+    required String breedId,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'personalize_report_tapped',
+      parameters: {'breed_id': breedId, 'source': source},
+    );
+  }
+
   Future<void> logComparisonStarted({
     required String breedA,
     required String breedB,

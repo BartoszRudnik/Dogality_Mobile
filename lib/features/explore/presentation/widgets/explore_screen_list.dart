@@ -1,6 +1,8 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +17,9 @@ class ExploreScreenList extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final cardBaseColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final cardBaseColor = isDark
+        ? AppColors.surfaceDark
+        : AppColors.surfaceLight;
     final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
     const selectedBorderColor = AppColors.primary;
 
@@ -31,109 +35,684 @@ class ExploreScreenList extends StatelessWidget {
       );
     }
     if (state is ExploreError) {
-      final errorState = state as ExploreError;
-
       return SliverFillRemaining(
-        child: Center(child: Text(errorState.message)),
+        hasScrollBody: false,
+        child: _ExploreLoadError(
+          onRetry: context.read<ExploreCubit>().retry,
+        ),
       );
     }
 
     if (state is ExploreLoaded) {
       final loadedState = state as ExploreLoaded;
+      final cubit = context.read<ExploreCubit>();
 
-      return SliverPadding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
-        sliver: SliverList(
-          delegate: SliverChildBuilderDelegate(
-            (context, index) {
-              final breed = loadedState.filteredBreeds[index];
-              final isSelected = loadedState.selectedIds.contains(breed.id);
-              final isSelectionMode = loadedState.isSelectionMode;
+      Future<void> openBreed(
+        Breed breed, {
+        int matchPercentage = 0,
+        String source = 'explore_catalog',
+      }) async {
+        cubit.recordRecentlyViewedBreed(breed.id).ignore();
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => BreedDetailsPage(
+              breed: breed,
+              matchPercentage: matchPercentage,
+              analyticsSource: source,
+            ),
+            settings: const RouteSettings(name: 'BreedDetailsPage'),
+          ),
+        );
+        cubit.refreshPersonalLibrary().ignore();
+      }
 
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: GestureDetector(
-                  onTap: () async {
-                    if (isSelectionMode) {
-                      context.read<ExploreCubit>().toggleBreedSelection(
-                        breed.id,
-                      );
-                    } else {
-                      await Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => BreedDetailsPage(
-                            breed: breed,
-                            matchPercentage: 0,
-                          ),
-                          settings: const RouteSettings(
-                            name: 'BreedDetailsPage',
+      if (loadedState.filteredBreeds.isEmpty) {
+        return SliverFillRemaining(
+          hasScrollBody: false,
+          child: _ExploreEmptyState(
+            searchQuery: loadedState.searchQuery,
+            filterLabels: loadedState.filter.labels,
+            onClear: context.read<ExploreCubit>().clearSearchAndFilters,
+          ),
+        );
+      }
+
+      final shouldShowPersonalSections =
+          !loadedState.isSelectionMode &&
+          loadedState.searchQuery.isEmpty &&
+          !loadedState.filter.isActive;
+      final savedBreeds = loadedState.allBreeds
+          .where((breed) => loadedState.savedBreedIds.contains(breed.id))
+          .toList();
+      final recentlyViewedBreeds = _breedsForIds(
+        loadedState.recentlyViewedBreedIds,
+        loadedState.allBreeds,
+      );
+
+      return SliverMainAxisGroup(
+        slivers: [
+          if (shouldShowPersonalSections &&
+              (loadedState.latestQuizMatches.isNotEmpty ||
+                  savedBreeds.isNotEmpty ||
+                  recentlyViewedBreeds.isNotEmpty))
+            SliverToBoxAdapter(
+              child: _ExplorePersonalSections(
+                latestQuizMatches: loadedState.latestQuizMatches,
+                savedBreeds: savedBreeds,
+                recentlyViewedBreeds: recentlyViewedBreeds,
+                onBreedTapped: openBreed,
+              ),
+            ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final breed = loadedState.filteredBreeds[index];
+                  final isSelected = loadedState.selectedIds.contains(breed.id);
+                  final isSelectionMode = loadedState.isSelectionMode;
+                  final isSaved = loadedState.savedBreedIds.contains(breed.id);
+                  final hasUnlockedReport = loadedState.unlockedReportBreedIds
+                      .contains(breed.id);
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: GestureDetector(
+                      onTap: () async {
+                        if (isSelectionMode) {
+                          context.read<ExploreCubit>().toggleBreedSelection(
+                            breed.id,
+                          );
+                        } else {
+                          await openBreed(breed);
+                        }
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        decoration: BoxDecoration(
+                          color: isSelected ? selectedBgColor : cardBaseColor,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected
+                                ? selectedBorderColor
+                                : borderColor,
+                            width: isSelected ? 2 : 1,
                           ),
                         ),
-                      );
-                    }
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    decoration: BoxDecoration(
-                      color: isSelected ? selectedBgColor : cardBaseColor,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: isSelected ? selectedBorderColor : borderColor,
-                        width: isSelected ? 2 : 1,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        if (isSelectionMode)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 16),
-                            child: Icon(
-                              isSelected ? Icons.check_circle : Icons.radio_button_unchecked,
-                              color: isSelected ? AppColors.primary : Colors.grey[400],
-                            ),
-                          ),
-                        Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: DogImage(
-                            borderRadius: BorderRadius.circular(8),
-                            imageUrl: breed.imageUrlEndpoint,
-                            width: 70,
-                            height: 70,
-                          ),
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
-                            child: Text(
-                              breed.name,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
+                        child: Row(
+                          children: [
+                            if (isSelectionMode)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16),
+                                child: Icon(
+                                  isSelected
+                                      ? Icons.check_circle
+                                      : Icons.radio_button_unchecked,
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : Colors.grey[400],
+                                ),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: DogImage(
+                                borderRadius: BorderRadius.circular(8),
+                                imageUrl: breed.imageUrlEndpoint,
+                                width: 88,
+                                height: 88,
+                                useHero: false,
                               ),
                             ),
-                          ),
-                        ),
-                        if (!isSelectionMode)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 16),
-                            child: Icon(
-                              Icons.chevron_right,
-                              color: isDark ? Colors.grey[600] : Colors.grey[300],
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  12,
+                                  10,
+                                  8,
+                                  10,
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            breed.name,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: theme.textTheme.titleMedium
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 16,
+                                                ),
+                                          ),
+                                        ),
+                                        if (isSaved)
+                                          const Padding(
+                                            padding: EdgeInsets.only(left: 6),
+                                            child: Tooltip(
+                                              message: 'Saved breed',
+                                              child: Icon(
+                                                Icons.favorite,
+                                                size: 16,
+                                                color: AppColors.error,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 6,
+                                      children: _cardTraits(breed)
+                                          .map(
+                                            (trait) => _BreedTraitChip(
+                                              label: trait,
+                                            ),
+                                          )
+                                          .toList(),
+                                    ),
+                                    if (hasUnlockedReport) ...[
+                                      const SizedBox(height: 7),
+                                      const _ReportUnlockedBadge(),
+                                    ],
+                                  ],
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
+                            if (!isSelectionMode)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: Icon(
+                                  Icons.chevron_right,
+                                  color: isDark
+                                      ? Colors.grey[600]
+                                      : Colors.grey[300],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              );
-            },
-            childCount: loadedState.filteredBreeds.length,
+                  );
+                },
+                childCount: loadedState.filteredBreeds.length,
+              ),
+            ),
           ),
-        ),
+        ],
       );
     }
     return const SizedBox.shrink();
+  }
+
+  List<String> _cardTraits(Breed breed) {
+    final size = switch (breed.specs.size) {
+      <= 2 => 'Small',
+      3 => 'Medium',
+      _ => 'Large',
+    };
+    final energy = switch (breed.specs.energyLevel) {
+      <= 2 => 'Low energy',
+      3 => 'Moderate energy',
+      _ => 'High energy',
+    };
+    final lifestyleTrait = breed.specs.kidsFriendly >= 4
+        ? 'Family-friendly'
+        : breed.specs.trainability >= 4
+        ? 'Easy to train'
+        : breed.specs.groomingNeeds <= 2
+        ? 'Low grooming'
+        : breed.specs.barkingLevel <= 2
+        ? 'Quieter'
+        : 'Independent';
+
+    return [size, energy, lifestyleTrait];
+  }
+
+  List<Breed> _breedsForIds(Iterable<String> ids, List<Breed> allBreeds) {
+    final breedsById = {for (final breed in allBreeds) breed.id: breed};
+    return ids.map((id) => breedsById[id]).whereType<Breed>().toList();
+  }
+}
+
+class _BreedTraitChip extends StatelessWidget {
+  const _BreedTraitChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: isDark
+            ? AppColors.primary.withValues(alpha: 0.18)
+            : const Color(0xFFE0F2F1),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: isDark ? Colors.white : AppColors.primary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
+class _ReportUnlockedBadge extends StatelessWidget {
+  const _ReportUnlockedBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.success.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.lock_open_rounded, size: 13, color: AppColors.success),
+          SizedBox(width: 4),
+          Text(
+            'Report unlocked',
+            style: TextStyle(
+              color: AppColors.success,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ExplorePersonalSections extends StatelessWidget {
+  const _ExplorePersonalSections({
+    required this.latestQuizMatches,
+    required this.savedBreeds,
+    required this.recentlyViewedBreeds,
+    required this.onBreedTapped,
+  });
+
+  final List<QuizMatch> latestQuizMatches;
+  final List<Breed> savedBreeds;
+  final List<Breed> recentlyViewedBreeds;
+  final Future<void> Function(
+    Breed breed, {
+    int matchPercentage,
+    String source,
+  })
+  onBreedTapped;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(
+        children: [
+          if (latestQuizMatches.isNotEmpty)
+            _PersonalBreedSection(
+              title: 'Your quiz matches',
+              subtitle: 'From your latest quiz',
+              source: 'explore_quiz_matches',
+              items: latestQuizMatches
+                  .map(
+                    (match) => _PersonalBreedItem(
+                      breed: match.breed,
+                      caption: '${match.percentage}% match',
+                      accent: AppColors.primary,
+                      matchPercentage: match.percentage,
+                    ),
+                  )
+                  .toList(),
+              onBreedTapped: onBreedTapped,
+            ),
+          if (recentlyViewedBreeds.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            _PersonalBreedSection(
+              title: 'Recently viewed',
+              source: 'explore_recently_viewed',
+              items: recentlyViewedBreeds
+                  .map(
+                    (breed) => _PersonalBreedItem(
+                      breed: breed,
+                      caption: 'View details',
+                    ),
+                  )
+                  .toList(),
+              onBreedTapped: onBreedTapped,
+            ),
+          ],
+          if (savedBreeds.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            _PersonalBreedSection(
+              title: 'Saved breeds',
+              source: 'explore_saved_breeds',
+              items: savedBreeds
+                  .take(6)
+                  .map(
+                    (breed) => _PersonalBreedItem(
+                      breed: breed,
+                      caption: 'Saved',
+                      icon: Icons.favorite,
+                      accent: AppColors.error,
+                    ),
+                  )
+                  .toList(),
+              onBreedTapped: onBreedTapped,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PersonalBreedSection extends StatelessWidget {
+  const _PersonalBreedSection({
+    required this.title,
+    required this.items,
+    required this.onBreedTapped,
+    required this.source,
+    this.subtitle,
+  });
+
+  final String title;
+  final String? subtitle;
+  final List<_PersonalBreedItem> items;
+  final Future<void> Function(
+    Breed breed, {
+    int matchPercentage,
+    String source,
+  })
+  onBreedTapped;
+  final String source;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              if (subtitle != null)
+                Text(
+                  subtitle!,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: isDark
+                        ? AppColors.textDarkSecondary
+                        : AppColors.textLightSecondary,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 172,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: items.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final item = items[index];
+              return _PersonalBreedCard(
+                item: item,
+                onTap: () => onBreedTapped(
+                  item.breed,
+                  matchPercentage: item.matchPercentage,
+                  source: source,
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PersonalBreedItem {
+  const _PersonalBreedItem({
+    required this.breed,
+    required this.caption,
+    this.icon,
+    this.accent,
+    this.matchPercentage = 0,
+  });
+
+  final Breed breed;
+  final String caption;
+  final IconData? icon;
+  final Color? accent;
+  final int matchPercentage;
+}
+
+class _PersonalBreedCard extends StatelessWidget {
+  const _PersonalBreedCard({required this.item, required this.onTap});
+
+  final _PersonalBreedItem item;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = item.accent ?? AppColors.primary;
+
+    return SizedBox(
+      width: 148,
+      child: Material(
+        color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: DogImage(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
+                  ),
+                  imageUrl: item.breed.imageUrlEndpoint,
+                  width: double.infinity,
+                  height: double.infinity,
+                  useHero: false,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.breed.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Row(
+                      children: [
+                        if (item.icon != null) ...[
+                          Icon(item.icon, size: 12, color: accent),
+                          const SizedBox(width: 4),
+                        ],
+                        Expanded(
+                          child: Text(
+                            item.caption,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: accent,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ExploreEmptyState extends StatelessWidget {
+  const _ExploreEmptyState({
+    required this.searchQuery,
+    required this.filterLabels,
+    required this.onClear,
+  });
+
+  final String searchQuery;
+  final List<String> filterLabels;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final detailColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+    final activeCriteria = [
+      if (searchQuery.isNotEmpty) 'Search: “$searchQuery”',
+      ...filterLabels,
+    ];
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.search_off_rounded,
+              size: 56,
+              color: detailColor,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No breeds match these filters',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Try a different search or broaden your filters.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: detailColor),
+            ),
+            if (activeCriteria.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: activeCriteria
+                    .map(
+                      (criterion) => Chip(
+                        label: Text(criterion),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: onClear,
+              icon: const Icon(Icons.restart_alt_rounded),
+              label: const Text('Clear search and filters'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ExploreLoadError extends StatelessWidget {
+  const _ExploreLoadError({required this.onRetry});
+
+  final Future<void> Function() onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final detailColor = Theme.of(context).brightness == Brightness.dark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.cloud_off_rounded,
+              size: 56,
+              color: detailColor,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'We couldn’t load breeds',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Check your connection and try again.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: detailColor),
+            ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Try again'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

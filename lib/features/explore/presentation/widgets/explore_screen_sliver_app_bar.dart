@@ -1,43 +1,67 @@
+import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_filter_sheet.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class ExploreScreenSliverAppBar extends StatelessWidget {
+class ExploreScreenSliverAppBar extends HookWidget {
   const ExploreScreenSliverAppBar({
     required this.isSelectionMode,
     required this.count,
+    required this.searchQuery,
+    required this.filter,
     super.key,
   });
 
   final bool isSelectionMode;
   final int count;
+  final String searchQuery;
+  final BreedFilter filter;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final searchController = useTextEditingController(text: searchQuery);
+
+    useEffect(
+      () {
+        if (searchController.text != searchQuery) {
+          searchController.value = TextEditingValue(
+            text: searchQuery,
+            selection: TextSelection.collapsed(offset: searchQuery.length),
+          );
+        }
+        return null;
+      },
+      [searchQuery],
+    );
 
     final textColor = isDark ? AppColors.textDarkPrimary : AppColors.secondary;
     const cancelColor = AppColors.error;
     const actionColor = AppColors.primary;
-    final searchFillColor = isDark ? Colors.grey[800] : AppColors.backgroundLight;
+    final searchFillColor = isDark
+        ? Colors.grey[800]
+        : AppColors.backgroundLight;
+    final hasDiscoverabilityContext = searchQuery.isNotEmpty || filter.isActive;
+    final selectionSummary = [
+      if (searchQuery.isNotEmpty) 'Search: “$searchQuery”',
+      ...filter.labels,
+    ].join(' · ');
 
     return SliverAppBar(
       pinned: true,
       floating: true,
       snap: true,
-      expandedHeight: isSelectionMode ? 100.0 : 120.0,
+      expandedHeight: isSelectionMode ? 132 : 120,
       backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       flexibleSpace: FlexibleSpaceBar(
         centerTitle: false,
-        titlePadding: const EdgeInsets.only(
-          left: 16,
-          bottom: 64,
-        ),
+        titlePadding: const EdgeInsets.only(left: 16, bottom: 72),
         title: Text(
           'Dogopedia',
           style: theme.textTheme.headlineMedium?.copyWith(
@@ -52,7 +76,8 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
           padding: const EdgeInsets.only(right: 16),
           child: Center(
             child: TextButton.icon(
-              onPressed: () => context.read<ExploreCubit>().toggleSelectionMode(),
+              onPressed: () =>
+                  context.read<ExploreCubit>().toggleSelectionMode(),
               icon: Icon(
                 isSelectionMode ? Icons.close : Icons.compare_arrows,
                 size: 20,
@@ -78,27 +103,28 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
         ),
       ],
       bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(60),
+        preferredSize: Size.fromHeight(isSelectionMode ? 92 : 60),
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-
           color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (!isSelectionMode)
-                Row(
+          child: isSelectionMode
+              ? _SelectionModeSummary(
+                  count: count,
+                  summary: selectionSummary,
+                  hasDiscoverabilityContext: hasDiscoverabilityContext,
+                )
+              : Row(
                   children: [
                     Expanded(
                       child: SizedBox(
                         height: 44,
                         child: TextField(
-                          onChanged: (value) => context.read<ExploreCubit>().searchBreeds(value),
+                          controller: searchController,
+                          onChanged: context.read<ExploreCubit>().searchBreeds,
                           style: theme.textTheme.bodyMedium,
-                          textAlignVertical: TextAlignVertical.center, // Centrowanie tekstu
+                          textAlignVertical: TextAlignVertical.center,
                           decoration: InputDecoration(
-                            hintText: 'Search breeds...',
+                            hintText: 'Search breeds…',
                             hintStyle: theme.textTheme.bodyMedium?.copyWith(
                               color: Colors.grey,
                             ),
@@ -107,6 +133,15 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                               color: Colors.grey,
                               size: 20,
                             ),
+                            suffixIcon: searchQuery.isEmpty
+                                ? null
+                                : IconButton(
+                                    tooltip: 'Clear search',
+                                    onPressed: () => context
+                                        .read<ExploreCubit>()
+                                        .searchBreeds(''),
+                                    icon: const Icon(Icons.close, size: 18),
+                                  ),
                             filled: true,
                             fillColor: searchFillColor,
                             border: OutlineInputBorder(
@@ -120,22 +155,17 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      icon: BlocBuilder<ExploreCubit, ExploreState>(
-                        builder: (context, state) {
-                          final isFilterActive = state is ExploreLoaded && state.filter.isActive;
-
-                          return Badge(
-                            isLabelVisible: isFilterActive,
-                            smallSize: 8,
-                            backgroundColor: Theme.of(context).primaryColor,
-                            child: Icon(
-                              Icons.tune_rounded,
-                              color: isFilterActive
-                                  ? Theme.of(context).primaryColor
-                                  : (isDark ? Colors.white : Colors.grey[700]),
-                            ),
-                          );
-                        },
+                      tooltip: 'Filter breeds',
+                      icon: Badge(
+                        isLabelVisible: filter.isActive,
+                        smallSize: 8,
+                        backgroundColor: Theme.of(context).primaryColor,
+                        child: Icon(
+                          Icons.tune_rounded,
+                          color: filter.isActive
+                              ? Theme.of(context).primaryColor
+                              : (isDark ? Colors.white : Colors.grey[700]),
+                        ),
                       ),
                       onPressed: () => showModalBottomSheet<void>(
                         context: context,
@@ -147,31 +177,60 @@ class ExploreScreenSliverAppBar extends StatelessWidget {
                             top: Radius.circular(20),
                           ),
                         ),
-                        builder: (_) {
-                          return BlocProvider.value(
-                            value: context.read<ExploreCubit>(),
-                            child: const BreedFilterSheet(),
-                          );
-                        },
+                        builder: (_) => BlocProvider.value(
+                          value: context.read<ExploreCubit>(),
+                          child: const BreedFilterSheet(),
+                        ),
                       ),
                     ),
                   ],
                 ),
-              if (isSelectionMode)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8, bottom: 8),
-                  child: Text(
-                    'Select exactly 2 breeds to compare.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.grey,
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-            ],
-          ),
         ),
       ),
+    );
+  }
+}
+
+class _SelectionModeSummary extends StatelessWidget {
+  const _SelectionModeSummary({
+    required this.count,
+    required this.summary,
+    required this.hasDiscoverabilityContext,
+  });
+
+  final int count;
+  final String summary;
+  final bool hasDiscoverabilityContext;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final secondaryColor = Theme.of(context).brightness == Brightness.dark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          count == 0
+              ? 'Select two breeds to compare.'
+              : '$count of 2 breeds selected.',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: secondaryColor,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        if (hasDiscoverabilityContext) ...[
+          const SizedBox(height: 6),
+          Text(
+            'Showing: $summary',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(color: secondaryColor),
+          ),
+        ],
+      ],
     );
   }
 }

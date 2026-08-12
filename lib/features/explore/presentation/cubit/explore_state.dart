@@ -1,6 +1,8 @@
 part of 'explore_cubit.dart';
 
 abstract class ExploreState extends Equatable {
+  const ExploreState();
+
   @override
   List<Object> get props => [];
 }
@@ -8,20 +10,21 @@ abstract class ExploreState extends Equatable {
 class ExploreLoading extends ExploreState {}
 
 class ExploreError extends ExploreState {
-  ExploreError(this.message);
-  final String message;
-  @override
-  List<Object> get props => [message];
+  const ExploreError();
 }
 
 class ExploreLoaded extends ExploreState {
-  ExploreLoaded({
+  const ExploreLoaded({
     required this.allBreeds,
     required this.filteredBreeds,
     this.selectedIds = const {},
     this.isSelectionMode = false,
     this.searchQuery = '',
     this.filter = const BreedFilter(),
+    this.savedBreedIds = const {},
+    this.unlockedReportBreedIds = const {},
+    this.recentlyViewedBreedIds = const [],
+    this.latestQuizMatches = const [],
   });
 
   final List<Breed> allBreeds;
@@ -30,6 +33,10 @@ class ExploreLoaded extends ExploreState {
   final bool isSelectionMode;
   final String searchQuery;
   final BreedFilter filter;
+  final Set<String> savedBreedIds;
+  final Set<String> unlockedReportBreedIds;
+  final List<String> recentlyViewedBreedIds;
+  final List<QuizMatch> latestQuizMatches;
 
   ExploreLoaded copyWith({
     List<Breed>? allBreeds,
@@ -38,6 +45,10 @@ class ExploreLoaded extends ExploreState {
     bool? isSelectionMode,
     String? searchQuery,
     BreedFilter? filter,
+    Set<String>? savedBreedIds,
+    Set<String>? unlockedReportBreedIds,
+    List<String>? recentlyViewedBreedIds,
+    List<QuizMatch>? latestQuizMatches,
   }) => ExploreLoaded(
     allBreeds: allBreeds ?? this.allBreeds,
     filteredBreeds: filteredBreeds ?? this.filteredBreeds,
@@ -45,6 +56,12 @@ class ExploreLoaded extends ExploreState {
     isSelectionMode: isSelectionMode ?? this.isSelectionMode,
     searchQuery: searchQuery ?? this.searchQuery,
     filter: filter ?? this.filter,
+    savedBreedIds: savedBreedIds ?? this.savedBreedIds,
+    unlockedReportBreedIds:
+        unlockedReportBreedIds ?? this.unlockedReportBreedIds,
+    recentlyViewedBreedIds:
+        recentlyViewedBreedIds ?? this.recentlyViewedBreedIds,
+    latestQuizMatches: latestQuizMatches ?? this.latestQuizMatches,
   );
 
   @override
@@ -55,5 +72,9 @@ class ExploreLoaded extends ExploreState {
     isSelectionMode,
     searchQuery,
     filter,
+    savedBreedIds,
+    unlockedReportBreedIds,
+    recentlyViewedBreedIds,
+    latestQuizMatches,
   ];
 }
