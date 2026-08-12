@@ -2,6 +2,7 @@ import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/explore/presentation/widgets/filter_size_chips.dart';
 import 'package:dogality/features/explore/presentation/widgets/filter_slider_section.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -49,8 +50,16 @@ class BreedFilterSheet extends HookWidget {
                         filter,
                       );
                       return FilterChip(
-                        label: Text(filter.label),
+                        label: Text(
+                          filter.label,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: isSelected ? Colors.white : null,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         selected: isSelected,
+                        selectedColor: AppColors.secondary,
+                        checkmarkColor: Colors.white,
                         onSelected: (selected) {
                           tempFilter.value = tempFilter.value.withQuickFilter(
                             filter,
@@ -106,9 +115,18 @@ class BreedFilterSheet extends HookWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: BreedSort.values.map((sort) {
+                      final isSelected = tempFilter.value.sort == sort;
                       return ChoiceChip(
-                        label: Text(sort.label),
-                        selected: tempFilter.value.sort == sort,
+                        label: Text(
+                          sort.label,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: isSelected ? Colors.white : null,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        selected: isSelected,
+                        selectedColor: AppColors.secondary,
+                        checkmarkColor: Colors.white,
                         onSelected: (selected) {
                           if (selected) {
                             tempFilter.value = tempFilter.value.copyWith(
