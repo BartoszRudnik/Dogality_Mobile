@@ -15,7 +15,9 @@ class ExploreScreenList extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final cardBaseColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final cardBaseColor = isDark
+        ? AppColors.surfaceDark
+        : AppColors.surfaceLight;
     final borderColor = isDark ? Colors.grey[800]! : Colors.grey[200]!;
     const selectedBorderColor = AppColors.primary;
 
@@ -31,15 +33,27 @@ class ExploreScreenList extends StatelessWidget {
       );
     }
     if (state is ExploreError) {
-      final errorState = state as ExploreError;
-
       return SliverFillRemaining(
-        child: Center(child: Text(errorState.message)),
+        hasScrollBody: false,
+        child: _ExploreLoadError(
+          onRetry: context.read<ExploreCubit>().retry,
+        ),
       );
     }
 
     if (state is ExploreLoaded) {
       final loadedState = state as ExploreLoaded;
+
+      if (loadedState.filteredBreeds.isEmpty) {
+        return SliverFillRemaining(
+          hasScrollBody: false,
+          child: _ExploreEmptyState(
+            searchQuery: loadedState.searchQuery,
+            filterLabels: loadedState.filter.labels,
+            onClear: context.read<ExploreCubit>().clearSearchAndFilters,
+          ),
+        );
+      }
 
       return SliverPadding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
@@ -88,8 +102,12 @@ class ExploreScreenList extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(left: 16),
                             child: Icon(
-                              isSelected ? Icons.check_circle : Icons.radio_button_unchecked,
-                              color: isSelected ? AppColors.primary : Colors.grey[400],
+                              isSelected
+                                  ? Icons.check_circle
+                                  : Icons.radio_button_unchecked,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : Colors.grey[400],
                             ),
                           ),
                         Padding(
@@ -120,7 +138,9 @@ class ExploreScreenList extends StatelessWidget {
                             padding: const EdgeInsets.only(right: 16),
                             child: Icon(
                               Icons.chevron_right,
-                              color: isDark ? Colors.grey[600] : Colors.grey[300],
+                              color: isDark
+                                  ? Colors.grey[600]
+                                  : Colors.grey[300],
                             ),
                           ),
                       ],
@@ -135,5 +155,132 @@ class ExploreScreenList extends StatelessWidget {
       );
     }
     return const SizedBox.shrink();
+  }
+}
+
+class _ExploreEmptyState extends StatelessWidget {
+  const _ExploreEmptyState({
+    required this.searchQuery,
+    required this.filterLabels,
+    required this.onClear,
+  });
+
+  final String searchQuery;
+  final List<String> filterLabels;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final detailColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+    final activeCriteria = [
+      if (searchQuery.isNotEmpty) 'Search: “$searchQuery”',
+      ...filterLabels,
+    ];
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.search_off_rounded,
+              size: 56,
+              color: detailColor,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No breeds match these filters',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Try a different search or broaden your filters.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: detailColor),
+            ),
+            if (activeCriteria.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: activeCriteria
+                    .map(
+                      (criterion) => Chip(
+                        label: Text(criterion),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: onClear,
+              icon: const Icon(Icons.restart_alt_rounded),
+              label: const Text('Clear search and filters'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ExploreLoadError extends StatelessWidget {
+  const _ExploreLoadError({required this.onRetry});
+
+  final Future<void> Function() onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final detailColor = Theme.of(context).brightness == Brightness.dark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.cloud_off_rounded,
+              size: 56,
+              color: detailColor,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'We couldn’t load breeds',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Check your connection and try again.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: detailColor),
+            ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Try again'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

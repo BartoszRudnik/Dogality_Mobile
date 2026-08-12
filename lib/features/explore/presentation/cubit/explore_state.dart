@@ -1,6 +1,8 @@
 part of 'explore_cubit.dart';
 
 abstract class ExploreState extends Equatable {
+  const ExploreState();
+
   @override
   List<Object> get props => [];
 }
@@ -8,14 +10,11 @@ abstract class ExploreState extends Equatable {
 class ExploreLoading extends ExploreState {}
 
 class ExploreError extends ExploreState {
-  ExploreError(this.message);
-  final String message;
-  @override
-  List<Object> get props => [message];
+  const ExploreError();
 }
 
 class ExploreLoaded extends ExploreState {
-  ExploreLoaded({
+  const ExploreLoaded({
     required this.allBreeds,
     required this.filteredBreeds,
     this.selectedIds = const {},
