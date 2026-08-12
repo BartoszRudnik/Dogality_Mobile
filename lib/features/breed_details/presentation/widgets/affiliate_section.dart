@@ -22,6 +22,8 @@ class AffiliateSection extends StatelessWidget {
               "Vet recommended formula for ${isLarge ? 'joint support' : 'active metabolism'}.",
           imageUrl: 'https://img.icons8.com/color/96/dog-bowl.png',
           buttonText: 'Check Price on Amazon',
+          breedId: breed.id,
+          productType: 'food',
 
           affiliateUrl:
               "https://www.amazon.com/s?k=best+dog+food+for+${breed.name.replaceAll(' ', '+')}",
@@ -36,6 +38,8 @@ class AffiliateSection extends StatelessWidget {
               : 'Perfect for your couch potato.',
           imageUrl: 'https://img.icons8.com/color/96/dog-bone.png',
           buttonText: 'View Best Sellers',
+          breedId: breed.id,
+          productType: 'toys',
           affiliateUrl:
               "https://www.amazon.com/s?k=dog+toys+for+${breed.name.replaceAll(' ', '+')}",
         ),

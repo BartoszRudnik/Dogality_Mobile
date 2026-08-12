@@ -16,12 +16,14 @@ class BreedDetailsScreen extends HookWidget {
     required this.breed,
     required this.matchPercentage,
     this.heroTag,
+    this.analyticsSource = 'breed_details',
     super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
   final String? heroTag;
+  final String analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +95,10 @@ class BreedDetailsScreen extends HookWidget {
                   const SizedBox(height: 16),
                   TagsWrap(breed: breed),
                   const SizedBox(height: 16),
-                  GenerateReportCard(breed: breed),
+                  GenerateReportCard(
+                    breed: breed,
+                    paywallSource: analyticsSource,
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     'Essential Starter Pack',
@@ -119,6 +124,7 @@ class BreedDetailsScreen extends HookWidget {
       ),
       floatingActionButton: BreedDetailsFAB(
         breed: breed,
+        analyticsSource: analyticsSource,
       ),
     );
   }
