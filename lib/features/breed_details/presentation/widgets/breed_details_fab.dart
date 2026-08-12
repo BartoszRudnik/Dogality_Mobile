@@ -15,10 +15,12 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 class BreedDetailsFAB extends HookWidget {
   const BreedDetailsFAB({
     required this.breed,
+    this.analyticsSource = 'breed_details',
     super.key,
   });
 
   final Breed breed;
+  final String analyticsSource;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +47,20 @@ class BreedDetailsFAB extends HookWidget {
           await closeMenu();
           await cubit.toggleFavorite();
 
+          final isNowFavorite =
+              cubit.state is BreedDetailsLoaded &&
+              (cubit.state as BreedDetailsLoaded).isFavorite;
+          if (!wasFavorite &&
+              isNowFavorite &&
+              analyticsSource.startsWith('explore')) {
+            sl<AnalyticsService>()
+                .logBreedSavedFromExplore(
+                  breedId: breed.id,
+                  source: analyticsSource,
+                )
+                .ignore();
+          }
+
           if (!context.mounted) return;
 
           scaffoldMessenger
@@ -52,7 +68,9 @@ class BreedDetailsFAB extends HookWidget {
             ..showSnackBar(
               SnackBar(
                 content: Text(
-                  wasFavorite ? 'Removed from your profile' : 'Saved to your profile',
+                  wasFavorite
+                      ? 'Removed from your profile'
+                      : 'Saved to your profile',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
@@ -72,13 +90,16 @@ class BreedDetailsFAB extends HookWidget {
 
           await closeMenu();
 
-          final dogCubit = sl<DogProfileCubit>()..watchProfiles(userId).ignore();
+          final dogCubit = sl<DogProfileCubit>()
+            ..watchProfiles(userId).ignore();
 
           await dogCubit.stream.firstWhere(
             (s) => s is DogProfileLoaded || s is DogProfileError,
           );
 
-          final dogsCount = dogCubit.state is DogProfileLoaded ? (dogCubit.state as DogProfileLoaded).dogs.length : 0;
+          final dogsCount = dogCubit.state is DogProfileLoaded
+              ? (dogCubit.state as DogProfileLoaded).dogs.length
+              : 0;
 
           if (!canAddAnotherDog(dogsCount: dogsCount, hasPremium: hasPremium)) {
             await sl<AnalyticsService>().logMyDogsSecondDogLocked();
@@ -159,7 +180,9 @@ class BreedDetailsFAB extends HookWidget {
                       _FabMenuAction(
                         icon: isFav ? Icons.favorite : Icons.favorite_border,
                         label: isFav ? 'Remove from Saved' : 'Save Breed',
-                        backgroundColor: isFav ? AppColors.error : AppColors.secondary,
+                        backgroundColor: isFav
+                            ? AppColors.error
+                            : AppColors.secondary,
                         onTap: onSaveBreedTap,
                       ),
                       const SizedBox(height: 16),

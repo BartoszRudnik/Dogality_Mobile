@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/update_service.dart';
 import 'package:dogality/features/adoption/presentation/pages/adoption_list_page.dart';
 import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.dart';
@@ -24,6 +25,9 @@ class MainWrapperPage extends HookWidget {
     useEffect(
       () {
         context.read<DeepLinkCubit>().onAppReady();
+        if (initialIndex == 1) {
+          sl<AnalyticsService>().logExploreViewed().ignore();
+        }
         return null;
       },
       [],
@@ -51,6 +55,9 @@ class MainWrapperPage extends HookWidget {
       };
 
       await FirebaseAnalytics.instance.logScreenView(screenName: screenName);
+      if (index == 1) {
+        await sl<AnalyticsService>().logExploreViewed();
+      }
     }
 
     final pages = useMemoized(
