@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/breed_details_app_bar.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/breed_details_fab.dart';
@@ -29,6 +31,20 @@ class BreedDetailsScreen extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+
+    useEffect(
+      () {
+        sl<AnalyticsService>()
+            .logBreedDetailsViewed(
+              breedId: breed.id,
+              source: analyticsSource,
+              matchPercentage: matchPercentage,
+            )
+            .ignore();
+        return null;
+      },
+      [breed.id, analyticsSource, matchPercentage],
+    );
 
     final paletteFuture = useMemoized(
       () async {
