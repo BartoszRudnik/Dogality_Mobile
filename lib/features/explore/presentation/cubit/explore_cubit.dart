@@ -22,10 +22,12 @@ class ExploreCubit extends Cubit<ExploreState> {
       breeds.sort((a, b) => a.name.compareTo(b.name));
 
       emit(ExploreLoaded(allBreeds: breeds, filteredBreeds: breeds));
-    } on Exception catch (e) {
-      emit(ExploreError('Failed to load breeds: $e'));
+    } on Object catch (_) {
+      emit(const ExploreError());
     }
   }
+
+  Future<void> retry() => _loadBreeds();
 
   void searchBreeds(String query) {
     final currentState = state;
@@ -59,6 +61,18 @@ class ExploreCubit extends Cubit<ExploreState> {
     _applyFilters(newState);
   }
 
+  void clearSearchAndFilters() {
+    final currentState = state;
+    if (currentState is! ExploreLoaded) return;
+
+    _applyFilters(
+      currentState.copyWith(
+        searchQuery: '',
+        filter: const BreedFilter(),
+      ),
+    );
+  }
+
   void _applyFilters(ExploreLoaded currentState) {
     var result = currentState.allBreeds;
 
@@ -83,7 +97,8 @@ class ExploreCubit extends Cubit<ExploreState> {
           return false;
         }
 
-        if (filter.size != null && filter.size != breed.specs.size) {
+        if (filter.sizeFilter != null &&
+            !filter.sizeFilter!.matches(breed.specs.size)) {
           return false;
         }
 
@@ -116,6 +131,20 @@ class ExploreCubit extends Cubit<ExploreState> {
         selectedIds: newMode ? currentState.selectedIds : {},
       ),
     );
+  }
+
+  void startComparisonSelection() {
+    final currentState = state;
+    if (currentState is! ExploreLoaded) return;
+
+    emit(currentState.copyWith(isSelectionMode: true, selectedIds: {}));
+  }
+
+  void completeComparisonSelection() {
+    final currentState = state;
+    if (currentState is! ExploreLoaded) return;
+
+    emit(currentState.copyWith(isSelectionMode: false, selectedIds: {}));
   }
 
   void toggleBreedSelection(String breedId) {

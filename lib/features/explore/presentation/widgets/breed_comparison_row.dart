@@ -7,6 +7,8 @@ class BreedComparisonRow extends StatelessWidget {
     required this.valA,
     required this.valB,
     required this.icon,
+    required this.descriptorA,
+    required this.descriptorB,
     super.key,
   });
 
@@ -14,6 +16,8 @@ class BreedComparisonRow extends StatelessWidget {
   final int valA;
   final int valB;
   final IconData icon;
+  final String descriptorA;
+  final String descriptorB;
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +27,7 @@ class BreedComparisonRow extends StatelessWidget {
     final iconColor = isDark
         ? AppColors.textDarkSecondary
         : AppColors.textLightSecondary;
-    final labelColor = isDark
-        ? AppColors.textDarkSecondary
-        : Colors.grey[600];
+    final labelColor = isDark ? AppColors.textDarkSecondary : Colors.grey[600];
     final scoreColor = isDark
         ? AppColors.textDarkPrimary
         : AppColors.textLightPrimary;
@@ -34,7 +36,7 @@ class BreedComparisonRow extends StatelessWidget {
         ? AppColors.surfaceDark.withValues(alpha: 0.5)
         : Colors.grey.withValues(alpha: 0.1);
 
-    final inactiveBarColor = isDark ? Colors.grey[700] : Colors.grey[400];
+    final valueColor = AppColors.primary.withValues(alpha: 0.8);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -63,9 +65,7 @@ class BreedComparisonRow extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: valA / 5,
                     backgroundColor: progressBgColor,
-                    valueColor: AlwaysStoppedAnimation(
-                      valA > valB ? AppColors.primary : inactiveBarColor,
-                    ),
+                    valueColor: AlwaysStoppedAnimation(valueColor),
                     minHeight: 8,
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -76,9 +76,7 @@ class BreedComparisonRow extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: valB / 5,
                   backgroundColor: progressBgColor,
-                  valueColor: AlwaysStoppedAnimation(
-                    valB > valA ? AppColors.primary : inactiveBarColor,
-                  ),
+                  valueColor: AlwaysStoppedAnimation(valueColor),
                   minHeight: 8,
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -87,22 +85,32 @@ class BreedComparisonRow extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                '$valA/5',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: scoreColor,
+              Expanded(
+                child: Text(
+                  '$valA/5 · $descriptorA',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.start,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: scoreColor,
+                  ),
                 ),
               ),
-              Text(
-                '$valB/5',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: scoreColor,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  '$valB/5 · $descriptorB',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: scoreColor,
+                  ),
                 ),
               ),
             ],

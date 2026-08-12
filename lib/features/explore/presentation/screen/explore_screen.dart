@@ -1,3 +1,4 @@
+import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
 import 'package:dogality/features/explore/presentation/widgets/explore_screen_list.dart';
@@ -13,29 +14,44 @@ class ExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ExploreCubit, ExploreState>(
       builder: (context, state) {
-        final isSelectionMode = (state is ExploreLoaded) && state.isSelectionMode;
-        final selectedCount = (state is ExploreLoaded) ? state.selectedIds.length : 0;
+        final isSelectionMode =
+            (state is ExploreLoaded) && state.isSelectionMode;
+        final selectedCount = (state is ExploreLoaded)
+            ? state.selectedIds.length
+            : 0;
+        final searchQuery = (state is ExploreLoaded) ? state.searchQuery : '';
+        final filter = (state is ExploreLoaded)
+            ? state.filter
+            : const BreedFilter();
         final theme = Theme.of(context);
 
         return Scaffold(
           floatingActionButton: (isSelectionMode && selectedCount == 2)
               ? FloatingActionButton.extended(
                   onPressed: () async {
-                    final cubit = context.read<ExploreCubit>()..logComparison().ignore();
+                    final cubit = context.read<ExploreCubit>()
+                      ..logComparison().ignore();
 
                     final selectedBreeds = cubit.getSelectedBreeds();
 
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => BreedComparisonPage(
-                          breedA: selectedBreeds[0],
-                          breedB: selectedBreeds[1],
-                        ),
-                        settings: const RouteSettings(
-                          name: 'BreedComparisonPage',
-                        ),
-                      ),
-                    );
+                    cubit.completeComparisonSelection();
+
+                    final shouldChangeBreeds = await Navigator.of(context)
+                        .push<bool>(
+                          MaterialPageRoute<bool>(
+                            builder: (_) => BreedComparisonPage(
+                              breedA: selectedBreeds[0],
+                              breedB: selectedBreeds[1],
+                            ),
+                            settings: const RouteSettings(
+                              name: 'BreedComparisonPage',
+                            ),
+                          ),
+                        );
+
+                    if (shouldChangeBreeds ?? false) {
+                      cubit.startComparisonSelection();
+                    }
                   },
                   backgroundColor: AppColors.secondary,
                   foregroundColor: Colors.white,
@@ -56,6 +72,8 @@ class ExploreScreen extends StatelessWidget {
               ExploreScreenSliverAppBar(
                 isSelectionMode: isSelectionMode,
                 count: selectedCount,
+                searchQuery: searchQuery,
+                filter: filter,
               ),
               ExploreScreenList(state: state),
             ],

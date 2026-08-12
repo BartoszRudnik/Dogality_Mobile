@@ -36,7 +36,7 @@ class BreedFilterSheet extends HookWidget {
           ),
           const SizedBox(height: 24),
           FilterSizeChips(
-            currentSize: tempFilter.value.size,
+            currentSizeFilter: tempFilter.value.sizeFilter,
             onSizeSelected: (newSize) {
               if (newSize == null) {
                 tempFilter.value = BreedFilter(
@@ -44,7 +44,9 @@ class BreedFilterSheet extends HookWidget {
                   maxEnergy: tempFilter.value.maxEnergy,
                 );
               } else {
-                tempFilter.value = tempFilter.value.copyWith(size: newSize);
+                tempFilter.value = tempFilter.value.copyWith(
+                  sizeFilter: newSize,
+                );
               }
             },
           ),
@@ -58,7 +60,7 @@ class BreedFilterSheet extends HookWidget {
               if (val == 0) {
                 tempFilter.value = BreedFilter(
                   maxEnergy: tempFilter.value.maxEnergy,
-                  size: tempFilter.value.size,
+                  sizeFilter: tempFilter.value.sizeFilter,
                 );
               } else {
                 tempFilter.value = tempFilter.value.copyWith(
@@ -77,7 +79,7 @@ class BreedFilterSheet extends HookWidget {
               if (val == 0) {
                 tempFilter.value = BreedFilter(
                   minProtectiveness: tempFilter.value.minProtectiveness,
-                  size: tempFilter.value.size,
+                  sizeFilter: tempFilter.value.sizeFilter,
                 );
               } else {
                 tempFilter.value = tempFilter.value.copyWith(
