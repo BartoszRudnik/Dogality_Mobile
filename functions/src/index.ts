@@ -8,6 +8,10 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import breedsData from "./data/breeds_data.json";
 import { familyQuizClimatePenalty } from "./family_quiz_climate";
 import {
+  canAccessFamilyAddendum,
+  requiresFamilyAddendumPurchase,
+} from "./family_decision_addendum_access";
+import {
   familyQuizExpectedQuestionIds,
   familyQuizHouseholdQuestionIds,
   familyQuizPreferenceQuestionIds,
@@ -1201,14 +1205,21 @@ export const getFamilyDecisionAddendum = onCall(
     if (!sessionId || !breedId) {
       throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
     }
-    await familyDecisionAddendumContext({userId, sessionId, breedId});
+    const {session} = await familyDecisionAddendumContext({
+      userId,
+      sessionId,
+      breedId,
+    });
     const entitlement = await familyAddendumEntitlementRef({
       userId,
       sessionId,
       breedId,
     }).get();
     const markdown = entitlement.data()?.markdown;
-    if (typeof markdown !== "string" || !markdown.trim()) {
+    if (!canAccessFamilyAddendum({
+      isSessionParticipant: participantUidsForSession(session).includes(userId),
+      hasEntitlement: typeof markdown === "string" && markdown.trim().length > 0,
+    })) {
       throw new HttpsError("permission-denied", "Family decision addendum is not unlocked.");
     }
     return {status: "success", addendum: entitlement.data()};
@@ -1232,7 +1243,10 @@ export const generateFamilyDecisionAddendum = onCall(
       breedId,
     });
     const entitlement = await entitlementRef.get();
-    if (typeof entitlement.data()?.markdown === "string") {
+    if (!requiresFamilyAddendumPurchase({
+      hasCallerEntitlement: typeof entitlement.data()?.markdown === "string",
+      hasSharedCache: false,
+    })) {
       return {status: "success", addendum: entitlement.data(), source: "entitlement"};
     }
 
@@ -1243,9 +1257,6 @@ export const generateFamilyDecisionAddendum = onCall(
     let source = "cache";
 
     if (!addendumData || typeof addendumData.markdown !== "string") {
-      const hasUnlimited = await consumeCreditInTransaction(
-        db.collection("users").doc(userId)
-      );
       const model = getGeminiModel(geminiApiKey.value());
       const prompt = `
 You are an expert dog ownership mediator for Dogality. Respond in English only.
@@ -1275,11 +1286,52 @@ Keep every section practical and concise. Start directly with the first heading.
         purchasedBy: userId,
       };
       await addendumRef.set(addendumData);
-      source = hasUnlimited ? "gemini_unlimited" : "gemini";
+    }
+
+    // The caller's purchase and entitlement are committed atomically. A
+    // session cache is deliberately not an entitlement, so it cannot turn a
+    // previous buyer's purchase into free access for a later caller.
+    const purchase = await db.runTransaction(async (tx) => {
+      const currentEntitlement = await tx.get(entitlementRef);
+      if (!requiresFamilyAddendumPurchase({
+        hasCallerEntitlement:
+          typeof currentEntitlement.data()?.markdown === "string",
+        hasSharedCache: typeof addendumData?.markdown === "string",
+      })) {
+        return {alreadyUnlocked: true, hasUnlimited: false};
+      }
+
+      const userRef = db.collection("users").doc(userId);
+      const userSnap = await tx.get(userRef);
+      const wallet = userSnap.data()?.wallet || {};
+      const hasUnlimited = wallet.has_unlimited_comparisons === true;
+      const credits = Number(wallet.report_credits || 0);
+      if (!hasUnlimited && credits <= 0) {
+        throw new HttpsError("resource-exhausted", "Insufficient credits.");
+      }
+      if (!hasUnlimited) {
+        tx.update(userRef, {
+          "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+        });
+      }
+      tx.set(entitlementRef, {
+        ...addendumData,
+        sessionId,
+        breedId,
+        grantedAt: admin.firestore.FieldValue.serverTimestamp(),
+        grantedBy: userId,
+      });
+      return {alreadyUnlocked: false, hasUnlimited};
+    });
+
+    if (purchase.alreadyUnlocked) {
+      const currentEntitlement = await entitlementRef.get();
+      return {status: "success", addendum: currentEntitlement.data(), source: "entitlement"};
     }
 
     const batch = db.batch();
     for (const participantUid of participantUidsForSession(session)) {
+      if (participantUid === userId) continue;
       batch.set(
         familyAddendumEntitlementRef({
           userId: participantUid,
@@ -1297,6 +1349,11 @@ Keep every section practical and concise. Start directly with the first heading.
     }
     await batch.commit();
     const currentEntitlement = await entitlementRef.get();
+    source = purchase.hasUnlimited
+      ? "unlimited"
+      : source === "cache"
+      ? "session_cache"
+      : "gemini";
     return {status: "success", addendum: currentEntitlement.data(), source};
   }
 );

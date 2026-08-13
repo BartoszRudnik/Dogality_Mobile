@@ -56,6 +56,8 @@ class FamilyQuizInProgressScreen extends HookWidget {
             );
 
             if (shouldLeave == true && context.mounted) {
+              await context.read<FamilyQuizSessionCubit>().leaveSession();
+              if (!context.mounted) return;
               Navigator.of(context).pop();
             }
           },
