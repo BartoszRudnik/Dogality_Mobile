@@ -30,5 +30,14 @@ module.exports = {
     "quotes": ["error", "double"],
     "import/no-unresolved": 0,
     "indent": ["error", 2],
+    // TypeScript already documents argument and return shapes. Requiring JSDoc
+    // types duplicates that source of truth and made the legacy entrypoint
+    // impossible to lint incrementally.
+    "require-jsdoc": "off",
+    "valid-jsdoc": "off",
+    // Prompts and Firestore field paths are clearer when kept intact.
+    "max-len": "off",
+    // Intentional retry and pagination loops use explicit break conditions.
+    "no-constant-condition": ["error", {"checkLoops": false}],
   },
 };

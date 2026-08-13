@@ -1,12 +1,12 @@
 import * as crypto from "crypto";
 import * as admin from "firebase-admin";
 import * as logger from "firebase-functions/logger";
-import { defineSecret } from "firebase-functions/params";
-import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
-import { onSchedule } from "firebase-functions/v2/scheduler";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import {defineSecret} from "firebase-functions/params";
+import {onCall, onRequest, HttpsError} from "firebase-functions/v2/https";
+import {onSchedule} from "firebase-functions/v2/scheduler";
+import {GoogleGenerativeAI} from "@google/generative-ai";
 import breedsData from "./data/breeds_data.json";
-import { familyQuizClimatePenalty } from "./family_quiz_climate";
+import {familyQuizClimatePenalty} from "./family_quiz_climate";
 import {
   canAccessFamilyAddendum,
   familyAddendumUnlockAction,
@@ -39,12 +39,12 @@ function thirtyDaysFromNow(): admin.firestore.Timestamp {
 
 function creditsForProductId(productId: string): number {
   switch (productId) {
-    case "com.rudnik.dogality.starter":
-      return 1;
-    case "com.rudnik.dogality.decision":
-      return 5;
-    default:
-      return 0;
+  case "com.rudnik.dogality.starter":
+    return 1;
+  case "com.rudnik.dogality.decision":
+    return 5;
+  default:
+    return 0;
   }
 }
 
@@ -55,23 +55,23 @@ function isMyDogsPremiumProduct(productId: string): boolean {
 
 function trainingScoreKey(category: string): string | null {
   switch (category) {
-    case "leash":
-    case "walking":
-      return "leash";
-    case "recall":
-      return "recall";
-    case "focus":
-    case "confidence":
-      return "focus";
-    case "calm":
-    case "behavior":
-    case "anxiety":
-    case "barking":
-      return "calm";
-    case "obedience":
-      return "impulse";
-    default:
-      return null;
+  case "leash":
+  case "walking":
+    return "leash";
+  case "recall":
+    return "recall";
+  case "focus":
+  case "confidence":
+    return "focus";
+  case "calm":
+  case "behavior":
+  case "anxiety":
+  case "barking":
+    return "calm";
+  case "obedience":
+    return "impulse";
+  default:
+    return null;
   }
 }
 
@@ -89,10 +89,10 @@ function dogLevelForXp(xp: number): number {
 }
 
 export const completeDogTrainingSession = onCall(
-  { enforceAppCheck: true },
+  {enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
-    const { dogId, sessionId, planCategory } = request.data ?? {};
+    const {dogId, sessionId, planCategory} = request.data ?? {};
 
     if (!userId) {
       throw new HttpsError("unauthenticated", "User must be logged in.");
@@ -122,10 +122,13 @@ export const completeDogTrainingSession = onCall(
         throw new HttpsError("not-found", "Dog profile was not found.");
       }
 
-      const dog = dogSnapshot.data()!;
-      const completedSessionIds = Array.isArray(dog.completedSessionIds)
-        ? dog.completedSessionIds.filter((id): id is string => typeof id === "string")
-        : [];
+      const dog = dogSnapshot.data();
+      if (!dog) {
+        throw new HttpsError("data-loss", "Dog profile data is unavailable.");
+      }
+      const completedSessionIds = Array.isArray(dog.completedSessionIds) ?
+        dog.completedSessionIds.filter((id): id is string => typeof id === "string") :
+        [];
       const oldXp = Number(dog.xp || 0);
       const oldLevel = dogLevelForXp(oldXp);
 
@@ -145,16 +148,16 @@ export const completeDogTrainingSession = onCall(
       const lastSessionDate = typeof dog.lastSessionDate === "string" ? dog.lastSessionDate : null;
       const currentStreak = Number(dog.currentStreak || 0);
       const newStreak =
-        lastSessionDate === today
-          ? currentStreak
-          : lastSessionDate === yesterday
-          ? currentStreak + 1
-          : 1;
+        lastSessionDate === today ?
+          currentStreak :
+          lastSessionDate === yesterday ?
+            currentStreak + 1 :
+            1;
       const xpGained = 10 + (newStreak >= 3 ? 5 : 0);
       const newXp = oldXp + xpGained;
-      const scores = dog.behaviorScores && typeof dog.behaviorScores === "object"
-        ? dog.behaviorScores as Record<string, unknown>
-        : {};
+      const scores = dog.behaviorScores && typeof dog.behaviorScores === "object" ?
+        dog.behaviorScores as Record<string, unknown> :
+        {};
       const newScore = Math.min(100, Number(scores[scoreKey] || 0) + 8);
       const newLevel = dogLevelForXp(newXp);
 
@@ -184,9 +187,9 @@ async function deleteUserStorage(uid: string): Promise<void> {
   const prefix = `users/${uid}/`;
 
   try {
-    await bucket.deleteFiles({ prefix });
+    await bucket.deleteFiles({prefix});
   } catch (error) {
-    logger.error("Failed to delete user storage.", { uid, prefix, error });
+    logger.error("Failed to delete user storage.", {uid, prefix, error});
     throw new HttpsError("internal", "Failed to delete user storage.");
   }
 }
@@ -287,13 +290,16 @@ async function removeUserFromFamilyQuizSessions(
       }
 
       const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
-      const participants = Array.isArray(data?.participants)
-        ? data.participants
-        : [];
+      const participants = Array.isArray(data?.participants) ?
+        data.participants :
+        [];
       const participantUids = data ? participantUidsForSession(data) : [];
       const departingIndex = participantUids.indexOf(uid);
 
       if (departingIndex < 0) {
+        return {kind: "unchanged" as const};
+      }
+      if (!data) {
         return {kind: "unchanged" as const};
       }
 
@@ -316,15 +322,15 @@ async function removeUserFromFamilyQuizSessions(
       const previousHostParticipantId = data?.hostParticipantId;
       const hostParticipantId = previousHostParticipantId && remainingParticipants.some(
         (participant) => participant.id === previousHostParticipantId
-      )
-        ? previousHostParticipantId
-        : remainingParticipants[0].id;
+      ) ?
+        previousHostParticipantId :
+        remainingParticipants[0].id;
       // A completed result is a historical snapshot. Re-scoring after account
       // deletion could recreate someone else's private preferences, and cannot
       // work when the departing host supplied the shared household facts.
       const result = data?.result ?? null;
       const updatedData: FamilyQuizSessionDoc = {
-        ...data!,
+        ...data,
         hostParticipantId,
         participants: remainingParticipants,
         participantUids: remainingParticipantUids,
@@ -362,7 +368,7 @@ async function removeUserFromFamilyQuizSessions(
 }
 
 export const deleteUserAccount = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 120 },
+  {enforceAppCheck: true, timeoutSeconds: 120},
   async (request) => {
     const uid = request.auth?.uid;
 
@@ -401,7 +407,7 @@ export const deleteUserAccount = onCall(
       familyAddendumFields: scrubbedFamilyAddendumFields,
     });
 
-    return { deleted: true };
+    return {deleted: true};
   }
 );
 
@@ -433,7 +439,7 @@ function getGeminiModel(apiKey: string) {
   const genAI = new GoogleGenerativeAI(apiKey);
   return genAI.getGenerativeModel({
     model: "gemini-3.1-flash-lite",
-    generationConfig: { temperature: 0.7, maxOutputTokens: 4096 },
+    generationConfig: {temperature: 0.7, maxOutputTokens: 4096},
   });
 }
 
@@ -575,24 +581,24 @@ function reportProfileSummary(profile: ReportProfile): string {
     .filter((label): label is string => Boolean(label));
 
   const decisionContext =
-    profile.decisionContext === "family"
-      ? `Decision context: shared household decision${
-          profile.participantCount
-            ? ` for ${profile.participantCount} people`
-            : ""
-        }. Address compromises and differing needs directly.`
-      : "";
+    profile.decisionContext === "family" ?
+      `Decision context: shared household decision${
+        profile.participantCount ?
+          ` for ${profile.participantCount} people` :
+          ""
+      }. Address compromises and differing needs directly.` :
+      "";
 
   return [
     `Quiz fit: ${profile.matchPercentage}% match.`,
     decisionContext,
     `Lifestyle: ${answers.join("; ")}.`,
-    profile.matchReasons.length > 0
-      ? `Matching signals: ${profile.matchReasons.join("; ")}.`
-      : "",
-    profile.warnings.length > 0
-      ? `Known trade-offs: ${profile.warnings.join("; ")}.`
-      : "",
+    profile.matchReasons.length > 0 ?
+      `Matching signals: ${profile.matchReasons.join("; ")}.` :
+      "",
+    profile.warnings.length > 0 ?
+      `Known trade-offs: ${profile.warnings.join("; ")}.` :
+      "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -733,7 +739,7 @@ async function resolveReportProfile({
 }
 
 export const loginWithRevenueCat = onCall(
-  { enforceAppCheck: true },
+  {enforceAppCheck: true},
   async (request) => {
     const rcUserId = request.data.rcUserId;
 
@@ -764,7 +770,7 @@ export const loginWithRevenueCat = onCall(
     }
 
     const customToken = await admin.auth().createCustomToken(rcUserId);
-    return { token: customToken };
+    return {token: customToken};
   }
 );
 
@@ -773,9 +779,9 @@ async function getFirebaseDownloadUrl(filePath: string): Promise<string> {
   const [metadata] = await file.getMetadata();
 
   let downloadToken =
-    typeof metadata.metadata?.firebaseStorageDownloadTokens === "string"
-      ? metadata.metadata.firebaseStorageDownloadTokens
-      : "";
+    typeof metadata.metadata?.firebaseStorageDownloadTokens === "string" ?
+      metadata.metadata.firebaseStorageDownloadTokens :
+      "";
 
   if (!downloadToken) {
     downloadToken = crypto.randomUUID();
@@ -859,13 +865,13 @@ async function migrateDogDocument({
   return {
     ...dogData,
     userId: toUid,
-    ...(typeof newPhotoPath === "string" ? { photoPath: newPhotoPath } : {}),
-    ...(typeof newPhotoUrl === "string" ? { photoUrl: newPhotoUrl } : {}),
+    ...(typeof newPhotoPath === "string" ? {photoPath: newPhotoPath} : {}),
+    ...(typeof newPhotoUrl === "string" ? {photoUrl: newPhotoUrl} : {}),
   };
 }
 
 export const migrateUserData = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 120 },
+  {enforceAppCheck: true, timeoutSeconds: 120},
   async (request) => {
     const auth = request.auth;
     const fromUid = request.data?.fromUid as string | undefined;
@@ -890,7 +896,7 @@ export const migrateUserData = onCall(
     }
 
     if (fromUid === toUid) {
-      return { migrated: false, reason: "same_uid" };
+      return {migrated: false, reason: "same_uid"};
     }
 
     const fromUserRef = db.collection("users").doc(fromUid);
@@ -898,7 +904,7 @@ export const migrateUserData = onCall(
 
     const fromUserSnap = await fromUserRef.get();
     if (!fromUserSnap.exists) {
-      return { migrated: false, reason: "source_not_found" };
+      return {migrated: false, reason: "source_not_found"};
     }
 
     const fromData = fromUserSnap.data() || {};
@@ -908,9 +914,9 @@ export const migrateUserData = onCall(
     };
 
     const oldCredits =
-      typeof fromWallet.report_credits === "number"
-        ? fromWallet.report_credits
-        : 0;
+      typeof fromWallet.report_credits === "number" ?
+        fromWallet.report_credits :
+        0;
 
     const oldUnlimited = fromWallet.has_unlimited_comparisons === true;
 
@@ -975,7 +981,7 @@ export const migrateUserData = onCall(
             has_unlimited_comparisons: false,
           },
         },
-        { merge: true }
+        {merge: true}
       );
     }
 
@@ -985,7 +991,7 @@ export const migrateUserData = onCall(
         {
           "wallet.report_credits": admin.firestore.FieldValue.increment(oldCredits),
         },
-        { merge: true }
+        {merge: true}
       );
     }
 
@@ -995,7 +1001,7 @@ export const migrateUserData = onCall(
         {
           "wallet.has_unlimited_comparisons": true,
         },
-        { merge: true }
+        {merge: true}
       );
     }
 
@@ -1003,7 +1009,7 @@ export const migrateUserData = onCall(
       writeBatch.set(
         toUserRef.collection("unlocked_reports").doc(doc.id),
         doc.data(),
-        { merge: true }
+        {merge: true}
       );
     }
 
@@ -1011,7 +1017,7 @@ export const migrateUserData = onCall(
       writeBatch.set(
         toUserRef.collection("unlocked_comparisons").doc(doc.id),
         doc.data(),
-        { merge: true }
+        {merge: true}
       );
     }
 
@@ -1019,7 +1025,7 @@ export const migrateUserData = onCall(
       writeBatch.set(
         toUserRef.collection("dogs").doc(dog.id),
         dog.migratedData,
-        { merge: true }
+        {merge: true}
       );
     }
 
@@ -1065,14 +1071,14 @@ export const migrateUserData = onCall(
 );
 
 export const generateBreedReport = onCall(
-  { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
+  {secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true},
   async (request) => {
-    const { data, auth } = request;
+    const {data, auth} = request;
 
     if (!auth) throw new HttpsError("unauthenticated", "User must be logged in.");
 
     const userId = auth.uid;
-    const { breedName, breedId } = data;
+    const {breedName, breedId} = data;
 
     if (!breedName || !breedId) {
       throw new HttpsError("invalid-argument", "Missing breedName or breedId.");
@@ -1093,22 +1099,22 @@ export const generateBreedReport = onCall(
     // A report entitlement belongs to a user and a breed, never to a shared
     // AI-cache entry or a particular set of quiz answers.
     const unlockedRef = userRef.collection("unlocked_reports").doc(breedId);
-    const globalCacheRef = profile
-      ? db.collection("personalized_breed_reports").doc(reportId)
-      : db.collection("breed_reports").doc(breedId);
+    const globalCacheRef = profile ?
+      db.collection("personalized_breed_reports").doc(reportId) :
+      db.collection("breed_reports").doc(breedId);
 
     const unlockedSnap = await unlockedRef.get();
     if (unlockedSnap.exists) {
       const unlockedReport = unlockedSnap.data();
       if (typeof unlockedReport?.markdown === "string") {
         logger.info(`Returning unlocked report for user ${userId}`);
-        return { status: "success", report: unlockedReport, source: "unlocked_cache" };
+        return {status: "success", report: unlockedReport, source: "unlocked_cache"};
       }
 
       const globalSnap = await globalCacheRef.get();
       if (globalSnap.exists) {
         logger.info(`Returning unlocked cached report for user ${userId}`);
-        return { status: "success", report: globalSnap.data(), source: "unlocked_cache" };
+        return {status: "success", report: globalSnap.data(), source: "unlocked_cache"};
       }
     }
 
@@ -1122,11 +1128,11 @@ export const generateBreedReport = onCall(
 
       const model = getGeminiModel(geminiApiKey.value());
 
-      const personalizationContext = profile
-        ? `\nUse this structured quiz profile. It contains no personal data. Give practical, specific advice for this profile and do not invent missing facts:\n${reportProfileSummary(profile)}\n`
-        : "";
-      const reportSections = profile
-        ? `
+      const personalizationContext = profile ?
+        `\nUse this structured quiz profile. It contains no personal data. Give practical, specific advice for this profile and do not invent missing facts:\n${reportProfileSummary(profile)}\n` :
+        "";
+      const reportSections = profile ?
+        `
         ## 🏆 At a Glance
         ## 🎯 Why This Fits You
         ## ⚠️ Deal Breakers to Consider
@@ -1136,8 +1142,8 @@ export const generateBreedReport = onCall(
         ## 💰 Cost Estimates
         ## ✅ First-Year Checklist
         ## 💡 Fun Fact
-        ## 🏷️ Name Ideas`
-        : `
+        ## 🏷️ Name Ideas` :
+        `
         ## 🏆 At a Glance
         ## 🧠 Temperament & Training
         ## 🏠 Living with a ${breedName}
@@ -1192,12 +1198,12 @@ export const generateBreedReport = onCall(
     });
 
     logger.info(
-      hasUnlimited
-        ? `Unlimited user ${userId} accessed report: ${breedId}`
-        : `Consumed 1 credit for breed report: ${breedId}`
+      hasUnlimited ?
+        `Unlimited user ${userId} accessed report: ${breedId}` :
+        `Consumed 1 credit for breed report: ${breedId}`
     );
 
-    return { status: "success", report: reportData, source };
+    return {status: "success", report: reportData, source};
   }
 );
 
@@ -1299,13 +1305,13 @@ async function clearFamilyAddendumReservation({
         reservedAt: admin.firestore.FieldValue.delete(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       },
-      { merge: true }
+      {merge: true}
     );
   });
 }
 
 export const getFamilyDecisionAddendum = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const userId = request.auth?.uid;
     const sessionId = String(request.data?.sessionId || "").trim();
@@ -1336,7 +1342,7 @@ export const getFamilyDecisionAddendum = onCall(
 );
 
 export const generateFamilyDecisionAddendum = onCall(
-  { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
+  {secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
     const sessionId = String(request.data?.sessionId || "").trim();
@@ -1681,7 +1687,7 @@ async function returnUnlockedComparison({
   const unlockedMarkdown = unlockedSnap.data()?.markdown;
 
   if (typeof unlockedMarkdown === "string" && unlockedMarkdown.trim()) {
-    return { markdown: unlockedMarkdown, source: "unlocked_cache" };
+    return {markdown: unlockedMarkdown, source: "unlocked_cache"};
   }
 
   if (!unlockedSnap.exists) {
@@ -1696,19 +1702,19 @@ async function returnUnlockedComparison({
     throw new HttpsError("not-found", "Unlocked comparison is unavailable.");
   }
 
-  await unlockedRef.set({ markdown }, { merge: true });
-  return { markdown, source: "unlocked_cache" };
+  await unlockedRef.set({markdown}, {merge: true});
+  return {markdown, source: "unlocked_cache"};
 }
 
 export const getUnlockedComparison = onCall(
-  { enforceAppCheck: true },
+  {enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) {
       throw new HttpsError("unauthenticated", "User must be logged in.");
     }
 
-    const { sortedBreeds } = resolveComparisonBreeds(
+    const {sortedBreeds} = resolveComparisonBreeds(
       request.data?.breed1,
       request.data?.breed2
     );
@@ -1722,12 +1728,12 @@ export const getUnlockedComparison = onCall(
 );
 
 export const compareBreeds = onCall(
-  { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
+  {secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
 
-    const { sortedBreeds, docId } = resolveComparisonBreeds(
+    const {sortedBreeds, docId} = resolveComparisonBreeds(
       request.data?.breed1,
       request.data?.breed2
     );
@@ -1772,7 +1778,7 @@ export const compareBreeds = onCall(
 
         const existingMarkdown = unlockedSnap.data()?.markdown;
         if (typeof existingMarkdown === "string" && existingMarkdown.trim()) {
-          return { markdown: existingMarkdown, source: "unlocked_cache" };
+          return {markdown: existingMarkdown, source: "unlocked_cache"};
         }
 
         if (!userSnap.exists) {
@@ -1781,9 +1787,9 @@ export const compareBreeds = onCall(
 
         const wallet = userSnap.data()?.wallet || {};
         const hasUnlimited = wallet.has_unlimited_comparisons === true;
-        const credits = typeof wallet.report_credits === "number"
-          ? wallet.report_credits
-          : 0;
+        const credits = typeof wallet.report_credits === "number" ?
+          wallet.report_credits :
+          0;
         if (!hasUnlimited && credits <= 0) {
           throw new HttpsError("resource-exhausted", "Insufficient credits.");
         }
@@ -1801,7 +1807,7 @@ export const compareBreeds = onCall(
           markdown: cachedMarkdown,
         });
 
-        return { markdown: cachedMarkdown, source: "cache" };
+        return {markdown: cachedMarkdown, source: "cache"};
       });
 
       return cachedUnlock;
@@ -1816,7 +1822,7 @@ export const compareBreeds = onCall(
 
       const existingMarkdown = unlockedSnap.data()?.markdown;
       if (typeof existingMarkdown === "string" && existingMarkdown.trim()) {
-        return { alreadyUnlocked: true, markdown: existingMarkdown };
+        return {alreadyUnlocked: true, markdown: existingMarkdown};
       }
 
       if (unlockedSnap.exists) {
@@ -1832,9 +1838,9 @@ export const compareBreeds = onCall(
 
       const wallet = userSnap.data()?.wallet || {};
       const hasUnlimited = wallet.has_unlimited_comparisons === true;
-      const credits = typeof wallet.report_credits === "number"
-        ? wallet.report_credits
-        : 0;
+      const credits = typeof wallet.report_credits === "number" ?
+        wallet.report_credits :
+        0;
       if (!hasUnlimited && credits <= 0) {
         throw new HttpsError("resource-exhausted", "Insufficient credits.");
       }
@@ -1854,11 +1860,11 @@ export const compareBreeds = onCall(
         breed2: breedB.name,
       });
 
-      return { alreadyUnlocked: false, creditReserved: !hasUnlimited };
+      return {alreadyUnlocked: false, creditReserved: !hasUnlimited};
     });
 
     if (reservation.alreadyUnlocked) {
-      return { markdown: reservation.markdown, source: "unlocked_cache" };
+      return {markdown: reservation.markdown, source: "unlocked_cache"};
     }
 
     try {
@@ -1917,12 +1923,12 @@ export const compareBreeds = onCall(
       });
 
       logger.info(
-        reservation.creditReserved
-          ? `Consumed 1 credit for comparison: ${docId}`
-          : `Unlimited user ${userId} accessed comparison: ${docId}`
+        reservation.creditReserved ?
+          `Consumed 1 credit for comparison: ${docId}` :
+          `Unlimited user ${userId} accessed comparison: ${docId}`
       );
 
-      return { markdown, source: markdown == generatedMarkdown ? "gemini" : "cache" };
+      return {markdown, source: markdown == generatedMarkdown ? "gemini" : "cache"};
     } catch (error) {
       await db.runTransaction(async (tx) => {
         const reservationSnap = await tx.get(unlockedRef);
@@ -1942,7 +1948,7 @@ export const compareBreeds = onCall(
 );
 
 export const onRevenueCatEvent = onRequest(
-  { secrets: [rcWebhookSecret] },
+  {secrets: [rcWebhookSecret]},
   async (req, res) => {
     const authHeader = req.headers.authorization;
     if (!authHeader || authHeader !== `Bearer ${rcWebhookSecret.value()}`) {
@@ -1969,7 +1975,7 @@ export const onRevenueCatEvent = onRequest(
     const productId: string | undefined = event.product_id;
 
     if (!eventId || !type || !userId) {
-      logger.warn("Missing required event fields", { eventId, type, userId });
+      logger.warn("Missing required event fields", {eventId, type, userId});
       res.status(400).send("Invalid event: missing fields");
       return;
     }
@@ -1992,9 +1998,9 @@ export const onRevenueCatEvent = onRequest(
       const userRef = db.collection("users").doc(userId);
       const premiumRef = userRef.collection("premium_status").doc("my_dogs");
       const expirationAtMs = Number(event.expiration_at_ms);
-      const expiresAt = Number.isFinite(expirationAtMs)
-        ? admin.firestore.Timestamp.fromMillis(expirationAtMs)
-        : null;
+      const expiresAt = Number.isFinite(expirationAtMs) ?
+        admin.firestore.Timestamp.fromMillis(expirationAtMs) :
+        null;
       const isActive = type !== "EXPIRATION";
 
       try {
@@ -2087,8 +2093,8 @@ export const onRevenueCatEvent = onRequest(
 
         tx.set(
           userRef,
-          { wallet: { report_credits: admin.firestore.FieldValue.increment(credits) } },
-          { merge: true }
+          {wallet: {report_credits: admin.firestore.FieldValue.increment(credits)}},
+          {merge: true}
         );
 
         tx.set(
@@ -2098,7 +2104,7 @@ export const onRevenueCatEvent = onRequest(
             last_purchase_at: admin.firestore.FieldValue.serverTimestamp(),
             last_product_id: productId ?? null,
           },
-          { merge: true }
+          {merge: true}
         );
 
         tx.set(eventRef, {
@@ -2211,11 +2217,11 @@ function familyQuizPrivateParticipantRef(
 
 /** Extracts validated participant UIDs from a privacy-schema session. */
 function participantUidsForSession(data: FamilyQuizSessionDoc): string[] {
-  return Array.isArray(data.participantUids)
-    ? data.participantUids.filter(
+  return Array.isArray(data.participantUids) ?
+    data.participantUids.filter(
       (uid): uid is string => typeof uid === "string"
-    )
-    : [];
+    ) :
+    [];
 }
 
 /** Reads answer records which are intentionally unavailable to Flutter. */
@@ -2284,7 +2290,7 @@ async function upsertFamilyQuizSessionLookup({
     expiresAt,
   };
 
-  await lookupRef.set(lookupData, { merge: true });
+  await lookupRef.set(lookupData, {merge: true});
 }
 
 async function syncFamilyQuizSessionLookups({
@@ -2295,9 +2301,9 @@ async function syncFamilyQuizSessionLookups({
   data: FamilyQuizSessionDoc;
 }): Promise<void> {
   const participants = Array.isArray(data.participants) ? data.participants : [];
-  const participantUids = Array.isArray(data.participantUids)
-    ? data.participantUids
-    : [];
+  const participantUids = Array.isArray(data.participantUids) ?
+    data.participantUids :
+    [];
   const writes: Promise<void>[] = [];
 
   for (let index = 0; index < participants.length; index++) {
@@ -2746,12 +2752,12 @@ function buildFamilyConflictMetadata(
 
 function familyQuizConflictDiscussionPrompt(questionKey: string): string {
   const prompts: Record<string, string> = {
-    budget: 'Discuss the monthly amount everyone can comfortably commit to.',
-    hypoallergenic: 'Confirm whether an allergy-safe coat is a non-negotiable need.',
-    kids: 'Agree on the ages and day-to-day contact the dog will have with children.',
-    time_commitment: 'Agree who will cover walks and care on the longest days.',
+    budget: "Discuss the monthly amount everyone can comfortably commit to.",
+    hypoallergenic: "Confirm whether an allergy-safe coat is a non-negotiable need.",
+    kids: "Agree on the ages and day-to-day contact the dog will have with children.",
+    time_commitment: "Agree who will cover walks and care on the longest days.",
   };
-  return prompts[questionKey] ?? 'Talk through which trade-off matters most before deciding.';
+  return prompts[questionKey] ?? "Talk through which trade-off matters most before deciding.";
 }
 
 function detectFamilyConflicts(
@@ -2995,9 +3001,9 @@ function scoreBreedsForFamily(
     .slice(0, MATCHING_MAX_RESULTS);
 
   const source =
-    strongMatches.length > 0
-      ? strongMatches
-      : scored.slice(0, MATCHING_MAX_RESULTS);
+    strongMatches.length > 0 ?
+      strongMatches :
+      scored.slice(0, MATCHING_MAX_RESULTS);
 
   return source.map((item) => ({
     breedId: item.breed.id,
@@ -3061,7 +3067,7 @@ function conflictPriority(conflict: FamilyQuizConflict): number {
 }
 
 export const startFamilyQuizParticipant = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const participantId = String(request.data?.participantId || "").trim();
@@ -3089,9 +3095,9 @@ export const startFamilyQuizParticipant = onCall(
       assertFamilyQuizSessionActive(data);
 
       const participantUids = participantUidsForSession(data);
-      const participants = Array.isArray(data.participants)
-        ? data.participants
-        : [];
+      const participants = Array.isArray(data.participants) ?
+        data.participants :
+        [];
       const participantIndex = participants.findIndex(
         (participant) => participant.id === participantId
       );
@@ -3141,7 +3147,7 @@ export const startFamilyQuizParticipant = onCall(
             privateParticipant
           ),
         },
-        { merge: true }
+        {merge: true}
       );
       tx.update(sessionRef, {
         participants,
@@ -3159,7 +3165,7 @@ export const startFamilyQuizParticipant = onCall(
 );
 
 export const getFamilyQuizParticipantProgress = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const participantId = String(request.data?.participantId || "").trim();
@@ -3214,7 +3220,7 @@ export const getFamilyQuizParticipantProgress = onCall(
 );
 
 export const saveFamilyQuizProgress = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const participantId = String(request.data?.participantId || "").trim();
@@ -3294,7 +3300,7 @@ export const saveFamilyQuizProgress = onCall(
           answers,
           currentQuestionIndex,
         },
-        { merge: true }
+        {merge: true}
       );
     });
 
@@ -3303,7 +3309,7 @@ export const saveFamilyQuizProgress = onCall(
 );
 
 export const completeFamilyQuizParticipant = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 60 },
+  {enforceAppCheck: true, timeoutSeconds: 60},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const participantId = String(request.data?.participantId || "").trim();
@@ -3347,9 +3353,9 @@ export const completeFamilyQuizParticipant = onCall(
 
       const participants: FamilyQuizParticipant[] = Array.isArray(
         data.participants
-      )
-        ? data.participants
-        : [];
+      ) ?
+        data.participants :
+        [];
       const participantUids = participantUidsForSession(data);
 
       const participantIndex = participants.findIndex(
@@ -3466,13 +3472,13 @@ export const completeFamilyQuizParticipant = onCall(
         );
         const completedPrivateParticipants = privateParticipants.map(
           (privateParticipant) =>
-            privateParticipant.uid === uid
-              ? {
-                  ...privateParticipant,
-                  answers,
-                  currentQuestionIndex,
-                }
-              : privateParticipant
+            privateParticipant.uid === uid ?
+              {
+                ...privateParticipant,
+                answers,
+                currentQuestionIndex,
+              } :
+              privateParticipant
         );
 
         if (completedPrivateParticipants.length !== participants.length) {
@@ -3580,7 +3586,7 @@ function generateSessionCode(): string {
 }
 
 export const createFamilyQuizSession = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const displayName = String(request.data?.displayName || "").trim();
     const uid = request.auth?.uid;
@@ -3696,7 +3702,7 @@ export const createFamilyQuizSession = onCall(
 );
 
 export const joinFamilyQuizSession = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const code = String(request.data?.sessionCode || "")
       .trim()
@@ -3768,9 +3774,9 @@ export const joinFamilyQuizSession = onCall(
 
       const participants: FamilyQuizParticipant[] = Array.isArray(
         data.participants
-      )
-        ? data.participants
-        : [];
+      ) ?
+        data.participants :
+        [];
       const participantUids = participantUidsForSession(data);
 
       const existingIndex = participantUids.indexOf(uid);
@@ -3836,9 +3842,9 @@ export const joinFamilyQuizSession = onCall(
       const sessionData = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
 
       if (sessionSnap.exists && sessionData) {
-        const participants = Array.isArray(sessionData.participants)
-          ? sessionData.participants
-          : [];
+        const participants = Array.isArray(sessionData.participants) ?
+          sessionData.participants :
+          [];
         const participantUids = participantUidsForSession(sessionData);
         const participantIndex = participantUids.indexOf(request.auth.uid);
         const participant = participantIndex >= 0 ? participants[participantIndex] : null;
@@ -3863,7 +3869,7 @@ export const joinFamilyQuizSession = onCall(
 );
 
 export const closeFamilyQuizJoining = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const uid = request.auth?.uid;
@@ -3899,7 +3905,7 @@ export const closeFamilyQuizJoining = onCall(
 );
 
 export const removeFamilyQuizParticipant = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 30 },
+  {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const participantId = String(request.data?.participantId || "").trim();
@@ -3970,7 +3976,7 @@ export const removeFamilyQuizParticipant = onCall(
 );
 
 export const generateFamilyQuizWithCompletedAnswers = onCall(
-  { enforceAppCheck: true, timeoutSeconds: 60 },
+  {enforceAppCheck: true, timeoutSeconds: 60},
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const uid = request.auth?.uid;
@@ -4060,7 +4066,7 @@ export const generateFamilyQuizWithCompletedAnswers = onCall(
 );
 
 export const expireFamilyQuizSessions = onSchedule(
-  { schedule: "every 5 minutes", timeoutSeconds: 540, memory: "256MiB" },
+  {schedule: "every 5 minutes", timeoutSeconds: 540, memory: "256MiB"},
   async () => {
     const now = admin.firestore.Timestamp.now();
     const PAGE_SIZE = 200;
@@ -4131,7 +4137,7 @@ export const expireFamilyQuizSessions = onSchedule(
               updatedAt: now,
               expiresAt: data.expiresAt,
             },
-            { merge: true }
+            {merge: true}
           );
           opCount++;
 

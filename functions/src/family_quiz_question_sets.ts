@@ -20,9 +20,9 @@ export const familyQuizPreferenceQuestionIds = [
 export function familyQuizExpectedQuestionIds(
   isHost: boolean
 ): readonly string[] {
-  return isHost
-    ? [...familyQuizHouseholdQuestionIds, ...familyQuizPreferenceQuestionIds]
-    : familyQuizPreferenceQuestionIds;
+  return isHost ?
+    [...familyQuizHouseholdQuestionIds, ...familyQuizPreferenceQuestionIds] :
+    familyQuizPreferenceQuestionIds;
 }
 
 export function hasExpectedFamilyQuizAnswers(
