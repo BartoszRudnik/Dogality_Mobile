@@ -126,17 +126,15 @@ class QuizSessionDetailsScreen extends StatelessWidget {
         source: 'quiz_history',
       ),
     );
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => BreedComparisonPage(
-            breedA: topMatch.breed,
-            breedB: secondMatch.breed,
-            analyticsSource: 'comparison_quiz_history',
-          ),
-          settings: const RouteSettings(
-            name: 'HistoryTopMatchesComparisonPage',
-          ),
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => BreedComparisonPage(
+          breedA: topMatch.breed,
+          breedB: secondMatch.breed,
+          analyticsSource: 'comparison_quiz_history',
+        ),
+        settings: const RouteSettings(
+          name: 'HistoryTopMatchesComparisonPage',
         ),
       ),
     );
@@ -149,12 +147,10 @@ class QuizSessionDetailsScreen extends StatelessWidget {
         source: 'quiz_history',
       ),
     );
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => const FamilyQuizPage(),
-          settings: const RouteSettings(name: 'FamilyQuizPage'),
-        ),
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => const FamilyQuizPage(),
+        settings: const RouteSettings(name: 'FamilyQuizPage'),
       ),
     );
   }
@@ -284,12 +280,10 @@ class _HistoryDecisionPlanCard extends StatelessWidget {
 
     if (!session.hasPersonalization) {
       _logPlanTap('retake_quiz');
-      unawaited(
-        Navigator.of(context).push<void>(
-          MaterialPageRoute<void>(
-            builder: (_) => const QuizPage(),
-            settings: const RouteSettings(name: 'QuizPage'),
-          ),
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => const QuizPage(),
+          settings: const RouteSettings(name: 'QuizPage'),
         ),
       );
       return;
@@ -302,20 +296,18 @@ class _HistoryDecisionPlanCard extends StatelessWidget {
         matchPercentage: match.percentage,
       ),
     );
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => ReportPreviewPage(
-            match: MatchResult(
-              breed: match.breed,
-              matchPercentage: match.percentage,
-              matchReasons: match.matchReasons,
-              warnings: match.warnings,
-            ),
-            userAnswers: session.userAnswers,
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ReportPreviewPage(
+          match: MatchResult(
+            breed: match.breed,
+            matchPercentage: match.percentage,
+            matchReasons: match.matchReasons,
+            warnings: match.warnings,
           ),
-          settings: const RouteSettings(name: 'HistoryReportPreviewPage'),
+          userAnswers: session.userAnswers,
         ),
+        settings: const RouteSettings(name: 'HistoryReportPreviewPage'),
       ),
     );
   }
@@ -325,17 +317,15 @@ class _HistoryDecisionPlanCard extends StatelessWidget {
     BreedReport report,
     BreedReportPersonalization? personalization,
   ) {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => BreedReportPage(
-            breed: match.breed,
-            initialReport: report,
-            initialReportSource: BreedReportSource.cache,
-            personalization: personalization,
-          ),
-          settings: const RouteSettings(name: 'HistoryBreedReportPage'),
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => BreedReportPage(
+          breed: match.breed,
+          initialReport: report,
+          initialReportSource: BreedReportSource.cache,
+          personalization: personalization,
         ),
+        settings: const RouteSettings(name: 'HistoryBreedReportPage'),
       ),
     );
   }
