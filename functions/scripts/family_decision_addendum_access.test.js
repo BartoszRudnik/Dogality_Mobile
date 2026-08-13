@@ -3,16 +3,17 @@ const assert = require("node:assert/strict");
 
 const {
   canAccessFamilyAddendum,
-  requiresFamilyAddendumPurchase,
+  familyAddendumUnlockAction,
 } = require("../lib/family_decision_addendum_access");
 
-test("a shared family addendum cache never authorizes a buyer", () => {
+test("a cache without a completed purchase still requires a reservation", () => {
   assert.equal(
-    requiresFamilyAddendumPurchase({
+    familyAddendumUnlockAction({
       hasCallerEntitlement: false,
-      hasSharedCache: true,
+      hasCompletedPurchase: false,
+      hasActiveReservation: false,
     }),
-    true,
+    "reserve_purchase",
   );
 });
 
@@ -28,10 +29,33 @@ test("a person outside the session cannot access an addendum", () => {
 
 test("an already entitled participant is never charged again", () => {
   assert.equal(
-    requiresFamilyAddendumPurchase({
+    familyAddendumUnlockAction({
       hasCallerEntitlement: true,
-      hasSharedCache: true,
+      hasCompletedPurchase: true,
+      hasActiveReservation: false,
     }),
-    false,
+    "return_entitlement",
+  );
+});
+
+test("a completed family purchase grants another participant for free", () => {
+  assert.equal(
+    familyAddendumUnlockAction({
+      hasCallerEntitlement: false,
+      hasCompletedPurchase: true,
+      hasActiveReservation: false,
+    }),
+    "grant_completed_purchase",
+  );
+});
+
+test("a concurrent unlock waits instead of consuming a second credit", () => {
+  assert.equal(
+    familyAddendumUnlockAction({
+      hasCallerEntitlement: false,
+      hasCompletedPurchase: false,
+      hasActiveReservation: true,
+    }),
+    "wait_for_generation",
   );
 });
