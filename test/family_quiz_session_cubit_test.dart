@@ -1,0 +1,120 @@
+import 'dart:async';
+
+import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_participant.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/repositories/family_quiz_repository.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/create_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_participant_progress.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/join_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/manage_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_started.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/submit_family_quiz_answers.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/watch_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockFamilyQuizRepository extends Mock implements FamilyQuizRepository {}
+
+class _MockAnalyticsService extends Mock implements AnalyticsService {}
+
+void main() {
+  late _MockFamilyQuizRepository repository;
+  late _MockAnalyticsService analytics;
+  late FamilyQuizSessionCubit cubit;
+
+  final now = DateTime.utc(2026, 8, 13);
+  final participant = FamilyQuizParticipant(
+    id: 'participant-1',
+    sessionId: 'session-1',
+    displayName: 'Host',
+    status: FamilyQuizParticipantStatus.joined,
+    joinedAt: now,
+  );
+  final watchedSession = FamilyQuizSession(
+    id: 'session-1',
+    code: 'ABC123',
+    hostDeviceId: '',
+    status: FamilyQuizSessionStatus.waiting,
+    questionSetVersion: 'v1',
+    participants: [participant],
+    createdAt: now,
+    expiresAt: now.add(const Duration(hours: 12)),
+  );
+
+  setUp(() {
+    repository = _MockFamilyQuizRepository();
+    analytics = _MockAnalyticsService();
+    when(analytics.logFamilyQuizJoinStarted).thenAnswer((_) async {});
+    when(analytics.logFamilyQuizJoinSucceeded).thenAnswer((_) async {});
+
+    cubit = FamilyQuizSessionCubit(
+      createSession: CreateFamilyQuizSession(repository: repository),
+      joinSession: JoinFamilyQuizSession(repository: repository),
+      watchSession: WatchFamilyQuizSession(repository: repository),
+      submitAnswers: SubmitFamilyQuizAnswers(repository: repository),
+      getParticipantProgress: GetFamilyQuizParticipantProgress(
+        repository: repository,
+      ),
+      markStarted: MarkFamilyQuizParticipantStarted(repository: repository),
+      manageSession: ManageFamilyQuizSession(repository: repository),
+      analyticsService: analytics,
+    );
+  });
+
+  tearDown(() => cubit.close());
+
+  Future<void> joinAsReturningHost() async {
+    when(
+      () => repository.joinSession(
+        sessionCode: any(named: 'sessionCode'),
+        deviceId: any(named: 'deviceId'),
+        displayName: any(named: 'displayName'),
+      ),
+    ).thenAnswer(
+      (_) async => watchedSession.copyWith(
+        currentParticipantId: participant.id,
+        currentParticipantIsHost: true,
+      ),
+    );
+    when(
+      () => repository.watchSession(
+        sessionId: watchedSession.id,
+        deviceId: 'user-1',
+      ),
+    ).thenAnswer((_) => Stream.value(watchedSession));
+
+    await cubit.joinWithCode(
+      sessionCode: 'abc123',
+      deviceId: 'user-1',
+      displayName: 'Host',
+    );
+    await Future<void>.delayed(Duration.zero);
+  }
+
+  test('restores the host role when the host rejoins by code', () async {
+    await joinAsReturningHost();
+
+    final state = cubit.state as FamilyQuizSessionLobby;
+    expect(state.role, FamilyQuizSessionRole.host);
+  });
+
+  test('restores the lobby after a recoverable host action fails', () async {
+    await joinAsReturningHost();
+    when(
+      () => repository.closeJoining(sessionId: watchedSession.id),
+    ).thenThrow(Exception('offline'));
+    final emitted = <FamilyQuizSessionState>[];
+    final subscription = cubit.stream.listen(emitted.add);
+
+    await cubit.closeJoining();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(emitted, hasLength(2));
+    expect(emitted.first, isA<FamilyQuizSessionError>());
+    expect(emitted.last, isA<FamilyQuizSessionLobby>());
+    await subscription.cancel();
+  });
+}
