@@ -9,7 +9,8 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test:migration": "node --test scripts/migrate_unlocked_reports_to_breed_id.test.js"
+    "test:migration": "node --test scripts/migrate_unlocked_reports_to_breed_id.test.js scripts/migrate_family_quiz_sessions_privacy.test.js",
+    "test:family-quiz": "npm run build && node --test scripts/family_quiz_climate_scoring.test.js scripts/family_quiz_progress.test.js scripts/family_quiz_question_sets.test.js"
   },
   "engines": {
     "node": "24"
