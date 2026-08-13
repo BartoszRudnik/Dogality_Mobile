@@ -48,3 +48,11 @@
 - Improved report privacy and purchase protection: reports remain available only to the account that unlocked them.
 - Improved account deletion, photo permissions and offline startup reliability.
 - Bug fixes and stability improvements.
+
+## v1.0.9
+- Redesigned **Family Quiz** with a clearer household setup, resumable progress and better host controls.
+- Added improved shared results with focused matches, meaningful compromises and practical discussion prompts.
+- Added the **Family Decision Addendum** with household-specific deal-breakers, responsibilities and next steps.
+- Improved Family Quiz privacy, session security and purchase protection.
+- Added smarter session recovery, reminders and clearer waiting states.
+- Bug fixes and stability improvements.
