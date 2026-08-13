@@ -46,7 +46,9 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                 return SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(24, 0, 24, 220),
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -77,6 +79,33 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                               ),
                             ),
                           ),
+                          const SizedBox(height: 10),
+                          OutlinedButton.icon(
+                            onPressed: session.joiningClosed
+                                ? null
+                                : () => context
+                                      .read<FamilyQuizSessionCubit>()
+                                      .closeJoining(),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: session.joiningClosed
+                                  ? Colors.grey
+                                  : Colors.black87,
+                              padding: const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            icon: Icon(
+                              session.joiningClosed
+                                  ? Icons.lock_rounded
+                                  : Icons.lock_open_rounded,
+                            ),
+                            label: Text(
+                              session.joiningClosed
+                                  ? 'Joining closed'
+                                  : 'Close joining',
+                            ),
+                          ),
                         ],
                         const SizedBox(height: 12),
                         Container(
@@ -85,7 +114,9 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                             vertical: 12,
                           ),
                           decoration: BoxDecoration(
-                            color: isExpiringSoon ? const Color(0xFFFFE0B2) : AppColors.primary.withValues(alpha: 0.08),
+                            color: isExpiringSoon
+                                ? const Color(0xFFFFE0B2)
+                                : AppColors.primary.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: isExpiringSoon
@@ -98,16 +129,21 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                               Icon(
                                 Icons.schedule_rounded,
                                 size: 18,
-                                color: isExpiringSoon ? const Color(0xFF8A5A00) : AppColors.primary,
+                                color: isExpiringSoon
+                                    ? const Color(0xFF8A5A00)
+                                    : AppColors.primary,
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
                                   expiryMessage,
-                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: isExpiringSoon ? const Color(0xFF8A5A00) : AppColors.primary,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: isExpiringSoon
+                                            ? const Color(0xFF8A5A00)
+                                            : AppColors.primary,
+                                      ),
                                 ),
                               ),
                             ],
@@ -115,27 +151,68 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                         ),
                         if (isSoloHost) ...[
                           const SizedBox(height: 12),
-                          FamilyQuizSoloHostWarningBanner(sessionCode: session.code),
+                          FamilyQuizSoloHostWarningBanner(
+                            sessionCode: session.code,
+                          ),
                         ],
                         const SizedBox(height: 24),
                         Text(
                           'Participants (${session.participants.length})',
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey[600],
-                          ),
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: Colors.grey[600],
+                              ),
                         ),
                         const SizedBox(height: 12),
                         ListView.separated(
                           itemCount: session.participants.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 12),
                           itemBuilder: (context, index) {
                             final participant = session.participants[index];
                             return FamilyQuizParticipantTile(
                               participant: participant,
                               isMe: participant.id == state.participantId,
+                              onRemove:
+                                  isHost &&
+                                      participant.id != state.participantId
+                                  ? () async {
+                                      final shouldRemove = await showDialog<bool>(
+                                        context: context,
+                                        builder: (dialogContext) => AlertDialog(
+                                          title: Text(
+                                            'Remove ${participant.displayName}?',
+                                          ),
+                                          content: const Text(
+                                            'Their saved answers will be removed from this family session.',
+                                          ),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.of(
+                                                dialogContext,
+                                              ).pop(false),
+                                              child: const Text('Cancel'),
+                                            ),
+                                            FilledButton(
+                                              onPressed: () => Navigator.of(
+                                                dialogContext,
+                                              ).pop(true),
+                                              child: const Text('Remove'),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                      if (shouldRemove == true &&
+                                          context.mounted) {
+                                        await context
+                                            .read<FamilyQuizSessionCubit>()
+                                            .removeParticipant(participant.id);
+                                      }
+                                    }
+                                  : null,
                             );
                           },
                         ),

@@ -13,18 +13,25 @@ class FamilyQuizBreedMatchModel extends FamilyQuizBreedMatch {
   factory FamilyQuizBreedMatchModel.fromMap(Map<String, dynamic> map) {
     return FamilyQuizBreedMatchModel(
       breedId: map['breedId'] as String? ?? map['breed_id'] as String? ?? '',
-      breedName: map['breedName'] as String? ?? map['breed_name'] as String? ?? '',
+      breedName:
+          map['breedName'] as String? ?? map['breed_name'] as String? ?? '',
       matchPercentage:
           (map['score'] as num?)?.toInt() ??
           (map['matchPercentage'] as num?)?.toInt() ??
           (map['match_percentage'] as num?)?.toInt() ??
           0,
       strengths: List<String>.from(
-        map['reasons'] as List<dynamic>? ?? map['strengths'] as List<dynamic>? ?? const [],
+        map['reasons'] as List<dynamic>? ??
+            map['strengths'] as List<dynamic>? ??
+            const [],
       ),
-      warnings: List<String>.from(map['warnings'] as List<dynamic>? ?? const []),
+      warnings: List<String>.from(
+        map['warnings'] as List<dynamic>? ?? const [],
+      ),
       passesAllHardConstraints:
-          map['passesAllHardConstraints'] as bool? ?? map['passes_all_hard_constraints'] as bool? ?? true,
+          map['passesAllHardConstraints'] as bool? ??
+          map['passes_all_hard_constraints'] as bool? ??
+          true,
     );
   }
 

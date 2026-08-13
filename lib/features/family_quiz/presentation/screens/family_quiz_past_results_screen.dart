@@ -1,7 +1,9 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_results.dart';
+import 'package:dogality/features/family_quiz/presentation/page/family_decision_addendum_page.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizPastResultsScreen extends StatelessWidget {
@@ -88,6 +90,8 @@ class FamilyQuizPastResultsScreen extends StatelessWidget {
           );
         }
 
+        final result = snapshot.data!;
+
         return Scaffold(
           appBar: AppBar(
             backgroundColor: Colors.transparent,
@@ -95,7 +99,26 @@ class FamilyQuizPastResultsScreen extends StatelessWidget {
             title: const Text('Past Family Quiz'),
             centerTitle: true,
           ),
-          body: FamilyQuizResultsBody(result: snapshot.data!),
+          body: FamilyQuizResultsBody(
+            result: result,
+            onViewDecisionPlan: result.topMatch == null
+                ? null
+                : () async {
+                    final breed = await sl<BreedsRepository>().getBreedById(
+                      result.topMatch!.breedId,
+                    );
+                    if (breed == null || !context.mounted) return;
+                    await Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => FamilyDecisionAddendumPage(
+                          sessionId: sessionId,
+                          result: result,
+                          breed: breed,
+                        ),
+                      ),
+                    );
+                  },
+          ),
         );
       },
     );

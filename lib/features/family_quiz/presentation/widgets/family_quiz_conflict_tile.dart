@@ -18,10 +18,14 @@ class FamilyQuizConflictTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark.withValues(alpha: 0.9) : Colors.orange.shade50,
+        color: isDark
+            ? AppColors.surfaceDark.withValues(alpha: 0.9)
+            : Colors.orange.shade50,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isDark ? Colors.orange.withValues(alpha: 0.25) : Colors.orange.shade200,
+          color: isDark
+              ? Colors.orange.withValues(alpha: 0.25)
+              : Colors.orange.shade200,
         ),
       ),
       child: Row(
@@ -48,7 +52,9 @@ class FamilyQuizConflictTile extends StatelessWidget {
                   conflict.description,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     height: 1.35,
-                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.82),
+                    color: theme.textTheme.bodyMedium?.color?.withValues(
+                      alpha: 0.82,
+                    ),
                   ),
                 ),
               ],

@@ -59,9 +59,10 @@ import 'package:dogality/features/family_quiz/data/datasources/family_quiz_datas
 import 'package:dogality/features/family_quiz/data/repositories/family_quiz_repository_impl.dart';
 import 'package:dogality/features/family_quiz/domain/repositories/family_quiz_repository.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/create_family_quiz_session.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_participant_progress.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_results.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/join_family_quiz_session.dart';
-import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_completed.dart';
+import 'package:dogality/features/family_quiz/domain/usecases/manage_family_quiz_session.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/mark_family_quiz_participant_started.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/submit_family_quiz_answers.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/watch_active_family_quiz_sessions.dart';
@@ -314,10 +315,13 @@ Future<void> initInjectionContainer() async {
       () => SubmitFamilyQuizAnswers(repository: sl()),
     )
     ..registerLazySingleton(
-      () => MarkFamilyQuizParticipantStarted(repository: sl()),
+      () => GetFamilyQuizParticipantProgress(repository: sl()),
     )
     ..registerLazySingleton(
-      () => MarkFamilyQuizParticipantCompleted(repository: sl()),
+      () => ManageFamilyQuizSession(repository: sl()),
+    )
+    ..registerLazySingleton(
+      () => MarkFamilyQuizParticipantStarted(repository: sl()),
     )
     ..registerLazySingleton(
       () => GetFamilyQuizResults(repository: sl()),
@@ -459,8 +463,9 @@ Future<void> initInjectionContainer() async {
         joinSession: sl(),
         watchSession: sl(),
         submitAnswers: sl(),
+        getParticipantProgress: sl(),
         markStarted: sl(),
-        markCompleted: sl(),
+        manageSession: sl(),
         analyticsService: sl(),
       ),
     );

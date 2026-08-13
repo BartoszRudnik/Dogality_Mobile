@@ -24,7 +24,9 @@ class FamilyQuizPage extends StatelessWidget {
     return BlocProvider<FamilyQuizSessionCubit>(
       create: (_) => sl<FamilyQuizSessionCubit>(),
       child: BlocConsumer<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-        listenWhen: (_, current) => current is FamilyQuizSessionError || current is FamilyQuizSessionExpired,
+        listenWhen: (_, current) =>
+            current is FamilyQuizSessionError ||
+            current is FamilyQuizSessionExpired,
         listener: (context, state) {
           if (state is FamilyQuizSessionError) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -54,7 +56,8 @@ class FamilyQuizPage extends StatelessWidget {
           ),
           FamilyQuizSessionLobby() => const FamilyQuizLobbyScreen(),
           FamilyQuizSessionInProgress() => const FamilyQuizInProgressScreen(),
-          FamilyQuizSessionWaitingForOthers() => const FamilyQuizWaitingScreen(),
+          FamilyQuizSessionWaitingForOthers() =>
+            const FamilyQuizWaitingScreen(),
           FamilyQuizSessionAnalyzing() => const FamilyQuizWaitingScreen(),
           FamilyQuizSessionCompleted() => const FamilyQuizResultsScreen(),
           FamilyQuizSessionExpired() => const FamilyQuizEntryScreen(),

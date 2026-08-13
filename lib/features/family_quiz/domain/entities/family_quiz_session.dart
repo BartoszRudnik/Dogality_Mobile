@@ -13,7 +13,10 @@ class FamilyQuizSession extends Equatable {
     required this.participants,
     required this.createdAt,
     required this.expiresAt,
+    this.joiningClosed = false,
     this.result,
+    this.currentParticipantId,
+    this.currentParticipantIsHost,
   });
 
   final String id;
@@ -24,11 +27,15 @@ class FamilyQuizSession extends Equatable {
   final List<FamilyQuizParticipant> participants;
   final DateTime createdAt;
   final DateTime expiresAt;
+  final bool joiningClosed;
   final FamilyQuizResult? result;
+  final String? currentParticipantId;
+  final bool? currentParticipantIsHost;
 
   int get participantCount => participants.length;
 
-  int get completedCount => participants.where((participant) => participant.isCompleted).length;
+  int get completedCount =>
+      participants.where((participant) => participant.isCompleted).length;
 
   bool get isCompleted => status == FamilyQuizSessionStatus.completed;
 
@@ -37,17 +44,8 @@ class FamilyQuizSession extends Equatable {
   bool get isAnalyzing => status == FamilyQuizSessionStatus.analyzing;
 
   bool get canGenerateResults =>
-      participants.isNotEmpty && participants.every((participant) => participant.isCompleted);
-
-  FamilyQuizParticipant? participantByDeviceId(String deviceId) {
-    try {
-      return participants.firstWhere(
-        (participant) => participant.deviceId == deviceId,
-      );
-    } on Exception catch (_) {
-      return null;
-    }
-  }
+      participants.isNotEmpty &&
+      participants.every((participant) => participant.isCompleted);
 
   FamilyQuizSession copyWith({
     String? id,
@@ -58,7 +56,10 @@ class FamilyQuizSession extends Equatable {
     List<FamilyQuizParticipant>? participants,
     DateTime? createdAt,
     DateTime? expiresAt,
+    bool? joiningClosed,
     FamilyQuizResult? result,
+    String? currentParticipantId,
+    bool? currentParticipantIsHost,
     bool clearResult = false,
   }) {
     return FamilyQuizSession(
@@ -70,7 +71,11 @@ class FamilyQuizSession extends Equatable {
       participants: participants ?? this.participants,
       createdAt: createdAt ?? this.createdAt,
       expiresAt: expiresAt ?? this.expiresAt,
+      joiningClosed: joiningClosed ?? this.joiningClosed,
       result: clearResult ? null : result ?? this.result,
+      currentParticipantId: currentParticipantId ?? this.currentParticipantId,
+      currentParticipantIsHost:
+          currentParticipantIsHost ?? this.currentParticipantIsHost,
     );
   }
 
@@ -84,6 +89,9 @@ class FamilyQuizSession extends Equatable {
     participants,
     createdAt,
     expiresAt,
+    joiningClosed,
     result,
+    currentParticipantId,
+    currentParticipantIsHost,
   ];
 }

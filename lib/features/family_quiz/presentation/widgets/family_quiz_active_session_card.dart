@@ -71,6 +71,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
 
                 await cubit.resumeSession(
                   sessionId: session.sessionId,
+                  participantId: session.participantId,
                   deviceId: deviceId,
                 );
               },
@@ -78,7 +79,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: const Text('Resume session'),
+              child: const Text('Continue your Family Quiz'),
             ),
           ),
         ],
@@ -91,7 +92,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
     final day = date.day.toString().padLeft(2, '0');
     final month = date.month.toString().padLeft(2, '0');
     final year = date.year;
-    
+
     final hour = date.hour.toString().padLeft(2, '0');
     final minute = date.minute.toString().padLeft(2, '0');
 
