@@ -775,54 +775,35 @@ class AnalyticsService {
     );
   }
 
-  Future<void> logFamilyQuizInviteShared({
-    required String sessionCode,
-  }) async {
-    await _analytics.logEvent(
-      name: 'family_quiz_invite_shared',
-      parameters: {'session_code': sessionCode},
-    );
+  Future<void> logFamilyQuizInviteShared() async {
+    await _analytics.logEvent(name: 'family_quiz_invite_shared');
   }
 
   Future<void> logFamilyQuizInviteOpened({
-    required String sessionCode,
     required bool isAuthenticated,
   }) async {
     await _analytics.logEvent(
       name: 'family_quiz_invite_opened',
       parameters: {
-        'session_code': sessionCode,
         'is_authenticated': isAuthenticated.toString(),
       },
     );
   }
 
-  Future<void> logFamilyQuizJoinStarted({
-    required String sessionCode,
-  }) async {
-    await _analytics.logEvent(
-      name: 'family_quiz_join_started',
-      parameters: {'session_code': sessionCode},
-    );
+  Future<void> logFamilyQuizJoinStarted() async {
+    await _analytics.logEvent(name: 'family_quiz_join_started');
   }
 
-  Future<void> logFamilyQuizJoinSucceeded({
-    required String sessionCode,
-  }) async {
-    await _analytics.logEvent(
-      name: 'family_quiz_join_succeeded',
-      parameters: {'session_code': sessionCode},
-    );
+  Future<void> logFamilyQuizJoinSucceeded() async {
+    await _analytics.logEvent(name: 'family_quiz_join_succeeded');
   }
 
   Future<void> logFamilyQuizJoinFailed({
-    required String sessionCode,
     required String errorType,
   }) async {
     await _analytics.logEvent(
       name: 'family_quiz_join_failed',
       parameters: {
-        'session_code': sessionCode,
         'error_type': errorType,
       },
     );

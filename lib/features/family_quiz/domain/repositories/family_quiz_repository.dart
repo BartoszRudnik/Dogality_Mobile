@@ -1,3 +1,4 @@
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_participant_progress.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
@@ -33,6 +34,8 @@ abstract class FamilyQuizRepository {
     required String participantId,
     required String deviceId,
     required Map<String, dynamic> answers,
+    required int currentQuestionIndex,
+    required int questionCount,
   });
 
   Future<void> markParticipantStarted({
@@ -40,7 +43,7 @@ abstract class FamilyQuizRepository {
     required String participantId,
   });
 
-  Future<void> markParticipantCompleted({
+  Future<FamilyQuizParticipantProgress> getParticipantProgress({
     required String sessionId,
     required String participantId,
   });
@@ -48,4 +51,13 @@ abstract class FamilyQuizRepository {
   Future<FamilyQuizResult> getResults({
     required String sessionId,
   });
+
+  Future<void> closeJoining({required String sessionId});
+
+  Future<void> removeParticipant({
+    required String sessionId,
+    required String participantId,
+  });
+
+  Future<void> generateWithCompletedAnswers({required String sessionId});
 }
