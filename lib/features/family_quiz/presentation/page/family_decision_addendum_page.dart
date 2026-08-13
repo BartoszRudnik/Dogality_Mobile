@@ -31,7 +31,32 @@ class FamilyDecisionAddendumPage extends HookWidget {
     );
     final snapshot = useFuture(loadFuture);
 
-    Future<void> unlock() async {
+    Future<void> generate() async {
+      try {
+        await FirebaseFunctions.instance
+            .httpsCallable('generateFamilyDecisionAddendum')
+            .call<Map<String, dynamic>>({
+              'sessionId': sessionId,
+              'breedId': breed.id,
+            });
+        sl<AnalyticsService>()
+            .logFamilyPlanUnlocked(
+              breedId: breed.id,
+              participantCount: result.participantCount,
+            )
+            .ignore();
+        reloadKey.value++;
+      } on FirebaseFunctionsException catch (error) {
+        if (error.code == 'aborted') {
+          await Future<void>.delayed(const Duration(seconds: 2));
+          if (context.mounted) reloadKey.value++;
+          return;
+        }
+        rethrow;
+      }
+    }
+
+    Future<bool> buyCredits() async {
       final purchased = await Navigator.of(context).push<bool>(
         MaterialPageRoute<bool>(
           builder: (_) => PaywallPage(
@@ -48,25 +73,34 @@ class FamilyDecisionAddendumPage extends HookWidget {
           fullscreenDialog: true,
         ),
       );
-      if (purchased != true || !context.mounted) return;
+      return purchased == true;
+    }
 
+    Future<void> unlock() async {
       isGenerating.value = true;
       try {
-        await FirebaseFunctions.instance
-            .httpsCallable('generateFamilyDecisionAddendum')
-            .call<Map<String, dynamic>>({
-              'sessionId': sessionId,
-              'breedId': breed.id,
-            });
-        sl<AnalyticsService>()
-            .logFamilyPlanUnlocked(
-              breedId: breed.id,
-              participantCount: result.participantCount,
-            )
-            .ignore();
-        reloadKey.value++;
+        // The backend consumes an existing credit atomically. The paywall is
+        // shown only when the wallet genuinely has no credit available.
+        await generate();
       } on FirebaseFunctionsException catch (error) {
-        if (context.mounted) {
+        if (error.code == 'resource-exhausted' && context.mounted) {
+          isGenerating.value = false;
+          final purchased = await buyCredits();
+          if (!purchased || !context.mounted) return;
+          isGenerating.value = true;
+          try {
+            await generate();
+          } on FirebaseFunctionsException catch (retryError) {
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  retryError.message ?? 'Could not unlock the plan.',
+                ),
+              ),
+            );
+          }
+        } else if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(error.message ?? 'Could not unlock the plan.'),

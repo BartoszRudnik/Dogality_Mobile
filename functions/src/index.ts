@@ -9,7 +9,7 @@ import breedsData from "./data/breeds_data.json";
 import { familyQuizClimatePenalty } from "./family_quiz_climate";
 import {
   canAccessFamilyAddendum,
-  requiresFamilyAddendumPurchase,
+  familyAddendumUnlockAction,
 } from "./family_decision_addendum_access";
 import {
   familyQuizExpectedQuestionIds,
@@ -1195,6 +1195,56 @@ function familyAddendumEntitlementRef({
     .doc(familyDecisionAddendumId(sessionId, breedId));
 }
 
+const FAMILY_ADDENDUM_RESERVATION_TTL_MS = 2 * 60 * 1000;
+
+function hasFamilyAddendumMarkdown(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function familyAddendumEntitlementData({
+  addendum,
+  userId,
+}: {
+  addendum: FirebaseFirestore.DocumentData;
+  userId: string;
+}): FirebaseFirestore.DocumentData {
+  return {
+    sessionId: addendum.sessionId,
+    breedId: addendum.breedId,
+    breedName: addendum.breedName,
+    markdown: addendum.markdown,
+    participantCount: addendum.participantCount,
+    createdAt: addendum.createdAt,
+    grantedAt: admin.firestore.FieldValue.serverTimestamp(),
+    grantedBy: userId,
+  };
+}
+
+async function clearFamilyAddendumReservation({
+  addendumRef,
+  generationToken,
+}: {
+  addendumRef: FirebaseFirestore.DocumentReference;
+  generationToken: string;
+}): Promise<void> {
+  await db.runTransaction(async (tx) => {
+    const snapshot = await tx.get(addendumRef);
+    if (snapshot.data()?.generationToken !== generationToken) return;
+
+    tx.set(
+      addendumRef,
+      {
+        state: "failed",
+        generationToken: admin.firestore.FieldValue.delete(),
+        reservedBy: admin.firestore.FieldValue.delete(),
+        reservedAt: admin.firestore.FieldValue.delete(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      },
+      { merge: true }
+    );
+  });
+}
+
 export const getFamilyDecisionAddendum = onCall(
   { enforceAppCheck: true, timeoutSeconds: 30 },
   async (request) => {
@@ -1237,28 +1287,173 @@ export const generateFamilyDecisionAddendum = onCall(
       throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
     }
 
-    const entitlementRef = familyAddendumEntitlementRef({
+    const {sessionRef, session, profile, breedName} =
+      await familyDecisionAddendumContext({userId, sessionId, breedId});
+    const addendumRef = sessionRef.collection("family_decision_addenda").doc(breedId);
+    const participantUids = participantUidsForSession(session);
+    const entitlementRefs = participantUids.map((participantUid) =>
+      familyAddendumEntitlementRef({
+        userId: participantUid,
+        sessionId,
+        breedId,
+      })
+    );
+    const callerEntitlementRef = familyAddendumEntitlementRef({
       userId,
       sessionId,
       breedId,
     });
-    const entitlement = await entitlementRef.get();
-    if (!requiresFamilyAddendumPurchase({
-      hasCallerEntitlement: typeof entitlement.data()?.markdown === "string",
-      hasSharedCache: false,
-    })) {
-      return {status: "success", addendum: entitlement.data(), source: "entitlement"};
+    const generationToken = crypto.randomUUID();
+
+    const reservation = await db.runTransaction(async (tx) => {
+      const userRef = db.collection("users").doc(userId);
+      const [freshSessionSnap, addendumSnap, userSnap, ...entitlementSnaps] =
+        await Promise.all([
+          tx.get(sessionRef),
+          tx.get(addendumRef),
+          tx.get(userRef),
+          ...entitlementRefs.map((ref) => tx.get(ref)),
+        ]);
+      const freshSession = freshSessionSnap.data() as
+        | FamilyQuizSessionDoc
+        | undefined;
+      if (
+        !freshSessionSnap.exists ||
+        !freshSession ||
+        freshSession.status !== "completed" ||
+        !participantUidsForSession(freshSession).includes(userId)
+      ) {
+        throw new HttpsError(
+          "failed-precondition",
+          "This Family Quiz is no longer available."
+        );
+      }
+
+      const addendum = addendumSnap.data() || {};
+      const callerIndex = participantUids.indexOf(userId);
+      const callerEntitlement = entitlementSnaps[callerIndex]?.data();
+      const hasCallerEntitlement = hasFamilyAddendumMarkdown(
+        callerEntitlement?.markdown
+      );
+      const hasCompletedPurchase =
+        hasFamilyAddendumMarkdown(addendum.markdown) &&
+        (addendum.purchaseCompletedAt != null ||
+          entitlementSnaps.some((snapshot) =>
+            hasFamilyAddendumMarkdown(snapshot.data()?.markdown)
+          ));
+      const reservedAt = addendum.reservedAt as
+        | admin.firestore.Timestamp
+        | undefined;
+      const hasActiveReservation =
+        addendum.state === "generating" &&
+        reservedAt instanceof admin.firestore.Timestamp &&
+        reservedAt.toMillis() >
+          Date.now() - FAMILY_ADDENDUM_RESERVATION_TTL_MS;
+      const action = familyAddendumUnlockAction({
+        hasCallerEntitlement,
+        hasCompletedPurchase,
+        hasActiveReservation,
+      });
+
+      if (action === "return_entitlement") {
+        return {
+          kind: "entitlement" as const,
+          addendum: callerEntitlement,
+          cachedMarkdown: null,
+        };
+      }
+
+      if (action === "grant_completed_purchase") {
+        const completedAddendum = {
+          ...addendum,
+          state: "ready",
+          purchaseCompletedAt:
+            addendum.purchaseCompletedAt ||
+            admin.firestore.FieldValue.serverTimestamp(),
+          generationToken: admin.firestore.FieldValue.delete(),
+          reservedBy: admin.firestore.FieldValue.delete(),
+          reservedAt: admin.firestore.FieldValue.delete(),
+        };
+        tx.set(addendumRef, completedAddendum, {merge: true});
+        for (const entitlementRef of entitlementRefs) {
+          tx.set(
+            entitlementRef,
+            familyAddendumEntitlementData({
+              addendum,
+              userId: String(addendum.purchasedBy || userId),
+            }),
+            {merge: true}
+          );
+        }
+        return {
+          kind: "completed_purchase" as const,
+          addendum,
+          cachedMarkdown: null,
+        };
+      }
+
+      if (action === "wait_for_generation") {
+        return {
+          kind: "generating" as const,
+          addendum: null,
+          cachedMarkdown: null,
+        };
+      }
+
+      const wallet = userSnap.data()?.wallet || {};
+      const hasUnlimited = wallet.has_unlimited_comparisons === true;
+      const credits = Number(wallet.report_credits || 0);
+      if (!hasUnlimited && credits <= 0) {
+        throw new HttpsError("resource-exhausted", "Insufficient credits.");
+      }
+
+      tx.set(
+        addendumRef,
+        {
+          sessionId,
+          breedId,
+          breedName,
+          participantCount: session.result?.participantCount ?? 0,
+          state: "generating",
+          generationToken,
+          reservedBy: userId,
+          reservedAt: admin.firestore.Timestamp.now(),
+          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        },
+        {merge: true}
+      );
+      return {
+        kind: "reserved" as const,
+        addendum: null,
+        cachedMarkdown: hasFamilyAddendumMarkdown(addendum.markdown) ?
+          addendum.markdown :
+          null,
+      };
+    });
+
+    if (reservation.kind === "entitlement" ||
+        reservation.kind === "completed_purchase") {
+      const entitlement = await callerEntitlementRef.get();
+      return {
+        status: "success",
+        addendum: entitlement.data() || reservation.addendum,
+        source: "entitlement",
+      };
+    }
+    if (reservation.kind === "generating") {
+      throw new HttpsError(
+        "aborted",
+        "Your family plan is already being prepared. Please try again shortly."
+      );
     }
 
-    const {sessionRef, session, profile, breedName} =
-      await familyDecisionAddendumContext({userId, sessionId, breedId});
-    const addendumRef = sessionRef.collection("family_decision_addenda").doc(breedId);
-    let addendumData = (await addendumRef.get()).data();
-    let source = "cache";
+    let markdown = reservation.cachedMarkdown;
+    let source = markdown == null ? "gemini" : "session_cache";
 
-    if (!addendumData || typeof addendumData.markdown !== "string") {
-      const model = getGeminiModel(geminiApiKey.value());
-      const prompt = `
+    try {
+      if (markdown == null) {
+        const model = getGeminiModel(geminiApiKey.value());
+        const prompt = `
 You are an expert dog ownership mediator for Dogality. Respond in English only.
 Create a concise Family Decision Addendum for ${breedName}. This is an add-on to an existing ownership report, not a breed profile.
 Use the trusted family profile below. Do not invent personal facts or restate generic breed advice.
@@ -1270,91 +1465,103 @@ Write Markdown with exactly these sections:
 ## Suggested division of care
 ## First 30 days together
 Keep every section practical and concise. Start directly with the first heading.`;
-      const result = await model.generateContent(prompt).catch((error) => {
-        logger.error("Family addendum generation failed", {sessionId, breedId, error});
-        throw new HttpsError("internal", "AI generation failed.");
-      });
-      const markdown = result.response.text();
-      if (!markdown) throw new HttpsError("internal", "No content from AI.");
-      addendumData = {
-        sessionId,
-        breedId,
-        breedName,
-        markdown,
-        participantCount: session.result?.participantCount ?? 0,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-        purchasedBy: userId,
-      };
-      await addendumRef.set(addendumData);
-    }
-
-    // The caller's purchase and entitlement are committed atomically. A
-    // session cache is deliberately not an entitlement, so it cannot turn a
-    // previous buyer's purchase into free access for a later caller.
-    const purchase = await db.runTransaction(async (tx) => {
-      const currentEntitlement = await tx.get(entitlementRef);
-      if (!requiresFamilyAddendumPurchase({
-        hasCallerEntitlement:
-          typeof currentEntitlement.data()?.markdown === "string",
-        hasSharedCache: typeof addendumData?.markdown === "string",
-      })) {
-        return {alreadyUnlocked: true, hasUnlimited: false};
-      }
-
-      const userRef = db.collection("users").doc(userId);
-      const userSnap = await tx.get(userRef);
-      const wallet = userSnap.data()?.wallet || {};
-      const hasUnlimited = wallet.has_unlimited_comparisons === true;
-      const credits = Number(wallet.report_credits || 0);
-      if (!hasUnlimited && credits <= 0) {
-        throw new HttpsError("resource-exhausted", "Insufficient credits.");
-      }
-      if (!hasUnlimited) {
-        tx.update(userRef, {
-          "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
-        });
-      }
-      tx.set(entitlementRef, {
-        ...addendumData,
-        sessionId,
-        breedId,
-        grantedAt: admin.firestore.FieldValue.serverTimestamp(),
-        grantedBy: userId,
-      });
-      return {alreadyUnlocked: false, hasUnlimited};
-    });
-
-    if (purchase.alreadyUnlocked) {
-      const currentEntitlement = await entitlementRef.get();
-      return {status: "success", addendum: currentEntitlement.data(), source: "entitlement"};
-    }
-
-    const batch = db.batch();
-    for (const participantUid of participantUidsForSession(session)) {
-      if (participantUid === userId) continue;
-      batch.set(
-        familyAddendumEntitlementRef({
-          userId: participantUid,
-          sessionId,
-          breedId,
-        }),
-        {
-          ...addendumData,
-          sessionId,
-          breedId,
-          grantedAt: admin.firestore.FieldValue.serverTimestamp(),
-          grantedBy: userId,
+        const result = await model.generateContent(prompt);
+        markdown = result.response.text();
+        if (!hasFamilyAddendumMarkdown(markdown)) {
+          throw new HttpsError("internal", "No content from AI.");
         }
-      );
+      }
+
+      const purchase = await db.runTransaction(async (tx) => {
+        const userRef = db.collection("users").doc(userId);
+        const [freshSessionSnap, addendumSnap, userSnap] = await Promise.all([
+          tx.get(sessionRef),
+          tx.get(addendumRef),
+          tx.get(userRef),
+        ]);
+        const freshSession = freshSessionSnap.data() as
+          | FamilyQuizSessionDoc
+          | undefined;
+        if (
+          !freshSessionSnap.exists ||
+          !freshSession ||
+          freshSession.status !== "completed" ||
+          !participantUidsForSession(freshSession).includes(userId)
+        ) {
+          throw new HttpsError(
+            "failed-precondition",
+            "This Family Quiz is no longer available."
+          );
+        }
+        if (addendumSnap.data()?.generationToken !== generationToken) {
+          throw new HttpsError(
+            "aborted",
+            "The family plan reservation changed. Please try again."
+          );
+        }
+
+        const wallet = userSnap.data()?.wallet || {};
+        const hasUnlimited = wallet.has_unlimited_comparisons === true;
+        const credits = Number(wallet.report_credits || 0);
+        if (!hasUnlimited && credits <= 0) {
+          throw new HttpsError("resource-exhausted", "Insufficient credits.");
+        }
+        if (!hasUnlimited) {
+          tx.update(userRef, {
+            "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+          });
+        }
+
+        const readyAddendum = {
+          sessionId,
+          breedId,
+          breedName,
+          markdown,
+          participantCount: freshSession.result?.participantCount ?? 0,
+          state: "ready",
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          purchaseCompletedAt: admin.firestore.FieldValue.serverTimestamp(),
+          purchasedBy: userId,
+          generationToken: admin.firestore.FieldValue.delete(),
+          reservedBy: admin.firestore.FieldValue.delete(),
+          reservedAt: admin.firestore.FieldValue.delete(),
+        };
+        tx.set(addendumRef, readyAddendum, {merge: true});
+        for (const participantUid of participantUidsForSession(freshSession)) {
+          tx.set(
+            familyAddendumEntitlementRef({
+              userId: participantUid,
+              sessionId,
+              breedId,
+            }),
+            familyAddendumEntitlementData({
+              addendum: readyAddendum,
+              userId,
+            })
+          );
+        }
+        return {hasUnlimited};
+      });
+
+      const currentEntitlement = await callerEntitlementRef.get();
+      if (purchase.hasUnlimited) source = "unlimited";
+      return {
+        status: "success",
+        addendum: currentEntitlement.data(),
+        source,
+      };
+    } catch (error) {
+      await clearFamilyAddendumReservation({addendumRef, generationToken});
+      logger.error("Family addendum unlock failed", {
+        sessionId,
+        breedId,
+        userId,
+        error,
+      });
+      if (error instanceof HttpsError) throw error;
+      throw new HttpsError("internal", "Family plan generation failed.");
     }
-    await batch.commit();
-    const currentEntitlement = await entitlementRef.get();
-    source = purchase.hasUnlimited
-      ? "unlimited"
-      : source === "cache"
-      ? "session_cache"
-      : "gemini";
-    return {status: "success", addendum: currentEntitlement.data(), source};
   }
 );
 

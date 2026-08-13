@@ -1,17 +1,32 @@
+export type FamilyAddendumUnlockAction =
+  | "return_entitlement"
+  | "grant_completed_purchase"
+  | "wait_for_generation"
+  | "reserve_purchase";
+
 /**
- * A shared session cache only avoids a repeated AI call. It never authorizes
- * access for another buyer: every buyer needs their own entitlement first.
+ * Chooses the only allowed next step for a Family Addendum unlock.
+ *
+ * A cached AI response is deliberately absent from this decision. Content is
+ * not proof of purchase. Only a caller entitlement or a completed, session-
+ * level purchase can grant access without consuming another credit.
+ *
+ * @param options Current entitlement and session purchase state.
+ * @return The atomic action the backend should perform next.
  */
-export function requiresFamilyAddendumPurchase({
+export function familyAddendumUnlockAction({
   hasCallerEntitlement,
-  hasSharedCache,
+  hasCompletedPurchase,
+  hasActiveReservation,
 }: {
   hasCallerEntitlement: boolean;
-  hasSharedCache: boolean;
-}): boolean {
-  // `hasSharedCache` is purposefully not used for authorization.
-  void hasSharedCache;
-  return !hasCallerEntitlement;
+  hasCompletedPurchase: boolean;
+  hasActiveReservation: boolean;
+}): FamilyAddendumUnlockAction {
+  if (hasCallerEntitlement) return "return_entitlement";
+  if (hasCompletedPurchase) return "grant_completed_purchase";
+  if (hasActiveReservation) return "wait_for_generation";
+  return "reserve_purchase";
 }
 
 export function canAccessFamilyAddendum({
