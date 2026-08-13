@@ -44,15 +44,13 @@ class FamilyQuizBreedResultCard extends HookWidget {
         sl<AnalyticsService>()
             .logFamilyMatchOpened(breedId: match.breedId, rank: rank)
             .ignore();
-        unawaited(
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (context) => BreedDetailsPage(
-                breed: breedFuture.data!,
-                matchPercentage: match.matchPercentage,
-              ),
-              settings: const RouteSettings(name: 'BreedDetailsPage'),
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (context) => BreedDetailsPage(
+              breed: breedFuture.data!,
+              matchPercentage: match.matchPercentage,
             ),
+            settings: const RouteSettings(name: 'BreedDetailsPage'),
           ),
         );
       },
