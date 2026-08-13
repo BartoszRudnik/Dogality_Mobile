@@ -1,5 +1,7 @@
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
@@ -56,6 +58,12 @@ class FamilyDecisionAddendumPage extends HookWidget {
               'sessionId': sessionId,
               'breedId': breed.id,
             });
+        sl<AnalyticsService>()
+            .logFamilyPlanUnlocked(
+              breedId: breed.id,
+              participantCount: result.participantCount,
+            )
+            .ignore();
         reloadKey.value++;
       } on FirebaseFunctionsException catch (error) {
         if (context.mounted) {

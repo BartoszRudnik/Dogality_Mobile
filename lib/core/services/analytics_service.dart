@@ -755,6 +755,107 @@ class AnalyticsService {
     await _analytics.logEvent(name: 'family_quiz_session_created');
   }
 
+  Future<void> logFamilyQuizViewed() async {
+    await _analytics.logEvent(name: 'family_quiz_viewed');
+  }
+
+  Future<void> logFamilyQuizCreateFailed({required String errorType}) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_create_failed',
+      parameters: {'error_type': errorType},
+    );
+  }
+
+  Future<void> logFamilyQuizResumed({required String role}) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_resumed',
+      parameters: {'role': role},
+    );
+  }
+
+  Future<void> logFamilyQuizQuestionAnswered({
+    required String role,
+    required int questionNumber,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_question_answered',
+      parameters: {'role': role, 'question_number': questionNumber},
+    );
+  }
+
+  Future<void> logFamilyQuizAbandoned({
+    required String state,
+    required String role,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_abandoned',
+      parameters: {'state': state, 'role': role},
+    );
+  }
+
+  Future<void> logFamilyQuizWaitingViewed({
+    required String role,
+    required int participantCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_waiting_viewed',
+      parameters: {'role': role, 'participant_count': participantCount},
+    );
+  }
+
+  Future<void> logFamilyQuizResultsViewed({
+    required int participantCount,
+    required int matchCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_quiz_results_viewed',
+      parameters: {
+        'participant_count': participantCount,
+        'match_count': matchCount,
+      },
+    );
+  }
+
+  Future<void> logFamilyMatchOpened({
+    required String breedId,
+    required int rank,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_match_opened',
+      parameters: {'breed_id': breedId, 'rank': rank},
+    );
+  }
+
+  Future<void> logFamilyConflictViewed({required int conflictCount}) async {
+    await _analytics.logEvent(
+      name: 'family_conflict_viewed',
+      parameters: {'conflict_count': conflictCount},
+    );
+  }
+
+  Future<void> logFamilyPlanTapped({
+    required String breedId,
+    required String source,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_plan_tapped',
+      parameters: {'breed_id': breedId, 'source': source},
+    );
+  }
+
+  Future<void> logFamilyPlanUnlocked({
+    required String breedId,
+    required int participantCount,
+  }) async {
+    await _analytics.logEvent(
+      name: 'family_plan_unlocked',
+      parameters: {
+        'breed_id': breedId,
+        'participant_count': participantCount,
+      },
+    );
+  }
+
   Future<void> logFamilyQuizPromotionTapped({required String source}) async {
     await _analytics.logEvent(
       name: 'family_quiz_promotion_tapped',
