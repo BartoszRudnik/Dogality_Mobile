@@ -42,15 +42,17 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
                         builder: (dialogContext) => AlertDialog(
                           title: const Text('Start alone?'),
                           content: const Text(
-                            'You are the only participant in this session right now. If you start now, nobody else will be able to join this session later.',
+                            'You are the only participant right now. You can still invite others later unless you close joining.',
                           ),
                           actions: [
                             TextButton(
-                              onPressed: () => Navigator.of(dialogContext).pop(false),
+                              onPressed: () =>
+                                  Navigator.of(dialogContext).pop(false),
                               child: const Text('Invite family first'),
                             ),
                             FilledButton(
-                              onPressed: () => Navigator.of(dialogContext).pop(true),
+                              onPressed: () =>
+                                  Navigator.of(dialogContext).pop(true),
                               child: const Text('Start anyway'),
                             ),
                           ],
@@ -73,9 +75,9 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            child: const Text(
-              "I'm ready - start quiz",
-              style: TextStyle(
+            child: Text(
+              isHost ? 'Set shared home details' : 'Answer my preferences',
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
@@ -84,8 +86,8 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             isHost
-                ? 'Others can join using the code above and start on their own devices before the session expires.'
-                : 'Your answers stay separate. We combine everyone’s preferences into one family result before the session expires.',
+                ? 'You will set the shared home details first. Everyone then answers only their own preferences.'
+                : 'The host has set the shared home details. Your answers stay personal and are combined into one family result.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Colors.grey[500],
             ),

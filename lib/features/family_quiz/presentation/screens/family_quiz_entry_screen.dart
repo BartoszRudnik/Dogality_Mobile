@@ -132,7 +132,11 @@ class _EntryBody extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Icon(Icons.lock_outline_rounded, size: 40, color: AppColors.primary),
+            const Icon(
+              Icons.lock_outline_rounded,
+              size: 40,
+              color: AppColors.primary,
+            ),
             const SizedBox(height: 16),
             Text(
               'Sign in required',
@@ -241,7 +245,10 @@ class _EntryBody extends StatelessWidget {
     );
   }
 
-  Future<void> showJoinDialog(BuildContext context, {String? prefilledSessionCode}) async {
+  Future<void> showJoinDialog(
+    BuildContext context, {
+    String? prefilledSessionCode,
+  }) async {
     final codeController = TextEditingController(text: prefilledSessionCode);
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();

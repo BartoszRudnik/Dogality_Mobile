@@ -36,7 +36,11 @@ class FamilyQuizActiveSessionsSection extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.error_outline_rounded, color: Colors.red[400], size: 20),
+                Icon(
+                  Icons.error_outline_rounded,
+                  color: Colors.red[400],
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -93,7 +97,9 @@ class FamilyQuizActiveSessionsSection extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            ...sessions.map((session) => FamilyQuizActiveSessionCard(session: session)),
+            ...sessions.map(
+              (session) => FamilyQuizActiveSessionCard(session: session),
+            ),
           ],
         );
       },

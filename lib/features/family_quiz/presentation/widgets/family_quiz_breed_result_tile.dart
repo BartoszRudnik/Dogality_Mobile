@@ -50,7 +50,9 @@ class FamilyQuizBreedResultCard extends HookWidget {
         decoration: BoxDecoration(
           color: cardBg,
           borderRadius: BorderRadius.circular(16),
-          border: isTopMatch ? Border.all(color: AppColors.primary, width: 2) : null,
+          border: isTopMatch
+              ? Border.all(color: AppColors.primary, width: 2)
+              : null,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.06),
@@ -107,6 +109,18 @@ class FamilyQuizBreedResultCard extends HookWidget {
                       color: titleColor,
                     ),
                   ),
+                  if (!isTopMatch) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      match.warnings.isNotEmpty
+                          ? 'Trade-off: ${match.warnings.first}'
+                          : 'A strong alternative if this balance feels right for your family.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: isDark ? Colors.grey[300] : Colors.grey[700],
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -146,7 +160,9 @@ class FamilyQuizBreedResultCard extends HookWidget {
                                   child: Icon(
                                     Icons.info_rounded,
                                     size: 16,
-                                    color: isDark ? Colors.orange[200] : Colors.orange[800],
+                                    color: isDark
+                                        ? Colors.orange[200]
+                                        : Colors.orange[800],
                                   ),
                                 ),
                                 const SizedBox(width: 8),
@@ -154,7 +170,9 @@ class FamilyQuizBreedResultCard extends HookWidget {
                                   child: Text(
                                     warning,
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                      color: isDark ? Colors.orange[200] : Colors.orange[800],
+                                      color: isDark
+                                          ? Colors.orange[200]
+                                          : Colors.orange[800],
                                     ),
                                   ),
                                 ),
