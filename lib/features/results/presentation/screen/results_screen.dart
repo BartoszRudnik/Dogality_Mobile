@@ -73,7 +73,8 @@ class ResultsScreen extends StatelessWidget {
             final secondMatch = state.matches.length > 1
                 ? state.matches[1]
                 : null;
-            final shouldPromoteTopMatchComparison = secondMatch != null &&
+            final shouldPromoteTopMatchComparison =
+                secondMatch != null &&
                 topMatch.matchPercentage - secondMatch.matchPercentage <=
                     _topMatchComparisonThreshold;
 
@@ -102,16 +103,14 @@ class ResultsScreen extends StatelessWidget {
                           ),
                         );
 
-                        unawaited(
-                          Navigator.of(context).push<void>(
-                            MaterialPageRoute<void>(
-                              builder: (_) => ReportPreviewPage(
-                                match: topMatch,
-                                userAnswers: state.userAnswers,
-                              ),
-                              settings: const RouteSettings(
-                                name: 'ReportPreviewPage',
-                              ),
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ReportPreviewPage(
+                              match: topMatch,
+                              userAnswers: state.userAnswers,
+                            ),
+                            settings: const RouteSettings(
+                              name: 'ReportPreviewPage',
                             ),
                           ),
                         );
@@ -128,33 +127,31 @@ class ResultsScreen extends StatelessWidget {
                 if (shouldPromoteTopMatchComparison) ...[
                   const SizedBox(height: 16),
                   _TopMatchesComparisonCard(
-                    topMatch: topMatch,
-                    secondMatch: secondMatch,
-                    onTap: () {
-                      unawaited(
-                        context
-                            .read<ResultsCubit>()
-                            .logTopMatchesComparisonTapped(
-                              breedA: topMatch.breed.name,
-                              breedB: secondMatch.breed.name,
+                        topMatch: topMatch,
+                        secondMatch: secondMatch,
+                        onTap: () {
+                          unawaited(
+                            context
+                                .read<ResultsCubit>()
+                                .logTopMatchesComparisonTapped(
+                                  breedA: topMatch.breed.name,
+                                  breedB: secondMatch.breed.name,
+                                ),
+                          );
+                          Navigator.of(context).push<void>(
+                            MaterialPageRoute<void>(
+                              builder: (_) => BreedComparisonPage(
+                                breedA: topMatch.breed,
+                                breedB: secondMatch.breed,
+                                analyticsSource: 'comparison_quiz_results',
+                              ),
+                              settings: const RouteSettings(
+                                name: 'TopMatchesComparisonPage',
+                              ),
                             ),
-                      );
-                      unawaited(
-                        Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) => BreedComparisonPage(
-                              breedA: topMatch.breed,
-                              breedB: secondMatch.breed,
-                              analyticsSource: 'comparison_quiz_results',
-                            ),
-                            settings: const RouteSettings(
-                              name: 'TopMatchesComparisonPage',
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  )
+                          );
+                        },
+                      )
                       .animate()
                       .fadeIn(duration: 400.ms, delay: 75.ms)
                       .slideX(
@@ -190,13 +187,11 @@ class ResultsScreen extends StatelessWidget {
                               .read<ResultsCubit>()
                               .logFamilyQuizPromotionTapped(),
                         );
-                        unawaited(
-                          Navigator.of(context).push<void>(
-                            MaterialPageRoute<void>(
-                              builder: (_) => const FamilyQuizPage(),
-                              settings: const RouteSettings(
-                                name: 'FamilyQuizPage',
-                              ),
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const FamilyQuizPage(),
+                            settings: const RouteSettings(
+                              name: 'FamilyQuizPage',
                             ),
                           ),
                         );
