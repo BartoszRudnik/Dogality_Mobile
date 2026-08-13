@@ -6,6 +6,18 @@ import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import breedsData from "./data/breeds_data.json";
+import { familyQuizClimatePenalty } from "./family_quiz_climate";
+import {
+  familyQuizExpectedQuestionIds,
+  familyQuizHouseholdQuestionIds,
+  familyQuizPreferenceQuestionIds,
+  hasExpectedFamilyQuizAnswers,
+} from "./family_quiz_question_sets";
+import {
+  familyQuizAnswersFromRequest,
+  familyQuizProgressIndex,
+  storedFamilyQuizProgressIndex,
+} from "./family_quiz_progress";
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -220,15 +232,24 @@ async function removeUserFromFamilyQuizSessions(
       const participants = Array.isArray(data?.participants)
         ? data.participants
         : [];
-      const remainingParticipants = participants.filter(
-        (participant) => participant.deviceId !== uid
-      );
+      const participantUids = data ? participantUidsForSession(data) : [];
+      const departingIndex = participantUids.indexOf(uid);
 
-      if (remainingParticipants.length === participants.length) {
+      if (departingIndex < 0) {
         return null;
       }
 
+      const remainingParticipants = participants.filter(
+        (_, index) => index !== departingIndex
+      );
+      const remainingParticipantUids = participantUids.filter(
+        (_, index) => index !== departingIndex
+      );
+
       if (remainingParticipants.length === 0) {
+        for (const participantUid of participantUids) {
+          tx.delete(familyQuizPrivateParticipantRef(sessionRef, participantUid));
+        }
         tx.delete(sessionRef);
         return null;
       }
@@ -240,13 +261,15 @@ async function removeUserFromFamilyQuizSessions(
       )
         ? previousHostParticipantId
         : remainingParticipants[0].id;
-      const result = data?.status === "completed"
-        ? buildFamilyQuizResult(remainingParticipants)
-        : data?.result ?? null;
+      // A completed result is a historical snapshot. Re-scoring after account
+      // deletion could recreate someone else's private preferences, and cannot
+      // work when the departing host supplied the shared household facts.
+      const result = data?.result ?? null;
       const updatedData: FamilyQuizSessionDoc = {
         ...data!,
         hostParticipantId,
         participants: remainingParticipants,
+        participantUids: remainingParticipantUids,
         participantCount: remainingParticipants.length,
         result,
         updatedAt: now,
@@ -255,10 +278,12 @@ async function removeUserFromFamilyQuizSessions(
       tx.update(sessionRef, {
         hostParticipantId,
         participants: remainingParticipants,
+        participantUids: remainingParticipantUids,
         participantCount: remainingParticipants.length,
         result,
         updatedAt: now,
       });
+      tx.delete(familyQuizPrivateParticipantRef(sessionRef, uid));
 
       return updatedData;
     });
@@ -506,6 +531,140 @@ function reportProfileSummary(profile: ReportProfile): string {
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+/**
+ * Builds a report profile from a completed Family Quiz without returning its
+ * raw answers to the client.
+ * @param {Object} options Request identity and the requested match.
+ * @return {Promise<ReportProfile>} A validated server-side report profile.
+ */
+async function familyReportProfileFromPrivateAnswers({
+  userId,
+  sessionId,
+  breedId,
+}: {
+  userId: string;
+  sessionId: string;
+  breedId: string;
+}): Promise<ReportProfile> {
+  const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+  const sessionSnap = await sessionRef.get();
+  const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
+
+  if (!sessionSnap.exists || !data) {
+    throw new HttpsError("not-found", "Family Quiz session not found.");
+  }
+
+  const participantUids = participantUidsForSession(data);
+  if (!participantUids.includes(userId)) {
+    throw new HttpsError(
+      "permission-denied",
+      "You are not a participant in this Family Quiz session."
+    );
+  }
+
+  if (data.status !== "completed" || !data.result) {
+    throw new HttpsError(
+      "failed-precondition",
+      "Complete the Family Quiz before creating a decision plan."
+    );
+  }
+
+  const match = data.result.matches.find((item) => item.breedId === breedId);
+  if (!match) {
+    throw new HttpsError(
+      "failed-precondition",
+      "This breed is not available in the Family Quiz results."
+    );
+  }
+
+  const privateSnapshots = await Promise.all(
+    participantUids.map((uid) =>
+      familyQuizPrivateParticipantRef(sessionRef, uid).get()
+    )
+  );
+  const privateParticipants = privateSnapshots.flatMap((snapshot) => {
+    if (!snapshot.exists) return [];
+    const participant = snapshot.data() as
+      | FamilyQuizPrivateParticipant
+      | undefined;
+    return participant?.answers ? [participant] : [];
+  });
+
+  if (privateParticipants.length !== participantUids.length) {
+    throw new HttpsError(
+      "failed-precondition",
+      "Family Quiz answers are not available yet."
+    );
+  }
+
+  const completedAnswers = privateParticipants
+    .map((participant) => participant.answers)
+    .filter((answers): answers is FamilyQuizAnswers => answers !== null);
+  const profile = sanitizeReportProfile({
+    version: 1,
+    answers: aggregateFamilyAnswers(completedAnswers),
+    matchPercentage: match.score,
+    matchReasons: [
+      `${data.result.participantCount} family members considered`,
+      ...match.reasons.slice(0, 3),
+    ],
+    warnings: [
+      ...match.warnings.slice(0, 2),
+      ...data.result.conflicts
+        .map((conflict) => conflict.description)
+        .slice(0, 3),
+    ],
+    decisionContext: "family",
+    participantCount: data.result.participantCount,
+  });
+
+  if (!profile) {
+    throw new HttpsError(
+      "internal",
+      "Could not create a Family Quiz profile."
+    );
+  }
+
+  return profile;
+}
+
+/**
+ * Resolves a trusted report profile from a direct or Family Quiz request.
+ * @param {Object} options Request data, authenticated user, and requested
+ * breed.
+ * @return {Promise<ReportProfile|undefined>} A validated profile when present.
+ */
+async function resolveReportProfile({
+  value,
+  userId,
+  breedId,
+}: {
+  value: unknown;
+  userId: string;
+  breedId: string;
+}): Promise<ReportProfile | undefined> {
+  if (!value || typeof value !== "object") return undefined;
+
+  const rawProfile = value as Record<string, unknown>;
+  const familySessionId = rawProfile.familySessionId;
+  if (rawProfile.decisionContext === "family") {
+    if (typeof familySessionId !== "string" || !familySessionId.trim()) {
+      throw new HttpsError(
+        "invalid-argument",
+        "A Family Quiz report requires a valid session."
+      );
+    }
+
+    return familyReportProfileFromPrivateAnswers({
+      userId,
+      sessionId: familySessionId.trim(),
+      breedId,
+    });
+  }
+
+  return sanitizeReportProfile(value);
 }
 
 export const loginWithRevenueCat = onCall(
@@ -849,11 +1008,16 @@ export const generateBreedReport = onCall(
 
     const userId = auth.uid;
     const { breedName, breedId } = data;
-    const profile = sanitizeReportProfile(data.profile);
 
     if (!breedName || !breedId) {
       throw new HttpsError("invalid-argument", "Missing breedName or breedId.");
     }
+
+    const profile = await resolveReportProfile({
+      value: data.profile,
+      userId,
+      breedId,
+    });
 
     if (data.profile && !profile) {
       throw new HttpsError("invalid-argument", "Invalid report profile.");
@@ -969,6 +1133,171 @@ export const generateBreedReport = onCall(
     );
 
     return { status: "success", report: reportData, source };
+  }
+);
+
+function familyDecisionAddendumId(sessionId: string, breedId: string): string {
+  return `${sessionId}_${breedId}`;
+}
+
+async function familyDecisionAddendumContext({
+  userId,
+  sessionId,
+  breedId,
+}: {
+  userId: string;
+  sessionId: string;
+  breedId: string;
+}): Promise<{
+  sessionRef: FirebaseFirestore.DocumentReference;
+  session: FamilyQuizSessionDoc;
+  profile: ReportProfile;
+  breedName: string;
+}> {
+  const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+  const sessionSnap = await sessionRef.get();
+  const session = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
+  if (!sessionSnap.exists || !session) {
+    throw new HttpsError("not-found", "Family Quiz session not found.");
+  }
+  if (!participantUidsForSession(session).includes(userId)) {
+    throw new HttpsError("permission-denied", "You are not in this Family Quiz.");
+  }
+  if (session.status !== "completed" || !session.result) {
+    throw new HttpsError("failed-precondition", "Family Quiz results are not ready.");
+  }
+  const match = session.result.matches.find((item) => item.breedId === breedId);
+  if (!match) {
+    throw new HttpsError("failed-precondition", "This breed is not in the family results.");
+  }
+  const profile = await familyReportProfileFromPrivateAnswers({
+    userId,
+    sessionId,
+    breedId,
+  });
+  return {sessionRef, session, profile, breedName: match.breedName};
+}
+
+function familyAddendumEntitlementRef({
+  userId,
+  sessionId,
+  breedId,
+}: {
+  userId: string;
+  sessionId: string;
+  breedId: string;
+}): FirebaseFirestore.DocumentReference {
+  return db.collection("users").doc(userId).collection("unlocked_family_addenda")
+    .doc(familyDecisionAddendumId(sessionId, breedId));
+}
+
+export const getFamilyDecisionAddendum = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const userId = request.auth?.uid;
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const breedId = String(request.data?.breedId || "").trim();
+    if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
+    if (!sessionId || !breedId) {
+      throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
+    }
+    await familyDecisionAddendumContext({userId, sessionId, breedId});
+    const entitlement = await familyAddendumEntitlementRef({
+      userId,
+      sessionId,
+      breedId,
+    }).get();
+    const markdown = entitlement.data()?.markdown;
+    if (typeof markdown !== "string" || !markdown.trim()) {
+      throw new HttpsError("permission-denied", "Family decision addendum is not unlocked.");
+    }
+    return {status: "success", addendum: entitlement.data()};
+  }
+);
+
+export const generateFamilyDecisionAddendum = onCall(
+  { secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true },
+  async (request) => {
+    const userId = request.auth?.uid;
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const breedId = String(request.data?.breedId || "").trim();
+    if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
+    if (!sessionId || !breedId) {
+      throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
+    }
+
+    const entitlementRef = familyAddendumEntitlementRef({
+      userId,
+      sessionId,
+      breedId,
+    });
+    const entitlement = await entitlementRef.get();
+    if (typeof entitlement.data()?.markdown === "string") {
+      return {status: "success", addendum: entitlement.data(), source: "entitlement"};
+    }
+
+    const {sessionRef, session, profile, breedName} =
+      await familyDecisionAddendumContext({userId, sessionId, breedId});
+    const addendumRef = sessionRef.collection("family_decision_addenda").doc(breedId);
+    let addendumData = (await addendumRef.get()).data();
+    let source = "cache";
+
+    if (!addendumData || typeof addendumData.markdown !== "string") {
+      const hasUnlimited = await consumeCreditInTransaction(
+        db.collection("users").doc(userId)
+      );
+      const model = getGeminiModel(geminiApiKey.value());
+      const prompt = `
+You are an expert dog ownership mediator for Dogality. Respond in English only.
+Create a concise Family Decision Addendum for ${breedName}. This is an add-on to an existing ownership report, not a breed profile.
+Use the trusted family profile below. Do not invent personal facts or restate generic breed advice.
+${reportProfileSummary(profile)}
+Write Markdown with exactly these sections:
+## Shared verdict
+## Family deal-breakers
+## Trade-offs to agree on
+## Suggested division of care
+## First 30 days together
+Keep every section practical and concise. Start directly with the first heading.`;
+      const result = await model.generateContent(prompt).catch((error) => {
+        logger.error("Family addendum generation failed", {sessionId, breedId, error});
+        throw new HttpsError("internal", "AI generation failed.");
+      });
+      const markdown = result.response.text();
+      if (!markdown) throw new HttpsError("internal", "No content from AI.");
+      addendumData = {
+        sessionId,
+        breedId,
+        breedName,
+        markdown,
+        participantCount: session.result?.participantCount ?? 0,
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        purchasedBy: userId,
+      };
+      await addendumRef.set(addendumData);
+      source = hasUnlimited ? "gemini_unlimited" : "gemini";
+    }
+
+    const batch = db.batch();
+    for (const participantUid of participantUidsForSession(session)) {
+      batch.set(
+        familyAddendumEntitlementRef({
+          userId: participantUid,
+          sessionId,
+          breedId,
+        }),
+        {
+          ...addendumData,
+          sessionId,
+          breedId,
+          grantedAt: admin.firestore.FieldValue.serverTimestamp(),
+          grantedBy: userId,
+        }
+      );
+    }
+    await batch.commit();
+    const currentEntitlement = await entitlementRef.get();
+    return {status: "success", addendum: currentEntitlement.data(), source};
   }
 );
 
@@ -1475,14 +1804,24 @@ type FamilyQuizParticipantStatus = "joined" | "started" | "completed";
 
 type FamilyQuizParticipant = {
   id: string;
-  deviceId: string;
   displayName: string;
   status: FamilyQuizParticipantStatus;
   joinedAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
   startedAt: admin.firestore.Timestamp | null;
   completedAt: admin.firestore.Timestamp | null;
-  answers: FamilyQuizAnswers | null;
 };
+
+// Private participant records are deliberately kept in a server-only
+// subcollection. The session document is read by every family member, so it
+// must never contain answer payloads. participantUids exists only to enforce
+// membership in Firestore rules and is never used as client-supplied identity.
+type FamilyQuizPrivateParticipant = {
+  participantId: string;
+  uid: string;
+  answers: FamilyQuizAnswers | null;
+  currentQuestionIndex?: number;
+};
+
 
 type FamilyQuizConflictSeverity = "low" | "medium" | "high";
 
@@ -1503,7 +1842,6 @@ type FamilyQuizBreedMatch = {
 
 type FamilyQuizResult = {
   participantCount: number;
-  aggregateProfile: Record<string, unknown>;
   matches: FamilyQuizBreedMatch[];
   conflicts: FamilyQuizConflict[];
 };
@@ -1518,10 +1856,12 @@ type FamilyQuizSessionDoc = {
   code: string;
   status: FamilyQuizSessionStatus;
   hostParticipantId: string;
+  participantUids: string[];
   createdAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
   updatedAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
   expiresAt: admin.firestore.Timestamp;
   participantCount: number;
+  joiningClosed?: boolean;
   participants: FamilyQuizParticipant[];
   result: FamilyQuizResult | null;
 };
@@ -1533,10 +1873,56 @@ type FamilyQuizSessionLookupDoc = {
   code: string;
   status: FamilyQuizSessionStatus;
   role: FamilyQuizLookupRole;
+  participantId: string;
   participantCount: number;
   updatedAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
   expiresAt: admin.firestore.Timestamp;
 };
+
+/** Returns the server-only participant record for one authenticated user. */
+function familyQuizPrivateParticipantRef(
+  sessionRef: FirebaseFirestore.DocumentReference,
+  uid: string
+): FirebaseFirestore.DocumentReference {
+  return sessionRef.collection("private_participants").doc(uid);
+}
+
+/** Extracts validated participant UIDs from a privacy-schema session. */
+function participantUidsForSession(data: FamilyQuizSessionDoc): string[] {
+  return Array.isArray(data.participantUids)
+    ? data.participantUids.filter(
+      (uid): uid is string => typeof uid === "string"
+    )
+    : [];
+}
+
+/** Reads answer records which are intentionally unavailable to Flutter. */
+async function readFamilyQuizPrivateParticipants(
+  tx: FirebaseFirestore.Transaction,
+  sessionRef: FirebaseFirestore.DocumentReference,
+  participantUids: string[]
+): Promise<FamilyQuizPrivateParticipant[]> {
+  const snapshots = await Promise.all(
+    participantUids.map((uid) =>
+      tx.get(familyQuizPrivateParticipantRef(sessionRef, uid))
+    )
+  );
+
+  return snapshots.flatMap((snapshot) => {
+    if (!snapshot.exists) return [];
+
+    const data = snapshot.data() as FamilyQuizPrivateParticipant | undefined;
+    if (
+      !data ||
+      typeof data.uid !== "string" ||
+      typeof data.participantId !== "string"
+    ) {
+      return [];
+    }
+
+    return [data];
+  });
+}
 
 async function upsertFamilyQuizSessionLookup({
   uid,
@@ -1544,6 +1930,7 @@ async function upsertFamilyQuizSessionLookup({
   code,
   status,
   role,
+  participantId,
   participantCount,
   updatedAt,
   expiresAt,
@@ -1553,6 +1940,7 @@ async function upsertFamilyQuizSessionLookup({
   code: string;
   status: FamilyQuizSessionStatus;
   role: FamilyQuizLookupRole;
+  participantId: string;
   participantCount: number;
   updatedAt: admin.firestore.Timestamp | admin.firestore.FieldValue;
   expiresAt: admin.firestore.Timestamp;
@@ -1568,6 +1956,7 @@ async function upsertFamilyQuizSessionLookup({
     code,
     status,
     role,
+    participantId,
     participantCount,
     updatedAt,
     expiresAt,
@@ -1584,10 +1973,14 @@ async function syncFamilyQuizSessionLookups({
   data: FamilyQuizSessionDoc;
 }): Promise<void> {
   const participants = Array.isArray(data.participants) ? data.participants : [];
+  const participantUids = Array.isArray(data.participantUids)
+    ? data.participantUids
+    : [];
   const writes: Promise<void>[] = [];
 
-  for (const participant of participants) {
-    const uid = participant.deviceId;
+  for (let index = 0; index < participants.length; index++) {
+    const participant = participants[index];
+    const uid = participantUids[index];
     if (!uid || uid.length < 3) {
       continue;
     }
@@ -1602,6 +1995,7 @@ async function syncFamilyQuizSessionLookups({
         code: data.code,
         status: data.status,
         role,
+        participantId: participant.id,
         participantCount: participants.length,
         updatedAt: data.updatedAt,
         expiresAt: data.expiresAt,
@@ -1684,7 +2078,7 @@ type NumericBreedSpecKey =
 const MATCHING_MIN_SCORE = 10;
 const MATCHING_MAX_SCORE = 100;
 const MATCHING_NON_PERFECT_CAP = 95;
-const MATCHING_MAX_RESULTS = 20;
+const MATCHING_MAX_RESULTS = 5;
 const MATCHING_SOFT_MATCH_THRESHOLD = 40;
 
 const backendBreeds: BackendBreed[] = (
@@ -1749,26 +2143,6 @@ function toSerializableValue(value: unknown): string {
   } catch (_) {
     return String(value);
   }
-}
-
-function toSerializableRecord(
-  input: Record<string, unknown>
-): Record<string, string | number | boolean> {
-  const output: Record<string, string | number | boolean> = {};
-
-  for (const [key, value] of Object.entries(input)) {
-    if (
-      typeof value === "string" ||
-      typeof value === "number" ||
-      typeof value === "boolean"
-    ) {
-      output[key] = value;
-    } else {
-      output[key] = toSerializableValue(value);
-    }
-  }
-
-  return output;
 }
 
 function aggregateFamilyAnswers(
@@ -2043,9 +2417,19 @@ function buildFamilyConflictMetadata(
   return {
     code: questionKey,
     title: metadata.title,
-    description: metadata.description,
+    description: `${metadata.description} ${familyQuizConflictDiscussionPrompt(questionKey)}`,
     severity: metadata.severity,
   };
+}
+
+function familyQuizConflictDiscussionPrompt(questionKey: string): string {
+  const prompts: Record<string, string> = {
+    budget: 'Discuss the monthly amount everyone can comfortably commit to.',
+    hypoallergenic: 'Confirm whether an allergy-safe coat is a non-negotiable need.',
+    kids: 'Agree on the ages and day-to-day contact the dog will have with children.',
+    time_commitment: 'Agree who will cover walks and care on the longest days.',
+  };
+  return prompts[questionKey] ?? 'Talk through which trade-off matters most before deciding.';
 }
 
 function detectFamilyConflicts(
@@ -2178,11 +2562,11 @@ function scoreSingleBreedForFamily(
     addUniqueString(warnings, "Grooming needs may feel high");
   }
 
-  const preferredColdTolerance = climate <= 2 ? 4 : 2;
-  const preferredHeatTolerance = climate >= 4 ? 4 : 2;
-  const climatePenalty =
-    Math.abs(preferredColdTolerance - specs.coldTolerance) +
-    Math.abs(preferredHeatTolerance - specs.heatTolerance);
+  const climatePenalty = familyQuizClimatePenalty({
+    climate,
+    coldTolerance: specs.coldTolerance,
+    heatTolerance: specs.heatTolerance,
+  });
   penalty += climatePenalty * 1.3;
   if (climatePenalty <= 1) {
     softMatches++;
@@ -2303,44 +2687,334 @@ function scoreBreedsForFamily(
 }
 
 function buildFamilyQuizResult(
-  participants: FamilyQuizParticipant[]
+  participants: FamilyQuizPrivateParticipant[]
+  , hostParticipantId: string
 ): FamilyQuizResult {
-  const normalizedAnswers = participants
-    .map((p: FamilyQuizParticipant) => p.answers || {})
-    .filter((a: FamilyQuizAnswers) => Object.keys(a).length > 0);
+  const host = participants.find(
+    (participant) => participant.participantId === hostParticipantId
+  );
+  if (!host?.answers) {
+    throw new Error("Host household answers are missing.");
+  }
+
+  const householdAnswers = Object.fromEntries(
+    familyQuizHouseholdQuestionIds
+      .filter((key) => host.answers?.[key] !== undefined)
+      .map((key) => [key, host.answers?.[key]])
+  ) as FamilyQuizAnswers;
+  const preferenceAnswers = participants
+    .map((participant) => {
+      const answers = participant.answers || {};
+      return Object.fromEntries(
+        familyQuizPreferenceQuestionIds
+          .filter((key) => answers[key] !== undefined)
+          .map((key) => [key, answers[key]])
+      ) as FamilyQuizAnswers;
+    })
+    .filter((answers) => Object.keys(answers).length > 0);
+  const normalizedAnswers = preferenceAnswers.map((answers) => ({
+    ...householdAnswers,
+    ...answers,
+  }));
 
   const aggregateProfile = aggregateFamilyAnswers(normalizedAnswers);
   const matches = scoreBreedsForFamily(aggregateProfile);
-  const conflicts = detectFamilyConflicts(normalizedAnswers);
+  const conflicts = detectFamilyConflicts(preferenceAnswers).sort(
+    (a, b) => conflictPriority(a) - conflictPriority(b)
+  );
 
   return {
     participantCount: participants.length,
-    aggregateProfile: toSerializableRecord(aggregateProfile),
     matches,
     conflicts,
   };
 }
+
+function conflictPriority(conflict: FamilyQuizConflict): number {
+  const critical = ["budget", "hypoallergenic", "time_commitment"];
+  if (critical.includes(conflict.code)) return 0;
+  if (conflict.severity === "high") return 1;
+  if (conflict.severity === "medium") return 2;
+  return 3;
+}
+
+export const startFamilyQuizParticipant = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const participantId = String(request.data?.participantId || "").trim();
+    const uid = request.auth?.uid;
+
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId || !participantId) {
+      throw new HttpsError(
+        "invalid-argument",
+        "sessionId and participantId are required."
+      );
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const sessionData = await db.runTransaction(async (tx) => {
+      const sessionSnap = await tx.get(sessionRef);
+      if (!sessionSnap.exists) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+
+      const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
+      if (!data || data.status === "completed" || data.status === "expired") {
+        throw new HttpsError(
+          "failed-precondition",
+          "Session is no longer available."
+        );
+      }
+
+      const participantUids = participantUidsForSession(data);
+      const participants = Array.isArray(data.participants)
+        ? data.participants
+        : [];
+      const participantIndex = participants.findIndex(
+        (participant) => participant.id === participantId
+      );
+      if (participantIndex < 0 || participantUids[participantIndex] !== uid) {
+        throw new HttpsError(
+          "permission-denied",
+          "Participant does not belong to this user."
+        );
+      }
+
+      const privateRef = familyQuizPrivateParticipantRef(sessionRef, uid);
+      const privateSnap = await tx.get(privateRef);
+      const privateParticipant = privateSnap.data() as
+        | FamilyQuizPrivateParticipant
+        | undefined;
+      if (
+        !privateSnap.exists ||
+        privateParticipant?.participantId !== participantId ||
+        privateParticipant.uid !== uid
+      ) {
+        throw new HttpsError(
+          "permission-denied",
+          "Participant does not belong to this user."
+        );
+      }
+
+      const now = admin.firestore.Timestamp.now();
+      participants[participantIndex] = {
+        ...participants[participantIndex],
+        status: "started",
+        startedAt: participants[participantIndex].startedAt || now,
+      };
+      const nextData: FamilyQuizSessionDoc = {
+        ...data,
+        participants,
+        participantCount: participants.length,
+        status: "in_progress",
+        updatedAt: now,
+      };
+
+      tx.set(
+        privateRef,
+        {
+          ...privateParticipant,
+          answers: privateParticipant.answers || {},
+          currentQuestionIndex: storedFamilyQuizProgressIndex(
+            privateParticipant
+          ),
+        },
+        { merge: true }
+      );
+      tx.update(sessionRef, {
+        participants,
+        participantCount: participants.length,
+        status: "in_progress",
+        updatedAt: now,
+      });
+
+      return nextData;
+    });
+
+    await syncFamilyQuizSessionLookups({sessionId, data: sessionData});
+    return {status: "started"};
+  }
+);
+
+export const getFamilyQuizParticipantProgress = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const participantId = String(request.data?.participantId || "").trim();
+    const uid = request.auth?.uid;
+
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId || !participantId) {
+      throw new HttpsError(
+        "invalid-argument",
+        "sessionId and participantId are required."
+      );
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const [sessionSnap, privateSnap] = await Promise.all([
+      sessionRef.get(),
+      familyQuizPrivateParticipantRef(sessionRef, uid).get(),
+    ]);
+    const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
+    const privateParticipant = privateSnap.data() as
+      | FamilyQuizPrivateParticipant
+      | undefined;
+    if (!sessionSnap.exists || !data) {
+      throw new HttpsError("not-found", "Session not found.");
+    }
+
+    const participantUids = participantUidsForSession(data);
+    const participantIndex = participantUids.indexOf(uid);
+    const participant = data.participants[participantIndex];
+    if (
+      participantIndex < 0 ||
+      participant?.id !== participantId ||
+      !privateSnap.exists ||
+      privateParticipant?.participantId !== participantId ||
+      privateParticipant.uid !== uid
+    ) {
+      throw new HttpsError(
+        "permission-denied",
+        "Participant does not belong to this user."
+      );
+    }
+
+    return {
+      currentQuestionIndex: storedFamilyQuizProgressIndex(privateParticipant),
+      answers: privateParticipant.answers || {},
+      role: participantId === data.hostParticipantId ? "host" : "member",
+    };
+  }
+);
+
+export const saveFamilyQuizProgress = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const participantId = String(request.data?.participantId || "").trim();
+    const uid = request.auth?.uid;
+    let answers: FamilyQuizAnswers;
+    let currentQuestionIndex: number;
+    try {
+      answers = familyQuizAnswersFromRequest(request.data?.answers);
+      currentQuestionIndex = familyQuizProgressIndex(
+        request.data?.currentQuestionIndex
+      );
+    } catch (error) {
+      throw new HttpsError("invalid-argument", String(error));
+    }
+
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId || !participantId) {
+      throw new HttpsError(
+        "invalid-argument",
+        "sessionId and participantId are required."
+      );
+    }
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    await db.runTransaction(async (tx) => {
+      const sessionSnap = await tx.get(sessionRef);
+      if (!sessionSnap.exists) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+
+      const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
+      if (!data || data.status === "completed" || data.status === "expired") {
+        throw new HttpsError(
+          "failed-precondition",
+          "Session is no longer available."
+        );
+      }
+
+      const participantUids = participantUidsForSession(data);
+      const participantIndex = data.participants.findIndex(
+        (participant) => participant.id === participantId
+      );
+      if (participantIndex < 0 || participantUids[participantIndex] !== uid) {
+        throw new HttpsError(
+          "permission-denied",
+          "Participant does not belong to this user."
+        );
+      }
+
+      const expectedQuestionCount = familyQuizExpectedQuestionIds(
+        participantId === data.hostParticipantId
+      ).length;
+      if (currentQuestionIndex >= expectedQuestionCount) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Use the completion endpoint for the final Family Quiz answer."
+        );
+      }
+
+      const privateRef = familyQuizPrivateParticipantRef(sessionRef, uid);
+      const privateSnap = await tx.get(privateRef);
+      const privateParticipant = privateSnap.data() as
+        | FamilyQuizPrivateParticipant
+        | undefined;
+      if (
+        !privateSnap.exists ||
+        privateParticipant?.participantId !== participantId ||
+        privateParticipant.uid !== uid
+      ) {
+        throw new HttpsError(
+          "permission-denied",
+          "Participant does not belong to this user."
+        );
+      }
+
+      tx.set(
+        privateRef,
+        {
+          ...privateParticipant,
+          answers,
+          currentQuestionIndex,
+        },
+        { merge: true }
+      );
+    });
+
+    return {status: "saved", currentQuestionIndex};
+  }
+);
 
 export const completeFamilyQuizParticipant = onCall(
   { enforceAppCheck: true, timeoutSeconds: 60 },
   async (request) => {
     const sessionId = String(request.data?.sessionId || "").trim();
     const participantId = String(request.data?.participantId || "").trim();
-    const answers = request.data?.answers;
-    const rawDeviceId = String(request.data?.deviceId || "").trim();
-    const deviceId = request.auth?.uid || rawDeviceId;
+    const uid = request.auth?.uid;
 
-    if (!sessionId || !participantId || !deviceId) {
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+
+    if (!sessionId || !participantId) {
       throw new HttpsError(
         "invalid-argument",
-        "sessionId, participantId and deviceId are required."
+        "sessionId and participantId are required."
       );
     }
 
-    if (!answers || typeof answers !== "object" || Array.isArray(answers)) {
-      throw new HttpsError("invalid-argument", "answers object is required.");
+    let answers: FamilyQuizAnswers;
+    let currentQuestionIndex: number;
+    try {
+      answers = familyQuizAnswersFromRequest(request.data?.answers);
+      currentQuestionIndex = familyQuizProgressIndex(
+        request.data?.currentQuestionIndex
+      );
+    } catch (error) {
+      throw new HttpsError("invalid-argument", String(error));
     }
-
     const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
 
     const transactionResult = await db.runTransaction(async (tx) => {
@@ -2361,6 +3035,7 @@ export const completeFamilyQuizParticipant = onCall(
       )
         ? data.participants
         : [];
+      const participantUids = participantUidsForSession(data);
 
       const participantIndex = participants.findIndex(
         (p: FamilyQuizParticipant) => p.id === participantId
@@ -2370,12 +3045,40 @@ export const completeFamilyQuizParticipant = onCall(
         throw new HttpsError("not-found", "Participant not found.");
       }
 
-      const participant = participants[participantIndex];
-
-      if (participant.deviceId !== deviceId) {
+      if (participantUids[participantIndex] !== uid) {
         throw new HttpsError(
           "permission-denied",
-          "Participant does not belong to this device."
+          "Participant does not belong to this user."
+        );
+      }
+
+      const isHost = participantId === data.hostParticipantId;
+      const expectedQuestionCount = familyQuizExpectedQuestionIds(isHost).length;
+      if (currentQuestionIndex !== expectedQuestionCount ||
+          !hasExpectedFamilyQuizAnswers(answers, isHost)) {
+        throw new HttpsError(
+          "failed-precondition",
+          "Family Quiz answers are incomplete."
+        );
+      }
+
+      const currentParticipantRef = familyQuizPrivateParticipantRef(
+        sessionRef,
+        uid
+      );
+      const currentPrivateSnap = await tx.get(currentParticipantRef);
+      const currentPrivateParticipant = currentPrivateSnap.data() as
+        | FamilyQuizPrivateParticipant
+        | undefined;
+
+      if (
+        !currentPrivateSnap.exists ||
+        currentPrivateParticipant?.participantId !== participantId ||
+        currentPrivateParticipant.uid !== uid
+      ) {
+        throw new HttpsError(
+          "permission-denied",
+          "Participant does not belong to this user."
         );
       }
 
@@ -2392,11 +3095,10 @@ export const completeFamilyQuizParticipant = onCall(
       const now = admin.firestore.Timestamp.now();
 
       participants[participantIndex] = {
-        ...participant,
+        ...participants[participantIndex],
         status: "completed",
-        startedAt: participant.startedAt || now,
+        startedAt: participants[participantIndex].startedAt || now,
         completedAt: now,
-        answers: answers as FamilyQuizAnswers,
       };
 
       const completedCount = participants.filter(
@@ -2416,6 +3118,11 @@ export const completeFamilyQuizParticipant = onCall(
           result: data.result,
         };
 
+        tx.set(currentParticipantRef, {
+          ...currentPrivateParticipant,
+          answers,
+          currentQuestionIndex,
+        });
         tx.update(sessionRef, {
           participants,
           participantCount: participants.length,
@@ -2436,7 +3143,33 @@ export const completeFamilyQuizParticipant = onCall(
       let result: FamilyQuizResult;
 
       try {
-        result = buildFamilyQuizResult(participants);
+        const privateParticipants = await readFamilyQuizPrivateParticipants(
+          tx,
+          sessionRef,
+          participantUids
+        );
+        const completedPrivateParticipants = privateParticipants.map(
+          (privateParticipant) =>
+            privateParticipant.uid === uid
+              ? {
+                  ...privateParticipant,
+                  answers,
+                  currentQuestionIndex,
+                }
+              : privateParticipant
+        );
+
+        if (completedPrivateParticipants.length !== participants.length) {
+          throw new HttpsError(
+            "failed-precondition",
+            "Session participant data is incomplete."
+          );
+        }
+
+        result = buildFamilyQuizResult(
+          completedPrivateParticipants,
+          data.hostParticipantId
+        );
       } catch (error) {
         logger.error("Family quiz result build failed", {
           sessionId,
@@ -2447,6 +3180,11 @@ export const completeFamilyQuizParticipant = onCall(
       }
 
       try {
+        tx.set(currentParticipantRef, {
+          ...currentPrivateParticipant,
+          answers,
+          currentQuestionIndex,
+        });
         tx.update(sessionRef, {
           participants,
           participantCount: participants.length,
@@ -2510,18 +3248,17 @@ export const createFamilyQuizSession = onCall(
   { enforceAppCheck: true, timeoutSeconds: 30 },
   async (request) => {
     const displayName = String(request.data?.displayName || "").trim();
-    const rawDeviceId = String(request.data?.deviceId || "").trim();
-    const deviceId = request.auth?.uid || rawDeviceId;
+    const uid = request.auth?.uid;
+
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
 
     if (!displayName || displayName.length < 2 || displayName.length > 30) {
       throw new HttpsError(
         "invalid-argument",
         "Valid displayName is required."
       );
-    }
-
-    if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
-      throw new HttpsError("invalid-argument", "Valid deviceId is required.");
     }
 
     const now = admin.firestore.Timestamp.now();
@@ -2560,39 +3297,59 @@ export const createFamilyQuizSession = onCall(
       code,
       status: "lobby",
       hostParticipantId: participantId,
+      participantUids: [uid],
       createdAt: now,
       updatedAt: now,
       expiresAt,
       participantCount: 1,
+      joiningClosed: false,
       participants: [
         {
           id: participantId,
-          deviceId,
           displayName,
           status: "joined",
           joinedAt: now,
           startedAt: null,
           completedAt: null,
-          answers: null,
         },
       ],
       result: null,
     };
 
-    await sessionRef.set(sessionData);
+    const privateParticipant: FamilyQuizPrivateParticipant = {
+      participantId,
+      uid,
+      answers: {},
+      currentQuestionIndex: 0,
+    };
+    const batch = db.batch();
+    batch.set(sessionRef, sessionData);
+    batch.set(
+      familyQuizPrivateParticipantRef(sessionRef, uid),
+      privateParticipant
+    );
 
     if (request.auth?.uid) {
-      await upsertFamilyQuizSessionLookup({
-        uid: request.auth.uid,
-        sessionId: sessionRef.id,
-        code,
-        status: sessionData.status,
-        role: "host",
-        participantCount: sessionData.participantCount,
-        updatedAt: sessionData.updatedAt,
-        expiresAt: sessionData.expiresAt,
-      });
+      batch.set(
+        db
+          .collection("users")
+          .doc(request.auth.uid)
+          .collection("familyQuizSessions")
+          .doc(sessionRef.id),
+        {
+          sessionId: sessionRef.id,
+          code,
+          status: sessionData.status,
+          role: "host",
+          participantId,
+          participantCount: sessionData.participantCount,
+          updatedAt: sessionData.updatedAt,
+          expiresAt: sessionData.expiresAt,
+        } satisfies FamilyQuizSessionLookupDoc
+      );
     }
+
+    await batch.commit();
 
     return {
       sessionId: sessionRef.id,
@@ -2610,8 +3367,11 @@ export const joinFamilyQuizSession = onCall(
       .trim()
       .toUpperCase();
     const displayName = String(request.data?.displayName || "").trim();
-    const rawDeviceId = String(request.data?.deviceId || "").trim();
-    const deviceId = request.auth?.uid || rawDeviceId;
+    const uid = request.auth?.uid;
+
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
 
     if (!code || code.length < 4 || code.length > 8) {
       throw new HttpsError(
@@ -2625,10 +3385,6 @@ export const joinFamilyQuizSession = onCall(
         "invalid-argument",
         "Valid displayName is required."
       );
-    }
-
-    if (!deviceId || deviceId.length < 3 || deviceId.length > 128) {
-      throw new HttpsError("invalid-argument", "Valid deviceId is required.");
     }
 
     const querySnap = await db
@@ -2680,10 +3436,10 @@ export const joinFamilyQuizSession = onCall(
       )
         ? data.participants
         : [];
+      const participantUids = participantUidsForSession(data);
 
-      const existing = participants.find(
-        (p: FamilyQuizParticipant) => p.deviceId === deviceId
-      );
+      const existingIndex = participantUids.indexOf(uid);
+      const existing = existingIndex >= 0 ? participants[existingIndex] : null;
 
       if (existing) {
         return {
@@ -2695,6 +3451,13 @@ export const joinFamilyQuizSession = onCall(
         };
       }
 
+      if (data.joiningClosed === true) {
+        throw new HttpsError(
+          "failed-precondition",
+          "The host has closed joining for this session."
+        );
+      }
+
       if (participants.length >= 8) {
         throw new HttpsError("resource-exhausted", "Session is full.");
       }
@@ -2704,17 +3467,22 @@ export const joinFamilyQuizSession = onCall(
 
       const newParticipant: FamilyQuizParticipant = {
         id: participantId,
-        deviceId,
         displayName,
         status: "joined",
         joinedAt: now,
         startedAt: null,
         completedAt: null,
-        answers: null,
       };
 
+      tx.set(familyQuizPrivateParticipantRef(sessionRef, uid), {
+        participantId,
+        uid,
+        answers: {},
+        currentQuestionIndex: 0,
+      } satisfies FamilyQuizPrivateParticipant);
       tx.update(sessionRef, {
         participants: [...participants, newParticipant],
+        participantUids: [...participantUids, uid],
         participantCount: participants.length + 1,
         updatedAt: now,
       });
@@ -2736,7 +3504,9 @@ export const joinFamilyQuizSession = onCall(
         const participants = Array.isArray(sessionData.participants)
           ? sessionData.participants
           : [];
-        const participant = participants.find((p) => p.deviceId === request.auth?.uid);
+        const participantUids = participantUidsForSession(sessionData);
+        const participantIndex = participantUids.indexOf(request.auth.uid);
+        const participant = participantIndex >= 0 ? participants[participantIndex] : null;
         const role = participant?.id === sessionData.hostParticipantId ? "host" : "member";
 
         await upsertFamilyQuizSessionLookup({
@@ -2745,6 +3515,7 @@ export const joinFamilyQuizSession = onCall(
           code: sessionData.code,
           status: sessionData.status,
           role,
+          participantId: participant?.id ?? "",
           participantCount: participants.length,
           updatedAt: sessionData.updatedAt,
           expiresAt: sessionData.expiresAt,
@@ -2753,6 +3524,203 @@ export const joinFamilyQuizSession = onCall(
     }
 
     return result;
+  }
+);
+
+export const closeFamilyQuizJoining = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId) {
+      throw new HttpsError("invalid-argument", "sessionId is required.");
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const data = await db.runTransaction(async (tx) => {
+      const snapshot = await tx.get(sessionRef);
+      const current = snapshot.data() as FamilyQuizSessionDoc | undefined;
+      if (!snapshot.exists || !current) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+      const hostIndex = current.participants.findIndex(
+        (participant) => participant.id === current.hostParticipantId
+      );
+      if (hostIndex < 0 || participantUidsForSession(current)[hostIndex] !== uid) {
+        throw new HttpsError("permission-denied", "Only the host can close joining.");
+      }
+      if (current.status === "completed" || current.status === "expired") {
+        throw new HttpsError("failed-precondition", "Session is no longer active.");
+      }
+      const updatedAt = admin.firestore.Timestamp.now();
+      tx.update(sessionRef, {joiningClosed: true, updatedAt});
+      return {...current, joiningClosed: true, updatedAt};
+    });
+
+    await syncFamilyQuizSessionLookups({sessionId, data});
+    return {joiningClosed: true};
+  }
+);
+
+export const removeFamilyQuizParticipant = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 30 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const participantId = String(request.data?.participantId || "").trim();
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId || !participantId) {
+      throw new HttpsError("invalid-argument", "sessionId and participantId are required.");
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    let removedUid = "";
+    const data = await db.runTransaction(async (tx) => {
+      const snapshot = await tx.get(sessionRef);
+      const current = snapshot.data() as FamilyQuizSessionDoc | undefined;
+      if (!snapshot.exists || !current) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+      const participantUids = participantUidsForSession(current);
+      const hostIndex = current.participants.findIndex(
+        (participant) => participant.id === current.hostParticipantId
+      );
+      if (hostIndex < 0 || participantUids[hostIndex] !== uid) {
+        throw new HttpsError("permission-denied", "Only the host can remove participants.");
+      }
+      if (participantId === current.hostParticipantId) {
+        throw new HttpsError("failed-precondition", "The host cannot be removed.");
+      }
+      const participantIndex = current.participants.findIndex(
+        (participant) => participant.id === participantId
+      );
+      if (participantIndex < 0) {
+        throw new HttpsError("not-found", "Participant not found.");
+      }
+      removedUid = participantUids[participantIndex] || "";
+      if (!removedUid) {
+        throw new HttpsError("internal", "Participant identity is missing.");
+      }
+      const participants = [...current.participants];
+      participants.splice(participantIndex, 1);
+      const nextParticipantUids = [...participantUids];
+      nextParticipantUids.splice(participantIndex, 1);
+      const updatedAt = admin.firestore.Timestamp.now();
+      tx.delete(familyQuizPrivateParticipantRef(sessionRef, removedUid));
+      tx.update(sessionRef, {
+        participants,
+        participantUids: nextParticipantUids,
+        participantCount: participants.length,
+        updatedAt,
+      });
+      return {
+        ...current,
+        participants,
+        participantUids: nextParticipantUids,
+        participantCount: participants.length,
+        updatedAt,
+      };
+    });
+
+    await Promise.all([
+      syncFamilyQuizSessionLookups({sessionId, data}),
+      db.collection("users").doc(removedUid).collection("familyQuizSessions").doc(sessionId).delete(),
+    ]);
+    return {status: "removed"};
+  }
+);
+
+export const generateFamilyQuizWithCompletedAnswers = onCall(
+  { enforceAppCheck: true, timeoutSeconds: 60 },
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId) {
+      throw new HttpsError("invalid-argument", "sessionId is required.");
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const removedUids: string[] = [];
+    const data = await db.runTransaction(async (tx) => {
+      const snapshot = await tx.get(sessionRef);
+      const current = snapshot.data() as FamilyQuizSessionDoc | undefined;
+      if (!snapshot.exists || !current) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+      const participantUids = participantUidsForSession(current);
+      const hostIndex = current.participants.findIndex(
+        (participant) => participant.id === current.hostParticipantId
+      );
+      if (hostIndex < 0 || participantUids[hostIndex] !== uid) {
+        throw new HttpsError("permission-denied", "Only the host can generate results.");
+      }
+      const completedIndexes = current.participants
+        .map((participant, index) => participant.status === "completed" ? index : -1)
+        .filter((index) => index >= 0);
+      if (!completedIndexes.includes(hostIndex)) {
+        throw new HttpsError(
+          "failed-precondition",
+          "Complete your own answers before generating a shared result."
+        );
+      }
+      if (completedIndexes.length === 0) {
+        throw new HttpsError("failed-precondition", "No completed answers are available.");
+      }
+      const completedUids = completedIndexes.map((index) => participantUids[index]);
+      const privateParticipants = await readFamilyQuizPrivateParticipants(
+        tx,
+        sessionRef,
+        completedUids
+      );
+      if (privateParticipants.length !== completedIndexes.length) {
+        throw new HttpsError("failed-precondition", "Completed answers are unavailable.");
+      }
+      const result = buildFamilyQuizResult(privateParticipants, current.hostParticipantId);
+      const participants = completedIndexes.map((index) => current.participants[index]);
+      const updatedAt = admin.firestore.Timestamp.now();
+      for (let index = 0; index < participantUids.length; index++) {
+        if (!completedIndexes.includes(index)) {
+          const removedUid = participantUids[index];
+          removedUids.push(removedUid);
+          tx.delete(familyQuizPrivateParticipantRef(sessionRef, removedUid));
+        }
+      }
+      tx.update(sessionRef, {
+        participants,
+        participantUids: completedUids,
+        participantCount: participants.length,
+        joiningClosed: true,
+        status: "completed",
+        result,
+        updatedAt,
+      });
+      return {
+        ...current,
+        participants,
+        participantUids: completedUids,
+        participantCount: participants.length,
+        joiningClosed: true,
+        status: "completed" as const,
+        result,
+        updatedAt,
+      };
+    });
+
+    await Promise.all([
+      syncFamilyQuizSessionLookups({sessionId, data}),
+      ...removedUids.map((removedUid) =>
+        db.collection("users").doc(removedUid).collection("familyQuizSessions").doc(sessionId).delete()
+      ),
+    ]);
+    return {status: "completed", result: data.result};
   }
 );
 
@@ -2812,15 +3780,7 @@ export const expireFamilyQuizSessions = onSchedule(
 
         if (opCount >= BATCH_SIZE) await flushBatch();
 
-        const participants: FamilyQuizParticipant[] = Array.isArray(data.participants)
-          ? data.participants
-          : [];
-
-        const uidsToSync = [...new Set(
-          participants
-            .map((p) => p.deviceId)
-            .filter((id) => id && id.length > 0)
-        )];
+        const uidsToSync = [...new Set(participantUidsForSession(data))];
 
         for (const uid of uidsToSync) {
           const lookupRef = db
