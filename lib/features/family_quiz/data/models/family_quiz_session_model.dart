@@ -17,6 +17,7 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
     super.joiningClosed,
     super.result,
     super.currentParticipantId,
+    super.currentParticipantIsHost,
   });
 
   factory FamilyQuizSessionModel.fromFirestore(

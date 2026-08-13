@@ -16,6 +16,7 @@ class FamilyQuizSession extends Equatable {
     this.joiningClosed = false,
     this.result,
     this.currentParticipantId,
+    this.currentParticipantIsHost,
   });
 
   final String id;
@@ -29,6 +30,7 @@ class FamilyQuizSession extends Equatable {
   final bool joiningClosed;
   final FamilyQuizResult? result;
   final String? currentParticipantId;
+  final bool? currentParticipantIsHost;
 
   int get participantCount => participants.length;
 
@@ -57,6 +59,7 @@ class FamilyQuizSession extends Equatable {
     bool? joiningClosed,
     FamilyQuizResult? result,
     String? currentParticipantId,
+    bool? currentParticipantIsHost,
     bool clearResult = false,
   }) {
     return FamilyQuizSession(
@@ -71,6 +74,8 @@ class FamilyQuizSession extends Equatable {
       joiningClosed: joiningClosed ?? this.joiningClosed,
       result: clearResult ? null : result ?? this.result,
       currentParticipantId: currentParticipantId ?? this.currentParticipantId,
+      currentParticipantIsHost:
+          currentParticipantIsHost ?? this.currentParticipantIsHost,
     );
   }
 
@@ -87,5 +92,6 @@ class FamilyQuizSession extends Equatable {
     joiningClosed,
     result,
     currentParticipantId,
+    currentParticipantIsHost,
   ];
 }

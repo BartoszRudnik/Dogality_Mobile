@@ -80,7 +80,9 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         sessionId: session.id,
         participantId: participantId,
         deviceId: deviceId,
-        role: FamilyQuizSessionRole.host,
+        role: session.currentParticipantIsHost == false
+            ? FamilyQuizSessionRole.participant
+            : FamilyQuizSessionRole.host,
       );
     } on Exception catch (e) {
       if (isClosed) return;
@@ -126,7 +128,9 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         sessionId: session.id,
         participantId: participantId,
         deviceId: deviceId,
-        role: FamilyQuizSessionRole.participant,
+        role: session.currentParticipantIsHost == true
+            ? FamilyQuizSessionRole.host
+            : FamilyQuizSessionRole.participant,
       );
     } on Exception catch (e) {
       if (isClosed) return;
@@ -228,7 +232,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       );
     } on Exception catch (e) {
       if (isClosed) return;
-      emit(FamilyQuizSessionError(message: e.toString()));
+      _emitRecoverableError(e, current);
     }
   }
 
@@ -293,7 +297,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       return true;
     } on Exception catch (e) {
       if (!isClosed) {
-        emit(FamilyQuizSessionError(message: e.toString()));
+        _emitRecoverableError(e, current);
       }
       return false;
     } finally {
@@ -341,15 +345,24 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
 
   Future<void> closeJoining() async {
     final current = state;
-    if (current is! FamilyQuizSessionLobby ||
-        current.role != FamilyQuizSessionRole.host) {
+    final session = switch (current) {
+      FamilyQuizSessionLobby(:final session) => session,
+      FamilyQuizSessionWaitingForOthers(:final session) => session,
+      _ => null,
+    };
+    final role = switch (current) {
+      FamilyQuizSessionLobby(:final role) => role,
+      FamilyQuizSessionWaitingForOthers(:final role) => role,
+      _ => null,
+    };
+    if (session == null || role != FamilyQuizSessionRole.host) {
       return;
     }
 
     try {
-      await _manageSession.closeJoining(sessionId: current.session.id);
+      await _manageSession.closeJoining(sessionId: session.id);
     } on Exception catch (e) {
-      if (!isClosed) emit(FamilyQuizSessionError(message: e.toString()));
+      if (!isClosed) _emitRecoverableError(e, current);
     }
   }
 
@@ -373,7 +386,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         participantId: participantId,
       );
     } on Exception catch (e) {
-      if (!isClosed) emit(FamilyQuizSessionError(message: e.toString()));
+      if (!isClosed) _emitRecoverableError(e, current);
     }
   }
 
@@ -389,8 +402,17 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         sessionId: current.session.id,
       );
     } on Exception catch (e) {
-      if (!isClosed) emit(FamilyQuizSessionError(message: e.toString()));
+      if (!isClosed) _emitRecoverableError(e, current);
     }
+  }
+
+  void _emitRecoverableError(
+    Exception error,
+    FamilyQuizSessionState previousState,
+  ) {
+    if (isClosed) return;
+    emit(FamilyQuizSessionError(message: error.toString()));
+    if (!isClosed) emit(previousState);
   }
 
   Future<void> _subscribeToSession({
