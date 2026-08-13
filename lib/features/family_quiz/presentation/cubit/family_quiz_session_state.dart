@@ -62,6 +62,7 @@ final class FamilyQuizSessionInProgress extends FamilyQuizSessionState {
     required this.role,
     required this.currentQuestionIndex,
     required this.answers,
+    required this.questionIds,
   });
 
   final FamilyQuizSession session;
@@ -69,10 +70,12 @@ final class FamilyQuizSessionInProgress extends FamilyQuizSessionState {
   final FamilyQuizSessionRole role;
   final int currentQuestionIndex;
   final Map<String, dynamic> answers;
+  final List<String> questionIds;
 
-  int get totalQuestions => 13; 
+  int get totalQuestions => questionIds.length;
 
-  double get progress => totalQuestions > 0 ? currentQuestionIndex / totalQuestions : 0;
+  double get progress =>
+      totalQuestions > 0 ? currentQuestionIndex / totalQuestions : 0;
 
   bool get isLastQuestion => currentQuestionIndex >= totalQuestions - 1;
 
@@ -80,6 +83,7 @@ final class FamilyQuizSessionInProgress extends FamilyQuizSessionState {
     FamilyQuizSession? session,
     int? currentQuestionIndex,
     Map<String, dynamic>? answers,
+    List<String>? questionIds,
   }) {
     return FamilyQuizSessionInProgress(
       session: session ?? this.session,
@@ -87,11 +91,19 @@ final class FamilyQuizSessionInProgress extends FamilyQuizSessionState {
       role: role,
       currentQuestionIndex: currentQuestionIndex ?? this.currentQuestionIndex,
       answers: answers ?? this.answers,
+      questionIds: questionIds ?? this.questionIds,
     );
   }
 
   @override
-  List<Object?> get props => [session, participantId, role, currentQuestionIndex, answers];
+  List<Object?> get props => [
+    session,
+    participantId,
+    role,
+    currentQuestionIndex,
+    answers,
+    questionIds,
+  ];
 }
 
 final class FamilyQuizSessionWaitingForOthers extends FamilyQuizSessionState {
@@ -105,7 +117,9 @@ final class FamilyQuizSessionWaitingForOthers extends FamilyQuizSessionState {
   final String participantId;
   final FamilyQuizSessionRole role;
 
-  int get completedCount => session.participants.where((p) => p.status == FamilyQuizParticipantStatus.completed).length;
+  int get completedCount => session.participants
+      .where((p) => p.status == FamilyQuizParticipantStatus.completed)
+      .length;
 
   int get totalCount => session.participants.length;
 

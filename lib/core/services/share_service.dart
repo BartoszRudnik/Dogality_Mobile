@@ -9,7 +9,8 @@ import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ShareService {
-  ShareService({required AnalyticsService analyticsService}) : _analyticsService = analyticsService;
+  ShareService({required AnalyticsService analyticsService})
+    : _analyticsService = analyticsService;
 
   final AnalyticsService _analyticsService;
   final ScreenshotController _screenshotController = ScreenshotController();
@@ -37,9 +38,7 @@ class ShareService {
         ),
       );
 
-      await _analyticsService.logFamilyQuizInviteShared(
-        sessionCode: sessionCode,
-      );
+      await _analyticsService.logFamilyQuizInviteShared();
     } on Exception catch (_) {}
   }
 
@@ -69,7 +68,8 @@ class ShareService {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(imagePath.path)],
-          text: 'I found my perfect dog match on Dogality! Discover yours: $deepLink 🐶 #SoulMutt #Dogality',
+          text:
+              'I found my perfect dog match on Dogality! Discover yours: $deepLink 🐶 #SoulMutt #Dogality',
         ),
       );
     } on Exception catch (_) {}

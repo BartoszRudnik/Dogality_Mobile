@@ -10,6 +10,7 @@ class BreedReportPersonalization {
     required this.warnings,
     this.decisionContext = BreedReportDecisionContext.individual,
     this.participantCount,
+    this.familySessionId,
   });
 
   static const int profileVersion = 1;
@@ -20,6 +21,7 @@ class BreedReportPersonalization {
   final List<String> warnings;
   final BreedReportDecisionContext decisionContext;
   final int? participantCount;
+  final String? familySessionId;
 
   String cacheKeyForBreed(String breedId) {
     final digest = sha256
@@ -44,6 +46,7 @@ class BreedReportPersonalization {
       if (decisionContext == BreedReportDecisionContext.family) ...{
         'decisionContext': decisionContext.name,
         if (participantCount != null) 'participantCount': participantCount,
+        if (familySessionId != null) 'familySessionId': familySessionId,
       },
     };
   }

@@ -39,27 +39,15 @@ void main() {
       FamilyQuizParticipant(
         id: 'participant-1',
         sessionId: 'session-1',
-        deviceId: 'device-1',
         displayName: 'Anna',
         status: FamilyQuizParticipantStatus.completed,
-        answers: const {
-          'living_space': 1,
-          'activity_level': 1,
-          'kids': false,
-        },
         joinedAt: DateTime(2026),
       ),
       FamilyQuizParticipant(
         id: 'participant-2',
         sessionId: 'session-1',
-        deviceId: 'device-2',
         displayName: 'Chris',
         status: FamilyQuizParticipantStatus.completed,
-        answers: const {
-          'living_space': 5,
-          'activity_level': 5,
-          'kids': true,
-        },
         joinedAt: DateTime(2026),
       ),
     ],
@@ -67,22 +55,19 @@ void main() {
     expiresAt: DateTime(2026, 1, 2),
   );
 
-  test('builds a safe consensus profile without participant identity', () {
+  test('references the session without exposing a family answer profile', () {
     final profile = FamilyReportPersonalization.fromFamilyResult(
       session: session,
       result: result,
       match: match,
     );
 
-    expect(profile.userAnswers, {
-      'living_space': 1,
-      'activity_level': 3,
-      'kids': true,
-    });
+    expect(profile.userAnswers, isEmpty);
     expect(profile.matchReasons, contains('2 family members considered'));
     expect(profile.warnings, contains(conflict.description));
     expect(profile.toRequestPayload()['decisionContext'], 'family');
     expect(profile.toRequestPayload()['participantCount'], 2);
+    expect(profile.toRequestPayload()['familySessionId'], 'session-1');
     expect(profile.toRequestPayload().toString(), isNot(contains('Anna')));
     expect(profile.toRequestPayload().toString(), isNot(contains('Chris')));
   });
