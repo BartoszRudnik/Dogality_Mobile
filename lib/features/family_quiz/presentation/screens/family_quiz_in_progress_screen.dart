@@ -1,4 +1,5 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
+import 'package:dogality/features/family_quiz/presentation/constants/family_quiz_question_sets.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
@@ -55,6 +56,8 @@ class FamilyQuizInProgressScreen extends HookWidget {
             );
 
             if (shouldLeave == true && context.mounted) {
+              await context.read<FamilyQuizSessionCubit>().leaveSession();
+              if (!context.mounted) return;
               Navigator.of(context).pop();
             }
           },
@@ -68,7 +71,8 @@ class FamilyQuizInProgressScreen extends HookWidget {
               child: Column(
                 children: [
                   QuizHeader(
-                    progress: (state.currentQuestionIndex + 1) / state.totalQuestions,
+                    progress:
+                        (state.currentQuestionIndex + 1) / state.totalQuestions,
                     currentIndex: state.currentQuestionIndex,
                     quizQuestionsLength: state.totalQuestions,
                   ),
@@ -76,44 +80,71 @@ class FamilyQuizInProgressScreen extends HookWidget {
                     child: CardSwiper(
                       isDisabled: true,
                       controller: swiperController,
-                      cardsCount: quizQuestions.length,
+                      cardsCount: state.totalQuestions,
+                      initialIndex: state.currentQuestionIndex,
                       padding: const EdgeInsets.all(8),
                       cardBuilder: (context, index, _, _) {
-                        final question = quizQuestions[index];
+                        final questionId = state.questionIds[index];
+                        final question = quizQuestions.firstWhere(
+                          (item) => item['id'] == questionId,
+                        );
 
-                        return QuestionCard(
-                          title: question['title'] as String,
-                          type: question['type'] as String,
-                          options:
-                              List<Map<String, dynamic>>.from(
-                                question['options'] as List<dynamic>,
-                              ).map((option) {
-                                return QuizOption(
-                                  label: option['label'] as String,
-                                  value: option['value'] as Object,
-                                  icon: option['icon'] as IconData?,
-                                );
-                              }).toList(),
-                          onAnswerSelected: (value) async {
-                            final familyQuizCubit = context.read<FamilyQuizSessionCubit>();
+                        return Column(
+                          children: [
+                            if (index == 0 ||
+                                (!isFamilyQuizHouseholdQuestion(questionId) &&
+                                    isFamilyQuizHouseholdQuestion(
+                                      state.questionIds[index - 1],
+                                    )))
+                              _QuestionSectionLabel(
+                                isHousehold: isFamilyQuizHouseholdQuestion(
+                                  questionId,
+                                ),
+                              ),
+                            Expanded(
+                              child: QuestionCard(
+                                title: question['title'] as String,
+                                type: question['type'] as String,
+                                options:
+                                    List<Map<String, dynamic>>.from(
+                                      question['options'] as List<dynamic>,
+                                    ).map((option) {
+                                      return QuizOption(
+                                        label: option['label'] as String,
+                                        value: option['value'] as Object,
+                                        icon: option['icon'] as IconData?,
+                                      );
+                                    }).toList(),
+                                onAnswerSelected: (value) async {
+                                  final familyQuizCubit = context
+                                      .read<FamilyQuizSessionCubit>();
 
-                            await HapticFeedback.lightImpact();
+                                  await HapticFeedback.lightImpact();
 
-                            await familyQuizCubit.answerQuestion(
-                              questionId: question['id'] as String,
-                              answer: value,
-                            );
+                                  final isLastQuestion = state.isLastQuestion;
+                                  final wasSaved = await familyQuizCubit
+                                      .answerQuestion(
+                                        questionId: question['id'] as String,
+                                        answer: value,
+                                      );
 
-                            if (context.mounted) {
-                              swiperController.swipe(
-                                CardSwiperDirection.right,
-                              );
-                            }
-                          },
+                                  if (wasSaved &&
+                                      !isLastQuestion &&
+                                      context.mounted) {
+                                    swiperController.swipe(
+                                      CardSwiperDirection.right,
+                                    );
+                                  }
+                                },
+                              ),
+                            ),
+                          ],
                         );
                       },
                       isLoop: false,
-                      allowedSwipeDirection: const AllowedSwipeDirection.only(right: true),
+                      allowedSwipeDirection: const AllowedSwipeDirection.only(
+                        right: true,
+                      ),
                     ),
                   ),
                   if (state.currentQuestionIndex > 0)
@@ -135,6 +166,46 @@ class FamilyQuizInProgressScreen extends HookWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _QuestionSectionLabel extends StatelessWidget {
+  const _QuestionSectionLabel({required this.isHousehold});
+
+  final bool isHousehold;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = isHousehold
+        ? 'SHARED HOME DETAILS'
+        : 'YOUR PERSONAL PREFERENCES';
+    final description = isHousehold
+        ? 'Answer these once for everyone in your home.'
+        : 'These answers are just yours.';
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.8,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            description,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Colors.grey[600],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

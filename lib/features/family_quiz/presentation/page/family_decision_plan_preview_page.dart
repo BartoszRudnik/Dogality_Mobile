@@ -1,9 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
-import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
-import 'package:dogality/features/family_quiz/domain/entities/family_report_personalization.dart';
+import 'package:dogality/features/family_quiz/presentation/page/family_decision_addendum_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -87,11 +86,6 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final topMatch = result.topMatch!;
-    final personalization = FamilyReportPersonalization.fromFamilyResult(
-      session: session,
-      result: result,
-      match: topMatch,
-    );
 
     return Scaffold(
       appBar: AppBar(
@@ -229,20 +223,50 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          GenerateReportCard(
+          _FamilyAddendumCta(
             breed: breed,
-            paywallSource: 'family_quiz_results',
-            reportTitle: 'Your family plan for ${breed.name}',
-            reportDescription:
-                'Unlock guidance based on your shared fit and the preferences your household needs to discuss.',
-            ctaLabel: 'See family plan options',
-            personalization: personalization,
+            sessionId: session.id,
+            result: result,
           ),
           const SizedBox(height: 24),
         ],
       ),
     );
   }
+}
+
+class _FamilyAddendumCta extends StatelessWidget {
+  const _FamilyAddendumCta({
+    required this.breed,
+    required this.sessionId,
+    required this.result,
+  });
+
+  final Breed breed;
+  final String sessionId;
+  final FamilyQuizResult result;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: FilledButton.icon(
+      onPressed: () => Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => FamilyDecisionAddendumPage(
+            sessionId: sessionId,
+            result: result,
+            breed: breed,
+          ),
+        ),
+      ),
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.primary,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+      ),
+      icon: const Icon(Icons.groups_rounded),
+      label: const Text('View family plan options'),
+    ),
+  );
 }
 
 class _FamilyPreviewPoint extends StatelessWidget {

@@ -14,7 +14,10 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
     required super.participants,
     required super.createdAt,
     required super.expiresAt,
+    super.joiningClosed,
     super.result,
+    super.currentParticipantId,
+    super.currentParticipantIsHost,
   });
 
   factory FamilyQuizSessionModel.fromFirestore(
@@ -33,12 +36,20 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
           data['hostParticipantId'] as String? ??
           '',
       status: _statusFromString(data['status'] as String?),
-      questionSetVersion: data['questionSetVersion'] as String? ?? data['question_set_version'] as String? ?? 'v1',
+      questionSetVersion:
+          data['questionSetVersion'] as String? ??
+          data['question_set_version'] as String? ??
+          'v1',
       participants: participants,
       createdAt:
-          (data['createdAt'] as Timestamp?)?.toDate() ?? (data['created_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
+          (data['createdAt'] as Timestamp?)?.toDate() ??
+          (data['created_at'] as Timestamp?)?.toDate() ??
+          DateTime.now(),
       expiresAt:
-          (data['expiresAt'] as Timestamp?)?.toDate() ?? (data['expires_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
+          (data['expiresAt'] as Timestamp?)?.toDate() ??
+          (data['expires_at'] as Timestamp?)?.toDate() ??
+          DateTime.now(),
+      joiningClosed: data['joiningClosed'] as bool? ?? false,
       result: resultMap == null
           ? null
           : FamilyQuizResultModel.fromMap(
@@ -55,6 +66,7 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
       'questionSetVersion': questionSetVersion,
       'createdAt': Timestamp.fromDate(createdAt),
       'expiresAt': Timestamp.fromDate(expiresAt),
+      'joiningClosed': joiningClosed,
       'result': result == null
           ? null
           : FamilyQuizResultModel(

@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_active_sessions_section.dart';
@@ -21,6 +23,14 @@ class FamilyQuizEntryScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final joinDialogAutoOpened = useState(false);
+
+    useEffect(
+      () {
+        sl<AnalyticsService>().logFamilyQuizViewed().ignore();
+        return null;
+      },
+      const [],
+    );
 
     useEffect(
       () {
@@ -132,7 +142,11 @@ class _EntryBody extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Icon(Icons.lock_outline_rounded, size: 40, color: AppColors.primary),
+            const Icon(
+              Icons.lock_outline_rounded,
+              size: 40,
+              color: AppColors.primary,
+            ),
             const SizedBox(height: 16),
             Text(
               'Sign in required',
@@ -241,7 +255,10 @@ class _EntryBody extends StatelessWidget {
     );
   }
 
-  Future<void> showJoinDialog(BuildContext context, {String? prefilledSessionCode}) async {
+  Future<void> showJoinDialog(
+    BuildContext context, {
+    String? prefilledSessionCode,
+  }) async {
     final codeController = TextEditingController(text: prefilledSessionCode);
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();

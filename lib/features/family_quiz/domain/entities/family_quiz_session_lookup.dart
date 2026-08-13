@@ -7,6 +7,7 @@ class FamilyQuizSessionLookup extends Equatable {
     required this.code,
     required this.status,
     required this.role,
+    required this.participantId,
     required this.participantCount,
     required this.updatedAt,
     required this.expiresAt,
@@ -16,6 +17,7 @@ class FamilyQuizSessionLookup extends Equatable {
   final String code;
   final FamilyQuizSessionStatus status;
   final String role;
+  final String participantId;
   final int participantCount;
   final DateTime updatedAt;
   final DateTime expiresAt;
@@ -31,6 +33,7 @@ class FamilyQuizSessionLookup extends Equatable {
     code,
     status,
     role,
+    participantId,
     participantCount,
     updatedAt,
     expiresAt,

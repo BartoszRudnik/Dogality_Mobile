@@ -1,7 +1,11 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/share_service.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,18 +18,20 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
       builder: (context, state) {
-        final (session, participantId) = switch (state) {
+        final (session, participantId, role) = switch (state) {
           FamilyQuizSessionWaitingForOthers(
             :final session,
             :final participantId,
+            :final role,
           ) =>
-            (session, participantId),
+            (session, participantId, role),
           FamilyQuizSessionAnalyzing(
             :final session,
             :final participantId,
+            :final role,
           ) =>
-            (session, participantId),
-          _ => (null, null),
+            (session, participantId, role),
+          _ => (null, null, null),
         };
 
         if (session == null) {
@@ -35,10 +41,19 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
         }
 
         final isAnalyzing = state is FamilyQuizSessionAnalyzing;
+        final isHost = role == FamilyQuizSessionRole.host;
+        final hasCompletedOwnAnswers = session.participants.any(
+          (participant) =>
+              participant.id == participantId &&
+              participant.status == FamilyQuizParticipantStatus.completed,
+        );
         final completedCount = state is FamilyQuizSessionWaitingForOthers
             ? state.completedCount
-            : session.participants.where((participant) => participant.completedAt != null).length;
-        final remainingCount = (session.participants.length - completedCount).clamp(0, session.participants.length);
+            : session.participants
+                  .where((participant) => participant.completedAt != null)
+                  .length;
+        final remainingCount = (session.participants.length - completedCount)
+            .clamp(0, session.participants.length);
         final expiryMessage = _buildExpiryMessage(session.expiresAt);
         final isExpiringSoon = _isExpiringSoon(session.expiresAt);
 
@@ -49,6 +64,101 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
             automaticallyImplyLeading: false,
             title: const Text('Family Quiz'),
             centerTitle: true,
+          ),
+          bottomNavigationBar: SafeArea(
+            minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!isAnalyzing && remainingCount > 0) ...[
+                  if (isHost && !session.joiningClosed) ...[
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          context.read<FamilyQuizSessionCubit>().closeJoining(),
+                      icon: const Icon(Icons.lock_outline_rounded),
+                      label: const Text('Close joining'),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      await sl<ShareService>().shareFamilyQuizInvite(
+                        sessionCode: session.code,
+                      );
+                    },
+                    icon: const Icon(Icons.notifications_active_outlined),
+                    label: const Text('Remind family'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      await Clipboard.setData(
+                        ClipboardData(text: session.code),
+                      );
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Invite code copied.')),
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.copy_rounded),
+                    label: const Text('Copy invite code'),
+                  ),
+                  if (isHost &&
+                      hasCompletedOwnAnswers &&
+                      completedCount > 0) ...[
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      onPressed: () async {
+                        final shouldGenerate = await showDialog<bool>(
+                          context: context,
+                          builder: (dialogContext) => AlertDialog(
+                            title: const Text('Use completed answers?'),
+                            content: const Text(
+                              'People who have not finished will be removed from this result. You can start a new session to include them later.',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.of(dialogContext).pop(false),
+                                child: const Text('Keep waiting'),
+                              ),
+                              FilledButton(
+                                onPressed: () =>
+                                    Navigator.of(dialogContext).pop(true),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: AppColors.primary,
+                                ),
+                                child: const Text('Generate result'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (shouldGenerate == true && context.mounted) {
+                          await context
+                              .read<FamilyQuizSessionCubit>()
+                              .generateWithCompletedAnswers();
+                        }
+                      },
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                      ),
+                      icon: const Icon(Icons.auto_awesome_rounded),
+                      label: const Text('Generate with completed answers'),
+                    ),
+                  ],
+                ],
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () async {
+                    await context.read<FamilyQuizSessionCubit>().leaveSession();
+                    if (context.mounted) Navigator.of(context).pop();
+                  },
+                  child: const Text('Leave — we’ll save your session'),
+                ),
+              ],
+            ),
           ),
           body: SafeArea(
             child: Padding(
@@ -82,7 +192,9 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    isAnalyzing ? 'Finding your family\nSoulMutt…' : 'Great job!\nWaiting for others…',
+                    isAnalyzing
+                        ? 'Finding your family\nSoulMutt…'
+                        : 'Great job!\nWaiting for others…',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                       height: 1.3,
@@ -101,12 +213,19 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
-                      color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.08),
+                      color: isExpiringSoon
+                          ? const Color(0xFFFFF3E0)
+                          : AppColors.primary.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary.withValues(alpha: 0.18),
+                        color: isExpiringSoon
+                            ? const Color(0xFFFFCC80)
+                            : AppColors.primary.withValues(alpha: 0.18),
                       ),
                     ),
                     child: Row(
@@ -114,16 +233,21 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                         Icon(
                           Icons.schedule_rounded,
                           size: 18,
-                          color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
+                          color: isExpiringSoon
+                              ? const Color(0xFF8A5A00)
+                              : AppColors.primary,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             expiryMessage,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: isExpiringSoon ? const Color(0xFFFFCC80) : AppColors.primary,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: isExpiringSoon
+                                      ? const Color(0xFF8A5A00)
+                                      : AppColors.primary,
+                                ),
                           ),
                         ),
                       ],
@@ -147,6 +271,14 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                         return FamilyQuizParticipantTile(
                           participant: participant,
                           isMe: participant.id == participantId,
+                          onRemove:
+                              isHost &&
+                                  participant.id != participantId &&
+                                  !isAnalyzing
+                              ? () => context
+                                    .read<FamilyQuizSessionCubit>()
+                                    .removeParticipant(participant.id)
+                              : null,
                         );
                       },
                     ),

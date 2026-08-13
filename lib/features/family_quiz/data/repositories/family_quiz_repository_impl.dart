@@ -1,4 +1,5 @@
 import 'package:dogality/features/family_quiz/data/datasources/family_quiz_datasource.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_participant_progress.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
@@ -60,12 +61,16 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
     required String participantId,
     required String deviceId,
     required Map<String, dynamic> answers,
+    required int currentQuestionIndex,
+    required int questionCount,
   }) {
     return _remoteDataSource.submitAnswers(
       sessionId: sessionId,
       participantId: participantId,
       deviceId: deviceId,
       answers: answers,
+      currentQuestionIndex: currentQuestionIndex,
+      questionCount: questionCount,
     );
   }
 
@@ -81,11 +86,11 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
   }
 
   @override
-  Future<void> markParticipantCompleted({
+  Future<FamilyQuizParticipantProgress> getParticipantProgress({
     required String sessionId,
     required String participantId,
   }) {
-    return _remoteDataSource.markParticipantCompleted(
+    return _remoteDataSource.getParticipantProgress(
       sessionId: sessionId,
       participantId: participantId,
     );
@@ -99,6 +104,23 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
       sessionId: sessionId,
     );
   }
+
+  @override
+  Future<void> closeJoining({required String sessionId}) =>
+      _remoteDataSource.closeJoining(sessionId: sessionId);
+
+  @override
+  Future<void> removeParticipant({
+    required String sessionId,
+    required String participantId,
+  }) => _remoteDataSource.removeParticipant(
+    sessionId: sessionId,
+    participantId: participantId,
+  );
+
+  @override
+  Future<void> generateWithCompletedAnswers({required String sessionId}) =>
+      _remoteDataSource.generateWithCompletedAnswers(sessionId: sessionId);
 
   @override
   Stream<List<FamilyQuizSessionLookup>> watchPastSessions({

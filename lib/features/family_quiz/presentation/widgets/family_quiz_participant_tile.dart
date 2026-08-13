@@ -7,11 +7,13 @@ class FamilyQuizParticipantTile extends StatelessWidget {
   const FamilyQuizParticipantTile({
     required this.participant,
     required this.isMe,
+    this.onRemove,
     super.key,
   });
 
   final FamilyQuizParticipant participant;
   final bool isMe;
+  final VoidCallback? onRemove;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +44,9 @@ class FamilyQuizParticipantTile extends StatelessWidget {
           radius: 20,
           backgroundColor: AppColors.primary.withValues(alpha: 0.15),
           child: Text(
-            participant.displayName.isNotEmpty ? participant.displayName[0].toUpperCase() : '?',
+            participant.displayName.isNotEmpty
+                ? participant.displayName[0].toUpperCase()
+                : '?',
             style: const TextStyle(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
@@ -58,12 +62,20 @@ class FamilyQuizParticipantTile extends StatelessWidget {
             ),
           ),
         ),
-        Icon(icon, size: 18, color: iconColor),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: theme.textTheme.labelSmall?.copyWith(color: iconColor),
-        ),
+        if (onRemove == null) ...[
+          Icon(icon, size: 18, color: iconColor),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(color: iconColor),
+          ),
+        ] else
+          IconButton(
+            tooltip: 'Remove participant',
+            onPressed: onRemove,
+            icon: const Icon(Icons.person_remove_outlined),
+            color: Colors.redAccent,
+          ),
       ],
     );
   }

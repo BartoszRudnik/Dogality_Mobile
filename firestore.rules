@@ -55,6 +55,15 @@ service cloud.firestore {
         allow create, update: if false;
       }
 
+      // A Family Decision Addendum is explicitly granted to every member of
+      // the purchased Family Quiz session. It is never authorized through a
+      // shared AI cache or an individual breed-report entitlement.
+      match /unlocked_family_addenda/{addendumId} {
+        allow read: if isOwner(userId);
+        allow delete: if isOwner(userId);
+        allow create, update: if false;
+      }
+
       match /unlocked_comparisons/{docId} {
         allow read: if isOwner(userId);
         allow delete: if isOwner(userId);
@@ -148,8 +157,18 @@ service cloud.firestore {
     }
 
     match /family_quiz_sessions/{sessionId} {
-      allow read: if isSignedIn();
+      // Family sessions contain names and shared decisions. Only people who
+      // were added by a callable Function may read the public session.
+      allow read: if isSignedIn()
+        && resource.data.participantUids is list
+        && request.auth.uid in resource.data.participantUids;
       allow create, update, delete: if false;
+
+      // Raw answers and UID-to-participant mapping are server-only. Cloud
+      // Functions use the Admin SDK, so no client needs direct access.
+      match /private_participants/{participantId} {
+        allow read, write: if false;
+      }
     }
 
     // ─────────────────────────────────────────────
