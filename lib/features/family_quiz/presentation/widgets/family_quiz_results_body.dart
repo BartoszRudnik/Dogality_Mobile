@@ -1,3 +1,4 @@
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_breed_result_tile.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_conflict_tile.dart';
@@ -18,12 +19,13 @@ class FamilyQuizResultsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final conflictCount = result.conflicts.length;
+    final visibleMatches = result.matches.take(5).toList(growable: false);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       children: [
         Text(
-          '${result.participantCount} family members · ${result.matches.length} matches found',
+          '${result.participantCount} family members · ${visibleMatches.length} strongest matches',
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
             color: Colors.grey[500],
           ),
@@ -48,14 +50,34 @@ class FamilyQuizResultsBody extends StatelessWidget {
           const SizedBox(height: 16),
         ] else
           const SizedBox(height: 16),
-        ...result.matches.asMap().entries.map(
+        if (result.topMatch != null) ...[
+          _TopMatchExplanation(match: result.topMatch!),
+          const SizedBox(height: 16),
+        ],
+        if (visibleMatches.length > 1) ...[
+          Text(
+            'Other good compromises',
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Each option balances a different part of your family’s preferences.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Colors.grey[600],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        ...visibleMatches.asMap().entries.map(
           (entry) {
             final index = entry.key;
             final match = entry.value;
 
             return Padding(
               padding: EdgeInsets.only(
-                bottom: index == result.matches.length - 1 ? 0 : 16,
+                bottom: index == visibleMatches.length - 1 ? 0 : 16,
               ),
               child:
                   FamilyQuizBreedResultCard(
@@ -100,6 +122,44 @@ class FamilyQuizResultsBody extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _TopMatchExplanation extends StatelessWidget {
+  const _TopMatchExplanation({required this.match});
+
+  final FamilyQuizBreedMatch match;
+
+  @override
+  Widget build(BuildContext context) {
+    final reasons = match.strengths.take(3).join(' · ');
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Why this works for everyone',
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            reasons.isEmpty
+                ? '${match.breedName} is the strongest balance of your shared home needs and personal preferences.'
+                : '$reasons. Together, these make ${match.breedName} your strongest shared fit.',
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(height: 1.35),
+          ),
+        ],
+      ),
     );
   }
 }

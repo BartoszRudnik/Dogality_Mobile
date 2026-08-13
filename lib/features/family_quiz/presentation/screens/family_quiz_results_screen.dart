@@ -1,5 +1,6 @@
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_decision_plan_preview_page.dart';
+import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -52,12 +53,15 @@ class FamilyQuizResultsScreen extends StatelessWidget {
             minimum: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             child: ElevatedButton(
               onPressed: () async {
-                final navigator = Navigator.of(context);
-
                 await context.read<FamilyQuizSessionCubit>().leaveSession();
 
                 if (context.mounted) {
-                  navigator.popUntil((route) => route.isFirst);
+                  await Navigator.of(context).pushReplacement<void, void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const FamilyQuizPage(),
+                      settings: const RouteSettings(name: 'FamilyQuizPage'),
+                    ),
+                  );
                 }
               },
               style: ElevatedButton.styleFrom(

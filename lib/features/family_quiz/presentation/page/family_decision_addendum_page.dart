@@ -1,0 +1,219 @@
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
+import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+
+class FamilyDecisionAddendumPage extends HookWidget {
+  const FamilyDecisionAddendumPage({
+    required this.sessionId,
+    required this.result,
+    required this.breed,
+    super.key,
+  });
+
+  final String sessionId;
+  final FamilyQuizResult result;
+  final Breed breed;
+
+  @override
+  Widget build(BuildContext context) {
+    final reloadKey = useState(0);
+    final isGenerating = useState(false);
+    final loadFuture = useMemoized(
+      _getAddendum,
+      [sessionId, breed.id, reloadKey.value],
+    );
+    final snapshot = useFuture(loadFuture);
+
+    Future<void> unlock() async {
+      final purchased = await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => PaywallPage(
+            analyticsSource: 'family_quiz_addendum',
+            reportPreview: ReportPaywallPreview(
+              breedName: breed.name,
+              matchPercentage: result.topMatch?.matchPercentage,
+              matchReasons: result.topMatch?.strengths ?? const [],
+              warnings: result.conflicts
+                  .map((item) => item.description)
+                  .toList(),
+            ),
+          ),
+          fullscreenDialog: true,
+        ),
+      );
+      if (purchased != true || !context.mounted) return;
+
+      isGenerating.value = true;
+      try {
+        await FirebaseFunctions.instance
+            .httpsCallable('generateFamilyDecisionAddendum')
+            .call<Map<String, dynamic>>({
+              'sessionId': sessionId,
+              'breedId': breed.id,
+            });
+        reloadKey.value++;
+      } on FirebaseFunctionsException catch (error) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error.message ?? 'Could not unlock the plan.'),
+            ),
+          );
+        }
+      } finally {
+        isGenerating.value = false;
+      }
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Family decision addendum'),
+        centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
+      body: switch (snapshot.connectionState) {
+        ConnectionState.waiting || ConnectionState.active => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        _ when snapshot.hasData => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _FamilyAddendumHeader(
+              breedName: breed.name,
+              participantCount: result.participantCount,
+            ),
+            const SizedBox(height: 20),
+            DogalityMarkdownViewer(content: snapshot.data!),
+          ],
+        ),
+        _ when _isLocked(snapshot.error) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: _UnlockAddendumCard(
+              breedName: breed.name,
+              isGenerating: isGenerating.value,
+              onUnlock: unlock,
+            ),
+          ),
+        ),
+        _ => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              'Could not load this family plan. Please try again.',
+              style: Theme.of(context).textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      },
+    );
+  }
+
+  Future<String> _getAddendum() async {
+    final response = await FirebaseFunctions.instance
+        .httpsCallable('getFamilyDecisionAddendum')
+        .call<Map<String, dynamic>>({
+          'sessionId': sessionId,
+          'breedId': breed.id,
+        });
+    final addendum = Map<String, dynamic>.from(
+      response.data['addendum'] as Map<dynamic, dynamic>,
+    );
+    final markdown = addendum['markdown'] as String?;
+    if (markdown == null || markdown.trim().isEmpty) {
+      throw StateError('Family decision addendum is unavailable.');
+    }
+    return markdown;
+  }
+}
+
+bool _isLocked(Object? error) =>
+    error is FirebaseFunctionsException && error.code == 'permission-denied';
+
+class _FamilyAddendumHeader extends StatelessWidget {
+  const _FamilyAddendumHeader({
+    required this.breedName,
+    required this.participantCount,
+  });
+
+  final String breedName;
+  final int participantCount;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: AppColors.primary.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Text(
+      'A shared companion to your $breedName ownership report, built for $participantCount family members.',
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
+    ),
+  );
+}
+
+class _UnlockAddendumCard extends StatelessWidget {
+  const _UnlockAddendumCard({
+    required this.breedName,
+    required this.isGenerating,
+    required this.onUnlock,
+  });
+
+  final String breedName;
+  final bool isGenerating;
+  final VoidCallback onUnlock;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: AppColors.primary.withValues(alpha: 0.35)),
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.groups_rounded, color: AppColors.primary, size: 42),
+        const SizedBox(height: 14),
+        Text(
+          'Unlock your family addendum',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Keep your individual $breedName ownership report. One credit adds the shared verdict, deal-breakers and division of care for this family session.',
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 18),
+        FilledButton.icon(
+          onPressed: isGenerating ? null : onUnlock,
+          style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+          icon: isGenerating
+              ? const SizedBox(
+                  height: 18,
+                  width: 18,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              : const Icon(Icons.auto_awesome_rounded),
+          label: Text(
+            isGenerating ? 'Preparing your plan…' : 'Unlock family plan',
+          ),
+        ),
+      ],
+    ),
+  );
+}
