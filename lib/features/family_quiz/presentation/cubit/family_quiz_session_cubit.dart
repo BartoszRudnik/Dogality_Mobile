@@ -84,6 +84,11 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       );
     } on Exception catch (e) {
       if (isClosed) return;
+      unawaited(
+        _analyticsService.logFamilyQuizCreateFailed(
+          errorType: e.runtimeType.toString(),
+        ),
+      );
       emit(FamilyQuizSessionError(message: e.toString()));
     }
   }
@@ -177,6 +182,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         role: role,
         participantProgress: normalizedProgress,
       );
+      unawaited(_analyticsService.logFamilyQuizResumed(role: role.name));
     } on Exception catch (e) {
       if (isClosed) return;
       emit(FamilyQuizSessionError(message: e.toString()));
@@ -262,6 +268,12 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         answers: updatedAnswers,
         isHost: current.role == FamilyQuizSessionRole.host,
       );
+      unawaited(
+        _analyticsService.logFamilyQuizQuestionAnswered(
+          role: current.role.name,
+          questionNumber: nextQuestionIndex,
+        ),
+      );
       if (current.isLastQuestion) {
         unawaited(
           _analyticsService.logFamilyQuizCompleted(
@@ -303,6 +315,21 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   }
 
   Future<void> leaveSession() async {
+    final current = state;
+    final abandoned = switch (current) {
+      FamilyQuizSessionInProgress(:final role) => ('in_progress', role.name),
+      FamilyQuizSessionLobby(:final role) => ('lobby', role.name),
+      FamilyQuizSessionWaitingForOthers(:final role) => ('waiting', role.name),
+      _ => null,
+    };
+    if (abandoned != null) {
+      unawaited(
+        _analyticsService.logFamilyQuizAbandoned(
+          state: abandoned.$1,
+          role: abandoned.$2,
+        ),
+      );
+    }
     await _sessionSubscription?.cancel();
     _sessionSubscription = null;
     _activeDeviceId = null;
@@ -448,6 +475,14 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     }
 
     if (participant.status == FamilyQuizParticipantStatus.completed) {
+      if (current is! FamilyQuizSessionWaitingForOthers) {
+        unawaited(
+          _analyticsService.logFamilyQuizWaitingViewed(
+            role: role.name,
+            participantCount: session.participants.length,
+          ),
+        );
+      }
       emit(
         FamilyQuizSessionWaitingForOthers(
           session: session,

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
@@ -37,15 +40,22 @@ class FamilyQuizBreedResultCard extends HookWidget {
     }
 
     return InkWell(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (context) => BreedDetailsPage(
-            breed: breedFuture.data!,
-            matchPercentage: match.matchPercentage,
+      onTap: () {
+        sl<AnalyticsService>()
+            .logFamilyMatchOpened(breedId: match.breedId, rank: rank)
+            .ignore();
+        unawaited(
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => BreedDetailsPage(
+                breed: breedFuture.data!,
+                matchPercentage: match.matchPercentage,
+              ),
+              settings: const RouteSettings(name: 'BreedDetailsPage'),
+            ),
           ),
-          settings: const RouteSettings(name: 'BreedDetailsPage'),
-        ),
-      ),
+        );
+      },
       child: Container(
         decoration: BoxDecoration(
           color: cardBg,

@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_breed_result_tile.dart';
@@ -5,8 +7,9 @@ import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_c
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class FamilyQuizResultsBody extends StatelessWidget {
+class FamilyQuizResultsBody extends HookWidget {
   const FamilyQuizResultsBody({
     required this.result,
     this.onViewDecisionPlan,
@@ -20,6 +23,24 @@ class FamilyQuizResultsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final conflictCount = result.conflicts.length;
     final visibleMatches = result.matches.take(5).toList(growable: false);
+
+    useEffect(
+      () {
+        sl<AnalyticsService>()
+            .logFamilyQuizResultsViewed(
+              participantCount: result.participantCount,
+              matchCount: visibleMatches.length,
+            )
+            .ignore();
+        if (conflictCount > 0) {
+          sl<AnalyticsService>()
+              .logFamilyConflictViewed(conflictCount: conflictCount)
+              .ignore();
+        }
+        return null;
+      },
+      [result.sessionId, conflictCount, visibleMatches.length],
+    );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
@@ -39,7 +60,15 @@ class FamilyQuizResultsBody extends StatelessWidget {
             breedName: result.topMatch!.breedName,
             matchPercentage: result.topMatch!.matchPercentage,
             participantCount: result.participantCount,
-            onTap: onViewDecisionPlan!,
+            onTap: () {
+              sl<AnalyticsService>()
+                  .logFamilyPlanTapped(
+                    breedId: result.topMatch!.breedId,
+                    source: 'family_quiz_results',
+                  )
+                  .ignore();
+              onViewDecisionPlan!();
+            },
           ),
         ],
         if (result.conflicts.isNotEmpty) ...[

@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_active_sessions_section.dart';
@@ -21,6 +23,14 @@ class FamilyQuizEntryScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final joinDialogAutoOpened = useState(false);
+
+    useEffect(
+      () {
+        sl<AnalyticsService>().logFamilyQuizViewed().ignore();
+        return null;
+      },
+      const [],
+    );
 
     useEffect(
       () {
