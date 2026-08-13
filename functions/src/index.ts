@@ -22,6 +22,7 @@ import {
   familyQuizProgressIndex,
   storedFamilyQuizProgressIndex,
 } from "./family_quiz_progress";
+import {familyQuizMutableStatus} from "./family_quiz_lifecycle";
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -218,6 +219,59 @@ async function deleteProcessedWebhookEvents(uid: string): Promise<number> {
   }
 }
 
+async function scrubFamilyAddendumAttribution(uid: string): Promise<number> {
+  let scrubbedCount = 0;
+
+  const scrubField = async ({
+    collectionGroup,
+    field,
+    extraUpdates = {},
+  }: {
+    collectionGroup: string;
+    field: string;
+    extraUpdates?: FirebaseFirestore.UpdateData;
+  }): Promise<void> => {
+    while (true) {
+      const snapshot = await db
+        .collectionGroup(collectionGroup)
+        .where(field, "==", uid)
+        .limit(400)
+        .get();
+      if (snapshot.empty) return;
+
+      const batch = db.batch();
+      for (const document of snapshot.docs) {
+        batch.update(document.ref, {
+          [field]: admin.firestore.FieldValue.delete(),
+          ...extraUpdates,
+        });
+      }
+      await batch.commit();
+      scrubbedCount += snapshot.size;
+    }
+  };
+
+  await scrubField({
+    collectionGroup: "family_decision_addenda",
+    field: "purchasedBy",
+  });
+  await scrubField({
+    collectionGroup: "family_decision_addenda",
+    field: "reservedBy",
+    extraUpdates: {
+      state: "failed",
+      generationToken: admin.firestore.FieldValue.delete(),
+      reservedAt: admin.firestore.FieldValue.delete(),
+    },
+  });
+  await scrubField({
+    collectionGroup: "unlocked_family_addenda",
+    field: "grantedBy",
+  });
+
+  return scrubbedCount;
+}
+
 async function removeUserFromFamilyQuizSessions(
   uid: string,
   sessionIds: string[]
@@ -229,7 +283,7 @@ async function removeUserFromFamilyQuizSessions(
     const transactionResult = await db.runTransaction(async (tx) => {
       const sessionSnap = await tx.get(sessionRef);
       if (!sessionSnap.exists) {
-        return null;
+        return {kind: "unchanged" as const};
       }
 
       const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
@@ -240,7 +294,7 @@ async function removeUserFromFamilyQuizSessions(
       const departingIndex = participantUids.indexOf(uid);
 
       if (departingIndex < 0) {
-        return null;
+        return {kind: "unchanged" as const};
       }
 
       const remainingParticipants = participants.filter(
@@ -255,7 +309,7 @@ async function removeUserFromFamilyQuizSessions(
           tx.delete(familyQuizPrivateParticipantRef(sessionRef, participantUid));
         }
         tx.delete(sessionRef);
-        return null;
+        return {kind: "deleted" as const};
       }
 
       const now = admin.firestore.Timestamp.now();
@@ -289,13 +343,16 @@ async function removeUserFromFamilyQuizSessions(
       });
       tx.delete(familyQuizPrivateParticipantRef(sessionRef, uid));
 
-      return updatedData;
+      return {kind: "updated" as const, data: updatedData};
     });
 
-    if (transactionResult) {
+    if (transactionResult.kind === "deleted") {
+      await db.recursiveDelete(sessionRef);
+      updatedSessions++;
+    } else if (transactionResult.kind === "updated") {
       await syncFamilyQuizSessionLookups({
         sessionId,
-        data: transactionResult,
+        data: transactionResult.data,
       });
       updatedSessions++;
     }
@@ -323,6 +380,9 @@ export const deleteUserAccount = onCall(
 
     await deleteUserStorage(uid);
 
+    const scrubbedFamilyAddendumFields =
+      await scrubFamilyAddendumAttribution(uid);
+
     const [updatedFamilySessions, deletedWebhookEvents] = await Promise.all([
       removeUserFromFamilyQuizSessions(uid, familyQuizSessionIds),
       deleteProcessedWebhookEvents(uid),
@@ -338,6 +398,7 @@ export const deleteUserAccount = onCall(
       uid,
       familyQuizSessions: updatedFamilySessions,
       webhookEvents: deletedWebhookEvents,
+      familyAddendumFields: scrubbedFamilyAddendumFields,
     });
 
     return { deleted: true };
@@ -1203,10 +1264,8 @@ function hasFamilyAddendumMarkdown(value: unknown): value is string {
 
 function familyAddendumEntitlementData({
   addendum,
-  userId,
 }: {
   addendum: FirebaseFirestore.DocumentData;
-  userId: string;
 }): FirebaseFirestore.DocumentData {
   return {
     sessionId: addendum.sessionId,
@@ -1216,7 +1275,7 @@ function familyAddendumEntitlementData({
     participantCount: addendum.participantCount,
     createdAt: addendum.createdAt,
     grantedAt: admin.firestore.FieldValue.serverTimestamp(),
-    grantedBy: userId,
+    grantedBy: admin.firestore.FieldValue.delete(),
   };
 }
 
@@ -1373,6 +1432,7 @@ export const generateFamilyDecisionAddendum = onCall(
           generationToken: admin.firestore.FieldValue.delete(),
           reservedBy: admin.firestore.FieldValue.delete(),
           reservedAt: admin.firestore.FieldValue.delete(),
+          purchasedBy: admin.firestore.FieldValue.delete(),
         };
         tx.set(addendumRef, completedAddendum, {merge: true});
         for (const entitlementRef of entitlementRefs) {
@@ -1380,7 +1440,6 @@ export const generateFamilyDecisionAddendum = onCall(
             entitlementRef,
             familyAddendumEntitlementData({
               addendum,
-              userId: String(addendum.purchasedBy || userId),
             }),
             {merge: true}
           );
@@ -1522,7 +1581,7 @@ Keep every section practical and concise. Start directly with the first heading.
           createdAt: admin.firestore.FieldValue.serverTimestamp(),
           updatedAt: admin.firestore.FieldValue.serverTimestamp(),
           purchaseCompletedAt: admin.firestore.FieldValue.serverTimestamp(),
-          purchasedBy: userId,
+          purchasedBy: admin.firestore.FieldValue.delete(),
           generationToken: admin.firestore.FieldValue.delete(),
           reservedBy: admin.firestore.FieldValue.delete(),
           reservedAt: admin.firestore.FieldValue.delete(),
@@ -1537,7 +1596,6 @@ Keep every section practical and concise. Start directly with the first heading.
             }),
             familyAddendumEntitlementData({
               addendum: readyAddendum,
-              userId,
             })
           );
         }
@@ -3027,12 +3085,8 @@ export const startFamilyQuizParticipant = onCall(
       }
 
       const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
-      if (!data || data.status === "completed" || data.status === "expired") {
-        throw new HttpsError(
-          "failed-precondition",
-          "Session is no longer available."
-        );
-      }
+      if (!data) throw new HttpsError("not-found", "Session not found.");
+      assertFamilyQuizSessionActive(data);
 
       const participantUids = participantUidsForSession(data);
       const participants = Array.isArray(data.participants)
@@ -3133,6 +3187,7 @@ export const getFamilyQuizParticipantProgress = onCall(
     if (!sessionSnap.exists || !data) {
       throw new HttpsError("not-found", "Session not found.");
     }
+    assertFamilyQuizSessionActive(data);
 
     const participantUids = participantUidsForSession(data);
     const participantIndex = participantUids.indexOf(uid);
@@ -3192,12 +3247,8 @@ export const saveFamilyQuizProgress = onCall(
       }
 
       const data = sessionSnap.data() as FamilyQuizSessionDoc | undefined;
-      if (!data || data.status === "completed" || data.status === "expired") {
-        throw new HttpsError(
-          "failed-precondition",
-          "Session is no longer available."
-        );
-      }
+      if (!data) throw new HttpsError("not-found", "Session not found.");
+      assertFamilyQuizSessionActive(data);
 
       const participantUids = participantUidsForSession(data);
       const participantIndex = data.participants.findIndex(
@@ -3316,6 +3367,17 @@ export const completeFamilyQuizParticipant = onCall(
         );
       }
 
+      if (data.status === "completed") {
+        return {
+          response: {
+            status: "completed",
+            result: data.result || null,
+          },
+          lookupData: data,
+        };
+      }
+      assertFamilyQuizSessionActive(data);
+
       const isHost = participantId === data.hostParticipantId;
       const expectedQuestionCount = familyQuizExpectedQuestionIds(isHost).length;
       if (currentQuestionIndex !== expectedQuestionCount ||
@@ -3344,16 +3406,6 @@ export const completeFamilyQuizParticipant = onCall(
           "permission-denied",
           "Participant does not belong to this user."
         );
-      }
-
-      if (data.status === "completed") {
-        return {
-          response: {
-            status: "completed",
-            result: data.result || null,
-          },
-          lookupData: data,
-        };
       }
 
       const now = admin.firestore.Timestamp.now();
@@ -3495,6 +3547,25 @@ export const completeFamilyQuizParticipant = onCall(
 
 function isTimestamp(value: unknown): value is admin.firestore.Timestamp {
   return value instanceof admin.firestore.Timestamp;
+}
+
+function assertFamilyQuizSessionActive(data: FamilyQuizSessionDoc): void {
+  const mutableStatus = familyQuizMutableStatus({
+    status: data.status,
+    expiresAtMillis: isTimestamp(data.expiresAt) ?
+      data.expiresAt.toMillis() :
+      0,
+    nowMillis: Date.now(),
+  });
+  if (mutableStatus === "expired") {
+    throw new HttpsError("deadline-exceeded", "Family Quiz session expired.");
+  }
+  if (mutableStatus === "closed") {
+    throw new HttpsError(
+      "failed-precondition",
+      "Family Quiz session is no longer active."
+    );
+  }
 }
 
 function generateSessionCode(): string {
@@ -3816,9 +3887,7 @@ export const closeFamilyQuizJoining = onCall(
       if (hostIndex < 0 || participantUidsForSession(current)[hostIndex] !== uid) {
         throw new HttpsError("permission-denied", "Only the host can close joining.");
       }
-      if (current.status === "completed" || current.status === "expired") {
-        throw new HttpsError("failed-precondition", "Session is no longer active.");
-      }
+      assertFamilyQuizSessionActive(current);
       const updatedAt = admin.firestore.Timestamp.now();
       tx.update(sessionRef, {joiningClosed: true, updatedAt});
       return {...current, joiningClosed: true, updatedAt};
@@ -3857,6 +3926,7 @@ export const removeFamilyQuizParticipant = onCall(
       if (hostIndex < 0 || participantUids[hostIndex] !== uid) {
         throw new HttpsError("permission-denied", "Only the host can remove participants.");
       }
+      assertFamilyQuizSessionActive(current);
       if (participantId === current.hostParticipantId) {
         throw new HttpsError("failed-precondition", "The host cannot be removed.");
       }
@@ -3926,6 +3996,7 @@ export const generateFamilyQuizWithCompletedAnswers = onCall(
       if (hostIndex < 0 || participantUids[hostIndex] !== uid) {
         throw new HttpsError("permission-denied", "Only the host can generate results.");
       }
+      assertFamilyQuizSessionActive(current);
       const completedIndexes = current.participants
         .map((participant, index) => participant.status === "completed" ? index : -1)
         .filter((index) => index >= 0);

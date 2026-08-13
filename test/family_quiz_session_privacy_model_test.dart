@@ -1,6 +1,8 @@
 import 'package:dogality/features/family_quiz/data/models/family_quiz_participant_model.dart';
 import 'package:dogality/features/family_quiz/data/models/family_quiz_participant_progress_model.dart';
 import 'package:dogality/features/family_quiz/data/models/family_quiz_result_model.dart';
+import 'package:dogality/features/family_quiz/data/models/family_quiz_session_model.dart';
+import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -49,5 +51,23 @@ void main() {
     expect(progress.currentQuestionIndex, 4);
     expect(progress.answers, {'living_space': 1, 'dog_size': 3});
     expect(progress.isHost, isTrue);
+  });
+
+  test('keeps the backend role when a host rejoins by code', () {
+    final session = FamilyQuizSessionModel(
+      id: 'session-1',
+      code: 'ABC123',
+      hostDeviceId: '',
+      status: FamilyQuizSessionStatus.waiting,
+      questionSetVersion: 'v1',
+      participants: const [],
+      createdAt: DateTime(2026),
+      expiresAt: DateTime(2026, 1, 2),
+      currentParticipantId: 'host-participant',
+      currentParticipantIsHost: true,
+    );
+
+    expect(session.currentParticipantId, 'host-participant');
+    expect(session.currentParticipantIsHost, isTrue);
   });
 }

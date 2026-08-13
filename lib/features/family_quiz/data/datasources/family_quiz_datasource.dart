@@ -96,6 +96,7 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
     return _fetchSession(
       sessionId,
       currentParticipantId: response.data['participantId'] as String?,
+      currentParticipantIsHost: response.data['role'] == 'host',
     );
   }
 
@@ -116,6 +117,7 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
     return _fetchSession(
       sessionId,
       currentParticipantId: response.data['participantId'] as String?,
+      currentParticipantIsHost: response.data['role'] == 'host',
     );
   }
 
@@ -275,6 +277,7 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
   Future<FamilyQuizSessionModel> _fetchSession(
     String sessionId, {
     String? currentParticipantId,
+    bool? currentParticipantIsHost,
   }) async {
     final sessionDoc = await _sessions.doc(sessionId).get();
 
@@ -298,6 +301,7 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
       joiningClosed: session.joiningClosed,
       result: session.result,
       currentParticipantId: currentParticipantId,
+      currentParticipantIsHost: currentParticipantIsHost,
     );
   }
 

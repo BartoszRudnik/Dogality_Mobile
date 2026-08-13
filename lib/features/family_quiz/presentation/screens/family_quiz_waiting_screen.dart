@@ -72,6 +72,15 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!isAnalyzing && remainingCount > 0) ...[
+                  if (isHost && !session.joiningClosed) ...[
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          context.read<FamilyQuizSessionCubit>().closeJoining(),
+                      icon: const Icon(Icons.lock_outline_rounded),
+                      label: const Text('Close joining'),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   OutlinedButton.icon(
                     onPressed: () async {
                       await sl<ShareService>().shareFamilyQuizInvite(
@@ -210,7 +219,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isExpiringSoon
-                          ? const Color(0xFFFFCC80)
+                          ? const Color(0xFFFFF3E0)
                           : AppColors.primary.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
@@ -225,7 +234,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                           Icons.schedule_rounded,
                           size: 18,
                           color: isExpiringSoon
-                              ? const Color(0xFFFFCC80)
+                              ? const Color(0xFF8A5A00)
                               : AppColors.primary,
                         ),
                         const SizedBox(width: 10),
@@ -236,7 +245,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                                 ?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: isExpiringSoon
-                                      ? const Color(0xFFFFCC80)
+                                      ? const Color(0xFF8A5A00)
                                       : AppColors.primary,
                                 ),
                           ),
