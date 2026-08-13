@@ -79,7 +79,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: const Text('Resume session'),
+              child: const Text('Continue your Family Quiz'),
             ),
           ),
         ],
