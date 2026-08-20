@@ -462,12 +462,29 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   }) {
     if (isClosed) return;
 
-    final participant = session.participants.firstWhere(
-      (p) => p.id == participantId,
-      orElse: () => throw StateError(
-        'Participant with id $participantId not found in session.',
-      ),
-    );
+    FamilyQuizParticipant? participant;
+    for (final candidate in session.participants) {
+      if (candidate.id == participantId) {
+        participant = candidate;
+        break;
+      }
+    }
+
+    if (participant == null) {
+      final subscription = _sessionSubscription;
+      _sessionSubscription = null;
+      _activeDeviceId = null;
+      _participantProgress = null;
+      if (subscription != null) {
+        unawaited(subscription.cancel());
+      }
+      emit(
+        const FamilyQuizSessionError(
+          message: 'You were removed from this family session by the host.',
+        ),
+      );
+      return;
+    }
 
     final current = state;
 

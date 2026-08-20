@@ -117,4 +117,44 @@ void main() {
     expect(emitted.last, isA<FamilyQuizSessionLobby>());
     await subscription.cancel();
   });
+
+  test('shows a clear message when the host removes the participant', () async {
+    final sessionController = StreamController<FamilyQuizSession>();
+    when(
+      () => repository.joinSession(
+        sessionCode: any(named: 'sessionCode'),
+        deviceId: any(named: 'deviceId'),
+        displayName: any(named: 'displayName'),
+      ),
+    ).thenAnswer(
+      (_) async => watchedSession.copyWith(
+        currentParticipantId: participant.id,
+        currentParticipantIsHost: true,
+      ),
+    );
+    when(
+      () => repository.watchSession(
+        sessionId: watchedSession.id,
+        deviceId: 'user-1',
+      ),
+    ).thenAnswer((_) => sessionController.stream);
+
+    await cubit.joinWithCode(
+      sessionCode: 'abc123',
+      deviceId: 'user-1',
+      displayName: 'Host',
+    );
+    sessionController.add(watchedSession);
+    await Future<void>.delayed(Duration.zero);
+
+    sessionController.add(watchedSession.copyWith(participants: const []));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(cubit.state, isA<FamilyQuizSessionError>());
+    expect(
+      (cubit.state as FamilyQuizSessionError).message,
+      'You were removed from this family session by the host.',
+    );
+    await sessionController.close();
+  });
 }
