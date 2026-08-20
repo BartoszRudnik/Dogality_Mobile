@@ -189,70 +189,120 @@ class _EntryBody extends StatelessWidget {
   Future<void> _showCreateDialog(BuildContext context) async {
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
+    var isSubmitting = false;
+    String? errorMessage;
 
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) => Padding(
-        padding: EdgeInsets.only(
-          left: 24,
-          right: 24,
-          top: 24,
-          bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 32,
+    try {
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Create Family Session',
-              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Enter your name so others know who created the session.',
-              style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
-            ),
-            const SizedBox(height: 20),
-            TextField(
-              controller: nameController,
-              autofocus: true,
-              textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                labelText: 'Your name',
-                hintText: 'e.g. Anna',
-              ),
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: () async {
-                final displayName = nameController.text.trim();
-                if (displayName.isEmpty) return;
+        builder: (sheetContext) => StatefulBuilder(
+          builder: (sheetContext, setSheetState) {
+            return SafeArea(
+              top: false,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 24,
+                  right: 24,
+                  top: 24,
+                  bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 32,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Create Family Session',
+                      style: Theme.of(sheetContext).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Start the shared session, invite your household, then answer on your own devices.',
+                      style: Theme.of(
+                        sheetContext,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+                    ),
+                    const SizedBox(height: 20),
+                    TextField(
+                      controller: nameController,
+                      autofocus: true,
+                      enabled: !isSubmitting,
+                      textCapitalization: TextCapitalization.words,
+                      onChanged: (_) {
+                        if (errorMessage != null) {
+                          setSheetState(() => errorMessage = null);
+                        }
+                      },
+                      decoration: const InputDecoration(
+                        labelText: 'Your name',
+                        hintText: 'e.g. Anna',
+                      ),
+                    ),
+                    if (errorMessage != null) ...[
+                      const SizedBox(height: 12),
+                      _FormErrorMessage(message: errorMessage!),
+                    ],
+                    const SizedBox(height: 20),
+                    FilledButton(
+                      onPressed: isSubmitting
+                          ? null
+                          : () async {
+                              final displayName = nameController.text.trim();
+                              if (displayName.isEmpty) {
+                                setSheetState(
+                                  () => errorMessage =
+                                      'Enter your name to continue.',
+                                );
+                                return;
+                              }
 
-                Navigator.of(sheetContext).pop();
-
-                await cubit.createAndHostSession(
-                  deviceId: _deviceId(),
-                  displayName: displayName,
-                );
-              },
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                              setSheetState(() {
+                                isSubmitting = true;
+                                errorMessage = null;
+                              });
+                              final created = await cubit.createAndHostSession(
+                                deviceId: _deviceId(),
+                                displayName: displayName,
+                              );
+                              if (!sheetContext.mounted) return;
+                              if (created) {
+                                Navigator.of(sheetContext).pop();
+                                return;
+                              }
+                              setSheetState(() {
+                                isSubmitting = false;
+                                errorMessage = _currentErrorMessage(cubit);
+                              });
+                            },
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                      ),
+                      child: isSubmitting
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text('Create session'),
+                    ),
+                  ],
+                ),
               ),
-              child: const Text('Create'),
-            ),
-          ],
+            );
+          },
         ),
-      ),
-    );
+      );
+    } finally {
+      nameController.dispose();
+    }
   }
 
   Future<void> showJoinDialog(
@@ -262,85 +312,175 @@ class _EntryBody extends StatelessWidget {
     final codeController = TextEditingController(text: prefilledSessionCode);
     final nameController = TextEditingController();
     final cubit = context.read<FamilyQuizSessionCubit>();
+    var isSubmitting = false;
+    String? errorMessage;
 
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) => Padding(
-        padding: EdgeInsets.only(
-          left: 24,
-          right: 24,
-          top: 24,
-          bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 32,
+    try {
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Join Family Session',
-              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Enter the session code and your name to join.',
-              style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
-            ),
-            const SizedBox(height: 20),
-            TextField(
-              enabled: prefilledSessionCode == null,
-              controller: codeController,
-              textCapitalization: TextCapitalization.characters,
-              maxLength: 8,
-              decoration: const InputDecoration(
-                labelText: 'Session code',
-                hintText: 'e.g. AB12CD',
-                counterText: '',
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: nameController,
-              textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                labelText: 'Your name',
-                hintText: 'e.g. Chris',
-              ),
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () async {
-                final code = codeController.text.trim();
-                final name = nameController.text.trim();
+        builder: (sheetContext) => StatefulBuilder(
+          builder: (sheetContext, setSheetState) {
+            return SafeArea(
+              top: false,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 24,
+                  right: 24,
+                  top: 24,
+                  bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 32,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Join Family Session',
+                      style: Theme.of(sheetContext).textTheme.titleLarge
+                          ?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      prefilledSessionCode == null
+                          ? 'Enter the session code and your name to join.'
+                          : 'You were invited to this session. Add your name to join it.',
+                      style: Theme.of(sheetContext).textTheme.bodyMedium
+                          ?.copyWith(
+                            color: Colors.grey[600],
+                          ),
+                    ),
+                    const SizedBox(height: 20),
+                    TextField(
+                      enabled: prefilledSessionCode == null,
+                      controller: codeController,
+                      textCapitalization: TextCapitalization.characters,
+                      maxLength: 8,
+                      onChanged: (_) {
+                        if (errorMessage != null) {
+                          setSheetState(() => errorMessage = null);
+                        }
+                      },
+                      decoration: const InputDecoration(
+                        labelText: 'Session code',
+                        hintText: 'e.g. AB12CD',
+                        counterText: '',
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: nameController,
+                      enabled: !isSubmitting,
+                      textCapitalization: TextCapitalization.words,
+                      onChanged: (_) {
+                        if (errorMessage != null) {
+                          setSheetState(() => errorMessage = null);
+                        }
+                      },
+                      decoration: const InputDecoration(
+                        labelText: 'Your name',
+                        hintText: 'e.g. Chris',
+                      ),
+                    ),
+                    if (errorMessage != null) ...[
+                      const SizedBox(height: 12),
+                      _FormErrorMessage(message: errorMessage!),
+                    ],
+                    const SizedBox(height: 24),
+                    FilledButton(
+                      onPressed: isSubmitting
+                          ? null
+                          : () async {
+                              final code = codeController.text.trim();
+                              final name = nameController.text.trim();
 
-                if (code.isEmpty || name.isEmpty) return;
-
-                Navigator.of(sheetContext).pop();
-
-                await cubit.joinWithCode(
-                  sessionCode: code,
-                  deviceId: _deviceId(),
-                  displayName: name,
-                );
-              },
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                              if (code.length < 4 || name.isEmpty) {
+                                setSheetState(
+                                  () => errorMessage = name.isEmpty
+                                      ? 'Enter your name to continue.'
+                                      : 'Enter the full session code.',
+                                );
+                                return;
+                              }
+                              setSheetState(() {
+                                isSubmitting = true;
+                                errorMessage = null;
+                              });
+                              final joined = await cubit.joinWithCode(
+                                sessionCode: code,
+                                deviceId: _deviceId(),
+                                displayName: name,
+                              );
+                              if (!sheetContext.mounted) return;
+                              if (joined) {
+                                Navigator.of(sheetContext).pop();
+                                return;
+                              }
+                              setSheetState(() {
+                                isSubmitting = false;
+                                errorMessage = _currentErrorMessage(cubit);
+                              });
+                            },
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                      ),
+                      child: isSubmitting
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text('Join session'),
+                    ),
+                  ],
+                ),
               ),
-              child: const Text('Join'),
-            ),
-          ],
+            );
+          },
         ),
-      ),
-    );
+      );
+    } finally {
+      codeController.dispose();
+      nameController.dispose();
+    }
   }
+}
+
+String _currentErrorMessage(FamilyQuizSessionCubit cubit) {
+  final currentState = cubit.state;
+  if (currentState is FamilyQuizSessionError) {
+    return currentState.message;
+  }
+  return 'Could not save your session. Check your connection and try again.';
+}
+
+class _FormErrorMessage extends StatelessWidget {
+  const _FormErrorMessage({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.errorContainer,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text(
+      message,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: Theme.of(context).colorScheme.onErrorContainer,
+      ),
+    ),
+  );
 }
 
 String _deviceId() {
