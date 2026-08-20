@@ -25,6 +25,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
   Widget build(BuildContext context) {
     final reloadKey = useState(0);
     final isGenerating = useState(false);
+    final progressMessage = useState<String?>(null);
     final loadFuture = useMemoized(
       _getAddendum,
       [sessionId, breed.id, reloadKey.value],
@@ -33,6 +34,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
 
     Future<void> generate() async {
       try {
+        progressMessage.value = 'Creating your family plan…';
         await FirebaseFunctions.instance
             .httpsCallable('generateFamilyDecisionAddendum')
             .call<Map<String, dynamic>>({
@@ -78,6 +80,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
 
     Future<void> unlock() async {
       isGenerating.value = true;
+      progressMessage.value = 'Checking your available credit…';
       try {
         // The backend consumes an existing credit atomically. The paywall is
         // shown only when the wallet genuinely has no credit available.
@@ -85,9 +88,11 @@ class FamilyDecisionAddendumPage extends HookWidget {
       } on FirebaseFunctionsException catch (error) {
         if (error.code == 'resource-exhausted' && context.mounted) {
           isGenerating.value = false;
+          progressMessage.value = null;
           final purchased = await buyCredits();
           if (!purchased || !context.mounted) return;
           isGenerating.value = true;
+          progressMessage.value = 'Payment confirmed. Preparing your plan…';
           try {
             await generate();
           } on FirebaseFunctionsException catch (retryError) {
@@ -120,8 +125,19 @@ class FamilyDecisionAddendumPage extends HookWidget {
         elevation: 0,
       ),
       body: switch (snapshot.connectionState) {
-        ConnectionState.waiting || ConnectionState.active => const Center(
-          child: CircularProgressIndicator(),
+        ConnectionState.waiting || ConnectionState.active => Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(height: 16),
+              Text(
+                progressMessage.value ?? 'Checking your family plan…',
+                style: Theme.of(context).textTheme.bodyMedium,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
         _ when snapshot.hasData => ListView(
           padding: const EdgeInsets.all(16),
@@ -140,6 +156,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
             child: _UnlockAddendumCard(
               breedName: breed.name,
               isGenerating: isGenerating.value,
+              progressMessage: progressMessage.value,
               onUnlock: unlock,
             ),
           ),
@@ -147,10 +164,21 @@ class FamilyDecisionAddendumPage extends HookWidget {
         _ => Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text(
-              'Could not load this family plan. Please try again.',
-              style: Theme.of(context).textTheme.bodyLarge,
-              textAlign: TextAlign.center,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Could not load this family plan. Please try again.',
+                  style: Theme.of(context).textTheme.bodyLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () => reloadKey.value++,
+                  icon: const Icon(Icons.refresh_rounded),
+                  label: const Text('Try again'),
+                ),
+              ],
             ),
           ),
         ),
@@ -206,11 +234,13 @@ class _UnlockAddendumCard extends StatelessWidget {
   const _UnlockAddendumCard({
     required this.breedName,
     required this.isGenerating,
+    required this.progressMessage,
     required this.onUnlock,
   });
 
   final String breedName;
   final bool isGenerating;
+  final String? progressMessage;
   final VoidCallback onUnlock;
 
   @override
