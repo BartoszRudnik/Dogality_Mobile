@@ -1,12 +1,12 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_results.dart';
-import 'package:dogality/features/family_quiz/presentation/page/family_decision_addendum_page.dart';
+import 'package:dogality/features/family_quiz/presentation/page/family_decision_plan_preview_page.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
-import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class FamilyQuizPastResultsScreen extends StatelessWidget {
+class FamilyQuizPastResultsScreen extends HookWidget {
   const FamilyQuizPastResultsScreen({
     required this.sessionId,
     super.key,
@@ -16,8 +16,14 @@ class FamilyQuizPastResultsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reloadKey = useState(0);
+    final resultsFuture = useMemoized(
+      () => sl<GetFamilyQuizResults>()(sessionId: sessionId),
+      [sessionId, reloadKey.value],
+    );
+
     return FutureBuilder<FamilyQuizResult>(
-      future: sl<GetFamilyQuizResults>()(sessionId: sessionId),
+      future: resultsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
           return Scaffold(
@@ -79,7 +85,13 @@ class FamilyQuizPastResultsScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
-                    FilledButton(
+                    FilledButton.icon(
+                      onPressed: () => reloadKey.value++,
+                      icon: const Icon(Icons.refresh_rounded),
+                      label: const Text('Try again'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
                       onPressed: () => Navigator.of(context).pop(),
                       child: const Text('Go back'),
                     ),
@@ -104,16 +116,10 @@ class FamilyQuizPastResultsScreen extends StatelessWidget {
             onViewDecisionPlan: result.topMatch == null
                 ? null
                 : () async {
-                    final breed = await sl<BreedsRepository>().getBreedById(
-                      result.topMatch!.breedId,
-                    );
-                    if (breed == null || !context.mounted) return;
                     await Navigator.of(context).push<void>(
                       MaterialPageRoute<void>(
-                        builder: (_) => FamilyDecisionAddendumPage(
-                          sessionId: sessionId,
+                        builder: (_) => FamilyDecisionPlanPreviewPage(
                           result: result,
-                          breed: breed,
                         ),
                       ),
                     );

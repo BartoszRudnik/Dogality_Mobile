@@ -32,11 +32,27 @@ class FamilyQuizBreedResultCard extends HookWidget {
     final tagText = isDark ? AppColors.primary : const Color(0xFF009E91);
 
     final breedFuture = useFuture(
-      useMemoized(() => sl<BreedsRepository>().getBreedById(match.breedId)),
+      useMemoized(
+        () => sl<BreedsRepository>().getBreedById(match.breedId),
+        [match.breedId],
+      ),
     );
 
     if (breedFuture.connectionState == ConnectionState.waiting) {
-      return const CircularProgressIndicator();
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    final breed = breedFuture.data;
+    if (breed == null) {
+      return _UnavailableBreedResultCard(
+        breedName: match.breedName,
+        matchPercentage: match.matchPercentage,
+      );
     }
 
     return InkWell(
@@ -47,7 +63,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
         Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (context) => BreedDetailsPage(
-              breed: breedFuture.data!,
+              breed: breed,
               matchPercentage: match.matchPercentage,
             ),
             settings: const RouteSettings(name: 'BreedDetailsPage'),
@@ -78,7 +94,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  imageUrl: breedFuture.data!.imageUrlEndpoint,
+                  imageUrl: breed.imageUrlEndpoint,
                   height: 200,
                   width: double.infinity,
                 ),
@@ -133,7 +149,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: match.strengths.map((reason) {
+                    children: match.strengths.take(3).map((reason) {
                       return Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -189,6 +205,24 @@ class FamilyQuizBreedResultCard extends HookWidget {
                           ),
                         ),
                   ],
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Text(
+                        'View breed details',
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      const Icon(
+                        Icons.arrow_forward_rounded,
+                        color: AppColors.primary,
+                        size: 18,
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -197,4 +231,27 @@ class FamilyQuizBreedResultCard extends HookWidget {
       ),
     );
   }
+}
+
+class _UnavailableBreedResultCard extends StatelessWidget {
+  const _UnavailableBreedResultCard({
+    required this.breedName,
+    required this.matchPercentage,
+  });
+
+  final String breedName;
+  final int matchPercentage;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: AppColors.primary.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Text(
+      '$breedName is a $matchPercentage% family match. Its breed details are unavailable right now, but your family result is saved.',
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.35),
+    ),
+  );
 }

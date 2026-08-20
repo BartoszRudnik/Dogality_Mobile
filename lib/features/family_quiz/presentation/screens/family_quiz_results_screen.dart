@@ -81,7 +81,6 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                     await Navigator.of(context).push<void>(
                       MaterialPageRoute<void>(
                         builder: (_) => FamilyDecisionPlanPreviewPage(
-                          session: state.session,
                           result: result,
                         ),
                         settings: const RouteSettings(

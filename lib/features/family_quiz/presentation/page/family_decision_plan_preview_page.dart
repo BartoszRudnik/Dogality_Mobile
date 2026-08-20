@@ -1,7 +1,6 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
-import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_decision_addendum_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
@@ -11,12 +10,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 class FamilyDecisionPlanPreviewPage extends HookWidget {
   const FamilyDecisionPlanPreviewPage({
-    required this.session,
     required this.result,
     super.key,
   });
 
-  final FamilyQuizSession session;
   final FamilyQuizResult result;
 
   @override
@@ -61,7 +58,6 @@ class FamilyDecisionPlanPreviewPage extends HookWidget {
         }
 
         return _FamilyDecisionPlanContent(
-          session: session,
           result: result,
           breed: breed,
         );
@@ -72,12 +68,10 @@ class FamilyDecisionPlanPreviewPage extends HookWidget {
 
 class _FamilyDecisionPlanContent extends StatelessWidget {
   const _FamilyDecisionPlanContent({
-    required this.session,
     required this.result,
     required this.breed,
   });
 
-  final FamilyQuizSession session;
   final FamilyQuizResult result;
   final Breed breed;
 
@@ -225,7 +219,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
           const SizedBox(height: 16),
           _FamilyAddendumCta(
             breed: breed,
-            sessionId: session.id,
+            sessionId: result.sessionId,
             result: result,
           ),
           const SizedBox(height: 24),
