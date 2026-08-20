@@ -53,11 +53,11 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   FamilyQuizParticipantProgress? _participantProgress;
   bool _isSavingAnswer = false;
 
-  Future<void> createAndHostSession({
+  Future<bool> createAndHostSession({
     required String deviceId,
     required String displayName,
   }) async {
-    if (isClosed) return;
+    if (isClosed) return false;
     emit(const FamilyQuizSessionLoading());
 
     try {
@@ -67,7 +67,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         questionSetVersion: 'v1',
       );
 
-      if (isClosed) return;
+      if (isClosed) return false;
 
       unawaited(_analyticsService.logFamilyQuizSessionCreated());
 
@@ -84,23 +84,25 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
             ? FamilyQuizSessionRole.participant
             : FamilyQuizSessionRole.host,
       );
+      return true;
     } on Exception catch (e) {
-      if (isClosed) return;
+      if (isClosed) return false;
       unawaited(
         _analyticsService.logFamilyQuizCreateFailed(
           errorType: e.runtimeType.toString(),
         ),
       );
       emit(FamilyQuizSessionError(message: e.toString()));
+      return false;
     }
   }
 
-  Future<void> joinWithCode({
+  Future<bool> joinWithCode({
     required String sessionCode,
     required String deviceId,
     required String displayName,
   }) async {
-    if (isClosed) return;
+    if (isClosed) return false;
     emit(const FamilyQuizSessionLoading());
 
     final normalizedSessionCode = sessionCode.toUpperCase().trim();
@@ -113,7 +115,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         displayName: displayName,
       );
 
-      if (isClosed) return;
+      if (isClosed) return false;
 
       unawaited(
         _analyticsService.logFamilyQuizJoinSucceeded(),
@@ -132,8 +134,9 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
             ? FamilyQuizSessionRole.host
             : FamilyQuizSessionRole.participant,
       );
+      return true;
     } on Exception catch (e) {
-      if (isClosed) return;
+      if (isClosed) return false;
       unawaited(
         _analyticsService.logFamilyQuizJoinFailed(
           errorType: e.runtimeType.toString(),
@@ -141,6 +144,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       );
       final message = _mapJoinError(e.toString());
       emit(FamilyQuizSessionError(message: message));
+      return false;
     }
   }
 
