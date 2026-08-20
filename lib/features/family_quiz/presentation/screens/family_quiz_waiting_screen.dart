@@ -72,12 +72,25 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!isAnalyzing && remainingCount > 0) ...[
-                  if (isHost && !session.joiningClosed) ...[
+                  if (isHost) ...[
                     OutlinedButton.icon(
-                      onPressed: () =>
-                          context.read<FamilyQuizSessionCubit>().closeJoining(),
-                      icon: const Icon(Icons.lock_outline_rounded),
-                      label: const Text('Close joining'),
+                      onPressed: () => session.joiningClosed
+                          ? context
+                                .read<FamilyQuizSessionCubit>()
+                                .reopenJoining()
+                          : context
+                                .read<FamilyQuizSessionCubit>()
+                                .closeJoining(),
+                      icon: Icon(
+                        session.joiningClosed
+                            ? Icons.lock_open_rounded
+                            : Icons.lock_outline_rounded,
+                      ),
+                      label: Text(
+                        session.joiningClosed
+                            ? 'Reopen joining'
+                            : 'Close joining',
+                      ),
                     ),
                     const SizedBox(height: 8),
                   ],

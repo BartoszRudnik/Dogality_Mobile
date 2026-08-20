@@ -370,6 +370,31 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
     }
   }
 
+  Future<void> reopenJoining() async {
+    final current = state;
+    final session = switch (current) {
+      FamilyQuizSessionLobby(:final session) => session,
+      FamilyQuizSessionWaitingForOthers(:final session) => session,
+      _ => null,
+    };
+    final role = switch (current) {
+      FamilyQuizSessionLobby(:final role) => role,
+      FamilyQuizSessionWaitingForOthers(:final role) => role,
+      _ => null,
+    };
+    if (session == null ||
+        !session.joiningClosed ||
+        role != FamilyQuizSessionRole.host) {
+      return;
+    }
+
+    try {
+      await _manageSession.reopenJoining(sessionId: session.id);
+    } on Exception catch (e) {
+      if (!isClosed) _emitRecoverableError(e, current);
+    }
+  }
+
   Future<void> removeParticipant(String participantId) async {
     final current = state;
     final session = switch (current) {

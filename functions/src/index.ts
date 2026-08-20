@@ -3904,6 +3904,42 @@ export const closeFamilyQuizJoining = onCall(
   }
 );
 
+export const reopenFamilyQuizJoining = onCall(
+  {enforceAppCheck: true, timeoutSeconds: 30},
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId) {
+      throw new HttpsError("invalid-argument", "sessionId is required.");
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const data = await db.runTransaction(async (tx) => {
+      const snapshot = await tx.get(sessionRef);
+      const current = snapshot.data() as FamilyQuizSessionDoc | undefined;
+      if (!snapshot.exists || !current) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+      const hostIndex = current.participants.findIndex(
+        (participant) => participant.id === current.hostParticipantId
+      );
+      if (hostIndex < 0 || participantUidsForSession(current)[hostIndex] !== uid) {
+        throw new HttpsError("permission-denied", "Only the host can reopen joining.");
+      }
+      assertFamilyQuizSessionActive(current);
+      const updatedAt = admin.firestore.Timestamp.now();
+      tx.update(sessionRef, {joiningClosed: false, updatedAt});
+      return {...current, joiningClosed: false, updatedAt};
+    });
+
+    await syncFamilyQuizSessionLookups({sessionId, data});
+    return {joiningClosed: false};
+  }
+);
+
 export const removeFamilyQuizParticipant = onCall(
   {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {

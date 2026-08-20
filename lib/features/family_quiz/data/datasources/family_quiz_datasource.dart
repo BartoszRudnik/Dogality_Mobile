@@ -58,6 +58,8 @@ abstract class FamilyQuizRemoteDataSource {
 
   Future<void> closeJoining({required String sessionId});
 
+  Future<void> reopenJoining({required String sessionId});
+
   Future<void> removeParticipant({
     required String sessionId,
     required String participantId,
@@ -249,6 +251,15 @@ class FamilyQuizRemoteDataSourceImpl implements FamilyQuizRemoteDataSource {
   Future<void> closeJoining({required String sessionId}) async {
     await _functions
         .httpsCallable('closeFamilyQuizJoining')
+        .call<Map<String, dynamic>>({
+          'sessionId': sessionId,
+        });
+  }
+
+  @override
+  Future<void> reopenJoining({required String sessionId}) async {
+    await _functions
+        .httpsCallable('reopenFamilyQuizJoining')
         .call<Map<String, dynamic>>({
           'sessionId': sessionId,
         });

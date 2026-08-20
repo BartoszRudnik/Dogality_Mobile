@@ -54,6 +54,8 @@ abstract class FamilyQuizRepository {
 
   Future<void> closeJoining({required String sessionId});
 
+  Future<void> reopenJoining({required String sessionId});
+
   Future<void> removeParticipant({
     required String sessionId,
     required String participantId,

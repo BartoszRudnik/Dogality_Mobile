@@ -118,6 +118,43 @@ void main() {
     await subscription.cancel();
   });
 
+  test('lets the host reopen joining after it was closed', () async {
+    final closedSession = watchedSession.copyWith(joiningClosed: true);
+    when(
+      () => repository.joinSession(
+        sessionCode: any(named: 'sessionCode'),
+        deviceId: any(named: 'deviceId'),
+        displayName: any(named: 'displayName'),
+      ),
+    ).thenAnswer(
+      (_) async => closedSession.copyWith(
+        currentParticipantId: participant.id,
+        currentParticipantIsHost: true,
+      ),
+    );
+    when(
+      () => repository.watchSession(
+        sessionId: closedSession.id,
+        deviceId: 'user-1',
+      ),
+    ).thenAnswer((_) => Stream.value(closedSession));
+    when(
+      () => repository.reopenJoining(sessionId: closedSession.id),
+    ).thenAnswer((_) async {});
+
+    await cubit.joinWithCode(
+      sessionCode: 'abc123',
+      deviceId: 'user-1',
+      displayName: 'Host',
+    );
+    await Future<void>.delayed(Duration.zero);
+    await cubit.reopenJoining();
+
+    verify(
+      () => repository.reopenJoining(sessionId: closedSession.id),
+    ).called(1);
+  });
+
   test('shows a clear message when the host removes the participant', () async {
     final sessionController = StreamController<FamilyQuizSession>();
     when(
