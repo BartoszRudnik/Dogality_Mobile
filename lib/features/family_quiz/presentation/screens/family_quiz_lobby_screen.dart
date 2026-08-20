@@ -81,14 +81,16 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           OutlinedButton.icon(
-                            onPressed: session.joiningClosed
-                                ? null
-                                : () => context
+                            onPressed: () => session.joiningClosed
+                                ? context
+                                      .read<FamilyQuizSessionCubit>()
+                                      .reopenJoining()
+                                : context
                                       .read<FamilyQuizSessionCubit>()
                                       .closeJoining(),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: session.joiningClosed
-                                  ? Colors.grey
+                                  ? AppColors.primary
                                   : Colors.black87,
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
@@ -97,12 +99,12 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                             ),
                             icon: Icon(
                               session.joiningClosed
-                                  ? Icons.lock_rounded
-                                  : Icons.lock_open_rounded,
+                                  ? Icons.lock_open_rounded
+                                  : Icons.lock_outline_rounded,
                             ),
                             label: Text(
                               session.joiningClosed
-                                  ? 'Joining closed'
+                                  ? 'Reopen joining'
                                   : 'Close joining',
                             ),
                           ),

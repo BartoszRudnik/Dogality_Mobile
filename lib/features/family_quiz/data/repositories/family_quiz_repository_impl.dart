@@ -110,6 +110,10 @@ class FamilyQuizRepositoryImpl implements FamilyQuizRepository {
       _remoteDataSource.closeJoining(sessionId: sessionId);
 
   @override
+  Future<void> reopenJoining({required String sessionId}) =>
+      _remoteDataSource.reopenJoining(sessionId: sessionId);
+
+  @override
   Future<void> removeParticipant({
     required String sessionId,
     required String participantId,
