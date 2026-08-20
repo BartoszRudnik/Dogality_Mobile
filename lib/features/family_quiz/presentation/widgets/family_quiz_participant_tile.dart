@@ -62,20 +62,21 @@ class FamilyQuizParticipantTile extends StatelessWidget {
             ),
           ),
         ),
-        if (onRemove == null) ...[
-          Icon(icon, size: 18, color: iconColor),
+        Icon(icon, size: 18, color: iconColor),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: theme.textTheme.labelSmall?.copyWith(color: iconColor),
+        ),
+        if (onRemove != null) ...[
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: theme.textTheme.labelSmall?.copyWith(color: iconColor),
-          ),
-        ] else
           IconButton(
             tooltip: 'Remove participant',
             onPressed: onRemove,
             icon: const Icon(Icons.person_remove_outlined),
             color: Colors.redAccent,
           ),
+        ],
       ],
     );
   }

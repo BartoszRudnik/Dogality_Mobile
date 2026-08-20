@@ -87,7 +87,7 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
           Text(
             isHost
                 ? 'You will set the shared home details first. Everyone then answers only their own preferences.'
-                : 'The host has set the shared home details. Your answers stay personal and are combined into one family result.',
+                : 'You can answer your preferences now. The host adds shared home details separately, and your answers stay personal.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Colors.grey[500],
             ),
