@@ -42,6 +42,9 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
 
         final isAnalyzing = state is FamilyQuizSessionAnalyzing;
         final isHost = role == FamilyQuizSessionRole.host;
+        final isUpdatingJoining =
+            state is FamilyQuizSessionWaitingForOthers &&
+            state.isUpdatingJoining;
         final hasCompletedOwnAnswers = session.participants.any(
           (participant) =>
               participant.id == participantId &&
@@ -74,22 +77,34 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                 if (!isAnalyzing && remainingCount > 0) ...[
                   if (isHost) ...[
                     OutlinedButton.icon(
-                      onPressed: () => session.joiningClosed
-                          ? context
-                                .read<FamilyQuizSessionCubit>()
-                                .reopenJoining()
-                          : context
-                                .read<FamilyQuizSessionCubit>()
-                                .closeJoining(),
-                      icon: Icon(
-                        session.joiningClosed
-                            ? Icons.lock_open_rounded
-                            : Icons.lock_outline_rounded,
-                      ),
+                      onPressed: isUpdatingJoining
+                          ? null
+                          : () => session.joiningClosed
+                                ? context
+                                      .read<FamilyQuizSessionCubit>()
+                                      .reopenJoining()
+                                : context
+                                      .read<FamilyQuizSessionCubit>()
+                                      .closeJoining(),
+                      icon: isUpdatingJoining
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Icon(
+                              session.joiningClosed
+                                  ? Icons.lock_open_rounded
+                                  : Icons.lock_outline_rounded,
+                            ),
                       label: Text(
-                        session.joiningClosed
-                            ? 'Reopen joining'
-                            : 'Close joining',
+                        isUpdatingJoining
+                            ? (session.joiningClosed
+                                  ? 'Reopening joining…'
+                                  : 'Closing joining…')
+                            : (session.joiningClosed
+                                  ? 'Reopen joining'
+                                  : 'Close joining'),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -124,12 +139,17 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     FilledButton.icon(
                       onPressed: () async {
+                        final pendingPeopleLabel = remainingCount == 1
+                            ? '1 participant'
+                            : '$remainingCount participants';
                         final shouldGenerate = await showDialog<bool>(
                           context: context,
                           builder: (dialogContext) => AlertDialog(
-                            title: const Text('Use completed answers?'),
-                            content: const Text(
-                              'People who have not finished will be removed from this result. You can start a new session to include them later.',
+                            title: Text(
+                              'Generate without $pendingPeopleLabel?',
+                            ),
+                            content: Text(
+                              '$pendingPeopleLabel ${remainingCount == 1 ? 'has' : 'have'} not finished. They will not be included in this result, and joining will close. You can start a new session to include them later.',
                             ),
                             actions: [
                               TextButton(
@@ -143,7 +163,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                                 style: FilledButton.styleFrom(
                                   backgroundColor: AppColors.primary,
                                 ),
-                                child: const Text('Generate result'),
+                                child: const Text('Generate without them'),
                               ),
                             ],
                           ),
@@ -158,7 +178,9 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                         backgroundColor: AppColors.primary,
                       ),
                       icon: const Icon(Icons.auto_awesome_rounded),
-                      label: const Text('Generate with completed answers'),
+                      label: Text(
+                        'Generate now without ${remainingCount == 1 ? '1 participant' : '$remainingCount participants'}',
+                      ),
                     ),
                   ],
                 ],
@@ -224,6 +246,19 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     ),
                     textAlign: TextAlign.center,
                   ),
+                  if (!isAnalyzing) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      isHost
+                          ? 'The result will be calculated automatically when the remaining people finish. ${session.joiningClosed ? 'Joining is closed, but current participants can still answer.' : 'Closing joining only stops new people from joining.'}'
+                          : 'Your answers are saved. The family result will appear automatically after everyone in this session finishes.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Colors.grey[600],
+                        height: 1.35,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.symmetric(

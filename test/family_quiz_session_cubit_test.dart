@@ -112,11 +112,49 @@ void main() {
     await cubit.closeJoining();
     await Future<void>.delayed(Duration.zero);
 
-    expect(emitted, hasLength(2));
-    expect(emitted.first, isA<FamilyQuizSessionError>());
-    expect(emitted.last, isA<FamilyQuizSessionLobby>());
+    expect(emitted, hasLength(3));
+    expect(
+      (emitted.first as FamilyQuizSessionLobby).isUpdatingJoining,
+      isTrue,
+    );
+    expect(emitted[1], isA<FamilyQuizSessionError>());
+    expect(
+      (emitted.last as FamilyQuizSessionLobby).isUpdatingJoining,
+      isFalse,
+    );
     await subscription.cancel();
   });
+
+  test(
+    'shows joining update progress and ignores duplicate host taps',
+    () async {
+      await joinAsReturningHost();
+      final completion = Completer<void>();
+      when(
+        () => repository.closeJoining(sessionId: watchedSession.id),
+      ).thenAnswer((_) => completion.future);
+
+      final request = cubit.closeJoining();
+
+      expect(
+        (cubit.state as FamilyQuizSessionLobby).isUpdatingJoining,
+        isTrue,
+      );
+
+      await cubit.closeJoining();
+      verify(
+        () => repository.closeJoining(sessionId: watchedSession.id),
+      ).called(1);
+
+      completion.complete();
+      await request;
+
+      expect(
+        (cubit.state as FamilyQuizSessionLobby).isUpdatingJoining,
+        isFalse,
+      );
+    },
+  );
 
   test('lets the host reopen joining after it was closed', () async {
     final closedSession = watchedSession.copyWith(joiningClosed: true);
