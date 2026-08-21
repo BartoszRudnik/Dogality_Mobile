@@ -52,13 +52,13 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   String? _activeDeviceId;
   FamilyQuizParticipantProgress? _participantProgress;
   bool _isSavingAnswer = false;
+  bool _isUpdatingJoining = false;
 
-  Future<void> createAndHostSession({
+  Future<bool> createAndHostSession({
     required String deviceId,
     required String displayName,
   }) async {
-    if (isClosed) return;
-    emit(const FamilyQuizSessionLoading());
+    if (isClosed) return false;
 
     try {
       final session = await _createSession(
@@ -67,7 +67,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         questionSetVersion: 'v1',
       );
 
-      if (isClosed) return;
+      if (isClosed) return false;
 
       unawaited(_analyticsService.logFamilyQuizSessionCreated());
 
@@ -84,24 +84,25 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
             ? FamilyQuizSessionRole.participant
             : FamilyQuizSessionRole.host,
       );
+      return true;
     } on Exception catch (e) {
-      if (isClosed) return;
+      if (isClosed) return false;
       unawaited(
         _analyticsService.logFamilyQuizCreateFailed(
           errorType: e.runtimeType.toString(),
         ),
       );
       emit(FamilyQuizSessionError(message: e.toString()));
+      return false;
     }
   }
 
-  Future<void> joinWithCode({
+  Future<bool> joinWithCode({
     required String sessionCode,
     required String deviceId,
     required String displayName,
   }) async {
-    if (isClosed) return;
-    emit(const FamilyQuizSessionLoading());
+    if (isClosed) return false;
 
     final normalizedSessionCode = sessionCode.toUpperCase().trim();
     unawaited(_analyticsService.logFamilyQuizJoinStarted());
@@ -113,7 +114,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         displayName: displayName,
       );
 
-      if (isClosed) return;
+      if (isClosed) return false;
 
       unawaited(
         _analyticsService.logFamilyQuizJoinSucceeded(),
@@ -132,8 +133,9 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
             ? FamilyQuizSessionRole.host
             : FamilyQuizSessionRole.participant,
       );
+      return true;
     } on Exception catch (e) {
-      if (isClosed) return;
+      if (isClosed) return false;
       unawaited(
         _analyticsService.logFamilyQuizJoinFailed(
           errorType: e.runtimeType.toString(),
@@ -141,6 +143,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       );
       final message = _mapJoinError(e.toString());
       emit(FamilyQuizSessionError(message: message));
+      return false;
     }
   }
 
@@ -344,6 +347,14 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   }
 
   Future<void> closeJoining() async {
+    await _updateJoining(reopen: false);
+  }
+
+  Future<void> reopenJoining() async {
+    await _updateJoining(reopen: true);
+  }
+
+  Future<void> _updateJoining({required bool reopen}) async {
     final current = state;
     final session = switch (current) {
       FamilyQuizSessionLobby(:final session) => session,
@@ -355,14 +366,41 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
       FamilyQuizSessionWaitingForOthers(:final role) => role,
       _ => null,
     };
-    if (session == null || role != FamilyQuizSessionRole.host) {
+    if (session == null ||
+        role != FamilyQuizSessionRole.host ||
+        _isUpdatingJoining ||
+        (reopen ? !session.joiningClosed : session.joiningClosed)) {
       return;
     }
 
+    _isUpdatingJoining = true;
+    _emitJoiningUpdateState(current, isUpdating: true);
+
     try {
-      await _manageSession.closeJoining(sessionId: session.id);
+      if (reopen) {
+        await _manageSession.reopenJoining(sessionId: session.id);
+      } else {
+        await _manageSession.closeJoining(sessionId: session.id);
+      }
     } on Exception catch (e) {
       if (!isClosed) _emitRecoverableError(e, current);
+    } finally {
+      _isUpdatingJoining = false;
+      if (!isClosed) _emitJoiningUpdateState(state, isUpdating: false);
+    }
+  }
+
+  void _emitJoiningUpdateState(
+    FamilyQuizSessionState current, {
+    required bool isUpdating,
+  }) {
+    switch (current) {
+      case FamilyQuizSessionLobby():
+        emit(current.copyWith(isUpdatingJoining: isUpdating));
+      case FamilyQuizSessionWaitingForOthers():
+        emit(current.copyWith(isUpdatingJoining: isUpdating));
+      default:
+        return;
     }
   }
 
@@ -458,12 +496,29 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
   }) {
     if (isClosed) return;
 
-    final participant = session.participants.firstWhere(
-      (p) => p.id == participantId,
-      orElse: () => throw StateError(
-        'Participant with id $participantId not found in session.',
-      ),
-    );
+    FamilyQuizParticipant? participant;
+    for (final candidate in session.participants) {
+      if (candidate.id == participantId) {
+        participant = candidate;
+        break;
+      }
+    }
+
+    if (participant == null) {
+      final subscription = _sessionSubscription;
+      _sessionSubscription = null;
+      _activeDeviceId = null;
+      _participantProgress = null;
+      if (subscription != null) {
+        unawaited(subscription.cancel());
+      }
+      emit(
+        const FamilyQuizSessionError(
+          message: 'You were removed from this family session by the host.',
+        ),
+      );
+      return;
+    }
 
     final current = state;
 
@@ -510,6 +565,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
           session: session,
           participantId: participantId,
           role: role,
+          isUpdatingJoining: _isUpdatingJoining,
         ),
       );
       return;
@@ -563,6 +619,7 @@ class FamilyQuizSessionCubit extends Cubit<FamilyQuizSessionState> {
         session: session,
         participantId: participantId,
         role: role,
+        isUpdatingJoining: _isUpdatingJoining,
       ),
     );
   }

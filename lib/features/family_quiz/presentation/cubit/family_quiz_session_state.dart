@@ -25,11 +25,25 @@ final class FamilyQuizSessionLobby extends FamilyQuizSessionState {
     required this.session,
     required this.participantId,
     required this.role,
+    this.isUpdatingJoining = false,
   });
 
   final FamilyQuizSession session;
   final String participantId;
   final FamilyQuizSessionRole role;
+  final bool isUpdatingJoining;
+
+  FamilyQuizSessionLobby copyWith({
+    FamilyQuizSession? session,
+    bool? isUpdatingJoining,
+  }) {
+    return FamilyQuizSessionLobby(
+      session: session ?? this.session,
+      participantId: participantId,
+      role: role,
+      isUpdatingJoining: isUpdatingJoining ?? this.isUpdatingJoining,
+    );
+  }
 
   FamilyQuizParticipant? get currentParticipant {
     try {
@@ -52,7 +66,7 @@ final class FamilyQuizSessionLobby extends FamilyQuizSessionState {
   }
 
   @override
-  List<Object?> get props => [session, participantId, role];
+  List<Object?> get props => [session, participantId, role, isUpdatingJoining];
 }
 
 final class FamilyQuizSessionInProgress extends FamilyQuizSessionState {
@@ -111,11 +125,25 @@ final class FamilyQuizSessionWaitingForOthers extends FamilyQuizSessionState {
     required this.session,
     required this.participantId,
     required this.role,
+    this.isUpdatingJoining = false,
   });
 
   final FamilyQuizSession session;
   final String participantId;
   final FamilyQuizSessionRole role;
+  final bool isUpdatingJoining;
+
+  FamilyQuizSessionWaitingForOthers copyWith({
+    FamilyQuizSession? session,
+    bool? isUpdatingJoining,
+  }) {
+    return FamilyQuizSessionWaitingForOthers(
+      session: session ?? this.session,
+      participantId: participantId,
+      role: role,
+      isUpdatingJoining: isUpdatingJoining ?? this.isUpdatingJoining,
+    );
+  }
 
   int get completedCount => session.participants
       .where((p) => p.status == FamilyQuizParticipantStatus.completed)
@@ -124,7 +152,7 @@ final class FamilyQuizSessionWaitingForOthers extends FamilyQuizSessionState {
   int get totalCount => session.participants.length;
 
   @override
-  List<Object?> get props => [session, participantId, role];
+  List<Object?> get props => [session, participantId, role, isUpdatingJoining];
 }
 
 final class FamilyQuizSessionAnalyzing extends FamilyQuizSessionState {
