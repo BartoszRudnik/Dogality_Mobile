@@ -54,6 +54,7 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
           ? null
           : FamilyQuizResultModel.fromMap(
               Map<String, dynamic>.from(resultMap),
+              fallbackSessionId: doc.id,
             ),
     );
   }
