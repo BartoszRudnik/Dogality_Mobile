@@ -12,10 +12,15 @@ class FamilyQuizResultModel extends FamilyQuizResult {
     required super.generatedAt,
   });
 
-  factory FamilyQuizResultModel.fromMap(Map<String, dynamic> map) {
+  factory FamilyQuizResultModel.fromMap(
+    Map<String, dynamic> map, {
+    String fallbackSessionId = '',
+  }) {
+    final storedSessionId = map['sessionId'] ?? map['session_id'];
     return FamilyQuizResultModel(
-      sessionId:
-          map['sessionId'] as String? ?? map['session_id'] as String? ?? '',
+      sessionId: storedSessionId is String && storedSessionId.trim().isNotEmpty
+          ? storedSessionId
+          : fallbackSessionId,
       participantCount:
           (map['participantCount'] as num?)?.toInt() ??
           (map['participant_count'] as num?)?.toInt() ??
