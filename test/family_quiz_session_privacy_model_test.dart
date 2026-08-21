@@ -41,6 +41,19 @@ void main() {
     expect(result.toMap().containsKey('aggregateProfile'), isFalse);
   });
 
+  test('uses the session document ID for legacy results without one', () {
+    final result = FamilyQuizResultModel.fromMap(
+      const {
+        'participantCount': 2,
+        'matches': <Object?>[],
+        'conflicts': <Object?>[],
+      },
+      fallbackSessionId: 'session-1',
+    );
+
+    expect(result.sessionId, 'session-1');
+  });
+
   test('restores only the current participant progress and role', () {
     final progress = FamilyQuizParticipantProgressModel.fromMap(const {
       'currentQuestionIndex': 4,

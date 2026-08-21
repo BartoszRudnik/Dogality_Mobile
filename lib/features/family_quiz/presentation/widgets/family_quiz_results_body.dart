@@ -45,6 +45,10 @@ class FamilyQuizResultsBody extends HookWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       children: [
+        if (visibleMatches.isEmpty) ...[
+          const _NoFamilyMatchCard(),
+          const SizedBox(height: 16),
+        ],
         Text(
           '${result.participantCount} family members · ${visibleMatches.length} strongest matches',
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -153,6 +157,38 @@ class FamilyQuizResultsBody extends HookWidget {
       ],
     );
   }
+}
+
+class _NoFamilyMatchCard extends StatelessWidget {
+  const _NoFamilyMatchCard();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: AppColors.primary.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.groups_outlined, color: AppColors.primary),
+        const SizedBox(height: 10),
+        Text(
+          'No shared match yet',
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Your household answers did not produce a reliable shared recommendation. Start a new session when you are ready to review the biggest trade-offs together.',
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.35),
+        ),
+      ],
+    ),
+  );
 }
 
 class _TopMatchExplanation extends StatelessWidget {

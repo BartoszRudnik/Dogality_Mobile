@@ -8,6 +8,9 @@ class ManageFamilyQuizSession {
   Future<void> closeJoining({required String sessionId}) =>
       repository.closeJoining(sessionId: sessionId);
 
+  Future<void> reopenJoining({required String sessionId}) =>
+      repository.reopenJoining(sessionId: sessionId);
+
   Future<void> removeParticipant({
     required String sessionId,
     required String participantId,

@@ -24,6 +24,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
 
         final session = state.session;
         final isHost = state.role == FamilyQuizSessionRole.host;
+        final isUpdatingJoining = state.isUpdatingJoining;
         final isSoloHost = isHost && session.participants.length == 1;
         final expiryMessage = _buildExpiryMessage(session.expiresAt);
         final isExpiringSoon = _isExpiringSoon(session.expiresAt);
@@ -81,29 +82,45 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           OutlinedButton.icon(
-                            onPressed: session.joiningClosed
+                            onPressed: isUpdatingJoining
                                 ? null
-                                : () => context
-                                      .read<FamilyQuizSessionCubit>()
-                                      .closeJoining(),
+                                : () => session.joiningClosed
+                                      ? context
+                                            .read<FamilyQuizSessionCubit>()
+                                            .reopenJoining()
+                                      : context
+                                            .read<FamilyQuizSessionCubit>()
+                                            .closeJoining(),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: session.joiningClosed
-                                  ? Colors.grey
+                                  ? AppColors.primary
                                   : Colors.black87,
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
                             ),
-                            icon: Icon(
-                              session.joiningClosed
-                                  ? Icons.lock_rounded
-                                  : Icons.lock_open_rounded,
-                            ),
+                            icon: isUpdatingJoining
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Icon(
+                                    session.joiningClosed
+                                        ? Icons.lock_open_rounded
+                                        : Icons.lock_outline_rounded,
+                                  ),
                             label: Text(
-                              session.joiningClosed
-                                  ? 'Joining closed'
-                                  : 'Close joining',
+                              isUpdatingJoining
+                                  ? (session.joiningClosed
+                                        ? 'Reopening joining…'
+                                        : 'Closing joining…')
+                                  : (session.joiningClosed
+                                        ? 'Reopen joining'
+                                        : 'Close joining'),
                             ),
                           ),
                         ],
@@ -148,6 +165,12 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                               ),
                             ],
                           ),
+                        ),
+                        const SizedBox(height: 12),
+                        _FamilyQuizResultTimingCard(
+                          isHost: isHost,
+                          joiningClosed: session.joiningClosed,
+                          participantCount: session.participants.length,
                         ),
                         if (isSoloHost) ...[
                           const SizedBox(height: 12),
@@ -225,6 +248,59 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _FamilyQuizResultTimingCard extends StatelessWidget {
+  const _FamilyQuizResultTimingCard({
+    required this.isHost,
+    required this.joiningClosed,
+    required this.participantCount,
+  });
+
+  final bool isHost;
+  final bool joiningClosed;
+  final int participantCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final people = participantCount == 1 ? 'person' : 'people';
+    final message = isHost
+        ? joiningClosed
+              ? 'Joining is closed. The $participantCount $people already in this session can still complete their quizzes.'
+              : 'Results are calculated automatically when everyone who joins finishes. Closing joining only stops new people from joining.'
+        : 'Your answers are saved. The family result will be calculated automatically after everyone in this session finishes.';
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.auto_awesome_outlined,
+            size: 20,
+            color: AppColors.primary,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: isDark
+                    ? AppColors.textDarkPrimary
+                    : AppColors.textLightPrimary,
+                height: 1.35,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

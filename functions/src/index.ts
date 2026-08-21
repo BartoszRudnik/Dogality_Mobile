@@ -2169,6 +2169,8 @@ type FamilyQuizBreedMatch = {
 };
 
 type FamilyQuizResult = {
+  sessionId: string;
+  generatedAt: string;
   participantCount: number;
   matches: FamilyQuizBreedMatch[];
   conflicts: FamilyQuizConflict[];
@@ -3015,8 +3017,10 @@ function scoreBreedsForFamily(
 }
 
 function buildFamilyQuizResult(
-  participants: FamilyQuizPrivateParticipant[]
-  , hostParticipantId: string
+  sessionId: string,
+  participants: FamilyQuizPrivateParticipant[],
+  hostParticipantId: string,
+  generatedAt: string
 ): FamilyQuizResult {
   const host = participants.find(
     (participant) => participant.participantId === hostParticipantId
@@ -3052,6 +3056,8 @@ function buildFamilyQuizResult(
   );
 
   return {
+    sessionId,
+    generatedAt,
     participantCount: participants.length,
     matches,
     conflicts,
@@ -3489,8 +3495,10 @@ export const completeFamilyQuizParticipant = onCall(
         }
 
         result = buildFamilyQuizResult(
+          sessionId,
           completedPrivateParticipants,
-          data.hostParticipantId
+          data.hostParticipantId,
+          now.toDate().toISOString()
         );
       } catch (error) {
         logger.error("Family quiz result build failed", {
@@ -3904,6 +3912,42 @@ export const closeFamilyQuizJoining = onCall(
   }
 );
 
+export const reopenFamilyQuizJoining = onCall(
+  {enforceAppCheck: true, timeoutSeconds: 30},
+  async (request) => {
+    const sessionId = String(request.data?.sessionId || "").trim();
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    if (!sessionId) {
+      throw new HttpsError("invalid-argument", "sessionId is required.");
+    }
+
+    const sessionRef = db.collection("family_quiz_sessions").doc(sessionId);
+    const data = await db.runTransaction(async (tx) => {
+      const snapshot = await tx.get(sessionRef);
+      const current = snapshot.data() as FamilyQuizSessionDoc | undefined;
+      if (!snapshot.exists || !current) {
+        throw new HttpsError("not-found", "Session not found.");
+      }
+      const hostIndex = current.participants.findIndex(
+        (participant) => participant.id === current.hostParticipantId
+      );
+      if (hostIndex < 0 || participantUidsForSession(current)[hostIndex] !== uid) {
+        throw new HttpsError("permission-denied", "Only the host can reopen joining.");
+      }
+      assertFamilyQuizSessionActive(current);
+      const updatedAt = admin.firestore.Timestamp.now();
+      tx.update(sessionRef, {joiningClosed: false, updatedAt});
+      return {...current, joiningClosed: false, updatedAt};
+    });
+
+    await syncFamilyQuizSessionLookups({sessionId, data});
+    return {joiningClosed: false};
+  }
+);
+
 export const removeFamilyQuizParticipant = onCall(
   {enforceAppCheck: true, timeoutSeconds: 30},
   async (request) => {
@@ -4024,9 +4068,14 @@ export const generateFamilyQuizWithCompletedAnswers = onCall(
       if (privateParticipants.length !== completedIndexes.length) {
         throw new HttpsError("failed-precondition", "Completed answers are unavailable.");
       }
-      const result = buildFamilyQuizResult(privateParticipants, current.hostParticipantId);
-      const participants = completedIndexes.map((index) => current.participants[index]);
       const updatedAt = admin.firestore.Timestamp.now();
+      const result = buildFamilyQuizResult(
+        sessionId,
+        privateParticipants,
+        current.hostParticipantId,
+        updatedAt.toDate().toISOString()
+      );
+      const participants = completedIndexes.map((index) => current.participants[index]);
       for (let index = 0; index < participantUids.length; index++) {
         if (!completedIndexes.includes(index)) {
           const removedUid = participantUids[index];

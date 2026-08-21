@@ -16,6 +16,7 @@ class FamilyQuizInProgressScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final swiperController = useMemoized(CardSwiperController.new);
+    final isSavingAnswer = useState(false);
 
     return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
       builder: (context, state) {
@@ -102,40 +103,60 @@ class FamilyQuizInProgressScreen extends HookWidget {
                                 ),
                               ),
                             Expanded(
-                              child: QuestionCard(
-                                title: question['title'] as String,
-                                type: question['type'] as String,
-                                options:
-                                    List<Map<String, dynamic>>.from(
-                                      question['options'] as List<dynamic>,
-                                    ).map((option) {
-                                      return QuizOption(
-                                        label: option['label'] as String,
-                                        value: option['value'] as Object,
-                                        icon: option['icon'] as IconData?,
-                                      );
-                                    }).toList(),
-                                onAnswerSelected: (value) async {
-                                  final familyQuizCubit = context
-                                      .read<FamilyQuizSessionCubit>();
+                              child: Stack(
+                                children: [
+                                  AbsorbPointer(
+                                    absorbing: isSavingAnswer.value,
+                                    child: QuestionCard(
+                                      title: question['title'] as String,
+                                      type: question['type'] as String,
+                                      options:
+                                          List<Map<String, dynamic>>.from(
+                                            question['options']
+                                                as List<dynamic>,
+                                          ).map((option) {
+                                            return QuizOption(
+                                              label: option['label'] as String,
+                                              value: option['value'] as Object,
+                                              icon: option['icon'] as IconData?,
+                                            );
+                                          }).toList(),
+                                      onAnswerSelected: (value) async {
+                                        if (isSavingAnswer.value) return;
+                                        isSavingAnswer.value = true;
+                                        final familyQuizCubit = context
+                                            .read<FamilyQuizSessionCubit>();
 
-                                  await HapticFeedback.lightImpact();
+                                        await HapticFeedback.lightImpact();
 
-                                  final isLastQuestion = state.isLastQuestion;
-                                  final wasSaved = await familyQuizCubit
-                                      .answerQuestion(
-                                        questionId: question['id'] as String,
-                                        answer: value,
-                                      );
+                                        final isLastQuestion =
+                                            state.isLastQuestion;
+                                        final wasSaved = await familyQuizCubit
+                                            .answerQuestion(
+                                              questionId:
+                                                  question['id'] as String,
+                                              answer: value,
+                                            );
 
-                                  if (wasSaved &&
-                                      !isLastQuestion &&
-                                      context.mounted) {
-                                    swiperController.swipe(
-                                      CardSwiperDirection.right,
-                                    );
-                                  }
-                                },
+                                        if (!context.mounted) return;
+                                        if (!wasSaved) {
+                                          isSavingAnswer.value = false;
+                                          return;
+                                        }
+                                        if (!isLastQuestion) {
+                                          isSavingAnswer.value = false;
+                                          swiperController.swipe(
+                                            CardSwiperDirection.right,
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                  if (isSavingAnswer.value)
+                                    const Positioned.fill(
+                                      child: _SavingAnswerOverlay(),
+                                    ),
+                                ],
                               ),
                             ),
                           ],
@@ -168,6 +189,36 @@ class FamilyQuizInProgressScreen extends HookWidget {
       },
     );
   }
+}
+
+class _SavingAnswerOverlay extends StatelessWidget {
+  const _SavingAnswerOverlay();
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: Colors.black38,
+    child: Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 20,
+              width: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            SizedBox(width: 12),
+            Text('Saving your answer…'),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class _QuestionSectionLabel extends StatelessWidget {
