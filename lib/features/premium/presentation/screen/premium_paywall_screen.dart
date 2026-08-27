@@ -354,7 +354,7 @@ class PremiumPaywallScreen extends HookWidget {
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () async {
                                       await _launchUrl(
-                                        'https://bartoszrudnik.github.io/dogality/terms_and_conditions',
+                                        'https://bartoszrudnik.github.io/dogality/terms_of_service',
                                         context,
                                       );
                                     },

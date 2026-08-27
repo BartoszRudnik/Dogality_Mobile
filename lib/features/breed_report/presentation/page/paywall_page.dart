@@ -1,9 +1,15 @@
+import 'dart:async';
+
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/features/breed_report/presentation/widget/benefit_row.dart';
+import 'package:dogality/features/breed_report/presentation/widget/offerings_error_card.dart';
 import 'package:dogality/features/breed_report/presentation/widget/package_card.dart';
+import 'package:dogality/features/breed_report/presentation/widget/pending_credit_confirmation_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -55,58 +61,86 @@ class PaywallPage extends HookWidget {
     final starterPackage = useState<Package?>(null);
     final decisionPackage = useState<Package?>(null);
     final selectedPackage = useState<Package?>(null);
-    final confirmationPending = useState(false);
-    final creditsBeforePurchase = useState<int?>(null);
+    final isLoadingOfferings = useState(true);
+    final hasOfferingsError = useState(false);
+    final pendingPurchase = useState<PendingCreditPurchase?>(null);
     final purchaseProgress = useState(_PurchaseProgress.purchasing);
 
     final theme = Theme.of(context);
     final isComparison = comparisonPreview != null;
 
     Future<void> fetchOfferings() async {
+      isLoadingOfferings.value = true;
+      hasOfferingsError.value = false;
+
       try {
         final offerings = await Purchases.getOfferings();
         final packages = offerings.current?.availablePackages ?? [];
 
+        Package? nextStarterPackage;
+        Package? nextDecisionPackage;
+
         for (final pkg in packages) {
           final id = pkg.storeProduct.identifier;
           if (id == 'com.rudnik.dogality.starter') {
-            starterPackage.value = pkg;
+            nextStarterPackage = pkg;
           } else if (id == 'com.rudnik.dogality.decision') {
-            decisionPackage.value = pkg;
+            nextDecisionPackage = pkg;
           }
         }
 
-        selectedPackage.value ??= starterPackage.value ?? decisionPackage.value;
-      } on Exception catch (_) {}
+        starterPackage.value = nextStarterPackage;
+        decisionPackage.value = nextDecisionPackage;
+        selectedPackage.value ??= nextStarterPackage ?? nextDecisionPackage;
+        hasOfferingsError.value =
+            nextStarterPackage == null && nextDecisionPackage == null;
+      } on Exception catch (_) {
+        hasOfferingsError.value = true;
+      } finally {
+        isLoadingOfferings.value = false;
+      }
     }
 
     Future<bool> confirmCredits({
-      required Package package,
-      required int previousCredits,
+      required PendingCreditPurchase purchase,
+      Duration timeout = const Duration(seconds: 90),
+      bool showPendingMessage = true,
     }) async {
-      final backendConfirmed = await sl<WalletRepository>()
-          .waitForCreditIncrease(
-            previousCredits: previousCredits,
+      final walletRepository = sl<WalletRepository>();
+      final currentCredits = await walletRepository.getReportCredits();
+      final backendConfirmed =
+          currentCredits > purchase.previousCredits ||
+          await walletRepository.waitForCreditIncrease(
+            previousCredits: purchase.previousCredits,
+            timeout: timeout,
           );
 
       if (!context.mounted) return false;
 
       if (!backendConfirmed) {
-        confirmationPending.value = true;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Purchase completed. We are still confirming your credits — please keep this screen open.',
+        if (showPendingMessage) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Purchase completed. Credit confirmation is still pending — you can safely come back later.',
+              ),
+              behavior: SnackBarBehavior.fixed,
             ),
-            behavior: SnackBarBehavior.fixed,
-          ),
-        );
+          );
+        }
         return false;
       }
 
-      await sl<AnalyticsService>().logCreditGranted(
-        packageId: package.storeProduct.identifier,
-        source: analyticsSource,
+      await sl<StorageService>().clearPendingCreditPurchase(
+        userId: purchase.userId,
+      );
+      pendingPurchase.value = null;
+
+      unawaited(
+        sl<AnalyticsService>().logCreditGranted(
+          packageId: purchase.packageId,
+          source: purchase.analyticsSource,
+        ),
       );
 
       if (!context.mounted) return false;
@@ -124,39 +158,83 @@ class PaywallPage extends HookWidget {
 
     Future<void> purchase() async {
       final pkg = selectedPackage.value;
-      if (pkg == null) return;
+      final userId = FirebaseAuth.instance.currentUser?.uid;
+      if (pkg == null || userId == null) return;
 
       isLoading.value = true;
-      confirmationPending.value = false;
       purchaseProgress.value = _PurchaseProgress.purchasing;
 
       final scaffoldMessenger = ScaffoldMessenger.of(context);
 
       try {
         final credits = await sl<WalletRepository>().getReportCredits();
-        creditsBeforePurchase.value = credits;
 
-        await sl<AnalyticsService>().logPurchaseStarted(
-          source: analyticsSource,
-          packageId: pkg.storeProduct.identifier,
+        unawaited(
+          sl<AnalyticsService>().logPurchaseStarted(
+            source: analyticsSource,
+            packageId: pkg.storeProduct.identifier,
+          ),
         );
 
         await Purchases.purchase(PurchaseParams.package(pkg));
         purchaseProgress.value = _PurchaseProgress.checkingCredits;
 
-        await sl<AnalyticsService>().logPurchaseCompleted(
-          productId: pkg.storeProduct.identifier,
-          price: pkg.storeProduct.price,
-          currency: pkg.storeProduct.currencyCode,
-          source: analyticsSource,
+        final completedPurchase = PendingCreditPurchase(
+          userId: userId,
+          packageId: pkg.storeProduct.identifier,
+          previousCredits: credits,
+          analyticsSource: analyticsSource,
+          purchasedAt: DateTime.now().toUtc(),
+        );
+        pendingPurchase.value = completedPurchase;
+
+        try {
+          await sl<StorageService>().savePendingCreditPurchase(
+            completedPurchase,
+          );
+        } on Exception catch (_) {
+          if (context.mounted) {
+            scaffoldMessenger.showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Purchase completed, but recovery could not be saved. Keep this screen open while we confirm your credits.',
+                ),
+                behavior: SnackBarBehavior.fixed,
+              ),
+            );
+          }
+        }
+
+        unawaited(
+          sl<AnalyticsService>().logPurchaseCompleted(
+            productId: pkg.storeProduct.identifier,
+            price: pkg.storeProduct.price,
+            currency: pkg.storeProduct.currencyCode,
+            source: analyticsSource,
+          ),
         );
 
-        await confirmCredits(package: pkg, previousCredits: credits);
+        try {
+          await confirmCredits(purchase: completedPurchase);
+        } on Exception catch (_) {
+          if (context.mounted) {
+            scaffoldMessenger.showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Purchase completed. We could not check your credits yet — you can safely try again shortly.',
+                ),
+                behavior: SnackBarBehavior.fixed,
+              ),
+            );
+          }
+        }
       } on PurchasesErrorCode catch (e) {
-        await sl<AnalyticsService>().logPurchaseFailed(
-          packageId: pkg.storeProduct.identifier,
-          errorCode: e.name,
-          source: analyticsSource,
+        unawaited(
+          sl<AnalyticsService>().logPurchaseFailed(
+            packageId: pkg.storeProduct.identifier,
+            errorCode: e.name,
+            source: analyticsSource,
+          ),
         );
 
         if (e != PurchasesErrorCode.purchaseCancelledError) {
@@ -169,10 +247,12 @@ class PaywallPage extends HookWidget {
           );
         }
       } on Exception catch (e) {
-        await sl<AnalyticsService>().logPurchaseFailed(
-          packageId: pkg.storeProduct.identifier,
-          errorCode: e.runtimeType.toString(),
-          source: analyticsSource,
+        unawaited(
+          sl<AnalyticsService>().logPurchaseFailed(
+            packageId: pkg.storeProduct.identifier,
+            errorCode: e.runtimeType.toString(),
+            source: analyticsSource,
+          ),
         );
 
         scaffoldMessenger.showSnackBar(
@@ -188,24 +268,47 @@ class PaywallPage extends HookWidget {
     }
 
     Future<void> recheckCredits() async {
-      final pkg = selectedPackage.value;
-      final credits = creditsBeforePurchase.value;
-      if (pkg == null || credits == null) return;
+      final purchase = pendingPurchase.value;
+      if (purchase == null) return;
 
       isLoading.value = true;
-      confirmationPending.value = false;
       purchaseProgress.value = _PurchaseProgress.checkingCredits;
 
       try {
-        await confirmCredits(package: pkg, previousCredits: credits);
+        await confirmCredits(purchase: purchase);
       } finally {
         isLoading.value = false;
+      }
+    }
+
+    Future<void> restorePendingPurchase() async {
+      final userId = FirebaseAuth.instance.currentUser?.uid;
+      if (userId == null) return;
+
+      final storedPurchase = sl<StorageService>().pendingCreditPurchaseForUser(
+        userId,
+      );
+      if (storedPurchase == null) return;
+
+      pendingPurchase.value = storedPurchase;
+      isLoading.value = true;
+      purchaseProgress.value = _PurchaseProgress.checkingCredits;
+
+      try {
+        await confirmCredits(
+          purchase: storedPurchase,
+          timeout: const Duration(seconds: 8),
+          showPendingMessage: false,
+        );
+      } finally {
+        if (context.mounted) isLoading.value = false;
       }
     }
 
     useEffect(
       () {
         fetchOfferings().ignore();
+        restorePendingPurchase().ignore();
         sl<AnalyticsService>()
             .logPaywallViewed(source: analyticsSource)
             .ignore();
@@ -315,6 +418,16 @@ class PaywallPage extends HookWidget {
                       progress: purchaseProgress.value,
                       preparesComparison: isComparison,
                     )
+                  else if (pendingPurchase.value != null)
+                    PendingCreditConfirmationCard(onRecheck: recheckCredits)
+                  else if (isLoadingOfferings.value)
+                    const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    )
+                  else if (hasOfferingsError.value)
+                    OfferingsErrorCard(onRetry: fetchOfferings)
                   else if (packagesReady) ...[
                     if (starterPackage.value != null)
                       PackageCard(
@@ -347,8 +460,6 @@ class PaywallPage extends HookWidget {
                       child: ElevatedButton(
                         onPressed: selectedPackage.value == null
                             ? null
-                            : confirmationPending.value
-                            ? recheckCredits
                             : purchase,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
@@ -361,9 +472,7 @@ class PaywallPage extends HookWidget {
                           ),
                         ),
                         child: Text(
-                          confirmationPending.value
-                              ? 'Check credit confirmation'
-                              : selectedPackage.value != null
+                          selectedPackage.value != null
                               ? 'Buy for ${selectedPackage.value!.storeProduct.priceString}'
                               : 'Select a pack',
                           style: const TextStyle(
@@ -374,13 +483,7 @@ class PaywallPage extends HookWidget {
                         ),
                       ),
                     ),
-                  ] else
-                    const Center(
-                      child: Text(
-                        'Loading packs...',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
+                  ],
                   const SizedBox(height: 16),
                   Center(
                     child: Text(
@@ -406,7 +509,7 @@ class PaywallPage extends HookWidget {
                             recognizer: TapGestureRecognizer()
                               ..onTap = () async {
                                 await _launchUrl(
-                                  'https://bartoszrudnik.github.io/dogality/privacy_policy',
+                                  'https://bartoszrudnik.github.io/dogality/terms_of_service',
                                   context,
                                 );
                               },
