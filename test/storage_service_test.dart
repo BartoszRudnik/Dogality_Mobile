@@ -18,4 +18,58 @@ void main() {
       ['breed_3', 'breed_6', 'breed_5', 'breed_4', 'breed_2', 'breed_1'],
     );
   });
+
+  test('restores and clears a pending credit purchase for its owner', () async {
+    SharedPreferences.setMockInitialValues({});
+    final firstStorage = StorageService();
+    await firstStorage.init();
+
+    final purchase = PendingCreditPurchase(
+      userId: 'user_a',
+      packageId: 'com.rudnik.dogality.decision',
+      previousCredits: 2,
+      analyticsSource: 'quiz_results',
+      purchasedAt: DateTime.utc(2026, 8, 27, 10),
+    );
+    await firstStorage.savePendingCreditPurchase(purchase);
+
+    final restartedStorage = StorageService();
+    await restartedStorage.init();
+
+    final restored = restartedStorage.pendingCreditPurchaseForUser('user_a');
+    expect(restored, isNotNull);
+    expect(restored!.packageId, purchase.packageId);
+    expect(restored.previousCredits, 2);
+    expect(restored.analyticsSource, 'quiz_results');
+    expect(
+      restartedStorage.pendingCreditPurchaseForUser('user_b'),
+      isNull,
+    );
+
+    await restartedStorage.savePendingCreditPurchase(
+      PendingCreditPurchase(
+        userId: 'user_b',
+        packageId: 'com.rudnik.dogality.starter',
+        previousCredits: 0,
+        analyticsSource: 'breed_details',
+        purchasedAt: DateTime.utc(2026, 8, 27, 11),
+      ),
+    );
+    expect(
+      restartedStorage.pendingCreditPurchaseForUser('user_a'),
+      isNotNull,
+    );
+
+    await restartedStorage.clearPendingCreditPurchase(userId: 'user_b');
+    expect(
+      restartedStorage.pendingCreditPurchaseForUser('user_a'),
+      isNotNull,
+    );
+
+    await restartedStorage.clearPendingCreditPurchase(userId: 'user_a');
+    expect(
+      restartedStorage.pendingCreditPurchaseForUser('user_a'),
+      isNull,
+    );
+  });
 }
