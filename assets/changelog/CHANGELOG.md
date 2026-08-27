@@ -56,3 +56,8 @@
 - Improved Family Quiz privacy, session security and purchase protection.
 - Added smarter session recovery, reminders and clearer waiting states.
 - Bug fixes and stability improvements.
+
+## v1.0.10
+- Improved the reliability of report-credit purchases with clearer retry states when purchase options cannot be loaded.
+- Pending report credits are now safely restored and rechecked after reopening the app.
+- Updated the Terms of Service links across paywalls.
