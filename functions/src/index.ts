@@ -507,14 +507,16 @@ async function translateMarkdown({
   targetLocale,
   apiKey,
   contentType,
+  maxOutputTokens,
 }: {
   markdown: string;
   sourceLocale: SupportedContentLocale;
   targetLocale: SupportedContentLocale;
   apiKey: string;
   contentType: "breed report" | "breed comparison" | "family decision addendum";
+  maxOutputTokens: number;
 }): Promise<string> {
-  const model = getGeminiModel(apiKey, 3000);
+  const model = getGeminiModel(apiKey, maxOutputTokens);
   const result = await model.generateContent(`
 Translate this Dogality ${contentType} from ${languageName(sourceLocale)} to ${languageName(targetLocale)}.
 Preserve Markdown structure, emojis, tables, numeric values, currencies, breed names, and every factual claim.
@@ -1295,6 +1297,7 @@ async function ensureUnlockedBreedReportLocale({
       targetLocale: locale,
       apiKey,
       contentType: "breed report",
+      maxOutputTokens: 3000,
     });
     const saved = await db.runTransaction(async (tx) => {
       const [currentUnlockSnap, currentCacheSnap] = await Promise.all([
@@ -1867,6 +1870,7 @@ async function getFamilyAddendumForLocale({
       targetLocale: locale,
       apiKey,
       contentType: "family decision addendum",
+      maxOutputTokens: 1800,
     });
     const saved = await db.runTransaction(async (tx) => {
       const [currentAddendumSnap, ...entitlementSnaps] = await Promise.all([
@@ -2440,6 +2444,7 @@ async function returnUnlockedComparison({
       targetLocale: locale,
       apiKey,
       contentType: "breed comparison",
+      maxOutputTokens: 2200,
     });
     await db.runTransaction(async (tx) => {
       const [currentUnlockSnap, currentCacheSnap] = await Promise.all([
@@ -2680,7 +2685,7 @@ export const compareBreeds = onCall(
 
     try {
       logger.info(`Cache miss for ${docId}. Calling Gemini...`);
-      const model = getGeminiModel(geminiApiKey.value());
+      const model = getGeminiModel(geminiApiKey.value(), 2200);
       const prompt = `
         You are an expert cynologist for the 'Dogality' app. Respond only in ${languageName(locale)}.
         Compare these two dog breeds using only the verified data below. Do not invent facts that conflict with it.
