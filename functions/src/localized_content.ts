@@ -4,13 +4,16 @@ export type SupportedContentLocale = (typeof supportedContentLocales)[number];
 
 export const defaultContentLocale: SupportedContentLocale = "en";
 
-export function parseContentLocale(value: unknown): SupportedContentLocale {
-  if (typeof value !== "string") return defaultContentLocale;
+export function parseContentLocale(
+  value: unknown
+): SupportedContentLocale | undefined {
+  if (value == null) return defaultContentLocale;
+  if (typeof value !== "string") return undefined;
   const candidate = value.trim().toLowerCase().split(/[-_]/)[0];
   if (supportedContentLocales.includes(candidate as SupportedContentLocale)) {
     return candidate as SupportedContentLocale;
   }
-  return defaultContentLocale;
+  return undefined;
 }
 
 export function localizedCacheId(

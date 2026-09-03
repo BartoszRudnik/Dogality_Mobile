@@ -10,9 +10,9 @@ const {
   parseContentLocale,
 } = require("../lib/localized_content");
 
-test("uses English as the safe default for absent or unsupported locales", () => {
+test("uses English only when a locale is absent", () => {
   assert.equal(parseContentLocale(undefined), defaultContentLocale);
-  assert.equal(parseContentLocale("pt-BR"), "en");
+  assert.equal(parseContentLocale("pt-BR"), undefined);
   assert.equal(parseContentLocale("PL_pl"), "pl");
 });
 
