@@ -4,6 +4,7 @@ import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +27,10 @@ class FamilyDecisionAddendumPage extends HookWidget {
     final reloadKey = useState(0);
     final isGenerating = useState(false);
     final progressMessage = useState<String?>(null);
+    final locale = sl<LocaleCubit>().contentLanguageCode;
     final loadFuture = useMemoized(
-      _getAddendum,
-      [sessionId, breed.id, reloadKey.value],
+      () => _getAddendum(locale),
+      [sessionId, breed.id, locale, reloadKey.value],
     );
     final snapshot = useFuture(loadFuture);
 
@@ -40,6 +42,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
             .call<Map<String, dynamic>>({
               'sessionId': sessionId,
               'breedId': breed.id,
+              'locale': locale,
             });
         sl<AnalyticsService>()
             .logFamilyPlanUnlocked(
@@ -186,12 +189,13 @@ class FamilyDecisionAddendumPage extends HookWidget {
     );
   }
 
-  Future<String> _getAddendum() async {
+  Future<String> _getAddendum(String locale) async {
     final response = await FirebaseFunctions.instance
         .httpsCallable('getFamilyDecisionAddendum')
         .call<Map<String, dynamic>>({
           'sessionId': sessionId,
           'breedId': breed.id,
+          'locale': locale,
         });
     final addendum = Map<String, dynamic>.from(
       response.data['addendum'] as Map<dynamic, dynamic>,

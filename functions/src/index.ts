@@ -1711,11 +1711,21 @@ function familyAddendumEntitlementData({
 }: {
   addendum: FirebaseFirestore.DocumentData;
 }): FirebaseFirestore.DocumentData {
+  const englishMarkdown = markdownForLocale({
+    data: addendum,
+    locale: defaultContentLocale,
+  });
   return {
     sessionId: addendum.sessionId,
     breedId: addendum.breedId,
     breedName: addendum.breedName,
-    markdown: addendum.markdown,
+    ...(englishMarkdown == null ? {} : localizedMarkdownFields({
+      existing: undefined,
+      locale: defaultContentLocale,
+      markdown: englishMarkdown,
+    })),
+    markdownByLocale: addendum.markdownByLocale || {},
+    availableLocales: addendum.availableLocales || [],
     participantCount: addendum.participantCount,
     createdAt: addendum.createdAt,
     grantedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -1754,6 +1764,7 @@ export const getFamilyDecisionAddendum = onCall(
     const userId = request.auth?.uid;
     const sessionId = String(request.data?.sessionId || "").trim();
     const breedId = String(request.data?.breedId || "").trim();
+    const locale = requestedContentLocale(request.data?.locale);
     if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
     if (!sessionId || !breedId) {
       throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
@@ -1768,14 +1779,17 @@ export const getFamilyDecisionAddendum = onCall(
       sessionId,
       breedId,
     }).get();
-    const markdown = entitlement.data()?.markdown;
+    const markdown = markdownForLocale({data: entitlement.data(), locale});
     if (!canAccessFamilyAddendum({
       isSessionParticipant: participantUidsForSession(session).includes(userId),
-      hasEntitlement: typeof markdown === "string" && markdown.trim().length > 0,
+      hasEntitlement: markdown != null,
     })) {
       throw new HttpsError("permission-denied", "Family decision addendum is not unlocked.");
     }
-    return {status: "success", addendum: entitlement.data()};
+    return {
+      status: "success",
+      addendum: {...entitlement.data(), markdown, locale},
+    };
   }
 );
 
@@ -1785,6 +1799,7 @@ export const generateFamilyDecisionAddendum = onCall(
     const userId = request.auth?.uid;
     const sessionId = String(request.data?.sessionId || "").trim();
     const breedId = String(request.data?.breedId || "").trim();
+    const locale = requestedContentLocale(request.data?.locale);
     if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
     if (!sessionId || !breedId) {
       throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
@@ -1955,13 +1970,13 @@ export const generateFamilyDecisionAddendum = onCall(
 
     try {
       if (markdown == null) {
-        const model = getGeminiModel(geminiApiKey.value());
+        const model = getGeminiModel(geminiApiKey.value(), 1800);
         const prompt = `
-You are an expert dog ownership mediator for Dogality. Respond in English only.
+You are an expert dog ownership mediator for Dogality. Respond only in ${languageName(locale)}.
 Create a concise Family Decision Addendum for ${breedName}. This is an add-on to an existing ownership report, not a breed profile.
 Use the trusted family profile below. Do not invent personal facts or restate generic breed advice.
 ${reportProfileSummary(profile)}
-Write Markdown with exactly these sections:
+Write Markdown with these concepts in this exact order, translating headings naturally into ${languageName(locale)}:
 ## Shared verdict
 ## Family deal-breakers
 ## Trade-offs to agree on
@@ -1973,7 +1988,9 @@ Keep every section practical and concise. Start directly with the first heading.
         if (!hasFamilyAddendumMarkdown(markdown)) {
           throw new HttpsError("internal", "No content from AI.");
         }
+        logAiUsage({operation: "family_addendum", locale, response: result.response});
       }
+      const resolvedMarkdown = markdown;
 
       const purchase = await db.runTransaction(async (tx) => {
         const userRef = db.collection("users").doc(userId);
@@ -2019,7 +2036,11 @@ Keep every section practical and concise. Start directly with the first heading.
           sessionId,
           breedId,
           breedName,
-          markdown,
+          ...localizedMarkdownFields({
+            existing: addendumSnap.data(),
+            locale,
+            markdown: resolvedMarkdown,
+          }),
           participantCount: freshSession.result?.participantCount ?? 0,
           state: "ready",
           createdAt: admin.firestore.FieldValue.serverTimestamp(),
