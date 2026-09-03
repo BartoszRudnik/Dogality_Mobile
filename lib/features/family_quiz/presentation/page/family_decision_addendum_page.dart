@@ -8,6 +8,7 @@ import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class FamilyDecisionAddendumPage extends HookWidget {
@@ -27,7 +28,8 @@ class FamilyDecisionAddendumPage extends HookWidget {
     final reloadKey = useState(0);
     final isGenerating = useState(false);
     final progressMessage = useState<String?>(null);
-    final locale = sl<LocaleCubit>().contentLanguageCode;
+    final localeCubit = context.watch<LocaleCubit>();
+    final locale = localeCubit.contentLanguageCode;
     final loadFuture = useMemoized(
       () => _getAddendum(locale),
       [sessionId, breed.id, locale, reloadKey.value],
