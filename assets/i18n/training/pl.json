@@ -256,5 +256,74 @@
         ]
       }
     }
+  },
+  "quiet_home_basics": {
+    "title": "Spokojniejszy dom, mniej szczekania",
+    "description": "Buduj spokojniejsze reakcje na codzienne dźwięki, zanim szczekanie stanie się nawykiem.",
+    "sessions": {
+      "quietbasic_001": {
+        "title": "Zauważ ciszę",
+        "tip": "Łatwiej nagrodzić ciszę przed bodźcem niż zatrzymać pełną serię szczekania.",
+        "steps": [
+          "Usiądź blisko typowego bodźca, na przykład okna albo korytarza.",
+          "Gdy pies zauważy dźwięk i pozostanie cicho, powiedz „tak!” i daj smakołyk.",
+          "Zbierz 10 spokojnych zauważeń, a potem zakończ sesję."
+        ]
+      },
+      "quietbasic_002": {
+        "title": "Dźwięk z daleka",
+        "tip": "Dźwięk ma być na tyle cichy, aby pies nadal potrafił myśleć i jeść.",
+        "steps": [
+          "Odtwórz bardzo ciche nagranie dzwonka do drzwi albo odgłosów ulicy.",
+          "Dawaj smakołyk, gdy pies pozostaje spokojny.",
+          "Zakończ po pięciu udanych połączeniach dźwięku i smakołyku."
+        ]
+      },
+      "quietbasic_003": {
+        "title": "Znajdź swój kocyk",
+        "tip": "Przewidywalne miejsce daje psu inne zadanie, gdy coś dzieje się na zewnątrz.",
+        "steps": [
+          "Połóż kocyk z dala od głównego bodźca.",
+          "Nagradzaj psa najpierw za wejście na niego, a potem za położenie się.",
+          "Ćwicz osiem wysłań na kocyk, gdy nie ma prawdziwego bodźca."
+        ]
+      },
+      "quietbasic_004": {
+        "title": "Usłysz i sprawdź kontakt",
+        "tip": "Kontakt z Tobą zastępuje czuwanie i nakręcanie się przy oknie lub drzwiach.",
+        "steps": [
+          "Poczekaj na jeden łagodny, codzienny dźwięk.",
+          "Gdy pies spojrzy w Twoją stronę, od razu nagródź go przy nodze.",
+          "Jeśli zacznie szczekać, spokojnie zwiększ dystans i ułatw kolejną próbę."
+        ]
+      },
+      "quietbasic_005": {
+        "title": "Próba dzwonka",
+        "tip": "Najpierw przygotuj spokojne ćwiczenie, zanim poprosisz o tę umiejętność przy prawdziwym gościu.",
+        "steps": [
+          "Poproś drugą osobę, aby raz delikatnie zapukała.",
+          "Zaprowadź psa na kocyk i nagródź spokojne łapy oraz cichy pyszczek.",
+          "Powtórz pięć łatwych pukań, gdy pomocnik pozostaje za drzwiami."
+        ]
+      },
+      "quietbasic_006": {
+        "title": "Nagradzaj powrót do spokoju",
+        "tip": "Celem nie jest brak każdej reakcji, lecz szybszy powrót do równowagi.",
+        "steps": [
+          "Po łagodnym bodźcu poczekaj na pierwszą przerwę w szczekaniu albo spokojny oddech.",
+          "Zaznacz tę przerwę i przejdź z psem do spokojnej aktywności, na przykład na kocyk lub do rozsypanych smakołyków.",
+          "Zapisz jedną sytuację, w której powrót do spokoju był łatwiejszy niż wcześniej."
+        ]
+      },
+      "quietbasic_007": {
+        "title": "Twoja spokojna rutyna domowa",
+        "tip": "Za każdym razem stosuj ten sam krótki schemat: dystans, kocyk, nagroda, powrót do spokoju.",
+        "steps": [
+          "Wybierz dziś najczęstszy, łagodny bodziec.",
+          "Użyj kocyka i nagródź pierwszy spokojny wybór psa.",
+          "Zakończ, celebrując szybszy powrót do spokoju, nawet jeśli pojawiło się trochę szczekania."
+        ]
+      }
+    }
   }
 }
