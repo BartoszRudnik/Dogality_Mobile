@@ -1,5 +1,6 @@
 import 'package:dogality/features/breed_report/presentation/widget/offerings_error_card.dart';
 import 'package:dogality/features/breed_report/presentation/widget/pending_credit_confirmation_card.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,6 +12,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: OfferingsErrorCard(
             onRetry: () async => retryCount++,
@@ -33,6 +36,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: PendingCreditConfirmationCard(
             onRecheck: () async => recheckCount++,
