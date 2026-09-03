@@ -2067,31 +2067,65 @@ function comparisonDocId(breed1: string, breed2: string): string {
     .replace(/\s+/g, "_");
 }
 
-function resolveComparisonBreeds(breed1: unknown, breed2: unknown): {
+function resolveComparisonBreeds({
+  breed1Id,
+  breed2Id,
+  breed1,
+  breed2,
+}: {
+  breed1Id?: unknown;
+  breed2Id?: unknown;
+  breed1?: unknown;
+  breed2?: unknown;
+}): {
   sortedBreeds: [BackendBreed, BackendBreed];
   docId: string;
 } {
-  if (typeof breed1 !== "string" || typeof breed2 !== "string") {
-    throw new HttpsError("invalid-argument", "Missing breeds to compare.");
+  const requestedIds = [breed1Id, breed2Id];
+  const hasIds = requestedIds.every((value) => typeof value === "string");
+  const requestedBreeds = hasIds ?
+    (requestedIds as string[]).map((id) => id.trim()).sort() :
+    [breed1, breed2].map((value) =>
+      typeof value === "string" ? value.trim() : ""
+    ).sort();
+
+  if (!requestedBreeds[0] || !requestedBreeds[1]) {
+    throw new HttpsError("invalid-argument", "Missing breeds to compare.", {
+      reason: "COMPARISON_BREEDS_REQUIRED",
+    });
+  }
+  if (requestedBreeds[0] === requestedBreeds[1]) {
+    throw new HttpsError("invalid-argument", "Select two different breeds.", {
+      reason: "COMPARISON_BREEDS_DUPLICATE",
+    });
   }
 
-  const requestedBreeds = [breed1.trim(), breed2.trim()].sort();
-  if (!requestedBreeds[0] || !requestedBreeds[1] || requestedBreeds[0] === requestedBreeds[1]) {
-    throw new HttpsError("invalid-argument", "Select two different breeds.");
-  }
-
-  const resolvedBreeds = requestedBreeds.map((name) =>
-    backendBreeds.find((breed) => breed.name === name)
+  const resolvedBreeds = requestedBreeds.map((value) =>
+    hasIds ?
+      backendBreeds.find((breed) => breed.id === value) :
+      backendBreeds.find((breed) => breed.name === value)
   );
 
   if (!resolvedBreeds[0] || !resolvedBreeds[1]) {
-    throw new HttpsError("invalid-argument", "Unknown breed requested.");
+    throw new HttpsError("invalid-argument", "Unknown breed requested.", {
+      reason: "COMPARISON_BREED_UNKNOWN",
+    });
   }
 
   return {
     sortedBreeds: [resolvedBreeds[0], resolvedBreeds[1]],
     docId: comparisonDocId(resolvedBreeds[0].name, resolvedBreeds[1].name),
   };
+}
+
+function comparisonCacheReference({
+  docId,
+  locale,
+}: {
+  docId: string;
+  locale: SupportedContentLocale;
+}): FirebaseFirestore.DocumentReference {
+  return db.collection("breed_comparisons").doc(localizedCacheId(docId, locale));
 }
 
 function comparisonBreedFacts(breed: BackendBreed): string {
@@ -2102,10 +2136,14 @@ async function returnUnlockedComparison({
   userId,
   breed1,
   breed2,
+  locale,
+  apiKey,
 }: {
   userId: string;
   breed1: string;
   breed2: string;
+  locale: SupportedContentLocale;
+  apiKey: string;
 }): Promise<{ markdown: string; source: string }> {
   const docId = comparisonDocId(breed1, breed2);
   const unlockedRef = db
@@ -2114,45 +2152,159 @@ async function returnUnlockedComparison({
     .collection("unlocked_comparisons")
     .doc(docId);
   const unlockedSnap = await unlockedRef.get();
-  const unlockedMarkdown = unlockedSnap.data()?.markdown;
+  const unlocked = unlockedSnap.data();
+  const unlockedMarkdown = markdownForLocale({data: unlocked, locale});
 
-  if (typeof unlockedMarkdown === "string" && unlockedMarkdown.trim()) {
+  if (unlockedMarkdown) {
     return {markdown: unlockedMarkdown, source: "unlocked_cache"};
   }
 
   if (!unlockedSnap.exists) {
-    throw new HttpsError("permission-denied", "Comparison has not been unlocked.");
+    throw new HttpsError("permission-denied", "Comparison has not been unlocked.", {
+      reason: "COMPARISON_NOT_UNLOCKED",
+    });
   }
 
-  const comparisonRef = db.collection("breed_comparisons").doc(docId);
-  const comparisonSnap = await comparisonRef.get();
-  const markdown = comparisonSnap.data()?.markdown;
-
-  if (typeof markdown !== "string" || !markdown.trim()) {
-    throw new HttpsError("not-found", "Unlocked comparison is unavailable.");
+  const localizedCacheRef = comparisonCacheReference({docId, locale});
+  const localizedCacheSnap = await localizedCacheRef.get();
+  const localizedMarkdown = markdownForLocale({
+    data: localizedCacheSnap.data(),
+    locale,
+  });
+  if (localizedMarkdown) {
+    await unlockedRef.set({
+      ...localizedMarkdownFields({
+        existing: unlocked,
+        locale,
+        markdown: localizedMarkdown,
+      }),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    }, {merge: true});
+    return {markdown: localizedMarkdown, source: "global_locale_cache"};
   }
 
-  await unlockedRef.set({markdown}, {merge: true});
-  return {markdown, source: "unlocked_cache"};
+  const baseCacheRef = comparisonCacheReference({
+    docId,
+    locale: defaultContentLocale,
+  });
+  const source = firstAvailableMarkdown(unlocked) ||
+    firstAvailableMarkdown((await baseCacheRef.get()).data());
+  if (!source) {
+    throw new HttpsError("not-found", "Unlocked comparison is unavailable.", {
+      reason: "COMPARISON_SOURCE_MISSING",
+    });
+  }
+
+  const reservationId = crypto.randomUUID();
+  const reservation = await db.runTransaction(async (tx) => {
+    const currentSnap = await tx.get(unlockedRef);
+    const current = currentSnap.data();
+    const currentMarkdown = markdownForLocale({data: current, locale});
+    if (currentMarkdown) return {kind: "cached" as const, markdown: currentMarkdown};
+    const activeReservation = (current?.localeReservations as
+      | Record<string, unknown>
+      | undefined)?.[locale];
+    if (hasActiveLocaleReservation({reservation: activeReservation})) {
+      return {kind: "generating" as const, markdown: ""};
+    }
+    tx.update(unlockedRef, {
+      [`localeReservations.${locale}`]: {
+        reservationId,
+        reservedAt: admin.firestore.Timestamp.now(),
+      },
+    });
+    return {kind: "reserved" as const, markdown: ""};
+  });
+  if (reservation.kind === "cached") {
+    return {markdown: reservation.markdown, source: "unlocked_cache"};
+  }
+  if (reservation.kind === "generating") {
+    throw new HttpsError(
+      "aborted",
+      "This language version is being prepared. Please try again shortly.",
+      {reason: "LOCALIZED_CONTENT_IN_PROGRESS"}
+    );
+  }
+
+  try {
+    const markdown = await translateMarkdown({
+      markdown: source.markdown,
+      sourceLocale: source.locale,
+      targetLocale: locale,
+      apiKey,
+      contentType: "breed comparison",
+    });
+    await db.runTransaction(async (tx) => {
+      const [currentUnlockSnap, currentCacheSnap] = await Promise.all([
+        tx.get(unlockedRef),
+        tx.get(localizedCacheRef),
+      ]);
+      const current = currentUnlockSnap.data();
+      if (markdownForLocale({data: current, locale})) return;
+      const activeReservation = (current?.localeReservations as
+        | Record<string, unknown>
+        | undefined)?.[locale] as {reservationId?: unknown} | undefined;
+      if (activeReservation?.reservationId !== reservationId) {
+        throw new HttpsError("aborted", "The language request changed. Please try again.", {
+          reason: "LOCALIZED_CONTENT_RESERVATION_CHANGED",
+        });
+      }
+      tx.set(localizedCacheRef, {
+        breed1,
+        breed2,
+        ...localizedMarkdownFields({
+          existing: currentCacheSnap.data(),
+          locale,
+          markdown,
+        }),
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      }, {merge: true});
+      tx.set(unlockedRef, {
+        ...localizedMarkdownFields({existing: current, locale, markdown}),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      }, {merge: true});
+      tx.update(unlockedRef, {
+        [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
+      });
+    });
+    return {markdown, source: "translated"};
+  } catch (error) {
+    await db.runTransaction(async (tx) => {
+      const current = (await tx.get(unlockedRef)).data();
+      const activeReservation = (current?.localeReservations as
+        | Record<string, unknown>
+        | undefined)?.[locale] as {reservationId?: unknown} | undefined;
+      if (activeReservation?.reservationId === reservationId) {
+        tx.update(unlockedRef, {
+          [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
+        });
+      }
+    });
+    throw error;
+  }
 }
 
 export const getUnlockedComparison = onCall(
-  {enforceAppCheck: true},
+  {secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) {
       throw new HttpsError("unauthenticated", "User must be logged in.");
     }
 
-    const {sortedBreeds} = resolveComparisonBreeds(
-      request.data?.breed1,
-      request.data?.breed2
-    );
+    const {sortedBreeds} = resolveComparisonBreeds({
+      breed1Id: request.data?.breed1Id,
+      breed2Id: request.data?.breed2Id,
+      breed1: request.data?.breed1,
+      breed2: request.data?.breed2,
+    });
 
     return returnUnlockedComparison({
       userId,
       breed1: sortedBreeds[0].name,
       breed2: sortedBreeds[1].name,
+      locale: parseContentLocale(request.data?.locale),
+      apiKey: geminiApiKey.value(),
     });
   }
 );
@@ -2163,14 +2315,17 @@ export const compareBreeds = onCall(
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
 
-    const {sortedBreeds, docId} = resolveComparisonBreeds(
-      request.data?.breed1,
-      request.data?.breed2
-    );
+    const {sortedBreeds, docId} = resolveComparisonBreeds({
+      breed1Id: request.data?.breed1Id,
+      breed2Id: request.data?.breed2Id,
+      breed1: request.data?.breed1,
+      breed2: request.data?.breed2,
+    });
     const [breedA, breedB] = sortedBreeds;
+    const locale = parseContentLocale(request.data?.locale);
     const userRef = db.collection("users").doc(userId);
     const unlockedRef = userRef.collection("unlocked_comparisons").doc(docId);
-    const comparisonRef = db.collection("breed_comparisons").doc(docId);
+    const comparisonRef = comparisonCacheReference({docId, locale});
 
     const existingUnlock = await unlockedRef.get();
     if (existingUnlock.exists) {
@@ -2179,6 +2334,8 @@ export const compareBreeds = onCall(
           userId,
           breed1: breedA.name,
           breed2: breedB.name,
+          locale,
+          apiKey: geminiApiKey.value(),
         });
       } catch (error) {
         if (!(error instanceof HttpsError) || error.code !== "not-found") {
@@ -2193,7 +2350,10 @@ export const compareBreeds = onCall(
     }
 
     const cachedComparison = await comparisonRef.get();
-    const cachedMarkdown = cachedComparison.data()?.markdown;
+    const cachedMarkdown = markdownForLocale({
+      data: cachedComparison.data(),
+      locale,
+    });
     if (cachedComparison.exists &&
         (typeof cachedMarkdown !== "string" || !cachedMarkdown.trim())) {
       throw new HttpsError("data-loss", "Cached comparison is invalid.");
@@ -2206,8 +2366,11 @@ export const compareBreeds = onCall(
           tx.get(unlockedRef),
         ]);
 
-        const existingMarkdown = unlockedSnap.data()?.markdown;
-        if (typeof existingMarkdown === "string" && existingMarkdown.trim()) {
+        const existingMarkdown = markdownForLocale({
+          data: unlockedSnap.data(),
+          locale,
+        });
+        if (existingMarkdown) {
           return {markdown: existingMarkdown, source: "unlocked_cache"};
         }
 
@@ -2234,7 +2397,13 @@ export const compareBreeds = onCall(
           unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
           breed1: breedA.name,
           breed2: breedB.name,
-          markdown: cachedMarkdown,
+          breed1Id: breedA.id,
+          breed2Id: breedB.id,
+          ...localizedMarkdownFields({
+            existing: unlockedSnap.data(),
+            locale,
+            markdown: cachedMarkdown,
+          }),
         });
 
         return {markdown: cachedMarkdown, source: "cache"};
@@ -2250,8 +2419,11 @@ export const compareBreeds = onCall(
         tx.get(unlockedRef),
       ]);
 
-      const existingMarkdown = unlockedSnap.data()?.markdown;
-      if (typeof existingMarkdown === "string" && existingMarkdown.trim()) {
+      const existingMarkdown = markdownForLocale({
+        data: unlockedSnap.data(),
+        locale,
+      });
+      if (existingMarkdown) {
         return {alreadyUnlocked: true, markdown: existingMarkdown};
       }
 
@@ -2288,6 +2460,8 @@ export const compareBreeds = onCall(
         reservedAt: admin.firestore.FieldValue.serverTimestamp(),
         breed1: breedA.name,
         breed2: breedB.name,
+        breed1Id: breedA.id,
+        breed2Id: breedB.id,
       });
 
       return {alreadyUnlocked: false, creditReserved: !hasUnlimited};
@@ -2301,7 +2475,7 @@ export const compareBreeds = onCall(
       logger.info(`Cache miss for ${docId}. Calling Gemini...`);
       const model = getGeminiModel(geminiApiKey.value());
       const prompt = `
-        You are an expert cynologist for the 'Dogality' app. Respond in English only.
+        You are an expert cynologist for the 'Dogality' app. Respond only in ${languageName(locale)}.
         Compare these two dog breeds using only the verified data below. Do not invent facts that conflict with it.
         ${comparisonBreedFacts(breedA)}
         ${comparisonBreedFacts(breedB)}
@@ -2310,6 +2484,7 @@ export const compareBreeds = onCall(
         Keep each section to 3–5 sentences maximum.
         Use exactly these sections in this order:
 
+        Translate every section heading naturally into ${languageName(locale)} while preserving this order:
         ## 🏆 Quick Comparison
         (A Markdown table with rows: Size, Energy Level, Grooming Needs, Trainability, Good with Kids, Best for)
         ## 🏠 Living Conditions
@@ -2328,6 +2503,7 @@ export const compareBreeds = onCall(
       if (!generatedMarkdown?.trim()) {
         throw new HttpsError("internal", "Comparison generation returned no content.");
       }
+      logAiUsage({operation: "comparison", locale, response: result.response});
 
       const markdown = await db.runTransaction(async (tx) => {
         const currentComparison = await tx.get(comparisonRef);
@@ -2339,7 +2515,13 @@ export const compareBreeds = onCall(
         tx.set(comparisonRef, {
           breed1: breedA.name,
           breed2: breedB.name,
-          markdown: generatedMarkdown,
+          breed1Id: breedA.id,
+          breed2Id: breedB.id,
+          ...localizedMarkdownFields({
+            existing: currentComparison.data(),
+            locale,
+            markdown: generatedMarkdown,
+          }),
           createdAt: admin.firestore.FieldValue.serverTimestamp(),
         });
         return generatedMarkdown;
@@ -2349,7 +2531,13 @@ export const compareBreeds = onCall(
         unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
         breed1: breedA.name,
         breed2: breedB.name,
-        markdown,
+        breed1Id: breedA.id,
+        breed2Id: breedB.id,
+        ...localizedMarkdownFields({
+          existing: undefined,
+          locale,
+          markdown,
+        }),
       });
 
       logger.info(

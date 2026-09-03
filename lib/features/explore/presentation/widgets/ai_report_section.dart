@@ -73,6 +73,8 @@ class AIReportSection extends StatelessWidget {
         await comparisonCubit.generateComparisonWithRetry(
           breedA.name,
           breedB.name,
+          breed1Id: breedA.id,
+          breed2Id: breedB.id,
           analyticsSource: analyticsSource,
         );
       }
@@ -87,6 +89,8 @@ class AIReportSection extends StatelessWidget {
       await comparisonCubit.generateComparison(
         breedA.name,
         breedB.name,
+        breed1Id: breedA.id,
+        breed2Id: breedB.id,
         analyticsSource: analyticsSource,
       );
     }
@@ -117,10 +121,13 @@ class AIReportSection extends StatelessWidget {
           );
 
           if (!context.mounted) return;
-          if (context.read<AuthCubit>().state.status == AuthStatus.authenticated) {
+          if (context.read<AuthCubit>().state.status ==
+              AuthStatus.authenticated) {
             await comparisonCubit.generateComparison(
               breedA.name,
               breedB.name,
+              breed1Id: breedA.id,
+              breed2Id: breedB.id,
               analyticsSource: analyticsSource,
             );
           } else {

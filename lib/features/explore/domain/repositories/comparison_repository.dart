@@ -5,10 +5,14 @@ import 'package:dogality/features/explore/data/models/comparison_result_model.da
 abstract class ComparisonRepository {
   Future<Result<ComparisonResultModel, AppFailure>> getComparison(
     String breed1,
-    String breed2,
-  );
+    String breed2, {
+    String? breed1Id,
+    String? breed2Id,
+  });
   Future<ComparisonResultModel?> getUnlockedReport(
     String breed1,
-    String breed2,
-  );
+    String breed2, {
+    String? breed1Id,
+    String? breed2Id,
+  });
 }

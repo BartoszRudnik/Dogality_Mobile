@@ -24,6 +24,8 @@ class BreedComparisonPage extends StatelessWidget {
         ..checkAvailability(
           breedA.name,
           breedB.name,
+          breed1Id: breedA.id,
+          breed2Id: breedB.id,
         ).ignore(),
       child: BreedComparisonScreen(
         breedA: breedA,
