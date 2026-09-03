@@ -1779,16 +1779,26 @@ export const getFamilyDecisionAddendum = onCall(
       sessionId,
       breedId,
     }).get();
-    const markdown = markdownForLocale({data: entitlement.data(), locale});
+    const entitlementData = entitlement.data();
+    const markdown = markdownForLocale({data: entitlementData, locale});
+    const fallback = firstAvailableMarkdown(entitlementData);
     if (!canAccessFamilyAddendum({
       isSessionParticipant: participantUidsForSession(session).includes(userId),
-      hasEntitlement: markdown != null,
+      hasEntitlement: fallback != null,
     })) {
       throw new HttpsError("permission-denied", "Family decision addendum is not unlocked.");
     }
     return {
       status: "success",
-      addendum: {...entitlement.data(), markdown, locale},
+      addendum: {
+        ...entitlementData,
+        // Keep the entitlement usable while a missing localized variant is
+        // prepared. This never opens another user's content or consumes a
+        // second credit.
+        markdown: markdown ?? fallback?.markdown,
+        locale: markdown == null ? fallback?.locale : locale,
+        requestedLocale: locale,
+      },
     };
   }
 );
