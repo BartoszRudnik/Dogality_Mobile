@@ -602,6 +602,78 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get tryAgain;
 
+  /// No description provided for @paywallReportPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR FREE REPORT PREVIEW'**
+  String get paywallReportPreview;
+
+  /// No description provided for @paywallComparisonPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR FREE COMPARISON PREVIEW'**
+  String get paywallComparisonPreview;
+
+  /// No description provided for @paywallOwnershipPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} ownership plan'**
+  String paywallOwnershipPlan(Object breedName);
+
+  /// No description provided for @paywallMatchWithBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentage}% match · {breedName}'**
+  String paywallMatchWithBreed(int percentage, Object breedName);
+
+  /// No description provided for @paywallWhyItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this could work for you'**
+  String get paywallWhyItWorks;
+
+  /// No description provided for @paywallConsider.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider: {warning}'**
+  String paywallConsider(Object warning);
+
+  /// No description provided for @paywallFullPlanPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.'**
+  String get paywallFullPlanPreview;
+
+  /// No description provided for @paywallComparisonPreviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have the factual snapshot. Unlock the expert verdict, the lifestyle trade-offs and the better fit for your home.'**
+  String get paywallComparisonPreviewDescription;
+
+  /// No description provided for @paywallPreparingComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your comparison'**
+  String get paywallPreparingComparison;
+
+  /// No description provided for @paywallPreparingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your report'**
+  String get paywallPreparingReport;
+
+  /// No description provided for @paywallPaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get paywallPaymentConfirmed;
+
+  /// No description provided for @paywallCompletingPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Completing your purchase'**
+  String get paywallCompletingPurchase;
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:

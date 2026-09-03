@@ -284,6 +284,50 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tryAgain => 'Spróbuj ponownie';
 
   @override
+  String get paywallReportPreview => 'BEZPŁATNY PODGLĄD RAPORTU';
+
+  @override
+  String get paywallComparisonPreview => 'BEZPŁATNY PODGLĄD PORÓWNANIA';
+
+  @override
+  String paywallOwnershipPlan(Object breedName) {
+    return 'Plan opieki nad $breedName';
+  }
+
+  @override
+  String paywallMatchWithBreed(int percentage, Object breedName) {
+    return '$percentage% dopasowania · $breedName';
+  }
+
+  @override
+  String get paywallWhyItWorks => 'Dlaczego to może pasować do Ciebie';
+
+  @override
+  String paywallConsider(Object warning) {
+    return 'Weź pod uwagę: $warning';
+  }
+
+  @override
+  String get paywallFullPlanPreview =>
+      'Odblokuj pełny plan: dopasowany trening, zdrowie i koszty oraz checklistę na pierwszy rok.';
+
+  @override
+  String get paywallComparisonPreviewDescription =>
+      'Masz już zestaw faktów. Odblokuj ekspercki werdykt, kompromisy związane ze stylem życia i lepsze dopasowanie do Twojego domu.';
+
+  @override
+  String get paywallPreparingComparison => 'Przygotowujemy Twoje porównanie';
+
+  @override
+  String get paywallPreparingReport => 'Przygotowujemy Twój raport';
+
+  @override
+  String get paywallPaymentConfirmed => 'Płatność potwierdzona';
+
+  @override
+  String get paywallCompletingPurchase => 'Finalizujemy Twój zakup';
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

@@ -279,6 +279,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryAgain => 'Try again';
 
   @override
+  String get paywallReportPreview => 'YOUR FREE REPORT PREVIEW';
+
+  @override
+  String get paywallComparisonPreview => 'YOUR FREE COMPARISON PREVIEW';
+
+  @override
+  String paywallOwnershipPlan(Object breedName) {
+    return '$breedName ownership plan';
+  }
+
+  @override
+  String paywallMatchWithBreed(int percentage, Object breedName) {
+    return '$percentage% match · $breedName';
+  }
+
+  @override
+  String get paywallWhyItWorks => 'Why this could work for you';
+
+  @override
+  String paywallConsider(Object warning) {
+    return 'Consider: $warning';
+  }
+
+  @override
+  String get paywallFullPlanPreview =>
+      'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.';
+
+  @override
+  String get paywallComparisonPreviewDescription =>
+      'You already have the factual snapshot. Unlock the expert verdict, the lifestyle trade-offs and the better fit for your home.';
+
+  @override
+  String get paywallPreparingComparison => 'Preparing your comparison';
+
+  @override
+  String get paywallPreparingReport => 'Preparing your report';
+
+  @override
+  String get paywallPaymentConfirmed => 'Payment confirmed';
+
+  @override
+  String get paywallCompletingPurchase => 'Completing your purchase';
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override
