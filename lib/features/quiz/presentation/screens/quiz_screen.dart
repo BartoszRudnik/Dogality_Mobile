@@ -5,6 +5,7 @@ import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:dogality/features/results/presentation/page/results_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,6 +24,7 @@ class QuizScreen extends HookWidget {
     final currentQuestionIndex = context.select<QuizCubit, int>(
       (cubit) => cubit.state.currentIndex,
     );
+    final l10n = context.l10n;
 
     useEffect(
       () {
@@ -69,18 +71,16 @@ class QuizScreen extends HookWidget {
             final shouldLeave = await showDialog<bool>(
               context: context,
               builder: (dialogContext) => AlertDialog(
-                title: const Text('Leave quiz?'),
-                content: const Text(
-                  'Your answers are saved, so you can continue from this question later.',
-                ),
+                title: Text(l10n.quizLeaveTitle),
+                content: Text(l10n.quizLeaveDescription),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: const Text('Keep going'),
+                    child: Text(l10n.quizKeepGoing),
                   ),
                   FilledButton(
                     onPressed: () => Navigator.of(dialogContext).pop(true),
-                    child: const Text('Leave'),
+                    child: Text(l10n.quizLeave),
                   ),
                 ],
               ),
@@ -99,7 +99,7 @@ class QuizScreen extends HookWidget {
             appBar: AppBar(
               elevation: 0,
               backgroundColor: Colors.transparent,
-              title: const Text('Your dog match'),
+              title: Text(l10n.quizTitle),
             ),
             body: SafeArea(
               child: Column(
@@ -112,7 +112,7 @@ class QuizScreen extends HookWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      'Quick answers now — change or resume anytime.',
+                      l10n.quizProgressHint,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Colors.grey[600],
                       ),
@@ -172,7 +172,7 @@ class QuizScreen extends HookWidget {
                         context.read<QuizCubit>().goBack();
                       },
                       icon: const Icon(Icons.undo_rounded, size: 18),
-                      label: const Text('Previous Question'),
+                      label: Text(l10n.quizPreviousQuestion),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.primary,
                       ),

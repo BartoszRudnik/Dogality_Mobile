@@ -374,6 +374,84 @@ abstract class AppLocalizations {
   /// **'Explore breeds'**
   String get onboardingExploreBreeds;
 
+  /// No description provided for @quizQuestionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String quizQuestionProgress(int current, int total);
+
+  /// No description provided for @quizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dog match'**
+  String get quizTitle;
+
+  /// No description provided for @quizProgressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick answers now – change or resume anytime.'**
+  String get quizProgressHint;
+
+  /// No description provided for @quizLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave quiz?'**
+  String get quizLeaveTitle;
+
+  /// No description provided for @quizLeaveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved, so you can continue from this question later.'**
+  String get quizLeaveDescription;
+
+  /// No description provided for @quizKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get quizKeepGoing;
+
+  /// No description provided for @quizLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get quizLeave;
+
+  /// No description provided for @quizPreviousQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous question'**
+  String get quizPreviousQuestion;
+
+  /// No description provided for @quizBuildingRecommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'Building your recommendation'**
+  String get quizBuildingRecommendation;
+
+  /// No description provided for @quizMatchingHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching your home and living space…'**
+  String get quizMatchingHome;
+
+  /// No description provided for @quizCheckingActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking activity and time needs…'**
+  String get quizCheckingActivity;
+
+  /// No description provided for @quizFactoringExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Factoring in your dog experience…'**
+  String get quizFactoringExperience;
+
+  /// No description provided for @quizHighlightingTradeoffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlighting the trade-offs to consider…'**
+  String get quizHighlightingTradeoffs;
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:

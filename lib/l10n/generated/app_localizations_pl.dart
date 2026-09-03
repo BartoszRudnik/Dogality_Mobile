@@ -149,6 +149,52 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onboardingExploreBreeds => 'Przeglądaj rasy';
 
   @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Pytanie $current z $total';
+  }
+
+  @override
+  String get quizTitle => 'Twoje dopasowanie psa';
+
+  @override
+  String get quizProgressHint =>
+      'Odpowiedz teraz szybko — możesz zmienić odpowiedzi lub wrócić później.';
+
+  @override
+  String get quizLeaveTitle => 'Opuścić quiz?';
+
+  @override
+  String get quizLeaveDescription =>
+      'Twoje odpowiedzi są zapisane, więc możesz wrócić do tego pytania później.';
+
+  @override
+  String get quizKeepGoing => 'Kontynuuj';
+
+  @override
+  String get quizLeave => 'Opuść';
+
+  @override
+  String get quizPreviousQuestion => 'Poprzednie pytanie';
+
+  @override
+  String get quizBuildingRecommendation => 'Tworzymy Twoją rekomendację';
+
+  @override
+  String get quizMatchingHome => 'Dopasowujemy Twój dom i przestrzeń…';
+
+  @override
+  String get quizCheckingActivity =>
+      'Sprawdzamy potrzeby dotyczące aktywności i czasu…';
+
+  @override
+  String get quizFactoringExperience =>
+      'Uwzględniamy Twoje doświadczenie z psami…';
+
+  @override
+  String get quizHighlightingTradeoffs =>
+      'Wskazujemy kompromisy, które warto rozważyć…';
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

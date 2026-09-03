@@ -1,4 +1,5 @@
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class QuizHeader extends StatelessWidget {
@@ -29,7 +30,10 @@ class QuizHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Question ${currentIndex + 1} of $quizQuestionsLength',
+                context.l10n.quizQuestionProgress(
+                  currentIndex + 1,
+                  quizQuestionsLength,
+                ),
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: textColor,
                   fontSize: 14,
