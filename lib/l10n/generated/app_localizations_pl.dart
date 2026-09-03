@@ -195,6 +195,75 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wskazujemy kompromisy, które warto rozważyć…';
 
   @override
+  String get paywallUnlockComparison => 'Odblokuj eksperckie porównanie';
+
+  @override
+  String get paywallUnlockPlan => 'Odblokuj pełny plan decyzji';
+
+  @override
+  String get paywallComparisonOneCredit =>
+      'Jeden kredyt odblokowuje tę parę. Bez subskrypcji.';
+
+  @override
+  String get paywallOneTimeCredits => 'Kredyty jednorazowe. Bez subskrypcji.';
+
+  @override
+  String get paywallComparisonBenefitVerdict =>
+      'Jasny werdykt dla każdego stylu życia';
+
+  @override
+  String get paywallComparisonBenefitNeeds =>
+      'Energia, trening i potrzeby domu obok siebie';
+
+  @override
+  String get paywallComparisonBenefitTradeoffs =>
+      'Praktyczne kompromisy przed decyzją';
+
+  @override
+  String get paywallPlanBenefitFit =>
+      'Spersonalizowane dopasowanie i ważne zastrzeżenia';
+
+  @override
+  String get paywallPlanBenefitGuidance =>
+      'Wskazówki dotyczące treningu, zdrowia i kosztów';
+
+  @override
+  String get paywallPlanBenefitChecklist => 'Lista na pierwszy rok opieki';
+
+  @override
+  String get paywallStarterPack => '🐾 Pakiet startowy';
+
+  @override
+  String get paywallStarterSubtitle =>
+      '1 raport AI · najprostszy sposób na start';
+
+  @override
+  String get paywallDecisionPack => '🏆 Pakiet decyzyjny';
+
+  @override
+  String get paywallDecisionSubtitle => '5 raportów AI';
+
+  @override
+  String get paywallBestValue => 'NAJLEPSZA WARTOŚĆ';
+
+  @override
+  String paywallPerReport(Object price) {
+    return '$price za raport';
+  }
+
+  @override
+  String paywallBuyFor(Object price) {
+    return 'Kup za $price';
+  }
+
+  @override
+  String get paywallSelectPack => 'Wybierz pakiet';
+
+  @override
+  String get paywallCreditsNeverExpire =>
+      'Kredyty nie wygasają. Bez opłat cyklicznych.';
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

@@ -193,6 +193,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highlighting the trade-offs to consider…';
 
   @override
+  String get paywallUnlockComparison => 'Unlock your expert comparison';
+
+  @override
+  String get paywallUnlockPlan => 'Unlock your full decision plan';
+
+  @override
+  String get paywallComparisonOneCredit =>
+      'One credit unlocks this pair. No subscription.';
+
+  @override
+  String get paywallOneTimeCredits => 'One-time credits. No subscription.';
+
+  @override
+  String get paywallComparisonBenefitVerdict =>
+      'Clear verdict for each owner lifestyle';
+
+  @override
+  String get paywallComparisonBenefitNeeds =>
+      'Side-by-side energy, training and home needs';
+
+  @override
+  String get paywallComparisonBenefitTradeoffs =>
+      'Practical trade-offs before you decide';
+
+  @override
+  String get paywallPlanBenefitFit => 'Personalized fit and deal breakers';
+
+  @override
+  String get paywallPlanBenefitGuidance => 'Training, health and cost guidance';
+
+  @override
+  String get paywallPlanBenefitChecklist => 'First-year ownership checklist';
+
+  @override
+  String get paywallStarterPack => '🐾 Starter Pack';
+
+  @override
+  String get paywallStarterSubtitle => '1 AI Report · the easiest way to start';
+
+  @override
+  String get paywallDecisionPack => '🏆 Decision Pack';
+
+  @override
+  String get paywallDecisionSubtitle => '5 AI Reports';
+
+  @override
+  String get paywallBestValue => 'BEST VALUE';
+
+  @override
+  String paywallPerReport(Object price) {
+    return '$price per report';
+  }
+
+  @override
+  String paywallBuyFor(Object price) {
+    return 'Buy for $price';
+  }
+
+  @override
+  String get paywallSelectPack => 'Select a pack';
+
+  @override
+  String get paywallCreditsNeverExpire =>
+      'Credits never expire. No recurring charges.';
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override

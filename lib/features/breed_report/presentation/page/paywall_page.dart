@@ -9,6 +9,7 @@ import 'package:dogality/features/breed_report/presentation/widget/package_card.
 import 'package:dogality/features/breed_report/presentation/widget/pending_credit_confirmation_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -67,6 +68,7 @@ class PaywallPage extends HookWidget {
     final purchaseProgress = useState(_PurchaseProgress.purchasing);
 
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final isComparison = comparisonPreview != null;
 
     Future<void> fetchOfferings() async {
@@ -372,8 +374,8 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 16),
                   Text(
                     isComparison
-                        ? 'Unlock your expert comparison'
-                        : 'Unlock your full decision plan',
+                        ? l10n.paywallUnlockComparison
+                        : l10n.paywallUnlockPlan,
                     style: theme.textTheme.displaySmall?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -382,8 +384,8 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 8),
                   Text(
                     isComparison
-                        ? 'One credit unlocks this pair. No subscription.'
-                        : 'One-time credits. No subscription.',
+                        ? l10n.paywallComparisonOneCredit
+                        : l10n.paywallOneTimeCredits,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white60,
                     ),
@@ -399,18 +401,18 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 24),
                   BenefitRow(
                     text: isComparison
-                        ? 'Clear verdict for each owner lifestyle'
-                        : 'Personalized fit and deal breakers',
+                        ? l10n.paywallComparisonBenefitVerdict
+                        : l10n.paywallPlanBenefitFit,
                   ),
                   BenefitRow(
                     text: isComparison
-                        ? 'Side-by-side energy, training and home needs'
-                        : 'Training, health and cost guidance',
+                        ? l10n.paywallComparisonBenefitNeeds
+                        : l10n.paywallPlanBenefitGuidance,
                   ),
                   BenefitRow(
                     text: isComparison
-                        ? 'Practical trade-offs before you decide'
-                        : 'First-year ownership checklist',
+                        ? l10n.paywallComparisonBenefitTradeoffs
+                        : l10n.paywallPlanBenefitChecklist,
                   ),
                   const SizedBox(height: 28),
                   if (isLoading.value)
@@ -431,11 +433,13 @@ class PaywallPage extends HookWidget {
                   else if (packagesReady) ...[
                     if (starterPackage.value != null)
                       PackageCard(
-                        title: '🐾 Starter Pack',
-                        subtitle: '1 AI Report · the easiest way to start',
+                        title: l10n.paywallStarterPack,
+                        subtitle: l10n.paywallStarterSubtitle,
                         priceString:
                             starterPackage.value!.storeProduct.priceString,
-                        unitPriceString: '${starterUnitPrice!} per report',
+                        unitPriceString: l10n.paywallPerReport(
+                          starterUnitPrice!,
+                        ),
                         isSelected:
                             selectedPackage.value == starterPackage.value,
                         onTap: () => selectPackage(starterPackage.value!),
@@ -443,15 +447,17 @@ class PaywallPage extends HookWidget {
                     const SizedBox(height: 12),
                     if (decisionPackage.value != null)
                       PackageCard(
-                        title: '🏆 Decision Pack',
-                        subtitle: '5 AI Reports',
+                        title: l10n.paywallDecisionPack,
+                        subtitle: l10n.paywallDecisionSubtitle,
                         priceString:
                             decisionPackage.value!.storeProduct.priceString,
-                        unitPriceString: '${decisionUnitPrice!} per report',
+                        unitPriceString: l10n.paywallPerReport(
+                          decisionUnitPrice!,
+                        ),
                         savingsText: decisionSavings,
                         isSelected:
                             selectedPackage.value == decisionPackage.value,
-                        badge: 'BEST VALUE',
+                        badge: l10n.paywallBestValue,
                         onTap: () => selectPackage(decisionPackage.value!),
                       ),
                     const SizedBox(height: 20),
@@ -473,8 +479,13 @@ class PaywallPage extends HookWidget {
                         ),
                         child: Text(
                           selectedPackage.value != null
-                              ? 'Buy for ${selectedPackage.value!.storeProduct.priceString}'
-                              : 'Select a pack',
+                              ? l10n.paywallBuyFor(
+                                  selectedPackage
+                                      .value!
+                                      .storeProduct
+                                      .priceString,
+                                )
+                              : l10n.paywallSelectPack,
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -487,7 +498,7 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 16),
                   Center(
                     child: Text(
-                      'Credits never expire. No recurring charges.',
+                      l10n.paywallCreditsNeverExpire,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white38,
                       ),

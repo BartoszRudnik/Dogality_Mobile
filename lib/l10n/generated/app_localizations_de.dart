@@ -195,6 +195,75 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wichtige Abwägungen werden hervorgehoben…';
 
   @override
+  String get paywallUnlockComparison => 'Schalte deinen Expertenvergleich frei';
+
+  @override
+  String get paywallUnlockPlan =>
+      'Schalte deinen vollständigen Entscheidungsplan frei';
+
+  @override
+  String get paywallComparisonOneCredit =>
+      'Ein Credit schaltet dieses Paar frei. Kein Abo.';
+
+  @override
+  String get paywallOneTimeCredits => 'Einmalige Credits. Kein Abo.';
+
+  @override
+  String get paywallComparisonBenefitVerdict =>
+      'Klares Urteil für jeden Lebensstil';
+
+  @override
+  String get paywallComparisonBenefitNeeds =>
+      'Energie, Training und Wohnbedarf im direkten Vergleich';
+
+  @override
+  String get paywallComparisonBenefitTradeoffs =>
+      'Praktische Abwägungen vor deiner Entscheidung';
+
+  @override
+  String get paywallPlanBenefitFit =>
+      'Persönliche Passung und mögliche Ausschlusskriterien';
+
+  @override
+  String get paywallPlanBenefitGuidance =>
+      'Training, Gesundheit und Kosten im Überblick';
+
+  @override
+  String get paywallPlanBenefitChecklist => 'Checkliste für das erste Jahr';
+
+  @override
+  String get paywallStarterPack => '🐾 Starterpaket';
+
+  @override
+  String get paywallStarterSubtitle => '1 KI-Bericht · der einfachste Einstieg';
+
+  @override
+  String get paywallDecisionPack => '🏆 Entscheidungspaket';
+
+  @override
+  String get paywallDecisionSubtitle => '5 KI-Berichte';
+
+  @override
+  String get paywallBestValue => 'BESTER WERT';
+
+  @override
+  String paywallPerReport(Object price) {
+    return '$price pro Bericht';
+  }
+
+  @override
+  String paywallBuyFor(Object price) {
+    return 'Für $price kaufen';
+  }
+
+  @override
+  String get paywallSelectPack => 'Paket auswählen';
+
+  @override
+  String get paywallCreditsNeverExpire =>
+      'Credits verfallen nicht. Keine wiederkehrenden Kosten.';
+
+  @override
   String get pdfTagline => 'Finde deinen perfekten Begleiter';
 
   @override

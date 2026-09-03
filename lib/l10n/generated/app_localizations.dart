@@ -452,6 +452,120 @@ abstract class AppLocalizations {
   /// **'Highlighting the trade-offs to consider…'**
   String get quizHighlightingTradeoffs;
 
+  /// No description provided for @paywallUnlockComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your expert comparison'**
+  String get paywallUnlockComparison;
+
+  /// No description provided for @paywallUnlockPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your full decision plan'**
+  String get paywallUnlockPlan;
+
+  /// No description provided for @paywallComparisonOneCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'One credit unlocks this pair. No subscription.'**
+  String get paywallComparisonOneCredit;
+
+  /// No description provided for @paywallOneTimeCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time credits. No subscription.'**
+  String get paywallOneTimeCredits;
+
+  /// No description provided for @paywallComparisonBenefitVerdict.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear verdict for each owner lifestyle'**
+  String get paywallComparisonBenefitVerdict;
+
+  /// No description provided for @paywallComparisonBenefitNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Side-by-side energy, training and home needs'**
+  String get paywallComparisonBenefitNeeds;
+
+  /// No description provided for @paywallComparisonBenefitTradeoffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Practical trade-offs before you decide'**
+  String get paywallComparisonBenefitTradeoffs;
+
+  /// No description provided for @paywallPlanBenefitFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized fit and deal breakers'**
+  String get paywallPlanBenefitFit;
+
+  /// No description provided for @paywallPlanBenefitGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Training, health and cost guidance'**
+  String get paywallPlanBenefitGuidance;
+
+  /// No description provided for @paywallPlanBenefitChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'First-year ownership checklist'**
+  String get paywallPlanBenefitChecklist;
+
+  /// No description provided for @paywallStarterPack.
+  ///
+  /// In en, this message translates to:
+  /// **'🐾 Starter Pack'**
+  String get paywallStarterPack;
+
+  /// No description provided for @paywallStarterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1 AI Report · the easiest way to start'**
+  String get paywallStarterSubtitle;
+
+  /// No description provided for @paywallDecisionPack.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 Decision Pack'**
+  String get paywallDecisionPack;
+
+  /// No description provided for @paywallDecisionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5 AI Reports'**
+  String get paywallDecisionSubtitle;
+
+  /// No description provided for @paywallBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get paywallBestValue;
+
+  /// No description provided for @paywallPerReport.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per report'**
+  String paywallPerReport(Object price);
+
+  /// No description provided for @paywallBuyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy for {price}'**
+  String paywallBuyFor(Object price);
+
+  /// No description provided for @paywallSelectPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a pack'**
+  String get paywallSelectPack;
+
+  /// No description provided for @paywallCreditsNeverExpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits never expire. No recurring charges.'**
+  String get paywallCreditsNeverExpire;
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:
