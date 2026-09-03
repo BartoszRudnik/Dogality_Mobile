@@ -170,5 +170,91 @@
         ]
       }
     }
+  },
+  "focus_basic": {
+    "title": "Skupienie i kontakt wzrokowy",
+    "description": "Naucz psa patrzeć na Ciebie na sygnał — to podstawa każdego treningu.",
+    "sessions": {
+      "focus_001": {
+        "title": "Gra w imię",
+        "tip": "Wypowiedz imię raz. Powtarzanie uczy psa je ignorować.",
+        "steps": [
+          "Usiądź z psem w cichym pokoju, bez rozproszeń.",
+          "Poczekaj, aż pies odwróci od Ciebie wzrok.",
+          "Powiedz jego imię tylko raz — samo imię, nic więcej.",
+          "Gdy tylko nawiąże kontakt wzrokowy, powiedz „tak!” i podaj smakołyk.",
+          "Odwróć wzrok. Poczekaj, aż pies także spojrzy gdzie indziej. Powtórz.",
+          "Wykonaj 20 powtórzeń. Sesja gotowa."
+        ]
+      },
+      "focus_002": {
+        "title": "Patrz na mnie",
+        "tip": "Wydłużaj czas powoli: sekunda w tym tygodniu, pięć sekund w następnym.",
+        "steps": [
+          "Trzymaj smakołyk na wysokości oczu, między dwoma palcami.",
+          "Pies będzie patrzył na smakołyk — spokojnie poczekaj.",
+          "Gdy przeniesie wzrok ze smakołyku na TWOJE oczy, powiedz „tak!” i nagródź.",
+          "Stopniowo wydłużaj czas między kontaktem wzrokowym a nagrodą.",
+          "Cel: trzy sekundy kontaktu wzrokowego pod koniec tej sesji.",
+          "Wykonaj 15 powtórzeń."
+        ]
+      },
+      "focus_003": {
+        "title": "Skupienie mimo rozproszeń",
+        "tip": "Jeśli psu się nie udaje, zadanie było za trudne za szybko. Wróć do łatwiejszego miejsca.",
+        "steps": [
+          "Przenieś ćwiczenie skupienia na zewnątrz albo w miejsce z lekkimi rozproszeniami.",
+          "Poproś o kontakt wzrokowy słowami „patrz na mnie”.",
+          "Na początku nagradzaj szybko — liczy się nawet sekunda skupienia.",
+          "Na zewnątrz stopniowo buduj do pięciu sekund ciągłego kontaktu wzrokowego.",
+          "Jeśli pies nie potrafi się skupić, odejdź dalej od rozproszenia.",
+          "10 udanych powtórzeń oznacza koniec sesji."
+        ]
+      },
+      "focus_004": {
+        "title": "Znajdź moją dłoń",
+        "tip": "Prosty target dłoni daje psu łatwy sposób, aby ponownie połączyć się z Tobą.",
+        "steps": [
+          "Wyciągnij otwartą dłoń kilka centymetrów od nosa psa.",
+          "Gdy dotknie jej nosem, powiedz „tak!” i nagródź.",
+          "Powoli przesuń dłoń na boki i nagradzaj każde dotknięcie.",
+          "Ćwiczenie ma być krótkie i zabawne.",
+          "Wykonaj 15 udanych dotknięć dłoni."
+        ]
+      },
+      "focus_005": {
+        "title": "Zostaw smakołyk",
+        "tip": "Odwrócenie wzroku od pokusy jest ważną formą samokontroli.",
+        "steps": [
+          "Trzymaj mniej atrakcyjny smakołyk w zamkniętej pięści.",
+          "Poczekaj w ciszy, aż pies choć na sekundę przestanie interesować się Twoją dłonią.",
+          "Powiedz „tak!” i nagródź z drugiej ręki.",
+          "Otwórz pięść dopiero wtedy, gdy pies konsekwentnie odwraca wzrok.",
+          "Przećwicz 10 spokojnych powtórzeń."
+        ]
+      },
+      "focus_006": {
+        "title": "Skupienie przed drzwiami",
+        "tip": "Ćwicz uwagę przed pojawieniem się ekscytacji, nie gdy już przejmie kontrolę.",
+        "steps": [
+          "Stań kilka kroków od drzwi wewnętrznych lub wejściowych.",
+          "Poproś o kontakt wzrokowy, zanim dotkniesz klamki.",
+          "Nagródź, uchyl lekko drzwi i poproś ponownie.",
+          "Zamknij drzwi i zacznij od nowa, jeśli pies wyrywa się do przodu.",
+          "Wykonaj sześć spokojnych podejść do drzwi."
+        ]
+      },
+      "focus_007": {
+        "title": "Skupienie w codziennym życiu",
+        "tip": "Wykorzystuj krótkie momenty kontaktu w ciągu dnia zamiast jednego długiego ćwiczenia.",
+        "steps": [
+          "Wybierz trzy codzienne momenty: przed jedzeniem, spacerem i zabawą.",
+          "W każdym z nich poproś o sekundę kontaktu wzrokowego.",
+          "Nagródź tym, z czego pies właśnie miał skorzystać.",
+          "Nie komplikuj hasła i wypowiadaj je tylko raz.",
+          "Zauważ, w którym momencie pies najszybciej nawiązuje kontakt."
+        ]
+      }
+    }
   }
 }
