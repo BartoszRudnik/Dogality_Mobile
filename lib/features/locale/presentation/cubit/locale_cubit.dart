@@ -36,13 +36,15 @@ class LocaleCubit extends HydratedCubit<LocaleState> {
   /// The language sent to backend content APIs. An unsupported system locale
   /// deliberately resolves to English, matching MaterialApp's fallback.
   String get contentLanguageCode {
-    final selected = state.selectedLocale;
-    if (selected != null) return selected.languageCode;
-
-    return AppLocale.fromLanguageCode(
+    final resolved =
+        state.selectedLocale ??
+        AppLocale.fromLanguageCode(
           WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-        )?.languageCode ??
-        AppLocale.fallback.languageCode;
+        ) ??
+        AppLocale.fallback;
+    return state.enabledLocales.contains(resolved)
+        ? resolved.languageCode
+        : AppLocale.fallback.languageCode;
   }
 
   @override
