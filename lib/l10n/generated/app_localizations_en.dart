@@ -149,6 +149,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingExploreBreeds => 'Explore breeds';
 
   @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get quizTitle => 'Your dog match';
+
+  @override
+  String get quizProgressHint =>
+      'Quick answers now – change or resume anytime.';
+
+  @override
+  String get quizLeaveTitle => 'Leave quiz?';
+
+  @override
+  String get quizLeaveDescription =>
+      'Your answers are saved, so you can continue from this question later.';
+
+  @override
+  String get quizKeepGoing => 'Keep going';
+
+  @override
+  String get quizLeave => 'Leave';
+
+  @override
+  String get quizPreviousQuestion => 'Previous question';
+
+  @override
+  String get quizBuildingRecommendation => 'Building your recommendation';
+
+  @override
+  String get quizMatchingHome => 'Matching your home and living space…';
+
+  @override
+  String get quizCheckingActivity => 'Checking activity and time needs…';
+
+  @override
+  String get quizFactoringExperience => 'Factoring in your dog experience…';
+
+  @override
+  String get quizHighlightingTradeoffs =>
+      'Highlighting the trade-offs to consider…';
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override

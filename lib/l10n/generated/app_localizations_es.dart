@@ -149,6 +149,52 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingExploreBreeds => 'Explorar razas';
 
   @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Pregunta $current de $total';
+  }
+
+  @override
+  String get quizTitle => 'Tu coincidencia ideal';
+
+  @override
+  String get quizProgressHint =>
+      'Responde rápido ahora; puedes cambiar o retomar cuando quieras.';
+
+  @override
+  String get quizLeaveTitle => '¿Salir del cuestionario?';
+
+  @override
+  String get quizLeaveDescription =>
+      'Tus respuestas están guardadas, así que puedes continuar desde esta pregunta más tarde.';
+
+  @override
+  String get quizKeepGoing => 'Seguir';
+
+  @override
+  String get quizLeave => 'Salir';
+
+  @override
+  String get quizPreviousQuestion => 'Pregunta anterior';
+
+  @override
+  String get quizBuildingRecommendation =>
+      'Estamos preparando tu recomendación';
+
+  @override
+  String get quizMatchingHome => 'Analizando tu hogar y espacio…';
+
+  @override
+  String get quizCheckingActivity => 'Revisando actividad y tiempo disponible…';
+
+  @override
+  String get quizFactoringExperience =>
+      'Considerando tu experiencia con perros…';
+
+  @override
+  String get quizHighlightingTradeoffs =>
+      'Destacando los aspectos a tener en cuenta…';
+
+  @override
   String get pdfTagline => 'Encuentra a tu compañero ideal';
 
   @override
