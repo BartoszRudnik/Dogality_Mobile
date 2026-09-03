@@ -1,6 +1,9 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
+import 'package:dogality/features/locale/domain/app_locale.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/settings/presentation/pages/changelog_page.dart';
@@ -9,6 +12,7 @@ import 'package:dogality/features/settings/presentation/widgets/settings_page_se
 import 'package:dogality/features/settings/presentation/widgets/settings_page_settings_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,13 +23,14 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeCubit = context.watch<ThemeCubit>();
+    final localeState = context.watch<LocaleCubit>().state;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Settings',
+          context.l10n.settings,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -37,28 +42,28 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const SettingsPageSectionHeader(title: 'Account'),
+          SettingsPageSectionHeader(title: context.l10n.account),
           const ProfileSection(),
-          const SettingsPageSectionHeader(title: 'Appearance'),
+          SettingsPageSectionHeader(title: context.l10n.appearance),
           SettingsPageSettingsTile(
             icon: isDark ? Icons.dark_mode : Icons.light_mode,
-            title: 'Theme',
-            subtitle: _getThemeName(themeCubit.state),
+            title: context.l10n.theme,
+            subtitle: _getThemeName(context, themeCubit.state),
             trailing: DropdownButton<ThemeMode>(
               value: themeCubit.state,
               underline: const SizedBox(),
-              items: const [
+              items: [
                 DropdownMenuItem(
                   value: ThemeMode.system,
-                  child: Text('System'),
+                  child: Text(context.l10n.systemDefault),
                 ),
                 DropdownMenuItem(
                   value: ThemeMode.light,
-                  child: Text('Light'),
+                  child: Text(context.l10n.light),
                 ),
                 DropdownMenuItem(
                   value: ThemeMode.dark,
-                  child: Text('Dark'),
+                  child: Text(context.l10n.dark),
                 ),
               ],
               onChanged: (val) {
@@ -66,26 +71,36 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
           ),
+          SettingsPageSettingsTile(
+            icon: Icons.language_rounded,
+            title: context.l10n.language,
+            subtitle: _localeName(
+              context,
+              localeState.selectedLocale,
+              isSystemDefault: localeState.selectedLocale == null,
+            ),
+            onTap: () => _showLanguagePicker(context),
+          ),
           const SizedBox(height: 24),
-          const SettingsPageSectionHeader(title: 'Data & Storage'),
+          SettingsPageSectionHeader(title: context.l10n.dataAndStorage),
           SettingsPageSettingsTile(
             icon: Icons.delete_outline,
-            title: 'Clear Search History',
-            subtitle: 'Remove all saved breeds and quiz results',
+            title: context.l10n.clearSearchHistory,
+            subtitle: context.l10n.clearSearchHistorySubtitle,
             iconColor: AppColors.error,
             onTap: () => _showClearDataDialog(context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.refresh,
-            title: 'Reset Quiz',
-            subtitle: 'Clear current quiz progress',
+            title: context.l10n.resetQuiz,
+            subtitle: context.l10n.resetQuizSubtitle,
             onTap: () {
               context.read<QuizCubit>().resetQuiz();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                   content: Text(
-                    'Quiz reset successful',
-                    style: TextStyle(color: AppColors.textDarkPrimary),
+                    context.l10n.quizResetSuccessful,
+                    style: const TextStyle(color: AppColors.textDarkPrimary),
                   ),
                   behavior: SnackBarBehavior.fixed,
                   backgroundColor: AppColors.secondary,
@@ -94,18 +109,18 @@ class SettingsScreen extends StatelessWidget {
             },
           ),
           const SizedBox(height: 24),
-          const SettingsPageSectionHeader(title: 'Support'),
+          SettingsPageSectionHeader(title: context.l10n.support),
           const SizedBox(height: 8),
           SettingsPageSettingsTile(
             icon: Icons.mail_outline,
-            title: 'Contact us',
-            subtitle: 'Send feedback or report bugs',
+            title: context.l10n.contactUs,
+            subtitle: context.l10n.contactUsSubtitle,
             onTap: () => sl<MailLauncherService>().sendFeedback(context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.feed_outlined,
-            title: 'Changelog',
-            subtitle: "See what's new in Dogality",
+            title: context.l10n.changelog,
+            subtitle: context.l10n.changelogSubtitle,
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(
@@ -115,68 +130,75 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const SettingsPageSectionHeader(title: 'About'),
+          SettingsPageSectionHeader(title: context.l10n.about),
           SettingsPageSettingsTile(
             icon: Icons.privacy_tip_outlined,
-            title: 'Privacy Policy',
-            onTap: () => _launchUrl('https://bartoszrudnik.github.io/dogality/privacy_policy', context),
+            title: context.l10n.privacyPolicy,
+            onTap: () => _launchUrl(
+              'https://bartoszrudnik.github.io/dogality/privacy_policy',
+              context,
+            ),
           ),
           SettingsPageSettingsTile(
             icon: Icons.description_outlined,
-            title: 'Terms of Service',
-            onTap: () => _launchUrl('https://bartoszrudnik.github.io/dogality/terms_of_service', context),
+            title: context.l10n.termsOfService,
+            onTap: () => _launchUrl(
+              'https://bartoszrudnik.github.io/dogality/terms_of_service',
+              context,
+            ),
           ),
-          const SettingsPageSettingsTile(
+          SettingsPageSettingsTile(
             icon: Icons.info_outline,
-            title: 'Version',
+            title: context.l10n.version,
             subtitle: '1.0.0 (Build 1)',
-            trailing: SizedBox.shrink(),
+            trailing: const SizedBox.shrink(),
           ),
         ],
       ),
     );
   }
 
-  String _getThemeName(ThemeMode mode) {
+  String _getThemeName(BuildContext context, ThemeMode mode) {
     switch (mode) {
       case ThemeMode.system:
-        return 'System Default';
+        return context.l10n.systemDefault;
       case ThemeMode.light:
-        return 'Light Mode';
+        return context.l10n.light;
       case ThemeMode.dark:
-        return 'Dark Mode';
+        return context.l10n.dark;
     }
   }
 
   Future<void> _showClearDataDialog(BuildContext context) async {
+    final l10n = context.l10n;
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Clear all data?'),
-        content: const Text(
-          'This will permanently delete all your saved breeds and quiz results. This action cannot be undone.',
-        ),
+        title: Text(l10n.clearAllDataTitle),
+        content: Text(l10n.clearAllDataMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
               final historyCubit = context.read<BreedsHistoryCubit>();
-              final quizSessionHistoryCubit = context.read<QuizSessionHistoryCubit>();
+              final quizSessionHistoryCubit = context
+                  .read<QuizSessionHistoryCubit>();
               final navigator = Navigator.of(context);
               final scaffoldMessenger = ScaffoldMessenger.of(context);
 
               await historyCubit.clearAll();
               await quizSessionHistoryCubit.clearAll();
 
+              if (!context.mounted) return;
               navigator.pop();
               scaffoldMessenger.showSnackBar(
-                const SnackBar(
+                SnackBar(
                   content: Text(
-                    'Data cleared',
-                    style: TextStyle(color: AppColors.textDarkPrimary),
+                    l10n.dataCleared,
+                    style: const TextStyle(color: AppColors.textDarkPrimary),
                   ),
                   behavior: SnackBarBehavior.fixed,
                   backgroundColor: AppColors.secondary,
@@ -184,7 +206,7 @@ class SettingsScreen extends StatelessWidget {
               );
             },
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -202,7 +224,7 @@ class SettingsScreen extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Could not launch $url',
+              context.l10n.couldNotLaunchUrl,
             ),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.fixed,
@@ -218,4 +240,124 @@ class SettingsScreen extends StatelessWidget {
       }
     }
   }
+
+  Future<void> _showLanguagePicker(BuildContext context) async {
+    final cubit = context.read<LocaleCubit>();
+
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => BlocProvider.value(
+        value: cubit,
+        child: _LanguagePicker(
+          onSelected: (locale) async {
+            if (locale == null) {
+              cubit.selectSystemDefault();
+            } else {
+              cubit.selectLocale(locale);
+            }
+
+            final languageCode =
+                locale?.languageCode ??
+                View.of(context).platformDispatcher.locale.languageCode;
+            await sl<AnalyticsService>().logLanguageChanged(
+              languageCode:
+                  AppLocale.fromLanguageCode(languageCode)?.languageCode ??
+                  AppLocale.fallback.languageCode,
+              isSystemDefault: locale == null,
+            );
+            if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+          },
+        ),
+      ),
+    );
+  }
+
+  String _localeName(
+    BuildContext context,
+    AppLocale? locale, {
+    required bool isSystemDefault,
+  }) {
+    if (isSystemDefault) return context.l10n.systemDefault;
+    return _languageName(context, locale!);
+  }
+
+  static String _languageName(BuildContext context, AppLocale locale) {
+    return switch (locale) {
+      AppLocale.english => context.l10n.english,
+      AppLocale.spanish => context.l10n.spanish,
+      AppLocale.french => context.l10n.french,
+      AppLocale.german => context.l10n.german,
+      AppLocale.polish => context.l10n.polish,
+    };
+  }
+}
+
+class _LanguagePicker extends StatelessWidget {
+  const _LanguagePicker({required this.onSelected});
+
+  final ValueChanged<AppLocale?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final localeState = context.watch<LocaleCubit>().state;
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.l10n.selectLanguage,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              context.l10n.languageSelectionHint,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 12),
+            _LanguageOption(
+              label: context.l10n.systemDefault,
+              isSelected: localeState.selectedLocale == null,
+              onTap: () => onSelected(null),
+            ),
+            for (final locale in AppLocale.values)
+              if (localeState.enabledLocales.contains(locale))
+                _LanguageOption(
+                  label: SettingsScreen._languageName(context, locale),
+                  isSelected: localeState.selectedLocale == locale,
+                  onTap: () => onSelected(locale),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageOption extends StatelessWidget {
+  const _LanguageOption({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    minVerticalPadding: 8,
+    onTap: onTap,
+    leading: Icon(
+      isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
+      color: isSelected ? Theme.of(context).colorScheme.primary : null,
+    ),
+    title: Text(label),
+  );
 }

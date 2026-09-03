@@ -1,0 +1,134 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Dogality';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get systemDefault => 'System default';
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get dataAndStorage => 'Data & Storage';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get clearSearchHistory => 'Clear Search History';
+
+  @override
+  String get clearSearchHistorySubtitle =>
+      'Remove all saved breeds and quiz results';
+
+  @override
+  String get resetQuiz => 'Reset Quiz';
+
+  @override
+  String get resetQuizSubtitle => 'Clear current quiz progress';
+
+  @override
+  String get quizResetSuccessful => 'Quiz reset successful';
+
+  @override
+  String get contactUs => 'Contact us';
+
+  @override
+  String get contactUsSubtitle => 'Send feedback or report bugs';
+
+  @override
+  String get changelog => 'Changelog';
+
+  @override
+  String get changelogSubtitle => 'See what\'s new in Dogality';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get clearAllDataTitle => 'Clear all data?';
+
+  @override
+  String get clearAllDataMessage =>
+      'This will permanently delete all your saved breeds and quiz results. This action cannot be undone.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get dataCleared => 'Data cleared';
+
+  @override
+  String get noInternetConnection =>
+      'No internet connection. You are operating in offline mode.';
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String get connectionRestored => 'Connection restored';
+
+  @override
+  String get couldNotLaunchUrl => 'Could not open this link.';
+
+  @override
+  String get selectLanguage => 'App language';
+
+  @override
+  String get languageSelectionHint =>
+      'Choose the language used across Dogality. AI reports are translated only when you open an unlocked report in a new language.';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get spanish => 'Spanish';
+
+  @override
+  String get french => 'French';
+
+  @override
+  String get german => 'German';
+
+  @override
+  String get polish => 'Polish';
+}

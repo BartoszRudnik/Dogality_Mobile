@@ -1,0 +1,134 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appName => 'Dogality';
+
+  @override
+  String get settings => 'Ajustes';
+
+  @override
+  String get account => 'Cuenta';
+
+  @override
+  String get appearance => 'Apariencia';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get systemDefault => 'Predeterminado del sistema';
+
+  @override
+  String get light => 'Claro';
+
+  @override
+  String get dark => 'Oscuro';
+
+  @override
+  String get dataAndStorage => 'Datos y almacenamiento';
+
+  @override
+  String get support => 'Ayuda';
+
+  @override
+  String get about => 'Acerca de';
+
+  @override
+  String get clearSearchHistory => 'Borrar historial de búsqueda';
+
+  @override
+  String get clearSearchHistorySubtitle =>
+      'Elimina todas las razas guardadas y resultados del cuestionario';
+
+  @override
+  String get resetQuiz => 'Restablecer cuestionario';
+
+  @override
+  String get resetQuizSubtitle => 'Borra el progreso actual del cuestionario';
+
+  @override
+  String get quizResetSuccessful => 'Cuestionario restablecido';
+
+  @override
+  String get contactUs => 'Contáctanos';
+
+  @override
+  String get contactUsSubtitle => 'Envía comentarios o informa de errores';
+
+  @override
+  String get changelog => 'Novedades';
+
+  @override
+  String get changelogSubtitle => 'Consulta las novedades de Dogality';
+
+  @override
+  String get privacyPolicy => 'Política de privacidad';
+
+  @override
+  String get termsOfService => 'Términos de servicio';
+
+  @override
+  String get version => 'Versión';
+
+  @override
+  String get clearAllDataTitle => '¿Borrar todos los datos?';
+
+  @override
+  String get clearAllDataMessage =>
+      'Esto eliminará permanentemente todas tus razas guardadas y resultados del cuestionario. Esta acción no se puede deshacer.';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get dataCleared => 'Datos eliminados';
+
+  @override
+  String get noInternetConnection =>
+      'No hay conexión a internet. Estás usando el modo sin conexión.';
+
+  @override
+  String get hide => 'Ocultar';
+
+  @override
+  String get connectionRestored => 'Conexión restablecida';
+
+  @override
+  String get couldNotLaunchUrl => 'No se pudo abrir este enlace.';
+
+  @override
+  String get selectLanguage => 'Idioma de la aplicación';
+
+  @override
+  String get languageSelectionHint =>
+      'Elige el idioma de Dogality. Los informes de IA solo se traducen cuando abres un informe desbloqueado en otro idioma.';
+
+  @override
+  String get english => 'Inglés';
+
+  @override
+  String get spanish => 'Español';
+
+  @override
+  String get french => 'Francés';
+
+  @override
+  String get german => 'Alemán';
+
+  @override
+  String get polish => 'Polaco';
+}

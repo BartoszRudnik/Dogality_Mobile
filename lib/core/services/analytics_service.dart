@@ -3,6 +3,44 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 class AnalyticsService {
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
+  Future<void> logLanguageChanged({
+    required String languageCode,
+    required bool isSystemDefault,
+  }) async {
+    await _analytics.setUserProperty(
+      name: 'app_language',
+      value: languageCode,
+    );
+    await _analytics.logEvent(
+      name: 'language_changed',
+      parameters: {
+        'language_code': languageCode,
+        'is_system_default': isSystemDefault ? 1 : 0,
+      },
+    );
+  }
+
+  Future<void> logLocalizedContentLoaded({
+    required String contentType,
+    required String locale,
+    required String source,
+  }) => _analytics.logEvent(
+    name: 'localized_content_loaded',
+    parameters: {
+      'content_type': contentType,
+      'locale': locale,
+      'source': source,
+    },
+  );
+
+  Future<void> logLocalizedContentMissing({
+    required String contentType,
+    required String locale,
+  }) => _analytics.logEvent(
+    name: 'localized_content_missing',
+    parameters: {'content_type': contentType, 'locale': locale},
+  );
+
   Future<void> logOnboardingStarted() async {
     await _analytics.logEvent(name: 'onboarding_started');
   }
