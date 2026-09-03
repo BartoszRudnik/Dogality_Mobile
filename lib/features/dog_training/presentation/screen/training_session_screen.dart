@@ -3,6 +3,7 @@ import 'package:dogality/features/dog_training/presentation/cubit/training_sessi
 import 'package:dogality/features/dog_training/presentation/screen/session_completion_sheet.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,6 +26,7 @@ class TrainingSessionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
     return BlocListener<TrainingSessionCubit, TrainingSessionState>(
       listenWhen: (previous, current) =>
@@ -85,7 +87,10 @@ class TrainingSessionScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Step ${state.currentStepIndex + 1} of ${state.session.steps.length}',
+                              l10n.trainingStepProgress(
+                                state.currentStepIndex + 1,
+                                state.session.steps.length,
+                              ),
                             ),
                             const SizedBox(height: 8),
                             LinearProgressIndicator(value: progress),
@@ -146,9 +151,9 @@ class TrainingSessionScreen extends StatelessWidget {
                         child: Text(
                           state.isLastStep
                               ? isPreview
-                                    ? 'Finish preview'
-                                    : 'Complete Session'
-                              : 'Got it, next step',
+                                    ? l10n.trainingFinishPreview
+                                    : l10n.trainingCompleteSession
+                              : l10n.trainingNextStep,
                           style: textTheme.bodyMedium?.copyWith(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,

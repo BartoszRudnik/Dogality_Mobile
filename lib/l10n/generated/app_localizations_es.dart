@@ -452,4 +452,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String pdfShareText(Object title) {
     return '¡Mira este informe de $title de Dogality!';
   }
+
+  @override
+  String trainingStepProgress(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get trainingFinishPreview => 'Finalizar vista previa';
+
+  @override
+  String get trainingCompleteSession => 'Completar sesión';
+
+  @override
+  String get trainingNextStep => 'Entendido, siguiente paso';
 }
