@@ -328,6 +328,68 @@ class AppLocalizationsPl extends AppLocalizations {
   String get paywallCompletingPurchase => 'Finalizujemy Twój zakup';
 
   @override
+  String get resultsTitle => 'Twoje SoulMutts';
+
+  @override
+  String get resultsNoMatches => 'Nie ma jeszcze dostępnych dopasowań.';
+
+  @override
+  String resultsMatch(int percentage) {
+    return '$percentage% dopasowania';
+  }
+
+  @override
+  String get resultsNextForTopMatch => 'CO DALEJ DLA TWOJEGO NR 1';
+
+  @override
+  String get resultsFamilyTitle => 'Podejmujesz decyzję z kimś jeszcze?';
+
+  @override
+  String get resultsFamilyDescription =>
+      'Zaproś domowników, aby odpowiedzieli osobno. Znajdziemy wspólne dopasowanie i pokażemy, gdzie różnią się Wasze preferencje.';
+
+  @override
+  String get resultsStartFamilyQuiz => 'Rozpocznij quiz rodzinny';
+
+  @override
+  String get resultsCompareTitle =>
+      'Wybierasz między dwoma najlepszymi wynikami?';
+
+  @override
+  String resultsCompareDescription(
+    Object breedA,
+    int percentageA,
+    Object breedB,
+    int percentageB,
+  ) {
+    return '$breedA ($percentageA%) kontra $breedB ($percentageB%) — zobacz kompromisy związane ze stylem życia obok siebie.';
+  }
+
+  @override
+  String get resultsCompareTopMatches => 'Porównaj najlepsze dopasowania';
+
+  @override
+  String get resultsTopResult => 'NAJLEPSZY WYNIK Z TWOJEGO QUIZU';
+
+  @override
+  String resultsMatchWithBreed(Object breedName, int percentage) {
+    return '$breedName · $percentage% dopasowania';
+  }
+
+  @override
+  String get resultsOwnershipPlan => 'Twój plan opieki';
+
+  @override
+  String resultsPlanDescription(Object breedName) {
+    return 'Stworzony specjalnie dla Twojego najlepszego dopasowania, $breedName. Zobacz, dlaczego pasuje, a potem odblokuj wskazówki o treningu, zdrowiu i kosztach pierwszego roku.';
+  }
+
+  @override
+  String resultsSeePlan(Object breedName) {
+    return 'Zobacz plan dla $breedName';
+  }
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

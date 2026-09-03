@@ -332,6 +332,67 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paywallCompletingPurchase => 'Completando tu compra';
 
   @override
+  String get resultsTitle => 'Tus SoulMutts';
+
+  @override
+  String get resultsNoMatches => 'Aún no hay coincidencias disponibles.';
+
+  @override
+  String resultsMatch(int percentage) {
+    return '$percentage% de coincidencia';
+  }
+
+  @override
+  String get resultsNextForTopMatch => 'LO SIGUIENTE PARA TU COINCIDENCIA Nº 1';
+
+  @override
+  String get resultsFamilyTitle => '¿Decides con otra persona?';
+
+  @override
+  String get resultsFamilyDescription =>
+      'Invita a las personas de tu hogar a responder por separado. Encontraremos una coincidencia compartida y mostraremos dónde difieren sus preferencias.';
+
+  @override
+  String get resultsStartFamilyQuiz => 'Iniciar un cuestionario familiar';
+
+  @override
+  String get resultsCompareTitle => '¿Decides entre tus dos mejores opciones?';
+
+  @override
+  String resultsCompareDescription(
+    Object breedA,
+    int percentageA,
+    Object breedB,
+    int percentageB,
+  ) {
+    return '$breedA ($percentageA%) frente a $breedB ($percentageB%): compara los compromisos de estilo de vida lado a lado.';
+  }
+
+  @override
+  String get resultsCompareTopMatches => 'Comparar tus mejores opciones';
+
+  @override
+  String get resultsTopResult => 'MEJOR RESULTADO DE TU CUESTIONARIO';
+
+  @override
+  String resultsMatchWithBreed(Object breedName, int percentage) {
+    return '$breedName · $percentage% de coincidencia';
+  }
+
+  @override
+  String get resultsOwnershipPlan => 'Tu plan de convivencia';
+
+  @override
+  String resultsPlanDescription(Object breedName) {
+    return 'Creado específicamente para tu coincidencia nº 1, $breedName. Descubre por qué encaja y desbloquea orientación sobre entrenamiento, salud y costes del primer año.';
+  }
+
+  @override
+  String resultsSeePlan(Object breedName) {
+    return 'Ver el plan de $breedName';
+  }
+
+  @override
   String get pdfTagline => 'Encuentra a tu compañero ideal';
 
   @override

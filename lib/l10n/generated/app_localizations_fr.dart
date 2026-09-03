@@ -331,6 +331,69 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paywallCompletingPurchase => 'Finalisation de votre achat';
 
   @override
+  String get resultsTitle => 'Vos SoulMutts';
+
+  @override
+  String get resultsNoMatches =>
+      'Aucune correspondance n’est disponible pour le moment.';
+
+  @override
+  String resultsMatch(int percentage) {
+    return '$percentage % de compatibilité';
+  }
+
+  @override
+  String get resultsNextForTopMatch => 'LA SUITE POUR VOTRE MEILLEUR MATCH';
+
+  @override
+  String get resultsFamilyTitle => 'Vous décidez avec quelqu’un d’autre ?';
+
+  @override
+  String get resultsFamilyDescription =>
+      'Invitez les membres de votre foyer à répondre séparément. Nous trouverons un match commun et montrerons où vos préférences diffèrent.';
+
+  @override
+  String get resultsStartFamilyQuiz => 'Lancer un quiz familial';
+
+  @override
+  String get resultsCompareTitle =>
+      'Vous hésitez entre vos deux meilleurs choix ?';
+
+  @override
+  String resultsCompareDescription(
+    Object breedA,
+    int percentageA,
+    Object breedB,
+    int percentageB,
+  ) {
+    return '$breedA ($percentageA %) contre $breedB ($percentageB %) : comparez les compromis de mode de vie côte à côte.';
+  }
+
+  @override
+  String get resultsCompareTopMatches => 'Comparer vos meilleurs matchs';
+
+  @override
+  String get resultsTopResult => 'MEILLEUR RÉSULTAT DE VOTRE QUIZ';
+
+  @override
+  String resultsMatchWithBreed(Object breedName, int percentage) {
+    return '$breedName · $percentage % de compatibilité';
+  }
+
+  @override
+  String get resultsOwnershipPlan => 'Votre plan de vie';
+
+  @override
+  String resultsPlanDescription(Object breedName) {
+    return 'Créé spécialement pour votre meilleur match, $breedName. Découvrez pourquoi il convient, puis débloquez des conseils d’éducation, de santé et de budget pour la première année.';
+  }
+
+  @override
+  String resultsSeePlan(Object breedName) {
+    return 'Voir le plan de $breedName';
+  }
+
+  @override
   String get pdfTagline => 'Trouvez votre compagnon idéal';
 
   @override

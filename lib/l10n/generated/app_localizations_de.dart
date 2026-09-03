@@ -329,6 +329,68 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallCompletingPurchase => 'Dein Kauf wird abgeschlossen';
 
   @override
+  String get resultsTitle => 'Deine SoulMutts';
+
+  @override
+  String get resultsNoMatches => 'Noch keine Treffer verfügbar.';
+
+  @override
+  String resultsMatch(int percentage) {
+    return '$percentage% Match';
+  }
+
+  @override
+  String get resultsNextForTopMatch => 'ALS NÄCHSTES FÜR DEINEN TOP-MATCH';
+
+  @override
+  String get resultsFamilyTitle => 'Entscheidest du mit jemand anderem?';
+
+  @override
+  String get resultsFamilyDescription =>
+      'Lade deinen Haushalt ein, getrennt zu antworten. Wir finden einen gemeinsamen Match und zeigen, wo eure Vorlieben auseinandergehen.';
+
+  @override
+  String get resultsStartFamilyQuiz => 'Familienquiz starten';
+
+  @override
+  String get resultsCompareTitle =>
+      'Entscheidest du zwischen deinen zwei besten Treffern?';
+
+  @override
+  String resultsCompareDescription(
+    Object breedA,
+    int percentageA,
+    Object breedB,
+    int percentageB,
+  ) {
+    return '$breedA ($percentageA%) vs. $breedB ($percentageB%) – vergleiche die Abwägungen im Alltag direkt.';
+  }
+
+  @override
+  String get resultsCompareTopMatches => 'Deine Top-Matches vergleichen';
+
+  @override
+  String get resultsTopResult => 'TOP-ERGEBNIS AUS DEINEM QUIZ';
+
+  @override
+  String resultsMatchWithBreed(Object breedName, int percentage) {
+    return '$breedName · $percentage% Match';
+  }
+
+  @override
+  String get resultsOwnershipPlan => 'Dein Haltungsplan';
+
+  @override
+  String resultsPlanDescription(Object breedName) {
+    return 'Speziell für deinen Top-Match $breedName erstellt. Sieh, warum er passt, und schalte Training, Gesundheits- und Kostenhinweise fürs erste Jahr frei.';
+  }
+
+  @override
+  String resultsSeePlan(Object breedName) {
+    return 'Plan für $breedName ansehen';
+  }
+
+  @override
   String get pdfTagline => 'Finde deinen perfekten Begleiter';
 
   @override

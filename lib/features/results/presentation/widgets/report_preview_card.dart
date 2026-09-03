@@ -1,5 +1,6 @@
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ReportPreviewCard extends StatelessWidget {
@@ -60,7 +61,7 @@ class ReportPreviewCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'TOP RESULT FROM YOUR QUIZ',
+                            context.l10n.resultsTopResult,
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,
@@ -69,7 +70,10 @@ class ReportPreviewCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${match.breed.name} · ${match.matchPercentage}% match',
+                            context.l10n.resultsMatchWithBreed(
+                              match.breed.name,
+                              match.matchPercentage,
+                            ),
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -81,7 +85,7 @@ class ReportPreviewCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Your ownership plan',
+                  context.l10n.resultsOwnershipPlan,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: isDark
                         ? AppColors.textDarkPrimary
@@ -91,7 +95,7 @@ class ReportPreviewCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Built specifically around your #1 match, ${match.breed.name}. Preview why it fits, then unlock training, health and first-year cost guidance.',
+                  context.l10n.resultsPlanDescription(match.breed.name),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark
                         ? AppColors.textDarkSecondary
@@ -103,7 +107,7 @@ class ReportPreviewCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      "See ${match.breed.name}'s plan",
+                      context.l10n.resultsSeePlan(match.breed.name),
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
