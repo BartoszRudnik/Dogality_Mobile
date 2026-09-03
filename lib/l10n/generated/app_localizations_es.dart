@@ -287,6 +287,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tryAgain => 'Intentar de nuevo';
 
   @override
+  String get paywallReportPreview => 'VISTA PREVIA GRATUITA DEL INFORME';
+
+  @override
+  String get paywallComparisonPreview =>
+      'VISTA PREVIA GRATUITA DE LA COMPARACIÓN';
+
+  @override
+  String paywallOwnershipPlan(Object breedName) {
+    return 'Plan de convivencia con $breedName';
+  }
+
+  @override
+  String paywallMatchWithBreed(int percentage, Object breedName) {
+    return '$percentage% de coincidencia · $breedName';
+  }
+
+  @override
+  String get paywallWhyItWorks => 'Por qué podría funcionar para ti';
+
+  @override
+  String paywallConsider(Object warning) {
+    return 'Ten en cuenta: $warning';
+  }
+
+  @override
+  String get paywallFullPlanPreview =>
+      'Desbloquea el plan completo: entrenamiento, salud y costes adaptados, además de la lista para tu primer año.';
+
+  @override
+  String get paywallComparisonPreviewDescription =>
+      'Ya tienes la información objetiva. Desbloquea el veredicto experto, las diferencias de estilo de vida y la mejor opción para tu hogar.';
+
+  @override
+  String get paywallPreparingComparison => 'Estamos preparando tu comparación';
+
+  @override
+  String get paywallPreparingReport => 'Estamos preparando tu informe';
+
+  @override
+  String get paywallPaymentConfirmed => 'Pago confirmado';
+
+  @override
+  String get paywallCompletingPurchase => 'Completando tu compra';
+
+  @override
   String get pdfTagline => 'Encuentra a tu compañero ideal';
 
   @override

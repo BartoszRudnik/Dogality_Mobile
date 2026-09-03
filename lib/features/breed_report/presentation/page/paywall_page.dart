@@ -629,7 +629,7 @@ class _ReportPreviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'YOUR FREE REPORT PREVIEW',
+            context.l10n.paywallReportPreview,
             style: theme.textTheme.labelSmall?.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
@@ -639,8 +639,11 @@ class _ReportPreviewCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             preview.matchPercentage == null
-                ? '${preview.breedName} ownership plan'
-                : '${preview.matchPercentage}% match · ${preview.breedName}',
+                ? context.l10n.paywallOwnershipPlan(preview.breedName)
+                : context.l10n.paywallMatchWithBreed(
+                    preview.matchPercentage!,
+                    preview.breedName,
+                  ),
             style: theme.textTheme.titleLarge?.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w700,
@@ -649,7 +652,7 @@ class _ReportPreviewCard extends StatelessWidget {
           if (reasons.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(
-              'Why this could work for you',
+              context.l10n.paywallWhyItWorks,
               style: theme.textTheme.titleSmall?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
@@ -671,7 +674,7 @@ class _ReportPreviewCard extends StatelessWidget {
           if (warning != null) ...[
             const SizedBox(height: 8),
             Text(
-              'Consider: $warning',
+              context.l10n.paywallConsider(warning),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.orange[200],
                 fontWeight: FontWeight.w600,
@@ -680,7 +683,7 @@ class _ReportPreviewCard extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           Text(
-            'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.',
+            context.l10n.paywallFullPlanPreview,
             style: theme.textTheme.bodySmall?.copyWith(
               color: Colors.white60,
               height: 1.35,
@@ -712,7 +715,7 @@ class _ComparisonPreviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'YOUR FREE COMPARISON PREVIEW',
+            context.l10n.paywallComparisonPreview,
             style: theme.textTheme.labelSmall?.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
@@ -729,7 +732,7 @@ class _ComparisonPreviewCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'You already have the factual snapshot. Unlock the expert verdict, the lifestyle trade-offs and the better fit for your home.',
+            context.l10n.paywallComparisonPreviewDescription,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: Colors.white70,
               height: 1.35,
@@ -754,8 +757,8 @@ class _PurchaseProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final paymentConfirmed = progress == _PurchaseProgress.checkingCredits;
     final nextStep = preparesComparison
-        ? 'Preparing your comparison'
-        : 'Preparing your report';
+        ? context.l10n.paywallPreparingComparison
+        : context.l10n.paywallPreparingReport;
 
     return Center(
       child: Column(
@@ -763,7 +766,9 @@ class _PurchaseProgressCard extends StatelessWidget {
           const CircularProgressIndicator(color: AppColors.primary),
           const SizedBox(height: 16),
           Text(
-            paymentConfirmed ? 'Payment confirmed' : 'Completing your purchase',
+            paymentConfirmed
+                ? context.l10n.paywallPaymentConfirmed
+                : context.l10n.paywallCompletingPurchase,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
