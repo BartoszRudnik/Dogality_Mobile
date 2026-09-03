@@ -158,6 +158,7 @@ Future<void> initInjectionContainer() async {
         functions: sl(),
         firestore: sl(),
         auth: sl(),
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
       ),
     )
     ..registerLazySingleton<ComparisonDataSource>(

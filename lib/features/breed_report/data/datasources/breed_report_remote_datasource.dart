@@ -9,13 +9,16 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
     required FirebaseFunctions functions,
     required FirebaseFirestore firestore,
     required FirebaseAuth auth,
+    required String Function() contentLanguageCode,
   }) : _functions = functions,
        _firestore = firestore,
-       _auth = auth;
+       _auth = auth,
+       _contentLanguageCode = contentLanguageCode;
 
   final FirebaseFunctions _functions;
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
+  final String Function() _contentLanguageCode;
 
   @override
   Future<Map<String, dynamic>> generateBreedReport({
@@ -31,6 +34,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
           .call<Map<String, dynamic>>({
             'breedName': breedName,
             'breedId': breedId,
+            'locale': _contentLanguageCode(),
             if (personalization != null)
               'profile': personalization.toRequestPayload(),
           });
@@ -64,11 +68,36 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
       }
 
       final unlockedData = unlockedSnap.data();
-      if (unlockedData?['markdown'] is String) {
+      final locale = _contentLanguageCode();
+      final markdownByLocale = unlockedData?['markdownByLocale'];
+      if (markdownByLocale is Map &&
+          markdownByLocale[locale] is String &&
+          (markdownByLocale[locale] as String).trim().isNotEmpty) {
+        return {
+          ...unlockedData!,
+          'markdown': markdownByLocale[locale],
+        };
+      }
+      if (locale == 'en' &&
+          unlockedData?['markdown'] is String &&
+          (unlockedData!['markdown'] as String).trim().isNotEmpty) {
         return unlockedData;
       }
 
-      return null;
+      final result = await _functions
+          .httpsCallable('getUnlockedBreedReport')
+          .call<Map<String, dynamic>>({
+            'breedId': breedId,
+            'locale': locale,
+          });
+      return Map<String, dynamic>.from(
+        result.data['report'] as Map<dynamic, dynamic>,
+      );
+    } on FirebaseFunctionsException catch (error) {
+      if (error.code == 'permission-denied' || error.code == 'not-found') {
+        return null;
+      }
+      rethrow;
     } on Exception catch (_) {
       return null;
     }

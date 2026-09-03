@@ -23,6 +23,15 @@ import {
   storedFamilyQuizProgressIndex,
 } from "./family_quiz_progress";
 import {familyQuizMutableStatus} from "./family_quiz_lifecycle";
+import {
+  defaultContentLocale,
+  firstAvailableMarkdown,
+  localizedCacheId,
+  localizedMarkdownFields,
+  markdownForLocale,
+  parseContentLocale,
+  SupportedContentLocale,
+} from "./localized_content";
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -412,35 +421,106 @@ export const deleteUserAccount = onCall(
 );
 
 
-async function consumeCreditInTransaction(
-  userRef: admin.firestore.DocumentReference
-): Promise<boolean> {
-  return db.runTransaction(async (tx) => {
-    const snap = await tx.get(userRef);
-    const wallet = snap.data()?.wallet || {};
-    const hasUnlimited = wallet.has_unlimited_comparisons === true;
-    const credits: number = wallet.report_credits || 0;
-
-    if (!hasUnlimited && credits <= 0) {
-      throw new HttpsError("resource-exhausted", "Insufficient credits.");
-    }
-
-    if (!hasUnlimited) {
-      tx.update(userRef, {
-        "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
-      });
-    }
-
-    return hasUnlimited;
-  });
-}
-
-function getGeminiModel(apiKey: string) {
+function getGeminiModel(apiKey: string, maxOutputTokens = 3000) {
   const genAI = new GoogleGenerativeAI(apiKey);
   return genAI.getGenerativeModel({
     model: "gemini-3.1-flash-lite",
-    generationConfig: {temperature: 0.7, maxOutputTokens: 4096},
+    generationConfig: {temperature: 0.7, maxOutputTokens},
   });
+}
+
+const AI_INPUT_COST_PER_MILLION_USD = 0.25;
+const AI_OUTPUT_COST_PER_MILLION_USD = 1.5;
+
+function languageName(locale: SupportedContentLocale): string {
+  switch (locale) {
+  case "es":
+    return "Spanish";
+  case "fr":
+    return "French";
+  case "de":
+    return "German";
+  case "pl":
+    return "Polish";
+  case "en":
+  default:
+    return "English";
+  }
+}
+
+function logAiUsage({
+  operation,
+  locale,
+  response,
+}: {
+  operation: "breed_report" | "comparison" | "family_addendum" | "translation";
+  locale: SupportedContentLocale;
+  response: {usageMetadata?: unknown};
+}): void {
+  const usage = response.usageMetadata as {
+    promptTokenCount?: number;
+    candidatesTokenCount?: number;
+    totalTokenCount?: number;
+  } | undefined;
+  const inputTokens = usage?.promptTokenCount ?? 0;
+  const outputTokens = usage?.candidatesTokenCount ?? 0;
+  const estimatedCostUsd =
+    (inputTokens / 1000000) * AI_INPUT_COST_PER_MILLION_USD +
+    (outputTokens / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+
+  // Never log report text or user answers. These dimensions are enough to
+  // watch the cost impact of each newly requested language.
+  logger.info("AI content generated", {
+    operation,
+    locale,
+    inputTokens,
+    outputTokens,
+    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens,
+    estimatedCostUsd: Number(estimatedCostUsd.toFixed(6)),
+  });
+}
+
+const LOCALIZED_CONTENT_RESERVATION_TTL_MS = 5 * 60 * 1000;
+
+function hasActiveLocaleReservation({
+  reservation,
+}: {
+  reservation: unknown;
+}): boolean {
+  if (typeof reservation !== "object" || reservation === null) return false;
+  const reservedAt = (reservation as {reservedAt?: unknown}).reservedAt;
+  return reservedAt instanceof admin.firestore.Timestamp &&
+    reservedAt.toMillis() > Date.now() - LOCALIZED_CONTENT_RESERVATION_TTL_MS;
+}
+
+async function translateMarkdown({
+  markdown,
+  sourceLocale,
+  targetLocale,
+  apiKey,
+  contentType,
+}: {
+  markdown: string;
+  sourceLocale: SupportedContentLocale;
+  targetLocale: SupportedContentLocale;
+  apiKey: string;
+  contentType: "breed report" | "breed comparison" | "family decision addendum";
+}): Promise<string> {
+  const model = getGeminiModel(apiKey, 3000);
+  const result = await model.generateContent(`
+Translate this Dogality ${contentType} from ${languageName(sourceLocale)} to ${languageName(targetLocale)}.
+Preserve Markdown structure, emojis, tables, numeric values, currencies, breed names, and every factual claim.
+Do not add advice, remove sections, summarize, or change the meaning. Return only the translated Markdown.
+
+${markdown}`);
+  const translated = result.response.text();
+  if (!translated?.trim()) {
+    throw new HttpsError("internal", "AI translation returned no content.", {
+      reason: "TRANSLATION_EMPTY",
+    });
+  }
+  logAiUsage({operation: "translation", locale: targetLocale, response: result.response});
+  return translated;
 }
 
 type ReportProfile = {
@@ -1070,140 +1150,490 @@ export const migrateUserData = onCall(
   }
 );
 
+function breedReportCacheReference({
+  reportId,
+  isPersonalized,
+  locale,
+}: {
+  reportId: string;
+  isPersonalized: boolean;
+  locale: SupportedContentLocale;
+}): FirebaseFirestore.DocumentReference {
+  const collection = isPersonalized ?
+    "personalized_breed_reports" :
+    "breed_reports";
+  return db.collection(collection).doc(localizedCacheId(reportId, locale));
+}
+
+function reportWithLocalizedMarkdown({
+  report,
+  markdown,
+}: {
+  report: FirebaseFirestore.DocumentData | undefined;
+  markdown: string;
+}): FirebaseFirestore.DocumentData {
+  return {...report, markdown};
+}
+
+async function ensureUnlockedBreedReportLocale({
+  unlockedRef,
+  baseCacheRef,
+  localizedCacheRef,
+  locale,
+  apiKey,
+}: {
+  unlockedRef: FirebaseFirestore.DocumentReference;
+  baseCacheRef: FirebaseFirestore.DocumentReference;
+  localizedCacheRef: FirebaseFirestore.DocumentReference;
+  locale: SupportedContentLocale;
+  apiKey: string;
+}): Promise<{report: FirebaseFirestore.DocumentData; source: string}> {
+  const unlockedSnap = await unlockedRef.get();
+  const unlocked = unlockedSnap.data();
+  const unlockedMarkdown = markdownForLocale({data: unlocked, locale});
+  if (unlockedMarkdown) {
+    return {
+      report: reportWithLocalizedMarkdown({report: unlocked, markdown: unlockedMarkdown}),
+      source: "unlocked_cache",
+    };
+  }
+
+  if (!unlockedSnap.exists) {
+    throw new HttpsError("permission-denied", "Report has not been unlocked.", {
+      reason: "REPORT_NOT_UNLOCKED",
+    });
+  }
+
+  if (unlocked?.status === "generating") {
+    throw new HttpsError(
+      "aborted",
+      "Your report is being prepared. Please try again shortly.",
+      {reason: "REPORT_IN_PROGRESS"}
+    );
+  }
+
+  const localizedCacheSnap = await localizedCacheRef.get();
+  const cachedMarkdown = markdownForLocale({
+    data: localizedCacheSnap.data(),
+    locale,
+  });
+  if (cachedMarkdown) {
+    await unlockedRef.set({
+      ...localizedMarkdownFields({
+        existing: unlocked,
+        locale,
+        markdown: cachedMarkdown,
+      }),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    }, {merge: true});
+    return {
+      report: reportWithLocalizedMarkdown({report: unlocked, markdown: cachedMarkdown}),
+      source: "global_locale_cache",
+    };
+  }
+
+  const baseCacheSnap = await baseCacheRef.get();
+  const source = firstAvailableMarkdown(unlocked) ||
+    firstAvailableMarkdown(baseCacheSnap.data());
+  if (!source) {
+    throw new HttpsError(
+      "failed-precondition",
+      "Your unlocked report source is unavailable.",
+      {reason: "REPORT_SOURCE_MISSING"}
+    );
+  }
+
+  const reservationId = crypto.randomUUID();
+  const reservation = await db.runTransaction(async (tx) => {
+    const snapshot = await tx.get(unlockedRef);
+    const current = snapshot.data();
+    const currentMarkdown = markdownForLocale({data: current, locale});
+    if (currentMarkdown) return {kind: "cached" as const, markdown: currentMarkdown};
+
+    const reservations = current?.localeReservations as
+      | Record<string, unknown>
+      | undefined;
+    if (hasActiveLocaleReservation({reservation: reservations?.[locale]})) {
+      return {kind: "generating" as const, markdown: ""};
+    }
+
+    tx.update(unlockedRef, {
+      [`localeReservations.${locale}`]: {
+        reservationId,
+        reservedAt: admin.firestore.Timestamp.now(),
+      },
+    });
+    return {kind: "reserved" as const, markdown: ""};
+  });
+
+  if (reservation.kind === "cached") {
+    return {
+      report: reportWithLocalizedMarkdown({report: unlocked, markdown: reservation.markdown}),
+      source: "unlocked_cache",
+    };
+  }
+  if (reservation.kind === "generating") {
+    throw new HttpsError(
+      "aborted",
+      "This language version is being prepared. Please try again shortly.",
+      {reason: "LOCALIZED_CONTENT_IN_PROGRESS"}
+    );
+  }
+
+  try {
+    const markdown = await translateMarkdown({
+      markdown: source.markdown,
+      sourceLocale: source.locale,
+      targetLocale: locale,
+      apiKey,
+      contentType: "breed report",
+    });
+    const saved = await db.runTransaction(async (tx) => {
+      const [currentUnlockSnap, currentCacheSnap] = await Promise.all([
+        tx.get(unlockedRef),
+        tx.get(localizedCacheRef),
+      ]);
+      const currentUnlock = currentUnlockSnap.data();
+      const currentMarkdown = markdownForLocale({data: currentUnlock, locale});
+      if (currentMarkdown) return currentMarkdown;
+
+      const reservation = (currentUnlock?.localeReservations as
+        | Record<string, unknown>
+        | undefined)?.[locale] as {reservationId?: unknown} | undefined;
+      if (reservation?.reservationId !== reservationId) {
+        throw new HttpsError(
+          "aborted",
+          "The language request changed. Please try again.",
+          {reason: "LOCALIZED_CONTENT_RESERVATION_CHANGED"}
+        );
+      }
+
+      const metadata = {
+        reportId: currentUnlock?.reportId,
+        breedId: currentUnlock?.breedId,
+        breedName: currentUnlock?.breedName,
+        isPersonalized: currentUnlock?.isPersonalized === true,
+        profileVersion: currentUnlock?.profileVersion ?? null,
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      };
+      tx.set(localizedCacheRef, {
+        ...metadata,
+        ...localizedMarkdownFields({
+          existing: currentCacheSnap.data(),
+          locale,
+          markdown,
+        }),
+      }, {merge: true});
+      tx.set(unlockedRef, {
+        ...localizedMarkdownFields({
+          existing: currentUnlock,
+          locale,
+          markdown,
+        }),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      }, {merge: true});
+      tx.update(unlockedRef, {
+        [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
+      });
+      return markdown;
+    });
+
+    const latestUnlock = await unlockedRef.get();
+    return {
+      report: reportWithLocalizedMarkdown({report: latestUnlock.data(), markdown: saved}),
+      source: "translated",
+    };
+  } catch (error) {
+    await db.runTransaction(async (tx) => {
+      const snapshot = await tx.get(unlockedRef);
+      const reservation = (snapshot.data()?.localeReservations as
+        | Record<string, unknown>
+        | undefined)?.[locale] as {reservationId?: unknown} | undefined;
+      if (reservation?.reservationId === reservationId) {
+        tx.update(unlockedRef, {
+          [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
+        });
+      }
+    });
+    throw error;
+  }
+}
+
+async function getUnlockedBreedReportForLocale({
+  userId,
+  breedId,
+  locale,
+  apiKey,
+}: {
+  userId: string;
+  breedId: string;
+  locale: SupportedContentLocale;
+  apiKey: string;
+}): Promise<{report: FirebaseFirestore.DocumentData; source: string}> {
+  const unlockedRef = db.collection("users").doc(userId)
+    .collection("unlocked_reports").doc(breedId);
+  const unlocked = (await unlockedRef.get()).data();
+  if (!unlocked) {
+    throw new HttpsError("permission-denied", "Report has not been unlocked.", {
+      reason: "REPORT_NOT_UNLOCKED",
+    });
+  }
+  const reportId = typeof unlocked.reportId === "string" ? unlocked.reportId : breedId;
+  const isPersonalized = unlocked.isPersonalized === true;
+  const baseCacheRef = breedReportCacheReference({
+    reportId,
+    isPersonalized,
+    locale: defaultContentLocale,
+  });
+  const localizedCacheRef = breedReportCacheReference({
+    reportId,
+    isPersonalized,
+    locale,
+  });
+  return ensureUnlockedBreedReportLocale({
+    unlockedRef,
+    baseCacheRef,
+    localizedCacheRef,
+    locale,
+    apiKey,
+  });
+}
+
+export const getUnlockedBreedReport = onCall(
+  {secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true},
+  async (request) => {
+    const userId = request.auth?.uid;
+    const breedId = String(request.data?.breedId || "").trim();
+    if (!userId) throw new HttpsError("unauthenticated", "User must be logged in.");
+    if (!breedId) {
+      throw new HttpsError("invalid-argument", "breedId is required.", {
+        reason: "BREED_ID_REQUIRED",
+      });
+    }
+    const locale = parseContentLocale(request.data?.locale);
+    const localized = await getUnlockedBreedReportForLocale({
+      userId,
+      breedId,
+      locale,
+      apiKey: geminiApiKey.value(),
+    });
+    return {status: "success", ...localized};
+  }
+);
+
 export const generateBreedReport = onCall(
   {secrets: [geminiApiKey], timeoutSeconds: 60, enforceAppCheck: true},
   async (request) => {
     const {data, auth} = request;
-
     if (!auth) throw new HttpsError("unauthenticated", "User must be logged in.");
 
     const userId = auth.uid;
-    const {breedName, breedId} = data;
-
+    const breedName = typeof data?.breedName === "string" ? data.breedName.trim() : "";
+    const breedId = typeof data?.breedId === "string" ? data.breedId.trim() : "";
     if (!breedName || !breedId) {
-      throw new HttpsError("invalid-argument", "Missing breedName or breedId.");
+      throw new HttpsError("invalid-argument", "Missing breedName or breedId.", {
+        reason: "BREED_DETAILS_REQUIRED",
+      });
     }
+    const locale = parseContentLocale(data?.locale);
 
     const profile = await resolveReportProfile({
       value: data.profile,
       userId,
       breedId,
     });
-
     if (data.profile && !profile) {
-      throw new HttpsError("invalid-argument", "Invalid report profile.");
+      throw new HttpsError("invalid-argument", "Invalid report profile.", {
+        reason: "INVALID_REPORT_PROFILE",
+      });
     }
 
     const userRef = db.collection("users").doc(userId);
     const reportId = profile ? reportProfileCacheKey(breedId, profile) : breedId;
-    // A report entitlement belongs to a user and a breed, never to a shared
-    // AI-cache entry or a particular set of quiz answers.
+    const isPersonalized = Boolean(profile);
+    // A report entitlement belongs to a user and breed. Shared documents may
+    // only reduce generation work; they never authorize another user.
     const unlockedRef = userRef.collection("unlocked_reports").doc(breedId);
-    const globalCacheRef = profile ?
-      db.collection("personalized_breed_reports").doc(reportId) :
-      db.collection("breed_reports").doc(breedId);
-
-    const unlockedSnap = await unlockedRef.get();
-    if (unlockedSnap.exists) {
-      const unlockedReport = unlockedSnap.data();
-      if (typeof unlockedReport?.markdown === "string") {
-        logger.info(`Returning unlocked report for user ${userId}`);
-        return {status: "success", report: unlockedReport, source: "unlocked_cache"};
-      }
-
-      const globalSnap = await globalCacheRef.get();
-      if (globalSnap.exists) {
-        logger.info(`Returning unlocked cached report for user ${userId}`);
-        return {status: "success", report: globalSnap.data(), source: "unlocked_cache"};
-      }
+    const existingUnlock = await unlockedRef.get();
+    if (existingUnlock.exists) {
+      const localized = await getUnlockedBreedReportForLocale({
+        userId,
+        breedId,
+        locale,
+        apiKey: geminiApiKey.value(),
+      });
+      return {status: "success", ...localized};
     }
 
-    const hasUnlimited = await consumeCreditInTransaction(userRef);
-
-    let reportData = (await globalCacheRef.get()).data();
-    let source = "cache";
-
-    if (!reportData) {
-      logger.info(`Cache miss for breed ${breedId}. Calling Gemini...`);
-
-      const model = getGeminiModel(geminiApiKey.value());
-
-      const personalizationContext = profile ?
-        `\nUse this structured quiz profile. It contains no personal data. Give practical, specific advice for this profile and do not invent missing facts:\n${reportProfileSummary(profile)}\n` :
-        "";
-      const reportSections = profile ?
-        `
-        ## 🏆 At a Glance
-        ## 🎯 Why This Fits You
-        ## ⚠️ Deal Breakers to Consider
-        ## 🧠 Temperament & Training
-        ## 🏠 Living with a ${breedName}
-        ## 🩺 Health & Grooming
-        ## 💰 Cost Estimates
-        ## ✅ First-Year Checklist
-        ## 💡 Fun Fact
-        ## 🏷️ Name Ideas` :
-        `
-        ## 🏆 At a Glance
-        ## 🧠 Temperament & Training
-        ## 🏠 Living with a ${breedName}
-        ## 🩺 Health & Grooming
-        ## 💰 Cost Estimates
-        ## 💡 Fun Fact
-        ## 🏷️ Name Ideas`;
-
-      const prompt = `
-        You are an expert cynologist for the 'Dogality' app. Respond in English only.
-        Generate a detailed breed profile for: ${breedName}.
-        ${personalizationContext}
-        Format the entire response in Markdown. Use emojis to make it engaging.
-        Keep each section to 3–5 sentences maximum.
-        Use exactly these sections in this order:
-        ${reportSections}
-        (Provide exactly 5 creative name suggestions as a bullet list)
-
-        Start directly with the first Markdown heading.
-      `;
-
-      const result = await model.generateContent(prompt).catch((error) => {
-        logger.error("Gemini error:", error);
-        throw new HttpsError("internal", "AI generation failed.");
-      });
-
-      const markdownContent = result.response.text();
-      if (!markdownContent) throw new HttpsError("internal", "No content from AI.");
-
-      reportData = {
+    const localizedCacheRef = breedReportCacheReference({
+      reportId,
+      isPersonalized,
+      locale,
+    });
+    const generationToken = crypto.randomUUID();
+    const reservation = await db.runTransaction(async (tx) => {
+      const [currentUnlockSnap, userSnap] = await Promise.all([
+        tx.get(unlockedRef),
+        tx.get(userRef),
+      ]);
+      const currentUnlock = currentUnlockSnap.data();
+      const currentMarkdown = markdownForLocale({data: currentUnlock, locale});
+      if (currentMarkdown) {
+        return {kind: "cached" as const, markdown: currentMarkdown, charged: false};
+      }
+      if (currentUnlockSnap.exists) {
+        return {kind: "existing" as const, markdown: "", charged: false};
+      }
+      if (!userSnap.exists) {
+        throw new HttpsError("failed-precondition", "User account is not ready.", {
+          reason: "USER_WALLET_MISSING",
+        });
+      }
+      const wallet = userSnap.data()?.wallet || {};
+      const hasUnlimited = wallet.has_unlimited_comparisons === true;
+      const credits = Number(wallet.report_credits || 0);
+      if (!hasUnlimited && credits <= 0) {
+        throw new HttpsError("resource-exhausted", "Insufficient credits.", {
+          reason: "INSUFFICIENT_CREDITS",
+        });
+      }
+      if (!hasUnlimited) {
+        tx.update(userRef, {
+          "wallet.report_credits": admin.firestore.FieldValue.increment(-1),
+        });
+      }
+      tx.set(unlockedRef, {
+        status: "generating",
+        generationToken,
+        creditReserved: !hasUnlimited,
+        reservedAt: admin.firestore.FieldValue.serverTimestamp(),
         reportId,
+        sourceReportId: reportId,
         breedId,
         breedName,
-        markdown: markdownContent,
-        isPersonalized: Boolean(profile),
+        isPersonalized,
         profileVersion: profile?.version ?? null,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      };
-      await globalCacheRef.set(reportData);
-      source = "gemini";
-    }
-
-    await unlockedRef.set({
-      unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
-      reportId,
-      sourceReportId: reportId,
-      breedId,
-      breedName,
-      markdown: reportData.markdown,
-      isPersonalized: Boolean(profile),
-      profileVersion: profile?.version ?? null,
+      });
+      return {kind: "reserved" as const, markdown: "", charged: !hasUnlimited};
     });
 
-    logger.info(
-      hasUnlimited ?
-        `Unlimited user ${userId} accessed report: ${breedId}` :
-        `Consumed 1 credit for breed report: ${breedId}`
-    );
+    if (reservation.kind === "cached") {
+      return {
+        status: "success",
+        report: reportWithLocalizedMarkdown({
+          report: (await unlockedRef.get()).data(),
+          markdown: reservation.markdown,
+        }),
+        source: "unlocked_cache",
+      };
+    }
+    if (reservation.kind === "existing") {
+      const localized = await getUnlockedBreedReportForLocale({
+        userId,
+        breedId,
+        locale,
+        apiKey: geminiApiKey.value(),
+      });
+      return {status: "success", ...localized};
+    }
 
-    return {status: "success", report: reportData, source};
+    try {
+      let reportData = (await localizedCacheRef.get()).data();
+      let markdown = markdownForLocale({data: reportData, locale});
+      let source = "cache";
+
+      if (!markdown) {
+        logger.info("Breed report locale cache miss", {breedId, locale});
+        const model = getGeminiModel(geminiApiKey.value(), 3000);
+        const personalizationContext = profile ?
+          `\nUse this structured quiz profile. It contains no personal data. Give practical, specific advice for this profile and do not invent missing facts:\n${reportProfileSummary(profile)}\n` :
+          "";
+        const reportSections = profile ?
+          "At a glance; Why this fits you; Deal breakers to consider; Temperament and training; Living with this breed; Health and grooming; Cost estimates; First-year checklist; Fun fact; Name ideas" :
+          "At a glance; Temperament and training; Living with this breed; Health and grooming; Cost estimates; Fun fact; Name ideas";
+        const result = await model.generateContent(`
+You are an expert cynologist for Dogality. Respond only in ${languageName(locale)}.
+Generate a detailed ownership report for ${breedName}.${personalizationContext}
+Format the entire response in Markdown and use emojis sparingly. Keep every section to 3–5 sentences maximum.
+Use these concepts in this exact order, translating the headings naturally into ${languageName(locale)}: ${reportSections}.
+Provide exactly five creative name suggestions as a bullet list. Start directly with the first Markdown heading.`).catch((error) => {
+          logger.error("Breed report generation failed", {breedId, locale, error});
+          throw new HttpsError("internal", "AI generation failed.", {
+            reason: "BREED_REPORT_GENERATION_FAILED",
+          });
+        });
+        markdown = result.response.text();
+        if (!markdown?.trim()) {
+          throw new HttpsError("internal", "No content from AI.", {
+            reason: "BREED_REPORT_EMPTY",
+          });
+        }
+        logAiUsage({operation: "breed_report", locale, response: result.response});
+        reportData = {
+          ...reportData,
+          reportId,
+          breedId,
+          breedName,
+          isPersonalized,
+          profileVersion: profile?.version ?? null,
+          ...localizedMarkdownFields({existing: reportData, locale, markdown}),
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        };
+        await localizedCacheRef.set(reportData);
+        source = "gemini";
+      }
+
+      const unlockedData = {
+        unlockedAt: admin.firestore.FieldValue.serverTimestamp(),
+        reportId,
+        sourceReportId: reportId,
+        breedId,
+        breedName,
+        isPersonalized,
+        profileVersion: profile?.version ?? null,
+        ...localizedMarkdownFields({existing: undefined, locale, markdown}),
+        status: "ready",
+        generationToken: admin.firestore.FieldValue.delete(),
+        creditReserved: admin.firestore.FieldValue.delete(),
+        reservedAt: admin.firestore.FieldValue.delete(),
+      };
+      await db.runTransaction(async (tx) => {
+        const currentUnlockSnap = await tx.get(unlockedRef);
+        if (currentUnlockSnap.data()?.generationToken !== generationToken) {
+          throw new HttpsError(
+            "aborted",
+            "The report request changed. Please try again.",
+            {reason: "REPORT_RESERVATION_CHANGED"}
+          );
+        }
+        tx.set(unlockedRef, unlockedData, {merge: true});
+      });
+
+      logger.info("Breed report unlocked", {
+        breedId,
+        locale,
+        charged: reservation.charged,
+        source,
+      });
+      return {
+        status: "success",
+        report: reportWithLocalizedMarkdown({report: reportData, markdown}),
+        source,
+      };
+    } catch (error) {
+      await db.runTransaction(async (tx) => {
+        const currentUnlockSnap = await tx.get(unlockedRef);
+        const current = currentUnlockSnap.data();
+        if (current?.generationToken !== generationToken) return;
+        if (current.creditReserved === true) {
+          tx.update(userRef, {
+            "wallet.report_credits": admin.firestore.FieldValue.increment(1),
+          });
+        }
+        tx.delete(unlockedRef);
+      });
+      throw error;
+    }
   }
 );
 
