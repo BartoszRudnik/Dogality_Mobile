@@ -1709,6 +1709,12 @@ function hasFamilyAddendumMarkdown(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function hasFamilyAddendumContent(
+  data: FirebaseFirestore.DocumentData | undefined
+): boolean {
+  return firstAvailableMarkdown(data) != null;
+}
+
 function familyAddendumEntitlementData({
   addendum,
 }: {
@@ -2032,14 +2038,12 @@ export const generateFamilyDecisionAddendum = onCall(
       const addendum = addendumSnap.data() || {};
       const callerIndex = participantUids.indexOf(userId);
       const callerEntitlement = entitlementSnaps[callerIndex]?.data();
-      const hasCallerEntitlement = hasFamilyAddendumMarkdown(
-        callerEntitlement?.markdown
-      );
+      const hasCallerEntitlement = hasFamilyAddendumContent(callerEntitlement);
       const hasCompletedPurchase =
-        hasFamilyAddendumMarkdown(addendum.markdown) &&
+        hasFamilyAddendumContent(addendum) &&
         (addendum.purchaseCompletedAt != null ||
           entitlementSnaps.some((snapshot) =>
-            hasFamilyAddendumMarkdown(snapshot.data()?.markdown)
+            hasFamilyAddendumContent(snapshot.data())
           ));
       const reservedAt = addendum.reservedAt as
         | admin.firestore.Timestamp
@@ -2125,19 +2129,25 @@ export const generateFamilyDecisionAddendum = onCall(
       return {
         kind: "reserved" as const,
         addendum: null,
-        cachedMarkdown: hasFamilyAddendumMarkdown(addendum.markdown) ?
-          addendum.markdown :
-          null,
+        cachedMarkdown: markdownForLocale({data: addendum, locale}) || null,
       };
     });
 
     if (reservation.kind === "entitlement" ||
         reservation.kind === "completed_purchase") {
-      const entitlement = await callerEntitlementRef.get();
+      const localized = await getFamilyAddendumForLocale({
+        userId,
+        sessionRef,
+        session,
+        sessionId,
+        breedId,
+        locale,
+        apiKey: geminiApiKey.value(),
+      });
       return {
         status: "success",
-        addendum: entitlement.data() || reservation.addendum,
-        source: "entitlement",
+        addendum: localized.addendum,
+        source: localized.source,
       };
     }
     if (reservation.kind === "generating") {
