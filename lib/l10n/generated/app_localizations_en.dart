@@ -133,6 +133,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get polish => 'Polish';
 
   @override
+  String get onboardingTitle => 'Find the dog that fits your life';
+
+  @override
+  String get onboardingDescription =>
+      'Answer 13 quick questions about your home, lifestyle, and experience. See your best matches in about 2 minutes.';
+
+  @override
+  String get onboardingNoAccountNeeded => 'No account needed';
+
+  @override
+  String get onboardingStartQuiz => 'Find my match – 2 min';
+
+  @override
+  String get onboardingExploreBreeds => 'Explore breeds';
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override

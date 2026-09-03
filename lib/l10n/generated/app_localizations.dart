@@ -344,6 +344,36 @@ abstract class AppLocalizations {
   /// **'Polish'**
   String get polish;
 
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the dog that fits your life'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 13 quick questions about your home, lifestyle, and experience. See your best matches in about 2 minutes.'**
+  String get onboardingDescription;
+
+  /// No description provided for @onboardingNoAccountNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No account needed'**
+  String get onboardingNoAccountNeeded;
+
+  /// No description provided for @onboardingStartQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my match – 2 min'**
+  String get onboardingStartQuiz;
+
+  /// No description provided for @onboardingExploreBreeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore breeds'**
+  String get onboardingExploreBreeds;
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:
