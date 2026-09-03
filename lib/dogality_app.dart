@@ -131,6 +131,10 @@ class DogalityAppContent extends HookWidget {
       builder: (context, themeModeState) {
         return BlocBuilder<LocaleCubit, LocaleState>(
           builder: (context, localeState) {
+            final supportedAppLocales = {
+              ...localeState.enabledLocales,
+              AppLocale.fallback,
+            }.map((item) => item.locale).toList(growable: false);
             return GestureDetector(
               onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
               child: MaterialApp(
@@ -138,7 +142,7 @@ class DogalityAppContent extends HookWidget {
                 navigatorKey: appNavigatorKey,
                 debugShowCheckedModeBanner: false,
                 locale: localeState.selectedLocale?.locale,
-                supportedLocales: AppLocale.values.map((item) => item.locale),
+                supportedLocales: supportedAppLocales,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 localeResolutionCallback: (deviceLocale, supportedLocales) {
                   if (deviceLocale != null) {
