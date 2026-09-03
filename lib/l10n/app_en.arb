@@ -146,5 +146,14 @@
   "@trainingStepProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
   "trainingFinishPreview": "Finish preview",
   "trainingCompleteSession": "Complete session",
-  "trainingNextStep": "Got it, next step"
+  "trainingNextStep": "Got it, next step",
+  "trainingSessionComplete": "Session complete!",
+  "trainingGreatWorkWithDog": "Great work with {dogName}",
+  "@trainingGreatWorkWithDog": {"placeholders": {"dogName": {}}},
+  "trainingDayStreak": "{count}-day streak",
+  "@trainingDayStreak": {"placeholders": {"count": {"type": "int"}}},
+  "trainingLevelUp": "Level up!",
+  "trainingReachedLevel": "You reached {level}",
+  "@trainingReachedLevel": {"placeholders": {"level": {}}},
+  "commonContinue": "Continue"
 }

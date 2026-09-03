@@ -888,6 +888,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it, next step'**
   String get trainingNextStep;
+
+  /// No description provided for @trainingSessionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete!'**
+  String get trainingSessionComplete;
+
+  /// No description provided for @trainingGreatWorkWithDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Great work with {dogName}'**
+  String trainingGreatWorkWithDog(Object dogName);
+
+  /// No description provided for @trainingDayStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-day streak'**
+  String trainingDayStreak(int count);
+
+  /// No description provided for @trainingLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up!'**
+  String get trainingLevelUp;
+
+  /// No description provided for @trainingReachedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached {level}'**
+  String trainingReachedLevel(Object level);
+
+  /// No description provided for @commonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
 }
 
 class _AppLocalizationsDelegate
