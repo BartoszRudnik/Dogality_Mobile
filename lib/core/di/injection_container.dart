@@ -162,7 +162,10 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerLazySingleton<ComparisonDataSource>(
-      () => ComparisonRemoteDataSource(functions: sl()),
+      () => ComparisonRemoteDataSource(
+        functions: sl(),
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+      ),
     )
     ..registerLazySingleton<TrainingLocalDataSource>(
       () => const TrainingLocalDataSourceImpl(),
