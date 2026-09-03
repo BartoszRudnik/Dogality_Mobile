@@ -39,5 +39,13 @@
   "spanish": "Español",
   "french": "Francés",
   "german": "Alemán",
-  "polish": "Polaco"
+  "polish": "Polaco",
+  "pdfTagline": "Encuentra a tu compañero ideal",
+  "pdfFileSuffix": "Informe",
+  "pdfPage": "Página {current} de {total}",
+  "@pdfPage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "pdfShareSubject": "{title} – informe de Dogality",
+  "@pdfShareSubject": {"placeholders": {"title": {}}},
+  "pdfShareText": "¡Mira este informe de {title} de Dogality!",
+  "@pdfShareText": {"placeholders": {"title": {}}}
 }

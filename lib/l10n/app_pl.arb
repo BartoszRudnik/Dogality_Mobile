@@ -39,5 +39,13 @@
   "spanish": "Hiszpański",
   "french": "Francuski",
   "german": "Niemiecki",
-  "polish": "Polski"
+  "polish": "Polski",
+  "pdfTagline": "Znajdź swojego idealnego psa",
+  "pdfFileSuffix": "Raport",
+  "pdfPage": "Strona {current} z {total}",
+  "@pdfPage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "pdfShareSubject": "{title} – raport Dogality",
+  "@pdfShareSubject": {"placeholders": {"title": {}}},
+  "pdfShareText": "Zobacz raport Dogality dotyczący {title}!",
+  "@pdfShareText": {"placeholders": {"title": {}}}
 }

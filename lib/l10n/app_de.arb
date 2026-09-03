@@ -39,5 +39,13 @@
   "spanish": "Spanisch",
   "french": "Französisch",
   "german": "Deutsch",
-  "polish": "Polnisch"
+  "polish": "Polnisch",
+  "pdfTagline": "Finde deinen perfekten Begleiter",
+  "pdfFileSuffix": "Bericht",
+  "pdfPage": "Seite {current} von {total}",
+  "@pdfPage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "pdfShareSubject": "{title} – Dogality-Bericht",
+  "@pdfShareSubject": {"placeholders": {"title": {}}},
+  "pdfShareText": "Sieh dir diesen Dogality-Bericht über {title} an!",
+  "@pdfShareText": {"placeholders": {"title": {}}}
 }
