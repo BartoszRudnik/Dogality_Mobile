@@ -60,6 +60,11 @@ class ExploreCubit extends Cubit<ExploreState> {
 
   Future<void> retry() => _loadBreeds();
 
+  /// Reloads presentation content after the app language changes. Filters are
+  /// intentionally reset: a search phrase or filter result from the previous
+  /// language must not leave the catalog apparently empty in the new one.
+  Future<void> reloadForLocale() => _loadBreeds();
+
   void _watchSavedBreeds() {
     unawaited(_savedBreedsSubscription?.cancel());
     _savedBreedsSubscription = historyRepository.watchHistory().listen(
