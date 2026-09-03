@@ -486,4 +486,27 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get commonContinue => 'Kontynuuj';
+
+  @override
+  String get trainingScoreLeash => 'Ocena smyczy';
+
+  @override
+  String get trainingScoreRecall => 'Ocena przywołania';
+
+  @override
+  String get trainingScoreFocus => 'Ocena skupienia';
+
+  @override
+  String get trainingScoreCalm => 'Ocena spokoju';
+
+  @override
+  String get trainingScoreImpulse => 'Kontrola impulsów';
+
+  @override
+  String get trainingScoreBehavior => 'Ocena zachowania';
+
+  @override
+  String trainingScoreValue(Object label, int score) {
+    return '$label  $score / 100';
+  }
 }

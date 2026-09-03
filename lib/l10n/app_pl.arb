@@ -155,5 +155,13 @@
   "trainingLevelUp": "Nowy poziom!",
   "trainingReachedLevel": "Osiągasz poziom {level}",
   "@trainingReachedLevel": {"placeholders": {"level": {}}},
-  "commonContinue": "Kontynuuj"
+  "commonContinue": "Kontynuuj",
+  "trainingScoreLeash": "Ocena smyczy",
+  "trainingScoreRecall": "Ocena przywołania",
+  "trainingScoreFocus": "Ocena skupienia",
+  "trainingScoreCalm": "Ocena spokoju",
+  "trainingScoreImpulse": "Kontrola impulsów",
+  "trainingScoreBehavior": "Ocena zachowania",
+  "trainingScoreValue": "{label}  {score} / 100",
+  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}}
 }

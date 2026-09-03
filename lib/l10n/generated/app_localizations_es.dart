@@ -490,4 +490,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commonContinue => 'Continuar';
+
+  @override
+  String get trainingScoreLeash => 'Puntuación de correa';
+
+  @override
+  String get trainingScoreRecall => 'Puntuación de llamada';
+
+  @override
+  String get trainingScoreFocus => 'Puntuación de atención';
+
+  @override
+  String get trainingScoreCalm => 'Puntuación de calma';
+
+  @override
+  String get trainingScoreImpulse => 'Control de impulsos';
+
+  @override
+  String get trainingScoreBehavior => 'Puntuación de comportamiento';
+
+  @override
+  String trainingScoreValue(Object label, int score) {
+    return '$label  $score / 100';
+  }
 }
