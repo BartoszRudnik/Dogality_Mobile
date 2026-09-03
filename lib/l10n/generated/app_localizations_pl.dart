@@ -390,6 +390,45 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get familyAddendumTitle => 'Rodzinny dodatek do decyzji';
+
+  @override
+  String get familyAddendumChecking => 'Sprawdzamy Twój plan rodzinny…';
+
+  @override
+  String get familyAddendumCreating => 'Tworzymy Twój plan rodzinny…';
+
+  @override
+  String get familyAddendumCheckingCredit => 'Sprawdzamy dostępne kredyty…';
+
+  @override
+  String get familyAddendumPaymentConfirmed =>
+      'Płatność potwierdzona. Przygotowujemy Twój plan…';
+
+  @override
+  String get familyAddendumLoadFailed =>
+      'Nie udało się wczytać tego planu rodzinnego. Spróbuj ponownie.';
+
+  @override
+  String familyAddendumHeader(Object breedName, int participantCount) {
+    return 'Wspólne uzupełnienie raportu o opiece nad $breedName, przygotowane dla $participantCount członków rodziny.';
+  }
+
+  @override
+  String get familyAddendumUnlockTitle => 'Odblokuj rodzinny dodatek';
+
+  @override
+  String familyAddendumUnlockDescription(Object breedName) {
+    return 'Zachowujesz indywidualny raport dla $breedName. Jeden kredyt dodaje wspólny werdykt, ważne zastrzeżenia i podział opieki dla tej sesji rodzinnej.';
+  }
+
+  @override
+  String get familyAddendumPreparing => 'Przygotowujemy Twój plan…';
+
+  @override
+  String get familyAddendumUnlock => 'Odblokuj plan rodzinny';
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

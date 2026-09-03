@@ -393,6 +393,46 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get familyAddendumTitle => 'Complemento de decisión familiar';
+
+  @override
+  String get familyAddendumChecking => 'Comprobando tu plan familiar…';
+
+  @override
+  String get familyAddendumCreating => 'Creando tu plan familiar…';
+
+  @override
+  String get familyAddendumCheckingCredit =>
+      'Comprobando tus créditos disponibles…';
+
+  @override
+  String get familyAddendumPaymentConfirmed =>
+      'Pago confirmado. Preparando tu plan…';
+
+  @override
+  String get familyAddendumLoadFailed =>
+      'No hemos podido cargar este plan familiar. Inténtalo de nuevo.';
+
+  @override
+  String familyAddendumHeader(Object breedName, int participantCount) {
+    return 'Un complemento compartido para tu informe de convivencia con $breedName, creado para $participantCount miembros de la familia.';
+  }
+
+  @override
+  String get familyAddendumUnlockTitle => 'Desbloquea tu complemento familiar';
+
+  @override
+  String familyAddendumUnlockDescription(Object breedName) {
+    return 'Conserva tu informe individual de $breedName. Un crédito añade el veredicto compartido, los aspectos decisivos y el reparto de cuidados de esta sesión familiar.';
+  }
+
+  @override
+  String get familyAddendumPreparing => 'Preparando tu plan…';
+
+  @override
+  String get familyAddendumUnlock => 'Desbloquear plan familiar';
+
+  @override
   String get pdfTagline => 'Encuentra a tu compañero ideal';
 
   @override

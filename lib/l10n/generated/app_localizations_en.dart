@@ -384,6 +384,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get familyAddendumTitle => 'Family decision addendum';
+
+  @override
+  String get familyAddendumChecking => 'Checking your family plan…';
+
+  @override
+  String get familyAddendumCreating => 'Creating your family plan…';
+
+  @override
+  String get familyAddendumCheckingCredit => 'Checking your available credit…';
+
+  @override
+  String get familyAddendumPaymentConfirmed =>
+      'Payment confirmed. Preparing your plan…';
+
+  @override
+  String get familyAddendumLoadFailed =>
+      'Could not load this family plan. Please try again.';
+
+  @override
+  String familyAddendumHeader(Object breedName, int participantCount) {
+    return 'A shared companion to your $breedName ownership report, built for $participantCount family members.';
+  }
+
+  @override
+  String get familyAddendumUnlockTitle => 'Unlock your family addendum';
+
+  @override
+  String familyAddendumUnlockDescription(Object breedName) {
+    return 'Keep your individual $breedName ownership report. One credit adds the shared verdict, deal-breakers and division of care for this family session.';
+  }
+
+  @override
+  String get familyAddendumPreparing => 'Preparing your plan…';
+
+  @override
+  String get familyAddendumUnlock => 'Unlock family plan';
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override
