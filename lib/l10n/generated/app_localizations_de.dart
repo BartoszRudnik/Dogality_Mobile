@@ -391,6 +391,47 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get familyAddendumTitle => 'Familien-Entscheidungsergänzung';
+
+  @override
+  String get familyAddendumChecking => 'Dein Familienplan wird geprüft…';
+
+  @override
+  String get familyAddendumCreating => 'Dein Familienplan wird erstellt…';
+
+  @override
+  String get familyAddendumCheckingCredit =>
+      'Deine verfügbaren Credits werden geprüft…';
+
+  @override
+  String get familyAddendumPaymentConfirmed =>
+      'Zahlung bestätigt. Dein Plan wird vorbereitet…';
+
+  @override
+  String get familyAddendumLoadFailed =>
+      'Dieser Familienplan konnte nicht geladen werden. Bitte versuche es erneut.';
+
+  @override
+  String familyAddendumHeader(Object breedName, int participantCount) {
+    return 'Eine gemeinsame Ergänzung zu deinem Haltungsbericht für $breedName, erstellt für $participantCount Familienmitglieder.';
+  }
+
+  @override
+  String get familyAddendumUnlockTitle =>
+      'Schalte deine Familienergänzung frei';
+
+  @override
+  String familyAddendumUnlockDescription(Object breedName) {
+    return 'Behalte deinen individuellen Bericht für $breedName. Ein Credit ergänzt für diese Familiensitzung das gemeinsame Urteil, Ausschlusskriterien und die Aufgabenverteilung.';
+  }
+
+  @override
+  String get familyAddendumPreparing => 'Dein Plan wird vorbereitet…';
+
+  @override
+  String get familyAddendumUnlock => 'Familienplan freischalten';
+
+  @override
   String get pdfTagline => 'Finde deinen perfekten Begleiter';
 
   @override

@@ -769,6 +769,72 @@ abstract class AppLocalizations {
   /// **'See {breedName}\'s plan'**
   String resultsSeePlan(Object breedName);
 
+  /// No description provided for @familyAddendumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family decision addendum'**
+  String get familyAddendumTitle;
+
+  /// No description provided for @familyAddendumChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your family plan…'**
+  String get familyAddendumChecking;
+
+  /// No description provided for @familyAddendumCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your family plan…'**
+  String get familyAddendumCreating;
+
+  /// No description provided for @familyAddendumCheckingCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your available credit…'**
+  String get familyAddendumCheckingCredit;
+
+  /// No description provided for @familyAddendumPaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed. Preparing your plan…'**
+  String get familyAddendumPaymentConfirmed;
+
+  /// No description provided for @familyAddendumLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this family plan. Please try again.'**
+  String get familyAddendumLoadFailed;
+
+  /// No description provided for @familyAddendumHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared companion to your {breedName} ownership report, built for {participantCount} family members.'**
+  String familyAddendumHeader(Object breedName, int participantCount);
+
+  /// No description provided for @familyAddendumUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your family addendum'**
+  String get familyAddendumUnlockTitle;
+
+  /// No description provided for @familyAddendumUnlockDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your individual {breedName} ownership report. One credit adds the shared verdict, deal-breakers and division of care for this family session.'**
+  String familyAddendumUnlockDescription(Object breedName);
+
+  /// No description provided for @familyAddendumPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your plan…'**
+  String get familyAddendumPreparing;
+
+  /// No description provided for @familyAddendumUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock family plan'**
+  String get familyAddendumUnlock;
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:
