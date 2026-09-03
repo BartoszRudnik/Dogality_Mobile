@@ -343,6 +343,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Polish'**
   String get polish;
+
+  /// No description provided for @pdfTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Your Perfect Match'**
+  String get pdfTagline;
+
+  /// No description provided for @pdfFileSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get pdfFileSuffix;
+
+  /// No description provided for @pdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String pdfPage(int current, int total);
+
+  /// No description provided for @pdfShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} – Dogality report'**
+  String pdfShareSubject(Object title);
+
+  /// No description provided for @pdfShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out this {title} report from Dogality!'**
+  String pdfShareText(Object title);
 }
 
 class _AppLocalizationsDelegate

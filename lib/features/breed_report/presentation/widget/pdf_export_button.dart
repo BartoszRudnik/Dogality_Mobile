@@ -1,6 +1,7 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/pdf_generator_service.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -23,6 +24,14 @@ class PDFExportButton extends HookWidget {
   Widget build(BuildContext context) {
     final isLoading = useState(false);
     final PDFGeneratorService pdfService = useMemoized(sl.call);
+    final l10n = context.l10n;
+    final copy = PdfCopy(
+      tagline: l10n.pdfTagline,
+      fileSuffix: l10n.pdfFileSuffix,
+      pageLabel: l10n.pdfPage,
+      shareSubject: l10n.pdfShareSubject,
+      shareText: l10n.pdfShareText,
+    );
 
     Future<void> performExport({
       required Future<void> Function() action,
@@ -123,6 +132,7 @@ class PDFExportButton extends HookWidget {
                     action: () => pdfService.generateAndDownloadPDF(
                       markdownContent: markdownContent,
                       title: title,
+                      copy: copy,
                       subtitle: subtitle,
                     ),
                     successMessage: 'Report saved to Downloads',
@@ -141,6 +151,7 @@ class PDFExportButton extends HookWidget {
                     action: () => pdfService.sharePDF(
                       markdownContent: markdownContent,
                       title: title,
+                      copy: copy,
                       subtitle: subtitle,
                     ),
                     successMessage: 'Report shared!',

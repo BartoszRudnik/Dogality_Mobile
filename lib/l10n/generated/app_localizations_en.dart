@@ -131,4 +131,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get polish => 'Polish';
+
+  @override
+  String get pdfTagline => 'Find Your Perfect Match';
+
+  @override
+  String get pdfFileSuffix => 'Report';
+
+  @override
+  String pdfPage(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String pdfShareSubject(Object title) {
+    return '$title – Dogality report';
+  }
+
+  @override
+  String pdfShareText(Object title) {
+    return 'Check out this $title report from Dogality!';
+  }
 }

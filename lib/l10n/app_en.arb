@@ -39,5 +39,13 @@
   "spanish": "Spanish",
   "french": "French",
   "german": "German",
-  "polish": "Polish"
+  "polish": "Polish",
+  "pdfTagline": "Find Your Perfect Match",
+  "pdfFileSuffix": "Report",
+  "pdfPage": "Page {current} of {total}",
+  "@pdfPage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "pdfShareSubject": "{title} – Dogality report",
+  "@pdfShareSubject": {"placeholders": {"title": {}}},
+  "pdfShareText": "Check out this {title} report from Dogality!",
+  "@pdfShareText": {"placeholders": {"title": {}}}
 }

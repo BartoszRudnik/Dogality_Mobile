@@ -6,11 +6,27 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+class PdfCopy {
+  const PdfCopy({
+    required this.tagline,
+    required this.fileSuffix,
+    required this.pageLabel,
+    required this.shareSubject,
+    required this.shareText,
+  });
+
+  final String tagline;
+  final String fileSuffix;
+  final String Function(int current, int total) pageLabel;
+  final String Function(String title) shareSubject;
+  final String Function(String title) shareText;
+}
+
 class PDFGeneratorService {
   static const String _appName = 'Dogality';
-  static const String _appTagline = 'Find Your Perfect Match';
 
-  Future<({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji})> _loadFonts() async {
+  Future<({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji})>
+  _loadFonts() async {
     final results = await Future.wait([
       rootBundle.load('assets/fonts/Roboto-Regular.ttf'),
       rootBundle.load('assets/fonts/Roboto-Bold.ttf'),
@@ -46,6 +62,7 @@ class PDFGeneratorService {
   Future<File> generateAndDownloadPDF({
     required String markdownContent,
     required String title,
+    required PdfCopy copy,
     String? subtitle,
   }) async {
     try {
@@ -60,14 +77,16 @@ class PDFGeneratorService {
             pw.MultiPage(
               pageFormat: PdfPageFormat.a4,
               margin: const pw.EdgeInsets.all(40),
-              header: (context) => _buildHeader(title, subtitle, fonts: fonts),
-              footer: (context) => _buildFooter(context, fonts: fonts),
+              header: (context) =>
+                  _buildHeader(title, subtitle, copy: copy, fonts: fonts),
+              footer: (context) =>
+                  _buildFooter(context, copy: copy, fonts: fonts),
               build: (context) => _parseMarkdown(markdownContent, fonts: fonts),
             ),
           );
 
       final dir = await getApplicationDocumentsDirectory();
-      final fileName = _sanitizeFileName('${title}_Report.pdf');
+      final fileName = _sanitizeFileName('${title}_${copy.fileSuffix}.pdf');
       final file = File('${dir.path}/$fileName');
       await file.writeAsBytes(await pdf.save());
       return file;
@@ -79,6 +98,7 @@ class PDFGeneratorService {
   Future<File> generatePDFForShare({
     required String markdownContent,
     required String title,
+    required PdfCopy copy,
     String? subtitle,
   }) async {
     try {
@@ -93,14 +113,16 @@ class PDFGeneratorService {
             pw.MultiPage(
               pageFormat: PdfPageFormat.a4,
               margin: const pw.EdgeInsets.all(40),
-              header: (context) => _buildHeader(title, subtitle, fonts: fonts),
-              footer: (context) => _buildFooter(context, fonts: fonts),
+              header: (context) =>
+                  _buildHeader(title, subtitle, copy: copy, fonts: fonts),
+              footer: (context) =>
+                  _buildFooter(context, copy: copy, fonts: fonts),
               build: (context) => _parseMarkdown(markdownContent, fonts: fonts),
             ),
           );
 
       final dir = await getTemporaryDirectory();
-      final fileName = _sanitizeFileName('${title}_Report.pdf');
+      final fileName = _sanitizeFileName('${title}_${copy.fileSuffix}.pdf');
       final file = File('${dir.path}/$fileName');
       await file.writeAsBytes(await pdf.save());
       return file;
@@ -112,20 +134,22 @@ class PDFGeneratorService {
   Future<void> sharePDF({
     required String markdownContent,
     required String title,
+    required PdfCopy copy,
     String? subtitle,
   }) async {
     try {
       final file = await generatePDFForShare(
         markdownContent: markdownContent,
         title: title,
+        copy: copy,
         subtitle: subtitle,
       );
 
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path, mimeType: 'application/pdf')],
-          subject: '$title - Dogality Report',
-          text: 'Check out this $title report from Dogality!',
+          subject: copy.shareSubject(title),
+          text: copy.shareText(title),
         ),
       );
     } catch (e) {
@@ -135,7 +159,8 @@ class PDFGeneratorService {
 
   List<pw.Widget> _parseMarkdown(
     String content, {
-    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji}) fonts,
+    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji})
+    fonts,
   }) {
     final lines = content.split('\n');
     final widgets = <pw.Widget>[];
@@ -305,7 +330,9 @@ class PDFGeneratorService {
   pw.Widget _buildHeader(
     String title,
     String? subtitle, {
-    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji}) fonts,
+    required PdfCopy copy,
+    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji})
+    fonts,
   }) {
     return pw.Container(
       padding: const pw.EdgeInsets.only(bottom: 20),
@@ -331,7 +358,7 @@ class PDFGeneratorService {
             ),
           ),
           pw.Text(
-            _appTagline,
+            copy.tagline,
             style: pw.TextStyle(
               font: fonts.italic,
               fontFallback: [fonts.emoji],
@@ -368,7 +395,9 @@ class PDFGeneratorService {
 
   pw.Widget _buildFooter(
     pw.Context context, {
-    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji}) fonts,
+    required PdfCopy copy,
+    required ({pw.Font regular, pw.Font bold, pw.Font italic, pw.Font emoji})
+    fonts,
   }) {
     return pw.Container(
       alignment: pw.Alignment.centerRight,
@@ -382,7 +411,7 @@ class PDFGeneratorService {
         ),
       ),
       child: pw.Text(
-        'Page ${context.pageNumber} of ${context.pagesCount}',
+        copy.pageLabel(context.pageNumber, context.pagesCount),
         style: pw.TextStyle(
           font: fonts.regular,
           fontFallback: [fonts.emoji],
@@ -394,6 +423,8 @@ class PDFGeneratorService {
   }
 
   String _sanitizeFileName(String fileName) {
-    return fileName.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_').replaceAll(' ', '_');
+    return fileName
+        .replaceAll(RegExp(r'[<>:"/\\|?*]'), '_')
+        .replaceAll(' ', '_');
   }
 }
