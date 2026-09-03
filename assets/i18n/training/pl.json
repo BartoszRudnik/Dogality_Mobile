@@ -84,5 +84,91 @@
         ]
       }
     }
+  },
+  "recall_basic": {
+    "title": "Pewne przywołanie",
+    "description": "Naucz psa przychodzić do Ciebie za każdym razem, gdy go wołasz.",
+    "sessions": {
+      "recall_001": {
+        "title": "Najlepsza impreza",
+        "tip": "Przyjście do Ciebie powinno być dla psa najlepszą rzeczą na świecie.",
+        "steps": [
+          "Przygotuj 10 małych, wyjątkowo atrakcyjnych smakołyków, na przykład kurczaka lub sera.",
+          "Zawołaj imię psa i „do mnie!” radosnym, podekscytowanym głosem.",
+          "Gdy tylko zacznie iść w Twoją stronę, dalej zachęcaj go radosnym głosem.",
+          "Kiedy dojdzie, urządź ucztę: podaj po kolei pięć smakołyków i mocno pochwal psa.",
+          "Dzisiaj nie wołaj „do mnie” do niczego nieprzyjemnego.",
+          "Powtórz 10 razy w domu, zanim spróbujesz na zewnątrz."
+        ]
+      },
+      "recall_002": {
+        "title": "Przywołanie na długiej lince",
+        "tip": "Długa linka daje psu swobodę bez ryzyka, że zignoruje przywołanie.",
+        "steps": [
+          "Przypnij do szelek psa linkę treningową o długości 5–10 metrów.",
+          "Pozwól psu swobodnie węszyć i eksplorować otoczenie.",
+          "Gdy czymś się zajmie, zawołaj raz „do mnie!” radosnym głosem.",
+          "Jeśli nie zareaguje w ciągu trzech sekund, łagodnie przyciągnij linkę.",
+          "Gdy przyjdzie, za każdym razem urządź małą ucztę ze smakołyków.",
+          "Przećwicz osiem przywołań. Zakończ, zanim pies się znudzi."
+        ]
+      },
+      "recall_003": {
+        "title": "Zabawa w uciekanie",
+        "tip": "Psy lubią gonić. Wykorzystaj ten instynkt, aby odciągnąć uwagę od rozproszeń.",
+        "steps": [
+          "Powiedz „do mnie!” i od razu odwróć się, po czym potruchtaj od psa.",
+          "Pies powinien ruszyć za Tobą — nagradzaj ten instynkt pogoni.",
+          "Gdy Cię dogoni, urządź ucztę ze smakołyków i mocno go pochwal.",
+          "Ćwicz w bezpiecznie ogrodzonym miejscu.",
+          "Wykonaj 10 powtórzeń, za każdym razem zmieniając kierunek.",
+          "Na koniec usiądź na ziemi — pies powinien przyjść i wejść na Ciebie."
+        ]
+      },
+      "recall_004": {
+        "title": "Obroża oznacza smakołyki",
+        "tip": "Przywołanie jest pełne dopiero wtedy, gdy możesz bezpiecznie przytrzymać psa.",
+        "steps": [
+          "Zawołaj psa w domu z odległości kilku kroków.",
+          "Gdy przyjdzie, delikatnie dotknij obroży, a potem podaj smakołyk.",
+          "Od razu zwolnij psa, aby mógł znów się bawić lub węszyć.",
+          "Dotykaj lekko i krótko, aby nigdy nie zapowiadał nic nieprzyjemnego.",
+          "Przećwicz 10 radosnych przywołań z dotknięciem obroży."
+        ]
+      },
+      "recall_005": {
+        "title": "Przywołanie ping-pong",
+        "tip": "Dwie osoby zamieniają przywołanie w zabawną pogoń z wieloma łatwymi sukcesami.",
+        "steps": [
+          "Stańcie z pomocą drugiej osoby kilka metrów od siebie w bezpiecznym miejscu.",
+          "Jedna osoba woła raz, nagradza psa po przyjściu, a potem woła druga osoba.",
+          "Utrzymujcie łatwy dystans, aby pies od razu odnosił sukces.",
+          "Użyjcie różnych smakołyków tylko wtedy, gdy pies potrzebuje dodatkowej motywacji.",
+          "Wykonajcie 12 przywołań tam i z powrotem."
+        ]
+      },
+      "recall_006": {
+        "title": "Przywołanie od węszenia",
+        "tip": "Nie rywalizuj jeszcze z najciekawszym zapachem — zacznij od łatwego.",
+        "steps": [
+          "Użyj długiej linki w spokojnym miejscu na zewnątrz.",
+          "Pozwól psu węszyć przez kilka sekund, a potem raz zawołaj radosnym głosem.",
+          "Cofaj się, gdy pies odwraca się w Twoją stronę, i hojnie nagródź go po przyjściu.",
+          "Po nagrodzie pozwól mu znowu wrócić do węszenia.",
+          "Przećwicz sześć łatwych przywołań od łagodnego węszenia."
+        ]
+      },
+      "recall_007": {
+        "title": "Sprawdź swoje przywołanie",
+        "tip": "Chroń hasło: jeśli sukces jest mało prawdopodobny, użyj linki i ułatw zadanie.",
+        "steps": [
+          "Wybierz trzy znane miejsca z niewielką liczbą rozproszeń.",
+          "Poproś o jedno przywołanie w każdym miejscu i nagródź każdy sukces.",
+          "Dodaj dotknięcie obroży, a potem pozwól psu wrócić do czegoś przyjemnego.",
+          "Jeśli jedno miejsce jest trudne, podejdź bliżej i pomóż linką zamiast powtarzać hasło.",
+          "Zakończ najłatwiejszym przywołaniem i ucztą ze smakołyków."
+        ]
+      }
+    }
   }
 }
