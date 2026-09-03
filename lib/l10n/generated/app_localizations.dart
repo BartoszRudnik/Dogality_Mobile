@@ -864,6 +864,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check out this {title} report from Dogality!'**
   String pdfShareText(Object title);
+
+  /// No description provided for @trainingStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String trainingStepProgress(int current, int total);
+
+  /// No description provided for @trainingFinishPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish preview'**
+  String get trainingFinishPreview;
+
+  /// No description provided for @trainingCompleteSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete session'**
+  String get trainingCompleteSession;
+
+  /// No description provided for @trainingNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, next step'**
+  String get trainingNextStep;
 }
 
 class _AppLocalizationsDelegate

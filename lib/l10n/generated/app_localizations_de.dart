@@ -451,4 +451,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String pdfShareText(Object title) {
     return 'Sieh dir diesen Dogality-Bericht über $title an!';
   }
+
+  @override
+  String trainingStepProgress(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
+  String get trainingFinishPreview => 'Vorschau beenden';
+
+  @override
+  String get trainingCompleteSession => 'Training abschließen';
+
+  @override
+  String get trainingNextStep => 'Verstanden, nächster Schritt';
 }

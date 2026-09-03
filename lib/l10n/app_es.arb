@@ -141,5 +141,10 @@
   "pdfShareSubject": "{title} – informe de Dogality",
   "@pdfShareSubject": {"placeholders": {"title": {}}},
   "pdfShareText": "¡Mira este informe de {title} de Dogality!",
-  "@pdfShareText": {"placeholders": {"title": {}}}
+  "@pdfShareText": {"placeholders": {"title": {}}},
+  "trainingStepProgress": "Paso {current} de {total}",
+  "@trainingStepProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "trainingFinishPreview": "Finalizar vista previa",
+  "trainingCompleteSession": "Completar sesión",
+  "trainingNextStep": "Entendido, siguiente paso"
 }
