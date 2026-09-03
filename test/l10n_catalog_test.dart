@@ -28,6 +28,21 @@ void main() {
           reason: '$languageCode:$key',
         );
       }
+
+      final intentionalSharedCopy = {
+        'appName',
+        'version',
+        if (languageCode == 'de') 'resultsMatch',
+      };
+      for (final key in templateKeys.difference(intentionalSharedCopy)) {
+        expect(
+          catalog[key],
+          isNot(template[key]),
+          reason:
+              '$languageCode:$key unexpectedly matches the English catalog; '
+              'add a translation or explicitly document intentionally shared copy.',
+        );
+      }
     });
   }
 }
