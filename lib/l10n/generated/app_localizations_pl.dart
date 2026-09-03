@@ -462,4 +462,28 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trainingNextStep => 'Rozumiem, następny krok';
+
+  @override
+  String get trainingSessionComplete => 'Sesja ukończona!';
+
+  @override
+  String trainingGreatWorkWithDog(Object dogName) {
+    return 'Świetna praca z $dogName';
+  }
+
+  @override
+  String trainingDayStreak(int count) {
+    return 'seria $count dni';
+  }
+
+  @override
+  String get trainingLevelUp => 'Nowy poziom!';
+
+  @override
+  String trainingReachedLevel(Object level) {
+    return 'Osiągasz poziom $level';
+  }
+
+  @override
+  String get commonContinue => 'Kontynuuj';
 }

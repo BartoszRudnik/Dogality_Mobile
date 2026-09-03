@@ -466,4 +466,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trainingNextStep => 'Entendido, siguiente paso';
+
+  @override
+  String get trainingSessionComplete => '¡Sesión completada!';
+
+  @override
+  String trainingGreatWorkWithDog(Object dogName) {
+    return '¡Buen trabajo con $dogName!';
+  }
+
+  @override
+  String trainingDayStreak(int count) {
+    return 'racha de $count días';
+  }
+
+  @override
+  String get trainingLevelUp => '¡Subes de nivel!';
+
+  @override
+  String trainingReachedLevel(Object level) {
+    return 'Has alcanzado $level';
+  }
+
+  @override
+  String get commonContinue => 'Continuar';
 }
