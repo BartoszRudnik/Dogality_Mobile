@@ -1,4 +1,5 @@
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class PendingCreditConfirmationCard extends StatelessWidget {
@@ -22,18 +23,18 @@ class PendingCreditConfirmationCard extends StatelessWidget {
       children: [
         const Icon(Icons.hourglass_top_rounded, color: AppColors.primary),
         const SizedBox(height: 12),
-        const Text(
-          'Your purchase is being confirmed',
-          style: TextStyle(
+        Text(
+          context.l10n.paywallPurchaseConfirming,
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Your pending purchase was saved. You can safely leave and come back — we will check again when you return.',
-          style: TextStyle(color: Colors.white70, height: 1.35),
+        Text(
+          context.l10n.paywallPurchaseSaved,
+          style: const TextStyle(color: Colors.white70, height: 1.35),
         ),
         const SizedBox(height: 16),
         SizedBox(
@@ -41,7 +42,7 @@ class PendingCreditConfirmationCard extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: onRecheck,
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text('Check credit confirmation'),
+            label: Text(context.l10n.paywallCheckCredit),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.primary,
               side: const BorderSide(color: AppColors.primary),

@@ -264,6 +264,26 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kredyty nie wygasają. Bez opłat cyklicznych.';
 
   @override
+  String get paywallPurchaseConfirming => 'Potwierdzamy Twój zakup';
+
+  @override
+  String get paywallPurchaseSaved =>
+      'Zapisaliśmy oczekujący zakup. Możesz bezpiecznie wyjść i wrócić — sprawdzimy go ponownie, gdy wrócisz.';
+
+  @override
+  String get paywallCheckCredit => 'Sprawdź potwierdzenie kredytów';
+
+  @override
+  String get paywallOfferingsUnavailable =>
+      'Nie udało się wczytać opcji zakupu.';
+
+  @override
+  String get paywallConnectionRetry => 'Sprawdź połączenie i spróbuj ponownie.';
+
+  @override
+  String get tryAgain => 'Spróbuj ponownie';
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

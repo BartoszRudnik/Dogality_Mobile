@@ -1,4 +1,5 @@
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class OfferingsErrorCard extends StatelessWidget {
@@ -19,9 +20,9 @@ class OfferingsErrorCard extends StatelessWidget {
           size: 36,
         ),
         const SizedBox(height: 12),
-        const Text(
-          'We could not load purchase options.',
-          style: TextStyle(
+        Text(
+          context.l10n.paywallOfferingsUnavailable,
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -29,16 +30,16 @@ class OfferingsErrorCard extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Check your connection and try again.',
-          style: TextStyle(color: Colors.white70),
+        Text(
+          context.l10n.paywallConnectionRetry,
+          style: const TextStyle(color: Colors.white70),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 16),
         OutlinedButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh_rounded),
-          label: const Text('Try again'),
+          label: Text(context.l10n.tryAgain),
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.primary,
             side: const BorderSide(color: AppColors.primary),

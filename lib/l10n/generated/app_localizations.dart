@@ -566,6 +566,42 @@ abstract class AppLocalizations {
   /// **'Credits never expire. No recurring charges.'**
   String get paywallCreditsNeverExpire;
 
+  /// No description provided for @paywallPurchaseConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is being confirmed'**
+  String get paywallPurchaseConfirming;
+
+  /// No description provided for @paywallPurchaseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pending purchase was saved. You can safely leave and come back – we will check again when you return.'**
+  String get paywallPurchaseSaved;
+
+  /// No description provided for @paywallCheckCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Check credit confirmation'**
+  String get paywallCheckCredit;
+
+  /// No description provided for @paywallOfferingsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load purchase options.'**
+  String get paywallOfferingsUnavailable;
+
+  /// No description provided for @paywallConnectionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get paywallConnectionRetry;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:
