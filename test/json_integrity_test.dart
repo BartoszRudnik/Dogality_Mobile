@@ -71,6 +71,57 @@ void main() {
     }
   });
 
+  test('localized breed catalogs cover every base breed', () async {
+    final baseBreeds =
+        jsonDecode(
+              await File('assets/json/breeds_data.json').readAsString(),
+            )
+            as List<dynamic>;
+    final baseIds = baseBreeds
+        .cast<Map<String, dynamic>>()
+        .map((breed) => breed['id'] as String)
+        .toSet();
+
+    for (final locale in const ['es', 'fr', 'de', 'pl']) {
+      final catalogFile = File('assets/i18n/breeds/$locale.json');
+      expect(
+        catalogFile.existsSync(),
+        isTrue,
+        reason: 'Missing $locale catalog',
+      );
+
+      final catalog = Map<String, dynamic>.from(
+        jsonDecode(await catalogFile.readAsString()) as Map,
+      );
+      expect(catalog.keys.toSet(), baseIds, reason: '$locale catalog IDs');
+
+      for (final entry in catalog.entries) {
+        final content = Map<String, dynamic>.from(entry.value as Map);
+        expect(content['name'], isA<String>(), reason: '$locale:${entry.key}');
+        expect(
+          (content['name'] as String).trim(),
+          isNotEmpty,
+          reason: '$locale:${entry.key} name',
+        );
+        expect(
+          content['description'],
+          isA<String>(),
+          reason: '$locale:${entry.key}',
+        );
+        expect(
+          (content['description'] as String).trim(),
+          isNotEmpty,
+          reason: '$locale:${entry.key} description',
+        );
+        expect(
+          content['search_aliases'],
+          isA<List<dynamic>>(),
+          reason: '$locale:${entry.key} aliases',
+        );
+      }
+    }
+  });
+
   test('training_plans.json integrity check', () async {
     final file = File('assets/json/training_plans.json');
 
