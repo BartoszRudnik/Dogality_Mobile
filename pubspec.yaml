@@ -82,6 +82,7 @@ flutter:
   assets:
     - assets/json/breeds_data.json
     - assets/json/training_plans.json
+    - assets/i18n/breeds/
     - assets/changelog/CHANGELOG.md
     - assets/images/app_icon.png
     - assets/images/splash_screen.png

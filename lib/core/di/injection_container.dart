@@ -151,7 +151,9 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<PDFGeneratorService>(PDFGeneratorService.new)
     ..registerLazySingleton<NonceService>(NonceService.new)
     ..registerLazySingleton<BreedsLocalDataSource>(
-      BreedsLocalDataSourceImpl.new,
+      () => BreedsLocalDataSourceImpl(
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+      ),
     )
     ..registerLazySingleton<BreedReportDatasource>(
       () => BreedReportRemoteDatasource(
