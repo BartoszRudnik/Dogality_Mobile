@@ -133,6 +133,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get polish => 'Polaco';
 
   @override
+  String get onboardingTitle => 'Encuentra el perro que encaja con tu vida';
+
+  @override
+  String get onboardingDescription =>
+      'Responde 13 preguntas rápidas sobre tu hogar, estilo de vida y experiencia. Descubre tus mejores coincidencias en unos 2 minutos.';
+
+  @override
+  String get onboardingNoAccountNeeded => 'No necesitas una cuenta';
+
+  @override
+  String get onboardingStartQuiz => 'Encuentra mi pareja – 2 min';
+
+  @override
+  String get onboardingExploreBreeds => 'Explorar razas';
+
+  @override
   String get pdfTagline => 'Encuentra a tu compañero ideal';
 
   @override

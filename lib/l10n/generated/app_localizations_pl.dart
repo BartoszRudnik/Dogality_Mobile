@@ -133,6 +133,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get polish => 'Polski';
 
   @override
+  String get onboardingTitle => 'Znajdź psa, który pasuje do Twojego życia';
+
+  @override
+  String get onboardingDescription =>
+      'Odpowiedz na 13 krótkich pytań o swój dom, styl życia i doświadczenie. Zobacz najlepsze dopasowania w około 2 minuty.';
+
+  @override
+  String get onboardingNoAccountNeeded => 'Nie potrzebujesz konta';
+
+  @override
+  String get onboardingStartQuiz => 'Znajdź moje dopasowanie – 2 min';
+
+  @override
+  String get onboardingExploreBreeds => 'Przeglądaj rasy';
+
+  @override
   String get pdfTagline => 'Znajdź swojego idealnego psa';
 
   @override

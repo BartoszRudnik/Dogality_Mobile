@@ -134,6 +134,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get polish => 'Polonais';
 
   @override
+  String get onboardingTitle => 'Trouvez le chien qui convient à votre vie';
+
+  @override
+  String get onboardingDescription =>
+      'Répondez à 13 questions rapides sur votre foyer, votre mode de vie et votre expérience. Découvrez vos meilleures correspondances en environ 2 minutes.';
+
+  @override
+  String get onboardingNoAccountNeeded => 'Aucun compte nécessaire';
+
+  @override
+  String get onboardingStartQuiz => 'Trouver mon compagnon – 2 min';
+
+  @override
+  String get onboardingExploreBreeds => 'Explorer les races';
+
+  @override
   String get pdfTagline => 'Trouvez votre compagnon idéal';
 
   @override
