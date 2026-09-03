@@ -1,5 +1,6 @@
 import 'package:dogality/features/locale/domain/app_locale.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/widgets.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 part 'locale_state.dart';
@@ -30,6 +31,18 @@ class LocaleCubit extends HydratedCubit<LocaleState> {
             : selected,
       ),
     );
+  }
+
+  /// The language sent to backend content APIs. An unsupported system locale
+  /// deliberately resolves to English, matching MaterialApp's fallback.
+  String get contentLanguageCode {
+    final selected = state.selectedLocale;
+    if (selected != null) return selected.languageCode;
+
+    return AppLocale.fromLanguageCode(
+          WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+        )?.languageCode ??
+        AppLocale.fallback.languageCode;
   }
 
   @override
