@@ -170,7 +170,9 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerLazySingleton<TrainingLocalDataSource>(
-      () => const TrainingLocalDataSourceImpl(),
+      () => TrainingLocalDataSourceImpl(
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+      ),
     )
     ..registerLazySingleton<AdoptionRemoteDataSource>(
       () => AdoptionRemoteDataSourceImpl(
