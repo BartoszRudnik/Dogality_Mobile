@@ -197,6 +197,75 @@ class AppLocalizationsFr extends AppLocalizations {
       'Mise en évidence des compromis à considérer…';
 
   @override
+  String get paywallUnlockComparison => 'Débloquez votre comparaison experte';
+
+  @override
+  String get paywallUnlockPlan => 'Débloquez votre plan de décision complet';
+
+  @override
+  String get paywallComparisonOneCredit =>
+      'Un crédit débloque cette paire. Sans abonnement.';
+
+  @override
+  String get paywallOneTimeCredits => 'Crédits à l’unité. Sans abonnement.';
+
+  @override
+  String get paywallComparisonBenefitVerdict =>
+      'Un verdict clair pour chaque mode de vie';
+
+  @override
+  String get paywallComparisonBenefitNeeds =>
+      'Énergie, éducation et besoins du foyer côte à côte';
+
+  @override
+  String get paywallComparisonBenefitTradeoffs =>
+      'Des compromis concrets avant de décider';
+
+  @override
+  String get paywallPlanBenefitFit =>
+      'Compatibilité personnalisée et points de vigilance';
+
+  @override
+  String get paywallPlanBenefitGuidance =>
+      'Conseils d’éducation, de santé et de budget';
+
+  @override
+  String get paywallPlanBenefitChecklist => 'Checklist de la première année';
+
+  @override
+  String get paywallStarterPack => '🐾 Pack découverte';
+
+  @override
+  String get paywallStarterSubtitle =>
+      '1 rapport IA · le moyen le plus simple de commencer';
+
+  @override
+  String get paywallDecisionPack => '🏆 Pack décision';
+
+  @override
+  String get paywallDecisionSubtitle => '5 rapports IA';
+
+  @override
+  String get paywallBestValue => 'MEILLEUR RAPPORT QUALITÉ-PRIX';
+
+  @override
+  String paywallPerReport(Object price) {
+    return '$price par rapport';
+  }
+
+  @override
+  String paywallBuyFor(Object price) {
+    return 'Acheter pour $price';
+  }
+
+  @override
+  String get paywallSelectPack => 'Choisir un pack';
+
+  @override
+  String get paywallCreditsNeverExpire =>
+      'Les crédits n’expirent jamais. Aucun prélèvement récurrent.';
+
+  @override
   String get pdfTagline => 'Trouvez votre compagnon idéal';
 
   @override
