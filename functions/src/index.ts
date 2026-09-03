@@ -448,6 +448,14 @@ function languageName(locale: SupportedContentLocale): string {
   }
 }
 
+function requestedContentLocale(value: unknown): SupportedContentLocale {
+  const locale = parseContentLocale(value);
+  if (locale) return locale;
+  throw new HttpsError("invalid-argument", "Unsupported content locale.", {
+    reason: "unsupported_locale",
+  });
+}
+
 function logAiUsage({
   operation,
   locale,
@@ -1410,7 +1418,7 @@ export const getUnlockedBreedReport = onCall(
         reason: "BREED_ID_REQUIRED",
       });
     }
-    const locale = parseContentLocale(request.data?.locale);
+    const locale = requestedContentLocale(request.data?.locale);
     const localized = await getUnlockedBreedReportForLocale({
       userId,
       breedId,
@@ -1435,7 +1443,7 @@ export const generateBreedReport = onCall(
         reason: "BREED_DETAILS_REQUIRED",
       });
     }
-    const locale = parseContentLocale(data?.locale);
+    const locale = requestedContentLocale(data?.locale);
 
     const profile = await resolveReportProfile({
       value: data.profile,
@@ -2303,7 +2311,7 @@ export const getUnlockedComparison = onCall(
       userId,
       breed1: sortedBreeds[0].name,
       breed2: sortedBreeds[1].name,
-      locale: parseContentLocale(request.data?.locale),
+      locale: requestedContentLocale(request.data?.locale),
       apiKey: geminiApiKey.value(),
     });
   }
@@ -2322,7 +2330,7 @@ export const compareBreeds = onCall(
       breed2: request.data?.breed2,
     });
     const [breedA, breedB] = sortedBreeds;
-    const locale = parseContentLocale(request.data?.locale);
+    const locale = requestedContentLocale(request.data?.locale);
     const userRef = db.collection("users").doc(userId);
     const unlockedRef = userRef.collection("unlocked_comparisons").doc(docId);
     const comparisonRef = comparisonCacheReference({docId, locale});
