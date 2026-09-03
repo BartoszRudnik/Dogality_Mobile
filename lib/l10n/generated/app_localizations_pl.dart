@@ -1,0 +1,134 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Polish (`pl`).
+class AppLocalizationsPl extends AppLocalizations {
+  AppLocalizationsPl([String locale = 'pl']) : super(locale);
+
+  @override
+  String get appName => 'Dogality';
+
+  @override
+  String get settings => 'Ustawienia';
+
+  @override
+  String get account => 'Konto';
+
+  @override
+  String get appearance => 'Wygląd';
+
+  @override
+  String get theme => 'Motyw';
+
+  @override
+  String get language => 'Język';
+
+  @override
+  String get systemDefault => 'Domyślny systemu';
+
+  @override
+  String get light => 'Jasny';
+
+  @override
+  String get dark => 'Ciemny';
+
+  @override
+  String get dataAndStorage => 'Dane i pamięć';
+
+  @override
+  String get support => 'Pomoc';
+
+  @override
+  String get about => 'Informacje';
+
+  @override
+  String get clearSearchHistory => 'Wyczyść historię wyszukiwania';
+
+  @override
+  String get clearSearchHistorySubtitle =>
+      'Usuń wszystkie zapisane rasy i wyniki quizów';
+
+  @override
+  String get resetQuiz => 'Zresetuj quiz';
+
+  @override
+  String get resetQuizSubtitle => 'Usuń bieżący postęp quizu';
+
+  @override
+  String get quizResetSuccessful => 'Quiz został zresetowany';
+
+  @override
+  String get contactUs => 'Skontaktuj się z nami';
+
+  @override
+  String get contactUsSubtitle => 'Prześlij opinię lub zgłoś błąd';
+
+  @override
+  String get changelog => 'Lista zmian';
+
+  @override
+  String get changelogSubtitle => 'Zobacz nowości w Dogality';
+
+  @override
+  String get privacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get termsOfService => 'Regulamin';
+
+  @override
+  String get version => 'Wersja';
+
+  @override
+  String get clearAllDataTitle => 'Usunąć wszystkie dane?';
+
+  @override
+  String get clearAllDataMessage =>
+      'Spowoduje to trwałe usunięcie wszystkich zapisanych ras i wyników quizów. Tej operacji nie można cofnąć.';
+
+  @override
+  String get cancel => 'Anuluj';
+
+  @override
+  String get delete => 'Usuń';
+
+  @override
+  String get dataCleared => 'Dane zostały usunięte';
+
+  @override
+  String get noInternetConnection =>
+      'Brak połączenia z internetem. Korzystasz z trybu offline.';
+
+  @override
+  String get hide => 'Ukryj';
+
+  @override
+  String get connectionRestored => 'Połączenie przywrócone';
+
+  @override
+  String get couldNotLaunchUrl => 'Nie można otworzyć tego linku.';
+
+  @override
+  String get selectLanguage => 'Język aplikacji';
+
+  @override
+  String get languageSelectionHint =>
+      'Wybierz język używany w Dogality. Raport AI jest tłumaczony tylko wtedy, gdy otworzysz odblokowany raport w nowym języku.';
+
+  @override
+  String get english => 'Angielski';
+
+  @override
+  String get spanish => 'Hiszpański';
+
+  @override
+  String get french => 'Francuski';
+
+  @override
+  String get german => 'Niemiecki';
+
+  @override
+  String get polish => 'Polski';
+}

@@ -1,0 +1,135 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appName => 'Dogality';
+
+  @override
+  String get settings => 'Réglages';
+
+  @override
+  String get account => 'Compte';
+
+  @override
+  String get appearance => 'Apparence';
+
+  @override
+  String get theme => 'Thème';
+
+  @override
+  String get language => 'Langue';
+
+  @override
+  String get systemDefault => 'Par défaut du système';
+
+  @override
+  String get light => 'Clair';
+
+  @override
+  String get dark => 'Sombre';
+
+  @override
+  String get dataAndStorage => 'Données et stockage';
+
+  @override
+  String get support => 'Assistance';
+
+  @override
+  String get about => 'À propos';
+
+  @override
+  String get clearSearchHistory => 'Effacer l’historique de recherche';
+
+  @override
+  String get clearSearchHistorySubtitle =>
+      'Supprime toutes les races enregistrées et les résultats du quiz';
+
+  @override
+  String get resetQuiz => 'Réinitialiser le quiz';
+
+  @override
+  String get resetQuizSubtitle => 'Efface la progression actuelle du quiz';
+
+  @override
+  String get quizResetSuccessful => 'Quiz réinitialisé';
+
+  @override
+  String get contactUs => 'Nous contacter';
+
+  @override
+  String get contactUsSubtitle =>
+      'Envoyer un commentaire ou signaler un problème';
+
+  @override
+  String get changelog => 'Nouveautés';
+
+  @override
+  String get changelogSubtitle => 'Voir les nouveautés de Dogality';
+
+  @override
+  String get privacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get termsOfService => 'Conditions d’utilisation';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get clearAllDataTitle => 'Effacer toutes les données ?';
+
+  @override
+  String get clearAllDataMessage =>
+      'Cette action supprimera définitivement vos races enregistrées et résultats de quiz. Elle est irréversible.';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get dataCleared => 'Données effacées';
+
+  @override
+  String get noInternetConnection =>
+      'Pas de connexion Internet. Vous utilisez le mode hors ligne.';
+
+  @override
+  String get hide => 'Masquer';
+
+  @override
+  String get connectionRestored => 'Connexion rétablie';
+
+  @override
+  String get couldNotLaunchUrl => 'Impossible d’ouvrir ce lien.';
+
+  @override
+  String get selectLanguage => 'Langue de l’application';
+
+  @override
+  String get languageSelectionHint =>
+      'Choisissez la langue de Dogality. Les rapports IA ne sont traduits que lorsque vous ouvrez un rapport déjà déverrouillé dans une autre langue.';
+
+  @override
+  String get english => 'Anglais';
+
+  @override
+  String get spanish => 'Espagnol';
+
+  @override
+  String get french => 'Français';
+
+  @override
+  String get german => 'Allemand';
+
+  @override
+  String get polish => 'Polonais';
+}

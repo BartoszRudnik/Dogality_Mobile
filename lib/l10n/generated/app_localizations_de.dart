@@ -1,0 +1,134 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appName => 'Dogality';
+
+  @override
+  String get settings => 'Einstellungen';
+
+  @override
+  String get account => 'Konto';
+
+  @override
+  String get appearance => 'Darstellung';
+
+  @override
+  String get theme => 'Design';
+
+  @override
+  String get language => 'Sprache';
+
+  @override
+  String get systemDefault => 'Systemstandard';
+
+  @override
+  String get light => 'Hell';
+
+  @override
+  String get dark => 'Dunkel';
+
+  @override
+  String get dataAndStorage => 'Daten & Speicher';
+
+  @override
+  String get support => 'Hilfe';
+
+  @override
+  String get about => 'Über';
+
+  @override
+  String get clearSearchHistory => 'Suchverlauf löschen';
+
+  @override
+  String get clearSearchHistorySubtitle =>
+      'Entfernt alle gespeicherten Rassen und Quizergebnisse';
+
+  @override
+  String get resetQuiz => 'Quiz zurücksetzen';
+
+  @override
+  String get resetQuizSubtitle => 'Löscht den aktuellen Quizfortschritt';
+
+  @override
+  String get quizResetSuccessful => 'Quiz wurde zurückgesetzt';
+
+  @override
+  String get contactUs => 'Kontakt';
+
+  @override
+  String get contactUsSubtitle => 'Feedback senden oder Fehler melden';
+
+  @override
+  String get changelog => 'Änderungen';
+
+  @override
+  String get changelogSubtitle => 'Neuigkeiten in Dogality ansehen';
+
+  @override
+  String get privacyPolicy => 'Datenschutzrichtlinie';
+
+  @override
+  String get termsOfService => 'Nutzungsbedingungen';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get clearAllDataTitle => 'Alle Daten löschen?';
+
+  @override
+  String get clearAllDataMessage =>
+      'Dadurch werden alle gespeicherten Rassen und Quizergebnisse dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String get dataCleared => 'Daten gelöscht';
+
+  @override
+  String get noInternetConnection =>
+      'Keine Internetverbindung. Du verwendest den Offline-Modus.';
+
+  @override
+  String get hide => 'Ausblenden';
+
+  @override
+  String get connectionRestored => 'Verbindung wiederhergestellt';
+
+  @override
+  String get couldNotLaunchUrl => 'Dieser Link konnte nicht geöffnet werden.';
+
+  @override
+  String get selectLanguage => 'App-Sprache';
+
+  @override
+  String get languageSelectionHint =>
+      'Wähle die Sprache für Dogality. KI-Berichte werden nur übersetzt, wenn du einen bereits freigeschalteten Bericht in einer neuen Sprache öffnest.';
+
+  @override
+  String get english => 'Englisch';
+
+  @override
+  String get spanish => 'Spanisch';
+
+  @override
+  String get french => 'Französisch';
+
+  @override
+  String get german => 'Deutsch';
+
+  @override
+  String get polish => 'Polnisch';
+}

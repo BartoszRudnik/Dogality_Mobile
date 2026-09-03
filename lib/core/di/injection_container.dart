@@ -76,6 +76,7 @@ import 'package:dogality/features/history/domain/repositories/breeds_history_rep
 import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/my_dogs/data/datasource/dog_remote_datasource.dart';
 import 'package:dogality/features/my_dogs/data/repository/dog_profile_repository_impl.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
@@ -346,6 +347,7 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
+    ..registerLazySingleton<LocaleCubit>(LocaleCubit.new)
     ..registerFactory<QuizCubit>(
       () => QuizCubit(
         totalQuestions: quizQuestions.length,
