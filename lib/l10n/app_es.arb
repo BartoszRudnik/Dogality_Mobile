@@ -155,5 +155,13 @@
   "trainingLevelUp": "¡Subes de nivel!",
   "trainingReachedLevel": "Has alcanzado {level}",
   "@trainingReachedLevel": {"placeholders": {"level": {}}},
-  "commonContinue": "Continuar"
+  "commonContinue": "Continuar",
+  "trainingScoreLeash": "Puntuación de correa",
+  "trainingScoreRecall": "Puntuación de llamada",
+  "trainingScoreFocus": "Puntuación de atención",
+  "trainingScoreCalm": "Puntuación de calma",
+  "trainingScoreImpulse": "Control de impulsos",
+  "trainingScoreBehavior": "Puntuación de comportamiento",
+  "trainingScoreValue": "{label}  {score} / 100",
+  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}}
 }

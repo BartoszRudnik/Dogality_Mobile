@@ -155,5 +155,13 @@
   "trainingLevelUp": "Level up!",
   "trainingReachedLevel": "You reached {level}",
   "@trainingReachedLevel": {"placeholders": {"level": {}}},
-  "commonContinue": "Continue"
+  "commonContinue": "Continue",
+  "trainingScoreLeash": "Leash score",
+  "trainingScoreRecall": "Recall score",
+  "trainingScoreFocus": "Focus score",
+  "trainingScoreCalm": "Calm score",
+  "trainingScoreImpulse": "Impulse control",
+  "trainingScoreBehavior": "Behavior score",
+  "trainingScoreValue": "{label}  {score} / 100",
+  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}}
 }

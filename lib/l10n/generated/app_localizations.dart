@@ -924,6 +924,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get commonContinue;
+
+  /// No description provided for @trainingScoreLeash.
+  ///
+  /// In en, this message translates to:
+  /// **'Leash score'**
+  String get trainingScoreLeash;
+
+  /// No description provided for @trainingScoreRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall score'**
+  String get trainingScoreRecall;
+
+  /// No description provided for @trainingScoreFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus score'**
+  String get trainingScoreFocus;
+
+  /// No description provided for @trainingScoreCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm score'**
+  String get trainingScoreCalm;
+
+  /// No description provided for @trainingScoreImpulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse control'**
+  String get trainingScoreImpulse;
+
+  /// No description provided for @trainingScoreBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Behavior score'**
+  String get trainingScoreBehavior;
+
+  /// No description provided for @trainingScoreValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}  {score} / 100'**
+  String trainingScoreValue(Object label, int score);
 }
 
 class _AppLocalizationsDelegate
