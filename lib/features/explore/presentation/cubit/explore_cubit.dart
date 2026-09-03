@@ -199,9 +199,11 @@ class ExploreCubit extends Cubit<ExploreState> {
           .where((term) => term.isNotEmpty)
           .toList();
       result = result.where((breed) {
-        final searchableText = '${breed.name} ${breed.tags.join(' ')}'
-            .toLowerCase()
-            .replaceAll('_', ' ');
+        final searchableText =
+            '${breed.name} ${breed.tags.join(' ')} '
+                    '${breed.searchAliases.join(' ')}'
+                .toLowerCase()
+                .replaceAll('_', ' ');
         return queryTerms.every(searchableText.contains);
       }).toList();
     }
