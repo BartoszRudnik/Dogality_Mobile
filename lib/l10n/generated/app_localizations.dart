@@ -674,6 +674,101 @@ abstract class AppLocalizations {
   /// **'Completing your purchase'**
   String get paywallCompletingPurchase;
 
+  /// No description provided for @resultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your SoulMutts'**
+  String get resultsTitle;
+
+  /// No description provided for @resultsNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches available yet.'**
+  String get resultsNoMatches;
+
+  /// No description provided for @resultsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentage}% Match'**
+  String resultsMatch(int percentage);
+
+  /// No description provided for @resultsNextForTopMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT FOR YOUR #1 MATCH'**
+  String get resultsNextForTopMatch;
+
+  /// No description provided for @resultsFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deciding with someone else?'**
+  String get resultsFamilyTitle;
+
+  /// No description provided for @resultsFamilyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your household to answer separately. We will find one shared match and show where your preferences differ.'**
+  String get resultsFamilyDescription;
+
+  /// No description provided for @resultsStartFamilyQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a Family Quiz'**
+  String get resultsStartFamilyQuiz;
+
+  /// No description provided for @resultsCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deciding between your top two?'**
+  String get resultsCompareTitle;
+
+  /// No description provided for @resultsCompareDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedA} ({percentageA}%) vs {breedB} ({percentageB}%) – see the lifestyle trade-offs side by side.'**
+  String resultsCompareDescription(
+    Object breedA,
+    int percentageA,
+    Object breedB,
+    int percentageB,
+  );
+
+  /// No description provided for @resultsCompareTopMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare your top matches'**
+  String get resultsCompareTopMatches;
+
+  /// No description provided for @resultsTopResult.
+  ///
+  /// In en, this message translates to:
+  /// **'TOP RESULT FROM YOUR QUIZ'**
+  String get resultsTopResult;
+
+  /// No description provided for @resultsMatchWithBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} · {percentage}% match'**
+  String resultsMatchWithBreed(Object breedName, int percentage);
+
+  /// No description provided for @resultsOwnershipPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ownership plan'**
+  String get resultsOwnershipPlan;
+
+  /// No description provided for @resultsPlanDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Built specifically around your #1 match, {breedName}. Preview why it fits, then unlock training, health and first-year cost guidance.'**
+  String resultsPlanDescription(Object breedName);
+
+  /// No description provided for @resultsSeePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'See {breedName}\'s plan'**
+  String resultsSeePlan(Object breedName);
+
   /// No description provided for @pdfTagline.
   ///
   /// In en, this message translates to:

@@ -8,6 +8,7 @@ import 'package:dogality/features/results/presentation/page/report_preview_page.
 import 'package:dogality/features/results/presentation/widgets/breed_result_card.dart';
 import 'package:dogality/features/results/presentation/widgets/report_preview_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,7 +25,7 @@ class ResultsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Your SoulMutts',
+          context.l10n.resultsTitle,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -66,7 +67,7 @@ class ResultsScreen extends StatelessWidget {
             );
           } else if (state is ResultsLoaded) {
             if (state.matches.isEmpty) {
-              return const Center(child: Text('No matches available yet.'));
+              return Center(child: Text(context.l10n.resultsNoMatches));
             }
 
             final topMatch = state.matches.first;
@@ -259,7 +260,7 @@ class _FamilyQuizPromotionCard extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Deciding with someone else?',
+                        context.l10n.resultsFamilyTitle,
                         style: theme.textTheme.titleLarge?.copyWith(
                           color: isDark
                               ? AppColors.textDarkPrimary
@@ -272,7 +273,7 @@ class _FamilyQuizPromotionCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Invite your household to answer separately. We will find one shared match and show where your preferences differ.',
+                  context.l10n.resultsFamilyDescription,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark
                         ? AppColors.textDarkSecondary
@@ -284,7 +285,7 @@ class _FamilyQuizPromotionCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Start a Family Quiz',
+                      context.l10n.resultsStartFamilyQuiz,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
@@ -349,7 +350,7 @@ class _TopMatchesComparisonCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Deciding between your top two?',
+                  context.l10n.resultsCompareTitle,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: isDark
                         ? AppColors.textDarkPrimary
@@ -359,7 +360,12 @@ class _TopMatchesComparisonCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${topMatch.breed.name} (${topMatch.matchPercentage}%) vs ${secondMatch.breed.name} (${secondMatch.matchPercentage}%) — see the lifestyle trade-offs side by side.',
+                  context.l10n.resultsCompareDescription(
+                    topMatch.breed.name,
+                    topMatch.matchPercentage,
+                    secondMatch.breed.name,
+                    secondMatch.matchPercentage,
+                  ),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark
                         ? AppColors.textDarkSecondary
@@ -371,7 +377,7 @@ class _TopMatchesComparisonCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Compare your top matches',
+                      context.l10n.resultsCompareTopMatches,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
@@ -413,7 +419,7 @@ class _TopMatchPlanConnector extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Text(
-          'NEXT FOR YOUR #1 MATCH',
+          context.l10n.resultsNextForTopMatch,
           style: theme.textTheme.labelSmall?.copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w700,

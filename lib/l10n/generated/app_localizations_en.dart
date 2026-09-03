@@ -323,6 +323,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallCompletingPurchase => 'Completing your purchase';
 
   @override
+  String get resultsTitle => 'Your SoulMutts';
+
+  @override
+  String get resultsNoMatches => 'No matches available yet.';
+
+  @override
+  String resultsMatch(int percentage) {
+    return '$percentage% Match';
+  }
+
+  @override
+  String get resultsNextForTopMatch => 'NEXT FOR YOUR #1 MATCH';
+
+  @override
+  String get resultsFamilyTitle => 'Deciding with someone else?';
+
+  @override
+  String get resultsFamilyDescription =>
+      'Invite your household to answer separately. We will find one shared match and show where your preferences differ.';
+
+  @override
+  String get resultsStartFamilyQuiz => 'Start a Family Quiz';
+
+  @override
+  String get resultsCompareTitle => 'Deciding between your top two?';
+
+  @override
+  String resultsCompareDescription(
+    Object breedA,
+    int percentageA,
+    Object breedB,
+    int percentageB,
+  ) {
+    return '$breedA ($percentageA%) vs $breedB ($percentageB%) – see the lifestyle trade-offs side by side.';
+  }
+
+  @override
+  String get resultsCompareTopMatches => 'Compare your top matches';
+
+  @override
+  String get resultsTopResult => 'TOP RESULT FROM YOUR QUIZ';
+
+  @override
+  String resultsMatchWithBreed(Object breedName, int percentage) {
+    return '$breedName · $percentage% match';
+  }
+
+  @override
+  String get resultsOwnershipPlan => 'Your ownership plan';
+
+  @override
+  String resultsPlanDescription(Object breedName) {
+    return 'Built specifically around your #1 match, $breedName. Preview why it fits, then unlock training, health and first-year cost guidance.';
+  }
+
+  @override
+  String resultsSeePlan(Object breedName) {
+    return 'See $breedName\'s plan';
+  }
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override
