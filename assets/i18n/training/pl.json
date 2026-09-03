@@ -1,1 +1,88 @@
-{}
+{
+  "leash_pulling_basic": {
+    "title": "Spokojna smycz bez ciągnięcia",
+    "description": "Naucz psa chodzić spokojnie obok Ciebie bez napinania smyczy.",
+    "sessions": {
+      "leash_001": {
+        "title": "Zatrzymaj się i poczekaj",
+        "tip": "Cisza jest komunikatem. Nie powtarzaj komendy.",
+        "steps": [
+          "Przypnij smycz i przejdź w spokojne miejsce z małą liczbą rozproszeń.",
+          "Zacznij iść w swoim normalnym tempie.",
+          "Gdy pies pociągnie, zatrzymaj się całkowicie. Nie szarp smyczy i nic nie mów.",
+          "Poczekaj w ciszy, aż smycz się poluzuje, a pies spojrzy na Ciebie.",
+          "Gdy tylko smycz jest luźna, powiedz „tak!” i rusz dalej jako nagrodę.",
+          "Powtórz 10 razy. Zakończ po udanej próbie."
+        ]
+      },
+      "leash_002": {
+        "title": "Zmiana kierunku",
+        "tip": "Stań się nieprzewidywalny — pies musi obserwować Ciebie.",
+        "steps": [
+          "Zacznij spacer z psem na luźnej smyczy.",
+          "Bez ostrzeżenia zawróć i idź w przeciwną stronę.",
+          "Jeśli pies podąży bez ciągnięcia, powiedz „tak!” i daj smakołyk.",
+          "Jeśli pociągnie, zatrzymaj się, poczekaj na luz i spróbuj ponownie.",
+          "Wykonaj 15 zmian kierunku w 5 minut.",
+          "Zakończ sesję minutą spokojnego spaceru."
+        ]
+      },
+      "leash_003": {
+        "title": "Magiczna noga",
+        "tip": "Podawaj smakołyki przy biodrze, aby utrwalić pozycję przy nodze.",
+        "steps": [
+          "Trzymaj smakołyk przy lewym biodrze, gdy pies stoi po Twojej lewej stronie.",
+          "Powiedz raz „równaj” i zacznij iść.",
+          "Dawaj smakołyk co 3–4 kroki, dopóki pies zostaje przy Twoim biodrze.",
+          "Jeśli wyprzedza, zatrzymaj się, wróć do pozycji i zacznij od nowa.",
+          "Ćwicz 5 minut w 30-sekundowych seriach.",
+          "Zakończ jackpotem: trzy smakołyki z rzędu za idealne chodzenie przy nodze."
+        ]
+      },
+      "leash_004": {
+        "title": "Nagradzaj kontakt",
+        "tip": "Spojrzenie psa w Twoją stronę jest wyborem, który warto nagrodzić.",
+        "steps": [
+          "Idź spokojnym miejscem z luźną smyczą.",
+          "Za każdym razem, gdy pies sam spojrzy na Ciebie, powiedz „tak!” i nagródź go przy nodze.",
+          "Po nagrodzie idź dalej, aby spojrzenie nie kończyło spaceru.",
+          "Jeśli smycz się napnie, zatrzymaj się i poczekaj na luz przed dalszym marszem.",
+          "Zbierz 15 dobrowolnych spojrzeń."
+        ]
+      },
+      "leash_005": {
+        "title": "Sygnał na węszenie",
+        "tip": "Legalne przerwy na węszenie ułatwiają utrzymanie spokojnego spaceru.",
+        "steps": [
+          "Przejdźcie razem 10 kroków na luźnej smyczy.",
+          "Powiedz „idź wąchać” i pozwól psu chwilę eksplorować otoczenie.",
+          "Przywołaj go do nogi, pokazując smakołyk przy biodrze.",
+          "Wróć do spokojnego spaceru na kolejnych 10 kroków.",
+          "Powtórz sześć spokojnych cykli: spacer i węszenie."
+        ]
+      },
+      "leash_006": {
+        "title": "Mijanie lekkiego rozproszenia",
+        "tip": "Dystans pozwala ćwiczyć — najpierw wybierz łatwe rozproszenie.",
+        "steps": [
+          "Wybierz spokojną trasę z lekkim rozproszeniem w wygodnej odległości.",
+          "Zanim pies pociągnie, podaj smakołyk przy biodrze i idź dalej.",
+          "Nagradzaj co kilka kroków, gdy smycz pozostaje luźna.",
+          "Jeśli pies się wpatruje, zrób łagodny zwrot o 180 stopni i zwiększ dystans.",
+          "Zakończ po pięciu spokojnych przejściach."
+        ]
+      },
+      "leash_007": {
+        "title": "Prawdziwy spacer",
+        "tip": "Postęp to spokojniejszy spacer, a nie idealna pozycja przez każdą sekundę.",
+        "steps": [
+          "Wybierzcie się na zwykły krótki spacer, stosując zatrzymanie, kontakt i przerwy na węszenie.",
+          "Często nagradzaj pierwsze kilka kroków na luźnej smyczy.",
+          "Wybierz jeden trudny moment i ułatw go większym dystansem albo zmianą kierunku.",
+          "Zauważ jedną poprawę od pierwszego dnia i ją celebruj.",
+          "Zakończ spacer, zanim któreś z Was poczuje frustrację."
+        ]
+      }
+    }
+  }
+}

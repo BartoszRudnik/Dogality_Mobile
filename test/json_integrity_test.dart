@@ -176,6 +176,73 @@ void main() {
       expect(days, List<int>.generate(7, (index) => index + 1));
     }
   });
+
+  test(
+    'localized training entries preserve base session step counts',
+    () async {
+      final base =
+          jsonDecode(
+                await File('assets/json/training_plans.json').readAsString(),
+              )
+              as Map<String, dynamic>;
+      final plansById = {
+        for (final plan in (base['plans'] as List<dynamic>))
+          (plan as Map<String, dynamic>)['id'] as String:
+              Map<String, dynamic>.from(plan),
+      };
+
+      for (final locale in const ['es', 'fr', 'de', 'pl']) {
+        final catalog = Map<String, dynamic>.from(
+          jsonDecode(
+                await File('assets/i18n/training/$locale.json').readAsString(),
+              )
+              as Map,
+        );
+        for (final entry in catalog.entries) {
+          final plan = plansById[entry.key];
+          expect(
+            plan,
+            isNotNull,
+            reason: '$locale has unknown plan ${entry.key}',
+          );
+          final localized = Map<String, dynamic>.from(entry.value as Map);
+          final baseSessions = {
+            for (final session in plan!['sessions'] as List<dynamic>)
+              (session as Map<String, dynamic>)['id'] as String:
+                  Map<String, dynamic>.from(session),
+          };
+          final localizedSessions = localized['sessions'];
+          if (localizedSessions is! Map) continue;
+
+          for (final session in localizedSessions.entries) {
+            final baseSession = baseSessions[session.key];
+            expect(
+              baseSession,
+              isNotNull,
+              reason: '$locale:${entry.key} has unknown session ${session.key}',
+            );
+            final translated = Map<String, dynamic>.from(session.value as Map);
+            final steps = translated['steps'];
+            expect(
+              steps,
+              isA<List<dynamic>>(),
+              reason: '$locale:${session.key}',
+            );
+            expect(
+              (steps as List<dynamic>).length,
+              (baseSession!['steps'] as List<dynamic>).length,
+              reason: '$locale:${session.key} step count',
+            );
+            expect(
+              steps.every((step) => step is String && step.trim().isNotEmpty),
+              isTrue,
+              reason: '$locale:${session.key} blank step',
+            );
+          }
+        }
+      }
+    },
+  );
 }
 
 void _checkRange(dynamic value, String fieldName, String breedName) {
