@@ -1758,8 +1758,188 @@ async function clearFamilyAddendumReservation({
   });
 }
 
+async function getFamilyAddendumForLocale({
+  userId,
+  sessionRef,
+  session,
+  sessionId,
+  breedId,
+  locale,
+  apiKey,
+}: {
+  userId: string;
+  sessionRef: FirebaseFirestore.DocumentReference;
+  session: FamilyQuizSessionDoc;
+  sessionId: string;
+  breedId: string;
+  locale: SupportedContentLocale;
+  apiKey: string;
+}): Promise<{addendum: FirebaseFirestore.DocumentData; source: string}> {
+  const entitlementRef = familyAddendumEntitlementRef({userId, sessionId, breedId});
+  const addendumRef = sessionRef.collection("family_decision_addenda").doc(breedId);
+  const participantUids = participantUidsForSession(session);
+  const [entitlementSnap, addendumSnap] = await Promise.all([
+    entitlementRef.get(),
+    addendumRef.get(),
+  ]);
+  const entitlement = entitlementSnap.data();
+  const addendum = addendumSnap.data();
+  const localizedMarkdown = markdownForLocale({data: entitlement, locale});
+  if (localizedMarkdown) {
+    return {
+      addendum: {...entitlement, markdown: localizedMarkdown, locale},
+      source: "entitlement",
+    };
+  }
+
+  const source = firstAvailableMarkdown(entitlement) || firstAvailableMarkdown(addendum);
+  if (!canAccessFamilyAddendum({
+    isSessionParticipant: participantUids.includes(userId),
+    hasEntitlement: source != null,
+  })) {
+    throw new HttpsError("permission-denied", "Family decision addendum is not unlocked.");
+  }
+
+  const reservationId = crypto.randomUUID();
+  const reservation = await db.runTransaction(async (tx) => {
+    const [currentAddendumSnap, currentEntitlementSnap] = await Promise.all([
+      tx.get(addendumRef),
+      tx.get(entitlementRef),
+    ]);
+    const currentAddendum = currentAddendumSnap.data();
+    const currentEntitlement = currentEntitlementSnap.data();
+    const currentMarkdown = markdownForLocale({data: currentEntitlement, locale});
+    if (currentMarkdown) return {kind: "entitlement" as const, markdown: currentMarkdown};
+
+    const cachedMarkdown = markdownForLocale({data: currentAddendum, locale});
+    if (cachedMarkdown) {
+      tx.set(entitlementRef, {
+        ...localizedMarkdownFields({
+          existing: currentEntitlement,
+          locale,
+          markdown: cachedMarkdown,
+        }),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      }, {merge: true});
+      return {kind: "shared_cache" as const, markdown: cachedMarkdown};
+    }
+
+    const reservations = currentAddendum?.localeReservations as
+      | Record<string, unknown>
+      | undefined;
+    if (hasActiveLocaleReservation({reservation: reservations?.[locale]})) {
+      return {kind: "generating" as const, markdown: ""};
+    }
+    tx.set(addendumRef, {
+      [`localeReservations.${locale}`]: {
+        reservationId,
+        reservedAt: admin.firestore.Timestamp.now(),
+      },
+    }, {merge: true});
+    return {kind: "reserved" as const, markdown: ""};
+  });
+
+  if (reservation.kind === "entitlement" || reservation.kind === "shared_cache") {
+    const latest = (await entitlementRef.get()).data() || entitlement;
+    return {
+      addendum: {...latest, markdown: reservation.markdown, locale},
+      source: reservation.kind === "entitlement" ? "entitlement" : "shared_locale_cache",
+    };
+  }
+  if (reservation.kind === "generating") {
+    throw new HttpsError(
+      "aborted",
+      "This language version is being prepared. Please try again shortly.",
+      {reason: "LOCALIZED_CONTENT_IN_PROGRESS"}
+    );
+  }
+
+  if (!source) {
+    throw new HttpsError("failed-precondition", "Family plan source is unavailable.", {
+      reason: "FAMILY_ADDENDUM_SOURCE_MISSING",
+    });
+  }
+
+  try {
+    const translated = await translateMarkdown({
+      markdown: source.markdown,
+      sourceLocale: source.locale,
+      targetLocale: locale,
+      apiKey,
+      contentType: "family decision addendum",
+    });
+    const saved = await db.runTransaction(async (tx) => {
+      const [currentAddendumSnap, ...entitlementSnaps] = await Promise.all([
+        tx.get(addendumRef),
+        ...participantUids.map((participantUid) => tx.get(
+          familyAddendumEntitlementRef({userId: participantUid, sessionId, breedId})
+        )),
+      ]);
+      const currentAddendum = currentAddendumSnap.data();
+      const currentMarkdown = markdownForLocale({data: currentAddendum, locale});
+      if (currentMarkdown) return currentMarkdown;
+      const activeReservation = (currentAddendum?.localeReservations as
+        | Record<string, unknown>
+        | undefined)?.[locale] as {reservationId?: unknown} | undefined;
+      if (activeReservation?.reservationId !== reservationId) {
+        throw new HttpsError(
+          "aborted",
+          "The language request changed. Please try again.",
+          {reason: "LOCALIZED_CONTENT_RESERVATION_CHANGED"}
+        );
+      }
+      tx.set(addendumRef, {
+        ...localizedMarkdownFields({
+          existing: currentAddendum,
+          locale,
+          markdown: translated,
+        }),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
+      }, {merge: true});
+      for (let index = 0; index < participantUids.length; index++) {
+        tx.set(
+          familyAddendumEntitlementRef({
+            userId: participantUids[index],
+            sessionId,
+            breedId,
+          }),
+          {
+            ...localizedMarkdownFields({
+              existing: entitlementSnaps[index].data(),
+              locale,
+              markdown: translated,
+            }),
+            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          },
+          {merge: true}
+        );
+      }
+      return translated;
+    });
+    const latest = (await entitlementRef.get()).data() || entitlement;
+    return {
+      addendum: {...latest, markdown: saved, locale},
+      source: "translated",
+    };
+  } catch (error) {
+    await db.runTransaction(async (tx) => {
+      const current = await tx.get(addendumRef);
+      const activeReservation = (current.data()?.localeReservations as
+        | Record<string, unknown>
+        | undefined)?.[locale] as {reservationId?: unknown} | undefined;
+      if (activeReservation?.reservationId === reservationId) {
+        tx.update(addendumRef, {
+          [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
+        });
+      }
+    });
+    throw error;
+  }
+}
+
 export const getFamilyDecisionAddendum = onCall(
-  {enforceAppCheck: true, timeoutSeconds: 30},
+  {secrets: [geminiApiKey], enforceAppCheck: true, timeoutSeconds: 60},
   async (request) => {
     const userId = request.auth?.uid;
     const sessionId = String(request.data?.sessionId || "").trim();
@@ -1769,36 +1949,24 @@ export const getFamilyDecisionAddendum = onCall(
     if (!sessionId || !breedId) {
       throw new HttpsError("invalid-argument", "sessionId and breedId are required.");
     }
-    const {session} = await familyDecisionAddendumContext({
+    const {sessionRef, session} = await familyDecisionAddendumContext({
       userId,
       sessionId,
       breedId,
     });
-    const entitlement = await familyAddendumEntitlementRef({
+    const result = await getFamilyAddendumForLocale({
       userId,
+      sessionRef,
+      session,
       sessionId,
       breedId,
-    }).get();
-    const entitlementData = entitlement.data();
-    const markdown = markdownForLocale({data: entitlementData, locale});
-    const fallback = firstAvailableMarkdown(entitlementData);
-    if (!canAccessFamilyAddendum({
-      isSessionParticipant: participantUidsForSession(session).includes(userId),
-      hasEntitlement: fallback != null,
-    })) {
-      throw new HttpsError("permission-denied", "Family decision addendum is not unlocked.");
-    }
+      locale,
+      apiKey: geminiApiKey.value(),
+    });
     return {
       status: "success",
-      addendum: {
-        ...entitlementData,
-        // Keep the entitlement usable while a missing localized variant is
-        // prepared. This never opens another user's content or consumes a
-        // second credit.
-        markdown: markdown ?? fallback?.markdown,
-        locale: markdown == null ? fallback?.locale : locale,
-        requestedLocale: locale,
-      },
+      addendum: result.addendum,
+      source: result.source,
     };
   }
 );
