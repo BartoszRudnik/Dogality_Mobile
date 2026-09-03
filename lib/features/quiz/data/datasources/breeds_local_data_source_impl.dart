@@ -5,6 +5,15 @@ import 'package:dogality/features/quiz/data/models/breed_model.dart';
 import 'package:flutter/services.dart';
 
 class BreedsLocalDataSourceImpl implements BreedsLocalDataSource {
+  BreedsLocalDataSourceImpl({
+    required String Function() contentLanguageCode,
+  }) : _contentLanguageCode = contentLanguageCode;
+
+  final String Function() _contentLanguageCode;
+
+  @override
+  String get contentLocale => _contentLanguageCode();
+
   @override
   Future<List<BreedModel>> loadBreeds() async {
     try {
@@ -12,12 +21,30 @@ class BreedsLocalDataSourceImpl implements BreedsLocalDataSource {
         'assets/json/breeds_data.json',
       );
       final jsonList = jsonDecode(jsonString) as List<dynamic>;
+      final localizedContent = await _loadLocalizedContent(contentLocale);
 
-      return jsonList
-          .map((item) => BreedModel.fromJson(item as Map<String, dynamic>))
-          .toList();
+      return jsonList.map((item) {
+        final breed = Map<String, dynamic>.from(item as Map);
+        final localized = localizedContent[breed['id']];
+        if (localized is Map<String, dynamic>) {
+          breed.addAll(localized);
+        }
+        return BreedModel.fromJson(breed);
+      }).toList();
     } catch (e) {
       throw Exception('Failed to load breeds data: $e');
+    }
+  }
+
+  Future<Map<String, dynamic>> _loadLocalizedContent(String locale) async {
+    if (locale == 'en') return const {};
+    try {
+      final jsonString = await rootBundle.loadString(
+        'assets/i18n/breeds/$locale.json',
+      );
+      return Map<String, dynamic>.from(jsonDecode(jsonString) as Map);
+    } on FormatException {
+      return const {};
     }
   }
 }
