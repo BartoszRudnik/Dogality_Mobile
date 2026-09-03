@@ -266,6 +266,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les crédits n’expirent jamais. Aucun prélèvement récurrent.';
 
   @override
+  String get paywallPurchaseConfirming =>
+      'Votre achat est en cours de confirmation';
+
+  @override
+  String get paywallPurchaseSaved =>
+      'Votre achat en attente est enregistré. Vous pouvez partir et revenir en toute sécurité ; nous vérifierons à nouveau à votre retour.';
+
+  @override
+  String get paywallCheckCredit => 'Vérifier les crédits';
+
+  @override
+  String get paywallOfferingsUnavailable =>
+      'Nous n’avons pas pu charger les options d’achat.';
+
+  @override
+  String get paywallConnectionRetry => 'Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get tryAgain => 'Réessayer';
+
+  @override
   String get pdfTagline => 'Trouvez votre compagnon idéal';
 
   @override

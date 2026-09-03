@@ -259,6 +259,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Credits never expire. No recurring charges.';
 
   @override
+  String get paywallPurchaseConfirming => 'Your purchase is being confirmed';
+
+  @override
+  String get paywallPurchaseSaved =>
+      'Your pending purchase was saved. You can safely leave and come back – we will check again when you return.';
+
+  @override
+  String get paywallCheckCredit => 'Check credit confirmation';
+
+  @override
+  String get paywallOfferingsUnavailable =>
+      'We could not load purchase options.';
+
+  @override
+  String get paywallConnectionRetry => 'Check your connection and try again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
   String get pdfTagline => 'Find Your Perfect Match';
 
   @override

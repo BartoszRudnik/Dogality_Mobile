@@ -266,6 +266,27 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los créditos no caducan. Sin cargos recurrentes.';
 
   @override
+  String get paywallPurchaseConfirming => 'Estamos confirmando tu compra';
+
+  @override
+  String get paywallPurchaseSaved =>
+      'Tu compra pendiente se ha guardado. Puedes salir y volver con seguridad; la comprobaremos de nuevo cuando regreses.';
+
+  @override
+  String get paywallCheckCredit => 'Comprobar los créditos';
+
+  @override
+  String get paywallOfferingsUnavailable =>
+      'No hemos podido cargar las opciones de compra.';
+
+  @override
+  String get paywallConnectionRetry =>
+      'Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get tryAgain => 'Intentar de nuevo';
+
+  @override
   String get pdfTagline => 'Encuentra a tu compañero ideal';
 
   @override

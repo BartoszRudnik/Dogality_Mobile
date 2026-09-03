@@ -264,6 +264,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'Credits verfallen nicht. Keine wiederkehrenden Kosten.';
 
   @override
+  String get paywallPurchaseConfirming => 'Dein Kauf wird bestätigt';
+
+  @override
+  String get paywallPurchaseSaved =>
+      'Dein ausstehender Kauf wurde gespeichert. Du kannst die App sicher verlassen und zurückkehren – wir prüfen ihn dann erneut.';
+
+  @override
+  String get paywallCheckCredit => 'Credit-Bestätigung prüfen';
+
+  @override
+  String get paywallOfferingsUnavailable =>
+      'Kaufoptionen konnten nicht geladen werden.';
+
+  @override
+  String get paywallConnectionRetry =>
+      'Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get tryAgain => 'Erneut versuchen';
+
+  @override
   String get pdfTagline => 'Finde deinen perfekten Begleiter';
 
   @override
