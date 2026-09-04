@@ -325,5 +325,74 @@
         ]
       }
     }
+  },
+  "confidence_basics": {
+    "title": "Codzienna pewność siebie",
+    "description": "Pomóż wrażliwemu psu budować pewność siebie przez bezpieczne, dobrowolne codzienne sukcesy.",
+    "sessions": {
+      "confidencebasic_001": {
+        "title": "Bezpieczna obserwacja",
+        "tip": "Pewność siebie zaczyna się w takiej odległości, w której pies może pozostać spokojny.",
+        "steps": [
+          "Wybierz spokojne miejsce, w którym pies może obserwować bez podchodzenia do niego.",
+          "Nagradzaj spokojne patrzenie, węszenie lub wybór pozostania blisko Ciebie.",
+          "Wyjdź, zanim pies poczuje się przytłoczony."
+        ]
+      },
+      "confidencebasic_002": {
+        "title": "Wybór eksplorowania",
+        "tip": "Pozwolenie psu na wybór tempa buduje zaufanie.",
+        "steps": [
+          "Połóż na podłodze znany, bezpieczny nowy przedmiot.",
+          "Nagradzaj psa za spojrzenie, podejście lub powąchanie go.",
+          "Nigdy nie ciągnij psa bliżej; zakończ po kilku dobrowolnych podejściach."
+        ]
+      },
+      "confidencebasic_003": {
+        "title": "Ślad ze smakołyków",
+        "tip": "Łatwy ślad zapachowy zachęca do ruchu bez presji.",
+        "steps": [
+          "Ułóż krótki ślad ze smakołyków w znanym pomieszczeniu.",
+          "Pozwól psu znaleźć je we własnym tempie.",
+          "Powtórz raz z lekko inną trasą tylko wtedy, gdy pies pozostaje spokojny."
+        ]
+      },
+      "confidencebasic_004": {
+        "title": "Jedna nowa powierzchnia",
+        "tip": "Ręcznik, mata do jogi lub karton mogą stać się małym wyzwaniem budującym pewność siebie.",
+        "steps": [
+          "Połóż na podłodze jedną stabilną, nieśliską powierzchnię.",
+          "Nagradzaj psa najpierw za spojrzenie, a potem za wejście na nią.",
+          "Zatrzymaj się przy pierwszym wahaniu; nie popychaj ani nie wabi psa przez powierzchnię."
+        ]
+      },
+      "confidencebasic_005": {
+        "title": "Spokojny towarzysz",
+        "tip": "Spokojna osoba może ułatwić psu wejście w nową sytuację.",
+        "steps": [
+          "Poproś spokojnego pomocnika, aby usiadł bokiem kilka metrów dalej.",
+          "Nagradzaj psa za wybór spojrzenia na Ciebie albo pozostanie z rozluźnionym ciałem.",
+          "Pozwól psu podejść tylko wtedy, gdy sam tego chce, a potem zakończ w spokojnym momencie."
+        ]
+      },
+      "confidencebasic_006": {
+        "title": "Mały sukces na zewnątrz",
+        "tip": "Krótki udany spacer jest cenniejszy niż długi, stresujący.",
+        "steps": [
+          "Odwiedź spokojne miejsce na zewnątrz tylko na kilka minut.",
+          "Nagradzaj węszenie, kontakt z Tobą i każde spokojne eksplorowanie.",
+          "Wróć do domu, gdy pies nadal czuje się swobodnie."
+        ]
+      },
+      "confidencebasic_007": {
+        "title": "Powtórz najlepszy sukces",
+        "tip": "Powtarzanie sukcesu sprawia, że pewność siebie staje się znajoma.",
+        "steps": [
+          "Wybierz ćwiczenie z tego tygodnia, które przyszło psu najłatwiej.",
+          "Powtórz je w takim samym, pozbawionym presji układzie.",
+          "Zapisz jedną rzecz, która jest teraz łatwiejsza, i wykorzystaj ją jutro."
+        ]
+      }
+    }
   }
 }
