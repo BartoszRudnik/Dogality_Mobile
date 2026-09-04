@@ -181,5 +181,13 @@
       "care_002":{"title":"Tocar la pata","tip":"Toques pequeños con descansos frecuentes son más amables y eficaces que sujetar.","steps":["Espera a que ofrezca apoyar la barbilla o permanezca tranquilo.","Toca brevemente un hombro y recompensa.","Baja gradualmente por la pata solo mientras siga cómodo.","Toca una pata durante un segundo, premia y suelta.","Practica solo de 3 a 5 repeticiones suaves por pata."]},
       "care_003":{"title":"Presenta la herramienta","tip":"El cepillo o lima debe anunciar premios antes de hacer ningún trabajo.","steps":["Muestra la herramienta de aseo desde una distancia cómoda y da un premio.","Toca su hombro con la herramienta durante un segundo y recompensa.","Si sigue relajado, cepilla una vez con suavidad o toca una uña con la lima.","Mantén la sesión más corta de lo que crees necesario.","Termina con un éxito fácil y guarda la herramienta."]}
     }
+  },
+  "post_walk_settle": {
+    "title":"Bajar revoluciones después del paseo", "description":"Crea una rutina suave que ayude a tu perro a relajarse después de un paseo o juego emocionante.",
+    "sessions": {
+      "postwalk_001":{"title":"La rutina de llegada","tip":"Una secuencia predecible indica que el tiempo activo ha terminado.","steps":["Después del paseo, ofrece agua y ve con calma a la misma zona tranquila de casa.","Coloca una manta o cama y esparce algunos premios encima.","Mantén los saludos y la conversación tranquilos durante dos minutos.","Recompensa a tu perro por elegir tumbarse o relajarse.","Repite esta misma secuencia tras la siguiente salida."]},
+      "postwalk_002":{"title":"Tiempo de masticar despacio","tip":"Masticar puede ayudar a un perro a descomprimirse cuando es seguro y supervisado.","steps":["Elige un masticable seguro y adecuado a su edad, o un juguete relleno que ya maneje bien.","Ofrécelo sobre la manta de descanso después del paseo.","Deja que trabaje tranquilo sin añadir juego ni excitación.","Retíralo al terminar si necesita supervisión.","Observa si la misma preparación acorta su tiempo para relajarse."]},
+      "postwalk_003":{"title":"Construye una pausa más larga","tip":"Aumenta el tiempo de calma en incrementos pequeños; un perro inquieto necesita un paso más fácil, no una corrección.","steps":["Empieza con tu rutina de llegada habitual.","Recompensa la relajación tranquila a los 30 segundos y después al minuto.","Si se levanta, guíalo de vuelta reiniciando la rutina en lugar de regañarlo.","Busca tres minutos de calma antes de terminar la sesión.","Usa la rutina tras el próximo paseo para que se vuelva familiar."]}
+    }
   }
 }
