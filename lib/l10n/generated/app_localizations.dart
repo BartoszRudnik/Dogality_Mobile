@@ -966,6 +966,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label}  {score} / 100'**
   String trainingScoreValue(Object label, int score);
+
+  /// No description provided for @historyQuizDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz date {date}'**
+  String historyQuizDate(Object date);
 }
 
 class _AppLocalizationsDelegate

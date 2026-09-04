@@ -163,5 +163,7 @@
   "trainingScoreImpulse": "Kontrola impulsów",
   "trainingScoreBehavior": "Ocena zachowania",
   "trainingScoreValue": "{label}  {score} / 100",
-  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}}
+  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}},
+  "historyQuizDate": "Data quizu: {date}",
+  "@historyQuizDate": {"placeholders": {"date": {}}}
 }
