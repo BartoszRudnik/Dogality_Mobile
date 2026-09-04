@@ -40,5 +40,18 @@
         ]
       }
     }
+  },
+  "leash_pulling_basic": {
+    "title": "Deja de tirar de la correa",
+    "description": "Enseña a tu perro a caminar tranquilo a tu lado sin tirar.",
+    "sessions": {
+      "leash_001": {"title":"Detente y espera","tip":"El silencio es el mensaje. No repitas las órdenes.","steps":["Coloca la correa y ve a una zona tranquila con pocas distracciones.","Empieza a caminar a un ritmo normal.","En cuanto el perro tire, detente por completo. No tires de la correa ni hables.","Espera en silencio hasta que la correa quede floja y el perro te mire.","En cuanto haya holgura, di «¡sí!» y continúa caminando como recompensa.","Repite 10 veces. Termina con un éxito."]},
+      "leash_002": {"title":"Cambio de dirección","tip":"Te vuelves imprevisible; tu perro tiene que estar pendiente de ti.","steps":["Empieza a caminar con la correa floja.","Sin avisar, gira en la dirección contraria.","Si el perro te sigue sin tirar, di «¡sí!» y dale un premio.","Si tira, detente, espera a que haya holgura y vuelve a intentarlo.","Haz 15 cambios de dirección en 5 minutos.","Termina con un minuto de paseo tranquilo."]},
+      "leash_003": {"title":"Junto mágico","tip":"Da premios a la altura de tu cadera para crear memoria muscular de la posición junto.","steps":["Sostén un premio junto a la cadera izquierda, con el perro a tu izquierda.","Di una vez «junto» y empieza a caminar.","Da el premio cada 3 o 4 pasos mientras el perro permanezca junto a tu cadera.","Si se adelanta, detente, reinicia y vuelve a empezar.","Practica 5 minutos en bloques de 30 segundos.","Termina con un premio grande: 3 golosinas seguidas por un junto perfecto."]},
+      "leash_004": {"title":"Premia cuando te mira","tip":"Una mirada hacia ti es una elección que merece recompensa.","steps":["Camina por una zona tranquila con la correa floja.","Cada vez que el perro te mire por iniciativa propia, di «¡sí!» y recompensa junto a tu pierna.","Sigue caminando tras el premio para que mirarte no termine el paseo.","Si la correa se tensa, detente y espera holgura antes de continuar.","Reúne 15 miradas voluntarias."]},
+      "leash_005": {"title":"Pausas para olfatear con señal","tip":"Las pausas permitidas para olfatear hacen más fácil mantener un paseo educado.","steps":["Caminen juntos 10 pasos con la correa floja.","Di «ve a oler» y deja que el perro explore un momento.","Llámalo de nuevo a tu lado con un premio junto a tu cadera.","Retoma el paseo flojo durante otros 10 pasos.","Repite 6 ciclos tranquilos de caminar y olfatear."]},
+      "leash_006": {"title":"Pasa junto a una distracción suave","tip":"La distancia hace posible la práctica; primero elige una distracción fácil.","steps":["Elige un camino tranquilo con una distracción suave a una distancia cómoda.","Antes de que tire, da un premio junto a tu cadera y sigue caminando.","Recompensa cada pocos pasos mientras la correa siga floja.","Si se fija demasiado, haz un giro suave en U y crea más espacio.","Termina después de 5 pasadas relajadas."]},
+      "leash_007": {"title":"Tu paseo real","tip":"El progreso es un paseo más tranquilo, no un junto perfecto cada segundo.","steps":["Haz tu paseo corto habitual usando detenerse y esperar, miradas y pausas para olfatear.","Premia con frecuencia los primeros pasos con correa floja.","Elige un momento difícil y hazlo más fácil añadiendo distancia o cambiando de dirección.","Observa una mejora respecto al primer día y celébrala.","Termina el paseo antes de que alguno de los dos se frustre."]}
+    }
   }
 }
