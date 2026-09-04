@@ -478,5 +478,47 @@
         ]
       }
     }
+  },
+  "drop_it_basic": {
+    "title": "Podstawy komendy „oddaj”",
+    "description": "Naucz psa oddawać zabawki i przedmioty bez szarpania, pilnowania ich ani pogoni.",
+    "sessions": {
+      "dropit_001": {
+        "title": "Wymień na lepsze",
+        "tip": "Oddanie przedmiotu ma się opłacać, a nie oznaczać utratę nagrody.",
+        "steps": [
+          "Daj psu mało atrakcyjną zabawkę.",
+          "Pokaż przy jego nosie wyjątkowo atrakcyjny smakołyk.",
+          "Gdy tylko puści zabawkę, powiedz „tak!” i podaj smakołyk.",
+          "Od razu oddaj zabawkę, aby pokazać, że puszczenie nie zawsze kończy zabawę.",
+          "Powtórz 10 razy.",
+          "Niech ćwiczenie będzie łatwe i zabawne."
+        ]
+      },
+      "dropit_002": {
+        "title": "Dodaj hasło",
+        "tip": "Wypowiedz hasło tuż przed puszczeniem, nie po tym, jak już się wydarzyło.",
+        "steps": [
+          "Ponownie podaj zabawkę.",
+          "Powiedz raz „oddaj”, a potem pokaż smakołyk.",
+          "Gdy pies puści, powiedz „tak!” i nagródź.",
+          "Po kilku powtórzeniach oddaj zabawkę.",
+          "Powtarzaj, aż hasło zacznie zapowiadać puszczenie przedmiotu.",
+          "Ćwicz przez pięć minut."
+        ]
+      },
+      "dropit_003": {
+        "title": "Oddaj podczas zabawy",
+        "tip": "Prawdziwy sprawdzian następuje w środku emocji, a nie w cichym ćwiczeniu.",
+        "steps": [
+          "Pobaw się chwilę w przeciąganie albo aportowanie.",
+          "Zatrzymaj zabawę i powiedz raz „oddaj”.",
+          "Nagródź puszczenie smakołykiem albo wznowieniem zabawy.",
+          "Sesje mają być krótkie, aby pobudzenie pozostało pod kontrolą.",
+          "Jeśli pies się blokuje, wróć do łatwiejszej wymiany przedmiotów.",
+          "Przećwicz osiem udanych puszczeń."
+        ]
+      }
+    }
   }
 }
