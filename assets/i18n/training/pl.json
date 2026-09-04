@@ -436,5 +436,47 @@
         ]
       }
     }
+  },
+  "leave_it_basic": {
+    "title": "Podstawy komendy „zostaw”",
+    "description": "Naucz psa odchodzić na sygnał od jedzenia, śmieci i kuszących przedmiotów.",
+    "sessions": {
+      "leaveit_001": {
+        "title": "„Zostaw” przy zamkniętej pięści",
+        "tip": "Nagradzaj z drugiej ręki, aby pies uczył się odpuszczać, zamiast próbować jeszcze mocniej.",
+        "steps": [
+          "Włóż smakołyk do zamkniętej pięści i pokaż ją psu.",
+          "Pozwól mu wąchać, lizać i sprawdzać dłoń, nie ruszając nią.",
+          "Gdy tylko odsunie się lub przestanie próbować, powiedz „tak!” i nagródź z drugiej ręki.",
+          "Powtarzaj, aż pies od razu odpuszcza na widok zamkniętej pięści.",
+          "Utrzymuj szybkie i jasne tempo.",
+          "Wykonaj 15 powtórzeń."
+        ]
+      },
+      "leaveit_002": {
+        "title": "Test otwartej dłoni",
+        "tip": "Utrudniaj ćwiczenie tylko wtedy, gdy pies wygrywa łatwiejszą wersję.",
+        "steps": [
+          "Trzymaj smakołyk na otwartej dłoni.",
+          "Jeśli pies rusza w jego stronę, od razu zamknij dłoń.",
+          "Jeśli się zawaha lub odwróci wzrok, powiedz „tak!” i nagródź z drugiej ręki.",
+          "Stopniowo wydłużaj czas, przez który smakołyk pozostaje widoczny.",
+          "Nie spiesz się z hasłem słownym, jeśli pies nie odnosi jeszcze łatwych sukcesów.",
+          "Ćwicz przez pięć minut."
+        ]
+      },
+      "leaveit_003": {
+        "title": "„Zostaw” na podłodze",
+        "tip": "Twoja stopa jest zabezpieczeniem. Używaj jej, aby zapobiegać błędom, nie aby przestraszyć psa.",
+        "steps": [
+          "Połóż smakołyk na podłodze i lekko przykryj go stopą.",
+          "Poczekaj, aż pies przestanie próbować go zdobyć.",
+          "Gdy odpuści i spojrzy w bok, powiedz „tak!” i nagródź z dłoni.",
+          "Powtarzaj, aż pies pewnie odchodzi od przedmiotu na podłodze.",
+          "Dodaj hasło „zostaw”, gdy schemat jest już jasny.",
+          "Przećwicz 12 udanych powtórzeń."
+        ]
+      }
+    }
   }
 }
