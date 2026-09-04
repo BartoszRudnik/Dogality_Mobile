@@ -85,5 +85,13 @@
       "greetings_002":{"title":"Sentado para saludar","tip":"Sentarse es incompatible físicamente con saltar. Aprovéchalo.","steps":["Acércate con un premio escondido en la mano.","Antes de que pueda saltar, pide «siéntate».","Si se sienta, recompensa de inmediato y ofrece afecto tranquilo.","Si salta antes de sentarse, reinicia. Espera y vuelve a pedirlo.","Reduce poco a poco los premios y usa las caricias como recompensa.","Haz 15 repeticiones, con distintas personas de la familia si es posible."]},
       "greetings_003":{"title":"El ejercicio de la puerta","tip":"Practicar hace más fácil el momento real. Simula el timbre si hace falta.","steps":["Toca tu propio timbre o llama a la puerta.","Probablemente tu perro reaccione: espera a que se calme.","Pide un sentado antes de abrir.","Abre una rendija. Si mantiene el sentado, abre más.","Si rompe la posición, cierra la puerta, reinicia e inténtalo de nuevo.","Repite 8 veces hasta que el sentado en la puerta sea automático."]}
     }
+  },
+  "separation_anxiety_intro": {
+    "title":"Bases para estar solo", "description":"Ayuda a tu perro a sentirse seguro y tranquilo cuando se queda solo.",
+    "sessions": {
+      "separation_001":{"title":"Salidas cortas","tip":"Sin grandes rituales de despedida: amplifican la ansiedad. Sal con calma, como si no pasara nada.","steps":["Prepara un Kong o masticable relleno de algo delicioso.","Dáselo y sal de la habitación durante 10 segundos.","Regresa con calma; no lo conviertas en un acontecimiento.","Repite aumentando gradualmente el tiempo: 30 segundos, 1 minuto y 2 minutos.","Detente antes de cualquier señal de estrés. Termina mientras siga tranquilo.","Haz hoy 5 repeticiones."]},
+      "separation_002":{"title":"Crear un espacio seguro","tip":"La jaula o manta debe ser un lugar al que el perro elija ir, nunca un castigo.","steps":["Designa un lugar concreto: jaula, manta o rincón.","Deja premios allí de vez en cuando durante el día sin pedir nada.","Permite que entre e investigue por decisión propia.","Cuando entre cómodo, añade una señal como «sitio» o «cama».","Dale hoy una comida dentro de ese espacio.","Nunca lo fuerces a entrar."]},
+      "separation_003":{"title":"Señales de salida","tip":"El objetivo es que las llaves o el abrigo no signifiquen pánico, sino nada especial.","steps":["Coge las llaves y vuelve a sentarte. No salgas.","Repite 10 veces hasta que deje de reaccionar a las llaves.","Ahora ponte el abrigo y siéntate. Tampoco salgas.","Repite hasta conseguir una respuesta neutral.","Por último, ponte el abrigo, coge las llaves, sal 30 segundos y vuelve.","Al regresar recompensa generosamente la calma, no el reencuentro."]}
+    }
   }
 }
