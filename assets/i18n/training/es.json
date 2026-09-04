@@ -93,5 +93,13 @@
       "separation_002":{"title":"Crear un espacio seguro","tip":"La jaula o manta debe ser un lugar al que el perro elija ir, nunca un castigo.","steps":["Designa un lugar concreto: jaula, manta o rincón.","Deja premios allí de vez en cuando durante el día sin pedir nada.","Permite que entre e investigue por decisión propia.","Cuando entre cómodo, añade una señal como «sitio» o «cama».","Dale hoy una comida dentro de ese espacio.","Nunca lo fuerces a entrar."]},
       "separation_003":{"title":"Señales de salida","tip":"El objetivo es que las llaves o el abrigo no signifiquen pánico, sino nada especial.","steps":["Coge las llaves y vuelve a sentarte. No salgas.","Repite 10 veces hasta que deje de reaccionar a las llaves.","Ahora ponte el abrigo y siéntate. Tampoco salgas.","Repite hasta conseguir una respuesta neutral.","Por último, ponte el abrigo, coge las llaves, sal 30 segundos y vuelve.","Al regresar recompensa generosamente la calma, no el reencuentro."]}
     }
+  },
+  "barking_control": {
+    "title":"Silencio a la orden", "description":"Enseña a tu perro a dejar de ladrar cuando se lo pides.",
+    "sessions": {
+      "barking_001":{"title":"Primero enseña a ladrar","tip":"No puedes enseñar silencio sin enseñar antes a ladrar. Parece contradictorio, pero es cierto.","steps":["Encuentra qué provoca los ladridos: timbre, golpe o juguete.","Provoca el ladrido de forma deliberada. Déjalo ladrar 2 o 3 veces.","Di «silencio» una vez con calma y acerca un premio a su nariz.","Dejará de ladrar para oler. En cuanto esté callado, di «¡sí!» y premia.","Aumenta gradualmente la duración del silencio antes de recompensar.","Haz 10 repeticiones."]},
+      "barking_002":{"title":"El silencio se mantiene","tip":"Recompensa que continúe el silencio, no solo el primer instante de calma.","steps":["Provoca el ladrido y di «silencio» una vez.","Cuando pare, empieza a contar en silencio.","Premia a los 2 segundos de silencio; luego a los 4 y a los 8.","Si ladra de nuevo antes del premio, reinicia sin castigo.","Objetivo: 10 segundos de silencio a la señal al final de la sesión.","Haz 12 repeticiones."]},
+      "barking_003":{"title":"Silencio en la vida real","tip":"Practica donde está el detonante real: ventana, puerta o valla.","steps":["Colócate cerca del detonante, como una puerta o ventana.","Cuando empiece a ladrar, di «silencio» una vez.","Premia el primer instante de silencio; todavía no esperes una duración perfecta.","Pide gradualmente más silencio antes de premiar.","Si no puede parar, reduce la intensidad del detonante.","8 respuestas exitosas a «silencio» completan la sesión."]}
+    }
   }
 }
