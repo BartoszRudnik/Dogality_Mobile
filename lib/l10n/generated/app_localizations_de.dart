@@ -510,7 +510,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String trainingScoreValue(Object label, int score) {
-    return '$label  $score / 100';
+    return '$label: $score von 100 Punkten';
   }
 
   @override
