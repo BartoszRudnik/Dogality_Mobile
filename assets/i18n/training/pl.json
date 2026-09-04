@@ -394,5 +394,47 @@
         ]
       }
     }
+  },
+  "settle_on_mat": {
+    "title": "Spokojnie na macie",
+    "description": "Naucz psa odpoczywać na macie zamiast chodzić za Tobą, popiskiwać albo krążyć po domu.",
+    "sessions": {
+      "mat_001": {
+        "title": "Mata oznacza relaks",
+        "tip": "Mata powinna przyciągać psa jak magnes. Nagradzaj jego wybór, aby na nią wejść.",
+        "steps": [
+          "Połóż matę albo mały koc na podłodze w spokojnym pokoju.",
+          "Gdy pies na nią spojrzy, powącha ją lub na nią wejdzie, powiedz „tak!” i rzuć smakołyk na matę.",
+          "Nagradzaj każdą interakcję z matą.",
+          "Nie proś jeszcze o siad ani warowanie. Pozwól, aby ciekawość wykonała pracę.",
+          "Powtarzaj przez pięć minut, aż pies zacznie celowo wracać na matę.",
+          "Zakończ, gdy pies nadal ma ochotę na więcej."
+        ]
+      },
+      "mat_002": {
+        "title": "Warowanie na macie",
+        "tip": "Nagradzaj niższe i spokojniejsze zachowanie mocniej niż pobudzony ruch.",
+        "steps": [
+          "Poczekaj, aż pies wejdzie na matę.",
+          "Jeśli trzeba, delikatnie naprowadź go na warowanie.",
+          "Gdy łokcie dotkną maty, powiedz „tak!” i podaj nagrodę między łapami.",
+          "Podawaj powoli, aby ciało pozostało nisko i spokojnie.",
+          "Rób przerwy między smakołykami, aby zachęcić psa do spokojnego pozostania.",
+          "Przećwicz 10 udanych warowań na macie."
+        ]
+      },
+      "mat_003": {
+        "title": "Spokój w prawdziwym życiu",
+        "tip": "Celem jest spokój, a nie posłuszeństwo dla samego posłuszeństwa.",
+        "steps": [
+          "Wyślij lub naprowadź psa na matę, gdy siedzisz w pobliżu.",
+          "Co kilka sekund nagradzaj spokojne pozostawanie psa na macie.",
+          "Stopniowo wydłużaj przerwy między nagrodami.",
+          "Jeśli pies odejdzie, spokojnie wróć do początku i spróbuj ponownie.",
+          "Ćwicz, gdy czytasz, pracujesz albo pijesz kawę.",
+          "Zakończ po trzech udanych, spokojnych minutach."
+        ]
+      }
+    }
   }
 }
