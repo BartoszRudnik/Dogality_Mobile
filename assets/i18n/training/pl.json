@@ -520,5 +520,44 @@
         ]
       }
     }
+  },
+  "puppy_foundations": {
+    "title": "Podstawy dla szczeniaka",
+    "description": "Buduj codzienne nawyki, dzięki którym młody pies czuje się bezpiecznie, potrafi się skupić i łatwiej żyje się z nim na co dzień.",
+    "sessions": {
+      "puppyfoundation_001": {
+        "title": "Imię oznacza dobre rzeczy",
+        "tip": "Używaj imienia szczeniaka, aby zaprosić go do kontaktu, nigdy jako ostrzeżenia.",
+        "steps": [
+          "Wybierz cichy pokój i przygotuj 10 malutkich smakołyków.",
+          "Powiedz raz imię szczeniaka ciepłym głosem.",
+          "Gdy tylko na Ciebie spojrzy, zaznacz to słowem „tak!” i daj smakołyk.",
+          "Jeśli nie spojrzy, ułatw ćwiczenie, podchodząc bliżej zamiast powtarzać imię.",
+          "Zakończ po 10 radosnych kontaktach."
+        ]
+      },
+      "puppyfoundation_002": {
+        "title": "Chodź za mną",
+        "tip": "Podążanie za Tobą to pierwsza wersja pewnego przywołania.",
+        "steps": [
+          "Odejdź kilka kroków od szczeniaka w bezpiecznym miejscu w domu.",
+          "Gdy wybierze pójście za Tobą, pochwal go i nagródź przy swojej nodze.",
+          "Powoli zmieniaj kierunek i nagradzaj za każdym razem, gdy Cię dogoni.",
+          "Niech to będzie zabawa; nigdy nie ciągnij szczeniaka w swoją stronę.",
+          "Wykonaj 8–10 krótkich powtórzeń „chodź za mną”."
+        ]
+      },
+      "puppyfoundation_003": {
+        "title": "Spokojny odpoczynek",
+        "tip": "Nagradzaj ciche chwile, których chcesz widzieć więcej.",
+        "steps": [
+          "Usiądź obok szczeniaka, kładąc przy sobie małą matę albo ręcznik.",
+          "Połóż na macie smakołyk i pozwól mu na nią wejść.",
+          "Gdy się zatrzyma, usiądzie albo położy, spokojnie połóż kolejny smakołyk między łapami.",
+          "Niech pokój będzie nudny, a nagrody podawaj powoli.",
+          "Zakończ po minucie zrelaksowanego czasu na macie."
+        ]
+      }
+    }
   }
 }
