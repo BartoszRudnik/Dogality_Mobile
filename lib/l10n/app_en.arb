@@ -163,5 +163,7 @@
   "trainingScoreImpulse": "Impulse control",
   "trainingScoreBehavior": "Behavior score",
   "trainingScoreValue": "{label}  {score} / 100",
-  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}}
+  "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}},
+  "historyQuizDate": "Quiz date {date}",
+  "@historyQuizDate": {"placeholders": {"date": {}}}
 }

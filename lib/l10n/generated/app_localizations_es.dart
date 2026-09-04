@@ -513,4 +513,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String trainingScoreValue(Object label, int score) {
     return '$label  $score / 100';
   }
+
+  @override
+  String historyQuizDate(Object date) {
+    return 'Fecha del quiz: $date';
+  }
 }

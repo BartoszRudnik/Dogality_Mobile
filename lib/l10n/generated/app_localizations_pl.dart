@@ -509,4 +509,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String trainingScoreValue(Object label, int score) {
     return '$label  $score / 100';
   }
+
+  @override
+  String historyQuizDate(Object date) {
+    return 'Data quizu: $date';
+  }
 }

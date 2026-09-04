@@ -16,6 +16,7 @@ import 'package:dogality/features/quiz_session_history/presentation/widgets/quiz
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/page/report_preview_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -29,6 +30,7 @@ class QuizSessionDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
     if (session.matches.isEmpty) {
       return const Center(
         child: Padding(
@@ -57,7 +59,9 @@ class QuizSessionDetailsScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  'Quiz date ${DateFormat.yMMMd().format(session.completedAt)}',
+                  context.l10n.historyQuizDate(
+                    DateFormat.yMMMd(locale).format(session.completedAt),
+                  ),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Colors.grey,
                   ),

@@ -18,6 +18,7 @@ class QuizSessionHistoryListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final topMatch = session.matches.first;
     final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
 
     return Dismissible(
       key: Key(session.id),
@@ -117,7 +118,9 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            DateFormat.yMMMd().format(session.completedAt),
+                            DateFormat.yMMMd(
+                              locale,
+                            ).format(session.completedAt),
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -133,7 +136,7 @@ class QuizSessionHistoryListItem extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    '${topMatch.percentage.toStringAsFixed(0)}%',
+                    '${NumberFormat.decimalPattern(locale).format(topMatch.percentage)}%',
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
