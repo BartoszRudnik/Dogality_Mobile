@@ -165,5 +165,13 @@
       "puppyfoundation_002":{"title":"Sígueme","tip":"Seguirte es la primera versión de una llamada fiable.","steps":["Aléjate unos pasos de tu cachorro en un espacio interior seguro.","Cuando decida seguirte, elógialo y recompensa junto a tu pierna.","Cambia de dirección lentamente y premia cada vez que te alcance.","Mantén el juego divertido; nunca tires de él hacia ti.","Haz de 8 a 10 repeticiones cortas de sígueme."]},
       "puppyfoundation_003":{"title":"Descanso tranquilo","tip":"Recompensa los momentos de quietud que quieres ver más a menudo.","steps":["Siéntate cerca de tu cachorro con una manta o toalla pequeña al lado.","Coloca un premio sobre la manta y deja que suba.","Cuando haga una pausa, se siente o se tumbe, deja otro premio entre sus patas.","Mantén la habitación aburrida y las recompensas lentas.","Termina después de un minuto relajado sobre la manta."]}
     }
+  },
+  "car_ride_confidence": {
+    "title":"Viajes tranquilos en coche", "description":"Ayuda a tu perro a sentirse más seguro y cómodo con los viajes en coche, paso a paso.",
+    "sessions": {
+      "carride_001":{"title":"El coche es una estación de premios","tip":"No empieces con un viaje. Primero haz que el coche aparcado sea predecible.","steps":["Aparca de forma segura y abre la puerta sin arrancar el motor.","Deja que tu perro se acerque a su propio ritmo.","Premia que mire, olfatee o dé un paso hacia el coche con calma.","Si está cómodo, ofrece premios justo dentro de su zona de viaje asegurada.","Vete antes de que empiece a preocuparse."]},
+      "carride_002":{"title":"Descansa mientras está aparcado","tip":"Un tiempo corto y tranquilo en un coche inmóvil crea una base más fuerte que forzar un viaje.","steps":["Asegura a tu perro de forma segura en su configuración habitual de viaje.","Siéntate con él uno o dos minutos tranquilos con el motor apagado.","Premia un cuerpo relajado, como cara suave, sentado o tumbado.","Termina mientras siga cómodo.","Repite una vez si la primera repetición fue fácil."]},
+      "carride_003":{"title":"Un viaje pequeño y exitoso","tip":"Aumenta la duración lentamente y termina en un lugar agradable cuando sea posible.","steps":["Empieza con una ruta de solo unos minutos.","Mantén el coche fresco, suave y tranquilo.","Conduce a un lugar agradable para olfatear, no solo al veterinario.","Elogia con calma después de salir del coche de forma segura.","Si muestra angustia o mareo, no aumentes la dificultad y consulta al veterinario."]}
+    }
   }
 }
