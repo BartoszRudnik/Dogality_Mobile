@@ -77,5 +77,13 @@
       "focus_006":{"title":"Atención antes de la puerta","tip":"Practica la atención antes de que comience la excitación, no después de que te supere.","steps":["Ponte a unos pasos de una puerta interior o exterior.","Pide contacto visual antes de tocar el pomo.","Recompensa, abre un poco la puerta y pide de nuevo.","Cierra la puerta y reinicia si tu perro se adelanta.","Completa 6 aproximaciones tranquilas a la puerta."]},
       "focus_007":{"title":"Atención en la vida diaria","tip":"Usa pequeñas comprobaciones durante el día en vez de un ejercicio largo.","steps":["Elige tres momentos diarios: antes de comer, pasear y jugar.","Pide un segundo de contacto visual en cada momento.","Recompensa con aquello que el perro ya iba a disfrutar.","Mantén la señal sencilla y dilo solo una vez.","Observa en qué momento responde más rápido."]}
     }
+  },
+  "calm_greetings": {
+    "title":"Saludos tranquilos", "description":"Evita que tu perro salte sobre las visitas y enséñale a saludar con educación.",
+    "sessions": {
+      "greetings_001":{"title":"Cuatro patas en el suelo","tip":"Todas las personas de casa deben seguir esta regla. La inconsistencia frena el progreso.","steps":["Acércate a tu perro con calma.","Si salta, dale la espalda de inmediato. Sin contacto visual ni caricias.","En cuanto las cuatro patas toquen el suelo, date la vuelta, agáchate y elógialo con calma.","Si vuelve a saltar, aléjate otra vez al instante.","Repite hasta que entienda: cuatro patas en el suelo significa atención; saltar no consigue nada.","Practica 10 aproximaciones."]},
+      "greetings_002":{"title":"Sentado para saludar","tip":"Sentarse es incompatible físicamente con saltar. Aprovéchalo.","steps":["Acércate con un premio escondido en la mano.","Antes de que pueda saltar, pide «siéntate».","Si se sienta, recompensa de inmediato y ofrece afecto tranquilo.","Si salta antes de sentarse, reinicia. Espera y vuelve a pedirlo.","Reduce poco a poco los premios y usa las caricias como recompensa.","Haz 15 repeticiones, con distintas personas de la familia si es posible."]},
+      "greetings_003":{"title":"El ejercicio de la puerta","tip":"Practicar hace más fácil el momento real. Simula el timbre si hace falta.","steps":["Toca tu propio timbre o llama a la puerta.","Probablemente tu perro reaccione: espera a que se calme.","Pide un sentado antes de abrir.","Abre una rendija. Si mantiene el sentado, abre más.","Si rompe la posición, cierra la puerta, reinicia e inténtalo de nuevo.","Repite 8 veces hasta que el sentado en la puerta sea automático."]}
+    }
   }
 }
