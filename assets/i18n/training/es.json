@@ -173,5 +173,13 @@
       "carride_002":{"title":"Descansa mientras está aparcado","tip":"Un tiempo corto y tranquilo en un coche inmóvil crea una base más fuerte que forzar un viaje.","steps":["Asegura a tu perro de forma segura en su configuración habitual de viaje.","Siéntate con él uno o dos minutos tranquilos con el motor apagado.","Premia un cuerpo relajado, como cara suave, sentado o tumbado.","Termina mientras siga cómodo.","Repite una vez si la primera repetición fue fácil."]},
       "carride_003":{"title":"Un viaje pequeño y exitoso","tip":"Aumenta la duración lentamente y termina en un lugar agradable cuando sea posible.","steps":["Empieza con una ruta de solo unos minutos.","Mantén el coche fresco, suave y tranquilo.","Conduce a un lugar agradable para olfatear, no solo al veterinario.","Elogia con calma después de salir del coche de forma segura.","Si muestra angustia o mareo, no aumentes la dificultad y consulta al veterinario."]}
     }
+  },
+  "cooperative_care_basics": {
+    "title":"Manipulación y cuidados suaves", "description":"Haz más tranquilos los controles diarios, el aseo y la preparación veterinaria con práctica basada en el consentimiento.",
+    "sessions": {
+      "care_001":{"title":"Elección de apoyar la barbilla","tip":"Apoyar voluntariamente la barbilla le da una forma sencilla de aceptar la manipulación.","steps":["Mantén la palma abierta baja y quieta cerca de la barbilla de tu perro.","Recompensa cualquier movimiento suave hacia tu mano o sobre ella.","Aumenta hasta un segundo con la barbilla apoyada en tu palma.","Retira la mano tras cada premio para que pueda elegir de nuevo.","Detente inmediatamente si se aleja o parece incómodo."]},
+      "care_002":{"title":"Tocar la pata","tip":"Toques pequeños con descansos frecuentes son más amables y eficaces que sujetar.","steps":["Espera a que ofrezca apoyar la barbilla o permanezca tranquilo.","Toca brevemente un hombro y recompensa.","Baja gradualmente por la pata solo mientras siga cómodo.","Toca una pata durante un segundo, premia y suelta.","Practica solo de 3 a 5 repeticiones suaves por pata."]},
+      "care_003":{"title":"Presenta la herramienta","tip":"El cepillo o lima debe anunciar premios antes de hacer ningún trabajo.","steps":["Muestra la herramienta de aseo desde una distancia cómoda y da un premio.","Toca su hombro con la herramienta durante un segundo y recompensa.","Si sigue relajado, cepilla una vez con suavidad o toca una uña con la lima.","Mantén la sesión más corta de lo que crees necesario.","Termina con un éxito fácil y guarda la herramienta."]}
+    }
   }
 }
