@@ -162,7 +162,7 @@
   "trainingScoreCalm": "Score de calme",
   "trainingScoreImpulse": "Contrôle des impulsions",
   "trainingScoreBehavior": "Score de comportement",
-  "trainingScoreValue": "{label}  {score} / 100",
+  "trainingScoreValue": "{label} : {score} sur 100",
   "@trainingScoreValue": {"placeholders": {"label": {}, "score": {"type": "int"}}},
   "historyQuizDate": "Quiz du {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
