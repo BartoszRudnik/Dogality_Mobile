@@ -625,5 +625,29 @@
       "barking_002": {"title":"Utrzymanie ciszy","tip":"Nagradzaj dalszą ciszę, a nie tylko pierwszą spokojną chwilę.","steps":["Wywołaj szczekanie. Jednokrotnie powiedz „cisza”.","Gdy pies przestanie — zacznij liczyć w myślach.","Nagródź po 2 sekundach ciszy, potem po 4 i po 8.","Jeśli przed nagrodą znów zaszczeka — zresetuj bez kary.","Cel: 10 sekund ciszy na hasło do końca sesji.","Wykonaj 12 powtórzeń."]},
       "barking_003": {"title":"Cisza w prawdziwej sytuacji","tip":"Ćwicz tam, gdzie występuje właściwy bodziec: przy oknie, drzwiach albo płocie.","steps":["Ustaw się blisko bodźca, np. drzwi lub okna.","Gdy zacznie się szczekanie — raz powiedz „cisza”.","Nagródź pierwszą chwilę ciszy — nie wymagaj jeszcze idealnej długości.","Stopniowo proś o dłuższą ciszę przed nagrodą.","Jeśli pies nie potrafi przestać — zmniejsz natężenie bodźca.","8 udanych reakcji na „cisza” kończy sesję."]}
     }
+  },
+  "impulse_control_basic": {
+    "title":"Podstawy samokontroli", "description":"Naucz psa zatrzymać się i pomyśleć, zanim złapie, rzuci się do przodu lub wyskoczy.",
+    "sessions": {
+      "impulse_001":{"title":"Poczekaj, aż dłoń się otworzy","tip":"Samokontrola zaczyna się, gdy pies uczy się, że naciskanie nigdy nie działa.","steps":["Umieść przysmak w zamkniętej pięści i pozwól psu ją zbadać.","Stój nieruchomo i milcz, gdy pies liże, drapie lub trąca dłoń nosem.","W chwili, gdy choć trochę się odsunie — powiedz „tak!” i otwórz dłoń.","Jeśli rzuci się po przysmak, ponownie zamknij dłoń.","Powtarzaj, aż pies szybko zrozumie, że odsunięcie się przynosi nagrodę.","Wykonaj 15 powtórzeń."]},
+      "impulse_002":{"title":"Cierpliwość przy misce","tip":"Opuszczanie miski jest nagrodą. Pośpiech sprawia, że znika.","steps":["Przygotuj miskę z jedzeniem i trzymaj ją na wysokości klatki piersiowej.","Powoli opuszczaj ją w kierunku podłogi.","Jeśli pies skoczy lub gwałtownie ruszy do przodu, natychmiast podnieś miskę.","Opuszczaj ją ponownie tylko wtedy, gdy pies jest spokojniejszy.","Postaw miskę dopiero, gdy potrafi czekać bez rzucania się do przodu.","Przećwicz 5 spokojnych postawień miski."]},
+      "impulse_003":{"title":"Pauza przy drzwiach","tip":"Pies, który potrafi zatrzymać się przy drzwiach, jest łatwiejszy do prowadzenia wszędzie.","steps":["Podejdź z psem na smyczy do zamkniętych drzwi.","Sięgnij do klamki i zacznij powoli otwierać drzwi.","Jeśli pies rzuci się do przodu, ponownie zamknij drzwi.","Jeśli się zatrzyma — powiedz „tak!” i otwórz drzwi trochę szerzej.","Wypuść go dopiero, gdy pozostaje spokojny.","Powtórz 10 razy przy różnych drzwiach."]}
+    }
+  },
+  "door_manners": {
+    "title":"Zasady przy drzwiach", "description":"Naucz psa nie wybiegać przez drzwi i spokojnie czekać przed wyjściem.",
+    "sessions": {
+      "door_001":{"title":"Uchyl drzwi","tip":"Otwierające się drzwi są nagrodą. Spokój utrzymuje je otwarte.","steps":["Załóż psu smycz i stań przy drzwiach.","Zacznij uchylać drzwi tylko na kilka centymetrów.","Jeśli pies ruszy do przodu, natychmiast je zamknij.","Jeśli zostanie z tyłu lub zawaha się, powiedz „tak!” i otwórz trochę szerzej.","Powtarzaj, aż pies zrozumie, że pośpiech zamyka drzwi.","Wykonaj 10 powtórzeń."]},
+      "door_002":{"title":"Czekanie na progu","tip":"Naucz psa, że linia progu naprawdę ma znaczenie.","steps":["Otwórz drzwi do połowy, gdy pies czeka po wewnętrznej stronie.","Zaznacz i nagródź każdą pauzę przed przekroczeniem progu.","Jeśli pies przejdzie bez zaproszenia, spokojnie zaprowadź go z powrotem i zacznij od nowa.","Stopniowo wydłuż pauzę do 2–3 sekund.","Zachowuj spokój i przewidywalność ruchów.","Przećwicz 10 czystych powtórzeń."]},
+      "door_003":{"title":"Zwolnienie przez drzwi","tip":"Hasło zwalniające jasno pokazuje zasadę: najpierw czekaj, potem idź.","steps":["Poproś psa o zatrzymanie przy otwartych drzwiach.","W myślach policz do dwóch.","Powiedz słowo zwalniające, np. „możesz”, i przejdźcie razem.","Jeśli ruszy za wcześnie, zresetuj ćwiczenie bez irytacji.","Szczególnie hojnie nagradzaj najspokojniejsze wyjścia.","Jeśli możesz, ćwicz przy drzwiach wejściowych, furtce i klatce."]}
+    }
+  },
+  "confidence_builder": {
+    "title":"Budowanie pewności siebie", "description":"Pomóż wrażliwym lub ostrożnym psom czuć się bezpieczniej, odważniej i chętniej odkrywać świat.",
+    "sessions": {
+      "confidence_001":{"title":"Łatwe sukcesy","tip":"Pewność siebie rośnie dzięki sukcesom, a nie presji.","steps":["Zacznij od 3 sygnałów, które pies dobrze już zna.","Hojnie nagradzaj każdy sukces pochwałą i przysmakami.","Mów spokojnym, pogodnym głosem.","Nie wprowadzaj dziś niczego trudnego.","Celem jest, aby pies czuł się kompetentny i odnosił sukces.","Zakończ po 5 minutach łatwych ćwiczeń."]},
+      "confidence_002":{"title":"Odkryj coś nowego","tip":"Pozwól psu wybrać ciekawość. Nigdy nie zmuszaj go do podejścia.","steps":["Połóż w pokoju jeden nowy, niegroźny przedmiot, np. karton lub parasol na podłodze.","Pozwól psu zauważyć go z dystansu.","Nagradzaj każde spojrzenie, krok w jego stronę i powąchanie.","Jeśli pies się odsuwa, to w porządku — zmniejsz presję i nadal nagradzaj obserwację.","Pozwól odkrywać w tempie psa.","Zakończ zanim poczuje się przytłoczony."]},
+      "confidence_003":{"title":"Spacer budujący pewność","tip":"Krótkie, udane wyjścia są lepsze niż długie, stresujące.","steps":["Zabierz psa w spokojne miejsce z przestrzenią do swobodnego ruchu.","Nagradzaj dobrowolne sprawdzanie kontaktu i ciekawskie węszenie.","Gdy to możliwe, pozwól psu wybierać tempo.","Na razie unikaj tłocznych i hałaśliwych miejsc.","Wróć, gdy pies nadal czuje się komfortowo.","Świętuj spokojną odwagę, a nie wymuszoną ekspozycję."]}
+    }
   }
 }
