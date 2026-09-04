@@ -125,5 +125,13 @@
       "confidence_002":{"title":"Explora algo nuevo","tip":"Deja que el perro elija la curiosidad. Nunca fuerces el acercamiento.","steps":["Coloca en la habitación un objeto nuevo que no asuste, como una caja o un paraguas en el suelo.","Deja que lo observe desde la distancia.","Recompensa cualquier mirada, paso hacia él u olfateo.","Si se aleja, está bien: reduce la presión y sigue premiando la observación.","Permite explorar a su propio ritmo.","Termina antes de que se sienta abrumado."]},
       "confidence_003":{"title":"Paseo de confianza","tip":"Las salidas cortas y exitosas son mejores que las largas y estresantes.","steps":["Lleva a tu perro a un entorno tranquilo con espacio para moverse libremente.","Recompensa que te mire voluntariamente y olfatee con curiosidad.","Deja que elija el ritmo siempre que sea posible.","Por ahora evita lugares ruidosos o llenos de gente.","Vete mientras todavía se sienta cómodo.","Celebra la valentía tranquila, no la exposición forzada."]}
     }
+  },
+  "polite_passing": {
+    "title":"Cruzar con educación", "description":"Enseña a tu perro a mantener la calma al pasar junto a personas, perros, bicicletas o distracciones.",
+    "sessions": {
+      "passing_001":{"title":"Marca el detonante","tip":"La distancia es tu aliada. Empieza lo bastante lejos para que tu perro pueda pensar.","steps":["Observa una distracción suave a una distancia cómoda.","En cuanto tu perro la note, di «¡sí!» y dale un premio.","Repite cada vez que mire el detonante con calma.","Si se excita demasiado, crea más distancia de inmediato.","El objetivo es notar con calma, no una obediencia perfecta.","Haz 10 secuencias exitosas de detonante, marca y premio."]},
+      "passing_002":{"title":"Mira y vuelve a mirarme","tip":"El éxito es volver a conectar contigo después de notar el mundo.","steps":["Ponte lejos de un detonante que pasa.","Deja que tu perro lo mire brevemente.","Cuando vuelva a mirarte, di «¡sí!» y recompensa.","Si no puede desconectar, el detonante está demasiado cerca.","Mantén las repeticiones cortas y fáciles.","Practica durante 5 minutos."]},
+      "passing_003":{"title":"Pasa con calma","tip":"El movimiento lo hace más difícil. Baja la dificultad si es necesario.","steps":["Camina en paralelo a una distracción suave a una distancia segura.","Premia cuando te mire mientras se mueve.","Si se mantiene tranquilo, reduce poco a poco la distancia.","Si se tensa, aléjate en arco y crea espacio.","Mantén la correa floja y la voz neutral.","Termina después de 6 pasadas tranquilas."]}
+    }
   }
 }
