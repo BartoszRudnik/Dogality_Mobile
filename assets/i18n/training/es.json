@@ -117,5 +117,13 @@
       "door_002":{"title":"Espera en el umbral","tip":"Enseña que la línea del umbral importa de verdad.","steps":["Abre la puerta a medias mientras el perro espera dentro.","Marca y recompensa cualquier pausa antes de cruzar el umbral.","Si cruza sin invitación, guíalo de vuelta con calma y reinicia.","Aumenta poco a poco una pausa de 2 a 3 segundos.","Mantén un cuerpo tranquilo y predecible.","Practica 10 repeticiones limpias."]},
       "door_003":{"title":"Salir con señal","tip":"Una señal de liberación aclara la regla: primero espera y después ve.","steps":["Pide a tu perro que haga una pausa frente a la puerta abierta.","Cuenta mentalmente hasta dos.","Di una palabra de liberación como «vale» y salgan juntos.","Si rompe la pausa antes, reinicia sin frustración.","Recompensa mucho las salidas más tranquilas.","Practica con la puerta principal, la verja y la jaula si es posible."]}
     }
+  },
+  "confidence_builder": {
+    "title":"Construir confianza", "description":"Ayuda a perros sensibles o cautelosos a sentirse más seguros, valientes y dispuestos a explorar.",
+    "sessions": {
+      "confidence_001":{"title":"Éxitos fáciles","tip":"La confianza crece con el éxito, no con la presión.","steps":["Empieza con 3 señales que tu perro ya conozca bien.","Recompensa generosamente cada éxito con elogios y premios.","Mantén una voz tranquila y alegre.","No introduzcas hoy nada difícil.","El objetivo es que tu perro se sienta capaz y exitoso.","Termina tras 5 minutos de éxitos fáciles."]},
+      "confidence_002":{"title":"Explora algo nuevo","tip":"Deja que el perro elija la curiosidad. Nunca fuerces el acercamiento.","steps":["Coloca en la habitación un objeto nuevo que no asuste, como una caja o un paraguas en el suelo.","Deja que lo observe desde la distancia.","Recompensa cualquier mirada, paso hacia él u olfateo.","Si se aleja, está bien: reduce la presión y sigue premiando la observación.","Permite explorar a su propio ritmo.","Termina antes de que se sienta abrumado."]},
+      "confidence_003":{"title":"Paseo de confianza","tip":"Las salidas cortas y exitosas son mejores que las largas y estresantes.","steps":["Lleva a tu perro a un entorno tranquilo con espacio para moverse libremente.","Recompensa que te mire voluntariamente y olfatee con curiosidad.","Deja que elija el ritmo siempre que sea posible.","Por ahora evita lugares ruidosos o llenos de gente.","Vete mientras todavía se sienta cómodo.","Celebra la valentía tranquila, no la exposición forzada."]}
+    }
   }
 }
