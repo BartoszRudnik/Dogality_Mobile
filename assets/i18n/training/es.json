@@ -133,5 +133,13 @@
       "passing_002":{"title":"Mira y vuelve a mirarme","tip":"El éxito es volver a conectar contigo después de notar el mundo.","steps":["Ponte lejos de un detonante que pasa.","Deja que tu perro lo mire brevemente.","Cuando vuelva a mirarte, di «¡sí!» y recompensa.","Si no puede desconectar, el detonante está demasiado cerca.","Mantén las repeticiones cortas y fáciles.","Practica durante 5 minutos."]},
       "passing_003":{"title":"Pasa con calma","tip":"El movimiento lo hace más difícil. Baja la dificultad si es necesario.","steps":["Camina en paralelo a una distracción suave a una distancia segura.","Premia cuando te mire mientras se mueve.","Si se mantiene tranquilo, reduce poco a poco la distancia.","Si se tensa, aléjate en arco y crea espacio.","Mantén la correa floja y la voz neutral.","Termina después de 6 pasadas tranquilas."]}
     }
+  },
+  "place_command_basic": {
+    "title":"Orden «a tu sitio»", "description":"Enseña a tu perro a ir a un lugar concreto y quedarse tranquilo hasta que lo liberes.",
+    "sessions": {
+      "place_001":{"title":"Ve a tu sitio","tip":"El lugar debe ser claro y gratificante antes de pedir duración.","steps":["Elige una cama, manta o plataforma baja como objetivo.","Guía a tu perro hacia ella con un premio.","Cuando las cuatro patas estén encima, di «¡sí!» y recompensa.","Libéralo para que salga y repite.","Mantén repeticiones rápidas y claras.","Practica 15 repeticiones."]},
+      "place_002":{"title":"Añade la señal","tip":"Di la señal antes del movimiento cuando el patrón sea evidente.","steps":["Señala el sitio y di «a tu sitio» una vez.","Guía si hace falta y recompensa sobre la manta o cama.","Haz una pausa breve antes de liberarlo.","Reduce poco a poco la guía.","Recompensa mucho las respuestas rápidas y seguras.","Practica 12 repeticiones."]},
+      "place_003":{"title":"Aumenta la duración","tip":"Premia quedarse tranquilo, no solo llegar.","steps":["Envía a tu perro a su sitio.","Espera 2 segundos y recompensa allí mismo.","Aumenta gradualmente a 5 y luego 10 segundos.","Si sale antes, reinicia con calma y hazlo más fácil.","Añade una palabra de liberación al terminar.","Termina después de 5 permanencias sólidas."]}
+    }
   }
 }
