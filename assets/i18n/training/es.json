@@ -109,5 +109,13 @@
       "impulse_002":{"title":"Paciencia con el cuenco","tip":"Bajar el cuenco es la recompensa. La prisa hace que desaparezca.","steps":["Prepara el cuenco de comida y sostenlo a la altura del pecho.","Bájalo lentamente hacia el suelo.","Si tu perro salta o se lanza hacia delante, súbelo de inmediato.","Bájalo otra vez solo cuando esté más tranquilo.","Pon el cuenco en el suelo solo cuando pueda esperar sin abalanzarse.","Practica 5 colocaciones tranquilas del cuenco."]},
       "impulse_003":{"title":"Pausa en la puerta","tip":"Un perro que puede detenerse en una puerta es más fácil de gestionar en cualquier lugar.","steps":["Ve hacia una puerta cerrada con el perro atado.","Alcanza el pomo y empieza a abrir despacio.","Si se lanza hacia delante, vuelve a cerrar la puerta.","Si hace una pausa, di «¡sí!» y abre un poco más.","Déjalo pasar solo cuando se mantenga tranquilo.","Repite 10 veces en puertas diferentes."]}
     }
+  },
+  "door_manners": {
+    "title":"Buenos modales en la puerta", "description":"Enseña a tu perro a no abalanzarse hacia las puertas y a esperar tranquilo antes de salir.",
+    "sessions": {
+      "door_001":{"title":"Abre una rendija","tip":"La puerta que se abre es la recompensa. La calma la mantiene abierta.","steps":["Pon la correa a tu perro y colócate junto a la puerta.","Empieza a abrirla solo unos centímetros.","Si avanza, ciérrala de inmediato.","Si se queda atrás o duda, di «¡sí!» y abre un poco más.","Repite hasta que entienda que precipitarse cierra las puertas.","Haz 10 repeticiones."]},
+      "door_002":{"title":"Espera en el umbral","tip":"Enseña que la línea del umbral importa de verdad.","steps":["Abre la puerta a medias mientras el perro espera dentro.","Marca y recompensa cualquier pausa antes de cruzar el umbral.","Si cruza sin invitación, guíalo de vuelta con calma y reinicia.","Aumenta poco a poco una pausa de 2 a 3 segundos.","Mantén un cuerpo tranquilo y predecible.","Practica 10 repeticiones limpias."]},
+      "door_003":{"title":"Salir con señal","tip":"Una señal de liberación aclara la regla: primero espera y después ve.","steps":["Pide a tu perro que haga una pausa frente a la puerta abierta.","Cuenta mentalmente hasta dos.","Di una palabra de liberación como «vale» y salgan juntos.","Si rompe la pausa antes, reinicia sin frustración.","Recompensa mucho las salidas más tranquilas.","Practica con la puerta principal, la verja y la jaula si es posible."]}
+    }
   }
 }
