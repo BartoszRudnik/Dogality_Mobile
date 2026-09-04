@@ -101,5 +101,13 @@
       "barking_002":{"title":"El silencio se mantiene","tip":"Recompensa que continúe el silencio, no solo el primer instante de calma.","steps":["Provoca el ladrido y di «silencio» una vez.","Cuando pare, empieza a contar en silencio.","Premia a los 2 segundos de silencio; luego a los 4 y a los 8.","Si ladra de nuevo antes del premio, reinicia sin castigo.","Objetivo: 10 segundos de silencio a la señal al final de la sesión.","Haz 12 repeticiones."]},
       "barking_003":{"title":"Silencio en la vida real","tip":"Practica donde está el detonante real: ventana, puerta o valla.","steps":["Colócate cerca del detonante, como una puerta o ventana.","Cuando empiece a ladrar, di «silencio» una vez.","Premia el primer instante de silencio; todavía no esperes una duración perfecta.","Pide gradualmente más silencio antes de premiar.","Si no puede parar, reduce la intensidad del detonante.","8 respuestas exitosas a «silencio» completan la sesión."]}
     }
+  },
+  "impulse_control_basic": {
+    "title":"Bases de autocontrol", "description":"Enseña a tu perro a detenerse y pensar antes de agarrar, lanzarse o salir disparado.",
+    "sessions": {
+      "impulse_001":{"title":"Espera a que se abra la mano","tip":"El autocontrol empieza cuando aprende que presionar nunca funciona.","steps":["Pon un premio en el puño cerrado y deja que lo investigue.","Quédate quieto y en silencio mientras lame, da con la pata o empuja tu mano.","En cuanto retroceda aunque sea un poco, di «¡sí!» y abre la mano.","Si se lanza hacia el premio, vuelve a cerrar la mano.","Repite hasta que aprenda rápido que apartarse hace aparecer recompensas.","Practica 15 repeticiones."]},
+      "impulse_002":{"title":"Paciencia con el cuenco","tip":"Bajar el cuenco es la recompensa. La prisa hace que desaparezca.","steps":["Prepara el cuenco de comida y sostenlo a la altura del pecho.","Bájalo lentamente hacia el suelo.","Si tu perro salta o se lanza hacia delante, súbelo de inmediato.","Bájalo otra vez solo cuando esté más tranquilo.","Pon el cuenco en el suelo solo cuando pueda esperar sin abalanzarse.","Practica 5 colocaciones tranquilas del cuenco."]},
+      "impulse_003":{"title":"Pausa en la puerta","tip":"Un perro que puede detenerse en una puerta es más fácil de gestionar en cualquier lugar.","steps":["Ve hacia una puerta cerrada con el perro atado.","Alcanza el pomo y empieza a abrir despacio.","Si se lanza hacia delante, vuelve a cerrar la puerta.","Si hace una pausa, di «¡sí!» y abre un poco más.","Déjalo pasar solo cuando se mantenga tranquilo.","Repite 10 veces en puertas diferentes."]}
+    }
   }
 }
