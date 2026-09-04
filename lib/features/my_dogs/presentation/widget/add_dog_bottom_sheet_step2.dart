@@ -65,6 +65,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
     InputDecoration trainingFieldDecoration(
       String label, {
       String? errorText,
@@ -324,7 +325,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                 button: true,
                 label: birthDate == null
                     ? 'Select date of birth'
-                    : 'Selected date of birth: ${DateFormat.yMMMd().format(birthDate!)}',
+                    : 'Selected date of birth: ${DateFormat.yMMMd(locale).format(birthDate!)}',
                 child: GestureDetector(
                   onTap: onPickDate,
                   child: Container(
@@ -340,7 +341,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                         Expanded(
                           child: Text(
                             birthDate != null
-                                ? DateFormat('d MMMM yyyy').format(birthDate!)
+                                ? DateFormat.yMMMMd(locale).format(birthDate!)
                                 : 'Select date of birth',
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w500,
