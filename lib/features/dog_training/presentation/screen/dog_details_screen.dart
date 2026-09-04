@@ -10,6 +10,7 @@ import 'package:dogality/features/dog_training/presentation/widget/dog_details_e
 import 'package:dogality/features/dog_training/presentation/widget/dog_details_hero_section.dart';
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
 import 'package:dogality/features/dog_training/presentation/widget/training_plan_card.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
@@ -74,6 +75,7 @@ class _DogDetailsContent extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cubit = context.read<DogTrainingCubit>();
+    final contentLocale = context.watch<LocaleCubit>().contentLanguageCode;
 
     final userId = useMemoized(
       () => context.read<AuthCubit>().state.user.id,
@@ -92,7 +94,7 @@ class _DogDetailsContent extends HookWidget {
 
         return null;
       },
-      [cubit, dog.id, breed.id, userId],
+      [cubit, dog.id, breed.id, userId, contentLocale],
     );
 
     return Scaffold(
