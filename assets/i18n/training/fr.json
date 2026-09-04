@@ -1,1 +1,44 @@
-{}
+{
+  "settle_on_mat": {
+    "title": "Se détendre sur le tapis",
+    "description": "Apprenez à votre chien à se reposer sur un tapis plutôt qu'à tourner, gémir ou vous suivre partout.",
+    "sessions": {
+      "mat_001": {
+        "title": "Le tapis veut dire détente",
+        "tip": "Le tapis doit attirer votre chien comme un aimant. Récompensez le choix d'y monter.",
+        "steps": [
+          "Posez un tapis ou une petite couverture au sol dans une pièce calme.",
+          "Dès que votre chien le regarde, le renifle ou y pose une patte, dites « oui ! » et lancez une friandise sur le tapis.",
+          "Continuez à récompenser chaque interaction avec le tapis.",
+          "Ne demandez pas encore de s'asseoir ou de se coucher. Laissez la curiosité faire le travail.",
+          "Répétez pendant cinq minutes, jusqu'à ce que votre chien revienne volontairement sur le tapis.",
+          "Terminez alors qu'il en veut encore."
+        ]
+      },
+      "mat_002": {
+        "title": "Couché sur le tapis",
+        "tip": "Récompensez davantage les comportements bas et calmes que les mouvements excités.",
+        "steps": [
+          "Attendez que votre chien monte sur le tapis.",
+          "Si besoin, guidez-le doucement vers la position couchée.",
+          "Dès que ses coudes touchent le tapis, dites « oui ! » et récompensez entre ses pattes.",
+          "Donnez les friandises lentement pour garder son corps bas et calme.",
+          "Faites des pauses entre les friandises afin d'encourager une détente durable.",
+          "Entraînez 10 couchers réussis sur le tapis."
+        ]
+      },
+      "mat_003": {
+        "title": "Se détendre dans la vraie vie",
+        "tip": "Le but est le calme, pas l'obéissance pour elle-même.",
+        "steps": [
+          "Envoyez ou guidez votre chien sur le tapis pendant que vous restez assis près de lui.",
+          "Récompensez toutes les quelques secondes lorsqu'il reste calme sur le tapis.",
+          "Augmentez progressivement le temps entre les récompenses.",
+          "S'il part, revenez calmement au début et recommencez.",
+          "Entraînez-vous pendant que vous lisez, travaillez ou buvez un café.",
+          "Terminez après trois minutes calmes et réussies."
+        ]
+      }
+    }
+  }
+}
