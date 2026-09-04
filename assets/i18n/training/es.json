@@ -1,1 +1,44 @@
-{}
+{
+  "settle_on_mat": {
+    "title": "Relajarse en la manta",
+    "description": "Enseña a tu perro a descansar en una manta en lugar de pasear, quejarse o seguirte por toda la casa.",
+    "sessions": {
+      "mat_001": {
+        "title": "La manta significa calma",
+        "tip": "La manta debe sentirse como un imán. Premia la elección de subir a ella.",
+        "steps": [
+          "Coloca una manta o una pequeña alfombra en el suelo de una habitación tranquila.",
+          "En cuanto tu perro la mire, la huela o pise, di «¡sí!» y lanza un premio sobre la manta.",
+          "Sigue premiando cada interacción con la manta.",
+          "Aún no pidas sentado ni tumbado. Deja que la curiosidad haga el trabajo.",
+          "Repite durante cinco minutos hasta que tu perro vuelva a la manta a propósito.",
+          "Termina mientras todavía quiera más."
+        ]
+      },
+      "mat_002": {
+        "title": "Túmbate en la manta",
+        "tip": "Premia más los comportamientos bajos y tranquilos que el movimiento excitado.",
+        "steps": [
+          "Espera a que tu perro entre en la manta.",
+          "Si hace falta, guíalo suavemente para que se tumbe.",
+          "En cuanto los codos toquen la manta, di «¡sí!» y recompensa entre sus patas.",
+          "Da los premios despacio para mantener el cuerpo bajo y tranquilo.",
+          "Haz pausas entre premios para animarlo a permanecer relajado.",
+          "Practica 10 tumbados exitosos en la manta."
+        ]
+      },
+      "mat_003": {
+        "title": "Calma en la vida real",
+        "tip": "El objetivo es la calma, no la obediencia por la obediencia.",
+        "steps": [
+          "Envía o guía a tu perro a la manta mientras te sientas cerca.",
+          "Premia cada pocos segundos por permanecer tranquilo en la manta.",
+          "Aumenta poco a poco el tiempo entre premios.",
+          "Si se va, vuelve con calma al inicio y empieza de nuevo.",
+          "Practica mientras lees, trabajas o tomas un café.",
+          "Termina tras tres minutos tranquilos y exitosos."
+        ]
+      }
+    }
+  }
+}
