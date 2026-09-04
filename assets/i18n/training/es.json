@@ -141,5 +141,13 @@
       "place_002":{"title":"Añade la señal","tip":"Di la señal antes del movimiento cuando el patrón sea evidente.","steps":["Señala el sitio y di «a tu sitio» una vez.","Guía si hace falta y recompensa sobre la manta o cama.","Haz una pausa breve antes de liberarlo.","Reduce poco a poco la guía.","Recompensa mucho las respuestas rápidas y seguras.","Practica 12 repeticiones."]},
       "place_003":{"title":"Aumenta la duración","tip":"Premia quedarse tranquilo, no solo llegar.","steps":["Envía a tu perro a su sitio.","Espera 2 segundos y recompensa allí mismo.","Aumenta gradualmente a 5 y luego 10 segundos.","Si sale antes, reinicia con calma y hazlo más fácil.","Añade una palabra de liberación al terminar.","Termina después de 5 permanencias sólidas."]}
     }
+  },
+  "drop_it_basic": {
+    "title":"Bases de «suelta»", "description":"Enseña a tu perro a soltar juguetes y objetos sin tirar, protegerlos ni perseguirlos.",
+    "sessions": {
+      "dropit_001":{"title":"Intercambio mejor","tip":"Soltar debe sentirse rentable, no como perder el premio.","steps":["Dale a tu perro un juguete de poco valor.","Acerca un premio de alto valor a su nariz.","En cuanto suelte el juguete, di «¡sí!» y dale el premio.","Devuelve el juguete enseguida para mostrar que soltar no siempre termina el juego.","Repite 10 veces.","Manténlo fácil y divertido."]},
+      "dropit_002":{"title":"Añade la señal","tip":"Di la señal justo antes de que suelte, no después de que ya haya ocurrido.","steps":["Ofrece el juguete de nuevo.","Di «suelta» una vez y luego presenta el premio.","Cuando lo deje, di «¡sí!» y recompensa.","Devuelve el juguete tras unas pocas repeticiones.","Repite hasta que la señal empiece a anticipar que va a soltar.","Practica durante 5 minutos."]},
+      "dropit_003":{"title":"Suelta durante el juego","tip":"La prueba real ocurre con excitación, no en un ejercicio tranquilo.","steps":["Juega un rato a tirar de una cuerda o a traer.","Haz una pausa y di «suelta» una vez.","Recompensa que suelte con un premio o reiniciando el juego.","Mantén las sesiones cortas para que la excitación sea manejable.","Si se atasca, vuelve a intercambios más fáciles.","Practica 8 soltadas exitosas."]}
+    }
   }
 }
