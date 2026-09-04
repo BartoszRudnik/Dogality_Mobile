@@ -149,5 +149,13 @@
       "dropit_002":{"title":"Añade la señal","tip":"Di la señal justo antes de que suelte, no después de que ya haya ocurrido.","steps":["Ofrece el juguete de nuevo.","Di «suelta» una vez y luego presenta el premio.","Cuando lo deje, di «¡sí!» y recompensa.","Devuelve el juguete tras unas pocas repeticiones.","Repite hasta que la señal empiece a anticipar que va a soltar.","Practica durante 5 minutos."]},
       "dropit_003":{"title":"Suelta durante el juego","tip":"La prueba real ocurre con excitación, no en un ejercicio tranquilo.","steps":["Juega un rato a tirar de una cuerda o a traer.","Haz una pausa y di «suelta» una vez.","Recompensa que suelte con un premio o reiniciando el juego.","Mantén las sesiones cortas para que la excitación sea manejable.","Si se atasca, vuelve a intercambios más fáciles.","Practica 8 soltadas exitosas."]}
     }
+  },
+  "home_enrichment": {
+    "title":"Enriquecimiento en casa", "description":"Ofrece a tu perro actividades sencillas y seguras que estimulan la mente en casa.",
+    "sessions": {
+      "enrichment_001":{"title":"Búsqueda de premios","tip":"Usar la nariz es calmante y requiere poca excitación.","steps":["Elige una habitación tranquila y prepara varios premios pequeños.","Deja que tu perro te vea esconder 3 premios fáciles cerca.","Di una señal como «busca» y deja que los encuentre.","Repite con algunos premios ligeramente más escondidos.","Mantén la sesión corta y termina mientras siga interesado."]},
+      "enrichment_002":{"title":"Caja de exploración","tip":"Las opciones sencillas pueden ser más interesantes que un juguete nuevo.","steps":["Coloca algunos premios en una caja de cartón resistente y poco profunda.","Añade dos bolas de papel seguras o una toalla doblada, dejando la comida accesible.","Deja que investigue la caja sin órdenes adicionales.","Supervisa de cerca y retírala si empieza a comer cartón.","Termina el juego antes de que aparezca frustración."]},
+      "enrichment_003":{"title":"Rotación de juguetes","tip":"Un juguete conocido puede volver a sentirse nuevo tras una pausa corta.","steps":["Elige tres juguetes seguros que a tu perro ya le gusten.","Ofrece hoy solo uno para una breve sesión de juego.","Guárdalo mientras todavía tenga interés.","Mantén los otros juguetes fuera de la vista hasta otro día.","Observa qué juguete lo mantiene ocupado durante más tiempo."]}
+    }
   }
 }
