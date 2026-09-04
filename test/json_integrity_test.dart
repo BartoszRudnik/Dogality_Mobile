@@ -243,6 +243,56 @@ void main() {
       }
     },
   );
+
+  test(
+    'Polish training catalog fully covers every base plan and session',
+    () async {
+      final base = Map<String, dynamic>.from(
+        jsonDecode(await File('assets/json/training_plans.json').readAsString())
+            as Map,
+      );
+      final localized = Map<String, dynamic>.from(
+        jsonDecode(await File('assets/i18n/training/pl.json').readAsString())
+            as Map,
+      );
+      final basePlans = (base['plans'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+
+      expect(
+        localized.keys.toSet(),
+        basePlans.map((plan) => plan['id'] as String).toSet(),
+      );
+
+      for (final plan in basePlans) {
+        final id = plan['id'] as String;
+        final translation = Map<String, dynamic>.from(localized[id] as Map);
+        expect((translation['title'] as String).trim(), isNotEmpty);
+        expect((translation['description'] as String).trim(), isNotEmpty);
+        final sessions = Map<String, dynamic>.from(
+          translation['sessions'] as Map,
+        );
+        final baseSessions = (plan['sessions'] as List<dynamic>)
+            .cast<Map<String, dynamic>>();
+        expect(
+          sessions.keys.toSet(),
+          baseSessions.map((session) => session['id'] as String).toSet(),
+          reason: 'pl:$id session IDs',
+        );
+        for (final session in baseSessions) {
+          final sessionId = session['id'] as String;
+          final content = Map<String, dynamic>.from(sessions[sessionId] as Map);
+          expect((content['title'] as String).trim(), isNotEmpty);
+          expect((content['tip'] as String).trim(), isNotEmpty);
+          final steps = content['steps'] as List<dynamic>;
+          expect(steps.length, (session['steps'] as List<dynamic>).length);
+          expect(
+            steps.every((step) => step is String && step.trim().isNotEmpty),
+            isTrue,
+          );
+        }
+      }
+    },
+  );
 }
 
 void _checkRange(dynamic value, String fieldName, String breedName) {
