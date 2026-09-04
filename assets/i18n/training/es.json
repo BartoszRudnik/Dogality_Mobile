@@ -157,5 +157,13 @@
       "enrichment_002":{"title":"Caja de exploración","tip":"Las opciones sencillas pueden ser más interesantes que un juguete nuevo.","steps":["Coloca algunos premios en una caja de cartón resistente y poco profunda.","Añade dos bolas de papel seguras o una toalla doblada, dejando la comida accesible.","Deja que investigue la caja sin órdenes adicionales.","Supervisa de cerca y retírala si empieza a comer cartón.","Termina el juego antes de que aparezca frustración."]},
       "enrichment_003":{"title":"Rotación de juguetes","tip":"Un juguete conocido puede volver a sentirse nuevo tras una pausa corta.","steps":["Elige tres juguetes seguros que a tu perro ya le gusten.","Ofrece hoy solo uno para una breve sesión de juego.","Guárdalo mientras todavía tenga interés.","Mantén los otros juguetes fuera de la vista hasta otro día.","Observa qué juguete lo mantiene ocupado durante más tiempo."]}
     }
+  },
+  "puppy_foundations": {
+    "title":"Bases para cachorros", "description":"Crea hábitos diarios que ayudan a un perro joven a sentirse seguro, atento y fácil de convivir.",
+    "sessions": {
+      "puppyfoundation_001":{"title":"El nombre significa cosas buenas","tip":"Usa el nombre de tu cachorro para invitar a la atención, nunca como advertencia.","steps":["Elige una habitación tranquila y prepara 10 premios diminutos.","Di el nombre de tu cachorro una vez con voz cálida.","En cuanto te mire, márcalo con «¡sí!» y dale un premio.","Si no mira, hazlo más fácil acercándote en lugar de repetir el nombre.","Termina tras 10 contactos felices."]},
+      "puppyfoundation_002":{"title":"Sígueme","tip":"Seguirte es la primera versión de una llamada fiable.","steps":["Aléjate unos pasos de tu cachorro en un espacio interior seguro.","Cuando decida seguirte, elógialo y recompensa junto a tu pierna.","Cambia de dirección lentamente y premia cada vez que te alcance.","Mantén el juego divertido; nunca tires de él hacia ti.","Haz de 8 a 10 repeticiones cortas de sígueme."]},
+      "puppyfoundation_003":{"title":"Descanso tranquilo","tip":"Recompensa los momentos de quietud que quieres ver más a menudo.","steps":["Siéntate cerca de tu cachorro con una manta o toalla pequeña al lado.","Coloca un premio sobre la manta y deja que suba.","Cuando haga una pausa, se siente o se tumbe, deja otro premio entre sus patas.","Mantén la habitación aburrida y las recompensas lentas.","Termina después de un minuto relajado sobre la manta."]}
+    }
   }
 }
