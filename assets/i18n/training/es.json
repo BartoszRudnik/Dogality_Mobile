@@ -189,5 +189,13 @@
       "postwalk_002":{"title":"Tiempo de masticar despacio","tip":"Masticar puede ayudar a un perro a descomprimirse cuando es seguro y supervisado.","steps":["Elige un masticable seguro y adecuado a su edad, o un juguete relleno que ya maneje bien.","Ofrécelo sobre la manta de descanso después del paseo.","Deja que trabaje tranquilo sin añadir juego ni excitación.","Retíralo al terminar si necesita supervisión.","Observa si la misma preparación acorta su tiempo para relajarse."]},
       "postwalk_003":{"title":"Construye una pausa más larga","tip":"Aumenta el tiempo de calma en incrementos pequeños; un perro inquieto necesita un paso más fácil, no una corrección.","steps":["Empieza con tu rutina de llegada habitual.","Recompensa la relajación tranquila a los 30 segundos y después al minuto.","Si se levanta, guíalo de vuelta reiniciando la rutina en lugar de regañarlo.","Busca tres minutos de calma antes de terminar la sesión.","Usa la rutina tras el próximo paseo para que se vuelva familiar."]}
     }
+  },
+  "leave_it_basic": {
+    "title":"Bases de «déjalo»", "description":"Enseña a tu perro a alejarse de comida, basura y objetos tentadores a la señal.",
+    "sessions": {
+      "leaveit_001":{"title":"Déjalo con el puño cerrado","tip":"Recompensa desde la otra mano para que aprenda a desconectar en lugar de esforzarse más.","steps":["Pon un premio en el puño cerrado y preséntaselo.","Deja que lo olfatee, lama e investigue sin mover la mano.","Cuando se aparte o deje de intentarlo, di «¡sí!» y recompensa desde la otra mano.","Repite hasta que se aparte de inmediato al ver el puño cerrado.","Mantén un ritmo rápido y claro.","Haz 15 repeticiones."]},
+      "leaveit_002":{"title":"Prueba de palma abierta","tip":"Hazlo más difícil solo cuando tu perro esté ganando en la versión fácil.","steps":["Sostén un premio sobre la palma abierta.","Si se acerca, cierra la mano de inmediato.","Si duda o aparta la mirada, di «¡sí!» y recompensa desde la otra mano.","Aumenta gradualmente el tiempo que el premio queda visible.","No te apresures a añadir la señal verbal si aún no lo logra con facilidad.","Practica durante 5 minutos."]},
+      "leaveit_003":{"title":"Déjalo en el suelo","tip":"Tu pie es la red de seguridad. Úsalo para evitar errores, no para asustar al perro.","steps":["Pon un premio en el suelo y cúbrelo suavemente con el pie.","Espera a que deje de intentar conseguirlo.","Cuando desconecte y aparte la mirada, di «¡sí!» y recompensa desde la mano.","Repite hasta que se aparte con fiabilidad del objeto en el suelo.","Añade «déjalo» cuando el patrón sea claro.","Practica 12 repeticiones exitosas."]}
+    }
   }
 }
