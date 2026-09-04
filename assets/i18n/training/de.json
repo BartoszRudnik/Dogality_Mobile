@@ -1,1 +1,44 @@
-{}
+{
+  "settle_on_mat": {
+    "title": "Entspannen auf der Matte",
+    "description": "Bringe deinem Hund bei, auf einer Matte zu ruhen, statt herumzulaufen, zu winseln oder dir überallhin zu folgen.",
+    "sessions": {
+      "mat_001": {
+        "title": "Die Matte bedeutet Entspannung",
+        "tip": "Die Matte soll deinen Hund wie ein Magnet anziehen. Belohne seine Entscheidung, daraufzugehen.",
+        "steps": [
+          "Lege eine Matte oder eine kleine Decke in einem ruhigen Raum auf den Boden.",
+          "Sobald dein Hund sie ansieht, beschnuppert oder betritt, sage „Ja!“ und wirf ein Leckerli auf die Matte.",
+          "Belohne weiter jede Interaktion mit der Matte.",
+          "Bitte noch nicht um Sitz oder Platz. Lass die Neugier die Arbeit machen.",
+          "Wiederhole dies fünf Minuten lang, bis dein Hund bewusst zur Matte zurückkehrt.",
+          "Beende die Übung, solange dein Hund noch mehr möchte."
+        ]
+      },
+      "mat_002": {
+        "title": "Platz auf der Matte",
+        "tip": "Belohne niedriges, ruhiges Verhalten stärker als aufgeregte Bewegung.",
+        "steps": [
+          "Warte, bis dein Hund die Matte betritt.",
+          "Führe ihn bei Bedarf sanft ins Platz.",
+          "Sobald die Ellbogen die Matte berühren, sage „Ja!“ und belohne zwischen den Pfoten.",
+          "Gib die Leckerlis langsam, damit der Körper niedrig und ruhig bleibt.",
+          "Mache Pausen zwischen den Leckerlis, um entspanntes Liegen zu fördern.",
+          "Übe 10 erfolgreiche Platzsignale auf der Matte."
+        ]
+      },
+      "mat_003": {
+        "title": "Entspannung im Alltag",
+        "tip": "Das Ziel ist Ruhe, nicht Gehorsam um des Gehorsams willen.",
+        "steps": [
+          "Schicke oder führe deinen Hund auf die Matte, während du in der Nähe sitzt.",
+          "Belohne alle paar Sekunden, wenn er ruhig auf der Matte bleibt.",
+          "Vergrößere nach und nach die Zeit zwischen den Belohnungen.",
+          "Wenn dein Hund aufsteht, setze ruhig zurück und beginne erneut.",
+          "Übe, während du liest, arbeitest oder Kaffee trinkst.",
+          "Beende nach drei erfolgreichen ruhigen Minuten."
+        ]
+      }
+    }
+  }
+}
