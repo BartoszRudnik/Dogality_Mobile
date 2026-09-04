@@ -559,5 +559,44 @@
         ]
       }
     }
+  },
+  "home_enrichment": {
+    "title": "Szczęśliwy umysł w domu",
+    "description": "Wykorzystaj proste zabawy węchowe i umysłowe, aby dać psu satysfakcjonujące zajęcie w domu.",
+    "sessions": {
+      "enrichment_001": {
+        "title": "Znajdź to",
+        "tip": "Węszenie to praca dla mózgu, a nie tylko sposób na znalezienie jedzenia.",
+        "steps": [
+          "Pozwól psu obserwować, jak kładziesz blisko na podłodze trzy smakołyki.",
+          "Powiedz „szukaj” i pozwól mu ich poszukać.",
+          "Powtórz, chowając smakołyki za nogą krzesła albo obok poduszki.",
+          "Kryjówki mają być na tyle łatwe, aby pies szybko odnosił sukces.",
+          "Zakończ po pięciu minutach, gdy pies nadal ma ochotę na więcej."
+        ]
+      },
+      "enrichment_002": {
+        "title": "Pudełko wyboru",
+        "tip": "Nowe, ale bezpieczne faktury mogą sprawić, że zwykły posiłek będzie ciekawszy.",
+        "steps": [
+          "Włóż kilka smakołyków albo część posiłku do czystego kartonowego pudełka.",
+          "Dodaj dwie bezpieczne kulki z papieru albo złożony ręcznik, zostawiając jedzenie łatwo dostępne.",
+          "Pozwól psu badać pudełko bez dodatkowych poleceń.",
+          "Uważnie nadzoruj i zabierz pudełko, jeśli pies zacznie jeść karton.",
+          "Zakończ zabawę, zanim pojawi się frustracja."
+        ]
+      },
+      "enrichment_003": {
+        "title": "Rotacja zabawek",
+        "tip": "Znana zabawka może znów stać się nowa po krótkiej przerwie.",
+        "steps": [
+          "Wybierz trzy bezpieczne zabawki, które pies już lubi.",
+          "Dziś zaproponuj tylko jedną zabawkę na krótką sesję zabawy.",
+          "Schowaj ją, gdy pies nadal jest nią zainteresowany.",
+          "Pozostałe zabawki trzymaj poza zasięgiem wzroku do innego dnia.",
+          "Zauważ, która zabawka najdłużej angażuje psa."
+        ]
+      }
+    }
   }
 }
