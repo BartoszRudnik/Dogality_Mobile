@@ -76,5 +76,13 @@
       "barking_002":{"title":"Ruhe bleibt ruhig","tip":"Belohne die Fortsetzung der Stille, nicht nur den ersten ruhigen Moment.","steps":["Löse das Bellen aus. Sage einmal „Ruhe“.","Wenn dein Hund aufhört, beginne still zu zählen.","Belohne nach 2 Sekunden Stille, dann nach 4 und 8.","Bellt er vor der Belohnung wieder, setze ohne Strafe zurück.","Ziel: 10 Sekunden Ruhe auf Signal am Ende der Einheit.","Mache 12 Wiederholungen."]},
       "barking_003":{"title":"Ruhe im echten Leben","tip":"Übe am tatsächlichen Auslöser: Fenster, Tür oder Zaun.","steps":["Stell dich in die Nähe des Auslösers, etwa einer Tür oder eines Fensters.","Wenn Bellen beginnt, sage einmal „Ruhe“.","Belohne den ersten stillen Moment – warte noch nicht auf perfekte Dauer.","Fordere vor der Belohnung schrittweise mehr Stille.","Kann dein Hund nicht aufhören, verringere die Intensität des Auslösers.","8 erfolgreiche „Ruhe“-Reaktionen beenden die Einheit."]}
     }
+  },
+  "impulse_control_basic": {
+    "title":"Grundlagen der Impulskontrolle", "description":"Bringe deinem Hund bei, vor Greifen, Losspringen oder Losstürmen innezuhalten und nachzudenken.",
+    "sessions": {
+      "impulse_001":{"title":"Warte, bis die Hand aufgeht","tip":"Selbstkontrolle beginnt, wenn dein Hund lernt, dass Drängen nie funktioniert.","steps":["Lege ein Leckerli in deine geschlossene Faust und lass deinen Hund sie untersuchen.","Bleib still und ruhig, während er deine Hand leckt, betastet oder anstupst.","Sobald er auch nur etwas zurückweicht, sage „Ja!“ und öffne die Hand.","Stürzt er zum Leckerli, schließe die Hand wieder.","Wiederhole, bis er schnell versteht, dass Zurückweichen Belohnungen erscheinen lässt.","Übe 15 Wiederholungen."]},
+      "impulse_002":{"title":"Geduld am Napf","tip":"Das Absenken des Napfs ist die Belohnung. Hast macht ihn wieder verschwinden.","steps":["Bereite den Futternapf vor und halte ihn auf Brusthöhe.","Senke ihn langsam zum Boden.","Springt dein Hund oder drängt vor, hebe ihn sofort wieder hoch.","Senke ihn nur wieder ab, wenn dein Hund ruhiger ist.","Stelle den Napf erst ab, wenn er ohne Vorstürmen warten kann.","Übe 5 ruhige Napfplatzierungen."]},
+      "impulse_003":{"title":"Pause an der Tür","tip":"Ein Hund, der an der Tür pausieren kann, ist überall leichter zu führen.","steps":["Gehe mit deinem angeleinten Hund zu einer geschlossenen Tür.","Greife zur Klinke und beginne, die Tür langsam zu öffnen.","Stürmt dein Hund vor, schließe die Tür wieder.","Macht er eine Pause, sage „Ja!“ und öffne etwas weiter.","Lass ihn nur durch, wenn er ruhig bleibt.","Wiederhole 10 Mal an verschiedenen Türen."]}
+    }
   }
 }
