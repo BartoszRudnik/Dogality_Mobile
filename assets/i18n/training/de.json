@@ -84,5 +84,13 @@
       "impulse_002":{"title":"Geduld am Napf","tip":"Das Absenken des Napfs ist die Belohnung. Hast macht ihn wieder verschwinden.","steps":["Bereite den Futternapf vor und halte ihn auf Brusthöhe.","Senke ihn langsam zum Boden.","Springt dein Hund oder drängt vor, hebe ihn sofort wieder hoch.","Senke ihn nur wieder ab, wenn dein Hund ruhiger ist.","Stelle den Napf erst ab, wenn er ohne Vorstürmen warten kann.","Übe 5 ruhige Napfplatzierungen."]},
       "impulse_003":{"title":"Pause an der Tür","tip":"Ein Hund, der an der Tür pausieren kann, ist überall leichter zu führen.","steps":["Gehe mit deinem angeleinten Hund zu einer geschlossenen Tür.","Greife zur Klinke und beginne, die Tür langsam zu öffnen.","Stürmt dein Hund vor, schließe die Tür wieder.","Macht er eine Pause, sage „Ja!“ und öffne etwas weiter.","Lass ihn nur durch, wenn er ruhig bleibt.","Wiederhole 10 Mal an verschiedenen Türen."]}
     }
+  },
+  "door_manners": {
+    "title":"Gute Manieren an der Tür", "description":"Bringe deinem Hund bei, nicht durch Türen zu stürmen und vor dem Herausgehen ruhig zu warten.",
+    "sessions": {
+      "door_001":{"title":"Tür einen Spalt öffnen","tip":"Die sich öffnende Tür ist die Belohnung. Ruhe hält sie offen.","steps":["Leine deinen Hund an und stell dich an die Tür.","Beginne, die Tür nur einen kleinen Spalt zu öffnen.","Bewegt sich dein Hund vor, schließe sie sofort.","Bleibt er zurück oder zögert, sage „Ja!“ und öffne etwas weiter.","Wiederhole, bis dein Hund versteht, dass Hast Türen schließt.","Mache 10 Wiederholungen."]},
+      "door_002":{"title":"Am Übergang warten","tip":"Bring deinem Hund bei, dass die Linie an der Tür wirklich zählt.","steps":["Öffne die Tür halb, während dein Hund drinnen wartet.","Markiere und belohne jede Pause vor dem Überschreiten der Schwelle.","Geht dein Hund unaufgefordert durch, führe ihn ruhig zurück und setze zurück.","Baue langsam eine Pause von 2–3 Sekunden auf.","Halte deinen Körper ruhig und berechenbar.","Übe 10 saubere Wiederholungen."]},
+      "door_003":{"title":"Durch die Tür auf Freigabe","tip":"Ein Freigabewort macht die Regel klar: erst warten, dann gehen.","steps":["Bitte deinen Hund, an der offenen Tür zu pausieren.","Zähle still bis zwei.","Sage ein Freigabewort wie „okay“ und geht gemeinsam hindurch.","Bricht er früh los, setze ohne Frust zurück.","Belohne besonders ruhige Ausgänge großzügig.","Übe wenn möglich an Haustür, Gartentor und Box."]}
+    }
   }
 }
