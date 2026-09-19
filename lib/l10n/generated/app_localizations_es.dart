@@ -515,6 +515,105 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get familyQuizTitle => 'Cuestionario familiar';
+
+  @override
+  String get familyQuizReopeningJoining => 'Reabriendo el acceso…';
+
+  @override
+  String get familyQuizClosingJoining => 'Cerrando el acceso…';
+
+  @override
+  String get familyQuizReopenJoining => 'Reabrir el acceso';
+
+  @override
+  String get familyQuizCloseJoining => 'Cerrar el acceso';
+
+  @override
+  String get familyQuizRemindFamily => 'Recordar a la familia';
+
+  @override
+  String get familyQuizInviteCodeCopied => 'Código de invitación copiado.';
+
+  @override
+  String get familyQuizCopyInviteCode => 'Copiar código de invitación';
+
+  @override
+  String get familyQuizPendingParticipant => '1 participante';
+
+  @override
+  String familyQuizPendingParticipants(int count) {
+    return '$count participantes';
+  }
+
+  @override
+  String familyQuizGenerateWithoutTitle(Object pendingPeople) {
+    return '¿Generar sin $pendingPeople?';
+  }
+
+  @override
+  String familyQuizGenerateWithoutDescription(Object pendingPeople) {
+    return '$pendingPeople no han terminado. No se incluirán en este resultado y el acceso se cerrará. Puedes crear una nueva sesión para incluirlos más tarde.';
+  }
+
+  @override
+  String get familyQuizKeepWaiting => 'Seguir esperando';
+
+  @override
+  String get familyQuizGenerateWithoutThem => 'Generar sin ellos';
+
+  @override
+  String familyQuizGenerateNowWithout(Object pendingPeople) {
+    return 'Generar ahora sin $pendingPeople';
+  }
+
+  @override
+  String get familyQuizLeaveSaved => 'Salir — guardaremos tu sesión';
+
+  @override
+  String get familyQuizFinding => 'Buscando a vuestro\\nSoulMutt…';
+
+  @override
+  String get familyQuizWaiting => '¡Buen trabajo!\\nEsperando a los demás…';
+
+  @override
+  String get familyQuizEveryoneDone =>
+      'Todos han terminado. Estamos combinando vuestras respuestas en un resultado familiar.';
+
+  @override
+  String familyQuizProgress(int completed, int total, int remaining) {
+    return '$completed de $total personas han terminado · faltan $remaining';
+  }
+
+  @override
+  String get familyQuizHostWaitingClosed =>
+      'El resultado se calculará automáticamente cuando terminen las personas restantes. El acceso está cerrado, pero los participantes actuales aún pueden responder.';
+
+  @override
+  String get familyQuizHostWaitingOpen =>
+      'El resultado se calculará automáticamente cuando terminen las personas restantes. Cerrar el acceso solo impide que se una gente nueva.';
+
+  @override
+  String get familyQuizParticipantWaiting =>
+      'Tus respuestas están guardadas. El resultado familiar aparecerá automáticamente cuando todos terminen.';
+
+  @override
+  String get familyQuizSessionExpired => 'La sesión está a punto de caducar.';
+
+  @override
+  String familyQuizSessionExpiresHours(int hours, int minutes) {
+    return 'La sesión caduca en $hours h $minutes min';
+  }
+
+  @override
+  String familyQuizSessionExpiresMinutes(int minutes) {
+    return 'La sesión caduca en $minutes min';
+  }
+
+  @override
+  String get familyQuizParticipants => 'Participantes';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Fecha del quiz: $date';
   }
