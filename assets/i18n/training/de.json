@@ -216,5 +216,13 @@
       "puppyfoundation_002":{"title":"Sanfte Berührung","tip":"Freiwillige Berührung schafft Vertrauen für die spätere Pflege.","steps":["Berühre kurz eine Pfote oder ein Ohr, während dein Welpe entspannt ist.","Gib sofort ein Leckerli und nimm die Hand wieder weg.","Wiederhole mit verschiedenen, leichten Körperstellen.","Höre auf, bevor dein Welpe ausweicht.","Mache zehn sehr kurze Berührungen."]},
       "puppyfoundation_003":{"title":"Ruhige Pause","tip":"Schlaf und Ruhe sind bei Welpen genauso wichtig wie Beschäftigung.","steps":["Führe deinen Welpen nach einer kurzen Aktivität zu seinem Ruheplatz.","Gib etwas Sicheres zum Kauen.","Reduziere Licht und Bewegung im Raum.","Lass ihn selbst zur Ruhe kommen, ohne ihn zu unterhalten.","Wiederhole diese Routine heute zweimal."]}
     }
+  },
+  "car_ride_confidence": {
+    "title":"Sicher Autofahren", "description":"Baue die Sicherheit deines Hundes rund um das Auto Schritt für Schritt auf.",
+    "sessions": {
+      "carride_001":{"title":"Auto ohne Fahrt","tip":"Das Auto soll zuerst ein ruhiger, vorhersehbarer Ort werden.","steps":["Parke sicher und öffne die Autotür.","Lass deinen Hund in seinem Tempo in die Nähe gehen.","Belohne ruhiges Schnüffeln am Auto.","Hilf nur wenn nötig in den gesicherten Platz im Auto.","Steig nach einer Minute wieder aus und beende positiv."]},
+      "carride_002":{"title":"Motor an","tip":"Gewöhne deinen Hund an Geräusche, ohne sofort loszufahren.","steps":["Sichere deinen Hund wie gewohnt im Auto.","Starte den Motor für wenige Sekunden.","Gib ein ruhiges Leckerli, solange er entspannt bleibt.","Stell den Motor wieder aus und steig aus.","Wiederhole nur drei kurze Durchgänge."]},
+      "carride_003":{"title":"Sehr kurze Fahrt","tip":"Eine Fahrt von wenigen Minuten ist genug für den ersten Erfolg.","steps":["Wähle eine ruhige Strecke von zwei bis drei Minuten.","Fahre sanft und vermeide unnötige Stopps.","Halte danach an einem angenehmen Ort an.","Gib deinem Hund Zeit zum ruhigen Schnüffeln.","Notiere Zeichen von Wohlbefinden oder Unwohlsein für die nächste Fahrt."]}
+    }
   }
 }
