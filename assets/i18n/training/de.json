@@ -176,5 +176,13 @@
       "enrichment_002":{"title":"Futterspielzeug","tip":"Wähle Aufgaben, die sicher und zu deinem Hund passen.","steps":["Fülle ein geeignetes Futterspielzeug mit einem Teil der Mahlzeit.","Zeige deinem Hund, wie das erste Stück herauskommt.","Lass ihn in Ruhe daran arbeiten.","Nimm es weg, wenn er frustriert wird, und wähle nächstes Mal eine leichtere Variante.","Notiere, welche Schwierigkeit ihm Spaß macht."]},
       "enrichment_003":{"title":"Kartonsuche","tip":"Alltagsgegenstände können eine günstige Beschäftigung sein.","steps":["Stelle drei leere, sichere Kartons offen auf den Boden.","Lege ein Leckerli in einen der Kartons.","Lass deinen Hund wählen und mit der Nase suchen.","Wechsle die Position und wiederhole fünfmal.","Räume Kartons weg, sobald die Übung vorbei ist."]}
     }
+  },
+  "jumping_up_basics": {
+    "title":"Vier Pfoten am Boden", "description":"Bringe deinem Hund bei, Menschen ruhig zu begrüßen, ohne hochzuspringen.",
+    "sessions": {
+      "fourpaws_001":{"title":"Ruhe wird belohnt","tip":"Aufmerksamkeit kommt nur, wenn alle vier Pfoten unten bleiben.","steps":["Stell dich ruhig vor deinen Hund.","Springt er hoch, drehe dich wortlos weg.","Sobald alle vier Pfoten den Boden berühren, sag „Ja!“ und belohne tief.","Gib nur dann sanfte Aufmerksamkeit.","Übe fünf kurze Begrüßungen."]},
+      "fourpaws_002":{"title":"Sitzen zur Begrüßung","tip":"Ein leichtes Alternativverhalten ersetzt das Springen.","steps":["Bitte deinen Hund vor einer Begrüßung um „Sitz“.","Belohne sofort, solange er sitzt.","Beuge dich nur langsam zu ihm herunter.","Steht er auf oder springt, geh einen Schritt zurück und beginne neu.","Übe mit fünf ruhigen Begrüßungen."]},
+      "fourpaws_003":{"title":"Mit Besuch üben","tip":"Ein Helfer macht die Übung realistischer, aber halte sie leicht.","steps":["Bitte einen Helfer, langsam einen Schritt auf deinen Hund zuzugehen.","Belohne vier Pfoten am Boden oder ein Sitz.","Der Helfer begrüßt nur bei ruhigem Verhalten.","Springt dein Hund, dreht sich der Helfer ruhig weg.","Beende nach fünf erfolgreichen Begrüßungen."]}
+    }
   }
 }
