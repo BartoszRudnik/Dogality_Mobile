@@ -132,5 +132,13 @@
       "passing_002":{"title":"Regarder puis revenir","tip":"La réussite est de se reconnecter avec vous après avoir remarqué le monde.","steps":["Placez-vous loin d'un déclencheur qui passe.","Laissez votre chien le regarder brièvement.","Dès qu'il vous regarde à nouveau, dites « oui ! » et récompensez.","S'il ne peut pas se désengager, le déclencheur est trop proche.","Gardez les répétitions courtes et faciles.","Entraînez-vous 5 minutes."]},
       "passing_003":{"title":"Passer calmement","tip":"Le mouvement rend l'exercice plus difficile. Réduisez la difficulté si nécessaire.","steps":["Marchez parallèlement à une légère distraction à une distance sûre.","Récompensez votre chien lorsqu'il se reconnecte à vous en mouvement.","S'il reste calme, réduisez progressivement un peu la distance.","S'il se tend, éloignez-vous en arc et créez de l'espace.","Gardez la laisse détendue et votre voix neutre.","Terminez après 6 passages calmes."]}
     }
+  },
+  "place_command_basic": {
+    "title":"Commande « à ta place »", "description":"Apprenez à votre chien à aller à un endroit précis et y rester calmement jusqu'à sa libération.",
+    "sessions": {
+      "place_001":{"title":"Va à ta place","tip":"La place doit devenir claire et gratifiante avant de demander de la durée.","steps":["Choisissez un panier, tapis ou plateforme basse comme cible.","Guidez votre chien dessus avec une friandise.","Dès que les quatre pattes y sont, dites « oui ! » et récompensez.","Libérez-le puis répétez.","Gardez des répétitions rapides et claires.","Faites 15 répétitions."]},
+      "place_002":{"title":"Ajoutez le signal","tip":"Dites le signal avant le mouvement une fois le schéma évident.","steps":["Montrez la place et dites « à ta place » une fois.","Guidez si besoin puis récompensez sur le tapis ou panier.","Faites une brève pause avant de libérer.","Réduisez peu à peu le guidage.","Récompensez généreusement les réponses rapides et sûres.","Faites 12 répétitions."]},
+      "place_003":{"title":"Construire la durée","tip":"Récompensez le fait de rester calme, pas seulement l'arrivée.","steps":["Envoyez votre chien à sa place.","Attendez 2 secondes, puis récompensez sur place.","Augmentez progressivement à 5 puis 10 secondes.","S'il part tôt, réinitialisez calmement et facilitez.","Ajoutez un mot de libération à la fin.","Terminez après 5 maintiens solides."]}
+    }
   }
 }
