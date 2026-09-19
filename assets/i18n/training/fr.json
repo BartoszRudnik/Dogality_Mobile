@@ -240,5 +240,17 @@
       "quietbasic_006":{"title":"Récompenser la récupération","tip":"Le but n'est pas zéro réaction mais un retour plus rapide au calme.","steps":["Après un léger déclencheur, attendez la première pause dans les aboiements ou une respiration détendue.","Marquez la pause et guidez votre chien vers une activité calme comme le tapis ou des friandises dispersées.","Notez une situation où la récupération a semblé plus facile qu'avant."]},
       "quietbasic_007":{"title":"Votre routine maison calme","tip":"Utilisez la même routine courte : distance, tapis, récompense, récupération.","steps":["Choisissez aujourd'hui votre déclencheur léger le plus fréquent.","Utilisez le tapis et récompensez le premier choix calme.","Terminez en célébrant une récupération plus rapide, même s'il y a eu quelques aboiements."]}
     }
+  },
+  "confidence_basics": {
+    "title":"Confiance au quotidien", "description":"Aidez un chien inquiet à gagner en confiance grâce à de petites réussites quotidiennes sûres et volontaires.",
+    "sessions": {
+      "confidencebasic_001":{"title":"Observation sûre","tip":"La confiance commence à une distance où votre chien peut rester détendu.","steps":["Choisissez un endroit calme où votre chien peut observer sans être approché.","Récompensez un regard calme, un reniflement ou le choix de rester près de vous.","Partez avant qu'il ne se sente dépassé."]},
+      "confidencebasic_002":{"title":"Choisir d'explorer","tip":"Laisser votre chien choisir le rythme construit la confiance.","steps":["Placez un objet nouveau familier et inoffensif au sol.","Récompensez votre chien s'il le regarde, s'approche ou le renifle.","Ne le tirez jamais plus près ; terminez après quelques explorations volontaires."]},
+      "confidencebasic_003":{"title":"Piste de friandises","tip":"Une piste olfactive facile encourage le mouvement sans pression.","steps":["Placez une courte piste de friandises dans une pièce familière.","Laissez votre chien les trouver à sa vitesse.","Répétez une fois avec un chemin légèrement différent seulement s'il reste détendu."]},
+      "confidencebasic_004":{"title":"Une nouvelle surface","tip":"Une serviette, un tapis de yoga ou du carton peut devenir un petit défi de confiance.","steps":["Placez une surface stable et antidérapante au sol.","Récompensez votre chien de la regarder puis de marcher dessus.","Arrêtez au premier signe d'hésitation ; ne poussez pas et ne guidez pas à travers."]},
+      "confidencebasic_005":{"title":"Compagnon calme","tip":"Une personne détendue peut être un pont utile vers de nouvelles situations.","steps":["Demandez à un assistant calme de s'asseoir de côté à plusieurs mètres.","Récompensez votre chien s'il vous regarde ou garde le corps souple.","Laissez-le approcher seulement s'il le choisit puis terminez sur un moment calme."]},
+      "confidencebasic_006":{"title":"Petite réussite dehors","tip":"Une courte sortie réussie vaut plus qu'une longue sortie stressante.","steps":["Visitez un lieu extérieur calme pendant seulement quelques minutes.","Récompensez le reniflage, les regards et toute exploration détendue.","Rentrez tant que votre chien est encore à l'aise."]},
+      "confidencebasic_007":{"title":"Répéter la meilleure réussite","tip":"Répéter une réussite permet à la confiance de devenir familière.","steps":["Choisissez l'exercice de la semaine que votre chien a trouvé le plus facile.","Répétez-le avec la même préparation sans pression.","Notez une chose devenue plus facile et réutilisez-la demain."]}
+    }
   }
 }
