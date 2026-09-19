@@ -717,6 +717,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Deine Sitzung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
+  String get pdfGenerating => 'PDF wird erstellt…';
+
+  @override
+  String get pdfExportReport => 'Bericht exportieren';
+
+  @override
+  String get pdfDownload => 'PDF herunterladen';
+
+  @override
+  String get pdfDownloadSubtitle => 'Auf deinem Gerät speichern';
+
+  @override
+  String get pdfShare => 'PDF teilen';
+
+  @override
+  String get pdfShareSubtitle => 'Per E-Mail, Nachricht usw.';
+
+  @override
+  String get pdfDownloadSuccess => 'Bericht wurde in Downloads gespeichert';
+
+  @override
+  String get pdfShareSuccess => 'Bericht geteilt!';
+
+  @override
+  String get pdfExportFailed =>
+      'PDF konnte nicht exportiert werden. Bitte versuche es erneut.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz vom $date';
   }

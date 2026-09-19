@@ -712,6 +712,34 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się zapisać sesji. Sprawdź połączenie i spróbuj ponownie.';
 
   @override
+  String get pdfGenerating => 'Generowanie PDF…';
+
+  @override
+  String get pdfExportReport => 'Eksportuj raport';
+
+  @override
+  String get pdfDownload => 'Pobierz PDF';
+
+  @override
+  String get pdfDownloadSubtitle => 'Zapisz na urządzeniu';
+
+  @override
+  String get pdfShare => 'Udostępnij PDF';
+
+  @override
+  String get pdfShareSubtitle => 'E-mailem, w wiadomości itp.';
+
+  @override
+  String get pdfDownloadSuccess => 'Raport zapisany w Pobranych';
+
+  @override
+  String get pdfShareSuccess => 'Raport został udostępniony!';
+
+  @override
+  String get pdfExportFailed =>
+      'Nie udało się wyeksportować PDF. Spróbuj ponownie.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }

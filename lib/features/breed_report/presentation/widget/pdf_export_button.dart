@@ -45,12 +45,12 @@ class PDFExportButton extends HookWidget {
       showDialog<void>(
         context: context,
         barrierDismissible: false,
-        builder: (dialogContext) => const AlertDialog(
+        builder: (dialogContext) => AlertDialog(
           content: Row(
             children: [
-              CircularProgressIndicator(),
-              SizedBox(width: 16),
-              Text('Generating PDF...'),
+              const CircularProgressIndicator(),
+              const SizedBox(width: 16),
+              Text(l10n.pdfGenerating),
             ],
           ),
         ),
@@ -69,10 +69,10 @@ class PDFExportButton extends HookWidget {
           ),
         );
         onSuccess?.call();
-      } on Exception catch (e) {
+      } on Exception {
         navigator.pop();
 
-        final errorMsg = 'Failed: $e';
+        final errorMsg = l10n.pdfExportFailed;
         scaffoldMessenger.showSnackBar(
           SnackBar(
             content: Text(errorMsg),
@@ -117,14 +117,14 @@ class PDFExportButton extends HookWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Export Report',
+                l10n.pdfExportReport,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 20),
               buildOption(
                 icon: Icons.download,
-                label: 'Download PDF',
-                subtitle: 'Save to your device',
+                label: l10n.pdfDownload,
+                subtitle: l10n.pdfDownloadSubtitle,
                 onTap: () {
                   Navigator.pop(sheetContext);
 
@@ -135,15 +135,15 @@ class PDFExportButton extends HookWidget {
                       copy: copy,
                       subtitle: subtitle,
                     ),
-                    successMessage: 'Report saved to Downloads',
+                    successMessage: l10n.pdfDownloadSuccess,
                   ).ignore();
                 },
               ),
               const SizedBox(height: 12),
               buildOption(
                 icon: Icons.share,
-                label: 'Share PDF',
-                subtitle: 'Via email, messages, etc.',
+                label: l10n.pdfShare,
+                subtitle: l10n.pdfShareSubtitle,
                 onTap: () {
                   Navigator.pop(sheetContext);
 
@@ -154,14 +154,14 @@ class PDFExportButton extends HookWidget {
                       copy: copy,
                       subtitle: subtitle,
                     ),
-                    successMessage: 'Report shared!',
+                    successMessage: l10n.pdfShareSuccess,
                   ).ignore();
                 },
               ),
               const SizedBox(height: 12),
               buildOption(
                 icon: Icons.close,
-                label: 'Cancel',
+                label: l10n.cancel,
                 subtitle: '',
                 onTap: () => Navigator.pop(sheetContext),
                 isCancel: true,

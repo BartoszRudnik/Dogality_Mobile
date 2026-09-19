@@ -1315,6 +1315,60 @@ abstract class AppLocalizations {
   /// **'Could not save your session. Check your connection and try again.'**
   String get familyQuizCouldNotSave;
 
+  /// No description provided for @pdfGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating PDF…'**
+  String get pdfGenerating;
+
+  /// No description provided for @pdfExportReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get pdfExportReport;
+
+  /// No description provided for @pdfDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get pdfDownload;
+
+  /// No description provided for @pdfDownloadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to your device'**
+  String get pdfDownloadSubtitle;
+
+  /// No description provided for @pdfShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get pdfShare;
+
+  /// No description provided for @pdfShareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Via email, messages, etc.'**
+  String get pdfShareSubtitle;
+
+  /// No description provided for @pdfDownloadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved to Downloads'**
+  String get pdfDownloadSuccess;
+
+  /// No description provided for @pdfShareSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Report shared!'**
+  String get pdfShareSuccess;
+
+  /// No description provided for @pdfExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the PDF. Please try again.'**
+  String get pdfExportFailed;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:
