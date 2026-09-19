@@ -649,6 +649,76 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ces réponses vous concernent uniquement.';
 
   @override
+  String get familyQuizFindTitle => 'Trouvez votre\\nSoulMutt familial';
+
+  @override
+  String get familyQuizFindDescription =>
+      'Chaque personne répond au quiz sur son propre appareil.\\nNous trouvons la race qui convient à toute votre famille.';
+
+  @override
+  String get familyQuizSignInRequired => 'Connexion requise';
+
+  @override
+  String get familyQuizSignInRequiredDescription =>
+      'Le quiz en famille nécessite un compte pour enregistrer votre session et la reprendre plus tard.';
+
+  @override
+  String get familyQuizSignInCreateAccount => 'Se connecter / Créer un compte';
+
+  @override
+  String get familyQuizCreateSession => 'Créer une session familiale';
+
+  @override
+  String get familyQuizCreateSessionDescription =>
+      'Lancez la session commune, invitez votre foyer, puis répondez depuis vos propres appareils.';
+
+  @override
+  String get familyQuizYourName => 'Votre prénom';
+
+  @override
+  String get familyQuizExampleAnna => 'ex. : Anna';
+
+  @override
+  String get familyQuizCreate => 'Créer la session';
+
+  @override
+  String get familyQuizEnterName => 'Saisissez votre prénom pour continuer.';
+
+  @override
+  String get familyQuizJoinSession => 'Rejoindre une session familiale';
+
+  @override
+  String get familyQuizJoinSessionDescription =>
+      'Saisissez le code de session et votre prénom pour participer.';
+
+  @override
+  String get familyQuizJoinPrefilledDescription =>
+      'Vous êtes invité à cette session. Ajoutez votre prénom pour y participer.';
+
+  @override
+  String get familyQuizSessionCode => 'Code de session';
+
+  @override
+  String get familyQuizExampleSessionCode => 'ex. : AB12CD';
+
+  @override
+  String get familyQuizExampleChris => 'ex. : Chris';
+
+  @override
+  String get familyQuizJoin => 'Rejoindre la session';
+
+  @override
+  String get familyQuizEnterFullSessionCode =>
+      'Saisissez le code de session complet.';
+
+  @override
+  String get familyQuizJoinWithCode => 'Rejoindre avec un code';
+
+  @override
+  String get familyQuizCouldNotSave =>
+      'Impossible d’enregistrer votre session. Vérifiez votre connexion et réessayez.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }
