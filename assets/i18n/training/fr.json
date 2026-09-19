@@ -116,5 +116,13 @@
       "door_002":{"title":"Attendre au seuil","tip":"Apprenez-lui que la ligne du seuil compte vraiment.","steps":["Ouvrez la porte à moitié pendant que votre chien attend à l'intérieur.","Marquez et récompensez toute pause avant de franchir le seuil.","S'il passe sans invitation, guidez-le calmement en arrière et réinitialisez.","Construisez progressivement une pause de 2 à 3 secondes.","Gardez un corps calme et prévisible.","Faites 10 répétitions propres."]},
       "door_003":{"title":"Sortir sur signal","tip":"Un signal de libération clarifie la règle : attendre d'abord, puis partir.","steps":["Demandez à votre chien de faire une pause devant la porte ouverte.","Comptez silencieusement jusqu'à deux.","Dites un mot de libération comme « ok » et sortez ensemble.","S'il part trop tôt, réinitialisez sans frustration.","Récompensez généreusement les sorties les plus calmes.","Entraînez-vous à la porte d'entrée, au portail et à la cage si possible."]}
     }
+  },
+  "confidence_builder": {
+    "title":"Construire la confiance", "description":"Aidez les chiens sensibles ou prudents à se sentir plus sûrs, plus courageux et plus enclins à explorer.",
+    "sessions": {
+      "confidence_001":{"title":"Des réussites faciles","tip":"La confiance grandit avec la réussite, pas avec la pression.","steps":["Commencez avec 3 signaux que votre chien connaît déjà bien.","Récompensez généreusement chaque réussite avec félicitations et friandises.","Gardez une voix calme et enjouée.","N'introduisez rien de difficile aujourd'hui.","L'objectif est que votre chien se sente compétent et en réussite.","Terminez après 5 minutes de réussites faciles."]},
+      "confidence_002":{"title":"Explorer quelque chose de nouveau","tip":"Laissez le chien choisir la curiosité. Ne forcez jamais l'approche.","steps":["Placez un objet nouveau et non effrayant dans la pièce, comme une boîte ou un parapluie au sol.","Laissez votre chien le remarquer à distance.","Récompensez tout regard, pas vers lui ou reniflement.","S'il recule, ce n'est pas grave : réduisez la pression et continuez à récompenser l'observation.","Laissez-le explorer à son rythme.","Terminez avant qu'il ne se sente dépassé."]},
+      "confidence_003":{"title":"Promenade confiance","tip":"De courtes sorties réussies valent mieux que de longues sorties stressantes.","steps":["Emmenez votre chien dans un environnement calme avec de l'espace pour bouger librement.","Récompensez les regards volontaires et les reniflements curieux.","Laissez-le choisir le rythme lorsque c'est possible.","Évitez pour l'instant les lieux bondés ou bruyants.","Partez tant qu'il se sent encore à l'aise.","Célébrez le courage calme, pas l'exposition forcée."]}
+    }
   }
 }
