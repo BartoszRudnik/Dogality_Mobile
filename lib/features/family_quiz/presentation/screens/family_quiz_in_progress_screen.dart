@@ -4,6 +4,7 @@ import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_ses
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,21 +37,19 @@ class FamilyQuizInProgressScreen extends HookWidget {
             final shouldLeave = await showDialog<bool>(
               context: context,
               builder: (dialogContext) => AlertDialog(
-                title: const Text('Leave quiz?'),
-                content: const Text(
-                  'Your Family Quiz is still in progress. You can come back later with Resume session, but your current screen will close now.',
-                ),
+                title: Text(context.l10n.familyQuizLeaveTitle),
+                content: Text(context.l10n.familyQuizLeaveDescription),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: const Text('Stay'),
+                    child: Text(context.l10n.familyQuizStay),
                   ),
                   FilledButton(
                     onPressed: () => Navigator.of(dialogContext).pop(true),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primary,
                     ),
-                    child: const Text('Leave'),
+                    child: Text(context.l10n.familyQuizLeave),
                   ),
                 ],
               ),
@@ -66,7 +65,7 @@ class FamilyQuizInProgressScreen extends HookWidget {
             appBar: AppBar(
               elevation: 0,
               backgroundColor: Colors.transparent,
-              title: const Text('Family Quiz'),
+              title: Text(context.l10n.familyQuizTitle),
             ),
             body: SafeArea(
               child: Column(
@@ -175,7 +174,7 @@ class FamilyQuizInProgressScreen extends HookWidget {
                         context.read<FamilyQuizSessionCubit>().goBack();
                       },
                       icon: const Icon(Icons.undo_rounded, size: 18),
-                      label: const Text('Previous Question'),
+                      label: Text(context.l10n.familyQuizPreviousQuestion),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.primary,
                       ),
@@ -204,16 +203,16 @@ class _SavingAnswerOverlay extends StatelessWidget {
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
               width: 20,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
-            SizedBox(width: 12),
-            Text('Saving your answer…'),
+            const SizedBox(width: 12),
+            Text(context.l10n.familyQuizSavingAnswer),
           ],
         ),
       ),
@@ -229,11 +228,11 @@ class _QuestionSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = isHousehold
-        ? 'SHARED HOME DETAILS'
-        : 'YOUR PERSONAL PREFERENCES';
+        ? context.l10n.familyQuizSharedHomeDetails
+        : context.l10n.familyQuizPersonalPreferences;
     final description = isHousehold
-        ? 'Answer these once for everyone in your home.'
-        : 'These answers are just yours.';
+        ? context.l10n.familyQuizSharedHomeDetailsDescription
+        : context.l10n.familyQuizPersonalPreferencesDescription;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),

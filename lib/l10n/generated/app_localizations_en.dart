@@ -604,6 +604,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyQuizParticipants => 'Participants';
 
   @override
+  String get familyQuizLeaveTitle => 'Leave quiz?';
+
+  @override
+  String get familyQuizLeaveDescription =>
+      'Your Family Quiz is still in progress. You can come back later with Resume session, but your current screen will close now.';
+
+  @override
+  String get familyQuizStay => 'Stay';
+
+  @override
+  String get familyQuizLeave => 'Leave';
+
+  @override
+  String get familyQuizPreviousQuestion => 'Previous question';
+
+  @override
+  String get familyQuizSavingAnswer => 'Saving your answer…';
+
+  @override
+  String get familyQuizSharedHomeDetails => 'SHARED HOME DETAILS';
+
+  @override
+  String get familyQuizSharedHomeDetailsDescription =>
+      'Answer these once for everyone in your home.';
+
+  @override
+  String get familyQuizPersonalPreferences => 'YOUR PERSONAL PREFERENCES';
+
+  @override
+  String get familyQuizPersonalPreferencesDescription =>
+      'These answers are just yours.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }
