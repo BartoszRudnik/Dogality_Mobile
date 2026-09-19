@@ -208,5 +208,13 @@
       "triggerleash_002":{"title":"U-Turn","tip":"Ein freundlicher Richtungswechsel verhindert, dass die Situation zu schwer wird.","steps":["Übe zunächst ohne Auslöser einen fröhlichen Kehrtwende-Satz wie „Mit mir!“.","Drehe dich um und belohne deinen Hund, wenn er dir folgt.","Wende das Signal bei einem frühen Anzeichen von Anspannung an.","Vergrößere danach den Abstand zum Auslöser.","Lobe lockere Leine und freiwilliges Folgen.","Übe acht leichte Kehrtwenden."]},
       "triggerleash_003":{"title":"Parallel gehen","tip":"Seitlicher Abstand ist oft leichter als direktes Entgegenkommen.","steps":["Gehe mit großem Abstand parallel zu einer milden Ablenkung.","Belohne deinen Hund für lockere Leine und Einchecken.","Verringere den Abstand nur bei mehreren ruhigen Schritten.","Wird dein Hund steif, gehe in einem Bogen wieder weiter weg.","Beende bevor er überfordert ist.","Mache sechs erfolgreiche Passagen."]}
     }
+  },
+  "puppy_foundations": {
+    "title":"Welpen-Grundlagen", "description":"Baue kurze, freundliche Gewohnheiten für einen sicheren Start deines Welpen auf.",
+    "sessions": {
+      "puppyfoundation_001":{"title":"Name und Nähe","tip":"Halte Welpenübungen sehr kurz und leicht.","steps":["Sage den Namen deines Welpen einmal, wenn er nah bei dir ist.","Schaut er dich an, belohne sofort.","Geh zwei Schritte weg und belohne, wenn er dir folgt.","Mache viele kleine Pausen zum Schnüffeln.","Beende nach fünf fröhlichen Wiederholungen."]},
+      "puppyfoundation_002":{"title":"Sanfte Berührung","tip":"Freiwillige Berührung schafft Vertrauen für die spätere Pflege.","steps":["Berühre kurz eine Pfote oder ein Ohr, während dein Welpe entspannt ist.","Gib sofort ein Leckerli und nimm die Hand wieder weg.","Wiederhole mit verschiedenen, leichten Körperstellen.","Höre auf, bevor dein Welpe ausweicht.","Mache zehn sehr kurze Berührungen."]},
+      "puppyfoundation_003":{"title":"Ruhige Pause","tip":"Schlaf und Ruhe sind bei Welpen genauso wichtig wie Beschäftigung.","steps":["Führe deinen Welpen nach einer kurzen Aktivität zu seinem Ruheplatz.","Gib etwas Sicheres zum Kauen.","Reduziere Licht und Bewegung im Raum.","Lass ihn selbst zur Ruhe kommen, ohne ihn zu unterhalten.","Wiederhole diese Routine heute zweimal."]}
+    }
   }
 }
