@@ -240,5 +240,17 @@
       "postwalk_002":{"title":"Schnüffeln statt Hochdrehen","tip":"Eine kleine Denkaufgabe kann besser beruhigen als weiteres Spiel.","steps":["Streue einen kleinen Teil des Futters auf eine Schnüffelmatte oder ein Handtuch.","Lass deinen Hund ruhig suchen.","Halte den Raum in dieser Zeit möglichst leise.","Räume die Aufgabe weg, wenn sie beendet ist.","Gib anschließend Zeit zum Ausruhen."]},
       "postwalk_003":{"title":"Entspannungsroutine","tip":"Wiederkehrende Abläufe signalisieren: Jetzt ist Pause.","steps":["Wähle ein gleiches Wort wie „Pause“ für den Ruhebeginn.","Gib es, wenn dein Hund sich am Ruheplatz niederlässt.","Belohne einmal ruhig zwischen die Pfoten.","Setz dich für zwei Minuten ohne weitere Ansprache in die Nähe.","Wiederhole diese Routine nach dem nächsten Spaziergang."]}
     }
+  },
+  "confidence_basics": {
+    "title":"Selbstvertrauen im Alltag", "description":"Stärke das Vertrauen deines Hundes mit kleinen, sicheren Erfolgserlebnissen.",
+    "sessions": {
+      "confidencebasic_001":{"title":"Leichte Wahl","tip":"Erfolg entsteht, wenn dein Hund selbst entscheiden darf.","steps":["Lege zwei sichere Gegenstände mit Abstand auf den Boden.","Lass deinen Hund einen davon freiwillig erkunden.","Belohne ruhiges Annähern und Schnüffeln."]},
+      "confidencebasic_002":{"title":"Neue Unterlage","tip":"Eine kleine Veränderung reicht für heute.","steps":["Lege ein Handtuch oder eine Matte flach auf den Boden.","Belohne jede Pfote, die dein Hund freiwillig darauf setzt.","Beende nach fünf leichten Erfolgen."]},
+      "confidencebasic_003":{"title":"Geräusch auf Abstand","tip":"Geräusche bleiben leise und weit genug entfernt.","steps":["Mache ein sehr leises Alltagsgeräusch in Distanz.","Belohne deinen Hund, wenn er ruhig bleibt oder zu dir schaut.","Höre auf, bevor er angespannt wird."]},
+      "confidencebasic_004":{"title":"Mini-Hindernis","tip":"Niedrig und sicher ist besser als mutig und schwierig.","steps":["Lege einen niedrigen Besenstiel oder ein Kissen als kleine Grenze hin.","Führe deinen Hund langsam darüber oder daran vorbei.","Belohne die freiwillige Bewegung sofort."]},
+      "confidencebasic_005":{"title":"Bekannter Ort, neue Richtung","tip":"Neuheit dosieren, nicht überfordern.","steps":["Gehe einen vertrauten Weg in umgekehrter Richtung.","Lass deinen Hund öfter schnüffeln und entscheiden.","Belohne ruhige Erkundung."]},
+      "confidencebasic_006":{"title":"Einfaches Können","tip":"Bekannte Signale erinnern deinen Hund an seine Kompetenz.","steps":["Bitte um zwei Signale, die dein Hund sicher kann.","Belohne jeden Erfolg großzügig.","Beende mit seinem liebsten leichten Signal."]},
+      "confidencebasic_007":{"title":"Wochenrückblick","tip":"Wiederhole nur das, was sich leicht und gut angefühlt hat.","steps":["Wähle zwei Übungen aus dieser Woche, die dein Hund mochte.","Mache sie in sehr leichter Form erneut.","Beende mit Lob, Ruhe und etwas Schönem zum Kauen."]}
+    }
   }
 }
