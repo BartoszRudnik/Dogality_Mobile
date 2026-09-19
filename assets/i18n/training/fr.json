@@ -164,5 +164,13 @@
       "puppyfoundation_002":{"title":"Suis-moi","tip":"Vous suivre est la première version d'un rappel fiable.","steps":["Éloignez-vous de quelques pas dans un espace intérieur sûr.","Lorsqu'il choisit de vous suivre, félicitez et récompensez près de votre jambe.","Changez lentement de direction et récompensez chaque fois qu'il vous rejoint.","Gardez un jeu léger ; ne le tirez jamais vers vous.","Faites 8 à 10 courtes répétitions de « suis-moi »."]},
       "puppyfoundation_003":{"title":"Repos calme","tip":"Récompensez les moments calmes que vous voulez voir plus souvent.","steps":["Asseyez-vous près de votre chiot avec un petit tapis ou une serviette.","Placez une friandise sur le tapis et laissez-le y monter.","Lorsqu'il fait une pause, s'assoit ou se couche, posez calmement une autre friandise entre ses pattes.","Gardez la pièce ennuyeuse et les récompenses lentes.","Terminez après une minute détendue sur le tapis."]}
     }
+  },
+  "car_ride_confidence": {
+    "title":"Trajets calmes en voiture", "description":"Aidez votre chien à se sentir plus en sécurité et à l'aise avec les trajets en voiture, une petite étape à la fois.",
+    "sessions": {
+      "carride_001":{"title":"La voiture est un lieu de friandises","tip":"Ne commencez pas par un trajet. Rendez d'abord la voiture garée prévisible.","steps":["Garez-vous en sécurité et ouvrez la portière sans démarrer le moteur.","Laissez votre chien s'approcher à son propre rythme.","Récompensez un regard calme, un reniflement ou un pas vers la voiture.","S'il est à l'aise, proposez des friandises juste dans son espace de transport sécurisé.","Partez avant qu'il ne commence à s'inquiéter."]},
+      "carride_002":{"title":"Se poser à l'arrêt","tip":"Un court moment calme dans une voiture immobile construit une meilleure base que forcer un trajet.","steps":["Installez votre chien en sécurité dans sa configuration habituelle de transport.","Restez avec lui une ou deux minutes calmes, moteur éteint.","Récompensez un langage corporel détendu, comme un visage souple, assis ou couché.","Terminez tant qu'il reste à l'aise.","Répétez une fois si la première répétition était facile."]},
+      "carride_003":{"title":"Un tout petit trajet réussi","tip":"Augmentez la durée lentement et terminez dans un endroit agréable quand c'est possible.","steps":["Commencez par un trajet de quelques minutes seulement.","Gardez la voiture fraîche, souple et calme.","Conduisez vers un endroit agréable à renifler, pas seulement chez le vétérinaire.","Félicitez calmement après une sortie de voiture en sécurité.","En cas de détresse ou de mal des transports, n'augmentez pas la difficulté et parlez-en à un vétérinaire."]}
+    }
   }
 }
