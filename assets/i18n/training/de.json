@@ -68,5 +68,13 @@
       "separation_002":{"title":"Einen sicheren Ort aufbauen","tip":"Box oder Matte soll ein Ort sein, den dein Hund selbst wählt – niemals eine Strafe.","steps":["Bestimme einen festen Ort: Box, Matte oder Ecke.","Wirf über den Tag verteilt zufällig Leckerlis dorthin, ohne etwas zu verlangen.","Lass deinen Hund selbst hineingehen und erkunden.","Wenn er gern hineingeht, füge ein Signalwort wie „Platz“ oder „Körbchen“ hinzu.","Füttere heute eine Mahlzeit in diesem Bereich.","Zwinge ihn niemals hinein."]},
       "separation_003":{"title":"Abgangssignale","tip":"Schlüssel und Mantel sollen nichts Besonderes bedeuten, nicht Panik.","steps":["Nimm deine Schlüssel und setz dich wieder hin. Geh nicht.","Wiederhole 10 Mal, bis dein Hund nicht mehr auf die Schlüssel reagiert.","Zieh nun deinen Mantel an und setz dich hin. Geh weiterhin nicht.","Wiederhole bis zu einer neutralen Reaktion.","Zum Schluss Mantel an, Schlüssel nehmen, 30 Sekunden hinausgehen und zurückkommen.","Belohne bei der Rückkehr großzügig Ruhe, nicht das Wiedersehen."]}
     }
+  },
+  "barking_control": {
+    "title":"Ruhe auf Signal", "description":"Bringe deinem Hund bei, auf Bitte mit dem Bellen aufzuhören.",
+    "sessions": {
+      "barking_001":{"title":"Zuerst Bellen beibringen","tip":"Du kannst Ruhe nicht lehren, ohne vorher Bellen zu lehren. Das klingt widersinnig, stimmt aber.","steps":["Finde heraus, was Bellen auslöst: Klingel, Klopfen oder ein Spielzeug.","Löse das Bellen absichtlich aus. Lass deinen Hund 2–3 Mal bellen.","Sage einmal ruhig „Ruhe“ und halte dann ein Leckerli an die Nase.","Er wird zum Schnüffeln aufhören. In dem Moment der Stille: „Ja!“ und Leckerli.","Verlängere die Stille vor der Belohnung schrittweise.","Mache 10 Wiederholungen."]},
+      "barking_002":{"title":"Ruhe bleibt ruhig","tip":"Belohne die Fortsetzung der Stille, nicht nur den ersten ruhigen Moment.","steps":["Löse das Bellen aus. Sage einmal „Ruhe“.","Wenn dein Hund aufhört, beginne still zu zählen.","Belohne nach 2 Sekunden Stille, dann nach 4 und 8.","Bellt er vor der Belohnung wieder, setze ohne Strafe zurück.","Ziel: 10 Sekunden Ruhe auf Signal am Ende der Einheit.","Mache 12 Wiederholungen."]},
+      "barking_003":{"title":"Ruhe im echten Leben","tip":"Übe am tatsächlichen Auslöser: Fenster, Tür oder Zaun.","steps":["Stell dich in die Nähe des Auslösers, etwa einer Tür oder eines Fensters.","Wenn Bellen beginnt, sage einmal „Ruhe“.","Belohne den ersten stillen Moment – warte noch nicht auf perfekte Dauer.","Fordere vor der Belohnung schrittweise mehr Stille.","Kann dein Hund nicht aufhören, verringere die Intensität des Auslösers.","8 erfolgreiche „Ruhe“-Reaktionen beenden die Einheit."]}
+    }
   }
 }
