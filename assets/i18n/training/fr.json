@@ -180,5 +180,13 @@
       "care_002":{"title":"Toucher la patte","tip":"De tout petits touchers avec des pauses fréquentes sont plus doux et efficaces que de tenir fermement.","steps":["Attendez que votre chien propose son menton ou reste calmement debout.","Touchez brièvement une épaule puis récompensez.","Descendez progressivement sur la patte uniquement tant qu'il reste à l'aise.","Touchez une patte une seconde, récompensez et relâchez.","Faites seulement 3 à 5 répétitions douces par patte."]},
       "care_003":{"title":"Présenter l'outil","tip":"La brosse ou la lime doit annoncer des récompenses avant de faire le moindre travail.","steps":["Montrez l'outil de toilettage à une distance confortable et donnez une friandise.","Touchez l'épaule une seconde avec l'outil puis récompensez.","S'il reste détendu, faites un coup de brosse doux ou touchez une griffe avec la lime.","Gardez la séance plus courte que nécessaire selon vous.","Terminez par une réussite facile et rangez l'outil."]}
     }
+  },
+  "post_walk_settle": {
+    "title":"Se poser après la promenade", "description":"Créez une routine douce qui aide votre chien à se détendre après une promenade ou un jeu excitant.",
+    "sessions": {
+      "postwalk_001":{"title":"La routine d'arrivée","tip":"Une séquence prévisible signale que le temps actif est terminé.","steps":["Après une promenade, proposez de l'eau et allez calmement vers la même zone tranquille de la maison.","Posez un tapis ou panier et dispersez quelques friandises dessus.","Gardez les salutations et la conversation discrètes pendant deux minutes.","Récompensez votre chien s'il choisit de se coucher ou se détendre.","Répétez exactement cette séquence après la prochaine sortie."]},
+      "postwalk_002":{"title":"Temps de mastication lente","tip":"Mâcher peut aider un chien à décompresser si c'est sûr et surveillé.","steps":["Choisissez une mastication sûre adaptée à son âge ou un jouet garni qu'il gère déjà bien.","Proposez-la sur le tapis de repos après la promenade.","Laissez votre chien s'occuper calmement sans ajouter de jeu ou d'excitation.","Retirez-la à la fin s'il a besoin de surveillance.","Notez si la même installation raccourcit son temps d'apaisement."]},
+      "postwalk_003":{"title":"Construire une pause plus longue","tip":"Augmentez le calme par petites étapes ; un chien agité a besoin d'une étape plus facile, pas d'une correction.","steps":["Commencez avec votre routine d'arrivée habituelle.","Récompensez la détente calme après 30 secondes, puis après une minute.","S'il se lève, guidez-le calmement en reprenant la routine plutôt qu'en le grondant.","Visez trois minutes calmes avant la fin de la séance.","Utilisez la routine après la prochaine promenade pour la rendre familière."]}
+    }
   }
 }
