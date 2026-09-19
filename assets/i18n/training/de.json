@@ -232,5 +232,13 @@
       "care_002":{"title":"Pfoten kurz halten","tip":"Kurze Berührungen sind besser als langes Festhalten.","steps":["Berühre eine Pfote für eine Sekunde.","Belohne sofort und lass wieder los.","Wiederhole an verschiedenen Pfoten, wenn dein Hund entspannt ist.","Heb die Pfote nicht hoch, wenn dein Hund ausweicht.","Mache acht ruhige Wiederholungen."]},
       "care_003":{"title":"Mini-Pflege","tip":"Höre mit einem guten Gefühl auf, nicht erst bei Widerstand.","steps":["Bitte deinen Hund auf eine rutschfeste Matte.","Bürste einmal sanft über eine leicht zugängliche Stelle.","Belohne und mache eine Pause.","Wiederhole maximal fünf kurze Bürstenstriche.","Beende mit einem besonderen Leckerli oder einem ruhigen Spiel."]}
     }
+  },
+  "post_walk_settle": {
+    "title":"Nach dem Spaziergang runterfahren", "description":"Hilf deinem Hund, nach Bewegung in eine ruhige Erholung zu wechseln.",
+    "sessions": {
+      "postwalk_001":{"title":"Ruhig ankommen","tip":"Der Übergang beginnt schon an der Haustür.","steps":["Komm nach dem Spaziergang langsam in die Wohnung.","Nimm Geschirr und Leine ruhig ab.","Gib deinem Hund Wasser und eine Minute zum Orientieren.","Führe ihn zu seinem Ruheplatz.","Belohne ruhiges Hinlegen."]},
+      "postwalk_002":{"title":"Schnüffeln statt Hochdrehen","tip":"Eine kleine Denkaufgabe kann besser beruhigen als weiteres Spiel.","steps":["Streue einen kleinen Teil des Futters auf eine Schnüffelmatte oder ein Handtuch.","Lass deinen Hund ruhig suchen.","Halte den Raum in dieser Zeit möglichst leise.","Räume die Aufgabe weg, wenn sie beendet ist.","Gib anschließend Zeit zum Ausruhen."]},
+      "postwalk_003":{"title":"Entspannungsroutine","tip":"Wiederkehrende Abläufe signalisieren: Jetzt ist Pause.","steps":["Wähle ein gleiches Wort wie „Pause“ für den Ruhebeginn.","Gib es, wenn dein Hund sich am Ruheplatz niederlässt.","Belohne einmal ruhig zwischen die Pfoten.","Setz dich für zwei Minuten ohne weitere Ansprache in die Nähe.","Wiederhole diese Routine nach dem nächsten Spaziergang."]}
+    }
   }
 }
