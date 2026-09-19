@@ -198,6 +198,16 @@
   "familyQuizSessionExpiresMinutes": "La sesión caduca en {minutes} min",
   "@familyQuizSessionExpiresMinutes": {"placeholders": {"minutes": {"type": "int"}}},
   "familyQuizParticipants": "Participantes",
+  "familyQuizLeaveTitle": "¿Salir del cuestionario?",
+  "familyQuizLeaveDescription": "Tu cuestionario familiar sigue en curso. Podrás volver más tarde con Reanudar sesión, pero esta pantalla se cerrará ahora.",
+  "familyQuizStay": "Quedarme",
+  "familyQuizLeave": "Salir",
+  "familyQuizPreviousQuestion": "Pregunta anterior",
+  "familyQuizSavingAnswer": "Guardando tu respuesta…",
+  "familyQuizSharedHomeDetails": "DATOS COMPARTIDOS DEL HOGAR",
+  "familyQuizSharedHomeDetailsDescription": "Responded estas preguntas una vez para todas las personas de vuestro hogar.",
+  "familyQuizPersonalPreferences": "TUS PREFERENCIAS PERSONALES",
+  "familyQuizPersonalPreferencesDescription": "Estas respuestas son solo tuyas.",
   "historyQuizDate": "Fecha del quiz: {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

@@ -198,6 +198,16 @@
   "familyQuizSessionExpiresMinutes": "Session expires in {minutes} min",
   "@familyQuizSessionExpiresMinutes": {"placeholders": {"minutes": {"type": "int"}}},
   "familyQuizParticipants": "Participants",
+  "familyQuizLeaveTitle": "Leave quiz?",
+  "familyQuizLeaveDescription": "Your Family Quiz is still in progress. You can come back later with Resume session, but your current screen will close now.",
+  "familyQuizStay": "Stay",
+  "familyQuizLeave": "Leave",
+  "familyQuizPreviousQuestion": "Previous question",
+  "familyQuizSavingAnswer": "Saving your answer…",
+  "familyQuizSharedHomeDetails": "SHARED HOME DETAILS",
+  "familyQuizSharedHomeDetailsDescription": "Answer these once for everyone in your home.",
+  "familyQuizPersonalPreferences": "YOUR PERSONAL PREFERENCES",
+  "familyQuizPersonalPreferencesDescription": "These answers are just yours.",
   "historyQuizDate": "Quiz date {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

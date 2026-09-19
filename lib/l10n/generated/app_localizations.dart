@@ -1129,6 +1129,66 @@ abstract class AppLocalizations {
   /// **'Participants'**
   String get familyQuizParticipants;
 
+  /// No description provided for @familyQuizLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave quiz?'**
+  String get familyQuizLeaveTitle;
+
+  /// No description provided for @familyQuizLeaveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Family Quiz is still in progress. You can come back later with Resume session, but your current screen will close now.'**
+  String get familyQuizLeaveDescription;
+
+  /// No description provided for @familyQuizStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get familyQuizStay;
+
+  /// No description provided for @familyQuizLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get familyQuizLeave;
+
+  /// No description provided for @familyQuizPreviousQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous question'**
+  String get familyQuizPreviousQuestion;
+
+  /// No description provided for @familyQuizSavingAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your answer…'**
+  String get familyQuizSavingAnswer;
+
+  /// No description provided for @familyQuizSharedHomeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'SHARED HOME DETAILS'**
+  String get familyQuizSharedHomeDetails;
+
+  /// No description provided for @familyQuizSharedHomeDetailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer these once for everyone in your home.'**
+  String get familyQuizSharedHomeDetailsDescription;
+
+  /// No description provided for @familyQuizPersonalPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR PERSONAL PREFERENCES'**
+  String get familyQuizPersonalPreferences;
+
+  /// No description provided for @familyQuizPersonalPreferencesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'These answers are just yours.'**
+  String get familyQuizPersonalPreferencesDescription;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

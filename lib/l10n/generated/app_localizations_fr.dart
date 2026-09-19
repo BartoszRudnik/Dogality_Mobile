@@ -616,6 +616,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get familyQuizParticipants => 'Participants';
 
   @override
+  String get familyQuizLeaveTitle => 'Quitter le quiz ?';
+
+  @override
+  String get familyQuizLeaveDescription =>
+      'Votre quiz en famille est toujours en cours. Vous pourrez revenir plus tard avec Reprendre la session, mais cet écran va se fermer maintenant.';
+
+  @override
+  String get familyQuizStay => 'Rester';
+
+  @override
+  String get familyQuizLeave => 'Quitter';
+
+  @override
+  String get familyQuizPreviousQuestion => 'Question précédente';
+
+  @override
+  String get familyQuizSavingAnswer => 'Enregistrement de votre réponse…';
+
+  @override
+  String get familyQuizSharedHomeDetails => 'INFORMATIONS PARTAGÉES DU FOYER';
+
+  @override
+  String get familyQuizSharedHomeDetailsDescription =>
+      'Répondez à ces questions une seule fois pour toutes les personnes du foyer.';
+
+  @override
+  String get familyQuizPersonalPreferences => 'VOS PRÉFÉRENCES PERSONNELLES';
+
+  @override
+  String get familyQuizPersonalPreferencesDescription =>
+      'Ces réponses vous concernent uniquement.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }

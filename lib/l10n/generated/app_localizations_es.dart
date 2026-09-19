@@ -614,6 +614,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get familyQuizParticipants => 'Participantes';
 
   @override
+  String get familyQuizLeaveTitle => '¿Salir del cuestionario?';
+
+  @override
+  String get familyQuizLeaveDescription =>
+      'Tu cuestionario familiar sigue en curso. Podrás volver más tarde con Reanudar sesión, pero esta pantalla se cerrará ahora.';
+
+  @override
+  String get familyQuizStay => 'Quedarme';
+
+  @override
+  String get familyQuizLeave => 'Salir';
+
+  @override
+  String get familyQuizPreviousQuestion => 'Pregunta anterior';
+
+  @override
+  String get familyQuizSavingAnswer => 'Guardando tu respuesta…';
+
+  @override
+  String get familyQuizSharedHomeDetails => 'DATOS COMPARTIDOS DEL HOGAR';
+
+  @override
+  String get familyQuizSharedHomeDetailsDescription =>
+      'Responded estas preguntas una vez para todas las personas de vuestro hogar.';
+
+  @override
+  String get familyQuizPersonalPreferences => 'TUS PREFERENCIAS PERSONALES';
+
+  @override
+  String get familyQuizPersonalPreferencesDescription =>
+      'Estas respuestas son solo tuyas.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Fecha del quiz: $date';
   }
