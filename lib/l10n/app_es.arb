@@ -229,6 +229,15 @@
   "familyQuizEnterFullSessionCode": "Introduce el código de sesión completo.",
   "familyQuizJoinWithCode": "Unirse con un código",
   "familyQuizCouldNotSave": "No se pudo guardar tu sesión. Comprueba la conexión e inténtalo de nuevo.",
+  "pdfGenerating": "Generando PDF…",
+  "pdfExportReport": "Exportar informe",
+  "pdfDownload": "Descargar PDF",
+  "pdfDownloadSubtitle": "Guardar en tu dispositivo",
+  "pdfShare": "Compartir PDF",
+  "pdfShareSubtitle": "Por correo, mensajes, etc.",
+  "pdfDownloadSuccess": "Informe guardado en Descargas",
+  "pdfShareSuccess": "¡Informe compartido!",
+  "pdfExportFailed": "No se pudo exportar el PDF. Inténtalo de nuevo.",
   "historyQuizDate": "Fecha del quiz: {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

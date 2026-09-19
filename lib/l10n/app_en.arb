@@ -229,6 +229,15 @@
   "familyQuizEnterFullSessionCode": "Enter the full session code.",
   "familyQuizJoinWithCode": "Join with code",
   "familyQuizCouldNotSave": "Could not save your session. Check your connection and try again.",
+  "pdfGenerating": "Generating PDF…",
+  "pdfExportReport": "Export report",
+  "pdfDownload": "Download PDF",
+  "pdfDownloadSubtitle": "Save to your device",
+  "pdfShare": "Share PDF",
+  "pdfShareSubtitle": "Via email, messages, etc.",
+  "pdfDownloadSuccess": "Report saved to Downloads",
+  "pdfShareSuccess": "Report shared!",
+  "pdfExportFailed": "Could not export the PDF. Please try again.",
   "historyQuizDate": "Quiz date {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

@@ -706,6 +706,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save your session. Check your connection and try again.';
 
   @override
+  String get pdfGenerating => 'Generating PDF…';
+
+  @override
+  String get pdfExportReport => 'Export report';
+
+  @override
+  String get pdfDownload => 'Download PDF';
+
+  @override
+  String get pdfDownloadSubtitle => 'Save to your device';
+
+  @override
+  String get pdfShare => 'Share PDF';
+
+  @override
+  String get pdfShareSubtitle => 'Via email, messages, etc.';
+
+  @override
+  String get pdfDownloadSuccess => 'Report saved to Downloads';
+
+  @override
+  String get pdfShareSuccess => 'Report shared!';
+
+  @override
+  String get pdfExportFailed => 'Could not export the PDF. Please try again.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }
