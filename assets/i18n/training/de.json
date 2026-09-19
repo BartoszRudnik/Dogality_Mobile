@@ -156,5 +156,17 @@
       "focus_006":{"title":"Draußen einchecken","tip":"Draußen gilt: erst Distanz schaffen, dann um Aufmerksamkeit bitten.","steps":["Wähle einen ruhigen Ort draußen mit viel Abstand zu Reizen.","Warte auf einen freiwilligen Blick deines Hundes und belohne ihn.","Nutze sein Signal nur einmal, wenn er entspannt ist.","Mache nach jeder Belohnung eine kleine Schnüffelpause.","Übe sechs leichte Wiederholungen."]},
       "focus_007":{"title":"Dein Fokus-Check","tip":"Ein guter Fokusplan endet mit vielen leichten Erfolgen.","steps":["Beginne im Haus mit drei einfachen Blickkontakten.","Übe danach drei Handtargets in Bewegung.","Mache draußen drei leichte Eincheck-Momente.","Wird es schwer, reduziere sofort die Ablenkung.","Beende mit Lob und einer entspannten Schnüffelpause."]}
     }
+  },
+  "quiet_home_basics": {
+    "title":"Ruhiges Zuhause", "description":"Etabliere kleine, machbare Routinen für einen ruhigeren Alltag zu Hause.",
+    "sessions": {
+      "quietbasic_001":{"title":"Ruheplatz finden","tip":"Ein fester Platz macht Entspannung vorhersehbar.","steps":["Lege eine Matte an einen ruhigen Ort.","Belohne deinen Hund, wenn er sich freiwillig darauf entspannt.","Übe fünf ruhige Momente."]},
+      "quietbasic_002":{"title":"Leise belohnen","tip":"Belohne die Stille, bevor dein Hund laut werden muss.","steps":["Warte auf einen ruhigen Moment zu Hause.","Lege still ein Leckerli zwischen die Pfoten deines Hundes.","Wiederhole dies über den Tag verteilt fünfmal."]},
+      "quietbasic_003":{"title":"Ruhige Begrüßung","tip":"Deine Energie beeinflusst die Energie deines Hundes.","steps":["Komm nach Hause und bewege dich bewusst langsam.","Warte zwei Sekunden auf vier Pfoten am Boden.","Begrüße und belohne erst dann ruhig."]},
+      "quietbasic_004":{"title":"Entspannungssignal","tip":"Ein immer gleiches Wort kann später Ruhe ankündigen.","steps":["Sag leise „Pause“, wenn dein Hund bereits entspannt liegt.","Gib danach ein ruhiges Leckerli.","Wiederhole das bei drei natürlichen Ruhephasen."]},
+      "quietbasic_005":{"title":"Kurze Auszeit","tip":"Eine Pause ist leichter, wenn zuvor Bedürfnisse erfüllt sind.","steps":["Gib deinem Hund nach einem Spaziergang einen Kauartikel.","Setz dich ruhig in die Nähe, ohne zu interagieren.","Lass fünf ruhige Minuten entstehen."]},
+      "quietbasic_006":{"title":"Reize reduzieren","tip":"Weniger Reize bedeuten oft schnelleres Lernen.","steps":["Schließe für zehn Minuten Vorhänge oder eine Tür bei Außenreizen.","Biete deinem Hund seinen Ruheplatz an.","Belohne jede selbst gewählte Entspannung."]},
+      "quietbasic_007":{"title":"Ruhiger Tagesabschluss","tip":"Wiederholung macht die Abendroutine verlässlich.","steps":["Mach eine kurze, ruhige Schnüffelrunde oder ein einfaches Suchspiel.","Führe deinen Hund anschließend zu seinem Ruheplatz.","Beende mit einem Kauartikel und gedimmter Umgebung."]}
+    }
   }
 }
