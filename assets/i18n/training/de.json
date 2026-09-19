@@ -136,5 +136,13 @@
       "leaveit_002":{"title":"Offene Hand","tip":"Dein Hund gewinnt, wenn er die Versuchung liegen lässt und dich anschaut.","steps":["Lege ein Leckerli auf deine offene Handfläche.","Sage einmal „Lass es“ und schließe die Hand, wenn er danach geht.","Bleibt er weg, markiere und belohne aus der anderen Hand.","Erhöhe die Zeit mit offener Hand langsam auf drei Sekunden.","Halte deine Stimme ruhig und wiederhole das Signal nicht.","Beende nach acht guten Entscheidungen."]},
       "leaveit_003":{"title":"Leckerli auf dem Boden","tip":"Sichere den Erfolg: Decke das Leckerli bei Bedarf mit deinem Fuß ab.","steps":["Lege ein Leckerli auf den Boden und sichere es mit deiner Hand oder deinem Fuß.","Sage „Lass es“ einmal, bevor dein Hund daran kommt.","Schaut er weg oder zu dir, markiere und belohne aus deiner Hand.","Lässt er es zuverlässig liegen, entferne die Abdeckung kurz.","Wenn er zugreift, decke ruhig wieder ab und mache es leichter.","Übe sechs erfolgreiche Wiederholungen."]}
     }
+  },
+  "drop_it_basic": {
+    "title":"Gib aus", "description":"Bringe deinem Hund bei, Gegenstände ruhig loszulassen und dadurch etwas Besseres zu bekommen.",
+    "sessions": {
+      "dropit_001":{"title":"Tauschgeschäft","tip":"Zeige deinem Hund, dass Loslassen nicht bedeutet, dass der Spaß endet.","steps":["Gib deinem Hund ein langweiliges Spielzeug zum Halten.","Halte ein hochwertiges Leckerli direkt an seine Nase.","Sobald er das Spielzeug fallen lässt, sage „Aus“ und gib das Leckerli.","Heb das Spielzeug auf und gib es ihm zurück.","Wiederhole den Ablauf ruhig und ohne Ziehen.","Übe 10 Tauschgeschäfte."]},
+      "dropit_002":{"title":"Signal vor dem Tausch","tip":"Das Wort kommt, bevor das Leckerli sichtbar wird.","steps":["Gib deinem Hund wieder ein Spielzeug.","Sage einmal „Aus“ und warte eine Sekunde.","Zeige erst dann das Leckerli als Hilfe.","Lässt dein Hund los, belohne und gib das Spielzeug zurück.","Wenn er nicht loslässt, mach den Tausch leichter statt zu wiederholen.","Übe acht erfolgreiche Wiederholungen."]},
+      "dropit_003":{"title":"Mit Bewegung üben","tip":"Übe nur mit sicheren Gegenständen, die dein Hund gern hergibt.","steps":["Spiele kurz Zerrspiel mit einem weichen Spielzeug.","Halte still, sage „Aus“ und warte auf das Loslassen.","Markiere das Loslassen, belohne und starte das Spiel wieder.","Variiere langsam die Dauer des Spiels vor dem Signal.","Beende bei einem besonders guten Loslassen.","Mache sechs ruhige Wiederholungen."]}
+    }
   }
 }
