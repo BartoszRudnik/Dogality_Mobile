@@ -1189,6 +1189,132 @@ abstract class AppLocalizations {
   /// **'These answers are just yours.'**
   String get familyQuizPersonalPreferencesDescription;
 
+  /// No description provided for @familyQuizFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Your Family\\nSoulMutt'**
+  String get familyQuizFindTitle;
+
+  /// No description provided for @familyQuizFindDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone answers the quiz on their own device.\\nWe find the breed that fits your whole family.'**
+  String get familyQuizFindDescription;
+
+  /// No description provided for @familyQuizSignInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in required'**
+  String get familyQuizSignInRequired;
+
+  /// No description provided for @familyQuizSignInRequiredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Quiz requires an account so your session is saved and you can resume it later.'**
+  String get familyQuizSignInRequiredDescription;
+
+  /// No description provided for @familyQuizSignInCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in / Create account'**
+  String get familyQuizSignInCreateAccount;
+
+  /// No description provided for @familyQuizCreateSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Family Session'**
+  String get familyQuizCreateSession;
+
+  /// No description provided for @familyQuizCreateSessionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the shared session, invite your household, then answer on your own devices.'**
+  String get familyQuizCreateSessionDescription;
+
+  /// No description provided for @familyQuizYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get familyQuizYourName;
+
+  /// No description provided for @familyQuizExampleAnna.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Anna'**
+  String get familyQuizExampleAnna;
+
+  /// No description provided for @familyQuizCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create session'**
+  String get familyQuizCreate;
+
+  /// No description provided for @familyQuizEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name to continue.'**
+  String get familyQuizEnterName;
+
+  /// No description provided for @familyQuizJoinSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Family Session'**
+  String get familyQuizJoinSession;
+
+  /// No description provided for @familyQuizJoinSessionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the session code and your name to join.'**
+  String get familyQuizJoinSessionDescription;
+
+  /// No description provided for @familyQuizJoinPrefilledDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You were invited to this session. Add your name to join it.'**
+  String get familyQuizJoinPrefilledDescription;
+
+  /// No description provided for @familyQuizSessionCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Session code'**
+  String get familyQuizSessionCode;
+
+  /// No description provided for @familyQuizExampleSessionCode.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AB12CD'**
+  String get familyQuizExampleSessionCode;
+
+  /// No description provided for @familyQuizExampleChris.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Chris'**
+  String get familyQuizExampleChris;
+
+  /// No description provided for @familyQuizJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join session'**
+  String get familyQuizJoin;
+
+  /// No description provided for @familyQuizEnterFullSessionCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full session code.'**
+  String get familyQuizEnterFullSessionCode;
+
+  /// No description provided for @familyQuizJoinWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with code'**
+  String get familyQuizJoinWithCode;
+
+  /// No description provided for @familyQuizCouldNotSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your session. Check your connection and try again.'**
+  String get familyQuizCouldNotSave;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

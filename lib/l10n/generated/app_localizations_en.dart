@@ -637,6 +637,75 @@ class AppLocalizationsEn extends AppLocalizations {
       'These answers are just yours.';
 
   @override
+  String get familyQuizFindTitle => 'Find Your Family\\nSoulMutt';
+
+  @override
+  String get familyQuizFindDescription =>
+      'Everyone answers the quiz on their own device.\\nWe find the breed that fits your whole family.';
+
+  @override
+  String get familyQuizSignInRequired => 'Sign in required';
+
+  @override
+  String get familyQuizSignInRequiredDescription =>
+      'Family Quiz requires an account so your session is saved and you can resume it later.';
+
+  @override
+  String get familyQuizSignInCreateAccount => 'Sign in / Create account';
+
+  @override
+  String get familyQuizCreateSession => 'Create Family Session';
+
+  @override
+  String get familyQuizCreateSessionDescription =>
+      'Start the shared session, invite your household, then answer on your own devices.';
+
+  @override
+  String get familyQuizYourName => 'Your name';
+
+  @override
+  String get familyQuizExampleAnna => 'e.g. Anna';
+
+  @override
+  String get familyQuizCreate => 'Create session';
+
+  @override
+  String get familyQuizEnterName => 'Enter your name to continue.';
+
+  @override
+  String get familyQuizJoinSession => 'Join Family Session';
+
+  @override
+  String get familyQuizJoinSessionDescription =>
+      'Enter the session code and your name to join.';
+
+  @override
+  String get familyQuizJoinPrefilledDescription =>
+      'You were invited to this session. Add your name to join it.';
+
+  @override
+  String get familyQuizSessionCode => 'Session code';
+
+  @override
+  String get familyQuizExampleSessionCode => 'e.g. AB12CD';
+
+  @override
+  String get familyQuizExampleChris => 'e.g. Chris';
+
+  @override
+  String get familyQuizJoin => 'Join session';
+
+  @override
+  String get familyQuizEnterFullSessionCode => 'Enter the full session code.';
+
+  @override
+  String get familyQuizJoinWithCode => 'Join with code';
+
+  @override
+  String get familyQuizCouldNotSave =>
+      'Could not save your session. Check your connection and try again.';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }
