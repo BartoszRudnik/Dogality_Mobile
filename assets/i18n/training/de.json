@@ -200,5 +200,13 @@
       "publicsettle_002":{"title":"Leichte Bewegung","tip":"Bewegung in Distanz ist die erste echte Ablenkung.","steps":["Wähle einen Ort, an dem Menschen weit entfernt vorbeigehen.","Belohne deinen Hund für jedes ruhige Schauen und Zurückkehren zur Matte.","Bewege dich selbst einen Schritt und kehre zurück.","Wenn er aufsteht, führe ihn freundlich zurück und erleichtere.","Halte die Leine locker.","Übe fünf ruhige Minuten."]},
       "publicsettle_003":{"title":"Kurzer Café-Test","tip":"Ein früher Erfolg ist wichtiger als lange Dauer.","steps":["Wähle einen ruhigen Tisch am Rand oder einen ähnlichen Ort.","Gib deinem Hund die Matte und einen sicheren Kauartikel.","Belohne entspanntes Liegen, während du kurz sitzt.","Verlasse den Ort bei ersten Anzeichen von Überforderung.","Notiere, welche Distanz und Dauer gut funktioniert haben.","Beende mit einem ruhigen Spaziergang."]}
     }
+  },
+  "loose_leash_around_triggers": {
+    "title":"Lockere Leine bei Auslösern", "description":"Übe sichere Distanz und lockere Leine, wenn etwas Aufregendes auftaucht.",
+    "sessions": {
+      "triggerleash_001":{"title":"Auslöser auf Abstand","tip":"Abstand ist ein Trainingswerkzeug, kein Rückschritt.","steps":["Wähle einen Auslöser, den dein Hund aus großer Distanz bemerkt.","Bleib so weit weg, dass dein Hund noch Futter nehmen kann.","Belohne ruhiges Anschauen und dann den Blick zu dir.","Gehe in einem Bogen weg, bevor Spannung entsteht.","Halte die Leine locker und die Einheit kurz.","Mache fünf ruhige Beobachtungen."]},
+      "triggerleash_002":{"title":"U-Turn","tip":"Ein freundlicher Richtungswechsel verhindert, dass die Situation zu schwer wird.","steps":["Übe zunächst ohne Auslöser einen fröhlichen Kehrtwende-Satz wie „Mit mir!“.","Drehe dich um und belohne deinen Hund, wenn er dir folgt.","Wende das Signal bei einem frühen Anzeichen von Anspannung an.","Vergrößere danach den Abstand zum Auslöser.","Lobe lockere Leine und freiwilliges Folgen.","Übe acht leichte Kehrtwenden."]},
+      "triggerleash_003":{"title":"Parallel gehen","tip":"Seitlicher Abstand ist oft leichter als direktes Entgegenkommen.","steps":["Gehe mit großem Abstand parallel zu einer milden Ablenkung.","Belohne deinen Hund für lockere Leine und Einchecken.","Verringere den Abstand nur bei mehreren ruhigen Schritten.","Wird dein Hund steif, gehe in einem Bogen wieder weiter weg.","Beende bevor er überfordert ist.","Mache sechs erfolgreiche Passagen."]}
+    }
   }
 }
