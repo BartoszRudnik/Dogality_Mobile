@@ -92,5 +92,13 @@
       "door_002":{"title":"Am Übergang warten","tip":"Bring deinem Hund bei, dass die Linie an der Tür wirklich zählt.","steps":["Öffne die Tür halb, während dein Hund drinnen wartet.","Markiere und belohne jede Pause vor dem Überschreiten der Schwelle.","Geht dein Hund unaufgefordert durch, führe ihn ruhig zurück und setze zurück.","Baue langsam eine Pause von 2–3 Sekunden auf.","Halte deinen Körper ruhig und berechenbar.","Übe 10 saubere Wiederholungen."]},
       "door_003":{"title":"Durch die Tür auf Freigabe","tip":"Ein Freigabewort macht die Regel klar: erst warten, dann gehen.","steps":["Bitte deinen Hund, an der offenen Tür zu pausieren.","Zähle still bis zwei.","Sage ein Freigabewort wie „okay“ und geht gemeinsam hindurch.","Bricht er früh los, setze ohne Frust zurück.","Belohne besonders ruhige Ausgänge großzügig.","Übe wenn möglich an Haustür, Gartentor und Box."]}
     }
+  },
+  "confidence_builder": {
+    "title":"Selbstvertrauen aufbauen", "description":"Hilf sensiblen oder vorsichtigen Hunden, sich sicherer, mutiger und neugieriger zu fühlen.",
+    "sessions": {
+      "confidence_001":{"title":"Leichte Erfolge","tip":"Selbstvertrauen wächst durch Erfolg, nicht durch Druck.","steps":["Beginne mit 3 Signalen, die dein Hund bereits gut kennt.","Belohne jeden Erfolg großzügig mit Lob und Leckerlis.","Halte deine Stimme ruhig und fröhlich.","Führe heute nichts Schwieriges ein.","Das Ziel ist, dass dein Hund sich kompetent und erfolgreich fühlt.","Beende nach 5 Minuten leichter Erfolge."]},
+      "confidence_002":{"title":"Etwas Neues erkunden","tip":"Lass den Hund Neugier wählen. Erzwinge niemals Annäherung.","steps":["Lege einen neuen, nicht beängstigenden Gegenstand in den Raum, etwa einen Karton oder Schirm auf den Boden.","Lass deinen Hund ihn aus der Entfernung bemerken.","Belohne jeden Blick, Schritt darauf zu oder jedes Schnüffeln.","Weicht dein Hund zurück, ist das in Ordnung: nimm Druck heraus und belohne weiter Beobachtung.","Lass ihn in seinem Tempo erkunden.","Beende, bevor er sich überfordert fühlt."]},
+      "confidence_003":{"title":"Selbstvertrauens-Spaziergang","tip":"Kurze erfolgreiche Ausflüge sind besser als lange stressige.","steps":["Nimm deinen Hund in eine ruhige Umgebung mit Platz für freie Bewegung.","Belohne freiwillige Check-ins und neugieriges Schnüffeln.","Lass deinen Hund wenn möglich das Tempo wählen.","Meide vorerst volle oder laute Orte.","Geh, solange dein Hund sich noch wohlfühlt.","Feiere ruhigen Mut, nicht erzwungene Konfrontation."]}
+    }
   }
 }
