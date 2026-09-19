@@ -140,5 +140,13 @@
       "place_002":{"title":"Ajoutez le signal","tip":"Dites le signal avant le mouvement une fois le schéma évident.","steps":["Montrez la place et dites « à ta place » une fois.","Guidez si besoin puis récompensez sur le tapis ou panier.","Faites une brève pause avant de libérer.","Réduisez peu à peu le guidage.","Récompensez généreusement les réponses rapides et sûres.","Faites 12 répétitions."]},
       "place_003":{"title":"Construire la durée","tip":"Récompensez le fait de rester calme, pas seulement l'arrivée.","steps":["Envoyez votre chien à sa place.","Attendez 2 secondes, puis récompensez sur place.","Augmentez progressivement à 5 puis 10 secondes.","S'il part tôt, réinitialisez calmement et facilitez.","Ajoutez un mot de libération à la fin.","Terminez après 5 maintiens solides."]}
     }
+  },
+  "drop_it_basic": {
+    "title":"Bases de « lâche »", "description":"Apprenez à votre chien à lâcher jouets et objets sans tirer, garder ou poursuivre.",
+    "sessions": {
+      "dropit_001":{"title":"Échange gagnant","tip":"Lâcher doit sembler rentable, pas comme perdre le prix.","steps":["Donnez à votre chien un jouet de faible valeur.","Présentez une friandise de grande valeur devant son nez.","Dès qu'il lâche le jouet, dites « oui ! » et donnez la friandise.","Redonnez le jouet juste après pour montrer que lâcher ne termine pas toujours le jeu.","Répétez 10 fois.","Gardez l'exercice ludique et facile."]},
+      "dropit_002":{"title":"Ajoutez le signal","tip":"Dites le signal juste avant le lâcher, pas après qu'il a déjà eu lieu.","steps":["Proposez à nouveau le jouet.","Dites « lâche » une fois, puis présentez la friandise.","Quand votre chien lâche, dites « oui ! » et récompensez.","Redonnez le jouet après quelques répétitions.","Répétez jusqu'à ce que le signal annonce le lâcher.","Entraînez-vous 5 minutes."]},
+      "dropit_003":{"title":"Lâcher pendant le jeu","tip":"Le vrai test se fait au milieu de l'excitation, pas dans un exercice calme.","steps":["Jouez brièvement à tirer ou rapporter.","Faites une pause et dites « lâche » une fois.","Récompensez le lâcher par une friandise ou en reprenant le jeu.","Gardez les séances courtes pour une excitation gérable.","S'il bloque, revenez à des échanges d'objets plus faciles.","Faites 8 lâchers réussis."]}
+    }
   }
 }
