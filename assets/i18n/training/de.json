@@ -168,5 +168,13 @@
       "quietbasic_006":{"title":"Reize reduzieren","tip":"Weniger Reize bedeuten oft schnelleres Lernen.","steps":["Schließe für zehn Minuten Vorhänge oder eine Tür bei Außenreizen.","Biete deinem Hund seinen Ruheplatz an.","Belohne jede selbst gewählte Entspannung."]},
       "quietbasic_007":{"title":"Ruhiger Tagesabschluss","tip":"Wiederholung macht die Abendroutine verlässlich.","steps":["Mach eine kurze, ruhige Schnüffelrunde oder ein einfaches Suchspiel.","Führe deinen Hund anschließend zu seinem Ruheplatz.","Beende mit einem Kauartikel und gedimmter Umgebung."]}
     }
+  },
+  "home_enrichment": {
+    "title":"Beschäftigung zu Hause", "description":"Biete deinem Hund einfache, sichere Denkaufgaben für einen erfüllteren Alltag.",
+    "sessions": {
+      "enrichment_001":{"title":"Leckerli-Suche","tip":"Nasenarbeit ist anstrengend, ohne deinen Hund aufzudrehen.","steps":["Lass deinen Hund kurz warten oder halte ihn in einem anderen Raum.","Verstecke fünf Leckerli an leicht sichtbaren Stellen.","Sag „Such!“ und lass ihn sie mit der Nase finden.","Hilf nur, wenn er feststeckt, und halte es leicht.","Beende, wenn alle Fundstücke gefunden sind."]},
+      "enrichment_002":{"title":"Futterspielzeug","tip":"Wähle Aufgaben, die sicher und zu deinem Hund passen.","steps":["Fülle ein geeignetes Futterspielzeug mit einem Teil der Mahlzeit.","Zeige deinem Hund, wie das erste Stück herauskommt.","Lass ihn in Ruhe daran arbeiten.","Nimm es weg, wenn er frustriert wird, und wähle nächstes Mal eine leichtere Variante.","Notiere, welche Schwierigkeit ihm Spaß macht."]},
+      "enrichment_003":{"title":"Kartonsuche","tip":"Alltagsgegenstände können eine günstige Beschäftigung sein.","steps":["Stelle drei leere, sichere Kartons offen auf den Boden.","Lege ein Leckerli in einen der Kartons.","Lass deinen Hund wählen und mit der Nase suchen.","Wechsle die Position und wiederhole fünfmal.","Räume Kartons weg, sobald die Übung vorbei ist."]}
+    }
   }
 }
