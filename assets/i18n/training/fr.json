@@ -108,5 +108,13 @@
       "impulse_002":{"title":"Patience devant la gamelle","tip":"Descendre la gamelle est la récompense. Se précipiter la fait remonter.","steps":["Préparez la gamelle et tenez-la à hauteur de poitrine.","Descendez-la lentement vers le sol.","Si votre chien saute ou se précipite, remontez-la immédiatement.","Redescendez-la seulement lorsqu'il est plus calme.","Posez-la uniquement lorsqu'il peut attendre sans se jeter dessus.","Faites 5 poses calmes de gamelle."]},
       "impulse_003":{"title":"Pause à la porte","tip":"Un chien qui peut faire une pause à une porte est plus facile à gérer partout ailleurs.","steps":["Approchez une porte fermée avec votre chien en laisse.","Attrapez la poignée et commencez à ouvrir lentement.","S'il se précipite, refermez la porte.","S'il fait une pause, dites « oui ! » et ouvrez un peu plus.","Ne le laissez passer que s'il reste calme.","Répétez 10 fois à différentes portes."]}
     }
+  },
+  "door_manners": {
+    "title":"Les bonnes manières à la porte", "description":"Apprenez à votre chien à ne pas se précipiter vers les portes et à attendre calmement avant de sortir.",
+    "sessions": {
+      "door_001":{"title":"Entrouvrez la porte","tip":"La porte qui s'ouvre est la récompense. Le calme la garde ouverte.","steps":["Mettez votre chien en laisse et placez-vous à la porte.","Commencez à ouvrir la porte de quelques centimètres seulement.","S'il avance, refermez-la immédiatement.","S'il reste en arrière ou hésite, dites « oui ! » et ouvrez un peu plus.","Répétez jusqu'à ce qu'il comprenne que se précipiter ferme les portes.","Faites 10 répétitions."]},
+      "door_002":{"title":"Attendre au seuil","tip":"Apprenez-lui que la ligne du seuil compte vraiment.","steps":["Ouvrez la porte à moitié pendant que votre chien attend à l'intérieur.","Marquez et récompensez toute pause avant de franchir le seuil.","S'il passe sans invitation, guidez-le calmement en arrière et réinitialisez.","Construisez progressivement une pause de 2 à 3 secondes.","Gardez un corps calme et prévisible.","Faites 10 répétitions propres."]},
+      "door_003":{"title":"Sortir sur signal","tip":"Un signal de libération clarifie la règle : attendre d'abord, puis partir.","steps":["Demandez à votre chien de faire une pause devant la porte ouverte.","Comptez silencieusement jusqu'à deux.","Dites un mot de libération comme « ok » et sortez ensemble.","S'il part trop tôt, réinitialisez sans frustration.","Récompensez généreusement les sorties les plus calmes.","Entraînez-vous à la porte d'entrée, au portail et à la cage si possible."]}
+    }
   }
 }
