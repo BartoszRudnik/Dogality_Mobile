@@ -192,5 +192,13 @@
       "crate_002":{"title":"Kurze Distanz","tip":"Kleine, erfolgreiche Abstände schaffen Vertrauen.","steps":["Gib deinem Hund am Ruheplatz etwas zum Kauen.","Gehe einen Schritt weg und kehre sofort zurück.","Wiederhole mit zwei, dann drei Schritten Abstand.","Komm zurück, bevor dein Hund unruhig wird.","Halte deine Rückkehr ruhig und unspektakulär.","Übe acht kurze Abstände."]},
       "crate_003":{"title":"Kurze Abgänge","tip":"Der Hund soll lernen, dass du zuverlässig wiederkommst.","steps":["Gib einen Kauartikel am sicheren Ort.","Verlasse den Raum für 10 Sekunden.","Komm ruhig zurück und warte einen Moment, bevor du interagierst.","Erhöhe nur bei entspannter Körpersprache auf 20 Sekunden.","Bei Stress verkürze die Dauer wieder.","Beende nach fünf ruhigen Abgängen."]}
     }
+  },
+  "settle_in_public": {
+    "title":"Entspannt in der Öffentlichkeit", "description":"Hilf deinem Hund, auch an belebten Orten ruhig auf seiner Matte zu bleiben.",
+    "sessions": {
+      "publicsettle_001":{"title":"Matte an neuem Ort","tip":"Beginne an einem ruhigen Ort außerhalb der Wohnung.","steps":["Nimm die vertraute Matte an einen ruhigen Außenbereich mit.","Schicke deinen Hund auf die Matte und belohne ihn dort.","Bleibe zunächst nur eine Minute.","Belohne ruhiges Liegen mehrfach.","Gib frei, bevor er unruhig wird.","Wiederhole drei kurze Aufenthalte."]},
+      "publicsettle_002":{"title":"Leichte Bewegung","tip":"Bewegung in Distanz ist die erste echte Ablenkung.","steps":["Wähle einen Ort, an dem Menschen weit entfernt vorbeigehen.","Belohne deinen Hund für jedes ruhige Schauen und Zurückkehren zur Matte.","Bewege dich selbst einen Schritt und kehre zurück.","Wenn er aufsteht, führe ihn freundlich zurück und erleichtere.","Halte die Leine locker.","Übe fünf ruhige Minuten."]},
+      "publicsettle_003":{"title":"Kurzer Café-Test","tip":"Ein früher Erfolg ist wichtiger als lange Dauer.","steps":["Wähle einen ruhigen Tisch am Rand oder einen ähnlichen Ort.","Gib deinem Hund die Matte und einen sicheren Kauartikel.","Belohne entspanntes Liegen, während du kurz sitzt.","Verlasse den Ort bei ersten Anzeichen von Überforderung.","Notiere, welche Distanz und Dauer gut funktioniert haben.","Beende mit einem ruhigen Spaziergang."]}
+    }
   }
 }
