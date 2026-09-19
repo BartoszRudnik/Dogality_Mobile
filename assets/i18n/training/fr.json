@@ -204,5 +204,13 @@
       "crate_002":{"title":"Courts séjours calmes","tip":"La durée vient après le confort. Ne précipitez pas la porte fermée.","steps":["Guidez votre chien dans l'espace sûr avec une friandise ou mastication.","Une fois posé, fermez la porte ou éloignez-vous seulement 5 à 10 secondes.","Revenez calmement et ouvrez avant qu'il ne s'agite.","Répétez en construisant lentement 20 à 30 secondes de calme.","S'il gémit ou se lève vite, facilitez la répétition suivante.","Faites aujourd'hui 5 répétitions calmes réussies."]},
       "crate_003":{"title":"Mini-routine de départ","tip":"Entraînez la routine, pas une longue absence. Les répétitions calmes valent mieux que les grands sauts.","steps":["Donnez une mastication ou un jouet garni dans l'espace sûr.","Prenez vos clés, mettez vos chaussures et marchez calmement vers la porte.","Sortez 10 à 20 secondes puis revenez sans excitation.","Attendez un instant avant de saluer afin que le calme reste normal.","Répétez 4 à 6 fois en gardant chaque essai facile et silencieux.","Terminez avant tout signe de stress. La réussite est aujourd'hui de rester posé."]}
     }
+  },
+  "jumping_up_basics": {
+    "title":"Quatre pattes au sol", "description":"Remplacez les sauts par une salutation calme que vos visiteurs apprécieront.",
+    "sessions": {
+      "fourpaws_001":{"title":"Récompenser le sol","tip":"L'attention est une récompense : donnez-la seulement quand les pattes sont au sol.","steps":["Restez immobile, friandises prêtes à votre côté.","Quand les quatre pattes sont au sol, dites calmement « oui ! » et laissez tomber une friandise.","S'il saute, détournez-vous sans parler ni le repousser.","Retournez-vous dès que les pattes reviennent au sol.","Faites 10 répétitions calmes."]},
+      "fourpaws_002":{"title":"Saluer en position assise","tip":"Demandez le comportement alternatif avant que l'excitation ne monte.","steps":["Approchez votre chien puis faites une pause avant qu'il saute.","Demandez « assis » une fois s'il le connaît, ou attendez calmement que les pattes restent au sol.","Donnez affection et friandise uniquement lorsqu'il est calme.","Éloignez-vous de quelques pas puis répétez.","Faites 8 salutations courtes."]},
+      "fourpaws_003":{"title":"S'entraîner à la porte","tip":"Préparez une répétition facile avant d'utiliser la compétence avec de vrais visiteurs.","steps":["Demandez à un membre du foyer de sortir et frapper doucement.","Récompensez les quatre pattes au sol avant que la personne entre.","Si l'excitation monte, demandez à la personne de ressortir et facilitez l'essai suivant.","Gardez le visiteur calme et la salutation brève.","Terminez après 3 salutations réussies à la porte."]}
+    }
   }
 }
