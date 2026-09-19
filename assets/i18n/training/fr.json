@@ -76,5 +76,13 @@
       "focus_006":{"title":"Concentration avant la porte","tip":"Travaillez l'attention avant l'excitation, pas après qu'elle a pris le dessus.","steps":["Placez-vous à quelques pas d'une porte intérieure ou extérieure.","Demandez un contact visuel avant de toucher la poignée.","Récompensez, ouvrez légèrement la porte et demandez à nouveau.","Fermez et réinitialisez s'il se précipite devant.","Faites 6 approches calmes de la porte."]},
       "focus_007":{"title":"Concentration au quotidien","tip":"Utilisez de petites vérifications pendant la journée plutôt qu'un long exercice.","steps":["Choisissez trois moments : avant le repas, la promenade et le jeu.","Demandez une seconde de contact visuel à chaque moment.","Récompensez avec ce que votre chien allait déjà apprécier.","Gardez le signal simple et dites-le une seule fois.","Notez à quel moment il se reconnecte le plus vite."]}
     }
+  },
+  "calm_greetings": {
+    "title":"Salutations calmes", "description":"Empêchez les sauts sur les visiteurs et apprenez à votre chien à saluer poliment.",
+    "sessions": {
+      "greetings_001":{"title":"Quatre pattes au sol","tip":"Chaque personne du foyer doit suivre cette règle. L'inconstance freine les progrès.","steps":["Approchez-vous de votre chien calmement.","S'il saute, tournez-vous immédiatement. Sans regard ni contact.","Dès que les quatre pattes touchent le sol, retournez-vous, accroupissez-vous et félicitez calmement.","S'il saute encore, détournez-vous de nouveau immédiatement.","Répétez jusqu'à ce qu'il comprenne : quatre pattes au sol = attention, sauter = rien.","Entraînez 10 approches."]},
+      "greetings_002":{"title":"Assis pour dire bonjour","tip":"S'asseoir est physiquement incompatible avec sauter. Utilisez-le.","steps":["Approchez avec une friandise cachée dans la main.","Avant qu'il ne saute, demandez « assis ».","S'il s'assoit, récompensez immédiatement et donnez une affection calme.","S'il saute avant de s'asseoir, recommencez. Attendez puis redemandez.","Réduisez progressivement la friandise et remplacez-la par le contact comme récompense.","Faites 15 répétitions, avec différents membres du foyer si possible."]},
+      "greetings_003":{"title":"L'exercice de la porte","tip":"La pratique rend le vrai moment plus facile. Simulez la sonnette si nécessaire.","steps":["Sonnez à votre propre porte ou frappez.","Votre chien réagira probablement : attendez qu'il se calme.","Demandez un assis avant d'ouvrir.","Ouvrez une fente. S'il garde l'assis, ouvrez davantage.","S'il rompt la position, fermez, réinitialisez et recommencez.","Répétez 8 fois jusqu'à ce que l'assis à la porte soit automatique."]}
+    }
   }
 }
