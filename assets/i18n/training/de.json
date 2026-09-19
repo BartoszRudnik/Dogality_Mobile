@@ -108,5 +108,13 @@
       "passing_002":{"title":"Schauen und zurückschauen","tip":"Der Erfolg ist die erneute Verbindung mit dir nach dem Wahrnehmen der Welt.","steps":["Stell dich weit entfernt von einem vorbeigehenden Auslöser auf.","Lass deinen Hund ihn kurz ansehen.","Sobald er wieder zu dir schaut, sage „Ja!“ und belohne.","Kann er sich nicht lösen, ist der Auslöser zu nah.","Halte Wiederholungen kurz und leicht.","Übe 5 Minuten."]},
       "passing_003":{"title":"Ruhig vorbeigehen","tip":"Bewegung macht es schwieriger. Verringere bei Bedarf die Schwierigkeit.","steps":["Gehe parallel zu einer leichten Ablenkung in sicherem Abstand.","Belohne deinen Hund, wenn er sich beim Gehen bei dir eincheckt.","Bleibt er ruhig, verringere den Abstand schrittweise etwas.","Spann er sich an, gehe in einem Bogen weg und schaffe Raum.","Halte die Leine locker und deine Stimme neutral.","Beende nach 6 ruhigen Vorbeigängen."]}
     }
+  },
+  "place_command_basic": {
+    "title":"„Platz“-Kommando", "description":"Bringe deinem Hund bei, zu einem bestimmten Ort zu gehen und dort ruhig zu bleiben, bis du ihn freigibst.",
+    "sessions": {
+      "place_001":{"title":"Geh auf deinen Platz","tip":"Der Platz soll klar und lohnend werden, bevor du Dauer verlangst.","steps":["Wähle ein Bett, eine Matte oder eine niedrige Plattform als Ziel.","Führe deinen Hund mit einem Leckerli darauf.","Sobald alle vier Pfoten darauf sind, sage „Ja!“ und belohne.","Gib ihn frei, den Platz zu verlassen, und wiederhole.","Halte Wiederholungen schnell und klar.","Übe 15 Wiederholungen."]},
+      "place_002":{"title":"Signal hinzufügen","tip":"Sage das Signal vor der Bewegung, sobald das Muster klar ist.","steps":["Zeige auf den Platz und sage einmal „Platz“.","Führe bei Bedarf und belohne dann auf Matte oder Bett.","Mache vor der Freigabe eine kurze Pause.","Verringere die Führung nach und nach.","Belohne schnelle, sichere Reaktionen großzügig.","Übe 12 Wiederholungen."]},
+      "place_003":{"title":"Dauer aufbauen","tip":"Belohne ruhiges Bleiben, nicht nur das Ankommen.","steps":["Schicke deinen Hund auf den Platz.","Warte 2 Sekunden und belohne dort.","Erhöhe schrittweise auf 5, dann 10 Sekunden.","Verlässt er den Platz früh, setze ruhig zurück und erleichtere.","Füge am Ende ein Freigabewort hinzu.","Beende nach 5 starken Haltephasen."]}
+    }
   }
 }
