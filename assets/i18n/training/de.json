@@ -184,5 +184,13 @@
       "fourpaws_002":{"title":"Sitzen zur Begrüßung","tip":"Ein leichtes Alternativverhalten ersetzt das Springen.","steps":["Bitte deinen Hund vor einer Begrüßung um „Sitz“.","Belohne sofort, solange er sitzt.","Beuge dich nur langsam zu ihm herunter.","Steht er auf oder springt, geh einen Schritt zurück und beginne neu.","Übe mit fünf ruhigen Begrüßungen."]},
       "fourpaws_003":{"title":"Mit Besuch üben","tip":"Ein Helfer macht die Übung realistischer, aber halte sie leicht.","steps":["Bitte einen Helfer, langsam einen Schritt auf deinen Hund zuzugehen.","Belohne vier Pfoten am Boden oder ein Sitz.","Der Helfer begrüßt nur bei ruhigem Verhalten.","Springt dein Hund, dreht sich der Helfer ruhig weg.","Beende nach fünf erfolgreichen Begrüßungen."]}
     }
+  },
+  "crate_home_alone_routine": {
+    "title":"Sicher allein zu Hause", "description":"Baue eine ruhige Routine für kurze, sichere Zeiten allein auf.",
+    "sessions": {
+      "crate_001":{"title":"Sicherer Ort","tip":"Box oder Ruheplatz soll freiwillig und positiv sein.","steps":["Wähle einen offenen, bequemen Ruheplatz.","Wirf über den Tag verteilt Leckerli hinein.","Lass deinen Hund selbst hinein- und herausgehen.","Füttere dort eine kleine Mahlzeit oder einen Kauartikel.","Schließe die Tür heute nicht.","Mache sechs freiwillige Wiederholungen."]},
+      "crate_002":{"title":"Kurze Distanz","tip":"Kleine, erfolgreiche Abstände schaffen Vertrauen.","steps":["Gib deinem Hund am Ruheplatz etwas zum Kauen.","Gehe einen Schritt weg und kehre sofort zurück.","Wiederhole mit zwei, dann drei Schritten Abstand.","Komm zurück, bevor dein Hund unruhig wird.","Halte deine Rückkehr ruhig und unspektakulär.","Übe acht kurze Abstände."]},
+      "crate_003":{"title":"Kurze Abgänge","tip":"Der Hund soll lernen, dass du zuverlässig wiederkommst.","steps":["Gib einen Kauartikel am sicheren Ort.","Verlasse den Raum für 10 Sekunden.","Komm ruhig zurück und warte einen Moment, bevor du interagierst.","Erhöhe nur bei entspannter Körpersprache auf 20 Sekunden.","Bei Stress verkürze die Dauer wieder.","Beende nach fünf ruhigen Abgängen."]}
+    }
   }
 }
