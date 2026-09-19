@@ -967,6 +967,168 @@ abstract class AppLocalizations {
   /// **'{label}  {score} / 100'**
   String trainingScoreValue(Object label, int score);
 
+  /// No description provided for @familyQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Quiz'**
+  String get familyQuizTitle;
+
+  /// No description provided for @familyQuizReopeningJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopening joining…'**
+  String get familyQuizReopeningJoining;
+
+  /// No description provided for @familyQuizClosingJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing joining…'**
+  String get familyQuizClosingJoining;
+
+  /// No description provided for @familyQuizReopenJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen joining'**
+  String get familyQuizReopenJoining;
+
+  /// No description provided for @familyQuizCloseJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Close joining'**
+  String get familyQuizCloseJoining;
+
+  /// No description provided for @familyQuizRemindFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind family'**
+  String get familyQuizRemindFamily;
+
+  /// No description provided for @familyQuizInviteCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code copied.'**
+  String get familyQuizInviteCodeCopied;
+
+  /// No description provided for @familyQuizCopyInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite code'**
+  String get familyQuizCopyInviteCode;
+
+  /// No description provided for @familyQuizPendingParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'1 participant'**
+  String get familyQuizPendingParticipant;
+
+  /// No description provided for @familyQuizPendingParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} participants'**
+  String familyQuizPendingParticipants(int count);
+
+  /// No description provided for @familyQuizGenerateWithoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate without {pendingPeople}?'**
+  String familyQuizGenerateWithoutTitle(Object pendingPeople);
+
+  /// No description provided for @familyQuizGenerateWithoutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{pendingPeople} have not finished. They will not be included in this result, and joining will close. You can start a new session to include them later.'**
+  String familyQuizGenerateWithoutDescription(Object pendingPeople);
+
+  /// No description provided for @familyQuizKeepWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get familyQuizKeepWaiting;
+
+  /// No description provided for @familyQuizGenerateWithoutThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate without them'**
+  String get familyQuizGenerateWithoutThem;
+
+  /// No description provided for @familyQuizGenerateNowWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate now without {pendingPeople}'**
+  String familyQuizGenerateNowWithout(Object pendingPeople);
+
+  /// No description provided for @familyQuizLeaveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave — we’ll save your session'**
+  String get familyQuizLeaveSaved;
+
+  /// No description provided for @familyQuizFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your family\\nSoulMutt…'**
+  String get familyQuizFinding;
+
+  /// No description provided for @familyQuizWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job!\\nWaiting for others…'**
+  String get familyQuizWaiting;
+
+  /// No description provided for @familyQuizEveryoneDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is done. We are combining your answers into one family result now.'**
+  String get familyQuizEveryoneDone;
+
+  /// No description provided for @familyQuizProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} people finished · {remaining} left'**
+  String familyQuizProgress(int completed, int total, int remaining);
+
+  /// No description provided for @familyQuizHostWaitingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The result will be calculated automatically when the remaining people finish. Joining is closed, but current participants can still answer.'**
+  String get familyQuizHostWaitingClosed;
+
+  /// No description provided for @familyQuizHostWaitingOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The result will be calculated automatically when the remaining people finish. Closing joining only stops new people from joining.'**
+  String get familyQuizHostWaitingOpen;
+
+  /// No description provided for @familyQuizParticipantWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved. The family result will appear automatically after everyone in this session finishes.'**
+  String get familyQuizParticipantWaiting;
+
+  /// No description provided for @familyQuizSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Session is about to expire.'**
+  String get familyQuizSessionExpired;
+
+  /// No description provided for @familyQuizSessionExpiresHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expires in {hours}h {minutes}m'**
+  String familyQuizSessionExpiresHours(int hours, int minutes);
+
+  /// No description provided for @familyQuizSessionExpiresMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expires in {minutes} min'**
+  String familyQuizSessionExpiresMinutes(int minutes);
+
+  /// No description provided for @familyQuizParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get familyQuizParticipants;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

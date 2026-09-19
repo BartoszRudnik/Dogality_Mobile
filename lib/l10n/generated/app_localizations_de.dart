@@ -514,6 +514,106 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get familyQuizTitle => 'Familien-Quiz';
+
+  @override
+  String get familyQuizReopeningJoining => 'Beitritt wird wieder geöffnet…';
+
+  @override
+  String get familyQuizClosingJoining => 'Beitritt wird geschlossen…';
+
+  @override
+  String get familyQuizReopenJoining => 'Beitritt wieder öffnen';
+
+  @override
+  String get familyQuizCloseJoining => 'Beitritt schließen';
+
+  @override
+  String get familyQuizRemindFamily => 'Familie erinnern';
+
+  @override
+  String get familyQuizInviteCodeCopied => 'Einladungscode kopiert.';
+
+  @override
+  String get familyQuizCopyInviteCode => 'Einladungscode kopieren';
+
+  @override
+  String get familyQuizPendingParticipant => '1 Teilnehmer';
+
+  @override
+  String familyQuizPendingParticipants(int count) {
+    return '$count Teilnehmer';
+  }
+
+  @override
+  String familyQuizGenerateWithoutTitle(Object pendingPeople) {
+    return 'Ohne $pendingPeople erstellen?';
+  }
+
+  @override
+  String familyQuizGenerateWithoutDescription(Object pendingPeople) {
+    return '$pendingPeople haben noch nicht abgeschlossen. Sie werden nicht in dieses Ergebnis einbezogen und der Beitritt wird geschlossen. Du kannst später eine neue Sitzung starten.';
+  }
+
+  @override
+  String get familyQuizKeepWaiting => 'Weiter warten';
+
+  @override
+  String get familyQuizGenerateWithoutThem => 'Ohne sie erstellen';
+
+  @override
+  String familyQuizGenerateNowWithout(Object pendingPeople) {
+    return 'Jetzt ohne $pendingPeople erstellen';
+  }
+
+  @override
+  String get familyQuizLeaveSaved =>
+      'Verlassen — deine Sitzung wird gespeichert';
+
+  @override
+  String get familyQuizFinding => 'Dein Familien-\nSoulMutt wird gefunden…';
+
+  @override
+  String get familyQuizWaiting => 'Gut gemacht!\nWarten auf die anderen…';
+
+  @override
+  String get familyQuizEveryoneDone =>
+      'Alle sind fertig. Wir verbinden eure Antworten zu einem Familienergebnis.';
+
+  @override
+  String familyQuizProgress(int completed, int total, int remaining) {
+    return '$completed von $total Personen sind fertig · $remaining ausstehend';
+  }
+
+  @override
+  String get familyQuizHostWaitingClosed =>
+      'Das Ergebnis wird automatisch berechnet, sobald die übrigen Personen fertig sind. Der Beitritt ist geschlossen, aber aktuelle Teilnehmer können noch antworten.';
+
+  @override
+  String get familyQuizHostWaitingOpen =>
+      'Das Ergebnis wird automatisch berechnet, sobald die übrigen Personen fertig sind. Das Schließen des Beitritts verhindert nur neue Teilnehmer.';
+
+  @override
+  String get familyQuizParticipantWaiting =>
+      'Deine Antworten sind gespeichert. Das Familienergebnis erscheint automatisch, sobald alle in dieser Sitzung fertig sind.';
+
+  @override
+  String get familyQuizSessionExpired => 'Die Sitzung läuft gleich ab.';
+
+  @override
+  String familyQuizSessionExpiresHours(int hours, int minutes) {
+    return 'Sitzung läuft in $hours Std. $minutes Min. ab';
+  }
+
+  @override
+  String familyQuizSessionExpiresMinutes(int minutes) {
+    return 'Sitzung läuft in $minutes Min. ab';
+  }
+
+  @override
+  String get familyQuizParticipants => 'Teilnehmer';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz vom $date';
   }
