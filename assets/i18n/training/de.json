@@ -128,5 +128,13 @@
       "recall_006":{"title":"Weg vom Schnüffeln","tip":"Tritt noch nicht gegen den stärksten Geruch an; beginne mit einer leichten Ablenkung.","steps":["Nutze die Schleppleine an einem ruhigen Ort draußen.","Lass deinen Hund kurz schnüffeln und rufe dann einmal fröhlich.","Geh rückwärts, sobald er sich umdreht, und belohne großzügig bei dir.","Gib ihn nach der Belohnung wieder zum Schnüffeln frei.","Übe sechs leichte Rückrufe aus mildem Schnüffeln."]},
       "recall_007":{"title":"Dein Rückruf-Check","tip":"Schütze das Signal: Wenn Erfolg unwahrscheinlich ist, nutze die Schleppleine und mach es leichter.","steps":["Wähle drei vertraute Orte mit wenig Ablenkung.","Bitte an jedem Ort um einen Rückruf und belohne jeden Erfolg.","Berühre kurz das Halsband und gib deinen Hund dann wieder zu etwas Schönem frei.","Ist ein Ort schwer, geh näher heran und hilf mit der Leine statt das Signal zu wiederholen.","Beende mit dem leichtesten Rückruf und einer Leckerli-Party."]}
     }
+  },
+  "leave_it_basic": {
+    "title":"Lass es", "description":"Bringe deinem Hund bei, Dinge auf Signal zu ignorieren und sich für dich zu entscheiden.",
+    "sessions": {
+      "leaveit_001":{"title":"Geschlossene Hand","tip":"Eine ruhige Hand und gutes Timing machen das Signal verständlich.","steps":["Nimm ein Leckerli in die geschlossene Faust und halte sie deinem Hund hin.","Er wird schnüffeln, lecken oder mit der Pfote daran gehen.","Warte still auf den ersten Moment, in dem er sich zurückzieht.","Sage „Ja!“ und gib ein anderes Leckerli aus der anderen Hand.","Öffne die Faust erst, wenn er zuverlässig wegschaut.","Übe 10 kurze Wiederholungen."]},
+      "leaveit_002":{"title":"Offene Hand","tip":"Dein Hund gewinnt, wenn er die Versuchung liegen lässt und dich anschaut.","steps":["Lege ein Leckerli auf deine offene Handfläche.","Sage einmal „Lass es“ und schließe die Hand, wenn er danach geht.","Bleibt er weg, markiere und belohne aus der anderen Hand.","Erhöhe die Zeit mit offener Hand langsam auf drei Sekunden.","Halte deine Stimme ruhig und wiederhole das Signal nicht.","Beende nach acht guten Entscheidungen."]},
+      "leaveit_003":{"title":"Leckerli auf dem Boden","tip":"Sichere den Erfolg: Decke das Leckerli bei Bedarf mit deinem Fuß ab.","steps":["Lege ein Leckerli auf den Boden und sichere es mit deiner Hand oder deinem Fuß.","Sage „Lass es“ einmal, bevor dein Hund daran kommt.","Schaut er weg oder zu dir, markiere und belohne aus deiner Hand.","Lässt er es zuverlässig liegen, entferne die Abdeckung kurz.","Wenn er zugreift, decke ruhig wieder ab und mache es leichter.","Übe sechs erfolgreiche Wiederholungen."]}
+    }
   }
 }
