@@ -156,5 +156,13 @@
       "enrichment_002":{"title":"Boîte d'exploration","tip":"Des choix simples peuvent être plus intéressants qu'un nouveau jouet.","steps":["Placez quelques friandises dans une boîte en carton solide et peu profonde.","Ajoutez deux boules de papier sûres ou une serviette pliée en laissant la nourriture accessible.","Laissez votre chien explorer la boîte sans autres consignes.","Surveillez attentivement et retirez la boîte s'il commence à manger le carton.","Terminez le jeu avant que la frustration n'apparaisse."]},
       "enrichment_003":{"title":"Rotation des jouets","tip":"Un jouet connu peut redevenir nouveau après une courte pause.","steps":["Choisissez trois jouets sûrs que votre chien aime déjà.","Proposez aujourd'hui un seul jouet pour une courte séance de jeu.","Rangez-le pendant qu'il y porte encore de l'intérêt.","Gardez les autres jouets hors de vue jusqu'à un autre jour.","Notez quel jouet l'occupe le plus longtemps."]}
     }
+  },
+  "puppy_foundations": {
+    "title":"Bases pour chiot", "description":"Construisez les habitudes quotidiennes qui aident un jeune chien à se sentir en sécurité, attentif et facile à vivre.",
+    "sessions": {
+      "puppyfoundation_001":{"title":"Le prénom annonce du positif","tip":"Utilisez le prénom de votre chiot pour inviter l'attention, jamais comme avertissement.","steps":["Choisissez une pièce calme et préparez 10 très petites friandises.","Dites le prénom de votre chiot une fois d'une voix chaleureuse.","Dès qu'il vous regarde, marquez avec « oui ! » et donnez une friandise.","S'il ne regarde pas, facilitez en vous rapprochant plutôt qu'en répétant le prénom.","Terminez après 10 connexions heureuses."]},
+      "puppyfoundation_002":{"title":"Suis-moi","tip":"Vous suivre est la première version d'un rappel fiable.","steps":["Éloignez-vous de quelques pas dans un espace intérieur sûr.","Lorsqu'il choisit de vous suivre, félicitez et récompensez près de votre jambe.","Changez lentement de direction et récompensez chaque fois qu'il vous rejoint.","Gardez un jeu léger ; ne le tirez jamais vers vous.","Faites 8 à 10 courtes répétitions de « suis-moi »."]},
+      "puppyfoundation_003":{"title":"Repos calme","tip":"Récompensez les moments calmes que vous voulez voir plus souvent.","steps":["Asseyez-vous près de votre chiot avec un petit tapis ou une serviette.","Placez une friandise sur le tapis et laissez-le y monter.","Lorsqu'il fait une pause, s'assoit ou se couche, posez calmement une autre friandise entre ses pattes.","Gardez la pièce ennuyeuse et les récompenses lentes.","Terminez après une minute détendue sur le tapis."]}
+    }
   }
 }
