@@ -52,5 +52,13 @@
       "leash_006":{"title":"An einer leichten Ablenkung vorbeigehen","tip":"Abstand macht Übung möglich; wähle zuerst eine leichte Ablenkung.","steps":["Wähle einen ruhigen Weg mit einer leichten Ablenkung in angenehmem Abstand.","Bevor dein Hund zieht, gib ein Leckerli an deiner Hüfte und gehe weiter.","Belohne alle paar Schritte, solange die Leine locker bleibt.","Fixiert er sich, mache eine sanfte Kehrtwende und schaffe mehr Abstand.","Beende nach 5 entspannten Vorbeigängen."]},
       "leash_007":{"title":"Dein echter Spaziergang","tip":"Fortschritt ist ein ruhigerer Spaziergang, nicht jede Sekunde perfektes Fuß.","steps":["Mache euren üblichen kurzen Spaziergang mit Stopp-und-Warten, Blickkontakten und Schnüffelpausen.","Belohne die ersten lockeren Schritte häufig.","Wähle einen schwierigen Moment und erleichtere ihn durch mehr Abstand oder Richtungswechsel.","Bemerke eine Verbesserung seit Tag eins und feiere sie.","Beende den Spaziergang, bevor einer von euch frustriert ist."]}
     }
+  },
+  "calm_greetings": {
+    "title":"Ruhige Begrüßungen", "description":"Stoppe das Anspringen von Gästen und bringe deinem Hund höfliches Begrüßen bei.",
+    "sessions": {
+      "greetings_001":{"title":"Vier Pfoten auf dem Boden","tip":"Jede Person im Haushalt muss diese Regel befolgen. Unstimmigkeit bremst den Fortschritt.","steps":["Gehe ruhig auf deinen Hund zu.","Springt er hoch, dreh dich sofort weg. Kein Blickkontakt, keine Berührung.","Sobald alle vier Pfoten den Boden berühren, dreh dich um, geh in die Hocke und lobe ruhig.","Springt er erneut, dreh dich wieder sofort weg.","Wiederhole, bis er versteht: vier Pfoten bedeuten Aufmerksamkeit, Springen bringt nichts.","Übe 10 Annäherungen."]},
+      "greetings_002":{"title":"Sitz zum Begrüßen","tip":"Sitzen ist körperlich unvereinbar mit Springen. Nutze das.","steps":["Gehe mit einem versteckten Leckerli in der Hand auf deinen Hund zu.","Bevor er springen kann, bitte um „Sitz“.","Setzt er sich, belohne sofort und schenke ruhige Zuwendung.","Springt er vor dem Sitzen, setze zurück. Warte und frage erneut.","Reduziere das Leckerli schrittweise und nutze Berührung als Belohnung.","Mache 15 Wiederholungen, wenn möglich mit verschiedenen Haushaltsmitgliedern."]},
+      "greetings_003":{"title":"Die Türübung","tip":"Übung erleichtert den echten Moment. Spiele bei Bedarf die Türklingel nach.","steps":["Klingele an deiner eigenen Tür oder klopfe.","Dein Hund wird wahrscheinlich reagieren – warte, bis er sich beruhigt.","Bitte um Sitz, bevor du die Tür öffnest.","Öffne sie einen Spalt. Hält er Sitz, öffne weiter.","Bricht er ab, schließe die Tür, setze zurück und versuche es erneut.","Wiederhole 8 Mal, bis Sitz an der Tür automatisch wird."]}
+    }
   }
 }
