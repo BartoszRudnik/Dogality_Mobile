@@ -254,7 +254,7 @@ void main() {
       final basePlans = (base['plans'] as List<dynamic>)
           .cast<Map<String, dynamic>>();
 
-      for (final locale in const ['es', 'pl']) {
+      for (final locale in const ['es', 'fr', 'pl']) {
         final localized = Map<String, dynamic>.from(
           jsonDecode(
                 await File('assets/i18n/training/$locale.json').readAsString(),
