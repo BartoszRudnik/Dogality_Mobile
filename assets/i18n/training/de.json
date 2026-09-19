@@ -224,5 +224,13 @@
       "carride_002":{"title":"Motor an","tip":"Gewöhne deinen Hund an Geräusche, ohne sofort loszufahren.","steps":["Sichere deinen Hund wie gewohnt im Auto.","Starte den Motor für wenige Sekunden.","Gib ein ruhiges Leckerli, solange er entspannt bleibt.","Stell den Motor wieder aus und steig aus.","Wiederhole nur drei kurze Durchgänge."]},
       "carride_003":{"title":"Sehr kurze Fahrt","tip":"Eine Fahrt von wenigen Minuten ist genug für den ersten Erfolg.","steps":["Wähle eine ruhige Strecke von zwei bis drei Minuten.","Fahre sanft und vermeide unnötige Stopps.","Halte danach an einem angenehmen Ort an.","Gib deinem Hund Zeit zum ruhigen Schnüffeln.","Notiere Zeichen von Wohlbefinden oder Unwohlsein für die nächste Fahrt."]}
     }
+  },
+  "cooperative_care_basics": {
+    "title":"Kooperative Pflege", "description":"Mache alltägliche Pflege durch freiwillige, kurze Übungen angenehmer.",
+    "sessions": {
+      "care_001":{"title":"Bürste zeigen","tip":"Der Hund darf jederzeit Abstand nehmen; Druck schadet dem Vertrauen.","steps":["Lege die Bürste in etwas Abstand auf den Boden.","Belohne deinen Hund für ruhiges Anschauen oder Annähern.","Berühre kurz Schulter oder Rücken mit der Rückseite der Bürste.","Gib ein Leckerli und nimm die Bürste wieder weg.","Wiederhole fünf freiwillige Berührungen."]},
+      "care_002":{"title":"Pfoten kurz halten","tip":"Kurze Berührungen sind besser als langes Festhalten.","steps":["Berühre eine Pfote für eine Sekunde.","Belohne sofort und lass wieder los.","Wiederhole an verschiedenen Pfoten, wenn dein Hund entspannt ist.","Heb die Pfote nicht hoch, wenn dein Hund ausweicht.","Mache acht ruhige Wiederholungen."]},
+      "care_003":{"title":"Mini-Pflege","tip":"Höre mit einem guten Gefühl auf, nicht erst bei Widerstand.","steps":["Bitte deinen Hund auf eine rutschfeste Matte.","Bürste einmal sanft über eine leicht zugängliche Stelle.","Belohne und mache eine Pause.","Wiederhole maximal fünf kurze Bürstenstriche.","Beende mit einem besonderen Leckerli oder einem ruhigen Spiel."]}
+    }
   }
 }
