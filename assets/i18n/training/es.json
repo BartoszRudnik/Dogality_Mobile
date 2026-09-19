@@ -241,5 +241,17 @@
       "quietbasic_006":{"title":"Premia la recuperación","tip":"El objetivo no es cero reacción, sino volver a la calma más rápido.","steps":["Tras un estímulo suave, espera la primera pausa en los ladridos o respiración relajada.","Marca la pausa y guía a una actividad tranquila como la manta o premios dispersos.","Anota una situación en la que recuperó antes que anteriormente."]},
       "quietbasic_007":{"title":"Tu rutina de hogar tranquilo","tip":"Usa siempre la misma rutina corta: distancia, manta, premio y recuperación.","steps":["Elige hoy tu estímulo leve más frecuente.","Usa la manta y premia la primera elección tranquila.","Termina celebrando una recuperación más rápida, incluso si hubo algún ladrido."]}
     }
+  },
+  "confidence_basics": {
+    "title":"Confianza cotidiana", "description":"Ayuda a un perro preocupado a ganar confianza con pequeños éxitos diarios seguros y voluntarios.",
+    "sessions": {
+      "confidencebasic_001":{"title":"Observación segura","tip":"La confianza empieza a una distancia donde tu perro puede mantenerse relajado.","steps":["Elige un lugar tranquilo donde pueda observar sin que nadie se acerque.","Premia mirar con calma, olfatear o elegir quedarse cerca de ti.","Vete antes de que se sienta abrumado."]},
+      "confidencebasic_002":{"title":"Elegir explorar","tip":"Dejar que tu perro elija el ritmo genera confianza.","steps":["Coloca en el suelo un objeto nuevo, familiar e inofensivo.","Premia que lo mire, se acerque u olfatee.","Nunca tires de él para acercarlo; termina tras unas pocas exploraciones voluntarias."]},
+      "confidencebasic_003":{"title":"Rastro de premios","tip":"Un rastro de olor fácil fomenta el movimiento sin presión.","steps":["Coloca un rastro corto de premios por una habitación conocida.","Deja que los encuentre a su propia velocidad.","Repite una vez con un recorrido ligeramente distinto solo si sigue relajado."]},
+      "confidencebasic_004":{"title":"Una superficie nueva","tip":"Una toalla, esterilla de yoga o cartón puede ser un pequeño reto de confianza.","steps":["Coloca una superficie estable y antideslizante en el suelo.","Premia que la mire y después que pise encima.","Detente ante la primera duda; no empujes ni atraigas a través de ella."]},
+      "confidencebasic_005":{"title":"Compañero tranquilo","tip":"Una persona relajada puede ser un puente útil hacia situaciones nuevas.","steps":["Pide a un ayudante tranquilo que se siente de lado a varios metros.","Premia que tu perro te mire o mantenga el cuerpo suelto.","Deja que se acerque solo si lo elige y termina en un momento tranquilo."]},
+      "confidencebasic_006":{"title":"Pequeño éxito exterior","tip":"Una salida corta y exitosa vale más que una larga y estresante.","steps":["Visita un lugar exterior tranquilo solo unos minutos.","Premia olfatear, mirarte y cualquier exploración relajada.","Vuelve a casa mientras aún se sienta cómodo."]},
+      "confidencebasic_007":{"title":"Repite el mejor éxito","tip":"Repetir el éxito es cómo la confianza se vuelve familiar.","steps":["Elige el ejercicio de esta semana que a tu perro le resultó más fácil.","Repítelo con la misma preparación de baja presión.","Anota algo que ahora sea más fácil y úsalo otra vez mañana."]}
+    }
   }
 }
