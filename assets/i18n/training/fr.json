@@ -148,5 +148,13 @@
       "dropit_002":{"title":"Ajoutez le signal","tip":"Dites le signal juste avant le lâcher, pas après qu'il a déjà eu lieu.","steps":["Proposez à nouveau le jouet.","Dites « lâche » une fois, puis présentez la friandise.","Quand votre chien lâche, dites « oui ! » et récompensez.","Redonnez le jouet après quelques répétitions.","Répétez jusqu'à ce que le signal annonce le lâcher.","Entraînez-vous 5 minutes."]},
       "dropit_003":{"title":"Lâcher pendant le jeu","tip":"Le vrai test se fait au milieu de l'excitation, pas dans un exercice calme.","steps":["Jouez brièvement à tirer ou rapporter.","Faites une pause et dites « lâche » une fois.","Récompensez le lâcher par une friandise ou en reprenant le jeu.","Gardez les séances courtes pour une excitation gérable.","S'il bloque, revenez à des échanges d'objets plus faciles.","Faites 8 lâchers réussis."]}
     }
+  },
+  "home_enrichment": {
+    "title":"Enrichissement à la maison", "description":"Proposez à votre chien des activités simples et sûres qui stimulent son esprit à la maison.",
+    "sessions": {
+      "enrichment_001":{"title":"Chercher des friandises","tip":"Utiliser son nez est apaisant et demande peu d'excitation.","steps":["Choisissez une pièce calme et préparez plusieurs petites friandises.","Laissez votre chien vous voir cacher 3 friandises faciles à proximité.","Dites un signal comme « cherche » et laissez-le les trouver.","Répétez avec quelques friandises un peu mieux cachées.","Gardez la séance courte et terminez tant qu'il est intéressé."]},
+      "enrichment_002":{"title":"Boîte d'exploration","tip":"Des choix simples peuvent être plus intéressants qu'un nouveau jouet.","steps":["Placez quelques friandises dans une boîte en carton solide et peu profonde.","Ajoutez deux boules de papier sûres ou une serviette pliée en laissant la nourriture accessible.","Laissez votre chien explorer la boîte sans autres consignes.","Surveillez attentivement et retirez la boîte s'il commence à manger le carton.","Terminez le jeu avant que la frustration n'apparaisse."]},
+      "enrichment_003":{"title":"Rotation des jouets","tip":"Un jouet connu peut redevenir nouveau après une courte pause.","steps":["Choisissez trois jouets sûrs que votre chien aime déjà.","Proposez aujourd'hui un seul jouet pour une courte séance de jeu.","Rangez-le pendant qu'il y porte encore de l'intérêt.","Gardez les autres jouets hors de vue jusqu'à un autre jour.","Notez quel jouet l'occupe le plus longtemps."]}
+    }
   }
 }
