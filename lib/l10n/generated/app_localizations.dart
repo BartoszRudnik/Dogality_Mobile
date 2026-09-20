@@ -2466,6 +2466,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go back'**
   String get familyQuizGoBack;
+
+  /// No description provided for @trainingPlanMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min · {difficulty}'**
+  String trainingPlanMeta(int minutes, Object difficulty);
+
+  /// No description provided for @trainingDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {total} · {title}'**
+  String trainingDayOf(int day, int total, Object title);
+
+  /// No description provided for @trainingPreviewRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview today’s routine'**
+  String get trainingPreviewRoutine;
+
+  /// No description provided for @trainingRepeatSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat session'**
+  String get trainingRepeatSession;
+
+  /// No description provided for @trainingStartToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Start today’s training'**
+  String get trainingStartToday;
 }
 
 class _AppLocalizationsDelegate

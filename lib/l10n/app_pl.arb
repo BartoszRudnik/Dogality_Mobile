@@ -437,5 +437,12 @@
   "familyQuizLoadingResults": "Wczytywanie wyników rodzinnych…",
   "familyQuizLoadResultsFailed": "Nie udało się wczytać wyników tego quizu rodzinnego.",
   "familyQuizTryAgainSoon": "Spróbuj ponownie za chwilę.",
-  "familyQuizGoBack": "Wróć"
+  "familyQuizGoBack": "Wróć",
+  "trainingPlanMeta": "{minutes} min · {difficulty}",
+  "@trainingPlanMeta": {"placeholders": {"minutes": {"type": "int"}, "difficulty": {}}},
+  "trainingDayOf": "Dzień {day} z {total} · {title}",
+  "@trainingDayOf": {"placeholders": {"day": {"type": "int"}, "total": {"type": "int"}, "title": {}}},
+  "trainingPreviewRoutine": "Zobacz dzisiejszą rutynę",
+  "trainingRepeatSession": "Powtórz sesję",
+  "trainingStartToday": "Rozpocznij dzisiejszy trening"
 }
