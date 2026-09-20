@@ -1142,4 +1142,64 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myDogsUndo => 'ANNULER';
+
+  @override
+  String get authError => 'Erreur d authentification';
+
+  @override
+  String get authWelcomeBack => 'Bon retour !';
+
+  @override
+  String get authSaveDecisionPlan => 'Enregistrez votre plan de décision';
+
+  @override
+  String get authRecoverPurchases =>
+      'Connectez-vous pour retrouver vos achats.';
+
+  @override
+  String get authKeepPlanAvailable =>
+      'Gardez votre plan, vos rapports et vos achats disponibles sur tous vos appareils.';
+
+  @override
+  String get authEmailAddress => 'Adresse e-mail';
+
+  @override
+  String get authEmailInvalid => 'Saisissez une adresse e-mail valide';
+
+  @override
+  String get authPassword => 'Mot de passe';
+
+  @override
+  String get authPasswordInvalid =>
+      'Le mot de passe doit contenir au moins 6 caractères';
+
+  @override
+  String get authSignIn => 'Se connecter';
+
+  @override
+  String get authSignUp => 'Créer un compte';
+
+  @override
+  String get authOr => 'OU';
+
+  @override
+  String get authAppleSignIn => 'Se connecter avec Apple';
+
+  @override
+  String get authAppleSignUp => 'Créer un compte avec Apple';
+
+  @override
+  String get authNoAccount => 'Vous n avez pas de compte ? ';
+
+  @override
+  String get authHasAccount => 'Vous avez déjà un compte ? ';
+
+  @override
+  String get authRegistrationPrefix => 'En vous inscrivant, vous acceptez les ';
+
+  @override
+  String get authAnd => ' et la ';
+
+  @override
+  String get authPrivacyPolicySentenceEnd => 'Politique de confidentialité.';
 }

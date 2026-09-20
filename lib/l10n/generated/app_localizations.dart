@@ -2004,6 +2004,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UNDO'**
   String get myDogsUndo;
+
+  /// No description provided for @authError.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication error'**
+  String get authError;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authSaveDecisionPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your decision plan'**
+  String get authSaveDecisionPlan;
+
+  /// No description provided for @authRecoverPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to recover your purchases.'**
+  String get authRecoverPurchases;
+
+  /// No description provided for @authKeepPlanAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your plan, reports, and purchases available on every device.'**
+  String get authKeepPlanAvailable;
+
+  /// No description provided for @authEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get authEmailAddress;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authPasswordInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters long'**
+  String get authPasswordInvalid;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignIn;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignUp;
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get authOr;
+
+  /// No description provided for @authAppleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get authAppleSignIn;
+
+  /// No description provided for @authAppleSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Apple'**
+  String get authAppleSignUp;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t have an account? '**
+  String get authNoAccount;
+
+  /// No description provided for @authHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get authHasAccount;
+
+  /// No description provided for @authRegistrationPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'By registering, you accept the '**
+  String get authRegistrationPrefix;
+
+  /// No description provided for @authAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get authAnd;
+
+  /// No description provided for @authPrivacyPolicySentenceEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy.'**
+  String get authPrivacyPolicySentenceEnd;
 }
 
 class _AppLocalizationsDelegate
