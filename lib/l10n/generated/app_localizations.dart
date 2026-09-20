@@ -1639,6 +1639,30 @@ abstract class AppLocalizations {
   /// **'Protectiveness'**
   String get breedStatProtectiveness;
 
+  /// No description provided for @breedPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search breeds…'**
+  String get breedPickerSearch;
+
+  /// No description provided for @breedPickerMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed breed / unknown'**
+  String get breedPickerMixed;
+
+  /// No description provided for @breedPickerMixedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still start a general training plan'**
+  String get breedPickerMixedDescription;
+
+  /// No description provided for @breedPickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No breeds found for {query}'**
+  String breedPickerNoResults(Object query);
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

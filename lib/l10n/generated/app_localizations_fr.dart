@@ -941,6 +941,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get breedStatProtectiveness => 'Instinct protecteur';
 
   @override
+  String get breedPickerSearch => 'Rechercher des races…';
+
+  @override
+  String get breedPickerMixed => 'Croisé / race inconnue';
+
+  @override
+  String get breedPickerMixedDescription =>
+      'Vous pouvez tout de même commencer un plan d éducation général';
+
+  @override
+  String breedPickerNoResults(Object query) {
+    return 'Aucune race trouvée pour $query';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }

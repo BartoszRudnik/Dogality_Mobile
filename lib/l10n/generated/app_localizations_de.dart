@@ -940,6 +940,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get breedStatProtectiveness => 'Beschützerinstinkt';
 
   @override
+  String get breedPickerSearch => 'Rassen suchen…';
+
+  @override
+  String get breedPickerMixed => 'Mischling / unbekannte Rasse';
+
+  @override
+  String get breedPickerMixedDescription =>
+      'Du kannst trotzdem einen allgemeinen Trainingsplan starten';
+
+  @override
+  String breedPickerNoResults(Object query) {
+    return 'Keine Rassen für $query gefunden';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz vom $date';
   }

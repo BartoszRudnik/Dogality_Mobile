@@ -925,6 +925,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breedStatProtectiveness => 'Protectiveness';
 
   @override
+  String get breedPickerSearch => 'Search breeds…';
+
+  @override
+  String get breedPickerMixed => 'Mixed breed / unknown';
+
+  @override
+  String get breedPickerMixedDescription =>
+      'You can still start a general training plan';
+
+  @override
+  String breedPickerNoResults(Object query) {
+    return 'No breeds found for $query';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }
