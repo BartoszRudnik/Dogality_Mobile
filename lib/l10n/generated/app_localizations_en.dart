@@ -1124,4 +1124,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myDogsUndo => 'UNDO';
+
+  @override
+  String get authError => 'Authentication error';
+
+  @override
+  String get authWelcomeBack => 'Welcome back!';
+
+  @override
+  String get authSaveDecisionPlan => 'Save your decision plan';
+
+  @override
+  String get authRecoverPurchases => 'Sign in to recover your purchases.';
+
+  @override
+  String get authKeepPlanAvailable =>
+      'Keep your plan, reports, and purchases available on every device.';
+
+  @override
+  String get authEmailAddress => 'Email address';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authPasswordInvalid =>
+      'Password must be at least 6 characters long';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authSignUp => 'Sign up';
+
+  @override
+  String get authOr => 'OR';
+
+  @override
+  String get authAppleSignIn => 'Sign in with Apple';
+
+  @override
+  String get authAppleSignUp => 'Sign up with Apple';
+
+  @override
+  String get authNoAccount => 'Don’t have an account? ';
+
+  @override
+  String get authHasAccount => 'Already have an account? ';
+
+  @override
+  String get authRegistrationPrefix => 'By registering, you accept the ';
+
+  @override
+  String get authAnd => ' and ';
+
+  @override
+  String get authPrivacyPolicySentenceEnd => 'Privacy Policy.';
 }

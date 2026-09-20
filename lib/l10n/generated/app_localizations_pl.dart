@@ -1133,4 +1133,62 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get myDogsUndo => 'COFNIJ';
+
+  @override
+  String get authError => 'Błąd uwierzytelniania';
+
+  @override
+  String get authWelcomeBack => 'Witaj ponownie!';
+
+  @override
+  String get authSaveDecisionPlan => 'Zapisz swój plan decyzji';
+
+  @override
+  String get authRecoverPurchases => 'Zaloguj się, aby odzyskać zakupy.';
+
+  @override
+  String get authKeepPlanAvailable =>
+      'Zachowaj dostęp do planu, raportów i zakupów na każdym urządzeniu.';
+
+  @override
+  String get authEmailAddress => 'Adres e-mail';
+
+  @override
+  String get authEmailInvalid => 'Podaj prawidłowy adres e-mail';
+
+  @override
+  String get authPassword => 'Hasło';
+
+  @override
+  String get authPasswordInvalid => 'Hasło musi mieć co najmniej 6 znaków';
+
+  @override
+  String get authSignIn => 'Zaloguj się';
+
+  @override
+  String get authSignUp => 'Załóż konto';
+
+  @override
+  String get authOr => 'LUB';
+
+  @override
+  String get authAppleSignIn => 'Zaloguj się przez Apple';
+
+  @override
+  String get authAppleSignUp => 'Załóż konto przez Apple';
+
+  @override
+  String get authNoAccount => 'Nie masz konta? ';
+
+  @override
+  String get authHasAccount => 'Masz już konto? ';
+
+  @override
+  String get authRegistrationPrefix => 'Rejestrując się, akceptujesz ';
+
+  @override
+  String get authAnd => ' oraz ';
+
+  @override
+  String get authPrivacyPolicySentenceEnd => 'Politykę prywatności.';
 }
