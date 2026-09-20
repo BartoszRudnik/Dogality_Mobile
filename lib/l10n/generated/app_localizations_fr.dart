@@ -1276,4 +1276,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get profileDeleteAccountFailed =>
       'Nous n avons pas pu supprimer votre compte. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get familyQuizWaitingRoom => 'Salle d attente';
+
+  @override
+  String get familyQuizInviteFamily => 'Inviter la famille';
+
+  @override
+  String familyQuizParticipantsCount(int count) {
+    return 'Participants ($count)';
+  }
+
+  @override
+  String familyQuizRemoveParticipantTitle(Object name) {
+    return 'Supprimer $name ?';
+  }
+
+  @override
+  String get familyQuizRemoveParticipantDescription =>
+      'Ses réponses enregistrées seront supprimées de cette session familiale.';
+
+  @override
+  String get familyQuizStartAlone => 'Commencer seul ?';
+
+  @override
+  String get familyQuizStartAloneDescription =>
+      'Vous êtes le seul participant pour le moment. Vous pourrez toujours inviter d autres personnes plus tard, sauf si vous fermez les inscriptions.';
+
+  @override
+  String get familyQuizInviteFamilyFirst => 'Inviter la famille d abord';
+
+  @override
+  String get familyQuizStartAnyway => 'Commencer quand même';
+
+  @override
+  String get familyQuizSetSharedHomeDetails => 'Définir les détails du foyer';
+
+  @override
+  String get familyQuizAnswerPreferences => 'Répondre à mes préférences';
+
+  @override
+  String get familyQuizHostStartHint =>
+      'Vous indiquerez d abord les détails communs du foyer. Chaque personne répondra ensuite uniquement à ses propres préférences.';
+
+  @override
+  String get familyQuizParticipantStartHint =>
+      'Vous pouvez répondre à vos préférences maintenant. L hôte ajoute les détails communs séparément et vos réponses restent personnelles.';
+
+  @override
+  String get familyQuizCodeCopied => 'Code copié dans le presse-papiers';
+
+  @override
+  String get familyQuizCopyCode => 'Copier le code';
 }

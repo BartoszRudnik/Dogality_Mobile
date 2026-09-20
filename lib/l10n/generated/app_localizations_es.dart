@@ -1272,4 +1272,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get profileDeleteAccountFailed =>
       'No pudimos eliminar tu cuenta. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get familyQuizWaitingRoom => 'Sala de espera';
+
+  @override
+  String get familyQuizInviteFamily => 'Invitar a la familia';
+
+  @override
+  String familyQuizParticipantsCount(int count) {
+    return 'Participantes ($count)';
+  }
+
+  @override
+  String familyQuizRemoveParticipantTitle(Object name) {
+    return '¿Eliminar a $name?';
+  }
+
+  @override
+  String get familyQuizRemoveParticipantDescription =>
+      'Sus respuestas guardadas se eliminarán de esta sesión familiar.';
+
+  @override
+  String get familyQuizStartAlone => '¿Empezar solo?';
+
+  @override
+  String get familyQuizStartAloneDescription =>
+      'Ahora eres el único participante. Puedes invitar a otras personas más tarde salvo que cierres las incorporaciones.';
+
+  @override
+  String get familyQuizInviteFamilyFirst => 'Invitar primero a la familia';
+
+  @override
+  String get familyQuizStartAnyway => 'Empezar de todos modos';
+
+  @override
+  String get familyQuizSetSharedHomeDetails => 'Configurar detalles del hogar';
+
+  @override
+  String get familyQuizAnswerPreferences => 'Responder mis preferencias';
+
+  @override
+  String get familyQuizHostStartHint =>
+      'Primero indicarás los detalles compartidos del hogar. Después, cada persona responderá solo sus propias preferencias.';
+
+  @override
+  String get familyQuizParticipantStartHint =>
+      'Ya puedes responder tus preferencias. El anfitrión añade los detalles compartidos por separado y tus respuestas siguen siendo personales.';
+
+  @override
+  String get familyQuizCodeCopied => 'Código copiado al portapapeles';
+
+  @override
+  String get familyQuizCopyCode => 'Copiar código';
 }
