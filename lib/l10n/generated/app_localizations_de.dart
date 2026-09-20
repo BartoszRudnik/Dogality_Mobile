@@ -1556,4 +1556,65 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return 'Behalte $_temp0 im Blick, während du die Matchliste ansiehst. Die vollständige Liste steht am Ende der Seite.';
   }
+
+  @override
+  String get breedDetailsRemovedSaved => 'Aus deinem Profil entfernt';
+
+  @override
+  String get breedDetailsSaved => 'In deinem Profil gespeichert';
+
+  @override
+  String get breedDetailsAddMyDog => 'Als meinen Hund hinzufügen';
+
+  @override
+  String get breedDetailsRemoveSaved => 'Aus Gespeicherten entfernen';
+
+  @override
+  String get breedDetailsSaveBreed => 'Rasse speichern';
+
+  @override
+  String get breedDetailsClose => 'Schließen';
+
+  @override
+  String get breedDetailsActions => 'Aktionen';
+
+  @override
+  String get breedDetailsShareResult => 'Ergebnis teilen';
+
+  @override
+  String get breedReportFailed => 'Bericht konnte nicht erstellt werden';
+
+  @override
+  String get breedReportAiTitle => 'KI-Bericht';
+
+  @override
+  String get breedReportAiDescription =>
+      'Erstelle einen ausführlichen KI-Bericht zu dieser Rasse: Trainingstipps, Gesundheitsrisiken, monatliche Kosten und mehr.';
+
+  @override
+  String get breedReportGenerate => 'Bericht erstellen';
+
+  @override
+  String get breedReportPremiumFeature => 'Premium-Funktion';
+
+  @override
+  String get breedReportReady => 'Bericht bereit';
+
+  @override
+  String breedReportReadyDescription(Object breedName) {
+    return 'Dein KI-Bericht für $breedName ist bereit. Sieh dir Trainingstipps, Gesundheitshinweise und Kosten an.';
+  }
+
+  @override
+  String get breedReportViewFull => 'Vollständigen Bericht ansehen';
+
+  @override
+  String get breedReportUnlocked => 'FREIGESCHALTET';
+
+  @override
+  String get breedReportChecking => 'Wird geprüft…';
+
+  @override
+  String get affiliateOpenFailed =>
+      'Der Shop-Link konnte nicht geöffnet werden.';
 }

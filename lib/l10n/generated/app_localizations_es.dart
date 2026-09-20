@@ -1553,4 +1553,64 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return 'Ten $_temp0 al revisar la lista de coincidencias. La lista completa está al final de la página.';
   }
+
+  @override
+  String get breedDetailsRemovedSaved => 'Eliminada de tu perfil';
+
+  @override
+  String get breedDetailsSaved => 'Guardada en tu perfil';
+
+  @override
+  String get breedDetailsAddMyDog => 'Añadir como mi perro';
+
+  @override
+  String get breedDetailsRemoveSaved => 'Quitar de guardadas';
+
+  @override
+  String get breedDetailsSaveBreed => 'Guardar raza';
+
+  @override
+  String get breedDetailsClose => 'Cerrar';
+
+  @override
+  String get breedDetailsActions => 'Acciones';
+
+  @override
+  String get breedDetailsShareResult => 'Compartir resultado';
+
+  @override
+  String get breedReportFailed => 'No se pudo generar el informe';
+
+  @override
+  String get breedReportAiTitle => 'Informe con IA';
+
+  @override
+  String get breedReportAiDescription =>
+      'Genera un informe detallado con IA sobre esta raza: consejos de entrenamiento, riesgos de salud, costes mensuales y más.';
+
+  @override
+  String get breedReportGenerate => 'Generar informe';
+
+  @override
+  String get breedReportPremiumFeature => 'Función Premium';
+
+  @override
+  String get breedReportReady => 'Informe listo';
+
+  @override
+  String breedReportReadyDescription(Object breedName) {
+    return 'Tu informe con IA para $breedName está listo. Consulta consejos de entrenamiento, información de salud y costes.';
+  }
+
+  @override
+  String get breedReportViewFull => 'Ver informe completo';
+
+  @override
+  String get breedReportUnlocked => 'DESBLOQUEADO';
+
+  @override
+  String get breedReportChecking => 'Comprobando…';
+
+  @override
+  String get affiliateOpenFailed => 'No se pudo abrir el enlace de la tienda.';
 }

@@ -1558,4 +1558,65 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return 'Gardez $_temp0 à l esprit en examinant la liste des correspondances. La liste complète se trouve en bas de page.';
   }
+
+  @override
+  String get breedDetailsRemovedSaved => 'Retirée de votre profil';
+
+  @override
+  String get breedDetailsSaved => 'Enregistrée dans votre profil';
+
+  @override
+  String get breedDetailsAddMyDog => 'Ajouter comme mon chien';
+
+  @override
+  String get breedDetailsRemoveSaved => 'Retirer des favoris';
+
+  @override
+  String get breedDetailsSaveBreed => 'Enregistrer la race';
+
+  @override
+  String get breedDetailsClose => 'Fermer';
+
+  @override
+  String get breedDetailsActions => 'Actions';
+
+  @override
+  String get breedDetailsShareResult => 'Partager le résultat';
+
+  @override
+  String get breedReportFailed => 'Impossible de générer le rapport';
+
+  @override
+  String get breedReportAiTitle => 'Rapport IA';
+
+  @override
+  String get breedReportAiDescription =>
+      'Générez un rapport IA détaillé sur cette race : conseils d éducation, risques de santé, coûts mensuels et plus encore.';
+
+  @override
+  String get breedReportGenerate => 'Générer le rapport';
+
+  @override
+  String get breedReportPremiumFeature => 'Fonction Premium';
+
+  @override
+  String get breedReportReady => 'Rapport prêt';
+
+  @override
+  String breedReportReadyDescription(Object breedName) {
+    return 'Votre rapport IA pour $breedName est prêt. Consultez les conseils d éducation, les informations de santé et les coûts.';
+  }
+
+  @override
+  String get breedReportViewFull => 'Voir le rapport complet';
+
+  @override
+  String get breedReportUnlocked => 'DÉBLOQUÉ';
+
+  @override
+  String get breedReportChecking => 'Vérification…';
+
+  @override
+  String get affiliateOpenFailed =>
+      'Impossible d ouvrir le lien de la boutique.';
 }

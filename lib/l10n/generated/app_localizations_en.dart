@@ -1535,4 +1535,64 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Keep $_temp0 in mind while reviewing the match list below. The full list is at the bottom of the page.';
   }
+
+  @override
+  String get breedDetailsRemovedSaved => 'Removed from your profile';
+
+  @override
+  String get breedDetailsSaved => 'Saved to your profile';
+
+  @override
+  String get breedDetailsAddMyDog => 'Add as My Dog';
+
+  @override
+  String get breedDetailsRemoveSaved => 'Remove from saved';
+
+  @override
+  String get breedDetailsSaveBreed => 'Save breed';
+
+  @override
+  String get breedDetailsClose => 'Close';
+
+  @override
+  String get breedDetailsActions => 'Actions';
+
+  @override
+  String get breedDetailsShareResult => 'Share result';
+
+  @override
+  String get breedReportFailed => 'Failed to generate report';
+
+  @override
+  String get breedReportAiTitle => 'AI-powered report';
+
+  @override
+  String get breedReportAiDescription =>
+      'Generate a detailed AI report about this breed: training tips, health risks, monthly costs and more.';
+
+  @override
+  String get breedReportGenerate => 'Generate report';
+
+  @override
+  String get breedReportPremiumFeature => 'Premium feature';
+
+  @override
+  String get breedReportReady => 'Report ready';
+
+  @override
+  String breedReportReadyDescription(Object breedName) {
+    return 'Your AI report for $breedName is ready. View training tips, health insights and costs.';
+  }
+
+  @override
+  String get breedReportViewFull => 'View full report';
+
+  @override
+  String get breedReportUnlocked => 'UNLOCKED';
+
+  @override
+  String get breedReportChecking => 'Checking…';
+
+  @override
+  String get affiliateOpenFailed => 'Could not open the store link.';
 }

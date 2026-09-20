@@ -3,6 +3,7 @@ import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class BreedDetailsAppBar extends StatelessWidget {
@@ -52,7 +53,7 @@ class BreedDetailsAppBar extends StatelessWidget {
             ),
             child: const Icon(Icons.share, color: Colors.white, size: 20),
           ),
-          tooltip: 'Share Result',
+          tooltip: context.l10n.breedDetailsShareResult,
           onPressed: () async {
             await sl<ShareService>().shareBreedResult(
               context: context,
