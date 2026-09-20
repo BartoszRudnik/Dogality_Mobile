@@ -1084,4 +1084,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addDogSave => 'Save';
+
+  @override
+  String get myDogsAddAnotherProfileTitle => 'Add another profile';
+
+  @override
+  String get myDogsAdditionalProfileDescription =>
+      'Your free dog profile is already in use. You can still explore routines for breeds you are considering.';
+
+  @override
+  String get myDogsExploreBreed => 'Explore another breed';
+
+  @override
+  String get myDogsFreePlanningProfile =>
+      'Free planning profile · no progress tracking';
+
+  @override
+  String get myDogsAddPremium => 'Add another dog with Premium';
+
+  @override
+  String get myDogsEditProfile => 'Edit profile';
+
+  @override
+  String get myDogsRemove => 'Remove';
+
+  @override
+  String myDogsRemoveTitle(Object dogName) {
+    return 'Remove $dogName?';
+  }
+
+  @override
+  String get myDogsRemoveDescription =>
+      'This will remove the profile. Saved breeds are not affected.';
+
+  @override
+  String myDogsRemovedInSeconds(Object dogName) {
+    return '$dogName will be removed in 5 seconds.';
+  }
+
+  @override
+  String get myDogsUndo => 'UNDO';
 }

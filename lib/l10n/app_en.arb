@@ -340,5 +340,18 @@
   "addDogAgeAdult": "Adult · 4–7 years",
   "addDogAgeSenior": "Senior · 8+ years",
   "addDogBack": "Back",
-  "addDogSave": "Save"
+  "addDogSave": "Save",
+  "myDogsAddAnotherProfileTitle": "Add another profile",
+  "myDogsAdditionalProfileDescription": "Your free dog profile is already in use. You can still explore routines for breeds you are considering.",
+  "myDogsExploreBreed": "Explore another breed",
+  "myDogsFreePlanningProfile": "Free planning profile · no progress tracking",
+  "myDogsAddPremium": "Add another dog with Premium",
+  "myDogsEditProfile": "Edit profile",
+  "myDogsRemove": "Remove",
+  "myDogsRemoveTitle": "Remove {dogName}?",
+  "@myDogsRemoveTitle": {"placeholders": {"dogName": {}}},
+  "myDogsRemoveDescription": "This will remove the profile. Saved breeds are not affected.",
+  "myDogsRemovedInSeconds": "{dogName} will be removed in 5 seconds.",
+  "@myDogsRemovedInSeconds": {"placeholders": {"dogName": {}}},
+  "myDogsUndo": "UNDO"
 }
