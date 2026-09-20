@@ -745,6 +745,59 @@ class AppLocalizationsDe extends AppLocalizations {
       'PDF konnte nicht exportiert werden. Bitte versuche es erneut.';
 
   @override
+  String reportPreviewYourMatch(int percentage) {
+    return 'DEIN $percentage%-MATCH';
+  }
+
+  @override
+  String reportPreviewCouldFit(Object breedName) {
+    return '$breedName könnte sehr gut zu dir passen';
+  }
+
+  @override
+  String get reportPreviewSignals =>
+      'Dein Quiz hat die folgenden Signale hervorgehoben. Nutze sie als Ausgangspunkt, bevor du dich festlegst.';
+
+  @override
+  String get reportPreviewWhyWorks => 'Warum dieser Match funktioniert';
+
+  @override
+  String get reportPreviewWorthConsidering => 'Wichtig zu bedenken';
+
+  @override
+  String get reportPreviewUnlockFullPlan =>
+      'Schalte deinen vollständigen Plan frei';
+
+  @override
+  String get reportPreviewHealth =>
+      'Gesundheitsprioritäten und Fragen für deine Tierarztpraxis';
+
+  @override
+  String get reportPreviewTraining =>
+      'Trainingsleitfaden für die ersten Wochen zu Hause';
+
+  @override
+  String get reportPreviewCosts =>
+      'Monatliche Kosten und Checkliste für das erste Jahr';
+
+  @override
+  String get reportPreviewCreditExplanation =>
+      'Deine Matches sind kostenlos. Wähle ein einmaliges Kreditpaket nur, wenn du diesen Plan freischaltest — ohne Abo. Du kannst später ein Konto erstellen, um ihn auf allen Geräten zu behalten.';
+
+  @override
+  String reportPreviewFullPlanTitle(Object breedName) {
+    return 'Dein vollständiger Plan für $breedName';
+  }
+
+  @override
+  String reportPreviewFullPlanDescription(int percentage) {
+    return 'Schalte Trainings-, Gesundheits- und Kostenhinweise für das erste Jahr frei, abgestimmt auf deinen $percentage%-Match.';
+  }
+
+  @override
+  String get reportPreviewUnlockOptions => 'Freischaltoptionen ansehen';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz vom $date';
   }

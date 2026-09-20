@@ -745,6 +745,58 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo exportar el PDF. Inténtalo de nuevo.';
 
   @override
+  String reportPreviewYourMatch(int percentage) {
+    return 'TU AFINIDAD: $percentage%';
+  }
+
+  @override
+  String reportPreviewCouldFit(Object breedName) {
+    return '$breedName podría encajarte muy bien';
+  }
+
+  @override
+  String get reportPreviewSignals =>
+      'Tu cuestionario ha destacado estas señales. Úsalas como punto de partida antes de comprometerte.';
+
+  @override
+  String get reportPreviewWhyWorks => 'Por qué esta afinidad funciona';
+
+  @override
+  String get reportPreviewWorthConsidering => 'Conviene tener en cuenta';
+
+  @override
+  String get reportPreviewUnlockFullPlan => 'Desbloquea tu plan completo';
+
+  @override
+  String get reportPreviewHealth =>
+      'Prioridades de salud y preguntas para tu veterinario';
+
+  @override
+  String get reportPreviewTraining =>
+      'Guía de entrenamiento para las primeras semanas en casa';
+
+  @override
+  String get reportPreviewCosts =>
+      'Costes mensuales y una lista de control del primer año';
+
+  @override
+  String get reportPreviewCreditExplanation =>
+      'Tus afinidades son gratis. Elige un paquete de créditos de pago único solo si desbloqueas este plan; no hay suscripción. Puedes crear una cuenta más tarde para conservarlo en todos tus dispositivos.';
+
+  @override
+  String reportPreviewFullPlanTitle(Object breedName) {
+    return 'Tu plan completo para $breedName';
+  }
+
+  @override
+  String reportPreviewFullPlanDescription(int percentage) {
+    return 'Desbloquea orientación sobre entrenamiento, salud y costes del primer año adaptada a tu afinidad del $percentage%.';
+  }
+
+  @override
+  String get reportPreviewUnlockOptions => 'Ver opciones de desbloqueo';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Fecha del quiz: $date';
   }

@@ -746,6 +746,58 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pdfExportFailed => 'Impossible d’exporter le PDF. Réessayez.';
 
   @override
+  String reportPreviewYourMatch(int percentage) {
+    return 'VOTRE COMPATIBILITÉ : $percentage %';
+  }
+
+  @override
+  String reportPreviewCouldFit(Object breedName) {
+    return '$breedName pourrait très bien vous convenir';
+  }
+
+  @override
+  String get reportPreviewSignals =>
+      'Votre quiz a mis en évidence les éléments suivants. Utilisez-les comme point de départ avant de vous engager.';
+
+  @override
+  String get reportPreviewWhyWorks => 'Pourquoi cette compatibilité fonctionne';
+
+  @override
+  String get reportPreviewWorthConsidering => 'À prendre en compte';
+
+  @override
+  String get reportPreviewUnlockFullPlan => 'Débloquez votre plan complet';
+
+  @override
+  String get reportPreviewHealth =>
+      'Priorités de santé et questions à poser à votre vétérinaire';
+
+  @override
+  String get reportPreviewTraining =>
+      'Conseils d’éducation pour les premières semaines à la maison';
+
+  @override
+  String get reportPreviewCosts =>
+      'Coûts mensuels et liste de contrôle de la première année';
+
+  @override
+  String get reportPreviewCreditExplanation =>
+      'Vos compatibilités sont gratuites. Choisissez un pack de crédits unique seulement si vous débloquez ce plan : sans abonnement. Vous pourrez créer un compte plus tard pour le conserver sur tous vos appareils.';
+
+  @override
+  String reportPreviewFullPlanTitle(Object breedName) {
+    return 'Votre plan complet pour $breedName';
+  }
+
+  @override
+  String reportPreviewFullPlanDescription(int percentage) {
+    return 'Débloquez des conseils d’éducation, de santé et de coût pour la première année, adaptés à votre compatibilité de $percentage %.';
+  }
+
+  @override
+  String get reportPreviewUnlockOptions => 'Voir les options de déblocage';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }

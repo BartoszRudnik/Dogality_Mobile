@@ -733,6 +733,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdfExportFailed => 'Could not export the PDF. Please try again.';
 
   @override
+  String reportPreviewYourMatch(int percentage) {
+    return 'YOUR $percentage% MATCH';
+  }
+
+  @override
+  String reportPreviewCouldFit(Object breedName) {
+    return '$breedName could be a great fit';
+  }
+
+  @override
+  String get reportPreviewSignals =>
+      'Your quiz highlighted the following signals. Use them as a starting point before making a commitment.';
+
+  @override
+  String get reportPreviewWhyWorks => 'Why this match works';
+
+  @override
+  String get reportPreviewWorthConsidering => 'Worth considering';
+
+  @override
+  String get reportPreviewUnlockFullPlan => 'Unlock your full plan';
+
+  @override
+  String get reportPreviewHealth =>
+      'Health priorities and questions for your vet';
+
+  @override
+  String get reportPreviewTraining =>
+      'Training guidance for the first weeks at home';
+
+  @override
+  String get reportPreviewCosts =>
+      'Monthly costs and a first-year ownership checklist';
+
+  @override
+  String get reportPreviewCreditExplanation =>
+      'Your matches are free. Choose a one-time credit pack only if you unlock this plan — no subscription. You can create an account later to keep it on every device.';
+
+  @override
+  String reportPreviewFullPlanTitle(Object breedName) {
+    return 'Your full plan for $breedName';
+  }
+
+  @override
+  String reportPreviewFullPlanDescription(int percentage) {
+    return 'Unlock training, health, and first-year cost guidance tailored to your $percentage% match.';
+  }
+
+  @override
+  String get reportPreviewUnlockOptions => 'See unlock options';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }
