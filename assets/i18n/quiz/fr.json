@@ -1,0 +1,15 @@
+{
+  "living_space": {"title":"Où vivra votre chien ?","options":{"1":"Appartement confortable","3":"Maison avec petit jardin","5":"Maison avec grand jardin / propriété"}},
+  "dog_size": {"title":"Quelle taille de chien préférez-vous ?","options":{"1":"Petit / chien de compagnie (moins de 10 kg)","3":"Moyen (10–25 kg)","5":"Grand / géant (plus de 25 kg)"}},
+  "activity_level": {"title":"À quel point êtes-vous actif le week-end ?","options":{"1":"Netflix et détente (peu actif)","3":"Promenades tranquilles (modéré)","5":"Randonnée / course à pied (très actif)"}},
+  "experience": {"title":"Quelle expérience avez-vous avec les chiens ?","options":{"1":"Premier chien","3":"J’ai déjà eu un chien","5":"Expérimenté / éducateur"}},
+  "time_commitment": {"title":"Combien de temps le chien restera-t-il seul chaque jour ?","options":{"1":"Toujours avec moi (télétravail)","3":"Quelques heures (4–6 h)","5":"Journée de travail complète (8 h+)"}},
+  "trainability_preference": {"title":"Qu’attendez-vous de l’éducation ?","options":{"5":"Désireux de faire plaisir (éducation facile)","1":"Esprit indépendant (j’accepte le défi)"}},
+  "kids": {"title":"Y a-t-il de jeunes enfants à la maison ?","options":{"true":"Oui, bébés ou tout-petits","false":"Non / seulement des enfants plus âgés"}},
+  "climate": {"title":"Quelle description correspond le mieux au climat local ?","options":{"1":"Plutôt chaud / ensoleillé","3":"Modéré / variable","5":"Hivers froids / neigeux"}},
+  "barking": {"title":"Quelle importance a un chien calme pour vous ?","options":{"1":"Très importante : je veux une race peu bruyante","5":"Le bruit ne me dérange pas"}},
+  "grooming": {"title":"Combien de temps avez-vous pour le brossage et l’entretien ?","options":{"1":"Le minimum (laver et partir)","5":"Je peux brosser chaque jour / aller chez le toiletteur"}},
+  "hypoallergenic": {"title":"Avez-vous des allergies ou des inquiétudes concernant la mue ?","options":{"true":"Oui : je veux une race hypoallergénique ou qui perd peu ses poils","false":"Non : la mue ne me gêne pas"}},
+  "budget": {"title":"Quel budget mensuel avez-vous pour la nourriture et le vétérinaire ?","options":{"1":"Économique (petit chien / en bonne santé)","5":"Flexible / élevé"}},
+  "dog_role": {"title":"Quel sera le rôle principal de votre chien ?","options":{"1":"Compagnon / câlin","3":"Les deux : compagnon actif et chien de famille","5":"Partenaire d’activité / chien de garde"}}
+}
