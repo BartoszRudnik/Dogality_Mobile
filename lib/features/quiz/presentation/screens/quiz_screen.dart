@@ -1,4 +1,5 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
@@ -25,6 +26,13 @@ class QuizScreen extends HookWidget {
       (cubit) => cubit.state.currentIndex,
     );
     final l10n = context.l10n;
+    final contentLocale = context.select<LocaleCubit, String>(
+      (cubit) => cubit.contentLanguageCode,
+    );
+    final localizedQuestionsFuture = useMemoized(
+      () => loadLocalizedQuizQuestions(contentLocale),
+      [contentLocale],
+    );
 
     useEffect(
       () {
@@ -41,146 +49,162 @@ class QuizScreen extends HookWidget {
       [currentQuestionIndex],
     );
 
-    return BlocConsumer<QuizCubit, QuizState>(
-      listener: (context, state) async {
-        if (state.isCompleted) {
-          final userAnswers = state.userAnswers;
-          context.read<QuizCubit>().resetQuiz();
-
-          await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (context) => ResultsPage(userAnswers: userAnswers),
-              settings: const RouteSettings(name: 'ResultsPage'),
-            ),
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: localizedQuestionsFuture,
+      builder: (context, questionsSnapshot) {
+        if (!questionsSnapshot.hasData) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
           );
         }
-      },
-      builder: (context, state) {
-        if (state.status == QuizStatus.analyzing) {
-          return const ScanningRadarPage();
-        }
+        final localizedQuestions = questionsSnapshot.requireData;
 
-        return PopScope(
-          canPop: canLeaveQuiz.value,
-          onPopInvokedWithResult: (didPop, _) async {
-            if (didPop) {
-              context.read<QuizCubit>().logQuizAbandoned().ignore();
-              return;
-            }
+        return BlocConsumer<QuizCubit, QuizState>(
+          listener: (context, state) async {
+            if (state.isCompleted) {
+              final userAnswers = state.userAnswers;
+              context.read<QuizCubit>().resetQuiz();
 
-            final shouldLeave = await showDialog<bool>(
-              context: context,
-              builder: (dialogContext) => AlertDialog(
-                title: Text(l10n.quizLeaveTitle),
-                content: Text(l10n.quizLeaveDescription),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: Text(l10n.quizKeepGoing),
-                  ),
-                  FilledButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(true),
-                    child: Text(l10n.quizLeave),
-                  ),
-                ],
-              ),
-            );
-
-            if (shouldLeave == true && context.mounted) {
-              canLeaveQuiz.value = true;
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (context.mounted) {
-                  Navigator.of(context).pop();
-                }
-              });
+              await Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (context) => ResultsPage(userAnswers: userAnswers),
+                  settings: const RouteSettings(name: 'ResultsPage'),
+                ),
+              );
             }
           },
-          child: Scaffold(
-            appBar: AppBar(
-              elevation: 0,
-              backgroundColor: Colors.transparent,
-              title: Text(l10n.quizTitle),
-            ),
-            body: SafeArea(
-              child: Column(
-                children: [
-                  QuizHeader(
-                    progress: (state.currentIndex + 1) / quizQuestions.length,
-                    currentIndex: state.currentIndex,
-                    quizQuestionsLength: quizQuestions.length,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(
-                      l10n.quizProgressHint,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey[600],
+          builder: (context, state) {
+            if (state.status == QuizStatus.analyzing) {
+              return const ScanningRadarPage();
+            }
+
+            return PopScope(
+              canPop: canLeaveQuiz.value,
+              onPopInvokedWithResult: (didPop, _) async {
+                if (didPop) {
+                  context.read<QuizCubit>().logQuizAbandoned().ignore();
+                  return;
+                }
+
+                final shouldLeave = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(l10n.quizLeaveTitle),
+                    content: Text(l10n.quizLeaveDescription),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(dialogContext).pop(false),
+                        child: Text(l10n.quizKeepGoing),
                       ),
-                    ),
+                      FilledButton(
+                        onPressed: () => Navigator.of(dialogContext).pop(true),
+                        child: Text(l10n.quizLeave),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    child: CardSwiper(
-                      isDisabled: true,
-                      controller: swiperController,
-                      initialIndex: state.currentIndex,
-                      cardsCount: quizQuestions.length,
-                      padding: const EdgeInsets.all(8),
-                      cardBuilder: (context, index, _, _) {
-                        final question = quizQuestions[index];
+                );
 
-                        return QuestionCard(
-                          title: question['title'] as String,
-                          type: question['type'] as String,
-                          options:
-                              List<Map<String, dynamic>>.from(
-                                    question['options'] as List<dynamic>,
-                                  )
-                                  .map(
-                                    (option) => QuizOption(
-                                      label: option['label'] as String,
-                                      value: option['value'] as Object,
-                                      icon: option['icon'] as IconData?,
-                                    ),
-                                  )
-                                  .toList(),
-                          onAnswerSelected: (value) async {
-                            final quizCubit = context.read<QuizCubit>();
+                if (shouldLeave == true && context.mounted) {
+                  canLeaveQuiz.value = true;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (context.mounted) {
+                      Navigator.of(context).pop();
+                    }
+                  });
+                }
+              },
+              child: Scaffold(
+                appBar: AppBar(
+                  elevation: 0,
+                  backgroundColor: Colors.transparent,
+                  title: Text(l10n.quizTitle),
+                ),
+                body: SafeArea(
+                  child: Column(
+                    children: [
+                      QuizHeader(
+                        progress:
+                            (state.currentIndex + 1) /
+                            localizedQuestions.length,
+                        currentIndex: state.currentIndex,
+                        quizQuestionsLength: localizedQuestions.length,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(
+                          l10n.quizProgressHint,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Colors.grey[600],
+                              ),
+                        ),
+                      ),
+                      Expanded(
+                        child: CardSwiper(
+                          isDisabled: true,
+                          controller: swiperController,
+                          initialIndex: state.currentIndex,
+                          cardsCount: localizedQuestions.length,
+                          padding: const EdgeInsets.all(8),
+                          cardBuilder: (context, index, _, _) {
+                            final question = localizedQuestions[index];
 
-                            await HapticFeedback.lightImpact();
+                            return QuestionCard(
+                              title: question['title'] as String,
+                              type: question['type'] as String,
+                              options:
+                                  List<Map<String, dynamic>>.from(
+                                        question['options'] as List<dynamic>,
+                                      )
+                                      .map(
+                                        (option) => QuizOption(
+                                          label: option['label'] as String,
+                                          value: option['value'] as Object,
+                                          icon: option['icon'] as IconData?,
+                                        ),
+                                      )
+                                      .toList(),
+                              onAnswerSelected: (value) async {
+                                final quizCubit = context.read<QuizCubit>();
 
-                            await quizCubit.selectAnswer(
-                              questionId: question['id'] as String,
-                              answer: value,
-                            );
+                                await HapticFeedback.lightImpact();
 
-                            swiperController.swipe(
-                              CardSwiperDirection.right,
+                                await quizCubit.selectAnswer(
+                                  questionId: question['id'] as String,
+                                  answer: value,
+                                );
+
+                                swiperController.swipe(
+                                  CardSwiperDirection.right,
+                                );
+                              },
                             );
                           },
-                        );
-                      },
-                      isLoop: false,
-                      allowedSwipeDirection: const AllowedSwipeDirection.only(
-                        right: true,
+                          isLoop: false,
+                          allowedSwipeDirection:
+                              const AllowedSwipeDirection.only(
+                                right: true,
+                              ),
+                        ),
                       ),
-                    ),
+                      if (state.currentIndex > 0)
+                        TextButton.icon(
+                          onPressed: () {
+                            swiperController.undo();
+                            context.read<QuizCubit>().goBack();
+                          },
+                          icon: const Icon(Icons.undo_rounded, size: 18),
+                          label: Text(l10n.quizPreviousQuestion),
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.primary,
+                          ),
+                        ),
+                    ],
                   ),
-                  if (state.currentIndex > 0)
-                    TextButton.icon(
-                      onPressed: () {
-                        swiperController.undo();
-                        context.read<QuizCubit>().goBack();
-                      },
-                      icon: const Icon(Icons.undo_rounded, size: 18),
-                      label: Text(l10n.quizPreviousQuestion),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                      ),
-                    ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );
