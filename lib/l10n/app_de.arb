@@ -289,6 +289,11 @@
   "breedStatKids": "Gut mit Kindern",
   "breedStatSize": "Größe",
   "breedStatProtectiveness": "Beschützerinstinkt",
+  "breedPickerSearch": "Rassen suchen…",
+  "breedPickerMixed": "Mischling / unbekannte Rasse",
+  "breedPickerMixedDescription": "Du kannst trotzdem einen allgemeinen Trainingsplan starten",
+  "breedPickerNoResults": "Keine Rassen für {query} gefunden",
+  "@breedPickerNoResults": {"placeholders": {"query": {}}},
   "historyQuizDate": "Quiz vom {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

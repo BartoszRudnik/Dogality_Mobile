@@ -289,6 +289,11 @@
   "breedStatKids": "Dobry dla dzieci",
   "breedStatSize": "Rozmiar",
   "breedStatProtectiveness": "Instynkt ochronny",
+  "breedPickerSearch": "Szukaj ras…",
+  "breedPickerMixed": "Mieszaniec / rasa nieznana",
+  "breedPickerMixedDescription": "Nadal możesz rozpocząć ogólny plan treningowy",
+  "breedPickerNoResults": "Nie znaleziono ras dla: {query}",
+  "@breedPickerNoResults": {"placeholders": {"query": {}}},
   "historyQuizDate": "Data quizu: {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }
