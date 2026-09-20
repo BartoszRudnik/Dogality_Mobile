@@ -3,6 +3,7 @@ import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result
 import 'package:dogality/features/family_quiz/domain/usecases/get_family_quiz_results.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_decision_plan_preview_page.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -30,7 +31,7 @@ class FamilyQuizPastResultsScreen extends HookWidget {
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               elevation: 0,
-              title: const Text('Past Family Quiz'),
+              title: Text(context.l10n.familyQuizPastTitle),
               centerTitle: true,
             ),
             body: Center(
@@ -40,7 +41,7 @@ class FamilyQuizPastResultsScreen extends HookWidget {
                   const CircularProgressIndicator(),
                   const SizedBox(height: 16),
                   Text(
-                    'Loading family results…',
+                    context.l10n.familyQuizLoadingResults,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
@@ -54,7 +55,7 @@ class FamilyQuizPastResultsScreen extends HookWidget {
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               elevation: 0,
-              title: const Text('Past Family Quiz'),
+              title: Text(context.l10n.familyQuizPastTitle),
               centerTitle: true,
             ),
             body: Padding(
@@ -70,7 +71,7 @@ class FamilyQuizPastResultsScreen extends HookWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Could not load these family quiz results.',
+                      context.l10n.familyQuizLoadResultsFailed,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -78,7 +79,7 @@ class FamilyQuizPastResultsScreen extends HookWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Please try again in a moment.',
+                      context.l10n.familyQuizTryAgainSoon,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: Colors.grey[600],
                       ),
@@ -88,12 +89,12 @@ class FamilyQuizPastResultsScreen extends HookWidget {
                     FilledButton.icon(
                       onPressed: () => reloadKey.value++,
                       icon: const Icon(Icons.refresh_rounded),
-                      label: const Text('Try again'),
+                      label: Text(context.l10n.tryAgain),
                     ),
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Go back'),
+                      child: Text(context.l10n.familyQuizGoBack),
                     ),
                   ],
                 ),
@@ -108,7 +109,7 @@ class FamilyQuizPastResultsScreen extends HookWidget {
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
-            title: const Text('Past Family Quiz'),
+            title: Text(context.l10n.familyQuizPastTitle),
             centerTitle: true,
           ),
           body: FamilyQuizResultsBody(

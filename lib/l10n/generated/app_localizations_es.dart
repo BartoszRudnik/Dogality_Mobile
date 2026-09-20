@@ -1325,4 +1325,87 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get familyQuizCopyCode => 'Copiar código';
+
+  @override
+  String get familyQuizResultsTitle => 'SoulMutts familiar';
+
+  @override
+  String get familyQuizYourResultsTitle => 'Tus SoulMutts familiares';
+
+  @override
+  String get familyQuizAnalyzing => 'Analizando las respuestas de tu familia…';
+
+  @override
+  String get familyQuizStartNew => 'Iniciar un nuevo quiz familiar';
+
+  @override
+  String get familyPlanNoMatch =>
+      'Aún no hay una coincidencia familiar disponible.';
+
+  @override
+  String get familyPlanBreedUnavailable =>
+      'Esta raza no está disponible ahora mismo.';
+
+  @override
+  String get familyPlanTitle => 'Tu plan de decisión familiar';
+
+  @override
+  String familyPlanMatch(int percentage) {
+    return 'COINCIDENCIA FAMILIAR DEL $percentage%';
+  }
+
+  @override
+  String familyPlanBreedCouldWork(Object breedName) {
+    return '$breedName podría encajar en vuestro hogar';
+  }
+
+  @override
+  String familyPlanBuiltFrom(int count) {
+    return 'Creado a partir de $count respuestas familiares. Equilibra vuestras necesidades compartidas y señala los compromisos que debéis resolver juntos.';
+  }
+
+  @override
+  String get familyPlanWhyWorks =>
+      'Por qué puede funcionar para vuestra familia';
+
+  @override
+  String get familyPlanDiscuss => 'Habladlo antes de decidir';
+
+  @override
+  String get familyPlanUnlockTitle => 'Desbloquea tu plan familiar';
+
+  @override
+  String get familyPlanBenefitDealBreakers =>
+      'Puntos decisivos compartidos y compromisos prácticos';
+
+  @override
+  String get familyPlanBenefitRoutine =>
+      'Guía de entrenamiento y rutina en casa para vuestro hogar';
+
+  @override
+  String get familyPlanBenefitChecklist =>
+      'Costes del primer año y lista de preparación';
+
+  @override
+  String get familyPlanFreeMatches =>
+      'Las coincidencias familiares son gratis. Un crédito de informe desbloquea este plan de decisión compartido, sin suscripción.';
+
+  @override
+  String get familyPlanViewOptions => 'Ver opciones del plan familiar';
+
+  @override
+  String get familyQuizPastTitle => 'Quiz familiar anterior';
+
+  @override
+  String get familyQuizLoadingResults => 'Cargando resultados familiares…';
+
+  @override
+  String get familyQuizLoadResultsFailed =>
+      'No se pudieron cargar estos resultados del quiz familiar.';
+
+  @override
+  String get familyQuizTryAgainSoon => 'Vuelve a intentarlo en un momento.';
+
+  @override
+  String get familyQuizGoBack => 'Volver';
 }

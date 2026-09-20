@@ -2328,6 +2328,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy code'**
   String get familyQuizCopyCode;
+
+  /// No description provided for @familyQuizResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family SoulMutts'**
+  String get familyQuizResultsTitle;
+
+  /// No description provided for @familyQuizYourResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Family SoulMutts'**
+  String get familyQuizYourResultsTitle;
+
+  /// No description provided for @familyQuizAnalyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing your family answers…'**
+  String get familyQuizAnalyzing;
+
+  /// No description provided for @familyQuizStartNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new Family Quiz'**
+  String get familyQuizStartNew;
+
+  /// No description provided for @familyPlanNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No family match is available yet.'**
+  String get familyPlanNoMatch;
+
+  /// No description provided for @familyPlanBreedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This breed is not available right now.'**
+  String get familyPlanBreedUnavailable;
+
+  /// No description provided for @familyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family decision plan'**
+  String get familyPlanTitle;
+
+  /// No description provided for @familyPlanMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'FAMILY {percentage}% MATCH'**
+  String familyPlanMatch(int percentage);
+
+  /// No description provided for @familyPlanBreedCouldWork.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} could work for your household'**
+  String familyPlanBreedCouldWork(Object breedName);
+
+  /// No description provided for @familyPlanBuiltFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Built from {count} family responses. It balances your shared needs and calls out the trade-offs to resolve together.'**
+  String familyPlanBuiltFrom(int count);
+
+  /// No description provided for @familyPlanWhyWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this works for your family'**
+  String get familyPlanWhyWorks;
+
+  /// No description provided for @familyPlanDiscuss.
+  ///
+  /// In en, this message translates to:
+  /// **'Discuss before you decide'**
+  String get familyPlanDiscuss;
+
+  /// No description provided for @familyPlanUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your family plan'**
+  String get familyPlanUnlockTitle;
+
+  /// No description provided for @familyPlanBenefitDealBreakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared deal breakers and practical compromises'**
+  String get familyPlanBenefitDealBreakers;
+
+  /// No description provided for @familyPlanBenefitRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Training and home-routine guidance for your household'**
+  String get familyPlanBenefitRoutine;
+
+  /// No description provided for @familyPlanBenefitChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'First-year cost and ownership checklist'**
+  String get familyPlanBenefitChecklist;
+
+  /// No description provided for @familyPlanFreeMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family matches are free. One report credit unlocks this shared decision plan — no subscription.'**
+  String get familyPlanFreeMatches;
+
+  /// No description provided for @familyPlanViewOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'View family plan options'**
+  String get familyPlanViewOptions;
+
+  /// No description provided for @familyQuizPastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past Family Quiz'**
+  String get familyQuizPastTitle;
+
+  /// No description provided for @familyQuizLoadingResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading family results…'**
+  String get familyQuizLoadingResults;
+
+  /// No description provided for @familyQuizLoadResultsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load these family quiz results.'**
+  String get familyQuizLoadResultsFailed;
+
+  /// No description provided for @familyQuizTryAgainSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again in a moment.'**
+  String get familyQuizTryAgainSoon;
+
+  /// No description provided for @familyQuizGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get familyQuizGoBack;
 }
 
 class _AppLocalizationsDelegate
