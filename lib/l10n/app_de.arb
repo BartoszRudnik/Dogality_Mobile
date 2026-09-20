@@ -437,5 +437,12 @@
   "familyQuizLoadingResults": "Familienergebnisse werden geladen…",
   "familyQuizLoadResultsFailed": "Diese Familienquiz-Ergebnisse konnten nicht geladen werden.",
   "familyQuizTryAgainSoon": "Bitte versuche es gleich noch einmal.",
-  "familyQuizGoBack": "Zurück"
+  "familyQuizGoBack": "Zurück",
+  "trainingPlanMeta": "{minutes} Min. · {difficulty}",
+  "@trainingPlanMeta": {"placeholders": {"minutes": {"type": "int"}, "difficulty": {}}},
+  "trainingDayOf": "Tag {day} von {total} · {title}",
+  "@trainingDayOf": {"placeholders": {"day": {"type": "int"}, "total": {"type": "int"}, "title": {}}},
+  "trainingPreviewRoutine": "Heutige Routine ansehen",
+  "trainingRepeatSession": "Sitzung wiederholen",
+  "trainingStartToday": "Heutiges Training starten"
 }

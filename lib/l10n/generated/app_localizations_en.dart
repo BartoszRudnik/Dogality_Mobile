@@ -1390,4 +1390,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyQuizGoBack => 'Go back';
+
+  @override
+  String trainingPlanMeta(int minutes, Object difficulty) {
+    return '$minutes min · $difficulty';
+  }
+
+  @override
+  String trainingDayOf(int day, int total, Object title) {
+    return 'Day $day of $total · $title';
+  }
+
+  @override
+  String get trainingPreviewRoutine => 'Preview today’s routine';
+
+  @override
+  String get trainingRepeatSession => 'Repeat session';
+
+  @override
+  String get trainingStartToday => 'Start today’s training';
 }
