@@ -1603,6 +1603,42 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get addDogNext;
 
+  /// No description provided for @breedStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vital stats'**
+  String get breedStatsTitle;
+
+  /// No description provided for @breedStatEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy level'**
+  String get breedStatEnergy;
+
+  /// No description provided for @breedStatTrainability.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainability'**
+  String get breedStatTrainability;
+
+  /// No description provided for @breedStatKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Good with kids'**
+  String get breedStatKids;
+
+  /// No description provided for @breedStatSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get breedStatSize;
+
+  /// No description provided for @breedStatProtectiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Protectiveness'**
+  String get breedStatProtectiveness;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

@@ -283,6 +283,12 @@
   "addDogExampleName": "p. ej., Buddy",
   "addDogEnterName": "Escribe un nombre",
   "addDogNext": "Siguiente",
+  "breedStatsTitle": "Datos clave",
+  "breedStatEnergy": "Nivel de energía",
+  "breedStatTrainability": "Facilidad de entrenamiento",
+  "breedStatKids": "Buena con niños",
+  "breedStatSize": "Tamaño",
+  "breedStatProtectiveness": "Instinto protector",
   "historyQuizDate": "Fecha del quiz: {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

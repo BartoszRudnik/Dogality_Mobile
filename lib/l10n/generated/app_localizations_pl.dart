@@ -915,6 +915,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String get addDogNext => 'Dalej';
 
   @override
+  String get breedStatsTitle => 'Najważniejsze cechy';
+
+  @override
+  String get breedStatEnergy => 'Poziom energii';
+
+  @override
+  String get breedStatTrainability => 'Łatwość szkolenia';
+
+  @override
+  String get breedStatKids => 'Dobry dla dzieci';
+
+  @override
+  String get breedStatSize => 'Rozmiar';
+
+  @override
+  String get breedStatProtectiveness => 'Instynkt ochronny';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }
