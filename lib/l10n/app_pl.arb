@@ -444,5 +444,11 @@
   "@trainingDayOf": {"placeholders": {"day": {"type": "int"}, "total": {"type": "int"}, "title": {}}},
   "trainingPreviewRoutine": "Zobacz dzisiejszą rutynę",
   "trainingRepeatSession": "Powtórz sesję",
-  "trainingStartToday": "Rozpocznij dzisiejszy trening"
+  "trainingStartToday": "Rozpocznij dzisiejszy trening",
+  "trainingNoPlans": "Nie ma jeszcze dostępnych planów treningowych dla tego psa.",
+  "trainingPremium": "Premium",
+  "trainingRoutinePreview": "Podgląd rutyny na {days} dni",
+  "@trainingRoutinePreview": {"placeholders": {"days": {"type": "int"}}},
+  "trainingSessionsCompleted": "Ukończono sesje: {completed}/{total}",
+  "@trainingSessionsCompleted": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}}
 }

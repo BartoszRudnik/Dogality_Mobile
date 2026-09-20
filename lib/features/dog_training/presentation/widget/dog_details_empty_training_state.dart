@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class DogDetailsEmptyTrainingState extends StatelessWidget {
@@ -13,9 +14,7 @@ class DogDetailsEmptyTrainingState extends StatelessWidget {
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(24),
       ),
-      child: const Text(
-        'No training plans available for this dog yet.',
-      ),
+      child: Text(context.l10n.trainingNoPlans),
     );
   }
 }

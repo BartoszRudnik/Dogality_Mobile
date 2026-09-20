@@ -1,4 +1,5 @@
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class TrainingPlanCard extends StatelessWidget {
@@ -53,14 +54,14 @@ class TrainingPlanCard extends StatelessWidget {
                         color: Colors.black.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 8,
                           vertical: 2,
                         ),
                         child: Text(
-                          'Premium',
-                          style: TextStyle(fontSize: 12),
+                          context.l10n.trainingPremium,
+                          style: const TextStyle(fontSize: 12),
                         ),
                       ),
                     ),
@@ -70,8 +71,13 @@ class TrainingPlanCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     isPreview
-                        ? '${plan.sessions.length}-day routine preview'
-                        : '$completed/${plan.sessions.length} sessions completed',
+                        ? context.l10n.trainingRoutinePreview(
+                            plan.sessions.length,
+                          )
+                        : context.l10n.trainingSessionsCompleted(
+                            completed,
+                            plan.sessions.length,
+                          ),
                   ),
                 ],
               ),
