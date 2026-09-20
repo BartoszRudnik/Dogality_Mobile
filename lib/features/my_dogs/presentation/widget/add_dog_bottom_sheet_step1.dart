@@ -31,6 +31,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final selectedBreedLabel = selectedBreedId == 'mixed_unknown'
+        ? context.l10n.breedPickerMixed
+        : selectedBreedName;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -49,9 +52,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
             const SizedBox(height: 8),
             Semantics(
               button: true,
-              label: selectedBreedName == null
+              label: selectedBreedLabel == null
                   ? context.l10n.addDogSelectBreed
-                  : context.l10n.addDogSelectedBreed(selectedBreedName!),
+                  : context.l10n.addDogSelectedBreed(selectedBreedLabel),
               child: GestureDetector(
                 onTap: () => _openBreedPicker(context),
                 child: Container(
@@ -64,8 +67,8 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          selectedBreedName ?? context.l10n.addDogSelectBreed,
-                          style: selectedBreedName == null
+                          selectedBreedLabel ?? context.l10n.addDogSelectBreed,
+                          style: selectedBreedLabel == null
                               ? theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 14,
