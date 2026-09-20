@@ -792,6 +792,49 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reportPreviewUnlockOptions => 'Zobacz opcje odblokowania';
 
   @override
+  String matchExplanation(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'perfectEnergy': 'Idealne dopasowanie poziomu energii',
+        'activityMismatch': 'Niedopasowanie poziomu aktywności',
+        'needsDailyExercise': 'Potrzebuje dużo codziennego ruchu',
+        'idealSize': 'Idealny rozmiar',
+        'differentSize': 'Rozmiar inny niż preferowany',
+        'largeApartment': 'Duża rasa do mieszkania',
+        'needsRoom': 'Potrzebuje więcej przestrzeni niż przeciętnie',
+        'firstTimeChallenge': 'Bardzo wymagający dla początkujących opiekunów',
+        'beginnerChallenge': 'Może być trudniejszy dla początkujących',
+        'beginnerFriendly': 'Przyjazny dla początkujących',
+        'highlyTrainable': 'Bardzo łatwy do szkolenia',
+        'harderToTrain': 'Trudniejszy do szkolenia',
+        'trainingStyle': 'Pasuje do Twojego stylu szkolenia',
+        'separationRisk': 'Ryzyko lęku separacyjnego',
+        'independentNature': 'Niezależny charakter',
+        'closeCompanionship': 'Lubi bliskie towarzystwo',
+        'goodWithChildren': 'Dobry dla dzieci',
+        'heatSensitive': 'Wrażliwy na ciepło',
+        'warmWeather': 'Dobrze znosi ciepłą pogodę',
+        'coldSensitive': 'Wrażliwy na zimno',
+        'coldWeather': 'Dobrze znosi zimno',
+        'vocal': 'Może być szczekliwy',
+        'quietBreed': 'Cicha rasa',
+        'highGrooming': 'Wysokie potrzeby pielęgnacyjne',
+        'lowGrooming': 'Niskie potrzeby pielęgnacyjne',
+        'goodGuardian': 'Dobry stróż',
+        'lessProtective': 'Mniej opiekuńczy niż oczekiwano',
+        'guardingInstincts': 'Silny instynkt stróżowania',
+        'companionTemperament': 'Temperament nastawiony na towarzystwo',
+        'higherFoodCosts': 'Wyższe koszty karmy',
+        'higherGroomingCosts': 'Wyższe koszty pielęgnacji',
+        'hypoallergenic': 'Hipoalergiczny',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }

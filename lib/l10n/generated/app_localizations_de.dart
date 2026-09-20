@@ -798,6 +798,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportPreviewUnlockOptions => 'Freischaltoptionen ansehen';
 
   @override
+  String matchExplanation(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'perfectEnergy': 'Perfekter Energie-Match',
+        'activityMismatch': 'Aktivitätsniveau passt nicht',
+        'needsDailyExercise': 'Braucht viel tägliche Bewegung',
+        'idealSize': 'Ideale Größe',
+        'differentSize': 'Andere Größe als gewünscht',
+        'largeApartment': 'Große Rasse für eine Wohnung',
+        'needsRoom': 'Braucht mehr Platz als der Durchschnitt',
+        'firstTimeChallenge': 'Sehr anspruchsvoll für Erstbesitzer',
+        'beginnerChallenge': 'Kann für Anfänger schwieriger sein',
+        'beginnerFriendly': 'Anfängerfreundlich',
+        'highlyTrainable': 'Sehr gut trainierbar',
+        'harderToTrain': 'Schwieriger zu trainieren',
+        'trainingStyle': 'Passt zu deinem Trainingsstil',
+        'separationRisk': 'Risiko für Trennungsangst',
+        'independentNature': 'Unabhängige Natur',
+        'closeCompanionship': 'Mag enge Gesellschaft',
+        'goodWithChildren': 'Gut mit Kindern',
+        'heatSensitive': 'Hitzeempfindlich',
+        'warmWeather': 'Kommt gut mit warmem Wetter zurecht',
+        'coldSensitive': 'Kälteempfindlich',
+        'coldWeather': 'Kommt gut mit kaltem Wetter zurecht',
+        'vocal': 'Kann sehr laut sein',
+        'quietBreed': 'Ruhige Rasse',
+        'highGrooming': 'Hoher Pflegebedarf',
+        'lowGrooming': 'Geringer Pflegebedarf',
+        'goodGuardian': 'Guter Wachhund',
+        'lessProtective': 'Weniger beschützend als erwartet',
+        'guardingInstincts': 'Starker Wachinstinkt',
+        'companionTemperament': 'Begleiterorientiertes Temperament',
+        'higherFoodCosts': 'Höhere Futterkosten',
+        'higherGroomingCosts': 'Höhere Pflegekosten',
+        'hypoallergenic': 'Hypoallergen',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz vom $date';
   }

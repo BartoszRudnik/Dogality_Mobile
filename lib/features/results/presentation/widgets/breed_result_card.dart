@@ -1,6 +1,7 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
+import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -119,7 +120,7 @@ class BreedResultCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          reason,
+                          localizeMatchExplanation(context, reason),
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: tagText,
                             fontWeight: FontWeight.w500,
@@ -141,7 +142,10 @@ class BreedResultCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            match.warnings.first,
+                            localizeMatchExplanation(
+                              context,
+                              match.warnings.first,
+                            ),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: warningText,
                             ),
