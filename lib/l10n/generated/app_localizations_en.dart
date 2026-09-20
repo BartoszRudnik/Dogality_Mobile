@@ -1463,4 +1463,76 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$breedName is a $percentage% family match. Its breed details are unavailable right now, but your family result is saved.';
   }
+
+  @override
+  String familyQuizResultsSummary(int participants, int matches) {
+    return '$participants family members · $matches strongest matches';
+  }
+
+  @override
+  String get familyQuizOtherCompromises => 'Other good compromises';
+
+  @override
+  String get familyQuizOtherCompromisesDescription =>
+      'Each option balances a different part of your family’s preferences.';
+
+  @override
+  String get familyQuizConflictsTitle => 'Family preferences that differ';
+
+  @override
+  String get familyQuizNoSharedMatch => 'No shared match yet';
+
+  @override
+  String get familyQuizNoSharedMatchDescription =>
+      'Your household answers did not produce a reliable shared recommendation. Start a new session when you are ready to review the biggest trade-offs together.';
+
+  @override
+  String get familyQuizWhyForEveryone => 'Why this works for everyone';
+
+  @override
+  String familyQuizStrongestNoReasons(Object breedName) {
+    return '$breedName is the strongest balance of your shared home needs and personal preferences.';
+  }
+
+  @override
+  String familyQuizStrongestWithReasons(Object reasons, Object breedName) {
+    return '$reasons. Together, these make $breedName your strongest shared fit.';
+  }
+
+  @override
+  String get familyQuizSharedPlan => 'Your shared decision plan';
+
+  @override
+  String familyQuizSharedPlanDescription(
+    Object breedName,
+    int percentage,
+    int participants,
+  ) {
+    return '$breedName is your $percentage% family match. See the trade-offs and first-year plan built for $participants people.';
+  }
+
+  @override
+  String get familyQuizPreviewPlan => 'Preview family plan';
+
+  @override
+  String familyQuizConflictSummaryTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preferences',
+      one: '1 preference',
+    );
+    return 'Your family differs on $_temp0';
+  }
+
+  @override
+  String familyQuizConflictSummaryDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'these differences',
+      one: 'this difference',
+    );
+    return 'Keep $_temp0 in mind while reviewing the match list below. The full list is at the bottom of the page.';
+  }
 }

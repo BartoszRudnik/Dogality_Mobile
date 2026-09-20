@@ -2577,6 +2577,94 @@ abstract class AppLocalizations {
     Object breedName,
     int percentage,
   );
+
+  /// No description provided for @familyQuizResultsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{participants} family members · {matches} strongest matches'**
+  String familyQuizResultsSummary(int participants, int matches);
+
+  /// No description provided for @familyQuizOtherCompromises.
+  ///
+  /// In en, this message translates to:
+  /// **'Other good compromises'**
+  String get familyQuizOtherCompromises;
+
+  /// No description provided for @familyQuizOtherCompromisesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Each option balances a different part of your family’s preferences.'**
+  String get familyQuizOtherCompromisesDescription;
+
+  /// No description provided for @familyQuizConflictsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family preferences that differ'**
+  String get familyQuizConflictsTitle;
+
+  /// No description provided for @familyQuizNoSharedMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared match yet'**
+  String get familyQuizNoSharedMatch;
+
+  /// No description provided for @familyQuizNoSharedMatchDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your household answers did not produce a reliable shared recommendation. Start a new session when you are ready to review the biggest trade-offs together.'**
+  String get familyQuizNoSharedMatchDescription;
+
+  /// No description provided for @familyQuizWhyForEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this works for everyone'**
+  String get familyQuizWhyForEveryone;
+
+  /// No description provided for @familyQuizStrongestNoReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} is the strongest balance of your shared home needs and personal preferences.'**
+  String familyQuizStrongestNoReasons(Object breedName);
+
+  /// No description provided for @familyQuizStrongestWithReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'{reasons}. Together, these make {breedName} your strongest shared fit.'**
+  String familyQuizStrongestWithReasons(Object reasons, Object breedName);
+
+  /// No description provided for @familyQuizSharedPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared decision plan'**
+  String get familyQuizSharedPlan;
+
+  /// No description provided for @familyQuizSharedPlanDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} is your {percentage}% family match. See the trade-offs and first-year plan built for {participants} people.'**
+  String familyQuizSharedPlanDescription(
+    Object breedName,
+    int percentage,
+    int participants,
+  );
+
+  /// No description provided for @familyQuizPreviewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview family plan'**
+  String get familyQuizPreviewPlan;
+
+  /// No description provided for @familyQuizConflictSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family differs on {count, plural, =1{1 preference} other{{count} preferences}}'**
+  String familyQuizConflictSummaryTitle(int count);
+
+  /// No description provided for @familyQuizConflictSummaryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {count, plural, =1{this difference} other{these differences}} in mind while reviewing the match list below. The full list is at the bottom of the page.'**
+  String familyQuizConflictSummaryDescription(int count);
 }
 
 class _AppLocalizationsDelegate
