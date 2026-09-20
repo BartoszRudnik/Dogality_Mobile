@@ -1595,4 +1595,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get affiliateOpenFailed => 'Could not open the store link.';
+
+  @override
+  String get historyQuizDeleted => 'Quiz result deleted';
+
+  @override
+  String get historyUndo => 'Undo';
 }

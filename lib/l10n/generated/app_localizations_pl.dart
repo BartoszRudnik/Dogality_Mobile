@@ -1608,4 +1608,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get affiliateOpenFailed => 'Nie udało się otworzyć linku do sklepu.';
+
+  @override
+  String get historyQuizDeleted => 'Wynik quizu został usunięty';
+
+  @override
+  String get historyUndo => 'Cofnij';
 }
