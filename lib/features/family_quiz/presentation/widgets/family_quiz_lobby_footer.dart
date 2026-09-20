@@ -1,5 +1,6 @@
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -40,20 +41,22 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
                       final shouldStart = await showDialog<bool>(
                         context: context,
                         builder: (dialogContext) => AlertDialog(
-                          title: const Text('Start alone?'),
-                          content: const Text(
-                            'You are the only participant right now. You can still invite others later unless you close joining.',
+                          title: Text(context.l10n.familyQuizStartAlone),
+                          content: Text(
+                            context.l10n.familyQuizStartAloneDescription,
                           ),
                           actions: [
                             TextButton(
                               onPressed: () =>
                                   Navigator.of(dialogContext).pop(false),
-                              child: const Text('Invite family first'),
+                              child: Text(
+                                context.l10n.familyQuizInviteFamilyFirst,
+                              ),
                             ),
                             FilledButton(
                               onPressed: () =>
                                   Navigator.of(dialogContext).pop(true),
-                              child: const Text('Start anyway'),
+                              child: Text(context.l10n.familyQuizStartAnyway),
                             ),
                           ],
                         ),
@@ -76,7 +79,9 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
               ),
             ),
             child: Text(
-              isHost ? 'Set shared home details' : 'Answer my preferences',
+              isHost
+                  ? context.l10n.familyQuizSetSharedHomeDetails
+                  : context.l10n.familyQuizAnswerPreferences,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -86,8 +91,8 @@ class FamilyQuizLobbyFooter extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             isHost
-                ? 'You will set the shared home details first. Everyone then answers only their own preferences.'
-                : 'You can answer your preferences now. The host adds shared home details separately, and your answers stay personal.',
+                ? context.l10n.familyQuizHostStartHint
+                : context.l10n.familyQuizParticipantStartHint,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Colors.grey[500],
             ),

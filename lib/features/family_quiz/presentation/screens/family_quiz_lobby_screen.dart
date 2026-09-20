@@ -6,6 +6,7 @@ import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_p
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_session_code_card.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_solo_host_warning_banner.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,14 +27,14 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
         final isHost = state.role == FamilyQuizSessionRole.host;
         final isUpdatingJoining = state.isUpdatingJoining;
         final isSoloHost = isHost && session.participants.length == 1;
-        final expiryMessage = _buildExpiryMessage(session.expiresAt);
+        final expiryMessage = _buildExpiryMessage(context, session.expiresAt);
         final isExpiringSoon = _isExpiringSoon(session.expiresAt);
 
         return Scaffold(
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
-            title: const Text('Waiting Room'),
+            title: Text(context.l10n.familyQuizWaitingRoom),
             centerTitle: true,
           ),
           bottomNavigationBar: FamilyQuizLobbyFooter(
@@ -72,9 +73,9 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                               ),
                             ),
                             icon: const Icon(Icons.share_rounded),
-                            label: const Text(
-                              'Invite family',
-                              style: TextStyle(
+                            label: Text(
+                              context.l10n.familyQuizInviteFamily,
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -116,11 +117,13 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                             label: Text(
                               isUpdatingJoining
                                   ? (session.joiningClosed
-                                        ? 'Reopening joining…'
-                                        : 'Closing joining…')
+                                        ? context
+                                              .l10n
+                                              .familyQuizReopeningJoining
+                                        : context.l10n.familyQuizClosingJoining)
                                   : (session.joiningClosed
-                                        ? 'Reopen joining'
-                                        : 'Close joining'),
+                                        ? context.l10n.familyQuizReopenJoining
+                                        : context.l10n.familyQuizCloseJoining),
                             ),
                           ),
                         ],
@@ -180,7 +183,9 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                         ],
                         const SizedBox(height: 24),
                         Text(
-                          'Participants (${session.participants.length})',
+                          context.l10n.familyQuizParticipantsCount(
+                            session.participants.length,
+                          ),
                           style: Theme.of(context).textTheme.titleSmall
                               ?.copyWith(
                                 fontWeight: FontWeight.w600,
@@ -207,23 +212,30 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                                         context: context,
                                         builder: (dialogContext) => AlertDialog(
                                           title: Text(
-                                            'Remove ${participant.displayName}?',
+                                            context.l10n
+                                                .familyQuizRemoveParticipantTitle(
+                                                  participant.displayName,
+                                                ),
                                           ),
-                                          content: const Text(
-                                            'Their saved answers will be removed from this family session.',
+                                          content: Text(
+                                            context
+                                                .l10n
+                                                .familyQuizRemoveParticipantDescription,
                                           ),
                                           actions: [
                                             TextButton(
                                               onPressed: () => Navigator.of(
                                                 dialogContext,
                                               ).pop(false),
-                                              child: const Text('Cancel'),
+                                              child: Text(context.l10n.cancel),
                                             ),
                                             FilledButton(
                                               onPressed: () => Navigator.of(
                                                 dialogContext,
                                               ).pop(true),
-                                              child: const Text('Remove'),
+                                              child: Text(
+                                                context.l10n.myDogsRemove,
+                                              ),
                                             ),
                                           ],
                                         ),
@@ -266,12 +278,11 @@ class _FamilyQuizResultTimingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final people = participantCount == 1 ? 'person' : 'people';
     final message = isHost
         ? joiningClosed
-              ? 'Joining is closed. The $participantCount $people already in this session can still complete their quizzes.'
-              : 'Results are calculated automatically when everyone who joins finishes. Closing joining only stops new people from joining.'
-        : 'Your answers are saved. The family result will be calculated automatically after everyone in this session finishes.';
+              ? context.l10n.familyQuizHostWaitingClosed
+              : context.l10n.familyQuizHostWaitingOpen
+        : context.l10n.familyQuizParticipantWaiting;
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -309,19 +320,19 @@ bool _isExpiringSoon(DateTime expiresAt) {
   return expiresAt.difference(DateTime.now()).inHours < 2;
 }
 
-String _buildExpiryMessage(DateTime expiresAt) {
+String _buildExpiryMessage(BuildContext context, DateTime expiresAt) {
   final remaining = expiresAt.difference(DateTime.now());
 
   if (remaining.isNegative) {
-    return 'Session expired';
+    return context.l10n.familyQuizSessionExpired;
   }
 
   final hours = remaining.inHours;
   final minutes = remaining.inMinutes.remainder(60);
 
   if (hours > 0) {
-    return 'Session expires in ${hours}h ${minutes}m';
+    return context.l10n.familyQuizSessionExpiresHours(hours, minutes);
   }
 
-  return 'Session expires in ${remaining.inMinutes} min';
+  return context.l10n.familyQuizSessionExpiresMinutes(remaining.inMinutes);
 }

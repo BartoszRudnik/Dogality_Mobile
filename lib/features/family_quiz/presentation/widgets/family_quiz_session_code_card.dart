@@ -1,4 +1,5 @@
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -24,7 +25,7 @@ class FamilyQuizSessionCodeCard extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Session Code',
+            context.l10n.familyQuizSessionCode,
             style: theme.textTheme.labelLarge?.copyWith(
               color: Colors.grey[500],
               letterSpacing: 0.6,
@@ -45,12 +46,12 @@ class FamilyQuizSessionCodeCard extends StatelessWidget {
               await Clipboard.setData(ClipboardData(text: code));
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Code copied to clipboard')),
+                  SnackBar(content: Text(context.l10n.familyQuizCodeCopied)),
                 );
               }
             },
             icon: const Icon(Icons.copy_rounded, size: 18),
-            label: const Text('Copy Code'),
+            label: Text(context.l10n.familyQuizCopyCode),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.primary,
               side: BorderSide(

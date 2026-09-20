@@ -2238,6 +2238,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not delete your account. Check your connection and try again.'**
   String get profileDeleteAccountFailed;
+
+  /// No description provided for @familyQuizWaitingRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting room'**
+  String get familyQuizWaitingRoom;
+
+  /// No description provided for @familyQuizInviteFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite family'**
+  String get familyQuizInviteFamily;
+
+  /// No description provided for @familyQuizParticipantsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants ({count})'**
+  String familyQuizParticipantsCount(int count);
+
+  /// No description provided for @familyQuizRemoveParticipantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String familyQuizRemoveParticipantTitle(Object name);
+
+  /// No description provided for @familyQuizRemoveParticipantDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Their saved answers will be removed from this family session.'**
+  String get familyQuizRemoveParticipantDescription;
+
+  /// No description provided for @familyQuizStartAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Start alone?'**
+  String get familyQuizStartAlone;
+
+  /// No description provided for @familyQuizStartAloneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the only participant right now. You can still invite others later unless you close joining.'**
+  String get familyQuizStartAloneDescription;
+
+  /// No description provided for @familyQuizInviteFamilyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite family first'**
+  String get familyQuizInviteFamilyFirst;
+
+  /// No description provided for @familyQuizStartAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Start anyway'**
+  String get familyQuizStartAnyway;
+
+  /// No description provided for @familyQuizSetSharedHomeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Set shared home details'**
+  String get familyQuizSetSharedHomeDetails;
+
+  /// No description provided for @familyQuizAnswerPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer my preferences'**
+  String get familyQuizAnswerPreferences;
+
+  /// No description provided for @familyQuizHostStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You will set the shared home details first. Everyone then answers only their own preferences.'**
+  String get familyQuizHostStartHint;
+
+  /// No description provided for @familyQuizParticipantStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can answer your preferences now. The host adds shared home details separately, and your answers stay personal.'**
+  String get familyQuizParticipantStartHint;
+
+  /// No description provided for @familyQuizCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied to clipboard'**
+  String get familyQuizCodeCopied;
+
+  /// No description provided for @familyQuizCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get familyQuizCopyCode;
 }
 
 class _AppLocalizationsDelegate
