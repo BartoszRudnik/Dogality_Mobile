@@ -798,6 +798,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportPreviewUnlockOptions => 'Voir les options de déblocage';
 
   @override
+  String matchExplanation(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'perfectEnergy': 'Compatibilité parfaite d énergie',
+        'activityMismatch': 'Niveau d activité différent',
+        'needsDailyExercise': 'A besoin de beaucoup d exercice chaque jour',
+        'idealSize': 'Taille idéale',
+        'differentSize': 'Taille différente de celle souhaitée',
+        'largeApartment': 'Grande race pour un appartement',
+        'needsRoom': 'A besoin de plus d espace que la moyenne',
+        'firstTimeChallenge': 'Très exigeant pour un premier chien',
+        'beginnerChallenge': 'Peut être plus difficile pour un débutant',
+        'beginnerFriendly': 'Adapté aux débutants',
+        'highlyTrainable': 'Très facile à éduquer',
+        'harderToTrain': 'Plus difficile à éduquer',
+        'trainingStyle': 'Correspond à votre style d éducation',
+        'separationRisk': 'Risque d anxiété de séparation',
+        'independentNature': 'Nature indépendante',
+        'closeCompanionship': 'Apprécie une compagnie proche',
+        'goodWithChildren': 'Bon avec les enfants',
+        'heatSensitive': 'Sensible à la chaleur',
+        'warmWeather': 'Supporte bien le temps chaud',
+        'coldSensitive': 'Sensible au froid',
+        'coldWeather': 'Supporte bien le froid',
+        'vocal': 'Peut être vocal',
+        'quietBreed': 'Race calme',
+        'highGrooming': 'Besoins de toilettage élevés',
+        'lowGrooming': 'Peu de toilettage',
+        'goodGuardian': 'Bon gardien',
+        'lessProtective': 'Moins protecteur que prévu',
+        'guardingInstincts': 'Fort instinct de garde',
+        'companionTemperament': 'Tempérament tourné vers la compagnie',
+        'higherFoodCosts': 'Coûts de nourriture plus élevés',
+        'higherGroomingCosts': 'Coûts de toilettage plus élevés',
+        'hypoallergenic': 'Hypoallergénique',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }

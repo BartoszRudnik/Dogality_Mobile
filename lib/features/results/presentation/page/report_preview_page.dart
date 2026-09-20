@@ -1,6 +1,7 @@
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
+import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -91,7 +92,7 @@ class ReportPreviewPage extends StatelessWidget {
                     (reason) => _PreviewPoint(
                       icon: Icons.check_circle_outline_rounded,
                       color: AppColors.success,
-                      text: reason,
+                      text: localizeMatchExplanation(context, reason),
                     ),
                   ),
                 ],
@@ -108,7 +109,7 @@ class ReportPreviewPage extends StatelessWidget {
                     (warning) => _PreviewPoint(
                       icon: Icons.info_outline_rounded,
                       color: Colors.orange,
-                      text: warning,
+                      text: localizeMatchExplanation(context, warning),
                     ),
                   ),
                 ],

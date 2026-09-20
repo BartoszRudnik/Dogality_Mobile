@@ -785,6 +785,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportPreviewUnlockOptions => 'See unlock options';
 
   @override
+  String matchExplanation(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'perfectEnergy': 'Perfect energy match',
+        'activityMismatch': 'Activity level mismatch',
+        'needsDailyExercise': 'Needs a lot of daily exercise',
+        'idealSize': 'Ideal size',
+        'differentSize': 'Different size than preferred',
+        'largeApartment': 'Large breed for apartment living',
+        'needsRoom': 'Needs more room than average',
+        'firstTimeChallenge': 'Very challenging for first-time owners',
+        'beginnerChallenge': 'May be harder for a beginner',
+        'beginnerFriendly': 'Beginner friendly',
+        'highlyTrainable': 'Highly trainable',
+        'harderToTrain': 'Harder to train',
+        'trainingStyle': 'Matches your training style',
+        'separationRisk': 'Separation anxiety risk',
+        'independentNature': 'Independent nature',
+        'closeCompanionship': 'Enjoys close companionship',
+        'goodWithChildren': 'Good with children',
+        'heatSensitive': 'Sensitive to heat',
+        'warmWeather': 'Handles warm weather well',
+        'coldSensitive': 'Sensitive to cold',
+        'coldWeather': 'Handles cold weather well',
+        'vocal': 'Can be vocal',
+        'quietBreed': 'Quiet breed',
+        'highGrooming': 'High grooming needs',
+        'lowGrooming': 'Low grooming needs',
+        'goodGuardian': 'Good guardian',
+        'lessProtective': 'Less protective than expected',
+        'guardingInstincts': 'Strong guarding instincts',
+        'companionTemperament': 'Companion-oriented temperament',
+        'higherFoodCosts': 'Higher food costs',
+        'higherGroomingCosts': 'Higher grooming costs',
+        'hypoallergenic': 'Hypoallergenic',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }

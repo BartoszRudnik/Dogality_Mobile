@@ -797,6 +797,50 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportPreviewUnlockOptions => 'Ver opciones de desbloqueo';
 
   @override
+  String matchExplanation(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'perfectEnergy': 'Afinidad de energía perfecta',
+        'activityMismatch': 'El nivel de actividad no coincide',
+        'needsDailyExercise': 'Necesita mucho ejercicio diario',
+        'idealSize': 'Tamaño ideal',
+        'differentSize': 'Tamaño distinto al preferido',
+        'largeApartment': 'Raza grande para vivir en apartamento',
+        'needsRoom': 'Necesita más espacio de lo habitual',
+        'firstTimeChallenge':
+            'Muy exigente para quienes tienen su primer perro',
+        'beginnerChallenge': 'Puede ser más difícil para principiantes',
+        'beginnerFriendly': 'Adecuado para principiantes',
+        'highlyTrainable': 'Muy fácil de entrenar',
+        'harderToTrain': 'Más difícil de entrenar',
+        'trainingStyle': 'Encaja con tu estilo de entrenamiento',
+        'separationRisk': 'Riesgo de ansiedad por separación',
+        'independentNature': 'Naturaleza independiente',
+        'closeCompanionship': 'Disfruta de la compañía cercana',
+        'goodWithChildren': 'Buena con niños',
+        'heatSensitive': 'Sensible al calor',
+        'warmWeather': 'Tolera bien el clima cálido',
+        'coldSensitive': 'Sensible al frío',
+        'coldWeather': 'Tolera bien el clima frío',
+        'vocal': 'Puede ladrar mucho',
+        'quietBreed': 'Raza tranquila',
+        'highGrooming': 'Necesita mucha peluquería',
+        'lowGrooming': 'Poca necesidad de peluquería',
+        'goodGuardian': 'Buen guardián',
+        'lessProtective': 'Menos protectora de lo esperado',
+        'guardingInstincts': 'Fuertes instintos de guardia',
+        'companionTemperament': 'Temperamento orientado a la compañía',
+        'higherFoodCosts': 'Costes de comida más altos',
+        'higherGroomingCosts': 'Costes de peluquería más altos',
+        'hypoallergenic': 'Hipoalergénica',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String historyQuizDate(Object date) {
     return 'Fecha del quiz: $date';
   }
