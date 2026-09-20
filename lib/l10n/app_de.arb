@@ -502,5 +502,7 @@
   "breedReportViewFull": "Vollständigen Bericht ansehen",
   "breedReportUnlocked": "FREIGESCHALTET",
   "breedReportChecking": "Wird geprüft…",
-  "affiliateOpenFailed": "Der Shop-Link konnte nicht geöffnet werden."
+  "affiliateOpenFailed": "Der Shop-Link konnte nicht geöffnet werden.",
+  "historyQuizDeleted": "Quiz-Ergebnis gelöscht",
+  "historyUndo": "Rückgängig"
 }

@@ -3,6 +3,7 @@ import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/quiz_session_history/presentation/page/quiz_session_details_page.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -44,10 +45,10 @@ class QuizSessionHistoryListItem extends StatelessWidget {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Quiz result deleted'),
+            content: Text(context.l10n.historyQuizDeleted),
             duration: const Duration(seconds: 2),
             action: SnackBarAction(
-              label: 'Undo',
+              label: context.l10n.historyUndo,
               onPressed: () async {
                 final wasRestored = await historyCubit.restoreSession(session);
                 if (wasRestored) {

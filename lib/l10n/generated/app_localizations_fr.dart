@@ -1619,4 +1619,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get affiliateOpenFailed =>
       'Impossible d ouvrir le lien de la boutique.';
+
+  @override
+  String get historyQuizDeleted => 'Résultat du quiz supprimé';
+
+  @override
+  String get historyUndo => 'Annuler';
 }

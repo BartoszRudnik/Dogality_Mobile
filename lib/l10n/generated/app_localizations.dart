@@ -2779,6 +2779,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open the store link.'**
   String get affiliateOpenFailed;
+
+  /// No description provided for @historyQuizDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz result deleted'**
+  String get historyQuizDeleted;
+
+  /// No description provided for @historyUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get historyUndo;
 }
 
 class _AppLocalizationsDelegate
