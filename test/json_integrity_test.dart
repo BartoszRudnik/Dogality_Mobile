@@ -122,6 +122,38 @@ void main() {
     }
   });
 
+  test('localized ARB catalogs match the English message keys', () async {
+    final english = Map<String, dynamic>.from(
+      jsonDecode(await File('lib/l10n/app_en.arb').readAsString()) as Map,
+    );
+    final englishMessageKeys = english.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+
+    for (final locale in const ['es', 'fr', 'de', 'pl']) {
+      final file = File('lib/l10n/app_$locale.arb');
+      expect(file.existsSync(), isTrue, reason: 'Missing $locale ARB catalog');
+
+      final catalog = Map<String, dynamic>.from(
+        jsonDecode(await file.readAsString()) as Map,
+      );
+      final messageKeys = catalog.keys
+          .where((key) => !key.startsWith('@'))
+          .toSet();
+      expect(messageKeys, englishMessageKeys, reason: '$locale message keys');
+
+      for (final key in englishMessageKeys) {
+        final translation = catalog[key];
+        expect(translation, isA<String>(), reason: '$locale:$key type');
+        expect(
+          (translation as String).trim(),
+          isNotEmpty,
+          reason: '$locale:$key must not be empty',
+        );
+      }
+    }
+  });
+
   test('training_plans.json integrity check', () async {
     final file = File('assets/json/training_plans.json');
 
