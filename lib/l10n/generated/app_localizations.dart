@@ -1369,6 +1369,84 @@ abstract class AppLocalizations {
   /// **'Could not export the PDF. Please try again.'**
   String get pdfExportFailed;
 
+  /// No description provided for @reportPreviewYourMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR {percentage}% MATCH'**
+  String reportPreviewYourMatch(int percentage);
+
+  /// No description provided for @reportPreviewCouldFit.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} could be a great fit'**
+  String reportPreviewCouldFit(Object breedName);
+
+  /// No description provided for @reportPreviewSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quiz highlighted the following signals. Use them as a starting point before making a commitment.'**
+  String get reportPreviewSignals;
+
+  /// No description provided for @reportPreviewWhyWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this match works'**
+  String get reportPreviewWhyWorks;
+
+  /// No description provided for @reportPreviewWorthConsidering.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth considering'**
+  String get reportPreviewWorthConsidering;
+
+  /// No description provided for @reportPreviewUnlockFullPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your full plan'**
+  String get reportPreviewUnlockFullPlan;
+
+  /// No description provided for @reportPreviewHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health priorities and questions for your vet'**
+  String get reportPreviewHealth;
+
+  /// No description provided for @reportPreviewTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training guidance for the first weeks at home'**
+  String get reportPreviewTraining;
+
+  /// No description provided for @reportPreviewCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly costs and a first-year ownership checklist'**
+  String get reportPreviewCosts;
+
+  /// No description provided for @reportPreviewCreditExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your matches are free. Choose a one-time credit pack only if you unlock this plan — no subscription. You can create an account later to keep it on every device.'**
+  String get reportPreviewCreditExplanation;
+
+  /// No description provided for @reportPreviewFullPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full plan for {breedName}'**
+  String reportPreviewFullPlanTitle(Object breedName);
+
+  /// No description provided for @reportPreviewFullPlanDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock training, health, and first-year cost guidance tailored to your {percentage}% match.'**
+  String reportPreviewFullPlanDescription(int percentage);
+
+  /// No description provided for @reportPreviewUnlockOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'See unlock options'**
+  String get reportPreviewUnlockOptions;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

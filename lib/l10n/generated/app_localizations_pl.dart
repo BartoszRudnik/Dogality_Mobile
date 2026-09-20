@@ -740,6 +740,58 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się wyeksportować PDF. Spróbuj ponownie.';
 
   @override
+  String reportPreviewYourMatch(int percentage) {
+    return 'TWOJE DOPASOWANIE: $percentage%';
+  }
+
+  @override
+  String reportPreviewCouldFit(Object breedName) {
+    return '$breedName może bardzo dobrze do Ciebie pasować';
+  }
+
+  @override
+  String get reportPreviewSignals =>
+      'Twój quiz wskazał poniższe sygnały. Potraktuj je jako punkt wyjścia przed podjęciem decyzji.';
+
+  @override
+  String get reportPreviewWhyWorks => 'Dlaczego to dopasowanie działa';
+
+  @override
+  String get reportPreviewWorthConsidering => 'Warto wziąć pod uwagę';
+
+  @override
+  String get reportPreviewUnlockFullPlan => 'Odblokuj pełny plan';
+
+  @override
+  String get reportPreviewHealth =>
+      'Priorytety zdrowotne i pytania do lekarza weterynarii';
+
+  @override
+  String get reportPreviewTraining =>
+      'Wskazówki treningowe na pierwsze tygodnie w domu';
+
+  @override
+  String get reportPreviewCosts =>
+      'Miesięczne koszty i lista kontrolna na pierwszy rok';
+
+  @override
+  String get reportPreviewCreditExplanation =>
+      'Twoje dopasowania są bezpłatne. Wybierz jednorazowy pakiet kredytów tylko wtedy, gdy chcesz odblokować ten plan — bez subskrypcji. Konto możesz utworzyć później, aby zachować plan na wszystkich urządzeniach.';
+
+  @override
+  String reportPreviewFullPlanTitle(Object breedName) {
+    return 'Twój pełny plan dla rasy $breedName';
+  }
+
+  @override
+  String reportPreviewFullPlanDescription(int percentage) {
+    return 'Odblokuj wskazówki dotyczące treningu, zdrowia i kosztów pierwszego roku, dopasowane do wyniku $percentage%.';
+  }
+
+  @override
+  String get reportPreviewUnlockOptions => 'Zobacz opcje odblokowania';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }
