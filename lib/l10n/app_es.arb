@@ -294,6 +294,14 @@
   "breedPickerMixedDescription": "Aun así puedes empezar un plan de entrenamiento general",
   "breedPickerNoResults": "No se encontraron razas para {query}",
   "@breedPickerNoResults": {"placeholders": {"query": {}}},
+  "paywallCreditConfirmationPending": "La compra se ha completado. La confirmación de créditos aún está pendiente; puedes volver más tarde con seguridad.",
+  "paywallCreditsAdded": "¡Se añadieron créditos a tu cuenta! 🎉",
+  "paywallRecoveryNotSaved": "La compra se ha completado, pero no se pudo guardar la recuperación. Mantén esta pantalla abierta mientras confirmamos tus créditos.",
+  "paywallCreditCheckUnavailable": "La compra se ha completado. Aún no pudimos comprobar tus créditos; puedes intentarlo de nuevo en un momento.",
+  "paywallPurchaseFailed": "No se pudo completar la compra. Inténtalo de nuevo.",
+  "paywallCouldNotOpenLink": "No se pudo abrir este enlace.",
+  "paywallCheckingCreditsStep": "Comprobando tus créditos",
+  "commonOk": "Aceptar",
   "historyQuizDate": "Fecha del quiz: {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

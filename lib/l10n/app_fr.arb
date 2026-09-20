@@ -294,6 +294,14 @@
   "breedPickerMixedDescription": "Vous pouvez tout de même commencer un plan d éducation général",
   "breedPickerNoResults": "Aucune race trouvée pour {query}",
   "@breedPickerNoResults": {"placeholders": {"query": {}}},
+  "paywallCreditConfirmationPending": "L achat est terminé. La confirmation des crédits est encore en attente ; vous pouvez revenir plus tard en toute sécurité.",
+  "paywallCreditsAdded": "Des crédits ont été ajoutés à votre compte ! 🎉",
+  "paywallRecoveryNotSaved": "L achat est terminé, mais la récupération n a pas pu être enregistrée. Gardez cet écran ouvert pendant la confirmation de vos crédits.",
+  "paywallCreditCheckUnavailable": "L achat est terminé. Nous ne pouvons pas encore vérifier vos crédits ; vous pourrez réessayer dans un instant.",
+  "paywallPurchaseFailed": "L achat n a pas pu être finalisé. Réessayez.",
+  "paywallCouldNotOpenLink": "Impossible d ouvrir ce lien.",
+  "paywallCheckingCreditsStep": "Vérification de vos crédits",
+  "commonOk": "OK",
   "historyQuizDate": "Quiz du {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

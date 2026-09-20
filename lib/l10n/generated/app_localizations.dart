@@ -1663,6 +1663,54 @@ abstract class AppLocalizations {
   /// **'No breeds found for {query}'**
   String breedPickerNoResults(Object query);
 
+  /// No description provided for @paywallCreditConfirmationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase completed. Credit confirmation is still pending — you can safely come back later.'**
+  String get paywallCreditConfirmationPending;
+
+  /// No description provided for @paywallCreditsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits added to your account! 🎉'**
+  String get paywallCreditsAdded;
+
+  /// No description provided for @paywallRecoveryNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase completed, but recovery could not be saved. Keep this screen open while we confirm your credits.'**
+  String get paywallRecoveryNotSaved;
+
+  /// No description provided for @paywallCreditCheckUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase completed. We could not check your credits yet — you can safely try again shortly.'**
+  String get paywallCreditCheckUnavailable;
+
+  /// No description provided for @paywallPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase could not be completed. Please try again.'**
+  String get paywallPurchaseFailed;
+
+  /// No description provided for @paywallCouldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this link.'**
+  String get paywallCouldNotOpenLink;
+
+  /// No description provided for @paywallCheckingCreditsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your credits'**
+  String get paywallCheckingCreditsStep;
+
+  /// No description provided for @commonOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get commonOk;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

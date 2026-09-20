@@ -940,6 +940,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get paywallCreditConfirmationPending =>
+      'Purchase completed. Credit confirmation is still pending — you can safely come back later.';
+
+  @override
+  String get paywallCreditsAdded => 'Credits added to your account! 🎉';
+
+  @override
+  String get paywallRecoveryNotSaved =>
+      'Purchase completed, but recovery could not be saved. Keep this screen open while we confirm your credits.';
+
+  @override
+  String get paywallCreditCheckUnavailable =>
+      'Purchase completed. We could not check your credits yet — you can safely try again shortly.';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Purchase could not be completed. Please try again.';
+
+  @override
+  String get paywallCouldNotOpenLink => 'Could not open this link.';
+
+  @override
+  String get paywallCheckingCreditsStep => 'Checking your credits';
+
+  @override
+  String get commonOk => 'OK';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }

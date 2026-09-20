@@ -294,6 +294,14 @@
   "breedPickerMixedDescription": "You can still start a general training plan",
   "breedPickerNoResults": "No breeds found for {query}",
   "@breedPickerNoResults": {"placeholders": {"query": {}}},
+  "paywallCreditConfirmationPending": "Purchase completed. Credit confirmation is still pending — you can safely come back later.",
+  "paywallCreditsAdded": "Credits added to your account! 🎉",
+  "paywallRecoveryNotSaved": "Purchase completed, but recovery could not be saved. Keep this screen open while we confirm your credits.",
+  "paywallCreditCheckUnavailable": "Purchase completed. We could not check your credits yet — you can safely try again shortly.",
+  "paywallPurchaseFailed": "Purchase could not be completed. Please try again.",
+  "paywallCouldNotOpenLink": "Could not open this link.",
+  "paywallCheckingCreditsStep": "Checking your credits",
+  "commonOk": "OK",
   "historyQuizDate": "Quiz date {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }
