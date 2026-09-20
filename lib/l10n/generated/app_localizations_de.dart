@@ -1330,4 +1330,85 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get familyQuizCopyCode => 'Code kopieren';
+
+  @override
+  String get familyQuizResultsTitle => 'Familien-SoulMutts';
+
+  @override
+  String get familyQuizYourResultsTitle => 'Deine Familien-SoulMutts';
+
+  @override
+  String get familyQuizAnalyzing => 'Eure Familienantworten werden analysiert…';
+
+  @override
+  String get familyQuizStartNew => 'Neues Familienquiz starten';
+
+  @override
+  String get familyPlanNoMatch => 'Es ist noch kein Familien-Match verfügbar.';
+
+  @override
+  String get familyPlanBreedUnavailable =>
+      'Diese Rasse ist derzeit nicht verfügbar.';
+
+  @override
+  String get familyPlanTitle => 'Dein Familien-Entscheidungsplan';
+
+  @override
+  String familyPlanMatch(int percentage) {
+    return 'FAMILIEN-MATCH: $percentage %';
+  }
+
+  @override
+  String familyPlanBreedCouldWork(Object breedName) {
+    return '$breedName könnte zu eurem Haushalt passen';
+  }
+
+  @override
+  String familyPlanBuiltFrom(int count) {
+    return 'Erstellt aus $count Familienantworten. Der Plan gleicht eure gemeinsamen Bedürfnisse aus und zeigt die Kompromisse, die ihr zusammen klären solltet.';
+  }
+
+  @override
+  String get familyPlanWhyWorks => 'Warum das für eure Familie passen kann';
+
+  @override
+  String get familyPlanDiscuss => 'Vor der Entscheidung besprechen';
+
+  @override
+  String get familyPlanUnlockTitle => 'Familienplan freischalten';
+
+  @override
+  String get familyPlanBenefitDealBreakers =>
+      'Gemeinsame Ausschlusskriterien und praktische Kompromisse';
+
+  @override
+  String get familyPlanBenefitRoutine =>
+      'Trainings- und Alltagsleitfaden für euren Haushalt';
+
+  @override
+  String get familyPlanBenefitChecklist =>
+      'Kosten im ersten Jahr und Checkliste für die Haltung';
+
+  @override
+  String get familyPlanFreeMatches =>
+      'Eure Familien-Matches sind kostenlos. Ein Berichtsguthaben schaltet diesen gemeinsamen Entscheidungsplan frei — ohne Abo.';
+
+  @override
+  String get familyPlanViewOptions => 'Optionen für den Familienplan ansehen';
+
+  @override
+  String get familyQuizPastTitle => 'Früheres Familienquiz';
+
+  @override
+  String get familyQuizLoadingResults => 'Familienergebnisse werden geladen…';
+
+  @override
+  String get familyQuizLoadResultsFailed =>
+      'Diese Familienquiz-Ergebnisse konnten nicht geladen werden.';
+
+  @override
+  String get familyQuizTryAgainSoon => 'Bitte versuche es gleich noch einmal.';
+
+  @override
+  String get familyQuizGoBack => 'Zurück';
 }

@@ -1309,4 +1309,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyQuizCopyCode => 'Copy code';
+
+  @override
+  String get familyQuizResultsTitle => 'Family SoulMutts';
+
+  @override
+  String get familyQuizYourResultsTitle => 'Your Family SoulMutts';
+
+  @override
+  String get familyQuizAnalyzing => 'Analyzing your family answers…';
+
+  @override
+  String get familyQuizStartNew => 'Start a new Family Quiz';
+
+  @override
+  String get familyPlanNoMatch => 'No family match is available yet.';
+
+  @override
+  String get familyPlanBreedUnavailable =>
+      'This breed is not available right now.';
+
+  @override
+  String get familyPlanTitle => 'Your family decision plan';
+
+  @override
+  String familyPlanMatch(int percentage) {
+    return 'FAMILY $percentage% MATCH';
+  }
+
+  @override
+  String familyPlanBreedCouldWork(Object breedName) {
+    return '$breedName could work for your household';
+  }
+
+  @override
+  String familyPlanBuiltFrom(int count) {
+    return 'Built from $count family responses. It balances your shared needs and calls out the trade-offs to resolve together.';
+  }
+
+  @override
+  String get familyPlanWhyWorks => 'Why this works for your family';
+
+  @override
+  String get familyPlanDiscuss => 'Discuss before you decide';
+
+  @override
+  String get familyPlanUnlockTitle => 'Unlock your family plan';
+
+  @override
+  String get familyPlanBenefitDealBreakers =>
+      'Shared deal breakers and practical compromises';
+
+  @override
+  String get familyPlanBenefitRoutine =>
+      'Training and home-routine guidance for your household';
+
+  @override
+  String get familyPlanBenefitChecklist =>
+      'First-year cost and ownership checklist';
+
+  @override
+  String get familyPlanFreeMatches =>
+      'Your family matches are free. One report credit unlocks this shared decision plan — no subscription.';
+
+  @override
+  String get familyPlanViewOptions => 'View family plan options';
+
+  @override
+  String get familyQuizPastTitle => 'Past Family Quiz';
+
+  @override
+  String get familyQuizLoadingResults => 'Loading family results…';
+
+  @override
+  String get familyQuizLoadResultsFailed =>
+      'Could not load these family quiz results.';
+
+  @override
+  String get familyQuizTryAgainSoon => 'Please try again in a moment.';
+
+  @override
+  String get familyQuizGoBack => 'Go back';
 }
