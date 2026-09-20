@@ -263,6 +263,15 @@
   "navMyDogs": "Meine Hunde",
   "navProfile": "Profil",
   "adoptionComingSoon": "Die Adoptionsfunktion kommt bald!",
+  "myDogsTitle": "Meine Hunde",
+  "myDogsGuestTitle": "Der Fortschritt deines Hundes an einem Ort.",
+  "myDogsGuestDescription": "Speichere personalisiertes Training, tägliche Routinen und Meilensteine für jeden Hund, um den du dich kümmerst.",
+  "myDogsSignIn": "Melde dich an, um deinen Hund hinzuzufügen",
+  "myDogsFirstDogFree": "Dein erster Hund und Starterplan sind kostenlos.",
+  "myDogsEmptyTitle": "Starte eine Routine, die deinem Hund Freude macht.",
+  "myDogsEmptyDescription": "Füge deinen Hund hinzu für einen personalisierten Tagesplan, Fortschrittsverfolgung und kleine Erfolge zum Feiern.",
+  "myDogsAdd": "Meinen Hund hinzufügen",
+  "myDogsAddAnother": "Weiteren Hund hinzufügen",
   "historyQuizDate": "Quiz vom {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

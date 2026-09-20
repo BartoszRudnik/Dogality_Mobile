@@ -860,6 +860,36 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡La adopción estará disponible próximamente!';
 
   @override
+  String get myDogsTitle => 'Mis perros';
+
+  @override
+  String get myDogsGuestTitle => 'El progreso de tu perro, en un solo lugar.';
+
+  @override
+  String get myDogsGuestDescription =>
+      'Guarda entrenamiento personalizado, rutinas diarias e hitos de cada perro que cuidas.';
+
+  @override
+  String get myDogsSignIn => 'Inicia sesión para añadir a tu perro';
+
+  @override
+  String get myDogsFirstDogFree => 'Tu primer perro y plan inicial son gratis.';
+
+  @override
+  String get myDogsEmptyTitle =>
+      'Empieza una rutina que tu perro pueda disfrutar.';
+
+  @override
+  String get myDogsEmptyDescription =>
+      'Añade a tu perro para obtener un plan diario personalizado, seguimiento del progreso y pequeños logros que celebrar.';
+
+  @override
+  String get myDogsAdd => 'Añadir a mi perro';
+
+  @override
+  String get myDogsAddAnother => 'Añadir otro perro';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Fecha del quiz: $date';
   }

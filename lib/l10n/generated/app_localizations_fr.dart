@@ -860,6 +860,37 @@ class AppLocalizationsFr extends AppLocalizations {
       'La fonctionnalité d adoption arrive bientôt !';
 
   @override
+  String get myDogsTitle => 'Mes chiens';
+
+  @override
+  String get myDogsGuestTitle => 'Les progrès de votre chien, au même endroit.';
+
+  @override
+  String get myDogsGuestDescription =>
+      'Enregistrez des entraînements personnalisés, des routines quotidiennes et les étapes importantes de chaque chien dont vous vous occupez.';
+
+  @override
+  String get myDogsSignIn => 'Connectez-vous pour ajouter votre chien';
+
+  @override
+  String get myDogsFirstDogFree =>
+      'Votre premier chien et votre plan de démarrage sont gratuits.';
+
+  @override
+  String get myDogsEmptyTitle =>
+      'Créez une routine que votre chien appréciera.';
+
+  @override
+  String get myDogsEmptyDescription =>
+      'Ajoutez votre chien pour obtenir un plan quotidien personnalisé, le suivi des progrès et de petites victoires à célébrer.';
+
+  @override
+  String get myDogsAdd => 'Ajouter mon chien';
+
+  @override
+  String get myDogsAddAnother => 'Ajouter un autre chien';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }

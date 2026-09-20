@@ -1489,6 +1489,60 @@ abstract class AppLocalizations {
   /// **'The adoption feature is coming soon!'**
   String get adoptionComingSoon;
 
+  /// No description provided for @myDogsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Dogs'**
+  String get myDogsTitle;
+
+  /// No description provided for @myDogsGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dog’s progress, in one place.'**
+  String get myDogsGuestTitle;
+
+  /// No description provided for @myDogsGuestDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save personalised training, daily routines and milestones for every dog you care about.'**
+  String get myDogsGuestDescription;
+
+  /// No description provided for @myDogsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to add your dog'**
+  String get myDogsSignIn;
+
+  /// No description provided for @myDogsFirstDogFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first dog and starter plan are free.'**
+  String get myDogsFirstDogFree;
+
+  /// No description provided for @myDogsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a routine your dog can enjoy.'**
+  String get myDogsEmptyTitle;
+
+  /// No description provided for @myDogsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your dog for a personalised daily plan, progress tracking and small wins worth celebrating.'**
+  String get myDogsEmptyDescription;
+
+  /// No description provided for @myDogsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my dog'**
+  String get myDogsAdd;
+
+  /// No description provided for @myDogsAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another dog'**
+  String get myDogsAddAnother;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:

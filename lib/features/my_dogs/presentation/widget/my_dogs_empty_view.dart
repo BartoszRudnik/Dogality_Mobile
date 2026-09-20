@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class MyDogsEmptyView extends StatelessWidget {
@@ -24,7 +25,7 @@ class MyDogsEmptyView extends StatelessWidget {
             const Text('🐾', style: TextStyle(fontSize: 56)),
             const SizedBox(height: 16),
             Text(
-              'Start a routine your dog can enjoy.',
+              context.l10n.myDogsEmptyTitle,
               textAlign: TextAlign.center,
               style: textTheme.bodyMedium?.copyWith(
                 fontSize: 16,
@@ -33,7 +34,7 @@ class MyDogsEmptyView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Add your dog for a personalised daily plan, progress tracking and small wins worth celebrating.',
+              context.l10n.myDogsEmptyDescription,
               style: textTheme.bodyMedium?.copyWith(
                 fontSize: 16,
               ),
@@ -46,11 +47,11 @@ class MyDogsEmptyView extends StatelessWidget {
               FilledButton.icon(
                 onPressed: onAddDog,
                 icon: const Icon(Icons.add),
-                label: const Text('Add my dog'),
+                label: Text(context.l10n.myDogsAdd),
               ),
             const SizedBox(height: 12),
             Text(
-              'Your first dog and starter plan are free.',
+              context.l10n.myDogsFirstDogFree,
               style: textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),
