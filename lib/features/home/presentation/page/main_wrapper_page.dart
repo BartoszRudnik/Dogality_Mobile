@@ -8,6 +8,7 @@ import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
 import 'package:dogality/features/my_dogs/presentation/page/my_dogs_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,8 +37,8 @@ class MainWrapperPage extends HookWidget {
     Future<void> onItemTapped(int index) async {
       if (index == 2 && !sl<UpdateService>().isAdoptionEnabled) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('The adoption feature is comming soon!'),
+          SnackBar(
+            content: Text(context.l10n.adoptionComingSoon),
           ),
         );
         return;
@@ -96,34 +97,37 @@ class MainWrapperPage extends HookWidget {
           indicatorColor: indicatorColor,
           elevation: 0,
           shadowColor: Colors.transparent,
-          destinations: const [
+          destinations: [
             NavigationDestination(
-              icon: Icon(Icons.pets_outlined),
-              selectedIcon: Icon(Icons.pets, color: selectedIconColor),
-              label: 'Quiz',
+              icon: const Icon(Icons.pets_outlined),
+              selectedIcon: const Icon(Icons.pets, color: selectedIconColor),
+              label: context.l10n.navQuiz,
             ),
             NavigationDestination(
-              icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore, color: selectedIconColor),
-              label: 'Explore',
+              icon: const Icon(Icons.explore_outlined),
+              selectedIcon: const Icon(Icons.explore, color: selectedIconColor),
+              label: context.l10n.navExplore,
             ),
             NavigationDestination(
-              icon: Icon(Icons.favorite_border),
-              selectedIcon: Icon(Icons.favorite, color: selectedIconColor),
-              label: 'Adopt',
+              icon: const Icon(Icons.favorite_border),
+              selectedIcon: const Icon(
+                Icons.favorite,
+                color: selectedIconColor,
+              ),
+              label: context.l10n.navAdopt,
             ),
             NavigationDestination(
-              icon: Icon(Icons.workspace_premium_outlined),
-              selectedIcon: Icon(
+              icon: const Icon(Icons.workspace_premium_outlined),
+              selectedIcon: const Icon(
                 Icons.workspace_premium,
                 color: selectedIconColor,
               ),
-              label: 'My Dogs',
+              label: context.l10n.navMyDogs,
             ),
             NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person, color: selectedIconColor),
-              label: 'Profile',
+              icon: const Icon(Icons.person_outline),
+              selectedIcon: const Icon(Icons.person, color: selectedIconColor),
+              label: context.l10n.navProfile,
             ),
           ],
         ),

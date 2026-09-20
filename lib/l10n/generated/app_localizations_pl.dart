@@ -835,6 +835,24 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get navQuiz => 'Quiz';
+
+  @override
+  String get navExplore => 'Odkrywaj';
+
+  @override
+  String get navAdopt => 'Adoptuj';
+
+  @override
+  String get navMyDogs => 'Moje psy';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String get adoptionComingSoon => 'Funkcja adopcji będzie dostępna wkrótce!';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }
