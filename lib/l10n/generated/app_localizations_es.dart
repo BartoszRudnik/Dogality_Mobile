@@ -1444,4 +1444,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String trainingSessionsCompleted(int completed, int total) {
     return '$completed/$total sesiones completadas';
   }
+
+  @override
+  String get familyQuizParticipantWaitingStatus => 'Esperando';
+
+  @override
+  String get familyQuizParticipantInProgress => 'En curso';
+
+  @override
+  String get familyQuizParticipantDone => 'Listo';
+
+  @override
+  String familyQuizParticipantYou(Object name) {
+    return '$name (tú)';
+  }
+
+  @override
+  String get familyQuizRemoveParticipant => 'Eliminar participante';
+
+  @override
+  String familyQuizTradeOff(Object warning) {
+    return 'Compromiso: $warning';
+  }
+
+  @override
+  String get familyQuizAlternativeDescription =>
+      'Una alternativa sólida si este equilibrio encaja con vuestra familia.';
+
+  @override
+  String get familyQuizViewBreedDetails => 'Ver detalles de la raza';
+
+  @override
+  String familyQuizUnavailableBreedDescription(
+    Object breedName,
+    int percentage,
+  ) {
+    return '$breedName tiene una coincidencia familiar del $percentage%. Sus detalles no están disponibles ahora mismo, pero vuestro resultado familiar está guardado.';
+  }
 }
