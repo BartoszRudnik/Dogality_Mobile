@@ -1183,4 +1183,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authPrivacyPolicySentenceEnd => 'Privacy Policy.';
+
+  @override
+  String get profileAccountSecured => 'Account secured';
+
+  @override
+  String get profileLogOut => 'Log out';
+
+  @override
+  String get profileLogOutTitle => 'Log out?';
+
+  @override
+  String get profileLogOutDescription => 'Are you sure you want to log out?';
+
+  @override
+  String get profileConfirm => 'Confirm';
+
+  @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete account?';
+
+  @override
+  String get profileDeleteAccountPermanent =>
+      'This action is permanent and cannot be undone.';
+
+  @override
+  String get profileActiveSubscriptionWarning =>
+      'An active subscription was found. Cancel it in Apple Subscription Settings before deleting your account to avoid future charges.';
+
+  @override
+  String get profileSubscriptionWarning =>
+      'Deleting your Dogality account does not cancel Apple subscriptions. If you have one, cancel it in Apple Subscription Settings to avoid future charges.';
+
+  @override
+  String profileUnusedCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'credits',
+      one: 'credit',
+    );
+    return 'You have $count unused $_temp0 that will be permanently lost.';
+  }
+
+  @override
+  String get profileManageSubscription => 'Manage subscription';
+
+  @override
+  String get profilePurchases => 'PURCHASES';
+
+  @override
+  String get profileDecisionBundleActive => 'Decision Bundle (Active)';
+
+  @override
+  String get profileUnlimitedComparisons => 'Unlimited AI comparisons';
+
+  @override
+  String get profileAvailableCredits => 'Available report credits';
+
+  @override
+  String get profileManageSubscriptionError =>
+      'Could not open Apple Subscription Settings.';
+
+  @override
+  String get profileDeletingAccount => 'Deleting your account…';
+
+  @override
+  String get profileAccountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get profileDeleteAccountFailed =>
+      'We could not delete your account. Check your connection and try again.';
 }

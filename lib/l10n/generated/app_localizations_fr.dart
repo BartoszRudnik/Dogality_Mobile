@@ -1202,4 +1202,78 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authPrivacyPolicySentenceEnd => 'Politique de confidentialité.';
+
+  @override
+  String get profileAccountSecured => 'Compte sécurisé';
+
+  @override
+  String get profileLogOut => 'Se déconnecter';
+
+  @override
+  String get profileLogOutTitle => 'Se déconnecter ?';
+
+  @override
+  String get profileLogOutDescription =>
+      'Voulez-vous vraiment vous déconnecter ?';
+
+  @override
+  String get profileConfirm => 'Confirmer';
+
+  @override
+  String get profileDeleteAccount => 'Supprimer le compte';
+
+  @override
+  String get profileDeleteAccountTitle => 'Supprimer le compte ?';
+
+  @override
+  String get profileDeleteAccountPermanent =>
+      'Cette action est définitive et ne peut pas être annulée.';
+
+  @override
+  String get profileActiveSubscriptionWarning =>
+      'Un abonnement actif a été détecté. Annulez-le dans les réglages des abonnements Apple avant de supprimer votre compte afin d éviter tout prélèvement futur.';
+
+  @override
+  String get profileSubscriptionWarning =>
+      'La suppression de votre compte Dogality n annule pas les abonnements Apple. Si vous en avez un, annulez-le dans les réglages des abonnements Apple afin d éviter tout prélèvement futur.';
+
+  @override
+  String profileUnusedCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'crédits inutilisés',
+      one: 'crédit inutilisé',
+    );
+    return 'Vous avez $count $_temp0 qui seront définitivement perdus.';
+  }
+
+  @override
+  String get profileManageSubscription => 'Gérer l abonnement';
+
+  @override
+  String get profilePurchases => 'ACHATS';
+
+  @override
+  String get profileDecisionBundleActive => 'Pack décision (actif)';
+
+  @override
+  String get profileUnlimitedComparisons => 'Comparaisons IA illimitées';
+
+  @override
+  String get profileAvailableCredits => 'Crédits de rapport disponibles';
+
+  @override
+  String get profileManageSubscriptionError =>
+      'Impossible d ouvrir les réglages des abonnements Apple.';
+
+  @override
+  String get profileDeletingAccount => 'Suppression de votre compte…';
+
+  @override
+  String get profileAccountDeleted => 'Votre compte a été supprimé.';
+
+  @override
+  String get profileDeleteAccountFailed =>
+      'Nous n avons pas pu supprimer votre compte. Vérifiez votre connexion et réessayez.';
 }
