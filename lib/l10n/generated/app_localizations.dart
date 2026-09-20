@@ -2118,6 +2118,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy Policy.'**
   String get authPrivacyPolicySentenceEnd;
+
+  /// No description provided for @profileAccountSecured.
+  ///
+  /// In en, this message translates to:
+  /// **'Account secured'**
+  String get profileAccountSecured;
+
+  /// No description provided for @profileLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get profileLogOut;
+
+  /// No description provided for @profileLogOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get profileLogOutTitle;
+
+  /// No description provided for @profileLogOutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get profileLogOutDescription;
+
+  /// No description provided for @profileConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get profileConfirm;
+
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get profileDeleteAccount;
+
+  /// No description provided for @profileDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get profileDeleteAccountTitle;
+
+  /// No description provided for @profileDeleteAccountPermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'This action is permanent and cannot be undone.'**
+  String get profileDeleteAccountPermanent;
+
+  /// No description provided for @profileActiveSubscriptionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'An active subscription was found. Cancel it in Apple Subscription Settings before deleting your account to avoid future charges.'**
+  String get profileActiveSubscriptionWarning;
+
+  /// No description provided for @profileSubscriptionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your Dogality account does not cancel Apple subscriptions. If you have one, cancel it in Apple Subscription Settings to avoid future charges.'**
+  String get profileSubscriptionWarning;
+
+  /// No description provided for @profileUnusedCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} unused {count, plural, =1{credit} other{credits}} that will be permanently lost.'**
+  String profileUnusedCredits(int count);
+
+  /// No description provided for @profileManageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get profileManageSubscription;
+
+  /// No description provided for @profilePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'PURCHASES'**
+  String get profilePurchases;
+
+  /// No description provided for @profileDecisionBundleActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision Bundle (Active)'**
+  String get profileDecisionBundleActive;
+
+  /// No description provided for @profileUnlimitedComparisons.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited AI comparisons'**
+  String get profileUnlimitedComparisons;
+
+  /// No description provided for @profileAvailableCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Available report credits'**
+  String get profileAvailableCredits;
+
+  /// No description provided for @profileManageSubscriptionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Apple Subscription Settings.'**
+  String get profileManageSubscriptionError;
+
+  /// No description provided for @profileDeletingAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account…'**
+  String get profileDeletingAccount;
+
+  /// No description provided for @profileAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get profileAccountDeleted;
+
+  /// No description provided for @profileDeleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not delete your account. Check your connection and try again.'**
+  String get profileDeleteAccountFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -1199,4 +1199,77 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authPrivacyPolicySentenceEnd => 'Política de privacidad.';
+
+  @override
+  String get profileAccountSecured => 'Cuenta protegida';
+
+  @override
+  String get profileLogOut => 'Cerrar sesión';
+
+  @override
+  String get profileLogOutTitle => '¿Cerrar sesión?';
+
+  @override
+  String get profileLogOutDescription => '¿Seguro que quieres cerrar sesión?';
+
+  @override
+  String get profileConfirm => 'Confirmar';
+
+  @override
+  String get profileDeleteAccount => 'Eliminar cuenta';
+
+  @override
+  String get profileDeleteAccountTitle => '¿Eliminar cuenta?';
+
+  @override
+  String get profileDeleteAccountPermanent =>
+      'Esta acción es permanente y no se puede deshacer.';
+
+  @override
+  String get profileActiveSubscriptionWarning =>
+      'Se encontró una suscripción activa. Cancélala en Ajustes de suscripciones de Apple antes de eliminar tu cuenta para evitar futuros cobros.';
+
+  @override
+  String get profileSubscriptionWarning =>
+      'Eliminar tu cuenta de Dogality no cancela las suscripciones de Apple. Si tienes una, cancélala en Ajustes de suscripciones de Apple para evitar futuros cobros.';
+
+  @override
+  String profileUnusedCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'créditos sin usar',
+      one: 'crédito sin usar',
+    );
+    return 'Tienes $count $_temp0 que se perderán permanentemente.';
+  }
+
+  @override
+  String get profileManageSubscription => 'Gestionar suscripción';
+
+  @override
+  String get profilePurchases => 'COMPRAS';
+
+  @override
+  String get profileDecisionBundleActive => 'Paquete de decisión (activo)';
+
+  @override
+  String get profileUnlimitedComparisons => 'Comparaciones con IA ilimitadas';
+
+  @override
+  String get profileAvailableCredits => 'Créditos de informes disponibles';
+
+  @override
+  String get profileManageSubscriptionError =>
+      'No se pudo abrir Ajustes de suscripciones de Apple.';
+
+  @override
+  String get profileDeletingAccount => 'Eliminando tu cuenta…';
+
+  @override
+  String get profileAccountDeleted => 'Tu cuenta se ha eliminado.';
+
+  @override
+  String get profileDeleteAccountFailed =>
+      'No pudimos eliminar tu cuenta. Comprueba tu conexión e inténtalo de nuevo.';
 }

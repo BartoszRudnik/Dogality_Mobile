@@ -1191,4 +1191,79 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get authPrivacyPolicySentenceEnd => 'Politykę prywatności.';
+
+  @override
+  String get profileAccountSecured => 'Konto zabezpieczone';
+
+  @override
+  String get profileLogOut => 'Wyloguj się';
+
+  @override
+  String get profileLogOutTitle => 'Wylogować się?';
+
+  @override
+  String get profileLogOutDescription => 'Czy na pewno chcesz się wylogować?';
+
+  @override
+  String get profileConfirm => 'Potwierdź';
+
+  @override
+  String get profileDeleteAccount => 'Usuń konto';
+
+  @override
+  String get profileDeleteAccountTitle => 'Usunąć konto?';
+
+  @override
+  String get profileDeleteAccountPermanent =>
+      'Ta czynność jest trwała i nie można jej cofnąć.';
+
+  @override
+  String get profileActiveSubscriptionWarning =>
+      'Wykryto aktywną subskrypcję. Anuluj ją w ustawieniach subskrypcji Apple przed usunięciem konta, aby uniknąć przyszłych opłat.';
+
+  @override
+  String get profileSubscriptionWarning =>
+      'Usunięcie konta Dogality nie anuluje subskrypcji Apple. Jeśli ją masz, anuluj ją w ustawieniach subskrypcji Apple, aby uniknąć przyszłych opłat.';
+
+  @override
+  String profileUnusedCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'niewykorzystanego kredytu',
+      many: 'niewykorzystanych kredytów',
+      few: 'niewykorzystane kredyty',
+      one: 'niewykorzystany kredyt',
+    );
+    return 'Masz $count $_temp0, które zostaną bezpowrotnie utracone.';
+  }
+
+  @override
+  String get profileManageSubscription => 'Zarządzaj subskrypcją';
+
+  @override
+  String get profilePurchases => 'ZAKUPY';
+
+  @override
+  String get profileDecisionBundleActive => 'Pakiet decyzji (aktywny)';
+
+  @override
+  String get profileUnlimitedComparisons => 'Nielimitowane porównania AI';
+
+  @override
+  String get profileAvailableCredits => 'Dostępne kredyty raportów';
+
+  @override
+  String get profileManageSubscriptionError =>
+      'Nie udało się otworzyć ustawień subskrypcji Apple.';
+
+  @override
+  String get profileDeletingAccount => 'Usuwanie konta…';
+
+  @override
+  String get profileAccountDeleted => 'Twoje konto zostało usunięte.';
+
+  @override
+  String get profileDeleteAccountFailed =>
+      'Nie udało się usunąć konta. Sprawdź połączenie i spróbuj ponownie.';
 }

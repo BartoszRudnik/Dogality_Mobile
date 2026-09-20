@@ -1203,4 +1203,77 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get authPrivacyPolicySentenceEnd => 'Datenschutzerklärung.';
+
+  @override
+  String get profileAccountSecured => 'Konto geschützt';
+
+  @override
+  String get profileLogOut => 'Abmelden';
+
+  @override
+  String get profileLogOutTitle => 'Abmelden?';
+
+  @override
+  String get profileLogOutDescription => 'Möchtest du dich wirklich abmelden?';
+
+  @override
+  String get profileConfirm => 'Bestätigen';
+
+  @override
+  String get profileDeleteAccount => 'Konto löschen';
+
+  @override
+  String get profileDeleteAccountTitle => 'Konto löschen?';
+
+  @override
+  String get profileDeleteAccountPermanent =>
+      'Diese Aktion ist dauerhaft und kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get profileActiveSubscriptionWarning =>
+      'Ein aktives Abonnement wurde gefunden. Kündige es vor dem Löschen deines Kontos in den Apple-Abonnementeinstellungen, um zukünftige Kosten zu vermeiden.';
+
+  @override
+  String get profileSubscriptionWarning =>
+      'Das Löschen deines Dogality-Kontos beendet Apple-Abonnements nicht. Falls du eines hast, kündige es in den Apple-Abonnementeinstellungen, um zukünftige Kosten zu vermeiden.';
+
+  @override
+  String profileUnusedCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gutschriften',
+      one: 'Gutschrift',
+    );
+    return 'Du hast $count ungenutzte $_temp0, die dauerhaft verloren gehen.';
+  }
+
+  @override
+  String get profileManageSubscription => 'Abonnement verwalten';
+
+  @override
+  String get profilePurchases => 'KÄUFE';
+
+  @override
+  String get profileDecisionBundleActive => 'Entscheidungspaket (aktiv)';
+
+  @override
+  String get profileUnlimitedComparisons => 'Unbegrenzte KI-Vergleiche';
+
+  @override
+  String get profileAvailableCredits => 'Verfügbare Berichtsguthaben';
+
+  @override
+  String get profileManageSubscriptionError =>
+      'Apple-Abonnementeinstellungen konnten nicht geöffnet werden.';
+
+  @override
+  String get profileDeletingAccount => 'Dein Konto wird gelöscht…';
+
+  @override
+  String get profileAccountDeleted => 'Dein Konto wurde gelöscht.';
+
+  @override
+  String get profileDeleteAccountFailed =>
+      'Dein Konto konnte nicht gelöscht werden. Prüfe deine Verbindung und versuche es erneut.';
 }
