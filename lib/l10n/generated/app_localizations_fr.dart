@@ -1102,4 +1102,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get addDogSave => 'Enregistrer';
+
+  @override
+  String get myDogsAddAnotherProfileTitle => 'Ajouter un autre profil';
+
+  @override
+  String get myDogsAdditionalProfileDescription =>
+      'Votre profil de chien gratuit est déjà utilisé. Vous pouvez toujours explorer les routines des races que vous envisagez.';
+
+  @override
+  String get myDogsExploreBreed => 'Explorer une autre race';
+
+  @override
+  String get myDogsFreePlanningProfile =>
+      'Profil de préparation gratuit · sans suivi des progrès';
+
+  @override
+  String get myDogsAddPremium => 'Ajouter un autre chien avec Premium';
+
+  @override
+  String get myDogsEditProfile => 'Modifier le profil';
+
+  @override
+  String get myDogsRemove => 'Supprimer';
+
+  @override
+  String myDogsRemoveTitle(Object dogName) {
+    return 'Supprimer $dogName ?';
+  }
+
+  @override
+  String get myDogsRemoveDescription =>
+      'Le profil sera supprimé. Les races enregistrées ne seront pas affectées.';
+
+  @override
+  String myDogsRemovedInSeconds(Object dogName) {
+    return '$dogName sera supprimé dans 5 secondes.';
+  }
+
+  @override
+  String get myDogsUndo => 'ANNULER';
 }

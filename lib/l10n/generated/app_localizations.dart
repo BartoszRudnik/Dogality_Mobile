@@ -1938,6 +1938,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get addDogSave;
+
+  /// No description provided for @myDogsAddAnotherProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another profile'**
+  String get myDogsAddAnotherProfileTitle;
+
+  /// No description provided for @myDogsAdditionalProfileDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free dog profile is already in use. You can still explore routines for breeds you are considering.'**
+  String get myDogsAdditionalProfileDescription;
+
+  /// No description provided for @myDogsExploreBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore another breed'**
+  String get myDogsExploreBreed;
+
+  /// No description provided for @myDogsFreePlanningProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Free planning profile · no progress tracking'**
+  String get myDogsFreePlanningProfile;
+
+  /// No description provided for @myDogsAddPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another dog with Premium'**
+  String get myDogsAddPremium;
+
+  /// No description provided for @myDogsEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get myDogsEditProfile;
+
+  /// No description provided for @myDogsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get myDogsRemove;
+
+  /// No description provided for @myDogsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {dogName}?'**
+  String myDogsRemoveTitle(Object dogName);
+
+  /// No description provided for @myDogsRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove the profile. Saved breeds are not affected.'**
+  String get myDogsRemoveDescription;
+
+  /// No description provided for @myDogsRemovedInSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName} will be removed in 5 seconds.'**
+  String myDogsRemovedInSeconds(Object dogName);
+
+  /// No description provided for @myDogsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'UNDO'**
+  String get myDogsUndo;
 }
 
 class _AppLocalizationsDelegate

@@ -167,21 +167,17 @@ class MyDogsScreen extends HookWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Add another profile',
+              sheetContext.l10n.myDogsAddAnotherProfileTitle,
               style: Theme.of(sheetContext).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Your free dog profile is already in use. You can still explore routines for breeds you are considering.',
-            ),
+            Text(sheetContext.l10n.myDogsAdditionalProfileDescription),
             const SizedBox(height: 20),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.favorite_border),
-              title: const Text('Explore another breed'),
-              subtitle: const Text(
-                'Free planning profile · no progress tracking',
-              ),
+              title: Text(sheetContext.l10n.myDogsExploreBreed),
+              subtitle: Text(sheetContext.l10n.myDogsFreePlanningProfile),
               onTap: () => Navigator.of(sheetContext).pop(
                 _AdditionalProfileChoice.considering,
               ),
@@ -192,7 +188,7 @@ class MyDogsScreen extends HookWidget {
                 _AdditionalProfileChoice.premiumDog,
               ),
               icon: const Icon(Icons.lock_outline),
-              label: const Text('Add another dog with Premium'),
+              label: Text(sheetContext.l10n.myDogsAddPremium),
             ),
           ],
         ),

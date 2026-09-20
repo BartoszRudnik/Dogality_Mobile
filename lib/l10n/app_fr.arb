@@ -340,5 +340,18 @@
   "addDogAgeAdult": "Adulte · 4–7 ans",
   "addDogAgeSenior": "Senior · 8 ans et plus",
   "addDogBack": "Retour",
-  "addDogSave": "Enregistrer"
+  "addDogSave": "Enregistrer",
+  "myDogsAddAnotherProfileTitle": "Ajouter un autre profil",
+  "myDogsAdditionalProfileDescription": "Votre profil de chien gratuit est déjà utilisé. Vous pouvez toujours explorer les routines des races que vous envisagez.",
+  "myDogsExploreBreed": "Explorer une autre race",
+  "myDogsFreePlanningProfile": "Profil de préparation gratuit · sans suivi des progrès",
+  "myDogsAddPremium": "Ajouter un autre chien avec Premium",
+  "myDogsEditProfile": "Modifier le profil",
+  "myDogsRemove": "Supprimer",
+  "myDogsRemoveTitle": "Supprimer {dogName} ?",
+  "@myDogsRemoveTitle": {"placeholders": {"dogName": {}}},
+  "myDogsRemoveDescription": "Le profil sera supprimé. Les races enregistrées ne seront pas affectées.",
+  "myDogsRemovedInSeconds": "{dogName} sera supprimé dans 5 secondes.",
+  "@myDogsRemovedInSeconds": {"placeholders": {"dogName": {}}},
+  "myDogsUndo": "ANNULER"
 }

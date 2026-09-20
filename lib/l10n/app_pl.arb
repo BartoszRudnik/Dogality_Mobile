@@ -340,5 +340,18 @@
   "addDogAgeAdult": "Dorosły · 4–7 lat",
   "addDogAgeSenior": "Senior · 8+ lat",
   "addDogBack": "Wstecz",
-  "addDogSave": "Zapisz"
+  "addDogSave": "Zapisz",
+  "myDogsAddAnotherProfileTitle": "Dodaj kolejny profil",
+  "myDogsAdditionalProfileDescription": "Twój bezpłatny profil psa jest już wykorzystany. Nadal możesz przeglądać rutyny dla rozważanych ras.",
+  "myDogsExploreBreed": "Poznaj inną rasę",
+  "myDogsFreePlanningProfile": "Bezpłatny profil planowania · bez śledzenia postępów",
+  "myDogsAddPremium": "Dodaj kolejnego psa z Premium",
+  "myDogsEditProfile": "Edytuj profil",
+  "myDogsRemove": "Usuń",
+  "myDogsRemoveTitle": "Usunąć profil {dogName}?",
+  "@myDogsRemoveTitle": {"placeholders": {"dogName": {}}},
+  "myDogsRemoveDescription": "Profil zostanie usunięty. Zapisane rasy pozostaną bez zmian.",
+  "myDogsRemovedInSeconds": "Profil {dogName} zostanie usunięty za 5 sekund.",
+  "@myDogsRemovedInSeconds": {"placeholders": {"dogName": {}}},
+  "myDogsUndo": "COFNIJ"
 }
