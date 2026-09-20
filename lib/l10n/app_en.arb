@@ -450,5 +450,17 @@
   "trainingRoutinePreview": "{days}-day routine preview",
   "@trainingRoutinePreview": {"placeholders": {"days": {"type": "int"}}},
   "trainingSessionsCompleted": "{completed}/{total} sessions completed",
-  "@trainingSessionsCompleted": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}}
+  "@trainingSessionsCompleted": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}},
+  "familyQuizParticipantWaitingStatus": "Waiting",
+  "familyQuizParticipantInProgress": "In progress",
+  "familyQuizParticipantDone": "Done",
+  "familyQuizParticipantYou": "{name} (you)",
+  "@familyQuizParticipantYou": {"placeholders": {"name": {}}},
+  "familyQuizRemoveParticipant": "Remove participant",
+  "familyQuizTradeOff": "Trade-off: {warning}",
+  "@familyQuizTradeOff": {"placeholders": {"warning": {}}},
+  "familyQuizAlternativeDescription": "A strong alternative if this balance feels right for your family.",
+  "familyQuizViewBreedDetails": "View breed details",
+  "familyQuizUnavailableBreedDescription": "{breedName} is a {percentage}% family match. Its breed details are unavailable right now, but your family result is saved.",
+  "@familyQuizUnavailableBreedDescription": {"placeholders": {"breedName": {}, "percentage": {"type": "int"}}}
 }

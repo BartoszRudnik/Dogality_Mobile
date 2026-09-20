@@ -7,6 +7,7 @@ import 'package:dogality/features/breed_details/presentation/page/breed_details_
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -111,7 +112,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      '${match.matchPercentage}% Match',
+                      context.l10n.resultsMatch(match.matchPercentage),
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -137,8 +138,10 @@ class FamilyQuizBreedResultCard extends HookWidget {
                     const SizedBox(height: 6),
                     Text(
                       match.warnings.isNotEmpty
-                          ? 'Trade-off: ${match.warnings.first}'
-                          : 'A strong alternative if this balance feels right for your family.',
+                          ? context.l10n.familyQuizTradeOff(
+                              match.warnings.first,
+                            )
+                          : context.l10n.familyQuizAlternativeDescription,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: isDark ? Colors.grey[300] : Colors.grey[700],
                         height: 1.3,
@@ -209,7 +212,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                   Row(
                     children: [
                       Text(
-                        'View breed details',
+                        context.l10n.familyQuizViewBreedDetails,
                         style: theme.textTheme.labelLarge?.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700,
@@ -250,7 +253,10 @@ class _UnavailableBreedResultCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
     ),
     child: Text(
-      '$breedName is a $matchPercentage% family match. Its breed details are unavailable right now, but your family result is saved.',
+      context.l10n.familyQuizUnavailableBreedDescription(
+        breedName,
+        matchPercentage,
+      ),
       style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.35),
     ),
   );

@@ -450,5 +450,17 @@
   "trainingRoutinePreview": "Aperçu de la routine de {days} jours",
   "@trainingRoutinePreview": {"placeholders": {"days": {"type": "int"}}},
   "trainingSessionsCompleted": "{completed}/{total} séances terminées",
-  "@trainingSessionsCompleted": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}}
+  "@trainingSessionsCompleted": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}},
+  "familyQuizParticipantWaitingStatus": "En attente",
+  "familyQuizParticipantInProgress": "En cours",
+  "familyQuizParticipantDone": "Terminé",
+  "familyQuizParticipantYou": "{name} (vous)",
+  "@familyQuizParticipantYou": {"placeholders": {"name": {}}},
+  "familyQuizRemoveParticipant": "Supprimer le participant",
+  "familyQuizTradeOff": "Compromis : {warning}",
+  "@familyQuizTradeOff": {"placeholders": {"warning": {}}},
+  "familyQuizAlternativeDescription": "Une alternative solide si cet équilibre convient à votre famille.",
+  "familyQuizViewBreedDetails": "Voir les détails de la race",
+  "familyQuizUnavailableBreedDescription": "{breedName} est une correspondance familiale à {percentage} %. Ses détails ne sont pas disponibles pour le moment, mais votre résultat familial est enregistré.",
+  "@familyQuizUnavailableBreedDescription": {"placeholders": {"breedName": {}, "percentage": {"type": "int"}}}
 }

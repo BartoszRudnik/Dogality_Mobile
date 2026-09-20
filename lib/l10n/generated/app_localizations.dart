@@ -2520,6 +2520,63 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{completed}/{total} sessions completed'**
   String trainingSessionsCompleted(int completed, int total);
+
+  /// No description provided for @familyQuizParticipantWaitingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get familyQuizParticipantWaitingStatus;
+
+  /// No description provided for @familyQuizParticipantInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get familyQuizParticipantInProgress;
+
+  /// No description provided for @familyQuizParticipantDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get familyQuizParticipantDone;
+
+  /// No description provided for @familyQuizParticipantYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String familyQuizParticipantYou(Object name);
+
+  /// No description provided for @familyQuizRemoveParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove participant'**
+  String get familyQuizRemoveParticipant;
+
+  /// No description provided for @familyQuizTradeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade-off: {warning}'**
+  String familyQuizTradeOff(Object warning);
+
+  /// No description provided for @familyQuizAlternativeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A strong alternative if this balance feels right for your family.'**
+  String get familyQuizAlternativeDescription;
+
+  /// No description provided for @familyQuizViewBreedDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View breed details'**
+  String get familyQuizViewBreedDetails;
+
+  /// No description provided for @familyQuizUnavailableBreedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} is a {percentage}% family match. Its breed details are unavailable right now, but your family result is saved.'**
+  String familyQuizUnavailableBreedDescription(
+    Object breedName,
+    int percentage,
+  );
 }
 
 class _AppLocalizationsDelegate
