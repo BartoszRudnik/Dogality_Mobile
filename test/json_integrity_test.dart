@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -153,6 +154,53 @@ void main() {
       }
     }
   });
+
+  test(
+    'localized quiz catalogs cover every question and answer value',
+    () async {
+      final questionIds = quizQuestions
+          .map((question) => question['id'] as String)
+          .toSet();
+
+      for (final locale in const ['de', 'es', 'fr', 'pl']) {
+        final file = File('assets/i18n/quiz/$locale.json');
+        expect(
+          file.existsSync(),
+          isTrue,
+          reason: 'Missing $locale quiz catalog',
+        );
+        final catalog = Map<String, dynamic>.from(
+          jsonDecode(await file.readAsString()) as Map,
+        );
+        expect(
+          catalog.keys.toSet(),
+          questionIds,
+          reason: '$locale question IDs',
+        );
+
+        for (final question in quizQuestions) {
+          final id = question['id'] as String;
+          final translation = Map<String, dynamic>.from(catalog[id] as Map);
+          expect((translation['title'] as String).trim(), isNotEmpty);
+          final options = Map<String, dynamic>.from(
+            translation['options'] as Map,
+          );
+          final expectedOptionValues = (question['options'] as List)
+              .map((option) => (option as Map)['value'].toString())
+              .toSet();
+          expect(
+            options.keys.toSet(),
+            expectedOptionValues,
+            reason: '$locale:$id answer values',
+          );
+          for (final label in options.values) {
+            expect(label, isA<String>(), reason: '$locale:$id label type');
+            expect((label as String).trim(), isNotEmpty);
+          }
+        }
+      }
+    },
+  );
 
   test('training_plans.json integrity check', () async {
     final file = File('assets/json/training_plans.json');

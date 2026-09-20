@@ -1,6 +1,7 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/features/family_quiz/presentation/constants/family_quiz_question_sets.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
 import 'package:dogality/features/quiz/presentation/widgets/quiz_header.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -18,172 +19,201 @@ class FamilyQuizInProgressScreen extends HookWidget {
   Widget build(BuildContext context) {
     final swiperController = useMemoized(CardSwiperController.new);
     final isSavingAnswer = useState(false);
+    final contentLocale = context.select<LocaleCubit, String>(
+      (cubit) => cubit.contentLanguageCode,
+    );
+    final localizedQuestionsFuture = useMemoized(
+      () => loadLocalizedQuizQuestions(contentLocale),
+      [contentLocale],
+    );
 
-    return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-      builder: (context, state) {
-        if (state is! FamilyQuizSessionInProgress) {
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: localizedQuestionsFuture,
+      builder: (context, questionsSnapshot) {
+        if (!questionsSnapshot.hasData) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
+        final localizedQuestions = questionsSnapshot.requireData;
 
-        return PopScope(
-          canPop: false,
-          onPopInvokedWithResult: (didPop, result) async {
-            if (didPop || !context.mounted) return;
-
-            final shouldLeave = await showDialog<bool>(
-              context: context,
-              builder: (dialogContext) => AlertDialog(
-                title: Text(context.l10n.familyQuizLeaveTitle),
-                content: Text(context.l10n.familyQuizLeaveDescription),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: Text(context.l10n.familyQuizStay),
-                  ),
-                  FilledButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(true),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                    ),
-                    child: Text(context.l10n.familyQuizLeave),
-                  ),
-                ],
-              ),
-            );
-
-            if (shouldLeave == true && context.mounted) {
-              await context.read<FamilyQuizSessionCubit>().leaveSession();
-              if (!context.mounted) return;
-              Navigator.of(context).pop();
+        return BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
+          builder: (context, state) {
+            if (state is! FamilyQuizSessionInProgress) {
+              return const Scaffold(
+                body: Center(
+                  child: CircularProgressIndicator(),
+                ),
+              );
             }
-          },
-          child: Scaffold(
-            appBar: AppBar(
-              elevation: 0,
-              backgroundColor: Colors.transparent,
-              title: Text(context.l10n.familyQuizTitle),
-            ),
-            body: SafeArea(
-              child: Column(
-                children: [
-                  QuizHeader(
-                    progress:
-                        (state.currentQuestionIndex + 1) / state.totalQuestions,
-                    currentIndex: state.currentQuestionIndex,
-                    quizQuestionsLength: state.totalQuestions,
+
+            return PopScope(
+              canPop: false,
+              onPopInvokedWithResult: (didPop, result) async {
+                if (didPop || !context.mounted) return;
+
+                final shouldLeave = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(context.l10n.familyQuizLeaveTitle),
+                    content: Text(context.l10n.familyQuizLeaveDescription),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(dialogContext).pop(false),
+                        child: Text(context.l10n.familyQuizStay),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.of(dialogContext).pop(true),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                        ),
+                        child: Text(context.l10n.familyQuizLeave),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    child: CardSwiper(
-                      isDisabled: true,
-                      controller: swiperController,
-                      cardsCount: state.totalQuestions,
-                      initialIndex: state.currentQuestionIndex,
-                      padding: const EdgeInsets.all(8),
-                      cardBuilder: (context, index, _, _) {
-                        final questionId = state.questionIds[index];
-                        final question = quizQuestions.firstWhere(
-                          (item) => item['id'] == questionId,
-                        );
+                );
 
-                        return Column(
-                          children: [
-                            if (index == 0 ||
-                                (!isFamilyQuizHouseholdQuestion(questionId) &&
-                                    isFamilyQuizHouseholdQuestion(
-                                      state.questionIds[index - 1],
-                                    )))
-                              _QuestionSectionLabel(
-                                isHousehold: isFamilyQuizHouseholdQuestion(
-                                  questionId,
-                                ),
-                              ),
-                            Expanded(
-                              child: Stack(
-                                children: [
-                                  AbsorbPointer(
-                                    absorbing: isSavingAnswer.value,
-                                    child: QuestionCard(
-                                      title: question['title'] as String,
-                                      type: question['type'] as String,
-                                      options:
-                                          List<Map<String, dynamic>>.from(
-                                            question['options']
-                                                as List<dynamic>,
-                                          ).map((option) {
-                                            return QuizOption(
-                                              label: option['label'] as String,
-                                              value: option['value'] as Object,
-                                              icon: option['icon'] as IconData?,
-                                            );
-                                          }).toList(),
-                                      onAnswerSelected: (value) async {
-                                        if (isSavingAnswer.value) return;
-                                        isSavingAnswer.value = true;
-                                        final familyQuizCubit = context
-                                            .read<FamilyQuizSessionCubit>();
+                if (shouldLeave == true && context.mounted) {
+                  await context.read<FamilyQuizSessionCubit>().leaveSession();
+                  if (!context.mounted) return;
+                  Navigator.of(context).pop();
+                }
+              },
+              child: Scaffold(
+                appBar: AppBar(
+                  elevation: 0,
+                  backgroundColor: Colors.transparent,
+                  title: Text(context.l10n.familyQuizTitle),
+                ),
+                body: SafeArea(
+                  child: Column(
+                    children: [
+                      QuizHeader(
+                        progress:
+                            (state.currentQuestionIndex + 1) /
+                            state.totalQuestions,
+                        currentIndex: state.currentQuestionIndex,
+                        quizQuestionsLength: state.totalQuestions,
+                      ),
+                      Expanded(
+                        child: CardSwiper(
+                          isDisabled: true,
+                          controller: swiperController,
+                          cardsCount: state.totalQuestions,
+                          initialIndex: state.currentQuestionIndex,
+                          padding: const EdgeInsets.all(8),
+                          cardBuilder: (context, index, _, _) {
+                            final questionId = state.questionIds[index];
+                            final question = localizedQuestions.firstWhere(
+                              (item) => item['id'] == questionId,
+                            );
 
-                                        await HapticFeedback.lightImpact();
-
-                                        final isLastQuestion =
-                                            state.isLastQuestion;
-                                        final wasSaved = await familyQuizCubit
-                                            .answerQuestion(
-                                              questionId:
-                                                  question['id'] as String,
-                                              answer: value,
-                                            );
-
-                                        if (!context.mounted) return;
-                                        if (!wasSaved) {
-                                          isSavingAnswer.value = false;
-                                          return;
-                                        }
-                                        if (!isLastQuestion) {
-                                          isSavingAnswer.value = false;
-                                          swiperController.swipe(
-                                            CardSwiperDirection.right,
-                                          );
-                                        }
-                                      },
+                            return Column(
+                              children: [
+                                if (index == 0 ||
+                                    (!isFamilyQuizHouseholdQuestion(
+                                          questionId,
+                                        ) &&
+                                        isFamilyQuizHouseholdQuestion(
+                                          state.questionIds[index - 1],
+                                        )))
+                                  _QuestionSectionLabel(
+                                    isHousehold: isFamilyQuizHouseholdQuestion(
+                                      questionId,
                                     ),
                                   ),
-                                  if (isSavingAnswer.value)
-                                    const Positioned.fill(
-                                      child: _SavingAnswerOverlay(),
-                                    ),
-                                ],
+                                Expanded(
+                                  child: Stack(
+                                    children: [
+                                      AbsorbPointer(
+                                        absorbing: isSavingAnswer.value,
+                                        child: QuestionCard(
+                                          title: question['title'] as String,
+                                          type: question['type'] as String,
+                                          options:
+                                              List<Map<String, dynamic>>.from(
+                                                question['options']
+                                                    as List<dynamic>,
+                                              ).map((option) {
+                                                return QuizOption(
+                                                  label:
+                                                      option['label'] as String,
+                                                  value:
+                                                      option['value'] as Object,
+                                                  icon:
+                                                      option['icon']
+                                                          as IconData?,
+                                                );
+                                              }).toList(),
+                                          onAnswerSelected: (value) async {
+                                            if (isSavingAnswer.value) return;
+                                            isSavingAnswer.value = true;
+                                            final familyQuizCubit = context
+                                                .read<FamilyQuizSessionCubit>();
+
+                                            await HapticFeedback.lightImpact();
+
+                                            final isLastQuestion =
+                                                state.isLastQuestion;
+                                            final wasSaved =
+                                                await familyQuizCubit
+                                                    .answerQuestion(
+                                                      questionId:
+                                                          question['id']
+                                                              as String,
+                                                      answer: value,
+                                                    );
+
+                                            if (!context.mounted) return;
+                                            if (!wasSaved) {
+                                              isSavingAnswer.value = false;
+                                              return;
+                                            }
+                                            if (!isLastQuestion) {
+                                              isSavingAnswer.value = false;
+                                              swiperController.swipe(
+                                                CardSwiperDirection.right,
+                                              );
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                      if (isSavingAnswer.value)
+                                        const Positioned.fill(
+                                          child: _SavingAnswerOverlay(),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                          isLoop: false,
+                          allowedSwipeDirection:
+                              const AllowedSwipeDirection.only(
+                                right: true,
                               ),
-                            ),
-                          ],
-                        );
-                      },
-                      isLoop: false,
-                      allowedSwipeDirection: const AllowedSwipeDirection.only(
-                        right: true,
+                        ),
                       ),
-                    ),
+                      if (state.currentQuestionIndex > 0)
+                        TextButton.icon(
+                          onPressed: () {
+                            swiperController.undo();
+                            context.read<FamilyQuizSessionCubit>().goBack();
+                          },
+                          icon: const Icon(Icons.undo_rounded, size: 18),
+                          label: Text(context.l10n.familyQuizPreviousQuestion),
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.primary,
+                          ),
+                        ),
+                      const SizedBox(height: 8),
+                    ],
                   ),
-                  if (state.currentQuestionIndex > 0)
-                    TextButton.icon(
-                      onPressed: () {
-                        swiperController.undo();
-                        context.read<FamilyQuizSessionCubit>().goBack();
-                      },
-                      icon: const Icon(Icons.undo_rounded, size: 18),
-                      label: Text(context.l10n.familyQuizPreviousQuestion),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                      ),
-                    ),
-                  const SizedBox(height: 8),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );
