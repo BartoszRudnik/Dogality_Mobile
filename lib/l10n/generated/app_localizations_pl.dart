@@ -883,6 +883,38 @@ class AppLocalizationsPl extends AppLocalizations {
   String get myDogsAddAnother => 'Dodaj kolejnego psa';
 
   @override
+  String get addDogBreed => 'Rasa';
+
+  @override
+  String get addDogSelectBreed => 'Wybierz rasę';
+
+  @override
+  String addDogSelectedBreed(Object breedName) {
+    return 'Wybrana rasa: $breedName';
+  }
+
+  @override
+  String get addDogProfilePurpose => 'Ten profil dotyczy';
+
+  @override
+  String get addDogMyDog => 'Mój pies';
+
+  @override
+  String get addDogConsidering => 'Rozważam tę rasę';
+
+  @override
+  String get addDogName => 'Imię psa';
+
+  @override
+  String get addDogExampleName => 'np. Buddy';
+
+  @override
+  String get addDogEnterName => 'Podaj imię';
+
+  @override
+  String get addDogNext => 'Dalej';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }

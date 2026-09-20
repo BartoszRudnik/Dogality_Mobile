@@ -875,6 +875,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myDogsAddAnother => 'Add another dog';
 
   @override
+  String get addDogBreed => 'Breed';
+
+  @override
+  String get addDogSelectBreed => 'Select a breed';
+
+  @override
+  String addDogSelectedBreed(Object breedName) {
+    return 'Selected breed: $breedName';
+  }
+
+  @override
+  String get addDogProfilePurpose => 'This profile is for';
+
+  @override
+  String get addDogMyDog => 'My dog';
+
+  @override
+  String get addDogConsidering => 'Considering';
+
+  @override
+  String get addDogName => 'Dog’s name';
+
+  @override
+  String get addDogExampleName => 'e.g. Buddy';
+
+  @override
+  String get addDogEnterName => 'Enter a name';
+
+  @override
+  String get addDogNext => 'Next';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }

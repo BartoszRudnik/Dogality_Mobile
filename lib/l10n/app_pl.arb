@@ -272,6 +272,17 @@
   "myDogsEmptyDescription": "Dodaj psa, aby otrzymać spersonalizowany plan dzienny, śledzenie postępów i małe sukcesy warte świętowania.",
   "myDogsAdd": "Dodaj mojego psa",
   "myDogsAddAnother": "Dodaj kolejnego psa",
+  "addDogBreed": "Rasa",
+  "addDogSelectBreed": "Wybierz rasę",
+  "addDogSelectedBreed": "Wybrana rasa: {breedName}",
+  "@addDogSelectedBreed": {"placeholders": {"breedName": {}}},
+  "addDogProfilePurpose": "Ten profil dotyczy",
+  "addDogMyDog": "Mój pies",
+  "addDogConsidering": "Rozważam tę rasę",
+  "addDogName": "Imię psa",
+  "addDogExampleName": "np. Buddy",
+  "addDogEnterName": "Podaj imię",
+  "addDogNext": "Dalej",
   "historyQuizDate": "Data quizu: {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

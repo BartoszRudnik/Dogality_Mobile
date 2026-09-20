@@ -272,6 +272,17 @@
   "myDogsEmptyDescription": "Ajoutez votre chien pour obtenir un plan quotidien personnalisé, le suivi des progrès et de petites victoires à célébrer.",
   "myDogsAdd": "Ajouter mon chien",
   "myDogsAddAnother": "Ajouter un autre chien",
+  "addDogBreed": "Race",
+  "addDogSelectBreed": "Choisir une race",
+  "addDogSelectedBreed": "Race sélectionnée : {breedName}",
+  "@addDogSelectedBreed": {"placeholders": {"breedName": {}}},
+  "addDogProfilePurpose": "Ce profil concerne",
+  "addDogMyDog": "Mon chien",
+  "addDogConsidering": "J’envisage cette race",
+  "addDogName": "Nom du chien",
+  "addDogExampleName": "ex. : Buddy",
+  "addDogEnterName": "Saisissez un nom",
+  "addDogNext": "Suivant",
   "historyQuizDate": "Quiz du {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

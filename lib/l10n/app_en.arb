@@ -272,6 +272,17 @@
   "myDogsEmptyDescription": "Add your dog for a personalised daily plan, progress tracking and small wins worth celebrating.",
   "myDogsAdd": "Add my dog",
   "myDogsAddAnother": "Add another dog",
+  "addDogBreed": "Breed",
+  "addDogSelectBreed": "Select a breed",
+  "addDogSelectedBreed": "Selected breed: {breedName}",
+  "@addDogSelectedBreed": {"placeholders": {"breedName": {}}},
+  "addDogProfilePurpose": "This profile is for",
+  "addDogMyDog": "My dog",
+  "addDogConsidering": "Considering",
+  "addDogName": "Dog’s name",
+  "addDogExampleName": "e.g. Buddy",
+  "addDogEnterName": "Enter a name",
+  "addDogNext": "Next",
   "historyQuizDate": "Quiz date {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

@@ -1543,6 +1543,66 @@ abstract class AppLocalizations {
   /// **'Add another dog'**
   String get myDogsAddAnother;
 
+  /// No description provided for @addDogBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed'**
+  String get addDogBreed;
+
+  /// No description provided for @addDogSelectBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a breed'**
+  String get addDogSelectBreed;
+
+  /// No description provided for @addDogSelectedBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected breed: {breedName}'**
+  String addDogSelectedBreed(Object breedName);
+
+  /// No description provided for @addDogProfilePurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is for'**
+  String get addDogProfilePurpose;
+
+  /// No description provided for @addDogMyDog.
+  ///
+  /// In en, this message translates to:
+  /// **'My dog'**
+  String get addDogMyDog;
+
+  /// No description provided for @addDogConsidering.
+  ///
+  /// In en, this message translates to:
+  /// **'Considering'**
+  String get addDogConsidering;
+
+  /// No description provided for @addDogName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dog’s name'**
+  String get addDogName;
+
+  /// No description provided for @addDogExampleName.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Buddy'**
+  String get addDogExampleName;
+
+  /// No description provided for @addDogEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get addDogEnterName;
+
+  /// No description provided for @addDogNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get addDogNext;
+
   /// No description provided for @historyQuizDate.
   ///
   /// In en, this message translates to:
