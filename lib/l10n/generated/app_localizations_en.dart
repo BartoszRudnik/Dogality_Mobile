@@ -846,6 +846,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adoptionComingSoon => 'The adoption feature is coming soon!';
 
   @override
+  String get myDogsTitle => 'My Dogs';
+
+  @override
+  String get myDogsGuestTitle => 'Your dog’s progress, in one place.';
+
+  @override
+  String get myDogsGuestDescription =>
+      'Save personalised training, daily routines and milestones for every dog you care about.';
+
+  @override
+  String get myDogsSignIn => 'Sign in to add your dog';
+
+  @override
+  String get myDogsFirstDogFree => 'Your first dog and starter plan are free.';
+
+  @override
+  String get myDogsEmptyTitle => 'Start a routine your dog can enjoy.';
+
+  @override
+  String get myDogsEmptyDescription =>
+      'Add your dog for a personalised daily plan, progress tracking and small wins worth celebrating.';
+
+  @override
+  String get myDogsAdd => 'Add my dog';
+
+  @override
+  String get myDogsAddAnother => 'Add another dog';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz date $date';
   }
