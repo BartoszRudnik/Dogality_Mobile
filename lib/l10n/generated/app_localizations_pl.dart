@@ -980,4 +980,117 @@ class AppLocalizationsPl extends AppLocalizations {
   String historyQuizDate(Object date) {
     return 'Data quizu: $date';
   }
+
+  @override
+  String get addDogPhotoSemantics => 'Dodaj lub zmień zdjęcie psa';
+
+  @override
+  String get addDogAddPhoto => 'Dodaj zdjęcie';
+
+  @override
+  String get addDogOptional => '(opcjonalnie)';
+
+  @override
+  String get addDogFirstFocus => 'Pierwszy cel na 7 dni';
+
+  @override
+  String get addDogFocusRequired =>
+      'Wybierz cel, nad którym chcesz pracować najpierw.';
+
+  @override
+  String get addDogFocusLeash => 'Spokojne chodzenie na smyczy';
+
+  @override
+  String get addDogFocusRecall => 'Pewne przywołanie';
+
+  @override
+  String get addDogFocusBarking => 'Mniej szczekania / spokojniejszy dom';
+
+  @override
+  String get addDogFocusAnxiety => 'Pewność siebie i spokój';
+
+  @override
+  String get addDogFocusObedience => 'Skupienie i kontrola impulsów';
+
+  @override
+  String get addDogFocusDescription =>
+      'Ustawimy ten plan jako pierwszy i dostosujemy go do Twoich postępów.';
+
+  @override
+  String get addDogExperience => 'Doświadczenie';
+
+  @override
+  String get addDogExperienceNew => 'Początkujący';
+
+  @override
+  String get addDogExperienceSome => 'Pewne';
+
+  @override
+  String get addDogExperienceConfident => 'Duże';
+
+  @override
+  String get addDogTimePerDay => 'Czas / dzień';
+
+  @override
+  String get addDogEnvironment => 'Twoje otoczenie';
+
+  @override
+  String get addDogEnvironmentApartment => 'Mieszkanie / miasto';
+
+  @override
+  String get addDogEnvironmentHouse => 'Dom / ogród';
+
+  @override
+  String get addDogEnvironmentMixed => 'Trochę obu';
+
+  @override
+  String get addDogAgeNotAdded => 'Nie podano wieku';
+
+  @override
+  String get addDogHowOld => 'Ile lat ma Twój pies?';
+
+  @override
+  String get addDogAddAge => 'Dodaj wiek';
+
+  @override
+  String get addDogSkipForNow => 'Pomiń na razie';
+
+  @override
+  String get addDogAgeLater => 'Możesz dodać to później w edycji profilu.';
+
+  @override
+  String get addDogAgeHint => 'Opcjonalne — pomaga dopasować rutynę.';
+
+  @override
+  String get addDogAgeEstimate => 'Szacowany wiek';
+
+  @override
+  String get addDogAgeExact => 'Dokładna data';
+
+  @override
+  String get addDogSelectBirthDate => 'Wybierz datę urodzenia';
+
+  @override
+  String get addDogApproximateAge => 'Przybliżony wiek';
+
+  @override
+  String get addDogAgeRangeHint => 'Wybierz przedział wieku';
+
+  @override
+  String get addDogAgePuppy => 'Szczeniak · poniżej 1 roku';
+
+  @override
+  String get addDogAgeYoung => 'Młody dorosły · 1–3 lata';
+
+  @override
+  String get addDogAgeAdult => 'Dorosły · 4–7 lat';
+
+  @override
+  String get addDogAgeSenior => 'Senior · 8+ lat';
+
+  @override
+  String get addDogBack => 'Wstecz';
+
+  @override
+  String get addDogSave => 'Zapisz';
 }

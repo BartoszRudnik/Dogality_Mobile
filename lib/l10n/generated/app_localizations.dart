@@ -1716,6 +1716,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quiz date {date}'**
   String historyQuizDate(Object date);
+
+  /// No description provided for @addDogPhotoSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or change dog photo'**
+  String get addDogPhotoSemantics;
+
+  /// No description provided for @addDogAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addDogAddPhoto;
+
+  /// No description provided for @addDogOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'(optional)'**
+  String get addDogOptional;
+
+  /// No description provided for @addDogFirstFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first 7-day focus'**
+  String get addDogFirstFocus;
+
+  /// No description provided for @addDogFocusRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the goal you want to work on first.'**
+  String get addDogFocusRequired;
+
+  /// No description provided for @addDogFocusLeash.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking nicely on leash'**
+  String get addDogFocusLeash;
+
+  /// No description provided for @addDogFocusRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable recall'**
+  String get addDogFocusRecall;
+
+  /// No description provided for @addDogFocusBarking.
+  ///
+  /// In en, this message translates to:
+  /// **'Less barking / calmer home'**
+  String get addDogFocusBarking;
+
+  /// No description provided for @addDogFocusAnxiety.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence and calm'**
+  String get addDogFocusAnxiety;
+
+  /// No description provided for @addDogFocusObedience.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus and impulse control'**
+  String get addDogFocusObedience;
+
+  /// No description provided for @addDogFocusDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We will put this plan first and adjust it as you progress.'**
+  String get addDogFocusDescription;
+
+  /// No description provided for @addDogExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get addDogExperience;
+
+  /// No description provided for @addDogExperienceNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get addDogExperienceNew;
+
+  /// No description provided for @addDogExperienceSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Some'**
+  String get addDogExperienceSome;
+
+  /// No description provided for @addDogExperienceConfident.
+  ///
+  /// In en, this message translates to:
+  /// **'Confident'**
+  String get addDogExperienceConfident;
+
+  /// No description provided for @addDogTimePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time / day'**
+  String get addDogTimePerDay;
+
+  /// No description provided for @addDogEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your environment'**
+  String get addDogEnvironment;
+
+  /// No description provided for @addDogEnvironmentApartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Apartment / city'**
+  String get addDogEnvironmentApartment;
+
+  /// No description provided for @addDogEnvironmentHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House / garden'**
+  String get addDogEnvironmentHouse;
+
+  /// No description provided for @addDogEnvironmentMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of both'**
+  String get addDogEnvironmentMixed;
+
+  /// No description provided for @addDogAgeNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Age not added'**
+  String get addDogAgeNotAdded;
+
+  /// No description provided for @addDogHowOld.
+  ///
+  /// In en, this message translates to:
+  /// **'How old is your dog?'**
+  String get addDogHowOld;
+
+  /// No description provided for @addDogAddAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Add age'**
+  String get addDogAddAge;
+
+  /// No description provided for @addDogSkipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get addDogSkipForNow;
+
+  /// No description provided for @addDogAgeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add this later from Edit profile.'**
+  String get addDogAgeLater;
+
+  /// No description provided for @addDogAgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — this helps tailor the routine.'**
+  String get addDogAgeHint;
+
+  /// No description provided for @addDogAgeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate age'**
+  String get addDogAgeEstimate;
+
+  /// No description provided for @addDogAgeExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact date'**
+  String get addDogAgeExact;
+
+  /// No description provided for @addDogSelectBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date of birth'**
+  String get addDogSelectBirthDate;
+
+  /// No description provided for @addDogApproximateAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate age'**
+  String get addDogApproximateAge;
+
+  /// No description provided for @addDogAgeRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an age range'**
+  String get addDogAgeRangeHint;
+
+  /// No description provided for @addDogAgePuppy.
+  ///
+  /// In en, this message translates to:
+  /// **'Puppy · under 1 year'**
+  String get addDogAgePuppy;
+
+  /// No description provided for @addDogAgeYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Young adult · 1–3 years'**
+  String get addDogAgeYoung;
+
+  /// No description provided for @addDogAgeAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult · 4–7 years'**
+  String get addDogAgeAdult;
+
+  /// No description provided for @addDogAgeSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior · 8+ years'**
+  String get addDogAgeSenior;
+
+  /// No description provided for @addDogBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get addDogBack;
+
+  /// No description provided for @addDogSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get addDogSave;
 }
 
 class _AppLocalizationsDelegate
