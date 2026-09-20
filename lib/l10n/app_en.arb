@@ -283,6 +283,12 @@
   "addDogExampleName": "e.g. Buddy",
   "addDogEnterName": "Enter a name",
   "addDogNext": "Next",
+  "breedStatsTitle": "Vital stats",
+  "breedStatEnergy": "Energy level",
+  "breedStatTrainability": "Trainability",
+  "breedStatKids": "Good with kids",
+  "breedStatSize": "Size",
+  "breedStatProtectiveness": "Protectiveness",
   "historyQuizDate": "Quiz date {date}",
   "@historyQuizDate": {"placeholders": {"date": {}}}
 }

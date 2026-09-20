@@ -923,6 +923,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addDogNext => 'Suivant';
 
   @override
+  String get breedStatsTitle => 'Caractéristiques clés';
+
+  @override
+  String get breedStatEnergy => 'Niveau d énergie';
+
+  @override
+  String get breedStatTrainability => 'Facilité d éducation';
+
+  @override
+  String get breedStatKids => 'Bon avec les enfants';
+
+  @override
+  String get breedStatSize => 'Taille';
+
+  @override
+  String get breedStatProtectiveness => 'Instinct protecteur';
+
+  @override
   String historyQuizDate(Object date) {
     return 'Quiz du $date';
   }
