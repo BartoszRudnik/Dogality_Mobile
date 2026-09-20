@@ -2496,6 +2496,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start today’s training'**
   String get trainingStartToday;
+
+  /// No description provided for @trainingNoPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No training plans are available for this dog yet.'**
+  String get trainingNoPlans;
+
+  /// No description provided for @trainingPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get trainingPremium;
+
+  /// No description provided for @trainingRoutinePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day routine preview'**
+  String trainingRoutinePreview(int days);
+
+  /// No description provided for @trainingSessionsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed}/{total} sessions completed'**
+  String trainingSessionsCompleted(int completed, int total);
 }
 
 class _AppLocalizationsDelegate

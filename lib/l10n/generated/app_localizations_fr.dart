@@ -1431,4 +1431,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trainingStartToday => 'Commencer l entraînement du jour';
+
+  @override
+  String get trainingNoPlans =>
+      'Aucun plan d éducation n est encore disponible pour ce chien.';
+
+  @override
+  String get trainingPremium => 'Premium';
+
+  @override
+  String trainingRoutinePreview(int days) {
+    return 'Aperçu de la routine de $days jours';
+  }
+
+  @override
+  String trainingSessionsCompleted(int completed, int total) {
+    return '$completed/$total séances terminées';
+  }
 }
