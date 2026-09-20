@@ -1474,4 +1474,78 @@ class AppLocalizationsPl extends AppLocalizations {
   ) {
     return '$breedName ma $percentage% rodzinnego dopasowania. Szczegóły rasy są teraz niedostępne, ale wynik rodzinny został zapisany.';
   }
+
+  @override
+  String familyQuizResultsSummary(int participants, int matches) {
+    return 'Członkowie rodziny: $participants · najlepsze dopasowania: $matches';
+  }
+
+  @override
+  String get familyQuizOtherCompromises => 'Inne dobre kompromisy';
+
+  @override
+  String get familyQuizOtherCompromisesDescription =>
+      'Każda opcja równoważy inną część preferencji Waszej rodziny.';
+
+  @override
+  String get familyQuizConflictsTitle => 'Różne preferencje rodziny';
+
+  @override
+  String get familyQuizNoSharedMatch => 'Brak wspólnego dopasowania';
+
+  @override
+  String get familyQuizNoSharedMatchDescription =>
+      'Odpowiedzi Waszego domu nie dały wiarygodnej wspólnej rekomendacji. Rozpocznijcie nową sesję, gdy będziecie gotowi wspólnie omówić największe kompromisy.';
+
+  @override
+  String get familyQuizWhyForEveryone => 'Dlaczego to działa dla wszystkich';
+
+  @override
+  String familyQuizStrongestNoReasons(Object breedName) {
+    return '$breedName najskuteczniej równoważy wspólne potrzeby domu i osobiste preferencje.';
+  }
+
+  @override
+  String familyQuizStrongestWithReasons(Object reasons, Object breedName) {
+    return '$reasons. Razem sprawiają, że $breedName jest Waszym najmocniejszym wspólnym dopasowaniem.';
+  }
+
+  @override
+  String get familyQuizSharedPlan => 'Wasz wspólny plan decyzji';
+
+  @override
+  String familyQuizSharedPlanDescription(
+    Object breedName,
+    int percentage,
+    int participants,
+  ) {
+    return '$breedName to Wasze rodzinne dopasowanie na poziomie $percentage%. Zobaczcie kompromisy i plan pierwszego roku przygotowany dla $participants osób.';
+  }
+
+  @override
+  String get familyQuizPreviewPlan => 'Zobacz rodzinny plan';
+
+  @override
+  String familyQuizConflictSummaryTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preferencji',
+      many: '$count preferencjach',
+      few: '$count preferencjach',
+      one: '1 preferencji',
+    );
+    return 'Wasza rodzina różni się w $_temp0';
+  }
+
+  @override
+  String familyQuizConflictSummaryDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'o tych różnicach',
+      one: 'o tej różnicy',
+    );
+    return 'Pamiętaj $_temp0 podczas przeglądania listy dopasowań. Pełna lista znajduje się na dole strony.';
+  }
 }

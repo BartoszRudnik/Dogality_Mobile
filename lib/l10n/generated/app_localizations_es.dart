@@ -1481,4 +1481,76 @@ class AppLocalizationsEs extends AppLocalizations {
   ) {
     return '$breedName tiene una coincidencia familiar del $percentage%. Sus detalles no están disponibles ahora mismo, pero vuestro resultado familiar está guardado.';
   }
+
+  @override
+  String familyQuizResultsSummary(int participants, int matches) {
+    return '$participants miembros de la familia · $matches mejores coincidencias';
+  }
+
+  @override
+  String get familyQuizOtherCompromises => 'Otras buenas alternativas';
+
+  @override
+  String get familyQuizOtherCompromisesDescription =>
+      'Cada opción equilibra una parte diferente de las preferencias de vuestra familia.';
+
+  @override
+  String get familyQuizConflictsTitle => 'Preferencias familiares que difieren';
+
+  @override
+  String get familyQuizNoSharedMatch => 'Aún no hay una coincidencia común';
+
+  @override
+  String get familyQuizNoSharedMatchDescription =>
+      'Las respuestas de vuestro hogar no han producido una recomendación compartida fiable. Iniciad una nueva sesión cuando podáis revisar juntos los compromisos más importantes.';
+
+  @override
+  String get familyQuizWhyForEveryone => 'Por qué funciona para todos';
+
+  @override
+  String familyQuizStrongestNoReasons(Object breedName) {
+    return '$breedName ofrece el mejor equilibrio entre las necesidades compartidas del hogar y las preferencias personales.';
+  }
+
+  @override
+  String familyQuizStrongestWithReasons(Object reasons, Object breedName) {
+    return '$reasons. En conjunto, hacen de $breedName vuestra mejor opción compartida.';
+  }
+
+  @override
+  String get familyQuizSharedPlan => 'Vuestro plan de decisión compartido';
+
+  @override
+  String familyQuizSharedPlanDescription(
+    Object breedName,
+    int percentage,
+    int participants,
+  ) {
+    return '$breedName es vuestra coincidencia familiar del $percentage%. Consulta los compromisos y el plan del primer año creado para $participants personas.';
+  }
+
+  @override
+  String get familyQuizPreviewPlan => 'Vista previa del plan familiar';
+
+  @override
+  String familyQuizConflictSummaryTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preferencias',
+      one: '1 preferencia',
+    );
+    return 'Vuestra familia difiere en $_temp0';
+  }
+
+  @override
+  String familyQuizConflictSummaryDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'en cuenta estas diferencias',
+      one: 'en cuenta esta diferencia',
+    );
+    return 'Ten $_temp0 al revisar la lista de coincidencias. La lista completa está al final de la página.';
+  }
 }
