@@ -8,6 +8,7 @@ import 'package:dogality/features/breed_report/presentation/page/breed_report_pa
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -138,7 +139,7 @@ class GenerateReportCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Failed to generate report',
+                    context.l10n.breedReportFailed,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: Colors.red[800],
                       fontWeight: FontWeight.bold,
@@ -164,7 +165,7 @@ class GenerateReportCard extends StatelessWidget {
                             );
                       },
                       icon: const Icon(Icons.refresh, size: 20),
-                      label: const Text('Try Again'),
+                      label: Text(context.l10n.tryAgain),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.red,
                         side: const BorderSide(color: Colors.red),
@@ -180,24 +181,22 @@ class GenerateReportCard extends StatelessWidget {
             );
           }
 
-          var title = reportTitle ?? 'AI-Powered Report';
+          var title = reportTitle ?? context.l10n.breedReportAiTitle;
           var description =
-              reportDescription ??
-              'Generate a detailed AI report about this breed: training tips, health risks, monthly costs and more.';
-          var buttonText = ctaLabel ?? 'Generate Report';
+              reportDescription ?? context.l10n.breedReportAiDescription;
+          var buttonText = ctaLabel ?? context.l10n.breedReportGenerate;
           var buttonIcon = Icons.auto_awesome;
           var buttonColor = AppColors.primary;
-          var premiumLabelText = 'Premium Feature';
+          var premiumLabelText = context.l10n.breedReportPremiumFeature;
           var premiumLabelColor = AppColors.primary;
 
           if (state is BreedReportAvailable) {
-            title = 'Report Ready';
-            description =
-                'Your AI report for ${breed.name} is ready. View training tips, health insights and costs.';
-            buttonText = 'View Full Report';
+            title = context.l10n.breedReportReady;
+            description = context.l10n.breedReportReadyDescription(breed.name);
+            buttonText = context.l10n.breedReportViewFull;
             buttonIcon = Icons.description;
             buttonColor = Colors.green;
-            premiumLabelText = 'UNLOCKED';
+            premiumLabelText = context.l10n.breedReportUnlocked;
             premiumLabelColor = Colors.green;
           }
 
@@ -344,7 +343,7 @@ class GenerateReportCard extends StatelessWidget {
                           )
                         : Icon(buttonIcon, size: 20),
                     label: Text(
-                      isLoading ? 'Checking...' : buttonText,
+                      isLoading ? context.l10n.breedReportChecking : buttonText,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,

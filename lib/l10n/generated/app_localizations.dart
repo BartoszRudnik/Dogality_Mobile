@@ -2665,6 +2665,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep {count, plural, =1{this difference} other{these differences}} in mind while reviewing the match list below. The full list is at the bottom of the page.'**
   String familyQuizConflictSummaryDescription(int count);
+
+  /// No description provided for @breedDetailsRemovedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your profile'**
+  String get breedDetailsRemovedSaved;
+
+  /// No description provided for @breedDetailsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your profile'**
+  String get breedDetailsSaved;
+
+  /// No description provided for @breedDetailsAddMyDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as My Dog'**
+  String get breedDetailsAddMyDog;
+
+  /// No description provided for @breedDetailsRemoveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get breedDetailsRemoveSaved;
+
+  /// No description provided for @breedDetailsSaveBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save breed'**
+  String get breedDetailsSaveBreed;
+
+  /// No description provided for @breedDetailsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get breedDetailsClose;
+
+  /// No description provided for @breedDetailsActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get breedDetailsActions;
+
+  /// No description provided for @breedDetailsShareResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Share result'**
+  String get breedDetailsShareResult;
+
+  /// No description provided for @breedReportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate report'**
+  String get breedReportFailed;
+
+  /// No description provided for @breedReportAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-powered report'**
+  String get breedReportAiTitle;
+
+  /// No description provided for @breedReportAiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a detailed AI report about this breed: training tips, health risks, monthly costs and more.'**
+  String get breedReportAiDescription;
+
+  /// No description provided for @breedReportGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate report'**
+  String get breedReportGenerate;
+
+  /// No description provided for @breedReportPremiumFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium feature'**
+  String get breedReportPremiumFeature;
+
+  /// No description provided for @breedReportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Report ready'**
+  String get breedReportReady;
+
+  /// No description provided for @breedReportReadyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI report for {breedName} is ready. View training tips, health insights and costs.'**
+  String breedReportReadyDescription(Object breedName);
+
+  /// No description provided for @breedReportViewFull.
+  ///
+  /// In en, this message translates to:
+  /// **'View full report'**
+  String get breedReportViewFull;
+
+  /// No description provided for @breedReportUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'UNLOCKED'**
+  String get breedReportUnlocked;
+
+  /// No description provided for @breedReportChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get breedReportChecking;
+
+  /// No description provided for @affiliateOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the store link.'**
+  String get affiliateOpenFailed;
 }
 
 class _AppLocalizationsDelegate
