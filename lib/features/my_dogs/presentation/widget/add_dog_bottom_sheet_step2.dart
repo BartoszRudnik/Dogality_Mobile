@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -65,6 +66,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
     InputDecoration trainingFieldDecoration(
       String label, {
@@ -90,7 +92,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
         children: [
           Semantics(
             button: true,
-            label: 'Add or change dog photo',
+            label: l10n.addDogPhotoSemantics,
             child: GestureDetector(
               onTap: onPickPhoto,
               child: Container(
@@ -126,14 +128,14 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Add photo',
+                              l10n.addDogAddPhoto,
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14,
                               ),
                             ),
                             Text(
-                              '(optional)',
+                              l10n.addDogOptional,
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w400,
                                 fontSize: 13,
@@ -149,35 +151,36 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
           DropdownButtonFormField<String>(
             initialValue: trainingFocus,
             decoration: trainingFieldDecoration(
-              'Your first 7-day focus',
-              errorText: focusError
-                  ? 'Choose the goal you want to work on first.'
-                  : null,
+              l10n.addDogFirstFocus,
+              errorText: focusError ? l10n.addDogFocusRequired : null,
             ),
-            items: const [
+            items: [
               DropdownMenuItem(
                 value: 'leash',
-                child: Text('Walking nicely on leash'),
+                child: Text(l10n.addDogFocusLeash),
               ),
-              DropdownMenuItem(value: 'recall', child: Text('Reliable recall')),
+              DropdownMenuItem(
+                value: 'recall',
+                child: Text(l10n.addDogFocusRecall),
+              ),
               DropdownMenuItem(
                 value: 'barking',
-                child: Text('Less barking / calmer home'),
+                child: Text(l10n.addDogFocusBarking),
               ),
               DropdownMenuItem(
                 value: 'anxiety',
-                child: Text('Confidence and calm'),
+                child: Text(l10n.addDogFocusAnxiety),
               ),
               DropdownMenuItem(
                 value: 'obedience',
-                child: Text('Focus and impulse control'),
+                child: Text(l10n.addDogFocusObedience),
               ),
             ],
             onChanged: isSaving ? null : onFocusChanged,
           ),
           const SizedBox(height: 8),
           Text(
-            'We will put this plan first and adjust it as you progress.',
+            l10n.addDogFocusDescription,
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
@@ -187,19 +190,28 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                 child: DropdownButtonFormField<String>(
                   initialValue: ownerExperience,
                   isExpanded: true,
-                  decoration: trainingFieldDecoration('Experience'),
-                  items: const [
+                  decoration: trainingFieldDecoration(l10n.addDogExperience),
+                  items: [
                     DropdownMenuItem(
                       value: 'new',
-                      child: Text('New', overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l10n.addDogExperienceNew,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     DropdownMenuItem(
                       value: 'some',
-                      child: Text('Some', overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l10n.addDogExperienceSome,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     DropdownMenuItem(
                       value: 'confident',
-                      child: Text('Confident', overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l10n.addDogExperienceConfident,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                   onChanged: isSaving ? null : onOwnerExperienceChanged,
@@ -210,7 +222,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                 child: DropdownButtonFormField<int>(
                   initialValue: dailyTrainingMinutes,
                   isExpanded: true,
-                  decoration: trainingFieldDecoration('Time / day'),
+                  decoration: trainingFieldDecoration(l10n.addDogTimePerDay),
                   items: const [
                     DropdownMenuItem(value: 5, child: Text('5 min')),
                     DropdownMenuItem(value: 10, child: Text('10 min')),
@@ -225,14 +237,20 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
           DropdownButtonFormField<String>(
             initialValue: homeEnvironment,
             isExpanded: true,
-            decoration: trainingFieldDecoration('Your environment'),
-            items: const [
+            decoration: trainingFieldDecoration(l10n.addDogEnvironment),
+            items: [
               DropdownMenuItem(
                 value: 'apartment',
-                child: Text('Apartment / city'),
+                child: Text(l10n.addDogEnvironmentApartment),
               ),
-              DropdownMenuItem(value: 'house', child: Text('House / garden')),
-              DropdownMenuItem(value: 'mixed', child: Text('A bit of both')),
+              DropdownMenuItem(
+                value: 'house',
+                child: Text(l10n.addDogEnvironmentHouse),
+              ),
+              DropdownMenuItem(
+                value: 'mixed',
+                child: Text(l10n.addDogEnvironmentMixed),
+              ),
             ],
             onChanged: isSaving ? null : onHomeEnvironmentChanged,
           ),
@@ -245,7 +263,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  isAgeSkipped ? 'Age not added' : 'How old is your dog?',
+                  isAgeSkipped ? l10n.addDogAgeNotAdded : l10n.addDogHowOld,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -257,19 +275,21 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                     : isAgeSkipped
                     ? onAddAge
                     : onSkipAge,
-                child: Text(isAgeSkipped ? 'Add age' : 'Skip for now'),
+                child: Text(
+                  isAgeSkipped ? l10n.addDogAddAge : l10n.addDogSkipForNow,
+                ),
               ),
             ],
           ),
           if (isAgeSkipped)
             Text(
-              'You can add this later from Edit profile.',
+              l10n.addDogAgeLater,
               style: theme.textTheme.bodySmall,
             ),
           if (!isAgeSkipped) ...[
             const SizedBox(height: 4),
             Text(
-              'Optional — this helps tailor the routine.',
+              l10n.addDogAgeHint,
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
@@ -295,16 +315,16 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                         : Colors.transparent,
                   ),
                 ),
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: false,
-                    icon: Icon(Icons.tune_outlined),
-                    label: Text('Estimate age'),
+                    icon: const Icon(Icons.tune_outlined),
+                    label: Text(l10n.addDogAgeEstimate),
                   ),
                   ButtonSegment(
                     value: true,
-                    icon: Icon(Icons.cake_outlined),
-                    label: Text('Exact date'),
+                    icon: const Icon(Icons.cake_outlined),
+                    label: Text(l10n.addDogAgeExact),
                   ),
                 ],
                 selected: {useExactBirthDate},
@@ -324,7 +344,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
               Semantics(
                 button: true,
                 label: birthDate == null
-                    ? 'Select date of birth'
+                    ? l10n.addDogSelectBirthDate
                     : 'Selected date of birth: ${DateFormat.yMMMd(locale).format(birthDate!)}',
                 child: GestureDetector(
                   onTap: onPickDate,
@@ -342,7 +362,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                           child: Text(
                             birthDate != null
                                 ? DateFormat.yMMMMd(locale).format(birthDate!)
-                                : 'Select date of birth',
+                                : l10n.addDogSelectBirthDate,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w500,
                               fontSize: 16,
@@ -359,24 +379,24 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
               DropdownButtonFormField<String>(
                 initialValue: approximateAge,
                 isExpanded: true,
-                decoration: trainingFieldDecoration('Approximate age'),
-                hint: const Text('Select an age range'),
-                items: const [
+                decoration: trainingFieldDecoration(l10n.addDogApproximateAge),
+                hint: Text(l10n.addDogAgeRangeHint),
+                items: [
                   DropdownMenuItem(
                     value: 'puppy',
-                    child: Text('Puppy · under 1 year'),
+                    child: Text(l10n.addDogAgePuppy),
                   ),
                   DropdownMenuItem(
                     value: 'young',
-                    child: Text('Young adult · 1–3 years'),
+                    child: Text(l10n.addDogAgeYoung),
                   ),
                   DropdownMenuItem(
                     value: 'adult',
-                    child: Text('Adult · 4–7 years'),
+                    child: Text(l10n.addDogAgeAdult),
                   ),
                   DropdownMenuItem(
                     value: 'senior',
-                    child: Text('Senior · 8+ years'),
+                    child: Text(l10n.addDogAgeSenior),
                   ),
                 ],
                 onChanged: isSaving ? null : onApproximateAgeChanged,
@@ -389,7 +409,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
             TextButton.icon(
               onPressed: onBack,
               icon: const Icon(Icons.arrow_back),
-              label: const Text('Back'),
+              label: Text(l10n.addDogBack),
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -408,7 +428,7 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  'Save',
+                  l10n.addDogSave,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
