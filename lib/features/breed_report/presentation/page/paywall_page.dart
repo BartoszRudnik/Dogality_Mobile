@@ -122,10 +122,8 @@ class PaywallPage extends HookWidget {
       if (!backendConfirmed) {
         if (showPendingMessage) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Purchase completed. Credit confirmation is still pending — you can safely come back later.',
-              ),
+            SnackBar(
+              content: Text(l10n.paywallCreditConfirmationPending),
               behavior: SnackBarBehavior.fixed,
             ),
           );
@@ -148,8 +146,8 @@ class PaywallPage extends HookWidget {
       if (!context.mounted) return false;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Credits added to your account! 🎉'),
+        SnackBar(
+          content: Text(l10n.paywallCreditsAdded),
           behavior: SnackBarBehavior.fixed,
         ),
       );
@@ -197,10 +195,8 @@ class PaywallPage extends HookWidget {
         } on Exception catch (_) {
           if (context.mounted) {
             scaffoldMessenger.showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Purchase completed, but recovery could not be saved. Keep this screen open while we confirm your credits.',
-                ),
+              SnackBar(
+                content: Text(l10n.paywallRecoveryNotSaved),
                 behavior: SnackBarBehavior.fixed,
               ),
             );
@@ -221,10 +217,8 @@ class PaywallPage extends HookWidget {
         } on Exception catch (_) {
           if (context.mounted) {
             scaffoldMessenger.showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Purchase completed. We could not check your credits yet — you can safely try again shortly.',
-                ),
+              SnackBar(
+                content: Text(l10n.paywallCreditCheckUnavailable),
                 behavior: SnackBarBehavior.fixed,
               ),
             );
@@ -242,7 +236,7 @@ class PaywallPage extends HookWidget {
         if (e != PurchasesErrorCode.purchaseCancelledError) {
           scaffoldMessenger.showSnackBar(
             SnackBar(
-              content: Text('Purchase failed: ${e.name}'),
+              content: Text(l10n.paywallPurchaseFailed),
               behavior: SnackBarBehavior.fixed,
               backgroundColor: Colors.red,
             ),
@@ -258,8 +252,8 @@ class PaywallPage extends HookWidget {
         );
 
         scaffoldMessenger.showSnackBar(
-          const SnackBar(
-            content: Text('Purchase could not be completed. Please try again.'),
+          SnackBar(
+            content: Text(l10n.paywallPurchaseFailed),
             behavior: SnackBarBehavior.fixed,
             backgroundColor: Colors.red,
           ),
@@ -589,12 +583,12 @@ class PaywallPage extends HookWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Could not launch $url',
+              context.l10n.paywallCouldNotOpenLink,
             ),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
-              label: 'OK',
+              label: context.l10n.commonOk,
               textColor: Colors.white,
               onPressed: () {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -782,7 +776,7 @@ class _PurchaseProgressCard extends StatelessWidget {
             isActive: !paymentConfirmed,
           ),
           _PurchaseProgressStep(
-            label: 'Checking your credits',
+            label: context.l10n.paywallCheckingCreditsStep,
             isActive: paymentConfirmed,
           ),
           _PurchaseProgressStep(label: nextStep),
