@@ -2373,4 +2373,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String trainingDogSevenDayPlan(Object dogName, Object focus) {
     return 'Plan de 7 jours de $dogName : $focus';
   }
+
+  @override
+  String get trainingBadges => 'Récompenses';
+
+  @override
+  String get trainingBadgeFirstStep => 'Premier pas';
+
+  @override
+  String get trainingBadgeFirstStepDescription => 'Première séance terminée';
+
+  @override
+  String get trainingBadgeOnFire => 'En pleine forme';
+
+  @override
+  String get trainingBadgeOnFireDescription => 'Série de 3 jours';
+
+  @override
+  String get trainingBadgeGettingGood => 'De mieux en mieux';
+
+  @override
+  String get trainingBadgeGettingGoodDescription => '10 séances terminées';
+
+  @override
+  String get trainingBadgePerfectWeek => 'Semaine parfaite';
+
+  @override
+  String get trainingBadgePerfectWeekDescription => 'Série de 7 jours';
+
+  @override
+  String get trainingBadgeFocusedPup => 'Chiot concentré';
+
+  @override
+  String get trainingBadgeFocusedPupDescription => 'Score de 50 ou plus';
 }

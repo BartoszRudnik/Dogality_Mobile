@@ -753,5 +753,16 @@
   "trainingExploreFocus": "Découvrez : {focus}",
   "@trainingExploreFocus": {"placeholders": {"focus": {}}},
   "trainingDogSevenDayPlan": "Plan de 7 jours de {dogName} : {focus}",
-  "@trainingDogSevenDayPlan": {"placeholders": {"dogName": {}, "focus": {}}}
+  "@trainingDogSevenDayPlan": {"placeholders": {"dogName": {}, "focus": {}}},
+  "trainingBadges": "Récompenses",
+  "trainingBadgeFirstStep": "Premier pas",
+  "trainingBadgeFirstStepDescription": "Première séance terminée",
+  "trainingBadgeOnFire": "En pleine forme",
+  "trainingBadgeOnFireDescription": "Série de 3 jours",
+  "trainingBadgeGettingGood": "De mieux en mieux",
+  "trainingBadgeGettingGoodDescription": "10 séances terminées",
+  "trainingBadgePerfectWeek": "Semaine parfaite",
+  "trainingBadgePerfectWeekDescription": "Série de 7 jours",
+  "trainingBadgeFocusedPup": "Chiot concentré",
+  "trainingBadgeFocusedPupDescription": "Score de 50 ou plus"
 }
