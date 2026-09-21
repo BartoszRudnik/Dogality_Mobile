@@ -1866,4 +1866,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String adoptionFilterMaxAge(int years) {
     return 'Max age: $years years';
   }
+
+  @override
+  String get comparisonSimilar => 'Similar';
+
+  @override
+  String get comparisonMoreEnergetic => 'More energetic';
+
+  @override
+  String get comparisonCalmer => 'Calmer';
+
+  @override
+  String get comparisonLarger => 'Larger';
+
+  @override
+  String get comparisonMoreCompact => 'More compact';
+
+  @override
+  String get comparisonEasierToTrain => 'Easier to train';
+
+  @override
+  String get comparisonMoreIndependent => 'More independent';
+
+  @override
+  String get comparisonMoreChildFriendly => 'More child-friendly';
+
+  @override
+  String get comparisonLessChildFocused => 'Less child-focused';
+
+  @override
+  String get comparisonMoreVocal => 'More vocal';
+
+  @override
+  String get comparisonQuieter => 'Quieter';
+
+  @override
+  String get comparisonMoreGrooming => 'More grooming';
+
+  @override
+  String get comparisonLowerMaintenance => 'Lower maintenance';
 }

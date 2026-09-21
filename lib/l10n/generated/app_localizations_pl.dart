@@ -1879,4 +1879,43 @@ class AppLocalizationsPl extends AppLocalizations {
   String adoptionFilterMaxAge(int years) {
     return 'Maksymalny wiek: $years lat';
   }
+
+  @override
+  String get comparisonSimilar => 'Podobnie';
+
+  @override
+  String get comparisonMoreEnergetic => 'Więcej energii';
+
+  @override
+  String get comparisonCalmer => 'Spokojniejszy';
+
+  @override
+  String get comparisonLarger => 'Większy';
+
+  @override
+  String get comparisonMoreCompact => 'Bardziej kompaktowy';
+
+  @override
+  String get comparisonEasierToTrain => 'Łatwiejszy w szkoleniu';
+
+  @override
+  String get comparisonMoreIndependent => 'Bardziej niezależny';
+
+  @override
+  String get comparisonMoreChildFriendly => 'Bardziej przyjazny dzieciom';
+
+  @override
+  String get comparisonLessChildFocused => 'Mniej ukierunkowany na dzieci';
+
+  @override
+  String get comparisonMoreVocal => 'Bardziej wokalny';
+
+  @override
+  String get comparisonQuieter => 'Cichszy';
+
+  @override
+  String get comparisonMoreGrooming => 'Więcej pielęgnacji';
+
+  @override
+  String get comparisonLowerMaintenance => 'Mniej pielęgnacji';
 }

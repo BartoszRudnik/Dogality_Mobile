@@ -22,7 +22,7 @@ class BreedComparisonScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final biggestDifferences = _biggestDifferences(breedA, breedB);
+    final biggestDifferences = _biggestDifferences(context, breedA, breedB);
 
     return Scaffold(
       appBar: AppBar(
@@ -85,11 +85,13 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.energyLevel,
               icon: Icons.flash_on,
               descriptorA: _descriptor(
+                context,
                 _ComparisonMetric.energy,
                 breedA.specs.energyLevel,
                 breedB.specs.energyLevel,
               ),
               descriptorB: _descriptor(
+                context,
                 _ComparisonMetric.energy,
                 breedB.specs.energyLevel,
                 breedA.specs.energyLevel,
@@ -101,11 +103,13 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.size,
               icon: Icons.height,
               descriptorA: _descriptor(
+                context,
                 _ComparisonMetric.size,
                 breedA.specs.size,
                 breedB.specs.size,
               ),
               descriptorB: _descriptor(
+                context,
                 _ComparisonMetric.size,
                 breedB.specs.size,
                 breedA.specs.size,
@@ -117,11 +121,13 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.trainability,
               icon: Icons.school,
               descriptorA: _descriptor(
+                context,
                 _ComparisonMetric.trainability,
                 breedA.specs.trainability,
                 breedB.specs.trainability,
               ),
               descriptorB: _descriptor(
+                context,
                 _ComparisonMetric.trainability,
                 breedB.specs.trainability,
                 breedA.specs.trainability,
@@ -133,11 +139,13 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.kidsFriendly,
               icon: Icons.child_care,
               descriptorA: _descriptor(
+                context,
                 _ComparisonMetric.kids,
                 breedA.specs.kidsFriendly,
                 breedB.specs.kidsFriendly,
               ),
               descriptorB: _descriptor(
+                context,
                 _ComparisonMetric.kids,
                 breedB.specs.kidsFriendly,
                 breedA.specs.kidsFriendly,
@@ -149,11 +157,13 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.barkingLevel,
               icon: Icons.volume_up,
               descriptorA: _descriptor(
+                context,
                 _ComparisonMetric.barking,
                 breedA.specs.barkingLevel,
                 breedB.specs.barkingLevel,
               ),
               descriptorB: _descriptor(
+                context,
                 _ComparisonMetric.barking,
                 breedB.specs.barkingLevel,
                 breedA.specs.barkingLevel,
@@ -165,11 +175,13 @@ class BreedComparisonScreen extends StatelessWidget {
               valB: breedB.specs.groomingNeeds,
               icon: Icons.cut,
               descriptorA: _descriptor(
+                context,
                 _ComparisonMetric.grooming,
                 breedA.specs.groomingNeeds,
                 breedB.specs.groomingNeeds,
               ),
               descriptorB: _descriptor(
+                context,
                 _ComparisonMetric.grooming,
                 breedB.specs.groomingNeeds,
                 breedA.specs.groomingNeeds,
@@ -253,94 +265,110 @@ class BreedComparisonScreen extends StatelessWidget {
     );
   }
 
-  List<_ComparisonDifference> _biggestDifferences(Breed a, Breed b) {
+  List<_ComparisonDifference> _biggestDifferences(
+    BuildContext context,
+    Breed a,
+    Breed b,
+  ) {
     final differences =
         <_ComparisonDifference>[
             _ComparisonDifference(
-              label: 'Energy level',
+              label: context.l10n.comparisonEnergy,
               breedAValue: a.specs.energyLevel,
               breedBValue: b.specs.energyLevel,
               breedADescription: _descriptor(
+                context,
                 _ComparisonMetric.energy,
                 a.specs.energyLevel,
                 b.specs.energyLevel,
               ),
               breedBDescription: _descriptor(
+                context,
                 _ComparisonMetric.energy,
                 b.specs.energyLevel,
                 a.specs.energyLevel,
               ),
             ),
             _ComparisonDifference(
-              label: 'Size',
+              label: context.l10n.comparisonSize,
               breedAValue: a.specs.size,
               breedBValue: b.specs.size,
               breedADescription: _descriptor(
+                context,
                 _ComparisonMetric.size,
                 a.specs.size,
                 b.specs.size,
               ),
               breedBDescription: _descriptor(
+                context,
                 _ComparisonMetric.size,
                 b.specs.size,
                 a.specs.size,
               ),
             ),
             _ComparisonDifference(
-              label: 'Trainability',
+              label: context.l10n.comparisonTrainability,
               breedAValue: a.specs.trainability,
               breedBValue: b.specs.trainability,
               breedADescription: _descriptor(
+                context,
                 _ComparisonMetric.trainability,
                 a.specs.trainability,
                 b.specs.trainability,
               ),
               breedBDescription: _descriptor(
+                context,
                 _ComparisonMetric.trainability,
                 b.specs.trainability,
                 a.specs.trainability,
               ),
             ),
             _ComparisonDifference(
-              label: 'Good with kids',
+              label: context.l10n.comparisonKids,
               breedAValue: a.specs.kidsFriendly,
               breedBValue: b.specs.kidsFriendly,
               breedADescription: _descriptor(
+                context,
                 _ComparisonMetric.kids,
                 a.specs.kidsFriendly,
                 b.specs.kidsFriendly,
               ),
               breedBDescription: _descriptor(
+                context,
                 _ComparisonMetric.kids,
                 b.specs.kidsFriendly,
                 a.specs.kidsFriendly,
               ),
             ),
             _ComparisonDifference(
-              label: 'Barking',
+              label: context.l10n.comparisonBarking,
               breedAValue: a.specs.barkingLevel,
               breedBValue: b.specs.barkingLevel,
               breedADescription: _descriptor(
+                context,
                 _ComparisonMetric.barking,
                 a.specs.barkingLevel,
                 b.specs.barkingLevel,
               ),
               breedBDescription: _descriptor(
+                context,
                 _ComparisonMetric.barking,
                 b.specs.barkingLevel,
                 a.specs.barkingLevel,
               ),
             ),
             _ComparisonDifference(
-              label: 'Grooming',
+              label: context.l10n.comparisonGrooming,
               breedAValue: a.specs.groomingNeeds,
               breedBValue: b.specs.groomingNeeds,
               breedADescription: _descriptor(
+                context,
                 _ComparisonMetric.grooming,
                 a.specs.groomingNeeds,
                 b.specs.groomingNeeds,
               ),
               breedBDescription: _descriptor(
+                context,
                 _ComparisonMetric.grooming,
                 b.specs.groomingNeeds,
                 a.specs.groomingNeeds,
@@ -352,20 +380,40 @@ class BreedComparisonScreen extends StatelessWidget {
     return differences.take(3).toList();
   }
 
-  String _descriptor(_ComparisonMetric metric, int value, int otherValue) {
-    if (value == otherValue) return 'Similar';
+  String _descriptor(
+    BuildContext context,
+    _ComparisonMetric metric,
+    int value,
+    int otherValue,
+  ) {
+    if (value == otherValue) return context.l10n.comparisonSimilar;
 
     final isHigher = value > otherValue;
     return switch (metric) {
-      _ComparisonMetric.energy => isHigher ? 'More energetic' : 'Calmer',
-      _ComparisonMetric.size => isHigher ? 'Larger' : 'More compact',
+      _ComparisonMetric.energy =>
+        isHigher
+            ? context.l10n.comparisonMoreEnergetic
+            : context.l10n.comparisonCalmer,
+      _ComparisonMetric.size =>
+        isHigher
+            ? context.l10n.comparisonLarger
+            : context.l10n.comparisonMoreCompact,
       _ComparisonMetric.trainability =>
-        isHigher ? 'Easier to train' : 'More independent',
+        isHigher
+            ? context.l10n.comparisonEasierToTrain
+            : context.l10n.comparisonMoreIndependent,
       _ComparisonMetric.kids =>
-        isHigher ? 'More child-friendly' : 'Less child-focused',
-      _ComparisonMetric.barking => isHigher ? 'More vocal' : 'Quieter',
+        isHigher
+            ? context.l10n.comparisonMoreChildFriendly
+            : context.l10n.comparisonLessChildFocused,
+      _ComparisonMetric.barking =>
+        isHigher
+            ? context.l10n.comparisonMoreVocal
+            : context.l10n.comparisonQuieter,
       _ComparisonMetric.grooming =>
-        isHigher ? 'More grooming' : 'Lower maintenance',
+        isHigher
+            ? context.l10n.comparisonMoreGrooming
+            : context.l10n.comparisonLowerMaintenance,
     };
   }
 }
