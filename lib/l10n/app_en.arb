@@ -850,5 +850,6 @@
   "trainingLevelGoodDog": "Good dog",
   "trainingLevelPro": "Pro",
   "trainingLevelExpert": "Expert",
-  "trainingLevelChampion": "Champion"
+  "trainingLevelChampion": "Champion",
+  "familyAddendumUnlockFailed": "Could not unlock the family plan. Please try again."
 }

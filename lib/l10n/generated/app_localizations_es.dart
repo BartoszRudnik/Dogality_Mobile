@@ -2662,4 +2662,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trainingLevelChampion => 'Campeón';
+
+  @override
+  String get familyAddendumUnlockFailed =>
+      'No se pudo desbloquear el plan familiar. Inténtalo de nuevo.';
 }

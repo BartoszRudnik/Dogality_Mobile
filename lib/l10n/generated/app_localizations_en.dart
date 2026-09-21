@@ -2633,4 +2633,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingLevelChampion => 'Champion';
+
+  @override
+  String get familyAddendumUnlockFailed =>
+      'Could not unlock the family plan. Please try again.';
 }

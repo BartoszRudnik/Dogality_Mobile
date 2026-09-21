@@ -2669,4 +2669,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get trainingLevelChampion => 'Meister';
+
+  @override
+  String get familyAddendumUnlockFailed =>
+      'Der Familienplan konnte nicht freigeschaltet werden. Bitte versuche es erneut.';
 }

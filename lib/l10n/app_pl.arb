@@ -850,5 +850,6 @@
   "trainingLevelGoodDog": "Dobry pies",
   "trainingLevelPro": "Zaawansowany",
   "trainingLevelExpert": "Ekspert",
-  "trainingLevelChampion": "Czempion"
+  "trainingLevelChampion": "Czempion",
+  "familyAddendumUnlockFailed": "Nie udało się odblokować planu rodzinnego. Spróbuj ponownie."
 }
