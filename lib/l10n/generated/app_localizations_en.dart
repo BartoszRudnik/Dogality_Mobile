@@ -1905,4 +1905,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comparisonLowerMaintenance => 'Lower maintenance';
+
+  @override
+  String get adoptionTitle => 'Adopt a dog';
+
+  @override
+  String get adoptionFilterDogs => 'Filter dogs';
+
+  @override
+  String get adoptionLocation => 'Location';
+
+  @override
+  String get adoptionCity => 'City';
+
+  @override
+  String get adoptionRegion => 'Region';
+
+  @override
+  String get adoptionSize => 'Size';
+
+  @override
+  String get adoptionMaxAgeYears => 'Maximum age (years)';
+
+  @override
+  String get adoptionAny => 'Any';
+
+  @override
+  String get adoptionClearAgeLimit => 'Clear age limit';
+
+  @override
+  String get adoptionTemperament => 'Temperament';
+
+  @override
+  String get adoptionReset => 'Reset';
+
+  @override
+  String get adoptionApplyFilters => 'Apply filters';
+
+  @override
+  String get adoptionSizeSmall => 'Small';
+
+  @override
+  String get adoptionSizeMedium => 'Medium';
+
+  @override
+  String get adoptionSizeLarge => 'Large';
+
+  @override
+  String get adoptionSizeGiant => 'Giant';
+
+  @override
+  String get adoptionSexMale => 'Male';
+
+  @override
+  String get adoptionSexFemale => 'Female';
+
+  @override
+  String get adoptionSexUnknown => 'Unknown';
+
+  @override
+  String get adoptionStatusAvailable => 'Available';
+
+  @override
+  String get adoptionStatusReserved => 'Reserved';
+
+  @override
+  String get adoptionStatusAdopted => 'Adopted';
+
+  @override
+  String get adoptionStatusHidden => 'Hidden';
+
+  @override
+  String get adoptionTemperamentFriendly => 'Friendly';
+
+  @override
+  String get adoptionTemperamentCalm => 'Calm';
+
+  @override
+  String get adoptionTemperamentPlayful => 'Playful';
+
+  @override
+  String get adoptionTemperamentIndependent => 'Independent';
+
+  @override
+  String get adoptionTemperamentProtective => 'Protective';
+
+  @override
+  String get adoptionTemperamentEnergetic => 'Energetic';
+
+  @override
+  String get adoptionShelter => 'Shelter';
+
+  @override
+  String get adoptionAge => 'Age';
+
+  @override
+  String adoptionAgeValue(int years, int months) {
+    return '$years years, $months months';
+  }
+
+  @override
+  String get adoptionGender => 'Gender';
+
+  @override
+  String get adoptionBreed => 'Breed';
+
+  @override
+  String get adoptionDescription => 'Description';
+
+  @override
+  String get adoptionHealth => 'Health';
+
+  @override
+  String get adoptionContactShelter => 'Contact the shelter';
 }

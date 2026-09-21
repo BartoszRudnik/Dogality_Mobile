@@ -3331,6 +3331,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lower maintenance'**
   String get comparisonLowerMaintenance;
+
+  /// No description provided for @adoptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adopt a dog'**
+  String get adoptionTitle;
+
+  /// No description provided for @adoptionFilterDogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter dogs'**
+  String get adoptionFilterDogs;
+
+  /// No description provided for @adoptionLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get adoptionLocation;
+
+  /// No description provided for @adoptionCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get adoptionCity;
+
+  /// No description provided for @adoptionRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get adoptionRegion;
+
+  /// No description provided for @adoptionSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get adoptionSize;
+
+  /// No description provided for @adoptionMaxAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum age (years)'**
+  String get adoptionMaxAgeYears;
+
+  /// No description provided for @adoptionAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get adoptionAny;
+
+  /// No description provided for @adoptionClearAgeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear age limit'**
+  String get adoptionClearAgeLimit;
+
+  /// No description provided for @adoptionTemperament.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperament'**
+  String get adoptionTemperament;
+
+  /// No description provided for @adoptionReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get adoptionReset;
+
+  /// No description provided for @adoptionApplyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get adoptionApplyFilters;
+
+  /// No description provided for @adoptionSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get adoptionSizeSmall;
+
+  /// No description provided for @adoptionSizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get adoptionSizeMedium;
+
+  /// No description provided for @adoptionSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get adoptionSizeLarge;
+
+  /// No description provided for @adoptionSizeGiant.
+  ///
+  /// In en, this message translates to:
+  /// **'Giant'**
+  String get adoptionSizeGiant;
+
+  /// No description provided for @adoptionSexMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get adoptionSexMale;
+
+  /// No description provided for @adoptionSexFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get adoptionSexFemale;
+
+  /// No description provided for @adoptionSexUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get adoptionSexUnknown;
+
+  /// No description provided for @adoptionStatusAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get adoptionStatusAvailable;
+
+  /// No description provided for @adoptionStatusReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get adoptionStatusReserved;
+
+  /// No description provided for @adoptionStatusAdopted.
+  ///
+  /// In en, this message translates to:
+  /// **'Adopted'**
+  String get adoptionStatusAdopted;
+
+  /// No description provided for @adoptionStatusHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get adoptionStatusHidden;
+
+  /// No description provided for @adoptionTemperamentFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly'**
+  String get adoptionTemperamentFriendly;
+
+  /// No description provided for @adoptionTemperamentCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get adoptionTemperamentCalm;
+
+  /// No description provided for @adoptionTemperamentPlayful.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get adoptionTemperamentPlayful;
+
+  /// No description provided for @adoptionTemperamentIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent'**
+  String get adoptionTemperamentIndependent;
+
+  /// No description provided for @adoptionTemperamentProtective.
+  ///
+  /// In en, this message translates to:
+  /// **'Protective'**
+  String get adoptionTemperamentProtective;
+
+  /// No description provided for @adoptionTemperamentEnergetic.
+  ///
+  /// In en, this message translates to:
+  /// **'Energetic'**
+  String get adoptionTemperamentEnergetic;
+
+  /// No description provided for @adoptionShelter.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelter'**
+  String get adoptionShelter;
+
+  /// No description provided for @adoptionAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get adoptionAge;
+
+  /// No description provided for @adoptionAgeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years, {months} months'**
+  String adoptionAgeValue(int years, int months);
+
+  /// No description provided for @adoptionGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get adoptionGender;
+
+  /// No description provided for @adoptionBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed'**
+  String get adoptionBreed;
+
+  /// No description provided for @adoptionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get adoptionDescription;
+
+  /// No description provided for @adoptionHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get adoptionHealth;
+
+  /// No description provided for @adoptionContactShelter.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the shelter'**
+  String get adoptionContactShelter;
 }
 
 class _AppLocalizationsDelegate
