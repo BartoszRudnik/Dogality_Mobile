@@ -1800,4 +1800,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exploreCompareNow => 'Comparer maintenant';
+
+  @override
+  String get comparisonAiReportTitle => 'Votre rapport de décision IA';
+
+  @override
+  String comparisonAiReportDescription(Object breedA, Object breedB) {
+    return 'Découvrez les compromis concrets entre $breedA et $breedB, ainsi que le style de vie qui convient le mieux à chaque race.';
+  }
+
+  @override
+  String get comparisonOneCredit =>
+      'Un crédit débloque cette comparaison. Sans abonnement.';
+
+  @override
+  String get comparisonUnlock => 'Débloquer la comparaison IA';
+
+  @override
+  String get comparisonUnlocked => 'Comparaison débloquée';
+
+  @override
+  String get comparisonUnlockedDescription =>
+      'Votre verdict expert côte à côte est prêt quand vous en avez besoin.';
+
+  @override
+  String get comparisonViewFull => 'Voir la comparaison complète';
 }

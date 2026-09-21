@@ -564,5 +564,13 @@
   "exploreClearSearchAndFilters": "Wyczyść wyszukiwanie i filtry",
   "exploreLoadFailed": "Nie udało się wczytać ras",
   "exploreLoadFailedDescription": "Sprawdź połączenie i spróbuj ponownie.",
-  "exploreCompareNow": "Porównaj teraz"
+  "exploreCompareNow": "Porównaj teraz",
+  "comparisonAiReportTitle": "Twój raport decyzji AI",
+  "comparisonAiReportDescription": "Zobacz praktyczne kompromisy między {breedA} i {breedB} oraz styl życia najlepiej pasujący do każdej z ras.",
+  "@comparisonAiReportDescription": {"placeholders": {"breedA": {}, "breedB": {}}},
+  "comparisonOneCredit": "Jeden kredyt odblokowuje to porównanie. Bez subskrypcji.",
+  "comparisonUnlock": "Odblokuj porównanie AI",
+  "comparisonUnlocked": "Porównanie odblokowane",
+  "comparisonUnlockedDescription": "Twój ekspercki werdykt obok siebie jest gotowy, gdy go potrzebujesz.",
+  "comparisonViewFull": "Zobacz pełne porównanie"
 }

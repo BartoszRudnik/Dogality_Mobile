@@ -564,5 +564,13 @@
   "exploreClearSearchAndFilters": "Borrar búsqueda y filtros",
   "exploreLoadFailed": "No pudimos cargar las razas",
   "exploreLoadFailedDescription": "Comprueba tu conexión e inténtalo de nuevo.",
-  "exploreCompareNow": "Comparar ahora"
+  "exploreCompareNow": "Comparar ahora",
+  "comparisonAiReportTitle": "Tu informe de decisión con IA",
+  "comparisonAiReportDescription": "Consulta los compromisos prácticos entre {breedA} y {breedB}, además de qué estilo de vida se adapta mejor a cada raza.",
+  "@comparisonAiReportDescription": {"placeholders": {"breedA": {}, "breedB": {}}},
+  "comparisonOneCredit": "Un crédito desbloquea esta comparación. Sin suscripción.",
+  "comparisonUnlock": "Desbloquear comparación con IA",
+  "comparisonUnlocked": "Comparación desbloqueada",
+  "comparisonUnlockedDescription": "Tu veredicto experto lado a lado está listo cuando lo necesites.",
+  "comparisonViewFull": "Ver comparación completa"
 }

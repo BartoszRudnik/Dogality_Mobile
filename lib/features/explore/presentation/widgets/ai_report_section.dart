@@ -5,6 +5,7 @@ import 'package:dogality/features/explore/presentation/cubit/comparison_cubit.da
 import 'package:dogality/features/explore/presentation/screen/comparison_report_screen.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -206,19 +207,22 @@ class _ComparisonCtaCard extends StatelessWidget {
           const Icon(Icons.auto_awesome_rounded, color: AppColors.primary),
           const SizedBox(height: 12),
           Text(
-            'Your AI decision report',
+            context.l10n.comparisonAiReportTitle,
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'See the practical trade-offs between $breedAName and $breedBName, plus which lifestyle each breed suits best.',
+            context.l10n.comparisonAiReportDescription(
+              breedAName,
+              breedBName,
+            ),
             style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
           ),
           const SizedBox(height: 8),
           Text(
-            'One credit unlocks this comparison. No subscription.',
+            context.l10n.comparisonOneCredit,
             style: theme.textTheme.bodySmall?.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w600,
@@ -230,7 +234,7 @@ class _ComparisonCtaCard extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: onTap,
               icon: const Icon(Icons.compare_arrows_rounded),
-              label: const Text('Unlock AI comparison'),
+              label: Text(context.l10n.comparisonUnlock),
             ),
           ),
         ],
@@ -257,20 +261,20 @@ class _ReportReadyCard extends StatelessWidget {
         children: [
           const Icon(Icons.check_circle_outline, color: Colors.green, size: 44),
           const SizedBox(height: 10),
-          const Text(
-            'Comparison unlocked',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          Text(
+            context.l10n.comparisonUnlocked,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Your expert side-by-side verdict is ready whenever you need it.',
+          Text(
+            context.l10n.comparisonUnlockedDescription,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 14),
           ElevatedButton.icon(
             onPressed: onTap,
             icon: const Icon(Icons.description_outlined),
-            label: const Text('View full comparison'),
+            label: Text(context.l10n.comparisonViewFull),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
               foregroundColor: Colors.white,
@@ -297,8 +301,8 @@ class _ComparisonLoadingCard extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             isPostPurchase
-                ? 'Payment confirmed. Preparing your comparison…'
-                : 'Preparing your comparison…',
+                ? context.l10n.paywallPaymentConfirmed
+                : context.l10n.paywallPreparingComparison,
             textAlign: TextAlign.center,
           ),
         ],
@@ -331,7 +335,7 @@ class _ComparisonFailureCard extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onRetry,
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text('Try again'),
+            label: Text(context.l10n.tryAgain),
           ),
         ],
       ),

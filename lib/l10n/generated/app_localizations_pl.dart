@@ -1788,4 +1788,29 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get exploreCompareNow => 'Porównaj teraz';
+
+  @override
+  String get comparisonAiReportTitle => 'Twój raport decyzji AI';
+
+  @override
+  String comparisonAiReportDescription(Object breedA, Object breedB) {
+    return 'Zobacz praktyczne kompromisy między $breedA i $breedB oraz styl życia najlepiej pasujący do każdej z ras.';
+  }
+
+  @override
+  String get comparisonOneCredit =>
+      'Jeden kredyt odblokowuje to porównanie. Bez subskrypcji.';
+
+  @override
+  String get comparisonUnlock => 'Odblokuj porównanie AI';
+
+  @override
+  String get comparisonUnlocked => 'Porównanie odblokowane';
+
+  @override
+  String get comparisonUnlockedDescription =>
+      'Twój ekspercki werdykt obok siebie jest gotowy, gdy go potrzebujesz.';
+
+  @override
+  String get comparisonViewFull => 'Zobacz pełne porównanie';
 }

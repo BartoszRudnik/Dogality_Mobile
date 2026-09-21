@@ -3103,6 +3103,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare now'**
   String get exploreCompareNow;
+
+  /// No description provided for @comparisonAiReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI decision report'**
+  String get comparisonAiReportTitle;
+
+  /// No description provided for @comparisonAiReportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'See the practical trade-offs between {breedA} and {breedB}, plus which lifestyle each breed suits best.'**
+  String comparisonAiReportDescription(Object breedA, Object breedB);
+
+  /// No description provided for @comparisonOneCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'One credit unlocks this comparison. No subscription.'**
+  String get comparisonOneCredit;
+
+  /// No description provided for @comparisonUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock AI comparison'**
+  String get comparisonUnlock;
+
+  /// No description provided for @comparisonUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison unlocked'**
+  String get comparisonUnlocked;
+
+  /// No description provided for @comparisonUnlockedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your expert side-by-side verdict is ready whenever you need it.'**
+  String get comparisonUnlockedDescription;
+
+  /// No description provided for @comparisonViewFull.
+  ///
+  /// In en, this message translates to:
+  /// **'View full comparison'**
+  String get comparisonViewFull;
 }
 
 class _AppLocalizationsDelegate

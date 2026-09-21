@@ -564,5 +564,13 @@
   "exploreClearSearchAndFilters": "Clear search and filters",
   "exploreLoadFailed": "We couldn’t load breeds",
   "exploreLoadFailedDescription": "Check your connection and try again.",
-  "exploreCompareNow": "Compare now"
+  "exploreCompareNow": "Compare now",
+  "comparisonAiReportTitle": "Your AI decision report",
+  "comparisonAiReportDescription": "See the practical trade-offs between {breedA} and {breedB}, plus which lifestyle each breed suits best.",
+  "@comparisonAiReportDescription": {"placeholders": {"breedA": {}, "breedB": {}}},
+  "comparisonOneCredit": "One credit unlocks this comparison. No subscription.",
+  "comparisonUnlock": "Unlock AI comparison",
+  "comparisonUnlocked": "Comparison unlocked",
+  "comparisonUnlockedDescription": "Your expert side-by-side verdict is ready whenever you need it.",
+  "comparisonViewFull": "View full comparison"
 }
