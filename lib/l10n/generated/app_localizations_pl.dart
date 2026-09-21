@@ -2348,4 +2348,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get myDogsTrainingPlan => 'Twój plan treningowy';
+
+  @override
+  String trainingExploreFocus(Object focus) {
+    return 'Poznaj: $focus';
+  }
+
+  @override
+  String trainingDogSevenDayPlan(Object dogName, Object focus) {
+    return '7-dniowy plan $dogName: $focus';
+  }
 }

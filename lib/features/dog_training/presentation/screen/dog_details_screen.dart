@@ -229,8 +229,13 @@ class _DogDetailsContent extends HookWidget {
                                   ? 'Explore this breed’s 7-day routine'
                                   : 'Your 7-day plan'
                             : dog.isConsidering
-                            ? 'Explore: ${_focusLabel(loaded.trainingFocus!)}'
-                            : '${dog.name}’s 7-day plan: ${_focusLabel(loaded.trainingFocus!)}',
+                            ? context.l10n.trainingExploreFocus(
+                                _focusLabel(context, loaded.trainingFocus!),
+                              )
+                            : context.l10n.trainingDogSevenDayPlan(
+                                dog.name,
+                                _focusLabel(context, loaded.trainingFocus!),
+                              ),
                         style: theme.textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),
@@ -431,12 +436,12 @@ class _DogDetailsContent extends HookWidget {
     );
   }
 
-  String _focusLabel(String focus) => switch (focus) {
-    'leash' => 'Leash walking',
-    'recall' => 'Reliable recall',
-    'barking' => 'A calmer home',
-    'anxiety' => 'Confidence and calm',
-    'obedience' => 'Focus and impulse control',
-    _ => 'Training',
+  String _focusLabel(BuildContext context, String focus) => switch (focus) {
+    'leash' => context.l10n.addDogFocusLeash,
+    'recall' => context.l10n.addDogFocusRecall,
+    'barking' => context.l10n.addDogFocusBarking,
+    'anxiety' => context.l10n.addDogFocusAnxiety,
+    'obedience' => context.l10n.addDogFocusObedience,
+    _ => context.l10n.myDogsTrainingPlan,
   };
 }

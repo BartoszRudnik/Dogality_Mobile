@@ -4063,6 +4063,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your training plan'**
   String get myDogsTrainingPlan;
+
+  /// No description provided for @trainingExploreFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore: {focus}'**
+  String trainingExploreFocus(Object focus);
+
+  /// No description provided for @trainingDogSevenDayPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName}’s 7-day plan: {focus}'**
+  String trainingDogSevenDayPlan(Object dogName, Object focus);
 }
 
 class _AppLocalizationsDelegate

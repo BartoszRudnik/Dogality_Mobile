@@ -2334,4 +2334,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myDogsTrainingPlan => 'Your training plan';
+
+  @override
+  String trainingExploreFocus(Object focus) {
+    return 'Explore: $focus';
+  }
+
+  @override
+  String trainingDogSevenDayPlan(Object dogName, Object focus) {
+    return '$dogName’s 7-day plan: $focus';
+  }
 }
