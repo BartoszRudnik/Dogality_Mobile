@@ -572,5 +572,15 @@
   "comparisonUnlock": "Débloquer la comparaison IA",
   "comparisonUnlocked": "Comparaison débloquée",
   "comparisonUnlockedDescription": "Votre verdict expert côte à côte est prêt quand vous en avez besoin.",
-  "comparisonViewFull": "Voir la comparaison complète"
+  "comparisonViewFull": "Voir la comparaison complète",
+  "comparisonTitle": "Comparaison",
+  "comparisonChangeBreeds": "Changer de races",
+  "comparisonEnergy": "Niveau d énergie",
+  "comparisonSize": "Taille",
+  "comparisonTrainability": "Facilité d éducation",
+  "comparisonKids": "Bon avec les enfants",
+  "comparisonBarking": "Aboiements",
+  "comparisonGrooming": "Entretien",
+  "comparisonWhatDiffersMost": "Les plus grandes différences",
+  "comparisonAlignedDescription": "Leurs scores clés de mode de vie sont très proches. Utilisez le verdict IA pour explorer les différences concrètes."
 }

@@ -3,6 +3,7 @@ import 'package:dogality/features/explore/presentation/widgets/breed_comparison_
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_row.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class BreedComparisonScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class BreedComparisonScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Comparison',
+          context.l10n.comparisonTitle,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -38,7 +39,7 @@ class BreedComparisonScreen extends StatelessWidget {
           TextButton.icon(
             onPressed: () => Navigator.of(context).pop(true),
             icon: const Icon(Icons.swap_horiz_rounded),
-            label: const Text('Change breeds'),
+            label: Text(context.l10n.comparisonChangeBreeds),
           ),
         ],
       ),
@@ -79,7 +80,7 @@ class BreedComparisonScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             BreedComparisonRow(
-              label: 'Energy Level',
+              label: context.l10n.comparisonEnergy,
               valA: breedA.specs.energyLevel,
               valB: breedB.specs.energyLevel,
               icon: Icons.flash_on,
@@ -95,7 +96,7 @@ class BreedComparisonScreen extends StatelessWidget {
               ),
             ),
             BreedComparisonRow(
-              label: 'Size',
+              label: context.l10n.comparisonSize,
               valA: breedA.specs.size,
               valB: breedB.specs.size,
               icon: Icons.height,
@@ -111,7 +112,7 @@ class BreedComparisonScreen extends StatelessWidget {
               ),
             ),
             BreedComparisonRow(
-              label: 'Trainability',
+              label: context.l10n.comparisonTrainability,
               valA: breedA.specs.trainability,
               valB: breedB.specs.trainability,
               icon: Icons.school,
@@ -127,7 +128,7 @@ class BreedComparisonScreen extends StatelessWidget {
               ),
             ),
             BreedComparisonRow(
-              label: 'Good with Kids',
+              label: context.l10n.comparisonKids,
               valA: breedA.specs.kidsFriendly,
               valB: breedB.specs.kidsFriendly,
               icon: Icons.child_care,
@@ -143,7 +144,7 @@ class BreedComparisonScreen extends StatelessWidget {
               ),
             ),
             BreedComparisonRow(
-              label: 'Barking',
+              label: context.l10n.comparisonBarking,
               valA: breedA.specs.barkingLevel,
               valB: breedB.specs.barkingLevel,
               icon: Icons.volume_up,
@@ -159,7 +160,7 @@ class BreedComparisonScreen extends StatelessWidget {
               ),
             ),
             BreedComparisonRow(
-              label: 'Grooming',
+              label: context.l10n.comparisonGrooming,
               valA: breedA.specs.groomingNeeds,
               valB: breedB.specs.groomingNeeds,
               icon: Icons.cut,
@@ -184,7 +185,7 @@ class BreedComparisonScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'What differs most',
+                    context.l10n.comparisonWhatDiffersMost,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -192,7 +193,7 @@ class BreedComparisonScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   if (biggestDifferences.isEmpty)
                     Text(
-                      'Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences.',
+                      context.l10n.comparisonAlignedDescription,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: isDark

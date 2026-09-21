@@ -1818,4 +1818,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get comparisonViewFull => 'Ver comparación completa';
+
+  @override
+  String get comparisonTitle => 'Comparación';
+
+  @override
+  String get comparisonChangeBreeds => 'Cambiar razas';
+
+  @override
+  String get comparisonEnergy => 'Nivel de energía';
+
+  @override
+  String get comparisonSize => 'Tamaño';
+
+  @override
+  String get comparisonTrainability => 'Facilidad de entrenamiento';
+
+  @override
+  String get comparisonKids => 'Bueno con niños';
+
+  @override
+  String get comparisonBarking => 'Ladridos';
+
+  @override
+  String get comparisonGrooming => 'Cuidado del pelo';
+
+  @override
+  String get comparisonWhatDiffersMost => 'Qué es lo que más difiere';
+
+  @override
+  String get comparisonAlignedDescription =>
+      'Sus puntuaciones clave de estilo de vida están muy alineadas. Usa el veredicto de IA para explorar las diferencias prácticas.';
 }

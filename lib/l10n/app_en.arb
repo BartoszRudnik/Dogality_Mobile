@@ -572,5 +572,15 @@
   "comparisonUnlock": "Unlock AI comparison",
   "comparisonUnlocked": "Comparison unlocked",
   "comparisonUnlockedDescription": "Your expert side-by-side verdict is ready whenever you need it.",
-  "comparisonViewFull": "View full comparison"
+  "comparisonViewFull": "View full comparison",
+  "comparisonTitle": "Comparison",
+  "comparisonChangeBreeds": "Change breeds",
+  "comparisonEnergy": "Energy level",
+  "comparisonSize": "Size",
+  "comparisonTrainability": "Trainability",
+  "comparisonKids": "Good with kids",
+  "comparisonBarking": "Barking",
+  "comparisonGrooming": "Grooming",
+  "comparisonWhatDiffersMost": "What differs most",
+  "comparisonAlignedDescription": "Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences."
 }

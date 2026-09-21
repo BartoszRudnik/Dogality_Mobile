@@ -572,5 +572,15 @@
   "comparisonUnlock": "KI-Vergleich freischalten",
   "comparisonUnlocked": "Vergleich freigeschaltet",
   "comparisonUnlockedDescription": "Dein Expertenurteil im direkten Vergleich ist jederzeit bereit.",
-  "comparisonViewFull": "Vollständigen Vergleich ansehen"
+  "comparisonViewFull": "Vollständigen Vergleich ansehen",
+  "comparisonTitle": "Vergleich",
+  "comparisonChangeBreeds": "Rassen ändern",
+  "comparisonEnergy": "Energielevel",
+  "comparisonSize": "Größe",
+  "comparisonTrainability": "Trainierbarkeit",
+  "comparisonKids": "Gut mit Kindern",
+  "comparisonBarking": "Bellen",
+  "comparisonGrooming": "Pflege",
+  "comparisonWhatDiffersMost": "Die größten Unterschiede",
+  "comparisonAlignedDescription": "Ihre wichtigsten Lebensstilwerte liegen nah beieinander. Nutze das KI-Urteil, um die praktischen Unterschiede zu erkunden."
 }

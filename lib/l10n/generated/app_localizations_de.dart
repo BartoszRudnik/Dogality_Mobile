@@ -1822,4 +1822,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get comparisonViewFull => 'Vollständigen Vergleich ansehen';
+
+  @override
+  String get comparisonTitle => 'Vergleich';
+
+  @override
+  String get comparisonChangeBreeds => 'Rassen ändern';
+
+  @override
+  String get comparisonEnergy => 'Energielevel';
+
+  @override
+  String get comparisonSize => 'Größe';
+
+  @override
+  String get comparisonTrainability => 'Trainierbarkeit';
+
+  @override
+  String get comparisonKids => 'Gut mit Kindern';
+
+  @override
+  String get comparisonBarking => 'Bellen';
+
+  @override
+  String get comparisonGrooming => 'Pflege';
+
+  @override
+  String get comparisonWhatDiffersMost => 'Die größten Unterschiede';
+
+  @override
+  String get comparisonAlignedDescription =>
+      'Ihre wichtigsten Lebensstilwerte liegen nah beieinander. Nutze das KI-Urteil, um die praktischen Unterschiede zu erkunden.';
 }

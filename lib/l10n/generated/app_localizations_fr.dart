@@ -1825,4 +1825,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get comparisonViewFull => 'Voir la comparaison complète';
+
+  @override
+  String get comparisonTitle => 'Comparaison';
+
+  @override
+  String get comparisonChangeBreeds => 'Changer de races';
+
+  @override
+  String get comparisonEnergy => 'Niveau d énergie';
+
+  @override
+  String get comparisonSize => 'Taille';
+
+  @override
+  String get comparisonTrainability => 'Facilité d éducation';
+
+  @override
+  String get comparisonKids => 'Bon avec les enfants';
+
+  @override
+  String get comparisonBarking => 'Aboiements';
+
+  @override
+  String get comparisonGrooming => 'Entretien';
+
+  @override
+  String get comparisonWhatDiffersMost => 'Les plus grandes différences';
+
+  @override
+  String get comparisonAlignedDescription =>
+      'Leurs scores clés de mode de vie sont très proches. Utilisez le verdict IA pour explorer les différences concrètes.';
 }

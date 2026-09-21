@@ -3145,6 +3145,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View full comparison'**
   String get comparisonViewFull;
+
+  /// No description provided for @comparisonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison'**
+  String get comparisonTitle;
+
+  /// No description provided for @comparisonChangeBreeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Change breeds'**
+  String get comparisonChangeBreeds;
+
+  /// No description provided for @comparisonEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy level'**
+  String get comparisonEnergy;
+
+  /// No description provided for @comparisonSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get comparisonSize;
+
+  /// No description provided for @comparisonTrainability.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainability'**
+  String get comparisonTrainability;
+
+  /// No description provided for @comparisonKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Good with kids'**
+  String get comparisonKids;
+
+  /// No description provided for @comparisonBarking.
+  ///
+  /// In en, this message translates to:
+  /// **'Barking'**
+  String get comparisonBarking;
+
+  /// No description provided for @comparisonGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Grooming'**
+  String get comparisonGrooming;
+
+  /// No description provided for @comparisonWhatDiffersMost.
+  ///
+  /// In en, this message translates to:
+  /// **'What differs most'**
+  String get comparisonWhatDiffersMost;
+
+  /// No description provided for @comparisonAlignedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences.'**
+  String get comparisonAlignedDescription;
 }
 
 class _AppLocalizationsDelegate
