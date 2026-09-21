@@ -3763,6 +3763,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{breedName} removed'**
   String historyBreedRemoved(Object breedName);
+
+  /// No description provided for @familyQuizSessionCodeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String familyQuizSessionCodeValue(Object code);
+
+  /// No description provided for @familyQuizActiveSessionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}} · {role}'**
+  String familyQuizActiveSessionSummary(int count, Object role);
+
+  /// No description provided for @familyQuizExpiresAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String familyQuizExpiresAt(Object date);
+
+  /// No description provided for @familyQuizContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your Family Quiz'**
+  String get familyQuizContinue;
+
+  /// No description provided for @familyQuizPastSessionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}} · Finished {date}'**
+  String familyQuizPastSessionSummary(int count, Object date);
+
+  /// No description provided for @familyQuizViewResults.
+  ///
+  /// In en, this message translates to:
+  /// **'View results'**
+  String get familyQuizViewResults;
+
+  /// No description provided for @quizHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no quiz history yet'**
+  String get quizHistoryEmptyTitle;
+
+  /// No description provided for @quizHistoryEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Take some quizzes to see your history here!'**
+  String get quizHistoryEmptyDescription;
+
+  /// No description provided for @quizHistoryStartQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Quiz'**
+  String get quizHistoryStartQuiz;
+
+  /// No description provided for @quizHistoryResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz Results'**
+  String get quizHistoryResultsTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'package:dogality/features/family_quiz/domain/entities/family_quiz_sessio
 import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_past_results_screen.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_status_chip.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizPastSessionCard extends StatelessWidget {
@@ -34,7 +35,7 @@ class FamilyQuizPastSessionCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Code ${session.code}',
+                  context.l10n.familyQuizSessionCodeValue(session.code),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -45,7 +46,10 @@ class FamilyQuizPastSessionCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '${session.participantCount} participants · Finished ${_formatPastSessionDate(session.updatedAt)}',
+            context.l10n.familyQuizPastSessionSummary(
+              session.participantCount,
+              _formatPastSessionDate(session.updatedAt),
+            ),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: isDark ? Colors.grey[400] : Colors.grey[600],
             ),
@@ -66,7 +70,7 @@ class FamilyQuizPastSessionCard extends StatelessWidget {
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.primary,
               ),
-              child: const Text('View results'),
+              child: Text(context.l10n.familyQuizViewResults),
             ),
           ),
         ],
