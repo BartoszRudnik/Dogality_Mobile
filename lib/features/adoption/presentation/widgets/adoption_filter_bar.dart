@@ -1,4 +1,5 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_filter.dart';
+import 'package:dogality/features/adoption/presentation/utils/adoption_localization.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -40,7 +41,9 @@ class AdoptionFilterBar extends StatelessWidget {
         ),
       if (filter.size != null)
         _FilterChipData(
-          label: context.l10n.adoptionFilterSize(filter.size!.name),
+          label: context.l10n.adoptionFilterSize(
+            filter.size!.localizedLabel(context),
+          ),
           onDeleted: () => onFilterChanged(
             filter.copyWith(size: null),
           ),
@@ -54,7 +57,7 @@ class AdoptionFilterBar extends StatelessWidget {
         ),
       ...filter.temperamentTags.map(
         (tag) => _FilterChipData(
-          label: tag,
+          label: localizedTemperamentTag(context, tag),
           onDeleted: () => onFilterChanged(
             filter.copyWith(
               temperamentTags: filter.temperamentTags

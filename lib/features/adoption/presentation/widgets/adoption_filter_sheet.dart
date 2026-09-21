@@ -1,6 +1,8 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_filter.dart';
 import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
 import 'package:dogality/features/adoption/domain/entities/adoption_temperament_tags.dart';
+import 'package:dogality/features/adoption/presentation/utils/adoption_localization.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -40,7 +42,7 @@ class AdoptionFilterSheet extends HookWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Filter dogs',
+              context.l10n.adoptionFilterDogs,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -48,15 +50,15 @@ class AdoptionFilterSheet extends HookWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Location',
+              context.l10n.adoptionLocation,
               style: theme.textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
             TextField(
               controller: cityController,
-              decoration: const InputDecoration(
-                labelText: 'City',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.l10n.adoptionCity,
+                border: const OutlineInputBorder(),
               ),
               onChanged: (value) {
                 final trimmed = value.trim();
@@ -68,9 +70,9 @@ class AdoptionFilterSheet extends HookWidget {
             const SizedBox(height: 12),
             TextField(
               controller: regionController,
-              decoration: const InputDecoration(
-                labelText: 'Region',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.l10n.adoptionRegion,
+                border: const OutlineInputBorder(),
               ),
               onChanged: (value) {
                 final trimmed = value.trim();
@@ -81,7 +83,7 @@ class AdoptionFilterSheet extends HookWidget {
             ),
             const Divider(height: 32),
             Text(
-              'Size',
+              context.l10n.adoptionSize,
               style: theme.textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
@@ -90,7 +92,7 @@ class AdoptionFilterSheet extends HookWidget {
               runSpacing: 8,
               children: DogSize.values.map((dogSize) {
                 return ChoiceChip(
-                  label: Text(_sizeLabel(dogSize)),
+                  label: Text(dogSize.localizedLabel(context)),
                   selected: tempFilter.value.size == dogSize,
                   onSelected: (selected) {
                     tempFilter.value = tempFilter.value.copyWith(
@@ -102,7 +104,7 @@ class AdoptionFilterSheet extends HookWidget {
             ),
             const Divider(height: 32),
             Text(
-              'Max age (years)',
+              context.l10n.adoptionMaxAgeYears,
               style: theme.textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
@@ -113,7 +115,9 @@ class AdoptionFilterSheet extends HookWidget {
                     value: (tempFilter.value.maxAgeYears ?? 15).toDouble(),
                     max: 15,
                     divisions: 15,
-                    label: tempFilter.value.maxAgeYears == null ? 'Any' : '${tempFilter.value.maxAgeYears}',
+                    label: tempFilter.value.maxAgeYears == null
+                        ? context.l10n.adoptionAny
+                        : '${tempFilter.value.maxAgeYears}',
                     onChanged: (value) {
                       tempFilter.value = tempFilter.value.copyWith(
                         maxAgeYears: value.round(),
@@ -124,7 +128,9 @@ class AdoptionFilterSheet extends HookWidget {
                 SizedBox(
                   width: 48,
                   child: Text(
-                    tempFilter.value.maxAgeYears == null ? 'Any' : '${tempFilter.value.maxAgeYears}',
+                    tempFilter.value.maxAgeYears == null
+                        ? context.l10n.adoptionAny
+                        : '${tempFilter.value.maxAgeYears}',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium,
                   ),
@@ -140,12 +146,12 @@ class AdoptionFilterSheet extends HookWidget {
                       maxAgeYears: null,
                     );
                   },
-                  child: const Text('Clear age limit'),
+                  child: Text(context.l10n.adoptionClearAgeLimit),
                 ),
               ),
             const Divider(height: 32),
             Text(
-              'Temperament',
+              context.l10n.adoptionTemperament,
               style: theme.textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
@@ -153,16 +159,20 @@ class AdoptionFilterSheet extends HookWidget {
               spacing: 8,
               runSpacing: 8,
               children: adoptionTemperamentTags.map((tag) {
-                final isSelected = tempFilter.value.temperamentTags.contains(tag);
+                final isSelected = tempFilter.value.temperamentTags.contains(
+                  tag,
+                );
 
                 return FilterChip(
-                  label: Text(tag),
+                  label: Text(localizedTemperamentTag(context, tag)),
                   selected: isSelected,
                   onSelected: (selected) {
                     final currentTags = tempFilter.value.temperamentTags;
 
                     tempFilter.value = tempFilter.value.copyWith(
-                      temperamentTags: selected ? [...currentTags, tag] : currentTags.where((t) => t != tag).toList(),
+                      temperamentTags: selected
+                          ? [...currentTags, tag]
+                          : currentTags.where((t) => t != tag).toList(),
                     );
                   },
                 );
@@ -174,14 +184,15 @@ class AdoptionFilterSheet extends HookWidget {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: resetAll,
-                    child: const Text('Reset'),
+                    child: Text(context.l10n.adoptionReset),
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: FilledButton(
-                    onPressed: () => Navigator.of(context).pop(tempFilter.value),
-                    child: const Text('Apply filters'),
+                    onPressed: () =>
+                        Navigator.of(context).pop(tempFilter.value),
+                    child: Text(context.l10n.adoptionApplyFilters),
                   ),
                 ),
               ],
@@ -190,18 +201,5 @@ class AdoptionFilterSheet extends HookWidget {
         ),
       ),
     );
-  }
-
-  static String _sizeLabel(DogSize size) {
-    switch (size) {
-      case DogSize.small:
-        return 'Small';
-      case DogSize.medium:
-        return 'Medium';
-      case DogSize.large:
-        return 'Large';
-      case DogSize.giant:
-        return 'Giant';
-    }
   }
 }

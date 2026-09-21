@@ -1923,4 +1923,117 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get comparisonLowerMaintenance => 'Menos mantenimiento';
+
+  @override
+  String get adoptionTitle => 'Adopta un perro';
+
+  @override
+  String get adoptionFilterDogs => 'Filtrar perros';
+
+  @override
+  String get adoptionLocation => 'Ubicación';
+
+  @override
+  String get adoptionCity => 'Ciudad';
+
+  @override
+  String get adoptionRegion => 'Región';
+
+  @override
+  String get adoptionSize => 'Tamaño';
+
+  @override
+  String get adoptionMaxAgeYears => 'Edad máxima (años)';
+
+  @override
+  String get adoptionAny => 'Cualquiera';
+
+  @override
+  String get adoptionClearAgeLimit => 'Borrar límite de edad';
+
+  @override
+  String get adoptionTemperament => 'Temperamento';
+
+  @override
+  String get adoptionReset => 'Restablecer';
+
+  @override
+  String get adoptionApplyFilters => 'Aplicar filtros';
+
+  @override
+  String get adoptionSizeSmall => 'Pequeño';
+
+  @override
+  String get adoptionSizeMedium => 'Mediano';
+
+  @override
+  String get adoptionSizeLarge => 'Grande';
+
+  @override
+  String get adoptionSizeGiant => 'Gigante';
+
+  @override
+  String get adoptionSexMale => 'Macho';
+
+  @override
+  String get adoptionSexFemale => 'Hembra';
+
+  @override
+  String get adoptionSexUnknown => 'Desconocido';
+
+  @override
+  String get adoptionStatusAvailable => 'Disponible';
+
+  @override
+  String get adoptionStatusReserved => 'Reservado';
+
+  @override
+  String get adoptionStatusAdopted => 'Adoptado';
+
+  @override
+  String get adoptionStatusHidden => 'Oculto';
+
+  @override
+  String get adoptionTemperamentFriendly => 'Amistoso';
+
+  @override
+  String get adoptionTemperamentCalm => 'Tranquilo';
+
+  @override
+  String get adoptionTemperamentPlayful => 'Juguetón';
+
+  @override
+  String get adoptionTemperamentIndependent => 'Independiente';
+
+  @override
+  String get adoptionTemperamentProtective => 'Protector';
+
+  @override
+  String get adoptionTemperamentEnergetic => 'Enérgico';
+
+  @override
+  String get adoptionShelter => 'Refugio';
+
+  @override
+  String get adoptionAge => 'Edad';
+
+  @override
+  String adoptionAgeValue(int years, int months) {
+    return '$years años, $months meses';
+  }
+
+  @override
+  String get adoptionGender => 'Sexo';
+
+  @override
+  String get adoptionBreed => 'Raza';
+
+  @override
+  String get adoptionDescription => 'Descripción';
+
+  @override
+  String get adoptionHealth => 'Salud';
+
+  @override
+  String get adoptionContactShelter => 'Contactar con el refugio';
 }
