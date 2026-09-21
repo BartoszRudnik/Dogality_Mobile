@@ -582,5 +582,18 @@
   "comparisonBarking": "Ladridos",
   "comparisonGrooming": "Cuidado del pelo",
   "comparisonWhatDiffersMost": "Qué es lo que más difiere",
-  "comparisonAlignedDescription": "Sus puntuaciones clave de estilo de vida están muy alineadas. Usa el veredicto de IA para explorar las diferencias prácticas."
+  "comparisonAlignedDescription": "Sus puntuaciones clave de estilo de vida están muy alineadas. Usa el veredicto de IA para explorar las diferencias prácticas.",
+  "adoptionNoDogs": "No se encontraron perros",
+  "adoptionNoDogsDescription": "No encontramos perros que coincidan con tus criterios.\nPrueba a cambiar los filtros.",
+  "adoptionClearFilters": "Borrar filtros",
+  "adoptionFilterBreed": "Raza: {value}",
+  "@adoptionFilterBreed": {"placeholders": {"value": {}}},
+  "adoptionFilterCity": "Ciudad: {value}",
+  "@adoptionFilterCity": {"placeholders": {"value": {}}},
+  "adoptionFilterRegion": "Región: {value}",
+  "@adoptionFilterRegion": {"placeholders": {"value": {}}},
+  "adoptionFilterSize": "Tamaño: {value}",
+  "@adoptionFilterSize": {"placeholders": {"value": {}}},
+  "adoptionFilterMaxAge": "Edad máxima: {years} años",
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
 }

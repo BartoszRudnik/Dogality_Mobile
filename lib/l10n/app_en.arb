@@ -582,5 +582,18 @@
   "comparisonBarking": "Barking",
   "comparisonGrooming": "Grooming",
   "comparisonWhatDiffersMost": "What differs most",
-  "comparisonAlignedDescription": "Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences."
+  "comparisonAlignedDescription": "Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences.",
+  "adoptionNoDogs": "No dogs found",
+  "adoptionNoDogsDescription": "We didn’t find any dogs matching your criteria.\nTry changing the filters.",
+  "adoptionClearFilters": "Clear filters",
+  "adoptionFilterBreed": "Breed: {value}",
+  "@adoptionFilterBreed": {"placeholders": {"value": {}}},
+  "adoptionFilterCity": "City: {value}",
+  "@adoptionFilterCity": {"placeholders": {"value": {}}},
+  "adoptionFilterRegion": "Region: {value}",
+  "@adoptionFilterRegion": {"placeholders": {"value": {}}},
+  "adoptionFilterSize": "Size: {value}",
+  "@adoptionFilterSize": {"placeholders": {"value": {}}},
+  "adoptionFilterMaxAge": "Max age: {years} years",
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
 }

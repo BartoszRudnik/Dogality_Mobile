@@ -1853,4 +1853,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get comparisonAlignedDescription =>
       'Ihre wichtigsten Lebensstilwerte liegen nah beieinander. Nutze das KI-Urteil, um die praktischen Unterschiede zu erkunden.';
+
+  @override
+  String get adoptionNoDogs => 'Keine Hunde gefunden';
+
+  @override
+  String get adoptionNoDogsDescription =>
+      'Wir haben keine Hunde gefunden, die deinen Kriterien entsprechen.\nVersuche, die Filter zu ändern.';
+
+  @override
+  String get adoptionClearFilters => 'Filter löschen';
+
+  @override
+  String adoptionFilterBreed(Object value) {
+    return 'Rasse: $value';
+  }
+
+  @override
+  String adoptionFilterCity(Object value) {
+    return 'Stadt: $value';
+  }
+
+  @override
+  String adoptionFilterRegion(Object value) {
+    return 'Region: $value';
+  }
+
+  @override
+  String adoptionFilterSize(Object value) {
+    return 'Größe: $value';
+  }
+
+  @override
+  String adoptionFilterMaxAge(int years) {
+    return 'Maximales Alter: $years Jahre';
+  }
 }

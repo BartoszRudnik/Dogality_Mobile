@@ -3205,6 +3205,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences.'**
   String get comparisonAlignedDescription;
+
+  /// No description provided for @adoptionNoDogs.
+  ///
+  /// In en, this message translates to:
+  /// **'No dogs found'**
+  String get adoptionNoDogs;
+
+  /// No description provided for @adoptionNoDogsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We didn’t find any dogs matching your criteria.\nTry changing the filters.'**
+  String get adoptionNoDogsDescription;
+
+  /// No description provided for @adoptionClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get adoptionClearFilters;
+
+  /// No description provided for @adoptionFilterBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed: {value}'**
+  String adoptionFilterBreed(Object value);
+
+  /// No description provided for @adoptionFilterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City: {value}'**
+  String adoptionFilterCity(Object value);
+
+  /// No description provided for @adoptionFilterRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region: {value}'**
+  String adoptionFilterRegion(Object value);
+
+  /// No description provided for @adoptionFilterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {value}'**
+  String adoptionFilterSize(Object value);
+
+  /// No description provided for @adoptionFilterMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Max age: {years} years'**
+  String adoptionFilterMaxAge(int years);
 }
 
 class _AppLocalizationsDelegate
