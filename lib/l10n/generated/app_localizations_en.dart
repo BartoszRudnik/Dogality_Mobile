@@ -1775,4 +1775,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exploreCompareNow => 'Compare now';
+
+  @override
+  String get comparisonAiReportTitle => 'Your AI decision report';
+
+  @override
+  String comparisonAiReportDescription(Object breedA, Object breedB) {
+    return 'See the practical trade-offs between $breedA and $breedB, plus which lifestyle each breed suits best.';
+  }
+
+  @override
+  String get comparisonOneCredit =>
+      'One credit unlocks this comparison. No subscription.';
+
+  @override
+  String get comparisonUnlock => 'Unlock AI comparison';
+
+  @override
+  String get comparisonUnlocked => 'Comparison unlocked';
+
+  @override
+  String get comparisonUnlockedDescription =>
+      'Your expert side-by-side verdict is ready whenever you need it.';
+
+  @override
+  String get comparisonViewFull => 'View full comparison';
 }

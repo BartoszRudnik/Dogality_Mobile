@@ -564,5 +564,13 @@
   "exploreClearSearchAndFilters": "Effacer la recherche et les filtres",
   "exploreLoadFailed": "Impossible de charger les races",
   "exploreLoadFailedDescription": "Vérifiez votre connexion et réessayez.",
-  "exploreCompareNow": "Comparer maintenant"
+  "exploreCompareNow": "Comparer maintenant",
+  "comparisonAiReportTitle": "Votre rapport de décision IA",
+  "comparisonAiReportDescription": "Découvrez les compromis concrets entre {breedA} et {breedB}, ainsi que le style de vie qui convient le mieux à chaque race.",
+  "@comparisonAiReportDescription": {"placeholders": {"breedA": {}, "breedB": {}}},
+  "comparisonOneCredit": "Un crédit débloque cette comparaison. Sans abonnement.",
+  "comparisonUnlock": "Débloquer la comparaison IA",
+  "comparisonUnlocked": "Comparaison débloquée",
+  "comparisonUnlockedDescription": "Votre verdict expert côte à côte est prêt quand vous en avez besoin.",
+  "comparisonViewFull": "Voir la comparaison complète"
 }

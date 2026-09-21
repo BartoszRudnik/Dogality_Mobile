@@ -564,5 +564,13 @@
   "exploreClearSearchAndFilters": "Suche und Filter löschen",
   "exploreLoadFailed": "Rassen konnten nicht geladen werden",
   "exploreLoadFailedDescription": "Prüfe deine Verbindung und versuche es erneut.",
-  "exploreCompareNow": "Jetzt vergleichen"
+  "exploreCompareNow": "Jetzt vergleichen",
+  "comparisonAiReportTitle": "Dein KI-Entscheidungsbericht",
+  "comparisonAiReportDescription": "Sieh dir die praktischen Abwägungen zwischen {breedA} und {breedB} an und erfahre, welcher Lebensstil am besten zu jeder Rasse passt.",
+  "@comparisonAiReportDescription": {"placeholders": {"breedA": {}, "breedB": {}}},
+  "comparisonOneCredit": "Ein Guthaben schaltet diesen Vergleich frei. Ohne Abo.",
+  "comparisonUnlock": "KI-Vergleich freischalten",
+  "comparisonUnlocked": "Vergleich freigeschaltet",
+  "comparisonUnlockedDescription": "Dein Expertenurteil im direkten Vergleich ist jederzeit bereit.",
+  "comparisonViewFull": "Vollständigen Vergleich ansehen"
 }

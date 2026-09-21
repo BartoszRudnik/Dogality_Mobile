@@ -1797,4 +1797,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exploreCompareNow => 'Jetzt vergleichen';
+
+  @override
+  String get comparisonAiReportTitle => 'Dein KI-Entscheidungsbericht';
+
+  @override
+  String comparisonAiReportDescription(Object breedA, Object breedB) {
+    return 'Sieh dir die praktischen Abwägungen zwischen $breedA und $breedB an und erfahre, welcher Lebensstil am besten zu jeder Rasse passt.';
+  }
+
+  @override
+  String get comparisonOneCredit =>
+      'Ein Guthaben schaltet diesen Vergleich frei. Ohne Abo.';
+
+  @override
+  String get comparisonUnlock => 'KI-Vergleich freischalten';
+
+  @override
+  String get comparisonUnlocked => 'Vergleich freigeschaltet';
+
+  @override
+  String get comparisonUnlockedDescription =>
+      'Dein Expertenurteil im direkten Vergleich ist jederzeit bereit.';
+
+  @override
+  String get comparisonViewFull => 'Vollständigen Vergleich ansehen';
 }
