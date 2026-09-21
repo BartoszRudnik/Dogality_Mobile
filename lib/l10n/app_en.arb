@@ -836,5 +836,19 @@
   "addDogBirthDate": "Dog’s birth date",
   "addDogSaveFailed": "We could not save this profile. Please try again.",
   "addDogSelectedBirthDate": "Selected date of birth: {date}",
-  "@addDogSelectedBirthDate": {"placeholders": {"date": {}}}
+  "@addDogSelectedBirthDate": {"placeholders": {"date": {}}},
+  "shareItsAMatch": "IT’S A MATCH!",
+  "shareFoundSoulMutt": "I found my\nSoulMutt.",
+  "shareCompatibility": "{percentage}% compatibility",
+  "@shareCompatibility": {"placeholders": {"percentage": {"type": "int"}}},
+  "shareDogalityApp": "Dogality app",
+  "mailCouldNotOpen": "Could not open your email app.",
+  "trainingLevel": "Level {level}",
+  "@trainingLevel": {"placeholders": {"level": {"type": "int"}}},
+  "trainingLevelPup": "Pup",
+  "trainingLevelLearner": "Learner",
+  "trainingLevelGoodDog": "Good dog",
+  "trainingLevelPro": "Pro",
+  "trainingLevelExpert": "Expert",
+  "trainingLevelChampion": "Champion"
 }

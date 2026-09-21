@@ -836,5 +836,19 @@
   "addDogBirthDate": "Date de naissance du chien",
   "addDogSaveFailed": "Impossible d enregistrer ce profil. Veuillez réessayer.",
   "addDogSelectedBirthDate": "Date de naissance sélectionnée : {date}",
-  "@addDogSelectedBirthDate": {"placeholders": {"date": {}}}
+  "@addDogSelectedBirthDate": {"placeholders": {"date": {}}},
+  "shareItsAMatch": "C EST UN MATCH !",
+  "shareFoundSoulMutt": "J ai trouvé mon\nSoulMutt.",
+  "shareCompatibility": "{percentage} % de compatibilité",
+  "@shareCompatibility": {"placeholders": {"percentage": {"type": "int"}}},
+  "shareDogalityApp": "Application Dogality",
+  "mailCouldNotOpen": "Impossible d ouvrir votre application de messagerie.",
+  "trainingLevel": "Niveau {level}",
+  "@trainingLevel": {"placeholders": {"level": {"type": "int"}}},
+  "trainingLevelPup": "Chiot",
+  "trainingLevelLearner": "Apprenti",
+  "trainingLevelGoodDog": "Bon chien",
+  "trainingLevelPro": "Professionnel",
+  "trainingLevelExpert": "Spécialiste",
+  "trainingLevelChampion": "Gagnant"
 }

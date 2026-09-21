@@ -4494,6 +4494,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selected date of birth: {date}'**
   String addDogSelectedBirthDate(Object date);
+
+  /// No description provided for @shareItsAMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'IT’S A MATCH!'**
+  String get shareItsAMatch;
+
+  /// No description provided for @shareFoundSoulMutt.
+  ///
+  /// In en, this message translates to:
+  /// **'I found my\nSoulMutt.'**
+  String get shareFoundSoulMutt;
+
+  /// No description provided for @shareCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentage}% compatibility'**
+  String shareCompatibility(int percentage);
+
+  /// No description provided for @shareDogalityApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Dogality app'**
+  String get shareDogalityApp;
+
+  /// No description provided for @mailCouldNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open your email app.'**
+  String get mailCouldNotOpen;
+
+  /// No description provided for @trainingLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String trainingLevel(int level);
+
+  /// No description provided for @trainingLevelPup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pup'**
+  String get trainingLevelPup;
+
+  /// No description provided for @trainingLevelLearner.
+  ///
+  /// In en, this message translates to:
+  /// **'Learner'**
+  String get trainingLevelLearner;
+
+  /// No description provided for @trainingLevelGoodDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Good dog'**
+  String get trainingLevelGoodDog;
+
+  /// No description provided for @trainingLevelPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get trainingLevelPro;
+
+  /// No description provided for @trainingLevelExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get trainingLevelExpert;
+
+  /// No description provided for @trainingLevelChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'Champion'**
+  String get trainingLevelChampion;
 }
 
 class _AppLocalizationsDelegate

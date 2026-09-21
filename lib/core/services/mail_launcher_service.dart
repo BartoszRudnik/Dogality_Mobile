@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -15,14 +16,14 @@ class MailLauncherService {
       if (!await launchUrl(emailLaunchUri)) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Could not open email app.')),
+            SnackBar(content: Text(context.l10n.mailCouldNotOpen)),
           );
         }
       }
     } on Exception catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open email app.')),
+          SnackBar(content: Text(context.l10n.mailCouldNotOpen)),
         );
       }
     }
@@ -31,7 +32,8 @@ class MailLauncherService {
   String _encodeQueryParameters(Map<String, String> params) {
     return params.entries
         .map(
-          (e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}',
+          (e) =>
+              '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}',
         )
         .join('&');
   }

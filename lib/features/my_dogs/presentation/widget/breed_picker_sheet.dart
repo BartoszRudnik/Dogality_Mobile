@@ -125,7 +125,7 @@ class BreedPickerSheet extends HookWidget {
                 subtitle: Text(context.l10n.breedPickerMixedDescription),
                 onTap: () {
                   Navigator.pop(context);
-                  onSelected('mixed_unknown', 'Mixed breed / unknown');
+                  onSelected('mixed_unknown', context.l10n.breedPickerMixed);
                 },
               ),
             ),
