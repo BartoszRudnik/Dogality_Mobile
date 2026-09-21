@@ -10,6 +10,7 @@ import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/entities/breed_specs.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -91,7 +92,7 @@ class DogProfileCard extends HookWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      _subtitle(dog),
+                      _subtitle(context, dog),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontSize: 14,
                       ),
@@ -123,10 +124,12 @@ class DogProfileCard extends HookWidget {
                           Expanded(
                             child: Text(
                               dog.isConsidering
-                                  ? 'Explore the training routine this breed needs'
+                                  ? context.l10n.myDogsExploreRoutine
                                   : dog.trainingFocus == null
-                                  ? 'Set your first 7-day training focus'
-                                  : 'Today: ${_focusLabel(dog.trainingFocus!)} · continue',
+                                  ? context.l10n.myDogsSetFirstFocus
+                                  : context.l10n.myDogsTodayFocus(
+                                      _focusLabel(context, dog.trainingFocus!),
+                                    ),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: AppColors.primary,
                                 fontWeight: FontWeight.w600,
@@ -152,36 +155,37 @@ class DogProfileCard extends HookWidget {
     );
   }
 
-  String _subtitle(DogProfile dog) {
-    if (dog.isConsidering) return 'Considering · ${dog.breedName}';
+  String _subtitle(BuildContext context, DogProfile dog) {
+    if (dog.isConsidering) {
+      return context.l10n.myDogsConsideringBreed(dog.breedName);
+    }
 
     final age = dog.ageInYears;
 
-    if (age != null) return '${dog.breedName} · $age ${_yearLabel(age)}';
+    if (age != null) return context.l10n.trainingBreedAge(dog.breedName, age);
     if (dog.approximateAge != null) {
-      return '${dog.breedName} · ${_approximateAgeLabel(dog.approximateAge!)}';
+      return '${dog.breedName} · ${_approximateAgeLabel(context, dog.approximateAge!)}';
     }
 
     return dog.breedName;
   }
 
-  String _yearLabel(int age) => age == 1 ? 'year' : 'years';
+  String _approximateAgeLabel(BuildContext context, String age) =>
+      switch (age) {
+        'puppy' => context.l10n.addDogAgePuppy,
+        'young' => context.l10n.addDogAgeYoung,
+        'adult' => context.l10n.addDogAgeAdult,
+        'senior' => context.l10n.addDogAgeSenior,
+        _ => context.l10n.trainingAgeUnknown,
+      };
 
-  String _approximateAgeLabel(String age) => switch (age) {
-    'puppy' => 'Puppy',
-    'young' => 'Young adult',
-    'adult' => 'Adult',
-    'senior' => 'Senior',
-    _ => 'Age unknown',
-  };
-
-  String _focusLabel(String focus) => switch (focus) {
-    'leash' => 'Leash walking',
-    'recall' => 'Recall',
-    'barking' => 'Calm at home',
-    'anxiety' => 'Confidence',
-    'obedience' => 'Focus',
-    _ => 'Your training plan',
+  String _focusLabel(BuildContext context, String focus) => switch (focus) {
+    'leash' => context.l10n.addDogFocusLeash,
+    'recall' => context.l10n.addDogFocusRecall,
+    'barking' => context.l10n.addDogFocusBarking,
+    'anxiety' => context.l10n.addDogFocusAnxiety,
+    'obedience' => context.l10n.addDogFocusObedience,
+    _ => context.l10n.myDogsTrainingPlan,
   };
 
   Breed _genericBreedForMixedDog(DogProfile dog) => Breed(

@@ -2314,4 +2314,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forceUpdateNow => 'UPDATE NOW';
+
+  @override
+  String get myDogsExploreRoutine =>
+      'Explore the training routine this breed needs';
+
+  @override
+  String get myDogsSetFirstFocus => 'Set your first 7-day training focus';
+
+  @override
+  String myDogsTodayFocus(Object focus) {
+    return 'Today: $focus · continue';
+  }
+
+  @override
+  String myDogsConsideringBreed(Object breedName) {
+    return 'Considering · $breedName';
+  }
+
+  @override
+  String get myDogsTrainingPlan => 'Your training plan';
 }

@@ -4033,6 +4033,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UPDATE NOW'**
   String get forceUpdateNow;
+
+  /// No description provided for @myDogsExploreRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the training routine this breed needs'**
+  String get myDogsExploreRoutine;
+
+  /// No description provided for @myDogsSetFirstFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your first 7-day training focus'**
+  String get myDogsSetFirstFocus;
+
+  /// No description provided for @myDogsTodayFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {focus} · continue'**
+  String myDogsTodayFocus(Object focus);
+
+  /// No description provided for @myDogsConsideringBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Considering · {breedName}'**
+  String myDogsConsideringBreed(Object breedName);
+
+  /// No description provided for @myDogsTrainingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your training plan'**
+  String get myDogsTrainingPlan;
 }
 
 class _AppLocalizationsDelegate

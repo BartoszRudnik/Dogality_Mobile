@@ -742,5 +742,12 @@
   "familyQuizStatusExpired": "Abgelaufen",
   "forceUpdateTitle": "Update erforderlich",
   "forceUpdateDescription": "Bitte aktualisiere Dogality auf die neueste Version, um die App weiter zu nutzen. Dieses Update enthält wichtige Fehlerbehebungen und Verbesserungen.",
-  "forceUpdateNow": "JETZT AKTUALISIEREN"
+  "forceUpdateNow": "JETZT AKTUALISIEREN",
+  "myDogsExploreRoutine": "Entdecke die Trainingsroutine, die diese Rasse brauchen könnte",
+  "myDogsSetFirstFocus": "Lege dein erstes 7-Tage-Trainingsziel fest",
+  "myDogsTodayFocus": "Heute: {focus} · weiter",
+  "@myDogsTodayFocus": {"placeholders": {"focus": {}}},
+  "myDogsConsideringBreed": "In Betracht · {breedName}",
+  "@myDogsConsideringBreed": {"placeholders": {"breedName": {}}},
+  "myDogsTrainingPlan": "Dein Trainingsplan"
 }
