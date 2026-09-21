@@ -229,7 +229,7 @@ class SettingsScreen extends StatelessWidget {
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
-              label: 'OK',
+              label: context.l10n.commonOk,
               textColor: Colors.white,
               onPressed: () {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();

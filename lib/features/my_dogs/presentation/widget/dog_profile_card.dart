@@ -48,7 +48,7 @@ class DogProfileCard extends HookWidget {
               value: dogProfileCubit,
               child: DogDetailsPage(
                 dogId: dog.id,
-                breed: breed ?? _genericBreedForMixedDog(dog),
+                breed: breed ?? _genericBreedForMixedDog(context, dog),
               ),
             ),
             settings: const RouteSettings(name: 'DogDetailsPage'),
@@ -188,11 +188,11 @@ class DogProfileCard extends HookWidget {
     _ => context.l10n.myDogsTrainingPlan,
   };
 
-  Breed _genericBreedForMixedDog(DogProfile dog) => Breed(
+  Breed _genericBreedForMixedDog(BuildContext context, DogProfile dog) => Breed(
     id: dog.breedId,
     name: dog.breedName,
     apiBreedKey: '',
-    description: 'A general training profile for ${dog.name}.',
+    description: context.l10n.myDogsMixedBreedProfileDescription(dog.name),
     tags: const [],
     imageUrlEndpoint: dog.breedImageEndpointUrl,
     specs: const BreedSpecs(

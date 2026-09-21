@@ -856,5 +856,8 @@
   "authWrongPassword": "Votre mot de passe est incorrect.",
   "authEmailInUse": "Un compte utilise déjà cette adresse e-mail.",
   "authInvalidEmail": "Saisissez une adresse e-mail valide.",
-  "authSignInCancelled": "La connexion a été annulée."
+  "authSignInCancelled": "La connexion a été annulée.",
+  "imageUnavailable": "Image indisponible",
+  "myDogsMixedBreedProfileDescription": "Un profil de dressage général pour {dogName}.",
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
 }

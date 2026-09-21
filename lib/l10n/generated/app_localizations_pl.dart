@@ -2670,4 +2670,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get authSignInCancelled => 'Logowanie zostało anulowane.';
+
+  @override
+  String get imageUnavailable => 'Obraz jest niedostępny';
+
+  @override
+  String myDogsMixedBreedProfileDescription(Object dogName) {
+    return 'Ogólny profil treningowy dla $dogName.';
+  }
 }

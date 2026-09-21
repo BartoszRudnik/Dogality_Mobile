@@ -2652,4 +2652,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authSignInCancelled => 'Sign in was cancelled.';
+
+  @override
+  String get imageUnavailable => 'Image unavailable';
+
+  @override
+  String myDogsMixedBreedProfileDescription(Object dogName) {
+    return 'A general training profile for $dogName.';
+  }
 }

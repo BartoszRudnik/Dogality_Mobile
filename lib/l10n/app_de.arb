@@ -856,5 +856,8 @@
   "authWrongPassword": "Dein Passwort ist nicht korrekt.",
   "authEmailInUse": "Ein Konto verwendet bereits diese E-Mail-Adresse.",
   "authInvalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
-  "authSignInCancelled": "Die Anmeldung wurde abgebrochen."
+  "authSignInCancelled": "Die Anmeldung wurde abgebrochen.",
+  "imageUnavailable": "Bild nicht verfügbar",
+  "myDogsMixedBreedProfileDescription": "Ein allgemeines Trainingsprofil für {dogName}.",
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
 }

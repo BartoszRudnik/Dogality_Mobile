@@ -4602,6 +4602,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in was cancelled.'**
   String get authSignInCancelled;
+
+  /// No description provided for @imageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Image unavailable'**
+  String get imageUnavailable;
+
+  /// No description provided for @myDogsMixedBreedProfileDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A general training profile for {dogName}.'**
+  String myDogsMixedBreedProfileDescription(Object dogName);
 }
 
 class _AppLocalizationsDelegate

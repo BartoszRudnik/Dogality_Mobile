@@ -2689,4 +2689,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get authSignInCancelled => 'Die Anmeldung wurde abgebrochen.';
+
+  @override
+  String get imageUnavailable => 'Bild nicht verfügbar';
+
+  @override
+  String myDogsMixedBreedProfileDescription(Object dogName) {
+    return 'Ein allgemeines Trainingsprofil für $dogName.';
+  }
 }
