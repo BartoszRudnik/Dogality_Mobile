@@ -72,14 +72,14 @@ class BreedReportPage extends HookWidget {
               },
               builder: (context, state) {
                 if (state is BreedReportLoading) {
-                  return const ScanningRadarPage(
+                  return ScanningRadarPage(
                     messages: [
-                      'Connecting to AI Intelligence...',
-                      'Analyzing breed health databases...',
-                      'Compiling training strategies...',
-                      'Estimating monthly costs...',
-                      'Generating personalized insights...',
-                      'Finalizing your Premium Report...',
+                      context.l10n.reportLoadingConnecting,
+                      context.l10n.reportLoadingHealth,
+                      context.l10n.reportLoadingTraining,
+                      context.l10n.reportLoadingCosts,
+                      context.l10n.reportLoadingInsights,
+                      context.l10n.reportLoadingFinalizing,
                     ],
                   );
                 } else if (state is BreedReportError) {

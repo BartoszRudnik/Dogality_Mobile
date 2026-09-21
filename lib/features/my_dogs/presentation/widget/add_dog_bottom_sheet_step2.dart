@@ -354,7 +354,9 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                 button: true,
                 label: birthDate == null
                     ? l10n.addDogSelectBirthDate
-                    : 'Selected date of birth: ${DateFormat.yMMMd(locale).format(birthDate!)}',
+                    : l10n.addDogSelectedBirthDate(
+                        DateFormat.yMMMd(locale).format(birthDate!),
+                      ),
                 child: GestureDetector(
                   onTap: onPickDate,
                   child: Container(

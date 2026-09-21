@@ -2525,4 +2525,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authGuestAccountDescription =>
       'Link your account to save purchases and favourite breeds.';
+
+  @override
+  String get homeHero => 'Don’t just adopt.\nFind your\nSoulMutt.';
+
+  @override
+  String get homeDescription =>
+      'The AI-powered personality test that matches a dog to your lifestyle, habits, and home.';
+
+  @override
+  String get homeFindMatch => 'Find my match — 2 min';
+
+  @override
+  String get homeFamilyQuiz => 'Taking the quiz together? Try Family Quiz';
+
+  @override
+  String get reportLoadingConnecting => 'Connecting to AI intelligence…';
+
+  @override
+  String get reportLoadingHealth => 'Reviewing breed health information…';
+
+  @override
+  String get reportLoadingTraining => 'Preparing training guidance…';
+
+  @override
+  String get reportLoadingCosts => 'Estimating monthly costs…';
+
+  @override
+  String get reportLoadingInsights => 'Creating personalised insights…';
+
+  @override
+  String get reportLoadingFinalizing => 'Finalising your decision plan…';
+
+  @override
+  String trainingConsideringBreed(Object breedName) {
+    return 'Considering $breedName';
+  }
+
+  @override
+  String trainingAboutDog(Object dogName) {
+    return 'About $dogName';
+  }
+
+  @override
+  String get trainingExploreSevenDayRoutine =>
+      'Explore this breed’s 7-day routine';
+
+  @override
+  String get trainingYourSevenDayPlan => 'Your 7-day plan';
+
+  @override
+  String get familyQuizSoloHostTitle => 'You are the only participant so far.';
+
+  @override
+  String familyQuizSoloHostDescription(Object sessionCode) {
+    return 'Invite your family before starting if you want them included in the shared result. Session code: $sessionCode';
+  }
+
+  @override
+  String get addDogBirthDate => 'Dog’s birth date';
+
+  @override
+  String get addDogSaveFailed =>
+      'We could not save this profile. Please try again.';
+
+  @override
+  String addDogSelectedBirthDate(Object date) {
+    return 'Selected date of birth: $date';
+  }
 }

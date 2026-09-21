@@ -2558,4 +2558,78 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get authGuestAccountDescription =>
       'Associez votre compte pour sauvegarder vos achats et vos races favorites.';
+
+  @override
+  String get homeHero =>
+      'Ne vous contentez pas d adopter.\nTrouvez votre\nSoulMutt.';
+
+  @override
+  String get homeDescription =>
+      'Le test de personnalité par IA qui trouve le chien adapté à votre style de vie, vos habitudes et votre foyer.';
+
+  @override
+  String get homeFindMatch => 'Trouver mon match — 2 min';
+
+  @override
+  String get homeFamilyQuiz =>
+      'Vous faites le quiz ensemble ? Essayez le quiz familial';
+
+  @override
+  String get reportLoadingConnecting =>
+      'Connexion à l intelligence artificielle…';
+
+  @override
+  String get reportLoadingHealth =>
+      'Analyse des informations de santé de la race…';
+
+  @override
+  String get reportLoadingTraining => 'Préparation des conseils de dressage…';
+
+  @override
+  String get reportLoadingCosts => 'Estimation des coûts mensuels…';
+
+  @override
+  String get reportLoadingInsights => 'Création de conseils personnalisés…';
+
+  @override
+  String get reportLoadingFinalizing =>
+      'Finalisation de votre plan de décision…';
+
+  @override
+  String trainingConsideringBreed(Object breedName) {
+    return 'Vous envisagez $breedName';
+  }
+
+  @override
+  String trainingAboutDog(Object dogName) {
+    return 'À propos de $dogName';
+  }
+
+  @override
+  String get trainingExploreSevenDayRoutine =>
+      'Découvrez la routine de 7 jours de cette race';
+
+  @override
+  String get trainingYourSevenDayPlan => 'Votre plan de 7 jours';
+
+  @override
+  String get familyQuizSoloHostTitle =>
+      'Vous êtes la seule personne participante pour le moment.';
+
+  @override
+  String familyQuizSoloHostDescription(Object sessionCode) {
+    return 'Invitez votre famille avant de commencer si vous souhaitez l inclure au résultat commun. Code de session : $sessionCode';
+  }
+
+  @override
+  String get addDogBirthDate => 'Date de naissance du chien';
+
+  @override
+  String get addDogSaveFailed =>
+      'Impossible d enregistrer ce profil. Veuillez réessayer.';
+
+  @override
+  String addDogSelectedBirthDate(Object date) {
+    return 'Date de naissance sélectionnée : $date';
+  }
 }

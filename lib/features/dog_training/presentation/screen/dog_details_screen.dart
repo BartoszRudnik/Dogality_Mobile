@@ -213,8 +213,10 @@ class _DogDetailsContent extends HookWidget {
                     children: [
                       Text(
                         dog.isConsidering
-                            ? 'Considering ${dog.breedName}'
-                            : 'About ${dog.name}',
+                            ? context.l10n.trainingConsideringBreed(
+                                dog.breedName,
+                              )
+                            : context.l10n.trainingAboutDog(dog.name),
                         style: theme.textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),
@@ -226,8 +228,8 @@ class _DogDetailsContent extends HookWidget {
                       Text(
                         loaded.trainingFocus == null
                             ? dog.isConsidering
-                                  ? 'Explore this breed’s 7-day routine'
-                                  : 'Your 7-day plan'
+                                  ? context.l10n.trainingExploreSevenDayRoutine
+                                  : context.l10n.trainingYourSevenDayPlan
                             : dog.isConsidering
                             ? context.l10n.trainingExploreFocus(
                                 _focusLabel(context, loaded.trainingFocus!),

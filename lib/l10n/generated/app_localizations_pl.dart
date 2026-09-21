@@ -2542,4 +2542,73 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get authGuestAccountDescription =>
       'Połącz konto, aby zachować zakupy i ulubione rasy.';
+
+  @override
+  String get homeHero => 'Nie tylko adoptuj.\nZnajdź swojego\nSoulMutt.';
+
+  @override
+  String get homeDescription =>
+      'Test osobowości oparty na AI, który dopasowuje psa do Twojego stylu życia, nawyków i domu.';
+
+  @override
+  String get homeFindMatch => 'Znajdź moje dopasowanie — 2 min';
+
+  @override
+  String get homeFamilyQuiz => 'Wypełniacie quiz razem? Wypróbuj quiz rodzinny';
+
+  @override
+  String get reportLoadingConnecting => 'Łączenie z AI…';
+
+  @override
+  String get reportLoadingHealth => 'Analizowanie informacji o zdrowiu rasy…';
+
+  @override
+  String get reportLoadingTraining => 'Przygotowywanie wskazówek treningowych…';
+
+  @override
+  String get reportLoadingCosts => 'Szacowanie miesięcznych kosztów…';
+
+  @override
+  String get reportLoadingInsights => 'Tworzenie spersonalizowanych wskazówek…';
+
+  @override
+  String get reportLoadingFinalizing => 'Kończenie Twojego planu decyzji…';
+
+  @override
+  String trainingConsideringBreed(Object breedName) {
+    return 'Rozważasz rasę $breedName';
+  }
+
+  @override
+  String trainingAboutDog(Object dogName) {
+    return 'O $dogName';
+  }
+
+  @override
+  String get trainingExploreSevenDayRoutine =>
+      'Poznaj 7-dniową rutynę tej rasy';
+
+  @override
+  String get trainingYourSevenDayPlan => 'Twój 7-dniowy plan';
+
+  @override
+  String get familyQuizSoloHostTitle =>
+      'Na razie jesteś jedyną osobą uczestniczącą.';
+
+  @override
+  String familyQuizSoloHostDescription(Object sessionCode) {
+    return 'Zaproś rodzinę przed startem, jeśli ma zostać uwzględniona we wspólnym wyniku. Kod sesji: $sessionCode';
+  }
+
+  @override
+  String get addDogBirthDate => 'Data urodzenia psa';
+
+  @override
+  String get addDogSaveFailed =>
+      'Nie udało się zapisać tego profilu. Spróbuj ponownie.';
+
+  @override
+  String addDogSelectedBirthDate(Object date) {
+    return 'Wybrana data urodzenia: $date';
+  }
 }
