@@ -2018,4 +2018,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adoptionContactShelter => 'Contact the shelter';
+
+  @override
+  String get premiumUnlocked => 'My Dogs Premium unlocked! 🎉';
+
+  @override
+  String get premiumTitle => 'Unlock My Dogs Premium';
+
+  @override
+  String premiumTitleWithDog(Object dogName) {
+    return 'Unlock $dogName’s next step';
+  }
+
+  @override
+  String get premiumDescription =>
+      'Build your dog’s routine with full access to plans, profiles, and progress.';
+
+  @override
+  String premiumDescriptionWithDog(Object dogName, Object planTitle) {
+    return 'Keep $dogName moving with “$planTitle” and every plan that follows.';
+  }
+
+  @override
+  String get premiumBenefitProfiles => 'Unlimited dog profiles';
+
+  @override
+  String get premiumBenefitPlans => 'All training plans unlocked';
+
+  @override
+  String get premiumBenefitProgress => 'Full progress and insights';
+
+  @override
+  String get premiumOfferingsUnavailable =>
+      'We could not load subscription options. Please check your connection and try again.';
+
+  @override
+  String get premiumMonthly => '📅 Monthly';
+
+  @override
+  String get premiumMonthlySubtitle => 'Flexible monthly access';
+
+  @override
+  String get premiumYearly => '🏆 Yearly';
+
+  @override
+  String get premiumYearlySubtitle => 'Best value for long-term progress';
+
+  @override
+  String get premiumSelectPlan => 'Select a plan';
+
+  @override
+  String get premiumRestorePurchases => 'Restore purchases';
+
+  @override
+  String get premiumLoadingPlans => 'Loading plans…';
+
+  @override
+  String get premiumRenewalDisclosure =>
+      'Auto-renewable. Cancel anytime in App Store settings.';
+
+  @override
+  String get premiumAnd => ' and ';
+
+  @override
+  String get premiumMonthlySubscription => 'monthly subscription';
+
+  @override
+  String get premiumYearlySubscription => 'yearly subscription';
+
+  @override
+  String premiumContinueWithSubscription(Object cadence, Object price) {
+    return 'Continue with $cadence · $price';
+  }
 }

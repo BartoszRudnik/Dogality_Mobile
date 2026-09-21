@@ -3553,6 +3553,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact the shelter'**
   String get adoptionContactShelter;
+
+  /// No description provided for @premiumUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'My Dogs Premium unlocked! 🎉'**
+  String get premiumUnlocked;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock My Dogs Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumTitleWithDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {dogName}’s next step'**
+  String premiumTitleWithDog(Object dogName);
+
+  /// No description provided for @premiumDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Build your dog’s routine with full access to plans, profiles, and progress.'**
+  String get premiumDescription;
+
+  /// No description provided for @premiumDescriptionWithDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {dogName} moving with “{planTitle}” and every plan that follows.'**
+  String premiumDescriptionWithDog(Object dogName, Object planTitle);
+
+  /// No description provided for @premiumBenefitProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited dog profiles'**
+  String get premiumBenefitProfiles;
+
+  /// No description provided for @premiumBenefitPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'All training plans unlocked'**
+  String get premiumBenefitPlans;
+
+  /// No description provided for @premiumBenefitProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Full progress and insights'**
+  String get premiumBenefitProgress;
+
+  /// No description provided for @premiumOfferingsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load subscription options. Please check your connection and try again.'**
+  String get premiumOfferingsUnavailable;
+
+  /// No description provided for @premiumMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'📅 Monthly'**
+  String get premiumMonthly;
+
+  /// No description provided for @premiumMonthlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible monthly access'**
+  String get premiumMonthlySubtitle;
+
+  /// No description provided for @premiumYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 Yearly'**
+  String get premiumYearly;
+
+  /// No description provided for @premiumYearlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value for long-term progress'**
+  String get premiumYearlySubtitle;
+
+  /// No description provided for @premiumSelectPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a plan'**
+  String get premiumSelectPlan;
+
+  /// No description provided for @premiumRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get premiumRestorePurchases;
+
+  /// No description provided for @premiumLoadingPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans…'**
+  String get premiumLoadingPlans;
+
+  /// No description provided for @premiumRenewalDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renewable. Cancel anytime in App Store settings.'**
+  String get premiumRenewalDisclosure;
+
+  /// No description provided for @premiumAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get premiumAnd;
+
+  /// No description provided for @premiumMonthlySubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'monthly subscription'**
+  String get premiumMonthlySubscription;
+
+  /// No description provided for @premiumYearlySubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'yearly subscription'**
+  String get premiumYearlySubscription;
+
+  /// No description provided for @premiumContinueWithSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {cadence} · {price}'**
+  String premiumContinueWithSubscription(Object cadence, Object price);
 }
 
 class _AppLocalizationsDelegate
