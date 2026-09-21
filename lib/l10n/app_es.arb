@@ -563,5 +563,6 @@
   "exploreNoResultsDescription": "Prueba otra búsqueda o amplía los filtros.",
   "exploreClearSearchAndFilters": "Borrar búsqueda y filtros",
   "exploreLoadFailed": "No pudimos cargar las razas",
-  "exploreLoadFailedDescription": "Comprueba tu conexión e inténtalo de nuevo."
+  "exploreLoadFailedDescription": "Comprueba tu conexión e inténtalo de nuevo.",
+  "exploreCompareNow": "Comparar ahora"
 }

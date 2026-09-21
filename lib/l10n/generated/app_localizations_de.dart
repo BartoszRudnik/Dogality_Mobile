@@ -1794,4 +1794,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get exploreLoadFailedDescription =>
       'Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get exploreCompareNow => 'Jetzt vergleichen';
 }

@@ -5,6 +5,7 @@ import 'package:dogality/features/explore/presentation/widgets/explore_screen_li
 import 'package:dogality/features/explore/presentation/widgets/explore_screen_sliver_app_bar.dart';
 import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -68,7 +69,7 @@ class ExploreScreen extends StatelessWidget {
                       color: Colors.white,
                     ),
                     label: Text(
-                      'Compare Now',
+                      context.l10n.exploreCompareNow,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: Colors.white,
                       ),
