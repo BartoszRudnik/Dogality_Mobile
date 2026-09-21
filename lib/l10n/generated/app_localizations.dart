@@ -4254,6 +4254,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start a Family Quiz'**
   String get historyFamilyQuizAction;
+
+  /// No description provided for @paywallTermsConnector.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get paywallTermsConnector;
+
+  /// No description provided for @paywallDecisionSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} ({percentage}%) vs 5 Starter Packs'**
+  String paywallDecisionSavings(Object amount, int percentage);
+
+  /// No description provided for @affiliateLargeFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Food for Large Breeds'**
+  String get affiliateLargeFoodTitle;
+
+  /// No description provided for @affiliateSmallFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition for Small Dogs'**
+  String get affiliateSmallFoodTitle;
+
+  /// No description provided for @affiliateLargeFoodDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Vet-recommended formula with joint support.'**
+  String get affiliateLargeFoodDescription;
+
+  /// No description provided for @affiliateSmallFoodDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Vet-recommended formula for an active metabolism.'**
+  String get affiliateSmallFoodDescription;
+
+  /// No description provided for @affiliateCheckPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check price on Amazon'**
+  String get affiliateCheckPrice;
+
+  /// No description provided for @affiliateActiveToysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Durable Toys for Active Dogs'**
+  String get affiliateActiveToysTitle;
+
+  /// No description provided for @affiliateCozyBedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy Beds for Napping'**
+  String get affiliateCozyBedsTitle;
+
+  /// No description provided for @affiliateActiveToysDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use that extra energy well.'**
+  String get affiliateActiveToysDescription;
+
+  /// No description provided for @affiliateCozyBedsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A comfortable spot to rest.'**
+  String get affiliateCozyBedsDescription;
+
+  /// No description provided for @affiliateViewBestSellers.
+  ///
+  /// In en, this message translates to:
+  /// **'View best sellers'**
+  String get affiliateViewBestSellers;
+
+  /// No description provided for @breedDetailsPersonalityNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality & needs'**
+  String get breedDetailsPersonalityNeeds;
+
+  /// No description provided for @breedDetailsEssentialStarterPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential starter pack'**
+  String get breedDetailsEssentialStarterPack;
+
+  /// No description provided for @breedDetailsStarterPackDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended items for {breedName}’s specific needs.'**
+  String breedDetailsStarterPackDescription(Object breedName);
+
+  /// No description provided for @addDogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your dog'**
+  String get addDogTitle;
+
+  /// No description provided for @addDogEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {dogName}'**
+  String addDogEdit(Object dogName);
+
+  /// No description provided for @addDogStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of 2'**
+  String addDogStepProgress(int current);
+
+  /// No description provided for @myDogsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get myDogsErrorTitle;
+
+  /// No description provided for @authGuestAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest account'**
+  String get authGuestAccount;
+
+  /// No description provided for @authGuestAccountDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your account to save purchases and favourite breeds.'**
+  String get authGuestAccountDescription;
 }
 
 class _AppLocalizationsDelegate

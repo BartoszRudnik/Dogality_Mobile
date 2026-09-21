@@ -2451,4 +2451,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyFamilyQuizAction => 'Start a Family Quiz';
+
+  @override
+  String get paywallTermsConnector => ' and ';
+
+  @override
+  String paywallDecisionSavings(Object amount, int percentage) {
+    return 'Save $amount ($percentage%) vs 5 Starter Packs';
+  }
+
+  @override
+  String get affiliateLargeFoodTitle => 'Best Food for Large Breeds';
+
+  @override
+  String get affiliateSmallFoodTitle => 'Nutrition for Small Dogs';
+
+  @override
+  String get affiliateLargeFoodDescription =>
+      'Vet-recommended formula with joint support.';
+
+  @override
+  String get affiliateSmallFoodDescription =>
+      'Vet-recommended formula for an active metabolism.';
+
+  @override
+  String get affiliateCheckPrice => 'Check price on Amazon';
+
+  @override
+  String get affiliateActiveToysTitle => 'Durable Toys for Active Dogs';
+
+  @override
+  String get affiliateCozyBedsTitle => 'Cozy Beds for Napping';
+
+  @override
+  String get affiliateActiveToysDescription => 'Use that extra energy well.';
+
+  @override
+  String get affiliateCozyBedsDescription => 'A comfortable spot to rest.';
+
+  @override
+  String get affiliateViewBestSellers => 'View best sellers';
+
+  @override
+  String get breedDetailsPersonalityNeeds => 'Personality & needs';
+
+  @override
+  String get breedDetailsEssentialStarterPack => 'Essential starter pack';
+
+  @override
+  String breedDetailsStarterPackDescription(Object breedName) {
+    return 'Recommended items for $breedName’s specific needs.';
+  }
+
+  @override
+  String get addDogTitle => 'Add your dog';
+
+  @override
+  String addDogEdit(Object dogName) {
+    return 'Edit $dogName';
+  }
+
+  @override
+  String addDogStepProgress(int current) {
+    return 'Step $current of 2';
+  }
+
+  @override
+  String get myDogsErrorTitle => 'Something went wrong';
+
+  @override
+  String get authGuestAccount => 'Guest account';
+
+  @override
+  String get authGuestAccountDescription =>
+      'Link your account to save purchases and favourite breeds.';
 }

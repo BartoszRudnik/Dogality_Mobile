@@ -182,15 +182,15 @@ class AddDogBottomSheet extends HookWidget {
                   children: [
                     Text(
                       existingDog == null
-                          ? 'Add your dog'
-                          : 'Edit ${existingDog!.name}',
+                          ? context.l10n.addDogTitle
+                          : context.l10n.addDogEdit(existingDog!.name),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     if (showStepIndicator)
                       Text(
-                        'Step ${step.value} of 2',
+                        context.l10n.addDogStepProgress(step.value),
                       ),
                   ],
                 ),

@@ -2473,4 +2473,80 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get historyFamilyQuizAction => 'Iniciar un Family Quiz';
+
+  @override
+  String get paywallTermsConnector => ' y ';
+
+  @override
+  String paywallDecisionSavings(Object amount, int percentage) {
+    return 'Ahorra $amount ($percentage%) frente a 5 Starter Packs';
+  }
+
+  @override
+  String get affiliateLargeFoodTitle => 'Mejor comida para razas grandes';
+
+  @override
+  String get affiliateSmallFoodTitle => 'Nutrición para perros pequeños';
+
+  @override
+  String get affiliateLargeFoodDescription =>
+      'Fórmula recomendada por veterinarios con apoyo articular.';
+
+  @override
+  String get affiliateSmallFoodDescription =>
+      'Fórmula recomendada por veterinarios para un metabolismo activo.';
+
+  @override
+  String get affiliateCheckPrice => 'Ver precio en Amazon';
+
+  @override
+  String get affiliateActiveToysTitle =>
+      'Juguetes resistentes para perros activos';
+
+  @override
+  String get affiliateCozyBedsTitle => 'Camas cómodas para descansar';
+
+  @override
+  String get affiliateActiveToysDescription =>
+      'Aprovecha bien esa energía extra.';
+
+  @override
+  String get affiliateCozyBedsDescription => 'Un lugar cómodo para descansar.';
+
+  @override
+  String get affiliateViewBestSellers => 'Ver los más vendidos';
+
+  @override
+  String get breedDetailsPersonalityNeeds => 'Personalidad y necesidades';
+
+  @override
+  String get breedDetailsEssentialStarterPack => 'Pack inicial esencial';
+
+  @override
+  String breedDetailsStarterPackDescription(Object breedName) {
+    return 'Artículos recomendados para las necesidades específicas de $breedName.';
+  }
+
+  @override
+  String get addDogTitle => 'Añade a tu perro';
+
+  @override
+  String addDogEdit(Object dogName) {
+    return 'Editar $dogName';
+  }
+
+  @override
+  String addDogStepProgress(int current) {
+    return 'Paso $current de 2';
+  }
+
+  @override
+  String get myDogsErrorTitle => 'Algo salió mal';
+
+  @override
+  String get authGuestAccount => 'Cuenta de invitado';
+
+  @override
+  String get authGuestAccountDescription =>
+      'Vincula tu cuenta para guardar compras y razas favoritas.';
 }

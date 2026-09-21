@@ -2481,4 +2481,81 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyFamilyQuizAction => 'Lancer un quiz familial';
+
+  @override
+  String get paywallTermsConnector => ' et ';
+
+  @override
+  String paywallDecisionSavings(Object amount, int percentage) {
+    return 'Économisez $amount ($percentage %) par rapport à 5 Starter Packs';
+  }
+
+  @override
+  String get affiliateLargeFoodTitle =>
+      'La meilleure nourriture pour grandes races';
+
+  @override
+  String get affiliateSmallFoodTitle => 'Nutrition pour petits chiens';
+
+  @override
+  String get affiliateLargeFoodDescription =>
+      'Formule recommandée par les vétérinaires avec soutien des articulations.';
+
+  @override
+  String get affiliateSmallFoodDescription =>
+      'Formule recommandée par les vétérinaires pour un métabolisme actif.';
+
+  @override
+  String get affiliateCheckPrice => 'Voir le prix sur Amazon';
+
+  @override
+  String get affiliateActiveToysTitle => 'Jouets résistants pour chiens actifs';
+
+  @override
+  String get affiliateCozyBedsTitle => 'Paniers confortables pour se reposer';
+
+  @override
+  String get affiliateActiveToysDescription =>
+      'Utilisez bien ce surplus d énergie.';
+
+  @override
+  String get affiliateCozyBedsDescription =>
+      'Un endroit confortable pour se reposer.';
+
+  @override
+  String get affiliateViewBestSellers => 'Voir les meilleures ventes';
+
+  @override
+  String get breedDetailsPersonalityNeeds => 'Personnalité et besoins';
+
+  @override
+  String get breedDetailsEssentialStarterPack => 'Kit de départ essentiel';
+
+  @override
+  String breedDetailsStarterPackDescription(Object breedName) {
+    return 'Articles recommandés pour les besoins spécifiques de $breedName.';
+  }
+
+  @override
+  String get addDogTitle => 'Ajoutez votre chien';
+
+  @override
+  String addDogEdit(Object dogName) {
+    return 'Modifier $dogName';
+  }
+
+  @override
+  String addDogStepProgress(int current) {
+    return 'Étape $current sur 2';
+  }
+
+  @override
+  String get myDogsErrorTitle => 'Un problème est survenu';
+
+  @override
+  String get authGuestAccount => 'Compte invité';
+
+  @override
+  String get authGuestAccountDescription =>
+      'Associez votre compte pour sauvegarder vos achats et vos races favorites.';
 }

@@ -328,6 +328,7 @@ class PaywallPage extends HookWidget {
             decisionPackage.value!.storeProduct.currencyCode,
           );
     final decisionSavings = _decisionSavings(
+      context,
       starterPackage.value,
       decisionPackage.value,
     );
@@ -506,7 +507,7 @@ class PaywallPage extends HookWidget {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: 'Terms and Conditions',
+                            text: l10n.termsOfService,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w500,
@@ -519,9 +520,9 @@ class PaywallPage extends HookWidget {
                                 );
                               },
                           ),
-                          const TextSpan(text: ' and '),
+                          TextSpan(text: l10n.paywallTermsConnector),
                           TextSpan(
-                            text: 'Privacy Policy',
+                            text: l10n.privacyPolicy,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w500,
@@ -551,7 +552,11 @@ class PaywallPage extends HookWidget {
     return NumberFormat.simpleCurrency(name: currencyCode).format(price);
   }
 
-  String? _decisionSavings(Package? starterPackage, Package? decisionPackage) {
+  String? _decisionSavings(
+    BuildContext context,
+    Package? starterPackage,
+    Package? decisionPackage,
+  ) {
     if (starterPackage == null || decisionPackage == null) return null;
     if (starterPackage.storeProduct.currencyCode !=
         decisionPackage.storeProduct.currencyCode) {
@@ -568,7 +573,10 @@ class PaywallPage extends HookWidget {
       decisionPackage.storeProduct.currencyCode,
     );
 
-    return 'Save $formattedSavings ($savingsPercent%) vs 5 Starter Packs';
+    return context.l10n.paywallDecisionSavings(
+      formattedSavings,
+      savingsPercent,
+    );
   }
 
   Future<void> _launchUrl(String url, BuildContext context) async {
@@ -771,7 +779,7 @@ class _PurchaseProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           _PurchaseProgressStep(
-            label: 'Payment confirmed',
+            label: context.l10n.paywallPaymentConfirmed,
             isComplete: paymentConfirmed,
             isActive: !paymentConfirmed,
           ),
