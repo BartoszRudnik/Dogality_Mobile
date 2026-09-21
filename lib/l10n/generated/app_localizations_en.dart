@@ -2377,4 +2377,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingBadgeFocusedPupDescription => 'Score reached 50+';
+
+  @override
+  String get historyQuizResultUnavailable =>
+      'This quiz result is no longer available.';
+
+  @override
+  String historyNextForTopMatch(Object breedName) {
+    return 'NEXT FOR YOUR #1 MATCH · $breedName';
+  }
+
+  @override
+  String get historyPlanReady => 'Your decision plan is ready';
+
+  @override
+  String historyPlanForBreed(Object breedName) {
+    return 'Your decision plan for $breedName';
+  }
+
+  @override
+  String get historyPlanRefresh => 'Refresh your decision plan';
+
+  @override
+  String historyPlanReadyDescription(Object breedName) {
+    return 'Your saved plan for $breedName is ready whenever you need it.';
+  }
+
+  @override
+  String historyPlanPreviewDescription(Object breedName) {
+    return 'Review why $breedName fits your quiz, then unlock tailored training, health and first-year cost guidance.';
+  }
+
+  @override
+  String get historyPlanOlderDescription =>
+      'This older result does not include the answers needed for a tailored plan. Take a fresh quiz to update your recommendation.';
+
+  @override
+  String get historyCheckingPlan => 'Checking your plan…';
+
+  @override
+  String get historyViewUnlockedPlan => 'View your unlocked plan';
+
+  @override
+  String historyPreviewBreedPlan(Object breedName) {
+    return 'Preview $breedName’s plan';
+  }
+
+  @override
+  String get historyRetakeQuiz => 'Retake your quiz';
+
+  @override
+  String get historyCompareTopTwoTitle => 'Deciding between your top two?';
+
+  @override
+  String historyCompareTopTwoDescription(
+    Object firstBreed,
+    int firstPercentage,
+    Object secondBreed,
+    int secondPercentage,
+  ) {
+    return '$firstBreed ($firstPercentage%) and $secondBreed ($secondPercentage%) are close matches. See the lifestyle trade-offs side by side.';
+  }
+
+  @override
+  String get historyCompareTopTwoAction => 'Compare your top matches';
+
+  @override
+  String get historyFamilyQuizTitle => 'Deciding with someone else?';
+
+  @override
+  String get historyFamilyQuizDescription =>
+      'Invite your household to answer separately and find one shared match together.';
+
+  @override
+  String get historyFamilyQuizAction => 'Start a Family Quiz';
 }

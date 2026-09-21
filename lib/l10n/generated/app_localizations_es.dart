@@ -2398,4 +2398,79 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trainingBadgeFocusedPupDescription => 'Puntuación de 50 o más';
+
+  @override
+  String get historyQuizResultUnavailable =>
+      'Este resultado del cuestionario ya no está disponible.';
+
+  @override
+  String historyNextForTopMatch(Object breedName) {
+    return 'SIGUIENTE PARA TU COINCIDENCIA N.º 1 · $breedName';
+  }
+
+  @override
+  String get historyPlanReady => 'Tu plan de decisión está listo';
+
+  @override
+  String historyPlanForBreed(Object breedName) {
+    return 'Tu plan de decisión para $breedName';
+  }
+
+  @override
+  String get historyPlanRefresh => 'Actualiza tu plan de decisión';
+
+  @override
+  String historyPlanReadyDescription(Object breedName) {
+    return 'Tu plan guardado para $breedName estará listo cuando lo necesites.';
+  }
+
+  @override
+  String historyPlanPreviewDescription(Object breedName) {
+    return 'Descubre por qué $breedName encaja con tu cuestionario y desbloquea orientación personalizada sobre entrenamiento, salud y costes del primer año.';
+  }
+
+  @override
+  String get historyPlanOlderDescription =>
+      'Este resultado anterior no incluye las respuestas necesarias para un plan personalizado. Haz un nuevo cuestionario para actualizar tu recomendación.';
+
+  @override
+  String get historyCheckingPlan => 'Comprobando tu plan…';
+
+  @override
+  String get historyViewUnlockedPlan => 'Ver tu plan desbloqueado';
+
+  @override
+  String historyPreviewBreedPlan(Object breedName) {
+    return 'Previsualizar el plan de $breedName';
+  }
+
+  @override
+  String get historyRetakeQuiz => 'Repetir el cuestionario';
+
+  @override
+  String get historyCompareTopTwoTitle =>
+      '¿Decidiendo entre tus dos mejores opciones?';
+
+  @override
+  String historyCompareTopTwoDescription(
+    Object firstBreed,
+    int firstPercentage,
+    Object secondBreed,
+    int secondPercentage,
+  ) {
+    return '$firstBreed ($firstPercentage%) y $secondBreed ($secondPercentage%) tienen resultados muy cercanos. Compara sus diferencias de estilo de vida.';
+  }
+
+  @override
+  String get historyCompareTopTwoAction => 'Comparar tus mejores opciones';
+
+  @override
+  String get historyFamilyQuizTitle => '¿Decides con alguien más?';
+
+  @override
+  String get historyFamilyQuizDescription =>
+      'Invita a las personas de tu hogar a responder por separado y encontrad una coincidencia común.';
+
+  @override
+  String get historyFamilyQuizAction => 'Iniciar un Family Quiz';
 }

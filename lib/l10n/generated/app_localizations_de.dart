@@ -2404,4 +2404,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get trainingBadgeFocusedPupDescription => 'Wert von 50 oder mehr';
+
+  @override
+  String get historyQuizResultUnavailable =>
+      'Dieses Quizergebnis ist nicht mehr verfügbar.';
+
+  @override
+  String historyNextForTopMatch(Object breedName) {
+    return 'ALS NÄCHSTES FÜR DEINEN TOP-MATCH · $breedName';
+  }
+
+  @override
+  String get historyPlanReady => 'Dein Entscheidungsplan ist bereit';
+
+  @override
+  String historyPlanForBreed(Object breedName) {
+    return 'Dein Entscheidungsplan für $breedName';
+  }
+
+  @override
+  String get historyPlanRefresh => 'Aktualisiere deinen Entscheidungsplan';
+
+  @override
+  String historyPlanReadyDescription(Object breedName) {
+    return 'Dein gespeicherter Plan für $breedName ist bereit, wann immer du ihn brauchst.';
+  }
+
+  @override
+  String historyPlanPreviewDescription(Object breedName) {
+    return 'Sieh, warum $breedName zu deinem Quiz passt, und schalte individuelle Hinweise zu Training, Gesundheit und Kosten im ersten Jahr frei.';
+  }
+
+  @override
+  String get historyPlanOlderDescription =>
+      'Dieses ältere Ergebnis enthält nicht die Antworten, die für einen individuellen Plan nötig sind. Wiederhole das Quiz, um deine Empfehlung zu aktualisieren.';
+
+  @override
+  String get historyCheckingPlan => 'Dein Plan wird geprüft…';
+
+  @override
+  String get historyViewUnlockedPlan => 'Deinen freigeschalteten Plan ansehen';
+
+  @override
+  String historyPreviewBreedPlan(Object breedName) {
+    return 'Plan für $breedName ansehen';
+  }
+
+  @override
+  String get historyRetakeQuiz => 'Quiz wiederholen';
+
+  @override
+  String get historyCompareTopTwoTitle =>
+      'Entscheidest du zwischen deinen Top zwei?';
+
+  @override
+  String historyCompareTopTwoDescription(
+    Object firstBreed,
+    int firstPercentage,
+    Object secondBreed,
+    int secondPercentage,
+  ) {
+    return '$firstBreed ($firstPercentage %) und $secondBreed ($secondPercentage %) liegen dicht beieinander. Vergleiche die Unterschiede im Alltag direkt.';
+  }
+
+  @override
+  String get historyCompareTopTwoAction => 'Deine Top-Matches vergleichen';
+
+  @override
+  String get historyFamilyQuizTitle =>
+      'Entscheidest du gemeinsam mit jemandem?';
+
+  @override
+  String get historyFamilyQuizDescription =>
+      'Lade deinen Haushalt ein, getrennt zu antworten und gemeinsam einen passenden Match zu finden.';
+
+  @override
+  String get historyFamilyQuizAction => 'Familien-Quiz starten';
 }
