@@ -2031,4 +2031,77 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get adoptionContactShelter => 'Skontaktuj się ze schroniskiem';
+
+  @override
+  String get premiumUnlocked => 'My Dogs Premium odblokowane! 🎉';
+
+  @override
+  String get premiumTitle => 'Odblokuj My Dogs Premium';
+
+  @override
+  String premiumTitleWithDog(Object dogName) {
+    return 'Odblokuj kolejny krok dla $dogName';
+  }
+
+  @override
+  String get premiumDescription =>
+      'Buduj rutynę psa z pełnym dostępem do planów, profili i postępów.';
+
+  @override
+  String premiumDescriptionWithDog(Object dogName, Object planTitle) {
+    return 'Pomóż $dogName działać z „$planTitle” i wszystkimi kolejnymi planami.';
+  }
+
+  @override
+  String get premiumBenefitProfiles => 'Nielimitowane profile psów';
+
+  @override
+  String get premiumBenefitPlans => 'Wszystkie plany treningowe odblokowane';
+
+  @override
+  String get premiumBenefitProgress => 'Pełne postępy i wskazówki';
+
+  @override
+  String get premiumOfferingsUnavailable =>
+      'Nie udało się załadować opcji subskrypcji. Sprawdź połączenie i spróbuj ponownie.';
+
+  @override
+  String get premiumMonthly => '📅 Miesięcznie';
+
+  @override
+  String get premiumMonthlySubtitle => 'Elastyczny dostęp miesięczny';
+
+  @override
+  String get premiumYearly => '🏆 Rocznie';
+
+  @override
+  String get premiumYearlySubtitle =>
+      'Najlepsza wartość dla długofalowego postępu';
+
+  @override
+  String get premiumSelectPlan => 'Wybierz plan';
+
+  @override
+  String get premiumRestorePurchases => 'Przywróć zakupy';
+
+  @override
+  String get premiumLoadingPlans => 'Ładowanie planów…';
+
+  @override
+  String get premiumRenewalDisclosure =>
+      'Odnawia się automatycznie. Anuluj w dowolnym momencie w ustawieniach App Store.';
+
+  @override
+  String get premiumAnd => ' i ';
+
+  @override
+  String get premiumMonthlySubscription => 'subskrypcją miesięczną';
+
+  @override
+  String get premiumYearlySubscription => 'subskrypcją roczną';
+
+  @override
+  String premiumContinueWithSubscription(Object cadence, Object price) {
+    return 'Kontynuuj z $cadence · $price';
+  }
 }
