@@ -856,5 +856,8 @@
   "authWrongPassword": "La contraseña es incorrecta.",
   "authEmailInUse": "Ya hay una cuenta con este correo electrónico.",
   "authInvalidEmail": "Introduce una dirección de correo electrónico válida.",
-  "authSignInCancelled": "Se canceló el inicio de sesión."
+  "authSignInCancelled": "Se canceló el inicio de sesión.",
+  "imageUnavailable": "Imagen no disponible",
+  "myDogsMixedBreedProfileDescription": "Un perfil de entrenamiento general para {dogName}.",
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
 }

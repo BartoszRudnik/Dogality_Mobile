@@ -2693,4 +2693,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authSignInCancelled => 'La connexion a été annulée.';
+
+  @override
+  String get imageUnavailable => 'Image indisponible';
+
+  @override
+  String myDogsMixedBreedProfileDescription(Object dogName) {
+    return 'Un profil de dressage général pour $dogName.';
+  }
 }

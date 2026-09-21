@@ -856,5 +856,8 @@
   "authWrongPassword": "Your password is incorrect.",
   "authEmailInUse": "An account already uses this email address.",
   "authInvalidEmail": "Enter a valid email address.",
-  "authSignInCancelled": "Sign in was cancelled."
+  "authSignInCancelled": "Sign in was cancelled.",
+  "imageUnavailable": "Image unavailable",
+  "myDogsMixedBreedProfileDescription": "A general training profile for {dogName}.",
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
 }
