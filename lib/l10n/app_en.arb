@@ -753,5 +753,16 @@
   "trainingExploreFocus": "Explore: {focus}",
   "@trainingExploreFocus": {"placeholders": {"focus": {}}},
   "trainingDogSevenDayPlan": "{dogName}’s 7-day plan: {focus}",
-  "@trainingDogSevenDayPlan": {"placeholders": {"dogName": {}, "focus": {}}}
+  "@trainingDogSevenDayPlan": {"placeholders": {"dogName": {}, "focus": {}}},
+  "trainingBadges": "Badges",
+  "trainingBadgeFirstStep": "First step",
+  "trainingBadgeFirstStepDescription": "Completed first session",
+  "trainingBadgeOnFire": "On fire",
+  "trainingBadgeOnFireDescription": "3-day streak",
+  "trainingBadgeGettingGood": "Getting good",
+  "trainingBadgeGettingGoodDescription": "10 sessions done",
+  "trainingBadgePerfectWeek": "Perfect week",
+  "trainingBadgePerfectWeekDescription": "7-day streak",
+  "trainingBadgeFocusedPup": "Focused pup",
+  "trainingBadgeFocusedPupDescription": "Score reached 50+"
 }

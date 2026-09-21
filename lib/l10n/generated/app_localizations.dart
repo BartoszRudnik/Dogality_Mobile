@@ -4075,6 +4075,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{dogName}’s 7-day plan: {focus}'**
   String trainingDogSevenDayPlan(Object dogName, Object focus);
+
+  /// No description provided for @trainingBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get trainingBadges;
+
+  /// No description provided for @trainingBadgeFirstStep.
+  ///
+  /// In en, this message translates to:
+  /// **'First step'**
+  String get trainingBadgeFirstStep;
+
+  /// No description provided for @trainingBadgeFirstStepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed first session'**
+  String get trainingBadgeFirstStepDescription;
+
+  /// No description provided for @trainingBadgeOnFire.
+  ///
+  /// In en, this message translates to:
+  /// **'On fire'**
+  String get trainingBadgeOnFire;
+
+  /// No description provided for @trainingBadgeOnFireDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'3-day streak'**
+  String get trainingBadgeOnFireDescription;
+
+  /// No description provided for @trainingBadgeGettingGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting good'**
+  String get trainingBadgeGettingGood;
+
+  /// No description provided for @trainingBadgeGettingGoodDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'10 sessions done'**
+  String get trainingBadgeGettingGoodDescription;
+
+  /// No description provided for @trainingBadgePerfectWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect week'**
+  String get trainingBadgePerfectWeek;
+
+  /// No description provided for @trainingBadgePerfectWeekDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day streak'**
+  String get trainingBadgePerfectWeekDescription;
+
+  /// No description provided for @trainingBadgeFocusedPup.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused pup'**
+  String get trainingBadgeFocusedPup;
+
+  /// No description provided for @trainingBadgeFocusedPupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Score reached 50+'**
+  String get trainingBadgeFocusedPupDescription;
 }
 
 class _AppLocalizationsDelegate
