@@ -2278,4 +2278,44 @@ class AppLocalizationsPl extends AppLocalizations {
   String historyCompatibility(Object percentage) {
     return '$percentage% DOPASOWANIA';
   }
+
+  @override
+  String get historyQuizHistory => 'Historia quizów';
+
+  @override
+  String get historyBreeds => 'Rasy';
+
+  @override
+  String get historyReports => 'Raporty';
+
+  @override
+  String get familyQuizActiveSessions => 'Twoje aktywne sesje';
+
+  @override
+  String get familyQuizActiveSessionsLoadFailed =>
+      'Nie udało się załadować aktywnych sesji.';
+
+  @override
+  String get familyQuizActiveSessionsEmpty =>
+      'Twoje aktywne sesje rodzinne pojawią się tutaj po utworzeniu lub dołączeniu do nich na zalogowanym koncie.';
+
+  @override
+  String get familyQuizPastSessions => 'Poprzednie quizy rodzinne';
+
+  @override
+  String get familyQuizPastSessionsLoadFailed =>
+      'Nie udało się załadować poprzednich quizów rodzinnych.';
+
+  @override
+  String get familyQuizPastSessionsEmpty =>
+      'Ukończone quizy rodzinne pojawią się tutaj po zakończeniu pierwszej sesji.';
+
+  @override
+  String get familyQuizStatusLobby => 'Poczekalnia';
+
+  @override
+  String get familyQuizStatusAnalyzing => 'Analizowanie';
+
+  @override
+  String get familyQuizStatusExpired => 'Wygasła';
 }

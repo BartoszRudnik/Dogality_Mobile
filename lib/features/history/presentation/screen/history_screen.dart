@@ -3,6 +3,7 @@ import 'package:dogality/features/history/presentation/widgets/saved_breed_list.
 import 'package:dogality/features/quiz_session_history/presentation/page/quiz_session_history_page.dart';
 import 'package:dogality/features/settings/presentation/pages/settings_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -20,7 +21,7 @@ class HistoryScreen extends HookWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            'Profile',
+            context.l10n.navProfile,
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -51,16 +52,16 @@ class HistoryScreen extends HookWidget {
               ),
             ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             dividerHeight: 0,
             indicatorColor: AppColors.primary,
             labelColor: AppColors.primary,
             unselectedLabelColor: Colors.grey,
-            labelStyle: TextStyle(fontWeight: FontWeight.bold),
+            labelStyle: const TextStyle(fontWeight: FontWeight.bold),
             tabs: [
-              Tab(text: 'Quiz History'),
-              Tab(text: 'Breeds'),
-              Tab(text: 'Reports'),
+              Tab(text: context.l10n.historyQuizHistory),
+              Tab(text: context.l10n.historyBreeds),
+              Tab(text: context.l10n.historyReports),
             ],
           ),
         ),

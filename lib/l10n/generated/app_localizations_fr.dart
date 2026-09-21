@@ -2292,4 +2292,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String historyCompatibility(Object percentage) {
     return '$percentage % DE COMPATIBILITÉ';
   }
+
+  @override
+  String get historyQuizHistory => 'Historique des quiz';
+
+  @override
+  String get historyBreeds => 'Races';
+
+  @override
+  String get historyReports => 'Rapports';
+
+  @override
+  String get familyQuizActiveSessions => 'Vos sessions actives';
+
+  @override
+  String get familyQuizActiveSessionsLoadFailed =>
+      'Impossible de charger les sessions actives.';
+
+  @override
+  String get familyQuizActiveSessionsEmpty =>
+      'Vos sessions familiales actives apparaîtront ici après leur création ou après avoir rejoint une session connecté.';
+
+  @override
+  String get familyQuizPastSessions => 'Quiz familiaux précédents';
+
+  @override
+  String get familyQuizPastSessionsLoadFailed =>
+      'Impossible de charger les anciens quiz familiaux.';
+
+  @override
+  String get familyQuizPastSessionsEmpty =>
+      'Vos quiz familiaux terminés apparaîtront ici après votre première session.';
+
+  @override
+  String get familyQuizStatusLobby => 'Salle d attente';
+
+  @override
+  String get familyQuizStatusAnalyzing => 'Analyse en cours';
+
+  @override
+  String get familyQuizStatusExpired => 'Expirée';
 }
