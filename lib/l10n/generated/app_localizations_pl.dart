@@ -2466,4 +2466,80 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get historyFamilyQuizAction => 'Rozpocznij quiz rodzinny';
+
+  @override
+  String get paywallTermsConnector => ' oraz ';
+
+  @override
+  String paywallDecisionSavings(Object amount, int percentage) {
+    return 'Oszczędzasz $amount ($percentage%) względem 5 pakietów Starter';
+  }
+
+  @override
+  String get affiliateLargeFoodTitle => 'Najlepsza karma dla dużych ras';
+
+  @override
+  String get affiliateSmallFoodTitle => 'Żywienie małych psów';
+
+  @override
+  String get affiliateLargeFoodDescription =>
+      'Formuła polecana przez weterynarzy ze wsparciem stawów.';
+
+  @override
+  String get affiliateSmallFoodDescription =>
+      'Formuła polecana przez weterynarzy dla aktywnego metabolizmu.';
+
+  @override
+  String get affiliateCheckPrice => 'Sprawdź cenę na Amazon';
+
+  @override
+  String get affiliateActiveToysTitle =>
+      'Wytrzymałe zabawki dla aktywnych psów';
+
+  @override
+  String get affiliateCozyBedsTitle => 'Wygodne legowiska do odpoczynku';
+
+  @override
+  String get affiliateActiveToysDescription =>
+      'Dobrze wykorzystaj dodatkową energię.';
+
+  @override
+  String get affiliateCozyBedsDescription => 'Wygodne miejsce na odpoczynek.';
+
+  @override
+  String get affiliateViewBestSellers => 'Zobacz bestsellery';
+
+  @override
+  String get breedDetailsPersonalityNeeds => 'Charakter i potrzeby';
+
+  @override
+  String get breedDetailsEssentialStarterPack => 'Niezbędny pakiet na start';
+
+  @override
+  String breedDetailsStarterPackDescription(Object breedName) {
+    return 'Polecane produkty dopasowane do potrzeb rasy $breedName.';
+  }
+
+  @override
+  String get addDogTitle => 'Dodaj swojego psa';
+
+  @override
+  String addDogEdit(Object dogName) {
+    return 'Edytuj: $dogName';
+  }
+
+  @override
+  String addDogStepProgress(int current) {
+    return 'Krok $current z 2';
+  }
+
+  @override
+  String get myDogsErrorTitle => 'Coś poszło nie tak';
+
+  @override
+  String get authGuestAccount => 'Konto gościa';
+
+  @override
+  String get authGuestAccountDescription =>
+      'Połącz konto, aby zachować zakupy i ulubione rasy.';
 }

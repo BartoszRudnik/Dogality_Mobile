@@ -2480,4 +2480,79 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get historyFamilyQuizAction => 'Familien-Quiz starten';
+
+  @override
+  String get paywallTermsConnector => ' und ';
+
+  @override
+  String paywallDecisionSavings(Object amount, int percentage) {
+    return 'Spare $amount ($percentage %) gegenüber 5 Starter Packs';
+  }
+
+  @override
+  String get affiliateLargeFoodTitle => 'Bestes Futter für große Rassen';
+
+  @override
+  String get affiliateSmallFoodTitle => 'Ernährung für kleine Hunde';
+
+  @override
+  String get affiliateLargeFoodDescription =>
+      'Von Tierärzten empfohlene Rezeptur mit Unterstützung für die Gelenke.';
+
+  @override
+  String get affiliateSmallFoodDescription =>
+      'Von Tierärzten empfohlene Rezeptur für einen aktiven Stoffwechsel.';
+
+  @override
+  String get affiliateCheckPrice => 'Preis bei Amazon prüfen';
+
+  @override
+  String get affiliateActiveToysTitle => 'Robustes Spielzeug für aktive Hunde';
+
+  @override
+  String get affiliateCozyBedsTitle => 'Gemütliche Betten zum Ausruhen';
+
+  @override
+  String get affiliateActiveToysDescription =>
+      'Nutze diese zusätzliche Energie sinnvoll.';
+
+  @override
+  String get affiliateCozyBedsDescription => 'Ein bequemer Platz zum Ausruhen.';
+
+  @override
+  String get affiliateViewBestSellers => 'Bestseller ansehen';
+
+  @override
+  String get breedDetailsPersonalityNeeds => 'Charakter und Bedürfnisse';
+
+  @override
+  String get breedDetailsEssentialStarterPack => 'Wichtiges Starterpaket';
+
+  @override
+  String breedDetailsStarterPackDescription(Object breedName) {
+    return 'Empfohlene Produkte für die besonderen Bedürfnisse von $breedName.';
+  }
+
+  @override
+  String get addDogTitle => 'Füge deinen Hund hinzu';
+
+  @override
+  String addDogEdit(Object dogName) {
+    return '$dogName bearbeiten';
+  }
+
+  @override
+  String addDogStepProgress(int current) {
+    return 'Schritt $current von 2';
+  }
+
+  @override
+  String get myDogsErrorTitle => 'Etwas ist schiefgelaufen';
+
+  @override
+  String get authGuestAccount => 'Gastkonto';
+
+  @override
+  String get authGuestAccountDescription =>
+      'Verknüpfe dein Konto, um Käufe und gespeicherte Rassen zu behalten.';
 }
