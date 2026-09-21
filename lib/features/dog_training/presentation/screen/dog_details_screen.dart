@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
@@ -112,7 +113,7 @@ class _DogDetailsContent extends HookWidget {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  state.message,
+                  localizedErrorMessage(context, state.message),
                   textAlign: TextAlign.center,
                 ),
               ),

@@ -864,5 +864,10 @@
   "familyQuizSessionNotFound": "No se encontró esta sesión familiar. Revisa el código e inténtalo de nuevo.",
   "familyQuizJoiningClosed": "Esta sesión familiar ya ha empezado y no se puede volver a unir nadie.",
   "familyQuizAlreadyJoined": "Ya formas parte de esta sesión familiar.",
-  "familyQuizAccessDenied": "No tienes acceso a esta sesión familiar."
+  "familyQuizAccessDenied": "No tienes acceso a esta sesión familiar.",
+  "errorGeneric": "Algo salió mal. Inténtalo de nuevo.",
+  "errorNetwork": "No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.",
+  "errorContentPreparing": "Este contenido se está preparando. Inténtalo de nuevo en un momento.",
+  "errorSignInRequired": "Inicia sesión para continuar.",
+  "errorContentGeneration": "No pudimos preparar este contenido. Inténtalo de nuevo."
 }

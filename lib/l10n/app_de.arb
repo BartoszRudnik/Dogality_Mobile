@@ -864,5 +864,10 @@
   "familyQuizSessionNotFound": "Diese Familiensitzung wurde nicht gefunden. Prüfe den Code und versuche es erneut.",
   "familyQuizJoiningClosed": "Diese Familiensitzung hat bereits begonnen und kann nicht mehr betreten werden.",
   "familyQuizAlreadyJoined": "Du nimmst bereits an dieser Familiensitzung teil.",
-  "familyQuizAccessDenied": "Du hast keinen Zugriff auf diese Familiensitzung."
+  "familyQuizAccessDenied": "Du hast keinen Zugriff auf diese Familiensitzung.",
+  "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "errorNetwork": "Es konnte keine Verbindung hergestellt werden. Prüfe deine Verbindung und versuche es erneut.",
+  "errorContentPreparing": "Dieser Inhalt wird vorbereitet. Bitte versuche es in Kürze erneut.",
+  "errorSignInRequired": "Melde dich an, um fortzufahren.",
+  "errorContentGeneration": "Dieser Inhalt konnte nicht erstellt werden. Bitte versuche es erneut."
 }

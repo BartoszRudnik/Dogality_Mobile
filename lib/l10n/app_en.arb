@@ -864,5 +864,10 @@
   "familyQuizSessionNotFound": "This family session was not found. Check the code and try again.",
   "familyQuizJoiningClosed": "This family session has already started and can no longer be joined.",
   "familyQuizAlreadyJoined": "You are already part of this family session.",
-  "familyQuizAccessDenied": "You do not have access to this family session."
+  "familyQuizAccessDenied": "You do not have access to this family session.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorNetwork": "We could not connect. Check your connection and try again.",
+  "errorContentPreparing": "This content is being prepared. Please try again shortly.",
+  "errorSignInRequired": "Please sign in to continue.",
+  "errorContentGeneration": "We could not prepare this content. Please try again."
 }

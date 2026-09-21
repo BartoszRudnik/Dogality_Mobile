@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
@@ -57,7 +58,7 @@ class ResultsScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  state.message,
+                  localizedErrorMessage(context, state.message),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: AppColors.error,
