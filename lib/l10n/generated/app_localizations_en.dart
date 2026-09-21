@@ -2192,4 +2192,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quizHistoryResultsTitle => 'Quiz Results';
+
+  @override
+  String get addDogTakePhoto => 'Take a photo';
+
+  @override
+  String get addDogChoosePhoto => 'Choose from library';
+
+  @override
+  String addDogMinutes(int minutes) {
+    return '$minutes min';
+  }
 }

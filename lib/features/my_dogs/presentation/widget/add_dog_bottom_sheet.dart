@@ -6,6 +6,7 @@ import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.d
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -258,7 +259,9 @@ class AddDogBottomSheet extends HookWidget {
                                           leading: const Icon(
                                             Icons.camera_alt_outlined,
                                           ),
-                                          title: const Text('Take a photo'),
+                                          title: Text(
+                                            sheetContext.l10n.addDogTakePhoto,
+                                          ),
                                           onTap: () => Navigator.pop(
                                             sheetContext,
                                             ImageSource.camera,
@@ -268,8 +271,8 @@ class AddDogBottomSheet extends HookWidget {
                                           leading: const Icon(
                                             Icons.photo_library_outlined,
                                           ),
-                                          title: const Text(
-                                            'Choose from library',
+                                          title: Text(
+                                            sheetContext.l10n.addDogChoosePhoto,
                                           ),
                                           onTap: () => Navigator.pop(
                                             sheetContext,

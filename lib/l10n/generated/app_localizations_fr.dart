@@ -2219,4 +2219,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quizHistoryResultsTitle => 'Résultats du quiz';
+
+  @override
+  String get addDogTakePhoto => 'Prendre une photo';
+
+  @override
+  String get addDogChoosePhoto => 'Choisir dans la bibliothèque';
+
+  @override
+  String addDogMinutes(int minutes) {
+    return '$minutes min';
+  }
 }
