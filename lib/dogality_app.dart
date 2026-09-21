@@ -114,6 +114,12 @@ class DogalityAppContent extends HookWidget {
     useEffect(
       () {
         unawaited(sl<AppSessionSyncService>().sync());
+        // Firebase Remote Config keeps the last activated values locally. Use
+        // them before a network fetch so a locale that was remotely disabled
+        // cannot briefly be selected while the app starts offline.
+        context.read<LocaleCubit>().updateEnabledLocales(
+          updateService.enabledAppLocales,
+        );
         unawaited(
           updateService.isUpdateRequired().then((required) {
             if (context.mounted) {
