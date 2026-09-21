@@ -595,5 +595,18 @@
   "adoptionFilterSize": "Taille : {value}",
   "@adoptionFilterSize": {"placeholders": {"value": {}}},
   "adoptionFilterMaxAge": "Âge maximum : {years} ans",
-  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}},
+  "comparisonSimilar": "Similaire",
+  "comparisonMoreEnergetic": "Plus énergique",
+  "comparisonCalmer": "Plus calme",
+  "comparisonLarger": "Plus grand",
+  "comparisonMoreCompact": "Plus compact",
+  "comparisonEasierToTrain": "Plus facile à éduquer",
+  "comparisonMoreIndependent": "Plus indépendant",
+  "comparisonMoreChildFriendly": "Plus adapté aux enfants",
+  "comparisonLessChildFocused": "Moins axé sur les enfants",
+  "comparisonMoreVocal": "Plus vocal",
+  "comparisonQuieter": "Plus calme",
+  "comparisonMoreGrooming": "Plus d entretien",
+  "comparisonLowerMaintenance": "Moins d entretien"
 }

@@ -3253,6 +3253,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Max age: {years} years'**
   String adoptionFilterMaxAge(int years);
+
+  /// No description provided for @comparisonSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar'**
+  String get comparisonSimilar;
+
+  /// No description provided for @comparisonMoreEnergetic.
+  ///
+  /// In en, this message translates to:
+  /// **'More energetic'**
+  String get comparisonMoreEnergetic;
+
+  /// No description provided for @comparisonCalmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calmer'**
+  String get comparisonCalmer;
+
+  /// No description provided for @comparisonLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get comparisonLarger;
+
+  /// No description provided for @comparisonMoreCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'More compact'**
+  String get comparisonMoreCompact;
+
+  /// No description provided for @comparisonEasierToTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Easier to train'**
+  String get comparisonEasierToTrain;
+
+  /// No description provided for @comparisonMoreIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'More independent'**
+  String get comparisonMoreIndependent;
+
+  /// No description provided for @comparisonMoreChildFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'More child-friendly'**
+  String get comparisonMoreChildFriendly;
+
+  /// No description provided for @comparisonLessChildFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'Less child-focused'**
+  String get comparisonLessChildFocused;
+
+  /// No description provided for @comparisonMoreVocal.
+  ///
+  /// In en, this message translates to:
+  /// **'More vocal'**
+  String get comparisonMoreVocal;
+
+  /// No description provided for @comparisonQuieter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quieter'**
+  String get comparisonQuieter;
+
+  /// No description provided for @comparisonMoreGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'More grooming'**
+  String get comparisonMoreGrooming;
+
+  /// No description provided for @comparisonLowerMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower maintenance'**
+  String get comparisonLowerMaintenance;
 }
 
 class _AppLocalizationsDelegate

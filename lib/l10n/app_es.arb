@@ -595,5 +595,18 @@
   "adoptionFilterSize": "Tamaño: {value}",
   "@adoptionFilterSize": {"placeholders": {"value": {}}},
   "adoptionFilterMaxAge": "Edad máxima: {years} años",
-  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}},
+  "comparisonSimilar": "Similar",
+  "comparisonMoreEnergetic": "Con más energía",
+  "comparisonCalmer": "Más tranquilo",
+  "comparisonLarger": "Más grande",
+  "comparisonMoreCompact": "Más compacto",
+  "comparisonEasierToTrain": "Más fácil de entrenar",
+  "comparisonMoreIndependent": "Más independiente",
+  "comparisonMoreChildFriendly": "Más adecuado para niños",
+  "comparisonLessChildFocused": "Menos orientado a los niños",
+  "comparisonMoreVocal": "Más vocal",
+  "comparisonQuieter": "Más tranquilo",
+  "comparisonMoreGrooming": "Más cuidados",
+  "comparisonLowerMaintenance": "Menos mantenimiento"
 }
