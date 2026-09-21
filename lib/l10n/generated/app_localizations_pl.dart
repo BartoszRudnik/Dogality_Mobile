@@ -2206,4 +2206,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get quizHistoryResultsTitle => 'Wyniki quizu';
+
+  @override
+  String get addDogTakePhoto => 'Zrób zdjęcie';
+
+  @override
+  String get addDogChoosePhoto => 'Wybierz z biblioteki';
+
+  @override
+  String addDogMinutes(int minutes) {
+    return '$minutes min';
+  }
 }

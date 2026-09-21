@@ -2217,4 +2217,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quizHistoryResultsTitle => 'Quiz-Ergebnisse';
+
+  @override
+  String get addDogTakePhoto => 'Foto aufnehmen';
+
+  @override
+  String get addDogChoosePhoto => 'Aus der Mediathek wählen';
+
+  @override
+  String addDogMinutes(int minutes) {
+    return '$minutes Min.';
+  }
 }

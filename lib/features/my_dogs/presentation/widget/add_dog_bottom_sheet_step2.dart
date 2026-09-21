@@ -223,10 +223,19 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
                   initialValue: dailyTrainingMinutes,
                   isExpanded: true,
                   decoration: trainingFieldDecoration(l10n.addDogTimePerDay),
-                  items: const [
-                    DropdownMenuItem(value: 5, child: Text('5 min')),
-                    DropdownMenuItem(value: 10, child: Text('10 min')),
-                    DropdownMenuItem(value: 15, child: Text('15 min')),
+                  items: [
+                    DropdownMenuItem(
+                      value: 5,
+                      child: Text(l10n.addDogMinutes(5)),
+                    ),
+                    DropdownMenuItem(
+                      value: 10,
+                      child: Text(l10n.addDogMinutes(10)),
+                    ),
+                    DropdownMenuItem(
+                      value: 15,
+                      child: Text(l10n.addDogMinutes(15)),
+                    ),
                   ],
                   onChanged: isSaving ? null : onDailyTrainingMinutesChanged,
                 ),

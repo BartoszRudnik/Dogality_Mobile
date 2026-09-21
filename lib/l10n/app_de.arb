@@ -702,5 +702,9 @@
   "quizHistoryEmptyTitle": "Du hast noch keinen Quizverlauf",
   "quizHistoryEmptyDescription": "Mach ein paar Quizze, um deinen Verlauf hier zu sehen!",
   "quizHistoryStartQuiz": "Quiz starten",
-  "quizHistoryResultsTitle": "Quiz-Ergebnisse"
+  "quizHistoryResultsTitle": "Quiz-Ergebnisse",
+  "addDogTakePhoto": "Foto aufnehmen",
+  "addDogChoosePhoto": "Aus der Mediathek wählen",
+  "addDogMinutes": "{minutes} Min.",
+  "@addDogMinutes": {"placeholders": {"minutes": {"type": "int"}}}
 }

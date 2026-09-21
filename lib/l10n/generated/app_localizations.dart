@@ -3823,6 +3823,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quiz Results'**
   String get quizHistoryResultsTitle;
+
+  /// No description provided for @addDogTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get addDogTakePhoto;
+
+  /// No description provided for @addDogChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get addDogChoosePhoto;
+
+  /// No description provided for @addDogMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String addDogMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

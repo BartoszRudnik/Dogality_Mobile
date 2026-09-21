@@ -702,5 +702,9 @@
   "quizHistoryEmptyTitle": "Vous n avez pas encore d historique de quiz",
   "quizHistoryEmptyDescription": "Faites quelques quiz pour voir votre historique ici !",
   "quizHistoryStartQuiz": "Commencer le quiz",
-  "quizHistoryResultsTitle": "Résultats du quiz"
+  "quizHistoryResultsTitle": "Résultats du quiz",
+  "addDogTakePhoto": "Prendre une photo",
+  "addDogChoosePhoto": "Choisir dans la bibliothèque",
+  "addDogMinutes": "{minutes} min",
+  "@addDogMinutes": {"placeholders": {"minutes": {"type": "int"}}}
 }
