@@ -80,7 +80,7 @@ class AddDogBottomSheet extends HookWidget {
         initialDate: DateTime.now(),
         firstDate: DateTime(2000),
         lastDate: DateTime.now(),
-        helpText: "Dog's birth date",
+        helpText: context.l10n.addDogBirthDate,
       );
       if (picked != null) {
         birthDate.value = picked;
@@ -95,7 +95,7 @@ class AddDogBottomSheet extends HookWidget {
       final userId = context.read<AuthCubit>().state.user.id;
 
       if (trainingFocus.value == null) {
-        saveError.value = 'Choose the first goal for your 7-day plan.';
+        saveError.value = context.l10n.addDogFocusRequired;
         return;
       }
 
@@ -121,11 +121,11 @@ class AddDogBottomSheet extends HookWidget {
           navigator.pop();
         }
         if (!didSave && context.mounted) {
-          saveError.value = 'We could not save this profile. Please try again.';
+          saveError.value = context.l10n.addDogSaveFailed;
         }
       } on Exception catch (_) {
         if (context.mounted) {
-          saveError.value = 'We could not save this profile. Please try again.';
+          saveError.value = context.l10n.addDogSaveFailed;
         }
       } finally {
         isSaving.value = false;
@@ -238,8 +238,7 @@ class AddDogBottomSheet extends HookWidget {
                         photoUrl: existingDog?.photoUrl,
                         trainingFocus: trainingFocus.value,
                         focusError:
-                            saveError.value ==
-                            'Choose the first goal for your 7-day plan.',
+                            saveError.value == context.l10n.addDogFocusRequired,
                         ownerExperience: ownerExperience.value,
                         dailyTrainingMinutes: dailyTrainingMinutes.value,
                         homeEnvironment: homeEnvironment.value,

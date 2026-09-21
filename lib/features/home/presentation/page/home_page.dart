@@ -4,6 +4,7 @@ import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -58,7 +59,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const Spacer(),
                   Text(
-                    "Don't just adopt.\nFind your\nSoulMutt.",
+                    context.l10n.homeHero,
                     style: theme.textTheme.displayLarge?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -68,7 +69,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'The only AI-powered personality test that matches a dog to your lifestyle, habits, and home.',
+                    context.l10n.homeDescription,
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: Colors.grey[300],
                       height: 1.5,
@@ -102,7 +103,7 @@ class HomePage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Find my match — 2 min',
+                            context.l10n.homeFindMatch,
                             style: theme.textTheme.titleMedium?.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
@@ -129,9 +130,7 @@ class HomePage extends StatelessWidget {
                         );
                       },
                       icon: const Icon(Icons.people_rounded, size: 20),
-                      label: const Text(
-                        'Taking the quiz together? Try Family Quiz',
-                      ),
+                      label: Text(context.l10n.homeFamilyQuiz),
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.white,
                       ),

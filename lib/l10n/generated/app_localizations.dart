@@ -4380,6 +4380,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link your account to save purchases and favourite breeds.'**
   String get authGuestAccountDescription;
+
+  /// No description provided for @homeHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t just adopt.\nFind your\nSoulMutt.'**
+  String get homeHero;
+
+  /// No description provided for @homeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI-powered personality test that matches a dog to your lifestyle, habits, and home.'**
+  String get homeDescription;
+
+  /// No description provided for @homeFindMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my match — 2 min'**
+  String get homeFindMatch;
+
+  /// No description provided for @homeFamilyQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking the quiz together? Try Family Quiz'**
+  String get homeFamilyQuiz;
+
+  /// No description provided for @reportLoadingConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to AI intelligence…'**
+  String get reportLoadingConnecting;
+
+  /// No description provided for @reportLoadingHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing breed health information…'**
+  String get reportLoadingHealth;
+
+  /// No description provided for @reportLoadingTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing training guidance…'**
+  String get reportLoadingTraining;
+
+  /// No description provided for @reportLoadingCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimating monthly costs…'**
+  String get reportLoadingCosts;
+
+  /// No description provided for @reportLoadingInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating personalised insights…'**
+  String get reportLoadingInsights;
+
+  /// No description provided for @reportLoadingFinalizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalising your decision plan…'**
+  String get reportLoadingFinalizing;
+
+  /// No description provided for @trainingConsideringBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Considering {breedName}'**
+  String trainingConsideringBreed(Object breedName);
+
+  /// No description provided for @trainingAboutDog.
+  ///
+  /// In en, this message translates to:
+  /// **'About {dogName}'**
+  String trainingAboutDog(Object dogName);
+
+  /// No description provided for @trainingExploreSevenDayRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore this breed’s 7-day routine'**
+  String get trainingExploreSevenDayRoutine;
+
+  /// No description provided for @trainingYourSevenDayPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 7-day plan'**
+  String get trainingYourSevenDayPlan;
+
+  /// No description provided for @familyQuizSoloHostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the only participant so far.'**
+  String get familyQuizSoloHostTitle;
+
+  /// No description provided for @familyQuizSoloHostDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your family before starting if you want them included in the shared result. Session code: {sessionCode}'**
+  String familyQuizSoloHostDescription(Object sessionCode);
+
+  /// No description provided for @addDogBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dog’s birth date'**
+  String get addDogBirthDate;
+
+  /// No description provided for @addDogSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save this profile. Please try again.'**
+  String get addDogSaveFailed;
+
+  /// No description provided for @addDogSelectedBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected date of birth: {date}'**
+  String addDogSelectedBirthDate(Object date);
 }
 
 class _AppLocalizationsDelegate

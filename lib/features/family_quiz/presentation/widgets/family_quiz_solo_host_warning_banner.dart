@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizSoloHostWarningBanner extends StatelessWidget {
@@ -31,7 +32,7 @@ class FamilyQuizSoloHostWarningBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'You are the only participant so far.',
+                  context.l10n.familyQuizSoloHostTitle,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF5C4714),
@@ -39,7 +40,7 @@ class FamilyQuizSoloHostWarningBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Invite your family before starting if you want them included in the shared result. Session code: $sessionCode',
+                  context.l10n.familyQuizSoloHostDescription(sessionCode),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: const Color(0xFF6B5319),
                     height: 1.4,
