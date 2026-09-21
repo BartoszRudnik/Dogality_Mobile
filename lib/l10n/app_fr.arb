@@ -727,5 +727,17 @@
   "trainingAgeUnknown": "Âge inconnu",
   "breedDetailsDefaultDescription": "Un merveilleux compagnon qui attend la bonne personne.",
   "historyCompatibility": "{percentage} % DE COMPATIBILITÉ",
-  "@historyCompatibility": {"placeholders": {"percentage": {}}}
+  "@historyCompatibility": {"placeholders": {"percentage": {}}},
+  "historyQuizHistory": "Historique des quiz",
+  "historyBreeds": "Races",
+  "historyReports": "Rapports",
+  "familyQuizActiveSessions": "Vos sessions actives",
+  "familyQuizActiveSessionsLoadFailed": "Impossible de charger les sessions actives.",
+  "familyQuizActiveSessionsEmpty": "Vos sessions familiales actives apparaîtront ici après leur création ou après avoir rejoint une session connecté.",
+  "familyQuizPastSessions": "Quiz familiaux précédents",
+  "familyQuizPastSessionsLoadFailed": "Impossible de charger les anciens quiz familiaux.",
+  "familyQuizPastSessionsEmpty": "Vos quiz familiaux terminés apparaîtront ici après votre première session.",
+  "familyQuizStatusLobby": "Salle d attente",
+  "familyQuizStatusAnalyzing": "Analyse en cours",
+  "familyQuizStatusExpired": "Expirée"
 }

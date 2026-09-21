@@ -727,5 +727,17 @@
   "trainingAgeUnknown": "Wiek nieznany",
   "breedDetailsDefaultDescription": "Wspaniały towarzysz czekający na właściwego opiekuna.",
   "historyCompatibility": "{percentage}% DOPASOWANIA",
-  "@historyCompatibility": {"placeholders": {"percentage": {}}}
+  "@historyCompatibility": {"placeholders": {"percentage": {}}},
+  "historyQuizHistory": "Historia quizów",
+  "historyBreeds": "Rasy",
+  "historyReports": "Raporty",
+  "familyQuizActiveSessions": "Twoje aktywne sesje",
+  "familyQuizActiveSessionsLoadFailed": "Nie udało się załadować aktywnych sesji.",
+  "familyQuizActiveSessionsEmpty": "Twoje aktywne sesje rodzinne pojawią się tutaj po utworzeniu lub dołączeniu do nich na zalogowanym koncie.",
+  "familyQuizPastSessions": "Poprzednie quizy rodzinne",
+  "familyQuizPastSessionsLoadFailed": "Nie udało się załadować poprzednich quizów rodzinnych.",
+  "familyQuizPastSessionsEmpty": "Ukończone quizy rodzinne pojawią się tutaj po zakończeniu pierwszej sesji.",
+  "familyQuizStatusLobby": "Poczekalnia",
+  "familyQuizStatusAnalyzing": "Analizowanie",
+  "familyQuizStatusExpired": "Wygasła"
 }

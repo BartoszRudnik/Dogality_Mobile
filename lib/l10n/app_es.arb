@@ -727,5 +727,17 @@
   "trainingAgeUnknown": "Edad desconocida",
   "breedDetailsDefaultDescription": "Un compañero maravilloso esperando a la persona adecuada.",
   "historyCompatibility": "{percentage}% DE COMPATIBILIDAD",
-  "@historyCompatibility": {"placeholders": {"percentage": {}}}
+  "@historyCompatibility": {"placeholders": {"percentage": {}}},
+  "historyQuizHistory": "Historial de quizzes",
+  "historyBreeds": "Razas",
+  "historyReports": "Informes",
+  "familyQuizActiveSessions": "Tus sesiones activas",
+  "familyQuizActiveSessionsLoadFailed": "No se pudieron cargar las sesiones activas.",
+  "familyQuizActiveSessionsEmpty": "Tus sesiones familiares activas aparecerán aquí cuando crees una o te unas con tu cuenta.",
+  "familyQuizPastSessions": "Quizzes familiares anteriores",
+  "familyQuizPastSessionsLoadFailed": "No se pudieron cargar los quizzes familiares anteriores.",
+  "familyQuizPastSessionsEmpty": "Tus quizzes familiares completados aparecerán aquí cuando termines tu primera sesión.",
+  "familyQuizStatusLobby": "Sala de espera",
+  "familyQuizStatusAnalyzing": "Analizando",
+  "familyQuizStatusExpired": "Caducada"
 }

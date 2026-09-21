@@ -727,5 +727,17 @@
   "trainingAgeUnknown": "Age unknown",
   "breedDetailsDefaultDescription": "A wonderful companion waiting for the right owner.",
   "historyCompatibility": "{percentage}% COMPATIBILITY",
-  "@historyCompatibility": {"placeholders": {"percentage": {}}}
+  "@historyCompatibility": {"placeholders": {"percentage": {}}},
+  "historyQuizHistory": "Quiz history",
+  "historyBreeds": "Breeds",
+  "historyReports": "Reports",
+  "familyQuizActiveSessions": "Your active sessions",
+  "familyQuizActiveSessionsLoadFailed": "Could not load active sessions.",
+  "familyQuizActiveSessionsEmpty": "Your active family sessions will appear here once you create or join one while signed in.",
+  "familyQuizPastSessions": "Past family quizzes",
+  "familyQuizPastSessionsLoadFailed": "Could not load past family quizzes.",
+  "familyQuizPastSessionsEmpty": "Your completed family quizzes will appear here once your first session is finished.",
+  "familyQuizStatusLobby": "Lobby",
+  "familyQuizStatusAnalyzing": "Analyzing",
+  "familyQuizStatusExpired": "Expired"
 }

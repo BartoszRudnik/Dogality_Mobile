@@ -3943,6 +3943,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percentage}% COMPATIBILITY'**
   String historyCompatibility(Object percentage);
+
+  /// No description provided for @historyQuizHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz history'**
+  String get historyQuizHistory;
+
+  /// No description provided for @historyBreeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Breeds'**
+  String get historyBreeds;
+
+  /// No description provided for @historyReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get historyReports;
+
+  /// No description provided for @familyQuizActiveSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active sessions'**
+  String get familyQuizActiveSessions;
+
+  /// No description provided for @familyQuizActiveSessionsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load active sessions.'**
+  String get familyQuizActiveSessionsLoadFailed;
+
+  /// No description provided for @familyQuizActiveSessionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active family sessions will appear here once you create or join one while signed in.'**
+  String get familyQuizActiveSessionsEmpty;
+
+  /// No description provided for @familyQuizPastSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Past family quizzes'**
+  String get familyQuizPastSessions;
+
+  /// No description provided for @familyQuizPastSessionsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load past family quizzes.'**
+  String get familyQuizPastSessionsLoadFailed;
+
+  /// No description provided for @familyQuizPastSessionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your completed family quizzes will appear here once your first session is finished.'**
+  String get familyQuizPastSessionsEmpty;
+
+  /// No description provided for @familyQuizStatusLobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Lobby'**
+  String get familyQuizStatusLobby;
+
+  /// No description provided for @familyQuizStatusAnalyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing'**
+  String get familyQuizStatusAnalyzing;
+
+  /// No description provided for @familyQuizStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get familyQuizStatusExpired;
 }
 
 class _AppLocalizationsDelegate
