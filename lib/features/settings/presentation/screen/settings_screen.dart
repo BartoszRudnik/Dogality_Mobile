@@ -251,19 +251,17 @@ class SettingsScreen extends StatelessWidget {
         value: cubit,
         child: _LanguagePicker(
           onSelected: (locale) async {
+            final previousLocale = cubit.contentLanguageCode;
             if (locale == null) {
               cubit.selectSystemDefault();
             } else {
               cubit.selectLocale(locale);
             }
 
-            final languageCode =
-                locale?.languageCode ??
-                View.of(context).platformDispatcher.locale.languageCode;
             await sl<AnalyticsService>().logLanguageChanged(
-              languageCode:
-                  AppLocale.fromLanguageCode(languageCode)?.languageCode ??
-                  AppLocale.fallback.languageCode,
+              previousLocale: previousLocale,
+              selectedLocale: locale?.languageCode ?? 'system',
+              resolvedLocale: cubit.contentLanguageCode,
               isSystemDefault: locale == null,
             );
             if (sheetContext.mounted) Navigator.of(sheetContext).pop();
