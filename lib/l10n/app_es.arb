@@ -716,5 +716,13 @@
   "trainingMorePlans": "Más planes",
   "trainingMorePlansToExplore": "Más planes para explorar",
   "changelogTitle": "Novedades",
-  "changelogLoadFailed": "No se pudo cargar el registro de cambios."
+  "changelogLoadFailed": "No se pudo cargar el registro de cambios.",
+  "trainingPlanningProfile": "Perfil de planificación",
+  "trainingPlanningProfileDescription": "Explora la rutina que esta raza puede necesitar antes de llevarla a casa.",
+  "trainingBreedAge": "{breedName} · {age} años",
+  "@trainingBreedAge": {"placeholders": {"breedName": {}, "age": {"type": "int"}}},
+  "trainingStreak": "Racha",
+  "trainingSessions": "Sesiones",
+  "trainingProgress": "Progreso",
+  "trainingAgeUnknown": "Edad desconocida"
 }

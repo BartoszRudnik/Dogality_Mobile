@@ -2257,4 +2257,28 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get changelogLoadFailed =>
       'Änderungsprotokoll konnte nicht geladen werden.';
+
+  @override
+  String get trainingPlanningProfile => 'Planungsprofil';
+
+  @override
+  String get trainingPlanningProfileDescription =>
+      'Entdecke die Routine, die diese Rasse vor ihrem Einzug bei dir brauchen könnte.';
+
+  @override
+  String trainingBreedAge(Object breedName, int age) {
+    return '$breedName · $age Jahre alt';
+  }
+
+  @override
+  String get trainingStreak => 'Serie';
+
+  @override
+  String get trainingSessions => 'Einheiten';
+
+  @override
+  String get trainingProgress => 'Fortschritt';
+
+  @override
+  String get trainingAgeUnknown => 'Alter unbekannt';
 }

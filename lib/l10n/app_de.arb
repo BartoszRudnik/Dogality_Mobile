@@ -716,5 +716,13 @@
   "trainingMorePlans": "Weitere Pläne",
   "trainingMorePlansToExplore": "Weitere Pläne zum Entdecken",
   "changelogTitle": "Neuigkeiten",
-  "changelogLoadFailed": "Änderungsprotokoll konnte nicht geladen werden."
+  "changelogLoadFailed": "Änderungsprotokoll konnte nicht geladen werden.",
+  "trainingPlanningProfile": "Planungsprofil",
+  "trainingPlanningProfileDescription": "Entdecke die Routine, die diese Rasse vor ihrem Einzug bei dir brauchen könnte.",
+  "trainingBreedAge": "{breedName} · {age} Jahre alt",
+  "@trainingBreedAge": {"placeholders": {"breedName": {}, "age": {"type": "int"}}},
+  "trainingStreak": "Serie",
+  "trainingSessions": "Einheiten",
+  "trainingProgress": "Fortschritt",
+  "trainingAgeUnknown": "Alter unbekannt"
 }

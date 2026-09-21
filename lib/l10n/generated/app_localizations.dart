@@ -3889,6 +3889,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load changelog.'**
   String get changelogLoadFailed;
+
+  /// No description provided for @trainingPlanningProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning profile'**
+  String get trainingPlanningProfile;
+
+  /// No description provided for @trainingPlanningProfileDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the routine this breed may need before you bring them home.'**
+  String get trainingPlanningProfileDescription;
+
+  /// No description provided for @trainingBreedAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} · {age} years old'**
+  String trainingBreedAge(Object breedName, int age);
+
+  /// No description provided for @trainingStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get trainingStreak;
+
+  /// No description provided for @trainingSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get trainingSessions;
+
+  /// No description provided for @trainingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get trainingProgress;
+
+  /// No description provided for @trainingAgeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Age unknown'**
+  String get trainingAgeUnknown;
 }
 
 class _AppLocalizationsDelegate
