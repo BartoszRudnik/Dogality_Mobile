@@ -3679,6 +3679,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue with {cadence} · {price}'**
   String premiumContinueWithSubscription(Object cadence, Object price);
+
+  /// No description provided for @historyBreedReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed reports'**
+  String get historyBreedReports;
+
+  /// No description provided for @historyComparisonReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison reports'**
+  String get historyComparisonReports;
+
+  /// No description provided for @historyReportsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load reports'**
+  String get historyReportsLoadFailed;
+
+  /// No description provided for @historyNoReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports unlocked yet'**
+  String get historyNoReports;
+
+  /// No description provided for @historyRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get historyRefresh;
+
+  /// No description provided for @historySavedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on {date}'**
+  String historySavedOn(Object date);
+
+  /// No description provided for @historyMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentage}% match'**
+  String historyMatch(int percentage);
+
+  /// No description provided for @historyShareResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Share result'**
+  String get historyShareResult;
+
+  /// No description provided for @historyViewAiReport.
+  ///
+  /// In en, this message translates to:
+  /// **'View AI report'**
+  String get historyViewAiReport;
+
+  /// No description provided for @historyUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked: {date}'**
+  String historyUnlocked(Object date);
+
+  /// No description provided for @historyNoFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get historyNoFavorites;
+
+  /// No description provided for @historyNoFavoritesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the quiz to find your soulmutt!'**
+  String get historyNoFavoritesDescription;
+
+  /// No description provided for @historyExploreBreeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore breeds'**
+  String get historyExploreBreeds;
+
+  /// No description provided for @historyBreedRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{breedName} removed'**
+  String historyBreedRemoved(Object breedName);
 }
 
 class _AppLocalizationsDelegate

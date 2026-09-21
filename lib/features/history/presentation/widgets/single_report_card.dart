@@ -4,6 +4,7 @@ import 'package:dogality/features/breed_report/domain/entities/breed_report.dart
 import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/history/domain/entities/unlocked_report_item.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SingleReportCard extends StatelessWidget {
@@ -56,7 +57,9 @@ class SingleReportCard extends StatelessWidget {
           item.breedName,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
-        subtitle: Text('Unlocked: ${_formatDate(item.unlockedAt)}'),
+        subtitle: Text(
+          context.l10n.historyUnlocked(_formatDate(item.unlockedAt)),
+        ),
         trailing: const Icon(
           Icons.arrow_forward_ios,
           size: 16,

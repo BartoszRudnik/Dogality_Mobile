@@ -2,6 +2,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/explore/domain/repositories/comparison_repository.dart';
 import 'package:dogality/features/explore/presentation/screen/comparison_report_screen.dart';
 import 'package:dogality/features/history/domain/entities/unlocked_comparison_item.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ComparisonCard extends StatelessWidget {
@@ -37,7 +38,9 @@ class ComparisonCard extends StatelessWidget {
           '${item.breed1} vs ${item.breed2}',
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
-        subtitle: Text('Unlocked: ${_formatDate(item.unlockedAt)}'),
+        subtitle: Text(
+          context.l10n.historyUnlocked(_formatDate(item.unlockedAt)),
+        ),
         trailing: const Icon(
           Icons.arrow_forward_ios,
           size: 16,
@@ -55,7 +58,10 @@ class ComparisonCard extends StatelessWidget {
   ) async {
     final navigator = Navigator.of(context);
 
-    final comparisonResult = await sl<ComparisonRepository>().getUnlockedReport(breed1, breed2);
+    final comparisonResult = await sl<ComparisonRepository>().getUnlockedReport(
+      breed1,
+      breed2,
+    );
 
     await navigator.push<void>(
       MaterialPageRoute(
