@@ -2,6 +2,7 @@ import 'package:dogality/features/family_quiz/domain/entities/family_quiz_sessio
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_status_chip.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,7 +38,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Code ${session.code}',
+                  context.l10n.familyQuizSessionCodeValue(session.code),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -48,14 +49,19 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '${session.participantCount} participant${session.participantCount == 1 ? '' : 's'} • ${session.role}',
+            context.l10n.familyQuizActiveSessionSummary(
+              session.participantCount,
+              session.role,
+            ),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: isDark ? Colors.grey[400] : Colors.grey[600],
             ),
           ),
           const SizedBox(height: 6),
           Text(
-            'Expires ${_formatDateTime(session.expiresAt)}',
+            context.l10n.familyQuizExpiresAt(
+              _formatDateTime(session.expiresAt),
+            ),
             style: theme.textTheme.bodySmall?.copyWith(
               color: isDark ? Colors.grey[500] : Colors.grey[700],
             ),
@@ -79,7 +85,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: const Text('Continue your Family Quiz'),
+              child: Text(context.l10n.familyQuizContinue),
             ),
           ),
         ],

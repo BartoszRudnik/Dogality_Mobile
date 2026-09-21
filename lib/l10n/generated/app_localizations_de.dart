@@ -2166,4 +2166,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String historyBreedRemoved(Object breedName) {
     return '$breedName entfernt';
   }
+
+  @override
+  String familyQuizSessionCodeValue(Object code) {
+    return 'Code $code';
+  }
+
+  @override
+  String familyQuizActiveSessionSummary(int count, Object role) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teilnehmer',
+      one: '1 Teilnehmer',
+    );
+    return '$_temp0 · $role';
+  }
+
+  @override
+  String familyQuizExpiresAt(Object date) {
+    return 'Läuft ab: $date';
+  }
+
+  @override
+  String get familyQuizContinue => 'Dein Family Quiz fortsetzen';
+
+  @override
+  String familyQuizPastSessionSummary(int count, Object date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teilnehmer',
+      one: '1 Teilnehmer',
+    );
+    return '$_temp0 · Beendet: $date';
+  }
+
+  @override
+  String get familyQuizViewResults => 'Ergebnisse ansehen';
+
+  @override
+  String get quizHistoryEmptyTitle => 'Du hast noch keinen Quizverlauf';
+
+  @override
+  String get quizHistoryEmptyDescription =>
+      'Mach ein paar Quizze, um deinen Verlauf hier zu sehen!';
+
+  @override
+  String get quizHistoryStartQuiz => 'Quiz starten';
+
+  @override
+  String get quizHistoryResultsTitle => 'Quiz-Ergebnisse';
 }

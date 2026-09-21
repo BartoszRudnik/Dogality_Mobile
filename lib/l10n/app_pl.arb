@@ -688,5 +688,19 @@
   "historyNoFavoritesDescription": "Rozwiąż quiz, aby znaleźć swojego soulmutta!",
   "historyExploreBreeds": "Przeglądaj rasy",
   "historyBreedRemoved": "Usunięto: {breedName}",
-  "@historyBreedRemoved": {"placeholders": {"breedName": {}}}
+  "@historyBreedRemoved": {"placeholders": {"breedName": {}}},
+  "familyQuizSessionCodeValue": "Kod {code}",
+  "@familyQuizSessionCodeValue": {"placeholders": {"code": {}}},
+  "familyQuizActiveSessionSummary": "{count, plural, =1{1 uczestnik} other{{count} uczestników}} · {role}",
+  "@familyQuizActiveSessionSummary": {"placeholders": {"count": {"type": "int"}, "role": {}}},
+  "familyQuizExpiresAt": "Wygasa: {date}",
+  "@familyQuizExpiresAt": {"placeholders": {"date": {}}},
+  "familyQuizContinue": "Kontynuuj Family Quiz",
+  "familyQuizPastSessionSummary": "{count, plural, =1{1 uczestnik} other{{count} uczestników}} · Ukończono: {date}",
+  "@familyQuizPastSessionSummary": {"placeholders": {"count": {"type": "int"}, "date": {}}},
+  "familyQuizViewResults": "Zobacz wyniki",
+  "quizHistoryEmptyTitle": "Nie masz jeszcze historii quizów",
+  "quizHistoryEmptyDescription": "Rozwiąż kilka quizów, aby zobaczyć tutaj swoją historię!",
+  "quizHistoryStartQuiz": "Rozpocznij quiz",
+  "quizHistoryResultsTitle": "Wyniki quizu"
 }

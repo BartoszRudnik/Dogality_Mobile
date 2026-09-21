@@ -688,5 +688,19 @@
   "historyNoFavoritesDescription": "Mach das Quiz und finde deinen Soulmutt!",
   "historyExploreBreeds": "Rassen entdecken",
   "historyBreedRemoved": "{breedName} entfernt",
-  "@historyBreedRemoved": {"placeholders": {"breedName": {}}}
+  "@historyBreedRemoved": {"placeholders": {"breedName": {}}},
+  "familyQuizSessionCodeValue": "Code {code}",
+  "@familyQuizSessionCodeValue": {"placeholders": {"code": {}}},
+  "familyQuizActiveSessionSummary": "{count, plural, =1{1 Teilnehmer} other{{count} Teilnehmer}} · {role}",
+  "@familyQuizActiveSessionSummary": {"placeholders": {"count": {"type": "int"}, "role": {}}},
+  "familyQuizExpiresAt": "Läuft ab: {date}",
+  "@familyQuizExpiresAt": {"placeholders": {"date": {}}},
+  "familyQuizContinue": "Dein Family Quiz fortsetzen",
+  "familyQuizPastSessionSummary": "{count, plural, =1{1 Teilnehmer} other{{count} Teilnehmer}} · Beendet: {date}",
+  "@familyQuizPastSessionSummary": {"placeholders": {"count": {"type": "int"}, "date": {}}},
+  "familyQuizViewResults": "Ergebnisse ansehen",
+  "quizHistoryEmptyTitle": "Du hast noch keinen Quizverlauf",
+  "quizHistoryEmptyDescription": "Mach ein paar Quizze, um deinen Verlauf hier zu sehen!",
+  "quizHistoryStartQuiz": "Quiz starten",
+  "quizHistoryResultsTitle": "Quiz-Ergebnisse"
 }

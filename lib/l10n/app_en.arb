@@ -688,5 +688,19 @@
   "historyNoFavoritesDescription": "Take the quiz to find your soulmutt!",
   "historyExploreBreeds": "Explore breeds",
   "historyBreedRemoved": "{breedName} removed",
-  "@historyBreedRemoved": {"placeholders": {"breedName": {}}}
+  "@historyBreedRemoved": {"placeholders": {"breedName": {}}},
+  "familyQuizSessionCodeValue": "Code {code}",
+  "@familyQuizSessionCodeValue": {"placeholders": {"code": {}}},
+  "familyQuizActiveSessionSummary": "{count, plural, =1{1 participant} other{{count} participants}} · {role}",
+  "@familyQuizActiveSessionSummary": {"placeholders": {"count": {"type": "int"}, "role": {}}},
+  "familyQuizExpiresAt": "Expires {date}",
+  "@familyQuizExpiresAt": {"placeholders": {"date": {}}},
+  "familyQuizContinue": "Continue your Family Quiz",
+  "familyQuizPastSessionSummary": "{count, plural, =1{1 participant} other{{count} participants}} · Finished {date}",
+  "@familyQuizPastSessionSummary": {"placeholders": {"count": {"type": "int"}, "date": {}}},
+  "familyQuizViewResults": "View results",
+  "quizHistoryEmptyTitle": "You have no quiz history yet",
+  "quizHistoryEmptyDescription": "Take some quizzes to see your history here!",
+  "quizHistoryStartQuiz": "Start Quiz",
+  "quizHistoryResultsTitle": "Quiz Results"
 }
