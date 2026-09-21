@@ -6,6 +6,7 @@ import 'package:dogality/features/adoption/presentation/widgets/adoption_error_v
 import 'package:dogality/features/adoption/presentation/widgets/adoption_filter_bar.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_filter_sheet.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_offer_card.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,7 +19,7 @@ class AdoptionListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Adopt a Dog'),
+        title: Text(context.l10n.adoptionTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.tune),
@@ -35,10 +36,14 @@ class AdoptionListScreen extends StatelessWidget {
                 filter: filterState.filter,
                 onClear: () async {
                   context.read<AdoptionFilterCubit>().resetFilter();
-                  await context.read<AdoptionListCubit>().load(const AdoptionFilter.empty());
+                  await context.read<AdoptionListCubit>().load(
+                    const AdoptionFilter.empty(),
+                  );
                 },
                 onFilterChanged: (updatedFilter) async {
-                  context.read<AdoptionFilterCubit>().updateFilter(updatedFilter);
+                  context.read<AdoptionFilterCubit>().updateFilter(
+                    updatedFilter,
+                  );
                   await context.read<AdoptionListCubit>().load(updatedFilter);
                 },
               );
@@ -58,23 +63,28 @@ class AdoptionListScreen extends StatelessWidget {
                     return AdoptionEmptyState(
                       onResetFilter: () async {
                         context.read<AdoptionFilterCubit>().resetFilter();
-                        await context.read<AdoptionListCubit>().load(const AdoptionFilter.empty());
+                        await context.read<AdoptionListCubit>().load(
+                          const AdoptionFilter.empty(),
+                        );
                       },
                     );
                   }
 
                   return NotificationListener<ScrollNotification>(
                     onNotification: (notification) {
-                      if (notification.metrics.pixels >= notification.metrics.maxScrollExtent - 200) {
+                      if (notification.metrics.pixels >=
+                          notification.metrics.maxScrollExtent - 200) {
                         context.read<AdoptionListCubit>().loadMore().ignore();
                       }
                       return false;
                     },
                     child: RefreshIndicator(
-                      onRefresh: () => context.read<AdoptionListCubit>().refresh(),
+                      onRefresh: () =>
+                          context.read<AdoptionListCubit>().refresh(),
                       child: ListView.separated(
                         padding: const EdgeInsets.all(16),
-                        itemCount: state.offers.length + (state.isLoadingMore ? 1 : 0),
+                        itemCount:
+                            state.offers.length + (state.isLoadingMore ? 1 : 0),
                         separatorBuilder: (_, _) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           if (index == state.offers.length) {

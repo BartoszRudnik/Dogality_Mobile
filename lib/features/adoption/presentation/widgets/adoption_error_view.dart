@@ -1,4 +1,6 @@
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/features/adoption/presentation/cubit/adoption_list_cubit.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,13 +21,13 @@ class AdoptionErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              message,
+              localizedErrorMessage(context, message),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => context.read<AdoptionListCubit>().refresh(),
-              child: const Text('Try again'),
+              child: Text(context.l10n.tryAgain),
             ),
           ],
         ),

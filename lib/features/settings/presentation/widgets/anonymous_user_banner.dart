@@ -1,6 +1,7 @@
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -78,7 +79,7 @@ class AnonymousUserBanner extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Guest Account',
+                            context.l10n.authGuestAccount,
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: titleColor,
@@ -86,7 +87,7 @@ class AnonymousUserBanner extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Link your account to save purchases and favorite breeds.',
+                            context.l10n.authGuestAccountDescription,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: textColor,
                             ),

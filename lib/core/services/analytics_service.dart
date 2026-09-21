@@ -3,6 +3,98 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 class AnalyticsService {
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
+  Future<void> setAppLanguage(String languageCode) =>
+      _analytics.setUserProperty(
+        name: 'app_language',
+        value: languageCode,
+      );
+
+  Future<void> logLanguageChanged({
+    required String previousLocale,
+    required String selectedLocale,
+    required String resolvedLocale,
+    required bool isSystemDefault,
+  }) async {
+    await setAppLanguage(resolvedLocale);
+    await _analytics.logEvent(
+      name: 'language_changed',
+      parameters: {
+        'previous_locale': previousLocale,
+        'selected_locale': selectedLocale,
+        'resolved_locale': resolvedLocale,
+        'is_system_default': isSystemDefault ? 1 : 0,
+      },
+    );
+  }
+
+  Future<void> logLocalizedContentLoaded({
+    required String contentType,
+    required String locale,
+    required String source,
+  }) => _analytics.logEvent(
+    name: 'localized_content_loaded',
+    parameters: {
+      'content_type': contentType,
+      'locale': locale,
+      'source': source,
+    },
+  );
+
+  Future<void> logLocalizedContentMissing({
+    required String contentType,
+    required String locale,
+  }) => _analytics.logEvent(
+    name: 'localized_content_missing',
+    parameters: {'content_type': contentType, 'locale': locale},
+  );
+
+  Future<void> logReportTranslationStarted({
+    required String contentType,
+    required String locale,
+    String? sourceLocale,
+  }) {
+    final sourceLocaleParameters = switch (sourceLocale) {
+      final value? => {'source_locale': value},
+      null => const <String, String>{},
+    };
+    return _analytics.logEvent(
+      name: 'report_translation_started',
+      parameters: {
+        'content_type': contentType,
+        'locale': locale,
+        ...sourceLocaleParameters,
+      },
+    );
+  }
+
+  Future<void> logReportTranslationCompleted({
+    required String contentType,
+    required String locale,
+    required String source,
+    required bool cacheHit,
+  }) => _analytics.logEvent(
+    name: 'report_translation_completed',
+    parameters: {
+      'content_type': contentType,
+      'locale': locale,
+      'source': source,
+      'cache_hit': cacheHit ? 1 : 0,
+    },
+  );
+
+  Future<void> logReportTranslationFailed({
+    required String contentType,
+    required String locale,
+    required String errorCode,
+  }) => _analytics.logEvent(
+    name: 'report_translation_failed',
+    parameters: {
+      'content_type': contentType,
+      'locale': locale,
+      'error_code': errorCode,
+    },
+  );
+
   Future<void> logOnboardingStarted() async {
     await _analytics.logEvent(name: 'onboarding_started');
   }

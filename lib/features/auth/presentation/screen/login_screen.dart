@@ -2,6 +2,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,7 +57,9 @@ class LoginScreen extends HookWidget {
             ..hideCurrentSnackBar()
             ..showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? 'Authentication Error'),
+                content: Text(
+                  _localizedAuthError(context, state.errorMessage),
+                ),
                 backgroundColor: AppColors.error,
               ),
             );
@@ -79,7 +82,9 @@ class LoginScreen extends HookWidget {
             children: [
               const SizedBox(height: 16),
               Text(
-                isLoginMode.value ? 'Welcome back!' : 'Save your decision plan',
+                isLoginMode.value
+                    ? context.l10n.authWelcomeBack
+                    : context.l10n.authSaveDecisionPlan,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: headlineColor,
@@ -89,8 +94,8 @@ class LoginScreen extends HookWidget {
               const SizedBox(height: 8),
               Text(
                 isLoginMode.value
-                    ? 'Sign in to recover your purchases.'
-                    : 'Keep your plan, reports, and purchase available on every device.',
+                    ? context.l10n.authRecoverPurchases
+                    : context.l10n.authKeepPlanAvailable,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: subheadColor,
                 ),
@@ -102,7 +107,7 @@ class LoginScreen extends HookWidget {
                 keyboardType: TextInputType.emailAddress,
                 style: theme.textTheme.bodyMedium,
                 decoration: InputDecoration(
-                  labelText: 'Email address',
+                  labelText: context.l10n.authEmailAddress,
                   labelStyle: TextStyle(color: subheadColor),
                   prefixIcon: Icon(
                     Icons.email_outlined,
@@ -129,7 +134,7 @@ class LoginScreen extends HookWidget {
                 ),
                 validator: (value) {
                   if (value == null || !value.contains('@')) {
-                    return 'Enter valid email address';
+                    return context.l10n.authEmailInvalid;
                   }
                   return null;
                 },
@@ -140,7 +145,7 @@ class LoginScreen extends HookWidget {
                 obscureText: true,
                 style: theme.textTheme.bodyMedium,
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: context.l10n.authPassword,
                   labelStyle: TextStyle(color: subheadColor),
                   prefixIcon: Icon(Icons.lock_outline, color: subheadColor),
                   enabledBorder: OutlineInputBorder(
@@ -164,7 +169,7 @@ class LoginScreen extends HookWidget {
                 ),
                 validator: (value) {
                   if (value == null || value.length < 6) {
-                    return 'Password must be atleast 6 characters long';
+                    return context.l10n.authPasswordInvalid;
                   }
                   return null;
                 },
@@ -186,7 +191,9 @@ class LoginScreen extends HookWidget {
                       foregroundColor: Colors.white,
                     ),
                     child: Text(
-                      isLoginMode.value ? 'Sign in' : 'Sign up',
+                      isLoginMode.value
+                          ? context.l10n.authSignIn
+                          : context.l10n.authSignUp,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -202,7 +209,7 @@ class LoginScreen extends HookWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
-                      'OR',
+                      context.l10n.authOr,
                       style: TextStyle(color: subheadColor, fontSize: 12),
                     ),
                   ),
@@ -215,8 +222,8 @@ class LoginScreen extends HookWidget {
                 height: 50,
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
                 text: isLoginMode.value
-                    ? 'Sign in with Apple'
-                    : 'Sign up with Apple',
+                    ? context.l10n.authAppleSignIn
+                    : context.l10n.authAppleSignUp,
                 style: isDark
                     ? SignInWithAppleButtonStyle.white
                     : SignInWithAppleButtonStyle.black,
@@ -232,11 +239,13 @@ class LoginScreen extends HookWidget {
                     children: [
                       TextSpan(
                         text: isLoginMode.value
-                            ? "Don't have an account? "
-                            : 'Already have an account? ',
+                            ? context.l10n.authNoAccount
+                            : context.l10n.authHasAccount,
                       ),
                       TextSpan(
-                        text: isLoginMode.value ? 'Sign up' : 'Sign in',
+                        text: isLoginMode.value
+                            ? context.l10n.authSignUp
+                            : context.l10n.authSignIn,
                         style: const TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,
@@ -257,11 +266,9 @@ class LoginScreen extends HookWidget {
                           color: subheadColor,
                         ),
                         children: [
-                          const TextSpan(
-                            text: 'By registering, you accept the ',
-                          ),
+                          TextSpan(text: context.l10n.authRegistrationPrefix),
                           TextSpan(
-                            text: 'Terms and Conditions',
+                            text: context.l10n.termsOfService,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
@@ -269,16 +276,14 @@ class LoginScreen extends HookWidget {
                             recognizer: TapGestureRecognizer()
                               ..onTap = () async {
                                 await _launchUrl(
-                                  'https://bartoszrudnik.github.io/dogality/privacy_policy',
+                                  'https://bartoszrudnik.github.io/dogality/terms_of_service',
                                   context,
                                 );
                               },
                           ),
-                          const TextSpan(
-                            text: ' and ',
-                          ),
+                          TextSpan(text: context.l10n.authAnd),
                           TextSpan(
-                            text: 'Privacy Policy.',
+                            text: context.l10n.authPrivacyPolicySentenceEnd,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
@@ -314,12 +319,12 @@ class LoginScreen extends HookWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Could not launch $url',
+              context.l10n.couldNotLaunchUrl,
             ),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
-              label: 'OK',
+              label: context.l10n.commonOk,
               textColor: Colors.white,
               onPressed: () {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -331,3 +336,13 @@ class LoginScreen extends HookWidget {
     }
   }
 }
+
+String _localizedAuthError(BuildContext context, String? errorCode) =>
+    switch (errorCode) {
+      'userNotFound' => context.l10n.authUserNotFound,
+      'wrongPassword' => context.l10n.authWrongPassword,
+      'emailInUse' => context.l10n.authEmailInUse,
+      'invalidEmail' => context.l10n.authInvalidEmail,
+      'signInCancelled' => context.l10n.authSignInCancelled,
+      _ => context.l10n.authError,
+    };

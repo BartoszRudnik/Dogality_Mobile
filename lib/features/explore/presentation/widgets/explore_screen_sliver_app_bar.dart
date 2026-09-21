@@ -1,7 +1,9 @@
 import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/explore/presentation/utils/explore_filter_localization.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_filter_sheet.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -47,8 +49,9 @@ class ExploreScreenSliverAppBar extends HookWidget {
         : AppColors.backgroundLight;
     final hasDiscoverabilityContext = searchQuery.isNotEmpty || filter.isActive;
     final selectionSummary = [
-      if (searchQuery.isNotEmpty) 'Search: “$searchQuery”',
-      ...filter.labels,
+      if (searchQuery.isNotEmpty)
+        context.l10n.exploreSearchCriterion(searchQuery),
+      ...filter.localizedLabels(context),
     ].join(' · ');
 
     return SliverAppBar(
@@ -63,7 +66,7 @@ class ExploreScreenSliverAppBar extends HookWidget {
         centerTitle: false,
         titlePadding: const EdgeInsets.only(left: 16, bottom: 72),
         title: Text(
-          'Dogopedia',
+          context.l10n.exploreTitle,
           style: theme.textTheme.headlineMedium?.copyWith(
             color: textColor,
             fontWeight: FontWeight.bold,
@@ -84,7 +87,9 @@ class ExploreScreenSliverAppBar extends HookWidget {
                 color: isSelectionMode ? cancelColor : actionColor,
               ),
               label: Text(
-                isSelectionMode ? 'Cancel ($count/2)' : 'Compare',
+                isSelectionMode
+                    ? context.l10n.exploreCancelComparison(count)
+                    : context.l10n.exploreCompare,
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: isSelectionMode ? cancelColor : actionColor,
                   fontWeight: FontWeight.w600,
@@ -124,7 +129,7 @@ class ExploreScreenSliverAppBar extends HookWidget {
                           style: theme.textTheme.bodyMedium,
                           textAlignVertical: TextAlignVertical.center,
                           decoration: InputDecoration(
-                            hintText: 'Search breeds…',
+                            hintText: context.l10n.exploreSearchHint,
                             hintStyle: theme.textTheme.bodyMedium?.copyWith(
                               color: Colors.grey,
                             ),
@@ -136,7 +141,7 @@ class ExploreScreenSliverAppBar extends HookWidget {
                             suffixIcon: searchQuery.isEmpty
                                 ? null
                                 : IconButton(
-                                    tooltip: 'Clear search',
+                                    tooltip: context.l10n.exploreClearSearch,
                                     onPressed: () => context
                                         .read<ExploreCubit>()
                                         .searchBreeds(''),
@@ -155,7 +160,7 @@ class ExploreScreenSliverAppBar extends HookWidget {
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      tooltip: 'Filter breeds',
+                      tooltip: context.l10n.exploreFilterBreeds,
                       icon: Badge(
                         isLabelVisible: filter.isActive,
                         smallSize: 8,
@@ -214,8 +219,8 @@ class _SelectionModeSummary extends StatelessWidget {
       children: [
         Text(
           count == 0
-              ? 'Select two breeds to compare.'
-              : '$count of 2 breeds selected.',
+              ? context.l10n.exploreSelectTwo
+              : context.l10n.exploreSelectedCount(count),
           style: theme.textTheme.bodySmall?.copyWith(
             color: secondaryColor,
             fontWeight: FontWeight.w600,
@@ -224,7 +229,7 @@ class _SelectionModeSummary extends StatelessWidget {
         if (hasDiscoverabilityContext) ...[
           const SizedBox(height: 6),
           Text(
-            'Showing: $summary',
+            context.l10n.exploreShowing(summary),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelSmall?.copyWith(color: secondaryColor),

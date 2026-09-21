@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class QuestionType {
   static const String singleChoice = 'single_choice';
@@ -264,3 +267,41 @@ final List<Map<String, dynamic>> quizQuestions = [
     ],
   },
 ];
+
+/// Keeps matching values and question IDs stable while replacing only content
+/// shown to the user. An invalid or unavailable catalog always falls back to
+/// the English source, so a language change cannot break the quiz.
+Future<List<Map<String, dynamic>>> loadLocalizedQuizQuestions(
+  String locale,
+) async {
+  if (locale == 'en') return quizQuestions;
+
+  try {
+    final raw = await rootBundle.loadString('assets/i18n/quiz/$locale.json');
+    final catalog = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+
+    return quizQuestions.map((question) {
+      final localized = catalog[question['id']];
+      if (localized is! Map) return question;
+
+      final translated = Map<String, dynamic>.from(localized);
+      final merged = Map<String, dynamic>.from(question);
+      final title = translated['title'];
+      if (title is String && title.trim().isNotEmpty) merged['title'] = title;
+
+      final translatedOptions = translated['options'];
+      if (translatedOptions is! Map) return merged;
+      merged['options'] = (question['options'] as List).map((option) {
+        final source = Map<String, dynamic>.from(option as Map);
+        final label = translatedOptions[source['value'].toString()];
+        if (label is String && label.trim().isNotEmpty) {
+          source['label'] = label;
+        }
+        return source;
+      }).toList();
+      return merged;
+    }).toList();
+  } on Object {
+    return quizQuestions;
+  }
+}

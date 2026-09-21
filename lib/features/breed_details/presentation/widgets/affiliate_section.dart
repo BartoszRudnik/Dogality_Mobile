@@ -1,5 +1,6 @@
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_card.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class AffiliateSection extends StatelessWidget {
@@ -16,12 +17,13 @@ class AffiliateSection extends StatelessWidget {
       children: [
         AffiliateCard(
           title: isLarge
-              ? 'Best Food for Large Breeds'
-              : 'Nutrition for Small Dogs',
-          subtitle:
-              "Vet recommended formula for ${isLarge ? 'joint support' : 'active metabolism'}.",
+              ? context.l10n.affiliateLargeFoodTitle
+              : context.l10n.affiliateSmallFoodTitle,
+          subtitle: isLarge
+              ? context.l10n.affiliateLargeFoodDescription
+              : context.l10n.affiliateSmallFoodDescription,
           imageUrl: 'https://img.icons8.com/color/96/dog-bowl.png',
-          buttonText: 'Check Price on Amazon',
+          buttonText: context.l10n.affiliateCheckPrice,
           breedId: breed.id,
           productType: 'food',
 
@@ -31,13 +33,13 @@ class AffiliateSection extends StatelessWidget {
         const SizedBox(height: 12),
         AffiliateCard(
           title: isHighEnergy
-              ? 'Durable Toys for Active Dogs'
-              : 'Cozy Beds for Napping',
+              ? context.l10n.affiliateActiveToysTitle
+              : context.l10n.affiliateCozyBedsTitle,
           subtitle: isHighEnergy
-              ? 'Burn that extra energy!'
-              : 'Perfect for your couch potato.',
+              ? context.l10n.affiliateActiveToysDescription
+              : context.l10n.affiliateCozyBedsDescription,
           imageUrl: 'https://img.icons8.com/color/96/dog-bone.png',
-          buttonText: 'View Best Sellers',
+          buttonText: context.l10n.affiliateViewBestSellers,
           breedId: breed.id,
           productType: 'toys',
           affiliateUrl:

@@ -9,17 +9,19 @@ class BreedsRepositoryImpl implements BreedsRepository {
 
   final BreedsLocalDataSource dataSource;
 
-  List<Breed>? _memoryCache;
+  final Map<String, List<Breed>> _memoryCacheByLocale = {};
 
   @override
   Future<List<Breed>> getBreeds() async {
-    if (_memoryCache != null) {
-      return _memoryCache!;
+    final locale = dataSource.contentLocale;
+    final cached = _memoryCacheByLocale[locale];
+    if (cached != null) {
+      return cached;
     }
 
     final models = await dataSource.loadBreeds();
 
-    _memoryCache = models;
+    _memoryCacheByLocale[locale] = models;
     return models;
   }
 

@@ -6,6 +6,7 @@ import 'package:dogality/features/breed_report/presentation/widget/benefit_row.d
 import 'package:dogality/features/breed_report/presentation/widget/package_card.dart';
 import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -111,8 +112,8 @@ class PremiumPaywallScreen extends HookWidget {
 
         if (state.hasAccess && selectedPackage.value != null) {
           scaffoldMessenger.showSnackBar(
-            const SnackBar(
-              content: Text('My Dogs Premium unlocked! 🎉'),
+            SnackBar(
+              content: Text(context.l10n.premiumUnlocked),
               behavior: SnackBarBehavior.fixed,
             ),
           );
@@ -176,8 +177,8 @@ class PremiumPaywallScreen extends HookWidget {
                         ),
                         AutoSizeText(
                           dogName == null
-                              ? 'Unlock My Dogs Premium'
-                              : 'Unlock ${dogName!}’s next step',
+                              ? context.l10n.premiumTitle
+                              : context.l10n.premiumTitleWithDog(dogName!),
                           style: theme.textTheme.displaySmall?.copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -187,16 +188,19 @@ class PremiumPaywallScreen extends HookWidget {
                         const SizedBox(height: 8),
                         Text(
                           nextPlanTitle == null
-                              ? "Build your dog's routine with full access to plans, profiles, and progress."
-                              : 'Keep ${dogName!} moving with “$nextPlanTitle” and every plan that follows.',
+                              ? context.l10n.premiumDescription
+                              : context.l10n.premiumDescriptionWithDog(
+                                  dogName!,
+                                  nextPlanTitle!,
+                                ),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: Colors.white60,
                           ),
                         ),
                         const SizedBox(height: 16),
-                        const BenefitRow(text: 'Unlimited dog profiles'),
-                        const BenefitRow(text: 'All training plans unlocked'),
-                        const BenefitRow(text: 'Full progress and insights'),
+                        BenefitRow(text: context.l10n.premiumBenefitProfiles),
+                        BenefitRow(text: context.l10n.premiumBenefitPlans),
+                        BenefitRow(text: context.l10n.premiumBenefitProgress),
                         const SizedBox(height: 16),
                         if (isBusy)
                           const Center(
@@ -206,11 +210,11 @@ class PremiumPaywallScreen extends HookWidget {
                           )
                         else if (hasOfferingsError.value) ...[
                           const SizedBox(height: 24),
-                          const Center(
+                          Center(
                             child: Text(
-                              'We could not load subscription options. Please check your connection and try again.',
+                              context.l10n.premiumOfferingsUnavailable,
                               textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.white70),
+                              style: const TextStyle(color: Colors.white70),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -218,14 +222,14 @@ class PremiumPaywallScreen extends HookWidget {
                             child: OutlinedButton.icon(
                               onPressed: fetchOfferings,
                               icon: const Icon(Icons.refresh),
-                              label: const Text('Try again'),
+                              label: Text(context.l10n.tryAgain),
                             ),
                           ),
                         ] else if (packagesReady) ...[
                           if (monthlyPackage.value != null)
                             PackageCard(
-                              title: '📅 Monthly',
-                              subtitle: 'Flexible monthly access',
+                              title: context.l10n.premiumMonthly,
+                              subtitle: context.l10n.premiumMonthlySubtitle,
                               priceString: monthlyPackage
                                   .value!
                                   .storeProduct
@@ -248,13 +252,13 @@ class PremiumPaywallScreen extends HookWidget {
                           const SizedBox(height: 8),
                           if (yearlyPackage.value != null)
                             PackageCard(
-                              title: '🏆 Yearly',
-                              subtitle: 'Best value for long-term progress',
+                              title: context.l10n.premiumYearly,
+                              subtitle: context.l10n.premiumYearlySubtitle,
                               priceString:
                                   yearlyPackage.value!.storeProduct.priceString,
                               isSelected:
                                   selectedPackage.value == yearlyPackage.value,
-                              badge: 'BEST VALUE',
+                              badge: context.l10n.paywallBestValue,
                               onTap: () async {
                                 await sl<AnalyticsService>()
                                     .logMyDogsPlanSelected(
@@ -288,8 +292,9 @@ class PremiumPaywallScreen extends HookWidget {
                               ),
                               child: Text(
                                 selectedPackage.value == null
-                                    ? 'Select a plan'
+                                    ? context.l10n.premiumSelectPlan
                                     : _purchaseLabel(
+                                        context,
                                         selectedPackage.value!,
                                         yearlyPackage.value,
                                       ),
@@ -315,23 +320,25 @@ class PremiumPaywallScreen extends HookWidget {
 
                                 await premiumCubit.restore();
                               },
-                              child: const Text(
-                                'Restore purchases',
-                                style: TextStyle(color: AppColors.primary),
+                              child: Text(
+                                context.l10n.premiumRestorePurchases,
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                ),
                               ),
                             ),
                           ),
                         ] else
-                          const Center(
+                          Center(
                             child: Text(
-                              'Loading plans...',
-                              style: TextStyle(color: Colors.white),
+                              context.l10n.premiumLoadingPlans,
+                              style: const TextStyle(color: Colors.white),
                             ),
                           ),
                         const SizedBox(height: 4),
                         Center(
                           child: Text(
-                            'Auto-renewable. Cancel anytime in App Store settings.',
+                            context.l10n.premiumRenewalDisclosure,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: Colors.white70,
                             ),
@@ -346,7 +353,7 @@ class PremiumPaywallScreen extends HookWidget {
                               style: const TextStyle(color: Colors.white70),
                               children: [
                                 TextSpan(
-                                  text: 'Terms and Conditions',
+                                  text: context.l10n.termsOfService,
                                   style: const TextStyle(
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w500,
@@ -359,9 +366,9 @@ class PremiumPaywallScreen extends HookWidget {
                                       );
                                     },
                                 ),
-                                const TextSpan(text: ' and '),
+                                TextSpan(text: context.l10n.premiumAnd),
                                 TextSpan(
-                                  text: 'Privacy Policy',
+                                  text: context.l10n.privacyPolicy,
                                   style: const TextStyle(
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w500,
@@ -390,11 +397,19 @@ class PremiumPaywallScreen extends HookWidget {
     );
   }
 
-  String _purchaseLabel(Package selected, Package? yearly) {
+  String _purchaseLabel(
+    BuildContext context,
+    Package selected,
+    Package? yearly,
+  ) {
+    final l10n = context.l10n;
     final cadence = selected == yearly
-        ? 'yearly subscription'
-        : 'monthly subscription';
-    return 'Continue with $cadence · ${selected.storeProduct.priceString}';
+        ? l10n.premiumYearlySubscription
+        : l10n.premiumMonthlySubscription;
+    return l10n.premiumContinueWithSubscription(
+      cadence,
+      selected.storeProduct.priceString,
+    );
   }
 
   Future<void> _launchUrl(String url, BuildContext context) async {
@@ -408,11 +423,11 @@ class PremiumPaywallScreen extends HookWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Could not launch $url'),
+            content: Text(context.l10n.paywallCouldNotOpenLink),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
-              label: 'OK',
+              label: context.l10n.commonOk,
               textColor: Colors.white,
               onPressed: () {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();

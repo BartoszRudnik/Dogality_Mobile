@@ -1,0 +1,15 @@
+{
+  "living_space": {"title":"Wo wird dein Hund leben?","options":{"1":"Gemütliche Wohnung","3":"Haus mit kleinem Garten","5":"Haus mit großem Garten / Hof"}},
+  "dog_size": {"title":"Welche Hundegröße bevorzugst du?","options":{"1":"Klein / Schoßhund (unter 10 kg)","3":"Mittelgroß (10–25 kg)","5":"Groß / riesig (über 25 kg)"}},
+  "activity_level": {"title":"Wie aktiv bist du am Wochenende?","options":{"1":"Netflix und Entspannung (wenig aktiv)","3":"Gemütliche Spaziergänge (moderat)","5":"Wandern / Laufen (sehr aktiv)"}},
+  "experience": {"title":"Welche Erfahrung hast du mit Hunden?","options":{"1":"Mein erster Hund","3":"Ich hatte schon einmal einen Hund","5":"Erfahren / Trainer"}},
+  "time_commitment": {"title":"Wie lange wird der Hund täglich allein sein?","options":{"1":"Immer bei mir (Homeoffice)","3":"Ein paar Stunden (4–6 Std.)","5":"Ganzer Arbeitstag (8 Std.+)"}},
+  "trainability_preference": {"title":"Was erwartest du vom Training?","options":{"5":"Möchte gefallen (leicht zu trainieren)","1":"Eigenständiger Denker (Herausforderung willkommen)"}},
+  "kids": {"title":"Gibt es kleine Kinder zu Hause?","options":{"true":"Ja, Babys oder Kleinkinder","false":"Nein / nur ältere Kinder"}},
+  "climate": {"title":"Was beschreibt das Wetter bei dir am besten?","options":{"1":"Meist heiß / sonnig","3":"Gemäßigt / wechselhaft","5":"Kalte / schneereiche Winter"}},
+  "barking": {"title":"Wie wichtig ist dir ein ruhiger Hund?","options":{"1":"Sehr wichtig — ich brauche eine ruhige Rasse","5":"Geräusche sind für mich in Ordnung"}},
+  "grooming": {"title":"Wie viel Zeit hast du für Bürsten und Pflege?","options":{"1":"Minimal (waschen und fertig)","5":"Ich kann täglich bürsten / zum Hundefriseur gehen"}},
+  "hypoallergenic": {"title":"Gibt es Allergien oder Bedenken wegen Haaren?","options":{"true":"Ja — ich brauche eine wenig haarende / hypoallergene Rasse","false":"Nein — Haare sind in Ordnung"}},
+  "budget": {"title":"Welches Monatsbudget hast du für Futter und Tierarzt?","options":{"1":"Preisbewusst (kleiner Hund / gesund)","5":"Flexibel / hoch"}},
+  "dog_role": {"title":"Welche Hauptrolle soll dein Hund haben?","options":{"1":"Begleiter / Kuschelhund","3":"Beides: aktiver Begleiter und Familienhund","5":"Aktiver Partner / Wachhund"}}
+}

@@ -2,9 +2,11 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
+import 'package:dogality/features/family_quiz/presentation/utils/family_quiz_error_localization.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_active_sessions_section.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_past_sessions_section.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,7 +63,7 @@ class FamilyQuizEntryScreen extends HookWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text('Family Quiz'),
+        title: Text(context.l10n.familyQuizTitle),
       ),
       body: BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
         builder: (context, state) {
@@ -101,7 +103,7 @@ class _EntryBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Find Your Family\nSoulMutt',
+                  context.l10n.familyQuizFindTitle,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                     height: 1.2,
@@ -110,7 +112,7 @@ class _EntryBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Everyone answers the quiz on their own device.\nWe find the breed that fits your whole family.',
+                  context.l10n.familyQuizFindDescription,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark ? Colors.grey[400] : Colors.grey[600],
                   ),
@@ -151,7 +153,7 @@ class _EntryBody extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Sign in required',
+              context.l10n.familyQuizSignInRequired,
               style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -159,7 +161,7 @@ class _EntryBody extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Family Quiz requires an account so your session is saved and you can resume it later.',
+              context.l10n.familyQuizSignInRequiredDescription,
               style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
                 color: Colors.grey[600],
               ),
@@ -180,7 +182,7 @@ class _EntryBody extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
-              child: const Text('Sign in / Create account'),
+              child: Text(context.l10n.familyQuizSignInCreateAccount),
             ),
           ],
         ),
@@ -243,7 +245,7 @@ class _CreateFamilySessionSheetState extends State<_CreateFamilySessionSheet> {
   Future<void> _submit() async {
     final displayName = _nameController.text.trim();
     if (displayName.isEmpty) {
-      setState(() => _errorMessage = 'Enter your name to continue.');
+      setState(() => _errorMessage = context.l10n.familyQuizEnterName);
       return;
     }
 
@@ -262,16 +264,15 @@ class _CreateFamilySessionSheetState extends State<_CreateFamilySessionSheet> {
     }
     setState(() {
       _isSubmitting = false;
-      _errorMessage = _currentErrorMessage(widget.cubit);
+      _errorMessage = _currentErrorMessage(context, widget.cubit);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return _FamilySessionFormLayout(
-      title: 'Create Family Session',
-      description:
-          'Start the shared session, invite your household, then answer on your own devices.',
+      title: context.l10n.familyQuizCreateSession,
+      description: context.l10n.familyQuizCreateSessionDescription,
       fields: TextField(
         controller: _nameController,
         autofocus: true,
@@ -280,14 +281,14 @@ class _CreateFamilySessionSheetState extends State<_CreateFamilySessionSheet> {
         onChanged: (_) {
           if (_errorMessage != null) setState(() => _errorMessage = null);
         },
-        decoration: const InputDecoration(
-          labelText: 'Your name',
-          hintText: 'e.g. Anna',
+        decoration: InputDecoration(
+          labelText: context.l10n.familyQuizYourName,
+          hintText: context.l10n.familyQuizExampleAnna,
         ),
       ),
       errorMessage: _errorMessage,
       isSubmitting: _isSubmitting,
-      submitLabel: 'Create session',
+      submitLabel: context.l10n.familyQuizCreate,
       onSubmit: _isSubmitting ? null : _submit,
     );
   }
@@ -334,8 +335,8 @@ class _JoinFamilySessionSheetState extends State<_JoinFamilySessionSheet> {
     if (code.length < 4 || name.isEmpty) {
       setState(
         () => _errorMessage = name.isEmpty
-            ? 'Enter your name to continue.'
-            : 'Enter the full session code.',
+            ? context.l10n.familyQuizEnterName
+            : context.l10n.familyQuizEnterFullSessionCode,
       );
       return;
     }
@@ -356,17 +357,17 @@ class _JoinFamilySessionSheetState extends State<_JoinFamilySessionSheet> {
     }
     setState(() {
       _isSubmitting = false;
-      _errorMessage = _currentErrorMessage(widget.cubit);
+      _errorMessage = _currentErrorMessage(context, widget.cubit);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return _FamilySessionFormLayout(
-      title: 'Join Family Session',
+      title: context.l10n.familyQuizJoinSession,
       description: widget.prefilledSessionCode == null
-          ? 'Enter the session code and your name to join.'
-          : 'You were invited to this session. Add your name to join it.',
+          ? context.l10n.familyQuizJoinSessionDescription
+          : context.l10n.familyQuizJoinPrefilledDescription,
       fields: Column(
         children: [
           TextField(
@@ -377,9 +378,9 @@ class _JoinFamilySessionSheetState extends State<_JoinFamilySessionSheet> {
             onChanged: (_) {
               if (_errorMessage != null) setState(() => _errorMessage = null);
             },
-            decoration: const InputDecoration(
-              labelText: 'Session code',
-              hintText: 'e.g. AB12CD',
+            decoration: InputDecoration(
+              labelText: context.l10n.familyQuizSessionCode,
+              hintText: context.l10n.familyQuizExampleSessionCode,
               counterText: '',
             ),
           ),
@@ -391,16 +392,16 @@ class _JoinFamilySessionSheetState extends State<_JoinFamilySessionSheet> {
             onChanged: (_) {
               if (_errorMessage != null) setState(() => _errorMessage = null);
             },
-            decoration: const InputDecoration(
-              labelText: 'Your name',
-              hintText: 'e.g. Chris',
+            decoration: InputDecoration(
+              labelText: context.l10n.familyQuizYourName,
+              hintText: context.l10n.familyQuizExampleChris,
             ),
           ),
         ],
       ),
       errorMessage: _errorMessage,
       isSubmitting: _isSubmitting,
-      submitLabel: 'Join session',
+      submitLabel: context.l10n.familyQuizJoin,
       onSubmit: _isSubmitting ? null : _submit,
     );
   }
@@ -484,12 +485,15 @@ class _FamilySessionFormLayout extends StatelessWidget {
   }
 }
 
-String _currentErrorMessage(FamilyQuizSessionCubit cubit) {
+String _currentErrorMessage(
+  BuildContext context,
+  FamilyQuizSessionCubit cubit,
+) {
   final currentState = cubit.state;
   if (currentState is FamilyQuizSessionError) {
-    return currentState.message;
+    return localizedFamilyQuizError(context, currentState.message);
   }
-  return 'Could not save your session. Check your connection and try again.';
+  return context.l10n.familyQuizCouldNotSave;
 }
 
 class _FormErrorMessage extends StatelessWidget {
@@ -558,9 +562,12 @@ class _EntryActionsBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
-              child: const Text(
-                'Create Session',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              child: Text(
+                context.l10n.familyQuizCreate,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -581,9 +588,12 @@ class _EntryActionsBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
-              child: const Text(
-                'Join with Code',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              child: Text(
+                context.l10n.familyQuizJoinWithCode,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],

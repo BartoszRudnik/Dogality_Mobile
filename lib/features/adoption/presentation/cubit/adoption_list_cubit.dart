@@ -57,7 +57,9 @@ class AdoptionListCubit extends Cubit<AdoptionListState> {
 
   Future<void> loadMore() async {
     final current = state;
-    if (current is! AdoptionListLoaded || current.isLoadingMore || !current.hasMore) return;
+    if (current is! AdoptionListLoaded || current.isLoadingMore || !current.hasMore) {
+      return;
+    }
 
     emit(current.copyWith(isLoadingMore: true));
 

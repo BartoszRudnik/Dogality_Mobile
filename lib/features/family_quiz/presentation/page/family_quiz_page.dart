@@ -5,7 +5,9 @@ import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_i
 import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_lobby_screen.dart';
 import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_results_screen.dart';
 import 'package:dogality/features/family_quiz/presentation/screens/family_quiz_waiting_screen.dart';
+import 'package:dogality/features/family_quiz/presentation/utils/family_quiz_error_localization.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,15 +33,15 @@ class FamilyQuizPage extends StatelessWidget {
           if (state is FamilyQuizSessionError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(localizedFamilyQuizError(context, state.message)),
                 backgroundColor: AppColors.error,
               ),
             );
           } else if (state is FamilyQuizSessionExpired) {
             Navigator.of(context).pop();
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Session expired.'),
+              SnackBar(
+                content: Text(context.l10n.familyQuizSessionExpired),
               ),
             );
           }

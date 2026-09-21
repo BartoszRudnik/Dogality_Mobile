@@ -1,0 +1,662 @@
+{
+  "leash_pulling_basic": {
+    "title": "Spokojna smycz bez ciągnięcia",
+    "description": "Naucz psa chodzić spokojnie obok Ciebie bez napinania smyczy.",
+    "sessions": {
+      "leash_001": {
+        "title": "Zatrzymaj się i poczekaj",
+        "tip": "Cisza jest komunikatem. Nie powtarzaj komendy.",
+        "steps": [
+          "Przypnij smycz i przejdź w spokojne miejsce z małą liczbą rozproszeń.",
+          "Zacznij iść w swoim normalnym tempie.",
+          "Gdy pies pociągnie, zatrzymaj się całkowicie. Nie szarp smyczy i nic nie mów.",
+          "Poczekaj w ciszy, aż smycz się poluzuje, a pies spojrzy na Ciebie.",
+          "Gdy tylko smycz jest luźna, powiedz „tak!” i rusz dalej jako nagrodę.",
+          "Powtórz 10 razy. Zakończ po udanej próbie."
+        ]
+      },
+      "leash_002": {
+        "title": "Zmiana kierunku",
+        "tip": "Stań się nieprzewidywalny — pies musi obserwować Ciebie.",
+        "steps": [
+          "Zacznij spacer z psem na luźnej smyczy.",
+          "Bez ostrzeżenia zawróć i idź w przeciwną stronę.",
+          "Jeśli pies podąży bez ciągnięcia, powiedz „tak!” i daj smakołyk.",
+          "Jeśli pociągnie, zatrzymaj się, poczekaj na luz i spróbuj ponownie.",
+          "Wykonaj 15 zmian kierunku w 5 minut.",
+          "Zakończ sesję minutą spokojnego spaceru."
+        ]
+      },
+      "leash_003": {
+        "title": "Magiczna noga",
+        "tip": "Podawaj smakołyki przy biodrze, aby utrwalić pozycję przy nodze.",
+        "steps": [
+          "Trzymaj smakołyk przy lewym biodrze, gdy pies stoi po Twojej lewej stronie.",
+          "Powiedz raz „równaj” i zacznij iść.",
+          "Dawaj smakołyk co 3–4 kroki, dopóki pies zostaje przy Twoim biodrze.",
+          "Jeśli wyprzedza, zatrzymaj się, wróć do pozycji i zacznij od nowa.",
+          "Ćwicz 5 minut w 30-sekundowych seriach.",
+          "Zakończ jackpotem: trzy smakołyki z rzędu za idealne chodzenie przy nodze."
+        ]
+      },
+      "leash_004": {
+        "title": "Nagradzaj kontakt",
+        "tip": "Spojrzenie psa w Twoją stronę jest wyborem, który warto nagrodzić.",
+        "steps": [
+          "Idź spokojnym miejscem z luźną smyczą.",
+          "Za każdym razem, gdy pies sam spojrzy na Ciebie, powiedz „tak!” i nagródź go przy nodze.",
+          "Po nagrodzie idź dalej, aby spojrzenie nie kończyło spaceru.",
+          "Jeśli smycz się napnie, zatrzymaj się i poczekaj na luz przed dalszym marszem.",
+          "Zbierz 15 dobrowolnych spojrzeń."
+        ]
+      },
+      "leash_005": {
+        "title": "Sygnał na węszenie",
+        "tip": "Legalne przerwy na węszenie ułatwiają utrzymanie spokojnego spaceru.",
+        "steps": [
+          "Przejdźcie razem 10 kroków na luźnej smyczy.",
+          "Powiedz „idź wąchać” i pozwól psu chwilę eksplorować otoczenie.",
+          "Przywołaj go do nogi, pokazując smakołyk przy biodrze.",
+          "Wróć do spokojnego spaceru na kolejnych 10 kroków.",
+          "Powtórz sześć spokojnych cykli: spacer i węszenie."
+        ]
+      },
+      "leash_006": {
+        "title": "Mijanie lekkiego rozproszenia",
+        "tip": "Dystans pozwala ćwiczyć — najpierw wybierz łatwe rozproszenie.",
+        "steps": [
+          "Wybierz spokojną trasę z lekkim rozproszeniem w wygodnej odległości.",
+          "Zanim pies pociągnie, podaj smakołyk przy biodrze i idź dalej.",
+          "Nagradzaj co kilka kroków, gdy smycz pozostaje luźna.",
+          "Jeśli pies się wpatruje, zrób łagodny zwrot o 180 stopni i zwiększ dystans.",
+          "Zakończ po pięciu spokojnych przejściach."
+        ]
+      },
+      "leash_007": {
+        "title": "Prawdziwy spacer",
+        "tip": "Postęp to spokojniejszy spacer, a nie idealna pozycja przez każdą sekundę.",
+        "steps": [
+          "Wybierzcie się na zwykły krótki spacer, stosując zatrzymanie, kontakt i przerwy na węszenie.",
+          "Często nagradzaj pierwsze kilka kroków na luźnej smyczy.",
+          "Wybierz jeden trudny moment i ułatw go większym dystansem albo zmianą kierunku.",
+          "Zauważ jedną poprawę od pierwszego dnia i ją celebruj.",
+          "Zakończ spacer, zanim któreś z Was poczuje frustrację."
+        ]
+      }
+    }
+  },
+  "recall_basic": {
+    "title": "Pewne przywołanie",
+    "description": "Naucz psa przychodzić do Ciebie za każdym razem, gdy go wołasz.",
+    "sessions": {
+      "recall_001": {
+        "title": "Najlepsza impreza",
+        "tip": "Przyjście do Ciebie powinno być dla psa najlepszą rzeczą na świecie.",
+        "steps": [
+          "Przygotuj 10 małych, wyjątkowo atrakcyjnych smakołyków, na przykład kurczaka lub sera.",
+          "Zawołaj imię psa i „do mnie!” radosnym, podekscytowanym głosem.",
+          "Gdy tylko zacznie iść w Twoją stronę, dalej zachęcaj go radosnym głosem.",
+          "Kiedy dojdzie, urządź ucztę: podaj po kolei pięć smakołyków i mocno pochwal psa.",
+          "Dzisiaj nie wołaj „do mnie” do niczego nieprzyjemnego.",
+          "Powtórz 10 razy w domu, zanim spróbujesz na zewnątrz."
+        ]
+      },
+      "recall_002": {
+        "title": "Przywołanie na długiej lince",
+        "tip": "Długa linka daje psu swobodę bez ryzyka, że zignoruje przywołanie.",
+        "steps": [
+          "Przypnij do szelek psa linkę treningową o długości 5–10 metrów.",
+          "Pozwól psu swobodnie węszyć i eksplorować otoczenie.",
+          "Gdy czymś się zajmie, zawołaj raz „do mnie!” radosnym głosem.",
+          "Jeśli nie zareaguje w ciągu trzech sekund, łagodnie przyciągnij linkę.",
+          "Gdy przyjdzie, za każdym razem urządź małą ucztę ze smakołyków.",
+          "Przećwicz osiem przywołań. Zakończ, zanim pies się znudzi."
+        ]
+      },
+      "recall_003": {
+        "title": "Zabawa w uciekanie",
+        "tip": "Psy lubią gonić. Wykorzystaj ten instynkt, aby odciągnąć uwagę od rozproszeń.",
+        "steps": [
+          "Powiedz „do mnie!” i od razu odwróć się, po czym potruchtaj od psa.",
+          "Pies powinien ruszyć za Tobą — nagradzaj ten instynkt pogoni.",
+          "Gdy Cię dogoni, urządź ucztę ze smakołyków i mocno go pochwal.",
+          "Ćwicz w bezpiecznie ogrodzonym miejscu.",
+          "Wykonaj 10 powtórzeń, za każdym razem zmieniając kierunek.",
+          "Na koniec usiądź na ziemi — pies powinien przyjść i wejść na Ciebie."
+        ]
+      },
+      "recall_004": {
+        "title": "Obroża oznacza smakołyki",
+        "tip": "Przywołanie jest pełne dopiero wtedy, gdy możesz bezpiecznie przytrzymać psa.",
+        "steps": [
+          "Zawołaj psa w domu z odległości kilku kroków.",
+          "Gdy przyjdzie, delikatnie dotknij obroży, a potem podaj smakołyk.",
+          "Od razu zwolnij psa, aby mógł znów się bawić lub węszyć.",
+          "Dotykaj lekko i krótko, aby nigdy nie zapowiadał nic nieprzyjemnego.",
+          "Przećwicz 10 radosnych przywołań z dotknięciem obroży."
+        ]
+      },
+      "recall_005": {
+        "title": "Przywołanie ping-pong",
+        "tip": "Dwie osoby zamieniają przywołanie w zabawną pogoń z wieloma łatwymi sukcesami.",
+        "steps": [
+          "Stańcie z pomocą drugiej osoby kilka metrów od siebie w bezpiecznym miejscu.",
+          "Jedna osoba woła raz, nagradza psa po przyjściu, a potem woła druga osoba.",
+          "Utrzymujcie łatwy dystans, aby pies od razu odnosił sukces.",
+          "Użyjcie różnych smakołyków tylko wtedy, gdy pies potrzebuje dodatkowej motywacji.",
+          "Wykonajcie 12 przywołań tam i z powrotem."
+        ]
+      },
+      "recall_006": {
+        "title": "Przywołanie od węszenia",
+        "tip": "Nie rywalizuj jeszcze z najciekawszym zapachem — zacznij od łatwego.",
+        "steps": [
+          "Użyj długiej linki w spokojnym miejscu na zewnątrz.",
+          "Pozwól psu węszyć przez kilka sekund, a potem raz zawołaj radosnym głosem.",
+          "Cofaj się, gdy pies odwraca się w Twoją stronę, i hojnie nagródź go po przyjściu.",
+          "Po nagrodzie pozwól mu znowu wrócić do węszenia.",
+          "Przećwicz sześć łatwych przywołań od łagodnego węszenia."
+        ]
+      },
+      "recall_007": {
+        "title": "Sprawdź swoje przywołanie",
+        "tip": "Chroń hasło: jeśli sukces jest mało prawdopodobny, użyj linki i ułatw zadanie.",
+        "steps": [
+          "Wybierz trzy znane miejsca z niewielką liczbą rozproszeń.",
+          "Poproś o jedno przywołanie w każdym miejscu i nagródź każdy sukces.",
+          "Dodaj dotknięcie obroży, a potem pozwól psu wrócić do czegoś przyjemnego.",
+          "Jeśli jedno miejsce jest trudne, podejdź bliżej i pomóż linką zamiast powtarzać hasło.",
+          "Zakończ najłatwiejszym przywołaniem i ucztą ze smakołyków."
+        ]
+      }
+    }
+  },
+  "focus_basic": {
+    "title": "Skupienie i kontakt wzrokowy",
+    "description": "Naucz psa patrzeć na Ciebie na sygnał — to podstawa każdego treningu.",
+    "sessions": {
+      "focus_001": {
+        "title": "Gra w imię",
+        "tip": "Wypowiedz imię raz. Powtarzanie uczy psa je ignorować.",
+        "steps": [
+          "Usiądź z psem w cichym pokoju, bez rozproszeń.",
+          "Poczekaj, aż pies odwróci od Ciebie wzrok.",
+          "Powiedz jego imię tylko raz — samo imię, nic więcej.",
+          "Gdy tylko nawiąże kontakt wzrokowy, powiedz „tak!” i podaj smakołyk.",
+          "Odwróć wzrok. Poczekaj, aż pies także spojrzy gdzie indziej. Powtórz.",
+          "Wykonaj 20 powtórzeń. Sesja gotowa."
+        ]
+      },
+      "focus_002": {
+        "title": "Patrz na mnie",
+        "tip": "Wydłużaj czas powoli: sekunda w tym tygodniu, pięć sekund w następnym.",
+        "steps": [
+          "Trzymaj smakołyk na wysokości oczu, między dwoma palcami.",
+          "Pies będzie patrzył na smakołyk — spokojnie poczekaj.",
+          "Gdy przeniesie wzrok ze smakołyku na TWOJE oczy, powiedz „tak!” i nagródź.",
+          "Stopniowo wydłużaj czas między kontaktem wzrokowym a nagrodą.",
+          "Cel: trzy sekundy kontaktu wzrokowego pod koniec tej sesji.",
+          "Wykonaj 15 powtórzeń."
+        ]
+      },
+      "focus_003": {
+        "title": "Skupienie mimo rozproszeń",
+        "tip": "Jeśli psu się nie udaje, zadanie było za trudne za szybko. Wróć do łatwiejszego miejsca.",
+        "steps": [
+          "Przenieś ćwiczenie skupienia na zewnątrz albo w miejsce z lekkimi rozproszeniami.",
+          "Poproś o kontakt wzrokowy słowami „patrz na mnie”.",
+          "Na początku nagradzaj szybko — liczy się nawet sekunda skupienia.",
+          "Na zewnątrz stopniowo buduj do pięciu sekund ciągłego kontaktu wzrokowego.",
+          "Jeśli pies nie potrafi się skupić, odejdź dalej od rozproszenia.",
+          "10 udanych powtórzeń oznacza koniec sesji."
+        ]
+      },
+      "focus_004": {
+        "title": "Znajdź moją dłoń",
+        "tip": "Prosty target dłoni daje psu łatwy sposób, aby ponownie połączyć się z Tobą.",
+        "steps": [
+          "Wyciągnij otwartą dłoń kilka centymetrów od nosa psa.",
+          "Gdy dotknie jej nosem, powiedz „tak!” i nagródź.",
+          "Powoli przesuń dłoń na boki i nagradzaj każde dotknięcie.",
+          "Ćwiczenie ma być krótkie i zabawne.",
+          "Wykonaj 15 udanych dotknięć dłoni."
+        ]
+      },
+      "focus_005": {
+        "title": "Zostaw smakołyk",
+        "tip": "Odwrócenie wzroku od pokusy jest ważną formą samokontroli.",
+        "steps": [
+          "Trzymaj mniej atrakcyjny smakołyk w zamkniętej pięści.",
+          "Poczekaj w ciszy, aż pies choć na sekundę przestanie interesować się Twoją dłonią.",
+          "Powiedz „tak!” i nagródź z drugiej ręki.",
+          "Otwórz pięść dopiero wtedy, gdy pies konsekwentnie odwraca wzrok.",
+          "Przećwicz 10 spokojnych powtórzeń."
+        ]
+      },
+      "focus_006": {
+        "title": "Skupienie przed drzwiami",
+        "tip": "Ćwicz uwagę przed pojawieniem się ekscytacji, nie gdy już przejmie kontrolę.",
+        "steps": [
+          "Stań kilka kroków od drzwi wewnętrznych lub wejściowych.",
+          "Poproś o kontakt wzrokowy, zanim dotkniesz klamki.",
+          "Nagródź, uchyl lekko drzwi i poproś ponownie.",
+          "Zamknij drzwi i zacznij od nowa, jeśli pies wyrywa się do przodu.",
+          "Wykonaj sześć spokojnych podejść do drzwi."
+        ]
+      },
+      "focus_007": {
+        "title": "Skupienie w codziennym życiu",
+        "tip": "Wykorzystuj krótkie momenty kontaktu w ciągu dnia zamiast jednego długiego ćwiczenia.",
+        "steps": [
+          "Wybierz trzy codzienne momenty: przed jedzeniem, spacerem i zabawą.",
+          "W każdym z nich poproś o sekundę kontaktu wzrokowego.",
+          "Nagródź tym, z czego pies właśnie miał skorzystać.",
+          "Nie komplikuj hasła i wypowiadaj je tylko raz.",
+          "Zauważ, w którym momencie pies najszybciej nawiązuje kontakt."
+        ]
+      }
+    }
+  },
+  "quiet_home_basics": {
+    "title": "Spokojniejszy dom, mniej szczekania",
+    "description": "Buduj spokojniejsze reakcje na codzienne dźwięki, zanim szczekanie stanie się nawykiem.",
+    "sessions": {
+      "quietbasic_001": {
+        "title": "Zauważ ciszę",
+        "tip": "Łatwiej nagrodzić ciszę przed bodźcem niż zatrzymać pełną serię szczekania.",
+        "steps": [
+          "Usiądź blisko typowego bodźca, na przykład okna albo korytarza.",
+          "Gdy pies zauważy dźwięk i pozostanie cicho, powiedz „tak!” i daj smakołyk.",
+          "Zbierz 10 spokojnych zauważeń, a potem zakończ sesję."
+        ]
+      },
+      "quietbasic_002": {
+        "title": "Dźwięk z daleka",
+        "tip": "Dźwięk ma być na tyle cichy, aby pies nadal potrafił myśleć i jeść.",
+        "steps": [
+          "Odtwórz bardzo ciche nagranie dzwonka do drzwi albo odgłosów ulicy.",
+          "Dawaj smakołyk, gdy pies pozostaje spokojny.",
+          "Zakończ po pięciu udanych połączeniach dźwięku i smakołyku."
+        ]
+      },
+      "quietbasic_003": {
+        "title": "Znajdź swój kocyk",
+        "tip": "Przewidywalne miejsce daje psu inne zadanie, gdy coś dzieje się na zewnątrz.",
+        "steps": [
+          "Połóż kocyk z dala od głównego bodźca.",
+          "Nagradzaj psa najpierw za wejście na niego, a potem za położenie się.",
+          "Ćwicz osiem wysłań na kocyk, gdy nie ma prawdziwego bodźca."
+        ]
+      },
+      "quietbasic_004": {
+        "title": "Usłysz i sprawdź kontakt",
+        "tip": "Kontakt z Tobą zastępuje czuwanie i nakręcanie się przy oknie lub drzwiach.",
+        "steps": [
+          "Poczekaj na jeden łagodny, codzienny dźwięk.",
+          "Gdy pies spojrzy w Twoją stronę, od razu nagródź go przy nodze.",
+          "Jeśli zacznie szczekać, spokojnie zwiększ dystans i ułatw kolejną próbę."
+        ]
+      },
+      "quietbasic_005": {
+        "title": "Próba dzwonka",
+        "tip": "Najpierw przygotuj spokojne ćwiczenie, zanim poprosisz o tę umiejętność przy prawdziwym gościu.",
+        "steps": [
+          "Poproś drugą osobę, aby raz delikatnie zapukała.",
+          "Zaprowadź psa na kocyk i nagródź spokojne łapy oraz cichy pyszczek.",
+          "Powtórz pięć łatwych pukań, gdy pomocnik pozostaje za drzwiami."
+        ]
+      },
+      "quietbasic_006": {
+        "title": "Nagradzaj powrót do spokoju",
+        "tip": "Celem nie jest brak każdej reakcji, lecz szybszy powrót do równowagi.",
+        "steps": [
+          "Po łagodnym bodźcu poczekaj na pierwszą przerwę w szczekaniu albo spokojny oddech.",
+          "Zaznacz tę przerwę i przejdź z psem do spokojnej aktywności, na przykład na kocyk lub do rozsypanych smakołyków.",
+          "Zapisz jedną sytuację, w której powrót do spokoju był łatwiejszy niż wcześniej."
+        ]
+      },
+      "quietbasic_007": {
+        "title": "Twoja spokojna rutyna domowa",
+        "tip": "Za każdym razem stosuj ten sam krótki schemat: dystans, kocyk, nagroda, powrót do spokoju.",
+        "steps": [
+          "Wybierz dziś najczęstszy, łagodny bodziec.",
+          "Użyj kocyka i nagródź pierwszy spokojny wybór psa.",
+          "Zakończ, celebrując szybszy powrót do spokoju, nawet jeśli pojawiło się trochę szczekania."
+        ]
+      }
+    }
+  },
+  "confidence_basics": {
+    "title": "Codzienna pewność siebie",
+    "description": "Pomóż wrażliwemu psu budować pewność siebie przez bezpieczne, dobrowolne codzienne sukcesy.",
+    "sessions": {
+      "confidencebasic_001": {
+        "title": "Bezpieczna obserwacja",
+        "tip": "Pewność siebie zaczyna się w takiej odległości, w której pies może pozostać spokojny.",
+        "steps": [
+          "Wybierz spokojne miejsce, w którym pies może obserwować bez podchodzenia do niego.",
+          "Nagradzaj spokojne patrzenie, węszenie lub wybór pozostania blisko Ciebie.",
+          "Wyjdź, zanim pies poczuje się przytłoczony."
+        ]
+      },
+      "confidencebasic_002": {
+        "title": "Wybór eksplorowania",
+        "tip": "Pozwolenie psu na wybór tempa buduje zaufanie.",
+        "steps": [
+          "Połóż na podłodze znany, bezpieczny nowy przedmiot.",
+          "Nagradzaj psa za spojrzenie, podejście lub powąchanie go.",
+          "Nigdy nie ciągnij psa bliżej; zakończ po kilku dobrowolnych podejściach."
+        ]
+      },
+      "confidencebasic_003": {
+        "title": "Ślad ze smakołyków",
+        "tip": "Łatwy ślad zapachowy zachęca do ruchu bez presji.",
+        "steps": [
+          "Ułóż krótki ślad ze smakołyków w znanym pomieszczeniu.",
+          "Pozwól psu znaleźć je we własnym tempie.",
+          "Powtórz raz z lekko inną trasą tylko wtedy, gdy pies pozostaje spokojny."
+        ]
+      },
+      "confidencebasic_004": {
+        "title": "Jedna nowa powierzchnia",
+        "tip": "Ręcznik, mata do jogi lub karton mogą stać się małym wyzwaniem budującym pewność siebie.",
+        "steps": [
+          "Połóż na podłodze jedną stabilną, nieśliską powierzchnię.",
+          "Nagradzaj psa najpierw za spojrzenie, a potem za wejście na nią.",
+          "Zatrzymaj się przy pierwszym wahaniu; nie popychaj ani nie wabi psa przez powierzchnię."
+        ]
+      },
+      "confidencebasic_005": {
+        "title": "Spokojny towarzysz",
+        "tip": "Spokojna osoba może ułatwić psu wejście w nową sytuację.",
+        "steps": [
+          "Poproś spokojnego pomocnika, aby usiadł bokiem kilka metrów dalej.",
+          "Nagradzaj psa za wybór spojrzenia na Ciebie albo pozostanie z rozluźnionym ciałem.",
+          "Pozwól psu podejść tylko wtedy, gdy sam tego chce, a potem zakończ w spokojnym momencie."
+        ]
+      },
+      "confidencebasic_006": {
+        "title": "Mały sukces na zewnątrz",
+        "tip": "Krótki udany spacer jest cenniejszy niż długi, stresujący.",
+        "steps": [
+          "Odwiedź spokojne miejsce na zewnątrz tylko na kilka minut.",
+          "Nagradzaj węszenie, kontakt z Tobą i każde spokojne eksplorowanie.",
+          "Wróć do domu, gdy pies nadal czuje się swobodnie."
+        ]
+      },
+      "confidencebasic_007": {
+        "title": "Powtórz najlepszy sukces",
+        "tip": "Powtarzanie sukcesu sprawia, że pewność siebie staje się znajoma.",
+        "steps": [
+          "Wybierz ćwiczenie z tego tygodnia, które przyszło psu najłatwiej.",
+          "Powtórz je w takim samym, pozbawionym presji układzie.",
+          "Zapisz jedną rzecz, która jest teraz łatwiejsza, i wykorzystaj ją jutro."
+        ]
+      }
+    }
+  },
+  "settle_on_mat": {
+    "title": "Spokojnie na macie",
+    "description": "Naucz psa odpoczywać na macie zamiast chodzić za Tobą, popiskiwać albo krążyć po domu.",
+    "sessions": {
+      "mat_001": {
+        "title": "Mata oznacza relaks",
+        "tip": "Mata powinna przyciągać psa jak magnes. Nagradzaj jego wybór, aby na nią wejść.",
+        "steps": [
+          "Połóż matę albo mały koc na podłodze w spokojnym pokoju.",
+          "Gdy pies na nią spojrzy, powącha ją lub na nią wejdzie, powiedz „tak!” i rzuć smakołyk na matę.",
+          "Nagradzaj każdą interakcję z matą.",
+          "Nie proś jeszcze o siad ani warowanie. Pozwól, aby ciekawość wykonała pracę.",
+          "Powtarzaj przez pięć minut, aż pies zacznie celowo wracać na matę.",
+          "Zakończ, gdy pies nadal ma ochotę na więcej."
+        ]
+      },
+      "mat_002": {
+        "title": "Warowanie na macie",
+        "tip": "Nagradzaj niższe i spokojniejsze zachowanie mocniej niż pobudzony ruch.",
+        "steps": [
+          "Poczekaj, aż pies wejdzie na matę.",
+          "Jeśli trzeba, delikatnie naprowadź go na warowanie.",
+          "Gdy łokcie dotkną maty, powiedz „tak!” i podaj nagrodę między łapami.",
+          "Podawaj powoli, aby ciało pozostało nisko i spokojnie.",
+          "Rób przerwy między smakołykami, aby zachęcić psa do spokojnego pozostania.",
+          "Przećwicz 10 udanych warowań na macie."
+        ]
+      },
+      "mat_003": {
+        "title": "Spokój w prawdziwym życiu",
+        "tip": "Celem jest spokój, a nie posłuszeństwo dla samego posłuszeństwa.",
+        "steps": [
+          "Wyślij lub naprowadź psa na matę, gdy siedzisz w pobliżu.",
+          "Co kilka sekund nagradzaj spokojne pozostawanie psa na macie.",
+          "Stopniowo wydłużaj przerwy między nagrodami.",
+          "Jeśli pies odejdzie, spokojnie wróć do początku i spróbuj ponownie.",
+          "Ćwicz, gdy czytasz, pracujesz albo pijesz kawę.",
+          "Zakończ po trzech udanych, spokojnych minutach."
+        ]
+      }
+    }
+  },
+  "leave_it_basic": {
+    "title": "Podstawy komendy „zostaw”",
+    "description": "Naucz psa odchodzić na sygnał od jedzenia, śmieci i kuszących przedmiotów.",
+    "sessions": {
+      "leaveit_001": {
+        "title": "„Zostaw” przy zamkniętej pięści",
+        "tip": "Nagradzaj z drugiej ręki, aby pies uczył się odpuszczać, zamiast próbować jeszcze mocniej.",
+        "steps": [
+          "Włóż smakołyk do zamkniętej pięści i pokaż ją psu.",
+          "Pozwól mu wąchać, lizać i sprawdzać dłoń, nie ruszając nią.",
+          "Gdy tylko odsunie się lub przestanie próbować, powiedz „tak!” i nagródź z drugiej ręki.",
+          "Powtarzaj, aż pies od razu odpuszcza na widok zamkniętej pięści.",
+          "Utrzymuj szybkie i jasne tempo.",
+          "Wykonaj 15 powtórzeń."
+        ]
+      },
+      "leaveit_002": {
+        "title": "Test otwartej dłoni",
+        "tip": "Utrudniaj ćwiczenie tylko wtedy, gdy pies wygrywa łatwiejszą wersję.",
+        "steps": [
+          "Trzymaj smakołyk na otwartej dłoni.",
+          "Jeśli pies rusza w jego stronę, od razu zamknij dłoń.",
+          "Jeśli się zawaha lub odwróci wzrok, powiedz „tak!” i nagródź z drugiej ręki.",
+          "Stopniowo wydłużaj czas, przez który smakołyk pozostaje widoczny.",
+          "Nie spiesz się z hasłem słownym, jeśli pies nie odnosi jeszcze łatwych sukcesów.",
+          "Ćwicz przez pięć minut."
+        ]
+      },
+      "leaveit_003": {
+        "title": "„Zostaw” na podłodze",
+        "tip": "Twoja stopa jest zabezpieczeniem. Używaj jej, aby zapobiegać błędom, nie aby przestraszyć psa.",
+        "steps": [
+          "Połóż smakołyk na podłodze i lekko przykryj go stopą.",
+          "Poczekaj, aż pies przestanie próbować go zdobyć.",
+          "Gdy odpuści i spojrzy w bok, powiedz „tak!” i nagródź z dłoni.",
+          "Powtarzaj, aż pies pewnie odchodzi od przedmiotu na podłodze.",
+          "Dodaj hasło „zostaw”, gdy schemat jest już jasny.",
+          "Przećwicz 12 udanych powtórzeń."
+        ]
+      }
+    }
+  },
+  "drop_it_basic": {
+    "title": "Podstawy komendy „oddaj”",
+    "description": "Naucz psa oddawać zabawki i przedmioty bez szarpania, pilnowania ich ani pogoni.",
+    "sessions": {
+      "dropit_001": {
+        "title": "Wymień na lepsze",
+        "tip": "Oddanie przedmiotu ma się opłacać, a nie oznaczać utratę nagrody.",
+        "steps": [
+          "Daj psu mało atrakcyjną zabawkę.",
+          "Pokaż przy jego nosie wyjątkowo atrakcyjny smakołyk.",
+          "Gdy tylko puści zabawkę, powiedz „tak!” i podaj smakołyk.",
+          "Od razu oddaj zabawkę, aby pokazać, że puszczenie nie zawsze kończy zabawę.",
+          "Powtórz 10 razy.",
+          "Niech ćwiczenie będzie łatwe i zabawne."
+        ]
+      },
+      "dropit_002": {
+        "title": "Dodaj hasło",
+        "tip": "Wypowiedz hasło tuż przed puszczeniem, nie po tym, jak już się wydarzyło.",
+        "steps": [
+          "Ponownie podaj zabawkę.",
+          "Powiedz raz „oddaj”, a potem pokaż smakołyk.",
+          "Gdy pies puści, powiedz „tak!” i nagródź.",
+          "Po kilku powtórzeniach oddaj zabawkę.",
+          "Powtarzaj, aż hasło zacznie zapowiadać puszczenie przedmiotu.",
+          "Ćwicz przez pięć minut."
+        ]
+      },
+      "dropit_003": {
+        "title": "Oddaj podczas zabawy",
+        "tip": "Prawdziwy sprawdzian następuje w środku emocji, a nie w cichym ćwiczeniu.",
+        "steps": [
+          "Pobaw się chwilę w przeciąganie albo aportowanie.",
+          "Zatrzymaj zabawę i powiedz raz „oddaj”.",
+          "Nagródź puszczenie smakołykiem albo wznowieniem zabawy.",
+          "Sesje mają być krótkie, aby pobudzenie pozostało pod kontrolą.",
+          "Jeśli pies się blokuje, wróć do łatwiejszej wymiany przedmiotów.",
+          "Przećwicz osiem udanych puszczeń."
+        ]
+      }
+    }
+  },
+  "puppy_foundations": {
+    "title": "Podstawy dla szczeniaka",
+    "description": "Buduj codzienne nawyki, dzięki którym młody pies czuje się bezpiecznie, potrafi się skupić i łatwiej żyje się z nim na co dzień.",
+    "sessions": {
+      "puppyfoundation_001": {
+        "title": "Imię oznacza dobre rzeczy",
+        "tip": "Używaj imienia szczeniaka, aby zaprosić go do kontaktu, nigdy jako ostrzeżenia.",
+        "steps": [
+          "Wybierz cichy pokój i przygotuj 10 malutkich smakołyków.",
+          "Powiedz raz imię szczeniaka ciepłym głosem.",
+          "Gdy tylko na Ciebie spojrzy, zaznacz to słowem „tak!” i daj smakołyk.",
+          "Jeśli nie spojrzy, ułatw ćwiczenie, podchodząc bliżej zamiast powtarzać imię.",
+          "Zakończ po 10 radosnych kontaktach."
+        ]
+      },
+      "puppyfoundation_002": {
+        "title": "Chodź za mną",
+        "tip": "Podążanie za Tobą to pierwsza wersja pewnego przywołania.",
+        "steps": [
+          "Odejdź kilka kroków od szczeniaka w bezpiecznym miejscu w domu.",
+          "Gdy wybierze pójście za Tobą, pochwal go i nagródź przy swojej nodze.",
+          "Powoli zmieniaj kierunek i nagradzaj za każdym razem, gdy Cię dogoni.",
+          "Niech to będzie zabawa; nigdy nie ciągnij szczeniaka w swoją stronę.",
+          "Wykonaj 8–10 krótkich powtórzeń „chodź za mną”."
+        ]
+      },
+      "puppyfoundation_003": {
+        "title": "Spokojny odpoczynek",
+        "tip": "Nagradzaj ciche chwile, których chcesz widzieć więcej.",
+        "steps": [
+          "Usiądź obok szczeniaka, kładąc przy sobie małą matę albo ręcznik.",
+          "Połóż na macie smakołyk i pozwól mu na nią wejść.",
+          "Gdy się zatrzyma, usiądzie albo położy, spokojnie połóż kolejny smakołyk między łapami.",
+          "Niech pokój będzie nudny, a nagrody podawaj powoli.",
+          "Zakończ po minucie zrelaksowanego czasu na macie."
+        ]
+      }
+    }
+  },
+  "home_enrichment": {
+    "title": "Szczęśliwy umysł w domu",
+    "description": "Wykorzystaj proste zabawy węchowe i umysłowe, aby dać psu satysfakcjonujące zajęcie w domu.",
+    "sessions": {
+      "enrichment_001": {
+        "title": "Znajdź to",
+        "tip": "Węszenie to praca dla mózgu, a nie tylko sposób na znalezienie jedzenia.",
+        "steps": [
+          "Pozwól psu obserwować, jak kładziesz blisko na podłodze trzy smakołyki.",
+          "Powiedz „szukaj” i pozwól mu ich poszukać.",
+          "Powtórz, chowając smakołyki za nogą krzesła albo obok poduszki.",
+          "Kryjówki mają być na tyle łatwe, aby pies szybko odnosił sukces.",
+          "Zakończ po pięciu minutach, gdy pies nadal ma ochotę na więcej."
+        ]
+      },
+      "enrichment_002": {
+        "title": "Pudełko wyboru",
+        "tip": "Nowe, ale bezpieczne faktury mogą sprawić, że zwykły posiłek będzie ciekawszy.",
+        "steps": [
+          "Włóż kilka smakołyków albo część posiłku do czystego kartonowego pudełka.",
+          "Dodaj dwie bezpieczne kulki z papieru albo złożony ręcznik, zostawiając jedzenie łatwo dostępne.",
+          "Pozwól psu badać pudełko bez dodatkowych poleceń.",
+          "Uważnie nadzoruj i zabierz pudełko, jeśli pies zacznie jeść karton.",
+          "Zakończ zabawę, zanim pojawi się frustracja."
+        ]
+      },
+      "enrichment_003": {
+        "title": "Rotacja zabawek",
+        "tip": "Znana zabawka może znów stać się nowa po krótkiej przerwie.",
+        "steps": [
+          "Wybierz trzy bezpieczne zabawki, które pies już lubi.",
+          "Dziś zaproponuj tylko jedną zabawkę na krótką sesję zabawy.",
+          "Schowaj ją, gdy pies nadal jest nią zainteresowany.",
+          "Pozostałe zabawki trzymaj poza zasięgiem wzroku do innego dnia.",
+          "Zauważ, która zabawka najdłużej angażuje psa."
+        ]
+      }
+    }
+  },
+  "calm_greetings": {
+    "title": "Spokojne powitania",
+    "description": "Zatrzymaj skakanie na gości i naucz psa uprzejmie witać ludzi.",
+    "sessions": {
+      "greetings_001": {"title":"Cztery łapy na podłodze","tip":"Każdy domownik powinien stosować tę samą zasadę. Niespójność hamuje postęp.","steps":["Podejdź do psa spokojnie.","Jeśli skoczy — natychmiast odwróć się tyłem. Bez kontaktu wzrokowego i dotyku.","Gdy wszystkie cztery łapy dotkną podłogi — odwróć się, przykucnij i spokojnie pochwal psa.","Jeśli znów skoczy — ponownie odwróć się od razu.","Powtarzaj, aż zrozumie: cztery łapy oznaczają uwagę, a skakanie nic nie daje.","Przećwicz 10 podejść."]},
+      "greetings_002": {"title":"Siad na powitanie","tip":"Pies, który siedzi, nie może jednocześnie skakać. Wykorzystaj to.","steps":["Podejdź do psa z przysmakiem ukrytym w dłoni.","Zanim zdąży skoczyć — poproś o siad.","Jeśli usiądzie — od razu nagródź i okaż spokojną czułość.","Jeśli skoczy przed siadem — zacznij od nowa. Poczekaj i poproś ponownie.","Stopniowo ograniczaj przysmak, zastępując go dotykiem jako nagrodą.","Wykonaj 15 powtórzeń, najlepiej z różnymi domownikami."]},
+      "greetings_003": {"title":"Ćwiczenie przy drzwiach","tip":"Praktyka ułatwia prawdziwe powitanie. W razie potrzeby odegraj dzwonek do drzwi.","steps":["Zadzwoń własnym dzwonkiem lub zapukaj do drzwi.","Pies prawdopodobnie zareaguje — poczekaj, aż się uspokoi.","Poproś o siad przed otwarciem drzwi.","Uchyl drzwi. Jeśli utrzyma siad — otwórz je szerzej.","Jeśli wstanie — zamknij drzwi, zresetuj ćwiczenie i spróbuj ponownie.","Powtórz 8 razy, aż siad przy drzwiach stanie się automatyczny."]}
+    }
+  },
+  "separation_anxiety_intro": {
+    "title": "Podstawy spokojnego zostawania samemu",
+    "description": "Pomóż psu czuć się bezpiecznie i spokojnie, gdy zostaje sam.",
+    "sessions": {
+      "separation_001": {"title":"Krótkie wyjścia","tip":"Bez wielkich rytuałów pożegnania — nasilają lęk. Wyjdź spokojnie, jakby to nic nie znaczyło.","steps":["Przygotuj Konga lub gryzak wypełniony czymś smakowitym.","Daj psu przysmak i od razu wyjdź z pokoju na 10 sekund.","Wróć spokojnie — nie rób z tego wielkiego wydarzenia.","Powtarzaj, stopniowo wydłużając czas: 30 sekund, 1 minuta, 2 minuty.","Przerwij przed pojawieniem się oznak stresu. Kończ, gdy pies nadal jest spokojny.","Wykonaj dziś 5 powtórzeń."]},
+      "separation_002": {"title":"Budowanie bezpiecznej strefy","tip":"Klatka lub mata ma być miejscem, do którego pies chce wejść — nigdy karą.","steps":["Wyznacz jedno miejsce: klatkę, matę albo kąt.","Przez cały dzień wrzucaj tam losowo przysmaki, niczego od psa nie oczekując.","Pozwól psu samodzielnie wejść i zbadać to miejsce.","Gdy chętnie tam wchodzi — dodaj hasło: „miejsce” albo „legowisko”.","Podaj mu dziś posiłek w tej strefie.","Nigdy nie zmuszaj psa do wejścia."]},
+      "separation_003": {"title":"Sygnały wyjścia","tip":"Klucze i kurtka mają nie oznaczać paniki, lecz nic szczególnego.","steps":["Weź klucze i ponownie usiądź. Nie wychodź.","Powtórz 10 razy, aż pies przestanie reagować na klucze.","Teraz załóż kurtkę i usiądź. Nadal nie wychodź.","Powtarzaj do uzyskania neutralnej reakcji.","Na końcu załóż kurtkę, weź klucze, wyjdź na 30 sekund i wróć.","Po powrocie hojnie nagródź spokój, nie samo powitanie."]}
+    }
+  },
+  "barking_control": {
+    "title": "Cisza na komendę",
+    "description": "Naucz psa przestawać szczekać na prośbę.",
+    "sessions": {
+      "barking_001": {"title":"Najpierw naucz szczekać","tip":"Nie nauczysz ciszy bez wcześniejszego nauczenia szczekania. Brzmi paradoksalnie, ale działa.","steps":["Znajdź bodziec wywołujący szczekanie: dzwonek, pukanie lub zabawkę.","Celowo wywołaj szczekanie. Pozwól psu zaszczekać 2–3 razy.","Jednokrotnie, spokojnie powiedz „cisza”, a potem podsuń przysmak pod nos.","Pies przestanie szczekać, aby powąchać. W chwili ciszy powiedz „tak!” i nagródź.","Stopniowo wydłużaj czas ciszy przed nagrodą.","Wykonaj 10 powtórzeń."]},
+      "barking_002": {"title":"Utrzymanie ciszy","tip":"Nagradzaj dalszą ciszę, a nie tylko pierwszą spokojną chwilę.","steps":["Wywołaj szczekanie. Jednokrotnie powiedz „cisza”.","Gdy pies przestanie — zacznij liczyć w myślach.","Nagródź po 2 sekundach ciszy, potem po 4 i po 8.","Jeśli przed nagrodą znów zaszczeka — zresetuj bez kary.","Cel: 10 sekund ciszy na hasło do końca sesji.","Wykonaj 12 powtórzeń."]},
+      "barking_003": {"title":"Cisza w prawdziwej sytuacji","tip":"Ćwicz tam, gdzie występuje właściwy bodziec: przy oknie, drzwiach albo płocie.","steps":["Ustaw się blisko bodźca, np. drzwi lub okna.","Gdy zacznie się szczekanie — raz powiedz „cisza”.","Nagródź pierwszą chwilę ciszy — nie wymagaj jeszcze idealnej długości.","Stopniowo proś o dłuższą ciszę przed nagrodą.","Jeśli pies nie potrafi przestać — zmniejsz natężenie bodźca.","8 udanych reakcji na „cisza” kończy sesję."]}
+    }
+  },
+  "impulse_control_basic": {
+    "title":"Podstawy samokontroli", "description":"Naucz psa zatrzymać się i pomyśleć, zanim złapie, rzuci się do przodu lub wyskoczy.",
+    "sessions": {
+      "impulse_001":{"title":"Poczekaj, aż dłoń się otworzy","tip":"Samokontrola zaczyna się, gdy pies uczy się, że naciskanie nigdy nie działa.","steps":["Umieść przysmak w zamkniętej pięści i pozwól psu ją zbadać.","Stój nieruchomo i milcz, gdy pies liże, drapie lub trąca dłoń nosem.","W chwili, gdy choć trochę się odsunie — powiedz „tak!” i otwórz dłoń.","Jeśli rzuci się po przysmak, ponownie zamknij dłoń.","Powtarzaj, aż pies szybko zrozumie, że odsunięcie się przynosi nagrodę.","Wykonaj 15 powtórzeń."]},
+      "impulse_002":{"title":"Cierpliwość przy misce","tip":"Opuszczanie miski jest nagrodą. Pośpiech sprawia, że znika.","steps":["Przygotuj miskę z jedzeniem i trzymaj ją na wysokości klatki piersiowej.","Powoli opuszczaj ją w kierunku podłogi.","Jeśli pies skoczy lub gwałtownie ruszy do przodu, natychmiast podnieś miskę.","Opuszczaj ją ponownie tylko wtedy, gdy pies jest spokojniejszy.","Postaw miskę dopiero, gdy potrafi czekać bez rzucania się do przodu.","Przećwicz 5 spokojnych postawień miski."]},
+      "impulse_003":{"title":"Pauza przy drzwiach","tip":"Pies, który potrafi zatrzymać się przy drzwiach, jest łatwiejszy do prowadzenia wszędzie.","steps":["Podejdź z psem na smyczy do zamkniętych drzwi.","Sięgnij do klamki i zacznij powoli otwierać drzwi.","Jeśli pies rzuci się do przodu, ponownie zamknij drzwi.","Jeśli się zatrzyma — powiedz „tak!” i otwórz drzwi trochę szerzej.","Wypuść go dopiero, gdy pozostaje spokojny.","Powtórz 10 razy przy różnych drzwiach."]}
+    }
+  },
+  "door_manners": {
+    "title":"Zasady przy drzwiach", "description":"Naucz psa nie wybiegać przez drzwi i spokojnie czekać przed wyjściem.",
+    "sessions": {
+      "door_001":{"title":"Uchyl drzwi","tip":"Otwierające się drzwi są nagrodą. Spokój utrzymuje je otwarte.","steps":["Załóż psu smycz i stań przy drzwiach.","Zacznij uchylać drzwi tylko na kilka centymetrów.","Jeśli pies ruszy do przodu, natychmiast je zamknij.","Jeśli zostanie z tyłu lub zawaha się, powiedz „tak!” i otwórz trochę szerzej.","Powtarzaj, aż pies zrozumie, że pośpiech zamyka drzwi.","Wykonaj 10 powtórzeń."]},
+      "door_002":{"title":"Czekanie na progu","tip":"Naucz psa, że linia progu naprawdę ma znaczenie.","steps":["Otwórz drzwi do połowy, gdy pies czeka po wewnętrznej stronie.","Zaznacz i nagródź każdą pauzę przed przekroczeniem progu.","Jeśli pies przejdzie bez zaproszenia, spokojnie zaprowadź go z powrotem i zacznij od nowa.","Stopniowo wydłuż pauzę do 2–3 sekund.","Zachowuj spokój i przewidywalność ruchów.","Przećwicz 10 czystych powtórzeń."]},
+      "door_003":{"title":"Zwolnienie przez drzwi","tip":"Hasło zwalniające jasno pokazuje zasadę: najpierw czekaj, potem idź.","steps":["Poproś psa o zatrzymanie przy otwartych drzwiach.","W myślach policz do dwóch.","Powiedz słowo zwalniające, np. „możesz”, i przejdźcie razem.","Jeśli ruszy za wcześnie, zresetuj ćwiczenie bez irytacji.","Szczególnie hojnie nagradzaj najspokojniejsze wyjścia.","Jeśli możesz, ćwicz przy drzwiach wejściowych, furtce i klatce."]}
+    }
+  },
+  "confidence_builder": {
+    "title":"Budowanie pewności siebie", "description":"Pomóż wrażliwym lub ostrożnym psom czuć się bezpieczniej, odważniej i chętniej odkrywać świat.",
+    "sessions": {
+      "confidence_001":{"title":"Łatwe sukcesy","tip":"Pewność siebie rośnie dzięki sukcesom, a nie presji.","steps":["Zacznij od 3 sygnałów, które pies dobrze już zna.","Hojnie nagradzaj każdy sukces pochwałą i przysmakami.","Mów spokojnym, pogodnym głosem.","Nie wprowadzaj dziś niczego trudnego.","Celem jest, aby pies czuł się kompetentny i odnosił sukces.","Zakończ po 5 minutach łatwych ćwiczeń."]},
+      "confidence_002":{"title":"Odkryj coś nowego","tip":"Pozwól psu wybrać ciekawość. Nigdy nie zmuszaj go do podejścia.","steps":["Połóż w pokoju jeden nowy, niegroźny przedmiot, np. karton lub parasol na podłodze.","Pozwól psu zauważyć go z dystansu.","Nagradzaj każde spojrzenie, krok w jego stronę i powąchanie.","Jeśli pies się odsuwa, to w porządku — zmniejsz presję i nadal nagradzaj obserwację.","Pozwól odkrywać w tempie psa.","Zakończ zanim poczuje się przytłoczony."]},
+      "confidence_003":{"title":"Spacer budujący pewność","tip":"Krótkie, udane wyjścia są lepsze niż długie, stresujące.","steps":["Zabierz psa w spokojne miejsce z przestrzenią do swobodnego ruchu.","Nagradzaj dobrowolne sprawdzanie kontaktu i ciekawskie węszenie.","Gdy to możliwe, pozwól psu wybierać tempo.","Na razie unikaj tłocznych i hałaśliwych miejsc.","Wróć, gdy pies nadal czuje się komfortowo.","Świętuj spokojną odwagę, a nie wymuszoną ekspozycję."]}
+    }
+  },
+  "polite_passing":{"title":"Spokojne mijanie","description":"Naucz psa zachowywać spokój podczas mijania ludzi, psów, rowerów i innych rozproszeń na spacerze.","sessions":{"passing_001":{"title":"Zaznacz bodziec","tip":"Dystans jest twoim sprzymierzeńcem. Zacznij tak daleko, by pies nadal potrafił myśleć.","steps":["Zauważ łagodny bodziec w wygodnej odległości.","Gdy pies go dostrzeże, powiedz „tak!” i podaj przysmak.","Powtarzaj za każdym razem, gdy spokojnie patrzy na bodziec.","Jeśli pies zbyt się pobudzi, natychmiast zwiększ dystans.","Celem jest spokojne zauważanie, a nie idealne posłuszeństwo.","Wykonaj 10 udanych sekwencji: bodziec–zaznaczenie–nagroda."]},"passing_002":{"title":"Spójrz, a potem wróć wzrokiem","tip":"Sukcesem jest ponowne zainteresowanie tobą po zauważeniu świata.","steps":["Stań daleko od mijanego bodźca.","Pozwól psu krótko na niego spojrzeć.","Gdy spojrzy z powrotem na ciebie — powiedz „tak!” i nagródź.","Jeśli nie potrafi się odłączyć, bodziec jest za blisko.","Niech powtórzenia będą krótkie i łatwe.","Ćwicz przez 5 minut."]},"passing_003":{"title":"Spokojne minięcie","tip":"Ruch jest trudniejszy. W razie potrzeby obniż poziom trudności.","steps":["Idź równolegle do łagodnego bodźca, zachowując bezpieczny dystans.","Nagradzaj psa za sprawdzanie kontaktu z tobą w ruchu.","Jeśli pozostaje spokojny, stopniowo nieznacznie zmniejszaj odległość.","Jeśli się napina, odejdź łukiem i zrób więcej miejsca.","Trzymaj luźną smycz i mów neutralnym głosem.","Zakończ po 6 spokojnych minięciach."]}}},
+  "place_command_basic":{"title":"Komenda „miejsce”","description":"Naucz psa iść na wyznaczone miejsce i spokojnie tam zostać do zwolnienia.","sessions":{"place_001":{"title":"Idź na miejsce","tip":"Miejsce powinno być jasne i nagradzające, zanim zaczniesz wymagać czasu trwania.","steps":["Wybierz legowisko, matę lub niski podest jako cel.","Naprowadź psa na nie przysmakiem.","Gdy wszystkie cztery łapy znajdą się na miejscu — powiedz „tak!” i nagródź.","Zwolnij psa z miejsca i powtórz.","Niech powtórzenia będą szybkie i jasne.","Wykonaj 15 powtórzeń."]},"place_002":{"title":"Dodaj hasło","tip":"Gdy schemat jest już oczywisty, wypowiedz hasło przed ruchem.","steps":["Wskaż miejsce i raz powiedz „miejsce”.","W razie potrzeby naprowadź, a potem nagródź na macie lub legowisku.","Krótko poczekaj przed zwolnieniem.","Stopniowo ograniczaj naprowadzanie.","Hojnie nagradzaj szybkie, pewne reakcje.","Wykonaj 12 powtórzeń."]},"place_003":{"title":"Wydłuż pobyt","tip":"Nagradzaj spokojne pozostanie, nie tylko dotarcie na miejsce.","steps":["Wyślij psa na miejsce.","Poczekaj 2 sekundy, a potem nagródź go tam.","Stopniowo wydłuż czas do 5, a potem 10 sekund.","Jeśli pies odejdzie za wcześnie, spokojnie zresetuj i ułatw ćwiczenie.","Po zakończeniu dodaj słowo zwalniające.","Zakończ po 5 solidnych pozostaniach."]}}},
+  "crate_home_alone_routine":{"title":"Klatka i spokojne zostawanie w domu","description":"Naucz psa odpoczywać w bezpiecznej strefie i zachować spokój podczas krótkich rutyn samotności.","sessions":{"crate_001":{"title":"Bezpieczna strefa to dobre rzeczy","tip":"Klatka lub legowisko mają być wyborem psa, nigdy przymusem.","steps":["Połóż kilka przysmaków w klatce, kojcu lub miejscu odpoczynku, gdy pies patrzy.","Pozwól mu wejść swobodnie. Nie zamykaj jeszcze drzwiczek.","Za każdym wejściem powiedz „tak!” i wrzuć do środka kolejny przysmak.","Wyrzuć przysmaki na zewnątrz, aby zresetować ćwiczenie, i pozwól psu znów wybrać wejście.","Trzymaj rozluźnione ciało i nie stój nad miejscem.","Przećwicz 10 łatwych wejść. Zakończ, gdy pies nadal czuje się pewnie."]},"crate_002":{"title":"Krótkie spokojne pozostania","tip":"Czas trwania przychodzi po komforcie. Nie spiesz się z zamykaniem drzwiczek.","steps":["Naprowadź psa do bezpiecznej strefy przysmakiem lub gryzakiem.","Gdy się ułoży, zamknij drzwiczki lub odejdź tylko na 5–10 sekund.","Wróć spokojnie i otwórz, zanim pies zacznie się niepokoić.","Powtarzaj, powoli budując 20–30 sekund spokojnego pozostania.","Jeśli pies skomli lub szybko wstaje, ułatw kolejne powtórzenie.","Wykonaj dziś 5 udanych spokojnych powtórzeń."]},"crate_003":{"title":"Mini-rutyna wyjścia","tip":"Ćwicz rutynę, a nie długą nieobecność. Spokojne powtórzenia są lepsze od dużych skoków.","steps":["Daj psu gryzak lub wypełnioną zabawkę w jego bezpiecznej strefie.","Weź klucze, załóż buty i spokojnie podejdź do drzwi.","Wyjdź na 10–20 sekund, a potem wróć bez ekscytacji.","Odczekaj chwilę z powitaniem, aby spokój był czymś normalnym.","Powtórz 4–6 razy, dbając o łatwość i ciszę każdego powtórzenia.","Zakończ przed oznakami stresu. Sukces oznacza dziś spokojne pozostanie."]}}},
+  "settle_in_public":{"title":"Spokój w miejscach publicznych","description":"Naucz psa odpoczywać obok ciebie w kawiarni, parku, na ławce i w innych prawdziwych miejscach.","sessions":{"publicsettle_001":{"title":"Mata przed domem","tip":"Nowe miejsce, ten sam spokojny schemat. Zacznij blisko domu.","steps":["Zabierz matę lub koc psa tuż przed dom albo budynek.","Wyślij psa na matę lub naprowadź go na nią.","Nagradzaj każdy spokojny siad, leżenie albo rozluźnioną postawę na macie.","Jeśli pies często wstaje, nagradzaj szybciej i ułatw ćwiczenie.","Niech sesja będzie cicha i krótka — chodzi o odpoczynek, nie posłuszeństwo.","Zakończ po łącznie 2 spokojnych minutach."]},"publicsettle_002":{"title":"Spokój przy ławce","tip":"Pies nie musi nic robić. Spokojna obserwacja się liczy.","steps":["Idź na spokojną ławkę, wejście do budynku albo obrzeże cichego parku.","Stój lub usiądź z psem na smyczy obok siebie.","Nagradzaj każdy kontakt, rozluźniony siad i leżenie.","Jeśli pies intensywnie się wpatruje, skomli lub zbyt dużo skanuje otoczenie, odejdź dalej od aktywności.","Podawaj przysmaki nisko i powoli, aby wspierać spokojną mowę ciała.","Ćwicz 5 minut, celując w więcej spokoju niż ruchu."]},"publicsettle_003":{"title":"Spokój podczas prawdziwego postoju","tip":"Wybierz łatwe, codzienne miejsce, a nie od razu najtrudniejsze.","steps":["Wybierz proste miejsce, np. spokojny brzeg kawiarni, ławkę w parku lub okolice sklepu.","Poproś o odpoczynek na macie lub przy krześle.","Na początku nagradzaj spokój co kilka sekund, potem wydłużaj przerwy między przysmakami.","Jeśli pies staje się niespokojny, wstań, zrób miejsce i zresetuj ćwiczenie.","Trzymaj luźną smycz i sam zachowaj spokój.","Zakończ po 3 udanych spokojnych minutach w wybranym miejscu."]}}},
+  "loose_leash_around_triggers":{"title":"Luźna smycz przy rozproszeniach","description":"Naucz psa utrzymywać kontakt na smyczy, gdy pojawiają się ludzie, psy, rowery lub zapachy.","sessions":{"triggerleash_001":{"title":"Zobacz bodziec, znajdź nogę","tip":"Nie czekaj na ciągnięcie. Nagradzaj pierwszy dobry wybór.","steps":["Spaceruj w miejscu, gdzie z dystansu mogą pojawić się łagodne rozproszenia.","Gdy pies zauważy bodziec, przyłóż przysmak do biodra.","Jeśli ustawi się blisko ciebie, powiedz „tak!” i nagródź przy swojej nodze.","Zróbcie 3–5 spokojnych kroków razem, a potem zwolnij neutralnym głosem.","Jeśli pies się zablokuje wzrokiem lub ruszy gwałtownie, zwiększ dystans i ułatw ćwiczenie.","Przećwicz 8 spokojnych momentów od bodźca do pozycji przy nodze."]},"triggerleash_002":{"title":"Łukiem dalej, potem kontakt","tip":"Dystans nie jest porażką. To strategia treningowa.","steps":["Gdy pojawi się bodziec, spokojnie poprowadź tor łukiem od niego, zamiast iść prosto.","Podczas łuku nagradzaj psa za pozostanie przy tobie na luźnej smyczy.","Utrzymuj stałe tempo i cichą smycz.","Jeśli pies sprawdzi kontakt z tobą, znów nagródź przy biodrze.","Celem jest płynny ruch, nie stanie w miejscu i walka.","Wykonaj 6–8 udanych łuków wokół łagodnych bodźców."]},"triggerleash_003":{"title":"Miń i wróć do spokoju","tip":"Samo minięcie to tylko połowa umiejętności. Liczy się też regeneracja po nim.","steps":["Przygotuj jedno łatwe minięcie osoby, psa lub roweru w możliwym do opanowania dystansie.","Podawaj przysmaki przy biodrze podczas mijania, w razie potrzeby co kilka kroków.","Po minięciu idź dalej i nagródź chwilę, gdy pies znów się rozluźni.","Szukaj luźnej smyczy, miękkiej postawy lub kontaktu po minięciu.","Jeśli minięcie było chaotyczne, przy kolejnym zwiększ dystans zamiast powtarzać ten sam błąd.","Zakończ po 5 spokojnych powtórzeniach: minięcie i powrót do spokoju."]}}},
+  "jumping_up_basics":{"title":"Cztery łapy na podłodze","description":"Zastąp skakanie spokojnym powitaniem, które spodoba się gościom.","sessions":{"fourpaws_001":{"title":"Nagradzaj podłogę","tip":"Uwaga jest nagrodą; dawaj ją tylko, gdy łapy są na dole.","steps":["Stań nieruchomo z przysmakami gotowymi przy boku.","Gdy wszystkie cztery łapy są na podłodze, spokojnie powiedz „tak!” i upuść przysmak.","Jeśli pies skoczy, odwróć się bez mówienia ani odpychania.","Odwróć się z powrotem, gdy tylko łapy wrócą na podłogę.","Wykonaj 10 spokojnych powtórzeń."]},"fourpaws_002":{"title":"Powitanie z siadem","tip":"Poproś o zachowanie zastępcze, zanim narasta ekscytacja.","steps":["Podejdź do psa i zatrzymaj się, zanim skoczy.","Jeśli zna hasło, raz poproś o „siad”, albo spokojnie poczekaj, aż łapy zostaną na ziemi.","Daj czułość i przysmak tylko, gdy jest spokojny.","Odejdź kilka kroków i powtórz.","Wykonaj 8 krótkich powitań."]},"fourpaws_003":{"title":"Ćwiczenie przy drzwiach","tip":"Przygotuj łatwą próbę, zanim użyjesz umiejętności z prawdziwymi gośćmi.","steps":["Poproś domownika, aby wyszedł i lekko zapukał.","Nagródź psa za cztery łapy na podłodze, zanim osoba wejdzie.","Jeśli rośnie ekscytacja, poproś osobę o ponowne wyjście i ułatw kolejne powtórzenie.","Niech gość pozostaje spokojny, a powitanie krótkie.","Zakończ po 3 udanych powitaniach przy drzwiach."]}}},
+  "car_ride_confidence":{"title":"Spokojne podróże autem","description":"Pomóż psu poczuć się bezpieczniej i wygodniej w podróży samochodem, małymi krokami.","sessions":{"carride_001":{"title":"Auto to stacja przysmaków","tip":"Nie zaczynaj od jazdy. Najpierw spraw, aby zaparkowane auto było przewidywalne.","steps":["Zaparkuj bezpiecznie i otwórz drzwi auta bez uruchamiania silnika.","Pozwól psu podejść w jego własnym tempie.","Nagradzaj spokojne patrzenie, węszenie albo krok w stronę samochodu.","Jeśli czuje się komfortowo, podaj przysmaki tuż przy jego zabezpieczonym miejscu podróży.","Odejdź, zanim pies zacznie się niepokoić."]},"carride_002":{"title":"Odpoczynek na postoju","tip":"Krótki, spokojny czas w stojącym aucie buduje mocniejszą bazę niż wymuszanie jazdy.","steps":["Bezpiecznie przypnij psa w jego zwykłym ustawieniu do podróży.","Posiedź z nim minutę lub dwie w ciszy, przy wyłączonym silniku.","Nagradzaj rozluźnioną mowę ciała, np. miękki wyraz pyska, siad lub leżenie.","Zakończ, gdy pies nadal czuje się komfortowo.","Powtórz raz, jeśli pierwsza próba była łatwa."]},"carride_003":{"title":"Malutka udana przejażdżka","tip":"Wydłużaj czas powoli i, gdy to możliwe, kończ w przyjemnym miejscu.","steps":["Zacznij od trasy trwającej tylko kilka minut.","Utrzymaj chłód, płynną jazdę i ciszę w aucie.","Jedź w przyjemne miejsce, np. do węszenia, nie tylko do weterynarza.","Po bezpiecznym wyjściu z auta spokojnie pochwal psa.","Jeśli pojawi się silny stres lub choroba lokomocyjna, nie zwiększaj trudności i porozmawiaj z weterynarzem."]}}},
+  "cooperative_care_basics":{"title":"Łagodna pielęgnacja i dotyk","description":"Uczyń codzienne kontrole, pielęgnację i przygotowanie do wizyty u weterynarza spokojniejszymi dzięki ćwiczeniom opartym na zgodzie psa.","sessions":{"care_001":{"title":"Wybór oparcia brody","tip":"Dobrowolne oparcie brody daje psu prosty sposób na zgodę na dotyk.","steps":["Trzymaj otwartą dłoń nisko i nieruchomo przy brodzie psa.","Nagradzaj każdy delikatny ruch w stronę dłoni lub położenie na niej brody.","Stopniowo buduj jedną sekundę oparcia brody na dłoni.","Po każdej nagrodzie odsuń dłoń, aby pies mógł wybrać ponownie.","Natychmiast przerwij, jeśli pies się odsuwa lub wygląda na niekomfortowo."]},"care_002":{"title":"Dotyk łapy","tip":"Drobne dotknięcia z częstymi przerwami są łagodniejsze i skuteczniejsze niż przytrzymywanie.","steps":["Poczekaj, aż pies zaoferuje oparcie brody lub spokojnie stanie.","Krótko dotknij jednego barku, a potem nagródź.","Stopniowo przesuwaj dotyk w dół łapy tylko wtedy, gdy pies pozostaje komfortowy.","Dotknij łapy przez sekundę, nagródź i puść.","Ćwicz tylko 3–5 delikatnych powtórzeń na każdą łapę."]},"care_003":{"title":"Wprowadź narzędzie","tip":"Szczotka lub pilnik powinny zapowiadać nagrody, zanim zaczną pracę.","steps":["Pokaż narzędzie do pielęgnacji z wygodnej odległości i daj przysmak.","Dotknij narzędziem barku psa przez sekundę, a potem nagródź.","Jeśli pozostaje rozluźniony, wykonaj jedno delikatne pociągnięcie szczotką lub dotknij pazura pilnikiem.","Niech sesja będzie krótsza, niż wydaje się potrzebne.","Zakończ łatwym sukcesem i odłóż narzędzie."]}}},
+  "post_walk_settle":{"title":"Wyciszenie po spacerze","description":"Stwórz łagodną rutynę, która pomoże psu odpocząć po ekscytującym spacerze lub zabawie.","sessions":{"postwalk_001":{"title":"Rutyna powrotu","tip":"Przewidywalna sekwencja sygnalizuje, że aktywny czas się skończył.","steps":["Po spacerze zaproponuj wodę i spokojnie przejdź do tego samego cichego miejsca w domu.","Połóż matę lub legowisko i rozsyp na nim kilka przysmaków.","Przez dwie minuty utrzymuj spokojne powitania i rozmowę.","Nagradzaj psa za wybór leżenia lub odpoczynku.","Powtórz dokładnie tę sekwencję po kolejnym wyjściu."]},"postwalk_002":{"title":"Czas na powolny gryzak","tip":"Żucie może pomóc psu się rozładować, jeśli jest bezpieczne i nadzorowane.","steps":["Wybierz bezpieczny, odpowiedni do wieku gryzak lub wypełnioną zabawkę, które pies dobrze już zna.","Zaproponuj ją na macie po spacerze.","Pozwól psu pracować spokojnie bez dodawania zabawy ani ekscytacji.","Jeśli pies wymaga nadzoru, zabierz ją po skończeniu.","Zauważ, czy ten sam układ skraca czas wyciszenia."]},"postwalk_003":{"title":"Buduj dłuższą pauzę","tip":"Zwiększaj czas spokoju małymi krokami; niespokojny pies potrzebuje łatwiejszego etapu, nie korekty.","steps":["Zacznij od zwykłej rutyny powrotu.","Nagródź cichy odpoczynek po 30 sekundach, a potem po minucie.","Jeśli pies wstanie, spokojnie poprowadź go z powrotem, rozpoczynając rutynę od nowa zamiast karcić.","Celuj w trzy spokojne minuty przed zakończeniem sesji.","Użyj rutyny po kolejnym spacerze, aby stała się znajoma."]}}}
+}

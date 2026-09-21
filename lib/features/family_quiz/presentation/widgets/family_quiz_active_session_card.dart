@@ -2,9 +2,11 @@ import 'package:dogality/features/family_quiz/domain/entities/family_quiz_sessio
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_status_chip.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 class FamilyQuizActiveSessionCard extends StatelessWidget {
   const FamilyQuizActiveSessionCard({
@@ -37,7 +39,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Code ${session.code}',
+                  context.l10n.familyQuizSessionCodeValue(session.code),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -48,14 +50,19 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '${session.participantCount} participant${session.participantCount == 1 ? '' : 's'} • ${session.role}',
+            context.l10n.familyQuizActiveSessionSummary(
+              session.participantCount,
+              session.role,
+            ),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: isDark ? Colors.grey[400] : Colors.grey[600],
             ),
           ),
           const SizedBox(height: 6),
           Text(
-            'Expires ${_formatDateTime(session.expiresAt)}',
+            context.l10n.familyQuizExpiresAt(
+              _formatDateTime(context, session.expiresAt),
+            ),
             style: theme.textTheme.bodySmall?.copyWith(
               color: isDark ? Colors.grey[500] : Colors.grey[700],
             ),
@@ -79,7 +86,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: const Text('Continue your Family Quiz'),
+              child: Text(context.l10n.familyQuizContinue),
             ),
           ),
         ],
@@ -87,15 +94,8 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
     );
   }
 
-  String _formatDateTime(DateTime dateTime) {
-    final date = dateTime.toLocal();
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    final year = date.year;
-
-    final hour = date.hour.toString().padLeft(2, '0');
-    final minute = date.minute.toString().padLeft(2, '0');
-
-    return '$day.$month.$year, $hour:$minute';
+  String _formatDateTime(BuildContext context, DateTime dateTime) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return DateFormat.yMMMd(locale).add_Hm().format(dateTime.toLocal());
   }
 }

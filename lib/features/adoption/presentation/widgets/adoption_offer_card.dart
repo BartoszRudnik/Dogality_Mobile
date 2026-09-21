@@ -1,5 +1,6 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
 import 'package:dogality/features/adoption/presentation/pages/adoption_details_page.dart';
+import 'package:dogality/features/adoption/presentation/utils/adoption_localization.dart';
 import 'package:flutter/material.dart';
 
 class AdoptionOfferCard extends StatelessWidget {
@@ -58,7 +59,7 @@ class AdoptionOfferCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${offer.city} · ${offer.size.name}',
+                      '${offer.city} · ${offer.size.localizedLabel(context)}',
                       style: const TextStyle(color: Colors.grey, fontSize: 13),
                     ),
                     if (offer.breedTags.isNotEmpty) ...[
@@ -90,10 +91,13 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (status) {
-      AdoptionStatus.active => ('Available', Colors.green),
-      AdoptionStatus.reserved => ('Reserved', Colors.orange),
-      AdoptionStatus.adopted => ('Adopted', Colors.grey),
-      AdoptionStatus.hidden => ('Hidden', Colors.red),
+      AdoptionStatus.active => (status.localizedLabel(context), Colors.green),
+      AdoptionStatus.reserved => (
+        status.localizedLabel(context),
+        Colors.orange,
+      ),
+      AdoptionStatus.adopted => (status.localizedLabel(context), Colors.grey),
+      AdoptionStatus.hidden => (status.localizedLabel(context), Colors.red),
     };
 
     return Container(
@@ -104,7 +108,11 @@ class _StatusChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600),
+        style: TextStyle(
+          color: color,
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
@@ -6,6 +7,7 @@ import 'package:dogality/features/breed_report/presentation/cubit/breed_report_c
 import 'package:dogality/features/breed_report/presentation/screen/breed_report_screen.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -71,14 +73,14 @@ class BreedReportPage extends HookWidget {
               },
               builder: (context, state) {
                 if (state is BreedReportLoading) {
-                  return const ScanningRadarPage(
+                  return ScanningRadarPage(
                     messages: [
-                      'Connecting to AI Intelligence...',
-                      'Analyzing breed health databases...',
-                      'Compiling training strategies...',
-                      'Estimating monthly costs...',
-                      'Generating personalized insights...',
-                      'Finalizing your Premium Report...',
+                      context.l10n.reportLoadingConnecting,
+                      context.l10n.reportLoadingHealth,
+                      context.l10n.reportLoadingTraining,
+                      context.l10n.reportLoadingCosts,
+                      context.l10n.reportLoadingInsights,
+                      context.l10n.reportLoadingFinalizing,
                     ],
                   );
                 } else if (state is BreedReportError) {
@@ -93,7 +95,7 @@ class BreedReportPage extends HookWidget {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          state.message,
+                          localizedErrorMessage(context, state.message),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
@@ -105,7 +107,7 @@ class BreedReportPage extends HookWidget {
                                 breedId: breed.id,
                                 personalization: personalization,
                               ),
-                          child: const Text('Retry'),
+                          child: Text(context.l10n.tryAgain),
                         ),
                       ],
                     ),

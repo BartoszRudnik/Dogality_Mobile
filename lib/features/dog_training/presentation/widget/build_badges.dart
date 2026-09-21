@@ -1,45 +1,47 @@
 import 'package:dogality/features/dog_training/presentation/widget/badge_chip.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
+import 'package:dogality/l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
 
-List<BadgeItem> buildBadges(DogProfile dog) {
+List<BadgeItem> buildBadges(BuildContext context, DogProfile dog) {
   final badges = <BadgeItem>[];
 
   if (dog.sessionsCompleted >= 1) {
     badges.add(
-      const BadgeItem(
+      BadgeItem(
         emoji: '🐾',
-        title: 'First Step',
-        subtitle: 'Completed first session',
+        title: context.l10n.trainingBadgeFirstStep,
+        subtitle: context.l10n.trainingBadgeFirstStepDescription,
       ),
     );
   }
 
   if (dog.currentStreak >= 3) {
     badges.add(
-      const BadgeItem(
+      BadgeItem(
         emoji: '🔥',
-        title: 'On Fire',
-        subtitle: '3-day streak',
+        title: context.l10n.trainingBadgeOnFire,
+        subtitle: context.l10n.trainingBadgeOnFireDescription,
       ),
     );
   }
 
   if (dog.sessionsCompleted >= 10) {
     badges.add(
-      const BadgeItem(
+      BadgeItem(
         emoji: '⭐',
-        title: 'Getting Good',
-        subtitle: '10 sessions done',
+        title: context.l10n.trainingBadgeGettingGood,
+        subtitle: context.l10n.trainingBadgeGettingGoodDescription,
       ),
     );
   }
 
   if (dog.longestStreak >= 7) {
     badges.add(
-      const BadgeItem(
+      BadgeItem(
         emoji: '🏆',
-        title: 'Perfect Week',
-        subtitle: '7-day streak',
+        title: context.l10n.trainingBadgePerfectWeek,
+        subtitle: context.l10n.trainingBadgePerfectWeekDescription,
       ),
     );
   }
@@ -54,10 +56,10 @@ List<BadgeItem> buildBadges(DogProfile dog) {
 
   if (hasStrongScore) {
     badges.add(
-      const BadgeItem(
+      BadgeItem(
         emoji: '🎯',
-        title: 'Focused Pup',
-        subtitle: 'Score reached 50+',
+        title: context.l10n.trainingBadgeFocusedPup,
+        subtitle: context.l10n.trainingBadgeFocusedPupDescription,
       ),
     );
   }

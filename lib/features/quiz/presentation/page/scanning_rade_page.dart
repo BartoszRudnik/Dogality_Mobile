@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -12,11 +13,12 @@ class ScanningRadarPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final defaultMessages = [
-      'Matching your home and living space...',
-      'Checking activity and time needs...',
-      'Factoring in your dog experience...',
-      'Highlighting the trade-offs to consider...',
+      l10n.quizMatchingHome,
+      l10n.quizCheckingActivity,
+      l10n.quizFactoringExperience,
+      l10n.quizHighlightingTradeoffs,
     ];
 
     final statusTexts = messages ?? defaultMessages;
@@ -113,7 +115,7 @@ class ScanningRadarPage extends HookWidget {
             ),
             const SizedBox(height: 40),
             Text(
-              'Building your recommendation',
+              l10n.quizBuildingRecommendation,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: isDark ? AppColors.textDarkPrimary : AppColors.secondary,
                 fontWeight: FontWeight.w700,

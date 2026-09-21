@@ -5,6 +5,7 @@ import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_breed_result_tile.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_conflict_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -50,7 +51,10 @@ class FamilyQuizResultsBody extends HookWidget {
           const SizedBox(height: 16),
         ],
         Text(
-          '${result.participantCount} family members · ${visibleMatches.length} strongest matches',
+          context.l10n.familyQuizResultsSummary(
+            result.participantCount,
+            visibleMatches.length,
+          ),
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
             color: Colors.grey[500],
           ),
@@ -89,14 +93,14 @@ class FamilyQuizResultsBody extends HookWidget {
         ],
         if (visibleMatches.length > 1) ...[
           Text(
-            'Other good compromises',
+            context.l10n.familyQuizOtherCompromises,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            'Each option balances a different part of your family’s preferences.',
+            context.l10n.familyQuizOtherCompromisesDescription,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Colors.grey[600],
             ),
@@ -137,7 +141,7 @@ class FamilyQuizResultsBody extends HookWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Family Preferences That Differ',
+                context.l10n.familyQuizConflictsTitle,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -176,14 +180,14 @@ class _NoFamilyMatchCard extends StatelessWidget {
         const Icon(Icons.groups_outlined, color: AppColors.primary),
         const SizedBox(height: 10),
         Text(
-          'No shared match yet',
+          context.l10n.familyQuizNoSharedMatch,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 6),
         Text(
-          'Your household answers did not produce a reliable shared recommendation. Start a new session when you are ready to review the biggest trade-offs together.',
+          context.l10n.familyQuizNoSharedMatchDescription,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.35),
         ),
       ],
@@ -209,7 +213,7 @@ class _TopMatchExplanation extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Why this works for everyone',
+            context.l10n.familyQuizWhyForEveryone,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -217,8 +221,11 @@ class _TopMatchExplanation extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             reasons.isEmpty
-                ? '${match.breedName} is the strongest balance of your shared home needs and personal preferences.'
-                : '$reasons. Together, these make ${match.breedName} your strongest shared fit.',
+                ? context.l10n.familyQuizStrongestNoReasons(match.breedName)
+                : context.l10n.familyQuizStrongestWithReasons(
+                    reasons,
+                    match.breedName,
+                  ),
             style: Theme.of(
               context,
             ).textTheme.bodyMedium?.copyWith(height: 1.35),
@@ -281,7 +288,7 @@ class _FamilyDecisionPlanCard extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Your shared decision plan',
+                        context.l10n.familyQuizSharedPlan,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -291,7 +298,11 @@ class _FamilyDecisionPlanCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  '$breedName is your $matchPercentage% family match. See the trade-offs and first-year plan built for $participantCount people.',
+                  context.l10n.familyQuizSharedPlanDescription(
+                    breedName,
+                    matchPercentage,
+                    participantCount,
+                  ),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark ? Colors.grey[300] : Colors.grey[700],
                     height: 1.4,
@@ -301,7 +312,7 @@ class _FamilyDecisionPlanCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Preview family plan',
+                      context.l10n.familyQuizPreviewPlan,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
@@ -346,12 +357,10 @@ class _FamilyQuizConflictsSummaryCard extends StatelessWidget {
         : Colors.grey.shade700;
     const iconColor = Color(0xFFF08A00);
 
-    final title = conflictCount == 1
-        ? 'Your family differs on 1 preference'
-        : 'Your family differs on $conflictCount preferences';
-    final subtitle = conflictCount == 1
-        ? 'Keep this in mind while reviewing the match list below. The full list of differences can be found at the bottom of the page.'
-        : 'Keep these differences in mind while reviewing the match list below. The full list of differences can be found at the bottom of the page.';
+    final title = context.l10n.familyQuizConflictSummaryTitle(conflictCount);
+    final subtitle = context.l10n.familyQuizConflictSummaryDescription(
+      conflictCount,
+    );
 
     return Container(
           padding: const EdgeInsets.all(16),

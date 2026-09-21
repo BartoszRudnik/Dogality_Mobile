@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class QuizSessionHistoryEmptyView extends StatelessWidget {
@@ -30,7 +31,7 @@ class QuizSessionHistoryEmptyView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'You have no quiz history yet',
+              context.l10n.quizHistoryEmptyTitle,
               style: theme.textTheme.titleLarge?.copyWith(
                 color: emptyTitleColor,
                 fontWeight: FontWeight.w500,
@@ -38,7 +39,7 @@ class QuizSessionHistoryEmptyView extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Take some quizzes to see your history here!',
+              context.l10n.quizHistoryEmptyDescription,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: emptySubtitleColor,
               ),
@@ -49,7 +50,7 @@ class QuizSessionHistoryEmptyView extends StatelessWidget {
                 onItemTapped(0);
               },
               icon: const Icon(Icons.pets),
-              label: const Text('Start Quiz'),
+              label: Text(context.l10n.quizHistoryStartQuiz),
             ),
           ],
         ),

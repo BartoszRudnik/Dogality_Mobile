@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
@@ -10,6 +11,7 @@ import 'package:dogality/features/dog_training/presentation/widget/dog_details_e
 import 'package:dogality/features/dog_training/presentation/widget/dog_details_hero_section.dart';
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
 import 'package:dogality/features/dog_training/presentation/widget/training_plan_card.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
@@ -18,6 +20,7 @@ import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart'
 import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -74,6 +77,7 @@ class _DogDetailsContent extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cubit = context.read<DogTrainingCubit>();
+    final contentLocale = context.watch<LocaleCubit>().contentLanguageCode;
 
     final userId = useMemoized(
       () => context.read<AuthCubit>().state.user.id,
@@ -92,7 +96,7 @@ class _DogDetailsContent extends HookWidget {
 
         return null;
       },
-      [cubit, dog.id, breed.id, userId],
+      [cubit, dog.id, breed.id, userId, contentLocale],
     );
 
     return Scaffold(
@@ -109,7 +113,7 @@ class _DogDetailsContent extends HookWidget {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  state.message,
+                  localizedErrorMessage(context, state.message),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -210,8 +214,10 @@ class _DogDetailsContent extends HookWidget {
                     children: [
                       Text(
                         dog.isConsidering
-                            ? 'Considering ${dog.breedName}'
-                            : 'About ${dog.name}',
+                            ? context.l10n.trainingConsideringBreed(
+                                dog.breedName,
+                              )
+                            : context.l10n.trainingAboutDog(dog.name),
                         style: theme.textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),
@@ -223,11 +229,16 @@ class _DogDetailsContent extends HookWidget {
                       Text(
                         loaded.trainingFocus == null
                             ? dog.isConsidering
-                                  ? 'Explore this breed’s 7-day routine'
-                                  : 'Your 7-day plan'
+                                  ? context.l10n.trainingExploreSevenDayRoutine
+                                  : context.l10n.trainingYourSevenDayPlan
                             : dog.isConsidering
-                            ? 'Explore: ${_focusLabel(loaded.trainingFocus!)}'
-                            : '${dog.name}’s 7-day plan: ${_focusLabel(loaded.trainingFocus!)}',
+                            ? context.l10n.trainingExploreFocus(
+                                _focusLabel(context, loaded.trainingFocus!),
+                              )
+                            : context.l10n.trainingDogSevenDayPlan(
+                                dog.name,
+                                _focusLabel(context, loaded.trainingFocus!),
+                              ),
                         style: theme.textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),
@@ -291,12 +302,16 @@ class _DogDetailsContent extends HookWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${dog.name} completed the free 7-day plan! 🎉',
+                                  context.l10n.trainingFreePlanCompleted(
+                                    dog.name,
+                                  ),
                                   style: theme.textTheme.titleMedium,
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  'Keep the momentum with ${nextPremiumPlan.title}.',
+                                  context.l10n.trainingKeepMomentum(
+                                    nextPremiumPlan.title,
+                                  ),
                                 ),
                                 const SizedBox(height: 12),
                                 FilledButton(
@@ -317,7 +332,9 @@ class _DogDetailsContent extends HookWidget {
                                       ),
                                     );
                                   },
-                                  child: const Text('Unlock the next plan'),
+                                  child: Text(
+                                    context.l10n.trainingUnlockNextPlan,
+                                  ),
                                 ),
                               ],
                             ),
@@ -331,10 +348,10 @@ class _DogDetailsContent extends HookWidget {
                       const SizedBox(height: 24),
                       Text(
                         dog.isConsidering
-                            ? 'Routines to preview'
+                            ? context.l10n.trainingRoutinesToPreview
                             : hasPremiumAccess
-                            ? 'More plans'
-                            : 'More plans to explore',
+                            ? context.l10n.trainingMorePlans
+                            : context.l10n.trainingMorePlansToExplore,
                         style: theme.textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),
@@ -422,12 +439,12 @@ class _DogDetailsContent extends HookWidget {
     );
   }
 
-  String _focusLabel(String focus) => switch (focus) {
-    'leash' => 'Leash walking',
-    'recall' => 'Reliable recall',
-    'barking' => 'A calmer home',
-    'anxiety' => 'Confidence and calm',
-    'obedience' => 'Focus and impulse control',
-    _ => 'Training',
+  String _focusLabel(BuildContext context, String focus) => switch (focus) {
+    'leash' => context.l10n.addDogFocusLeash,
+    'recall' => context.l10n.addDogFocusRecall,
+    'barking' => context.l10n.addDogFocusBarking,
+    'anxiety' => context.l10n.addDogFocusAnxiety,
+    'obedience' => context.l10n.addDogFocusObedience,
+    _ => context.l10n.myDogsTrainingPlan,
   };
 }

@@ -1,0 +1,15 @@
+{
+  "living_space": {"title":"Gdzie będzie mieszkał Twój pies?","options":{"1":"Przytulne mieszkanie","3":"Dom z małym ogrodem","5":"Dom z dużym ogrodem / gospodarstwo"}},
+  "dog_size": {"title":"Jaki rozmiar psa preferujesz?","options":{"1":"Mały / piesek na kolana (poniżej 10 kg)","3":"Średni (10–25 kg)","5":"Duży / olbrzymi (powyżej 25 kg)"}},
+  "activity_level": {"title":"Jak aktywnie spędzasz weekendy?","options":{"1":"Netflix i relaks (niska aktywność)","3":"Spacery rekreacyjne (umiarkowana)","5":"Wędrówki / bieganie (wysoka aktywność)"}},
+  "experience": {"title":"Jakie masz doświadczenie z psami?","options":{"1":"Pierwszy pies","3":"Miałem/-am już psa","5":"Duże doświadczenie / trener"}},
+  "time_commitment": {"title":"Jak długo pies będzie codziennie sam?","options":{"1":"Zawsze ze mną (praca z domu)","3":"Kilka godzin (4–6 h)","5":"Cały dzień pracy (8 h+)"}},
+  "trainability_preference": {"title":"Czego oczekujesz od treningu?","options":{"5":"Chętny do współpracy (łatwy trening)","1":"Niezależny charakter (lubię wyzwania)"}},
+  "kids": {"title":"Czy w domu są małe dzieci?","options":{"true":"Tak, niemowlęta lub maluchy","false":"Nie / tylko starsze dzieci"}},
+  "climate": {"title":"Który opis pogody najlepiej pasuje do Twojej okolicy?","options":{"1":"Przeważnie gorąco / słonecznie","3":"Umiarkowanie / zmiennie","5":"Zimne / śnieżne zimy"}},
+  "barking": {"title":"Jak ważny jest dla Ciebie spokojny, cichy pies?","options":{"1":"Bardzo ważny — potrzebuję cichej rasy","5":"Hałas mi nie przeszkadza"}},
+  "grooming": {"title":"Ile czasu możesz poświęcić na czesanie i pielęgnację?","options":{"1":"Minimum (umyć i gotowe)","5":"Mogę czesać codziennie / chodzić do groomera"}},
+  "hypoallergenic": {"title":"Czy masz alergie lub obawy dotyczące linienia?","options":{"true":"Tak — potrzebuję rasy mało liniejącej / hipoalergicznej","false":"Nie — linienie mi nie przeszkadza"}},
+  "budget": {"title":"Jaki masz miesięczny budżet na karmę i weterynarza?","options":{"1":"Oszczędny (mały pies / mało problemów zdrowotnych)","5":"Elastyczny / wysoki budżet"}},
+  "dog_role": {"title":"Jaka ma być główna rola Twojego psa?","options":{"1":"Towarzysz / przytulak","3":"Obie — aktywny towarzysz i pies rodzinny","5":"Partner do aktywności / pies stróżujący"}}
+}

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart'; // Import Twoich kolorów
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -27,8 +28,12 @@ class DogImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final placeholderBgColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
-    final iconColor = isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary;
+    final placeholderBgColor = isDark
+        ? AppColors.surfaceDark
+        : AppColors.surfaceLight;
+    final iconColor = isDark
+        ? AppColors.textDarkSecondary
+        : AppColors.textLightSecondary;
 
     Widget imageWidget = CachedNetworkImage(
       filterQuality: FilterQuality.high,
@@ -61,7 +66,7 @@ class DogImage extends StatelessWidget {
               ),
               if ((width ?? 100) > 80)
                 Text(
-                  'No Image',
+                  context.l10n.imageUnavailable,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: iconColor,
                   ),

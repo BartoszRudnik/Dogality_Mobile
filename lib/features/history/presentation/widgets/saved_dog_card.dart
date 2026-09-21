@@ -5,8 +5,10 @@ import 'package:dogality/features/breed_report/presentation/cubit/breed_report_c
 import 'package:dogality/features/breed_report/presentation/page/breed_report_page.dart';
 import 'package:dogality/features/history/domain/entities/quiz_result.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 class SavedDogCard extends StatelessWidget {
   const SavedDogCard({
@@ -79,7 +81,9 @@ class SavedDogCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Saved on ${_formatDate(result.date)}',
+                      context.l10n.historySavedOn(
+                        _formatDate(context, result.date),
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontSize: 12,
                         color: dateColor,
@@ -97,7 +101,7 @@ class SavedDogCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          '${result.matchPercentage}% Match',
+                          context.l10n.historyMatch(result.matchPercentage),
                           style: theme.textTheme.labelSmall?.copyWith(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
@@ -118,7 +122,7 @@ class SavedDogCard extends StatelessWidget {
                     color: isDark ? Colors.grey[400] : Colors.grey[500],
                     size: 20,
                   ),
-                  tooltip: 'Share Result',
+                  tooltip: context.l10n.historyShareResult,
                   onPressed: () async {
                     await sl<ShareService>().shareBreedResult(
                       context: context,
@@ -128,7 +132,9 @@ class SavedDogCard extends StatelessWidget {
                   },
                 ),
                 BlocProvider(
-                  create: (_) => sl<BreedReportCubit>()..checkBreedReportAvailability(breed.id).ignore(),
+                  create: (_) =>
+                      sl<BreedReportCubit>()
+                        ..checkBreedReportAvailability(breed.id).ignore(),
                   child: BlocBuilder<BreedReportCubit, BreedReportState>(
                     builder: (context, state) {
                       if (state is BreedReportAvailable) {
@@ -137,7 +143,7 @@ class SavedDogCard extends StatelessWidget {
                             Icons.description,
                             color: Colors.green,
                           ),
-                          tooltip: 'View AI Report',
+                          tooltip: context.l10n.historyViewAiReport,
                           onPressed: () async {
                             await Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -165,7 +171,9 @@ class SavedDogCard extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.day}.${date.month}.${date.year}';
+  String _formatDate(BuildContext context, DateTime date) {
+    return DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(date);
   }
 }

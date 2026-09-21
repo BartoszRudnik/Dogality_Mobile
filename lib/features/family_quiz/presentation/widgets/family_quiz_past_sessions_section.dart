@@ -2,6 +2,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/watch_past_family_quiz_sessions.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_past_session_card.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizPastSessionsSection extends StatelessWidget {
@@ -44,7 +45,7 @@ class FamilyQuizPastSessionsSection extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Could not load past family quizzes.',
+                    context.l10n.familyQuizPastSessionsLoadFailed,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: isDark ? Colors.grey[400] : Colors.grey[600],
                     ),
@@ -70,14 +71,14 @@ class FamilyQuizPastSessionsSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Past family quizzes',
+                  context.l10n.familyQuizPastSessions,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Your completed family quizzes will appear here once your first session is finished.',
+                  context.l10n.familyQuizPastSessionsEmpty,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark ? Colors.grey[400] : Colors.grey[600],
                   ),
@@ -91,7 +92,7 @@ class FamilyQuizPastSessionsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Past family quizzes',
+              context.l10n.familyQuizPastSessions,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

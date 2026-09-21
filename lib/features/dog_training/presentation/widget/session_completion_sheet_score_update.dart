@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SessionCompletionSheetScoreUpdate extends StatelessWidget {
@@ -10,17 +11,17 @@ class SessionCompletionSheetScoreUpdate extends StatelessWidget {
   final String scoreKey;
   final int newScore;
 
-  static const _labels = {
-    'leash': ('🦮', 'Leash Score'),
-    'recall': ('📣', 'Recall Score'),
-    'focus': ('👁', 'Focus Score'),
-    'calm': ('😌', 'Calm Score'),
-    'impulse': ('🧠', 'Impulse Control'),
-  };
-
   @override
   Widget build(BuildContext context) {
-    final meta = _labels[scoreKey] ?? ('📊', 'Behavior Score');
+    final l10n = context.l10n;
+    final meta = switch (scoreKey) {
+      'leash' => ('🦮', l10n.trainingScoreLeash),
+      'recall' => ('📣', l10n.trainingScoreRecall),
+      'focus' => ('👁', l10n.trainingScoreFocus),
+      'calm' => ('😌', l10n.trainingScoreCalm),
+      'impulse' => ('🧠', l10n.trainingScoreImpulse),
+      _ => ('📊', l10n.trainingScoreBehavior),
+    };
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,7 +31,7 @@ class SessionCompletionSheetScoreUpdate extends StatelessWidget {
             Text(meta.$1, style: const TextStyle(fontSize: 16)),
             const SizedBox(width: 8),
             Text(
-              '${meta.$2}  $newScore / 100',
+              l10n.trainingScoreValue(meta.$2, newScore),
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,

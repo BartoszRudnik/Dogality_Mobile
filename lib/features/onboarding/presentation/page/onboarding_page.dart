@@ -6,6 +6,7 @@ import 'package:dogality/features/onboarding/presentation/helpers/onboarding_ite
 import 'package:dogality/features/onboarding/presentation/widget/onboarding_page_content.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -23,10 +24,10 @@ class OnboardingPage extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    const item = OnboardingItem(
-      title: 'Find the dog that fits your life',
-      description:
-          'Answer 13 quick questions about your home, lifestyle, and experience. See your best matches in about 2 minutes.',
+    final l10n = context.l10n;
+    final item = OnboardingItem(
+      title: l10n.onboardingTitle,
+      description: l10n.onboardingDescription,
       imageUrl:
           'https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1000&auto=format&fit=crop',
     );
@@ -70,7 +71,7 @@ class OnboardingPage extends HookWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Flexible(
+            Flexible(
               flex: 75,
               child: OnboardingPageContent(item: item),
             ),
@@ -95,7 +96,7 @@ class OnboardingPage extends HookWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'No account needed',
+                      l10n.onboardingNoAccountNeeded,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: isDark ? Colors.grey[400] : Colors.grey[600],
                         fontWeight: FontWeight.w600,
@@ -118,7 +119,7 @@ class OnboardingPage extends HookWidget {
                             elevation: 0,
                           ),
                           child: Text(
-                            'Find my match — 2 min',
+                            l10n.onboardingStartQuiz,
                             style: theme.textTheme.titleMedium?.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -138,7 +139,7 @@ class OnboardingPage extends HookWidget {
                           await finishOnboarding(destination: 'explore');
                         },
                         child: Text(
-                          'Explore breeds',
+                          l10n.onboardingExploreBreeds,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: Colors.grey,
                             fontWeight: FontWeight.w600,

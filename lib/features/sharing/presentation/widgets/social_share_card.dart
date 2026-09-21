@@ -1,5 +1,6 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SocialShareCard extends StatelessWidget {
@@ -57,9 +58,9 @@ class SocialShareCard extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Text(
-                      "IT'S A MATCH!",
-                      style: TextStyle(
+                    child: Text(
+                      context.l10n.shareItsAMatch,
+                      style: const TextStyle(
                         color: Color(0xFF011627),
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
@@ -68,9 +69,9 @@ class SocialShareCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'I found my\nSoulMutt.',
-                    style: TextStyle(
+                  Text(
+                    context.l10n.shareFoundSoulMutt,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 32,
                       fontWeight: FontWeight.w300,
@@ -89,7 +90,7 @@ class SocialShareCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   if (matchPercentage > 0)
                     Text(
-                      '$matchPercentage% Compatibility',
+                      context.l10n.shareCompatibility(matchPercentage),
                       style: const TextStyle(
                         color: Color(0xFFFFD700), // Złoty
                         fontSize: 20,
@@ -99,13 +100,13 @@ class SocialShareCard extends StatelessWidget {
                   const SizedBox(height: 32),
                   const Divider(color: Colors.white24),
                   const SizedBox(height: 16),
-                  const Row(
+                  Row(
                     children: [
-                      Icon(Icons.pets, color: Colors.white, size: 20),
-                      SizedBox(width: 8),
+                      const Icon(Icons.pets, color: Colors.white, size: 20),
+                      const SizedBox(width: 8),
                       Text(
-                        'Dogality App',
-                        style: TextStyle(
+                        context.l10n.shareDogalityApp,
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 16,
                           fontWeight: FontWeight.w500,

@@ -1,7 +1,9 @@
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
+import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ReportPreviewPage extends StatelessWidget {
@@ -29,7 +31,7 @@ class ReportPreviewPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your decision plan'),
+        title: Text(context.l10n.resultsOwnershipPlan),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -50,7 +52,7 @@ class ReportPreviewPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'YOUR ${match.matchPercentage}% MATCH',
+                  context.l10n.reportPreviewYourMatch(match.matchPercentage),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w700,
@@ -59,7 +61,7 @@ class ReportPreviewPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${match.breed.name} could be a great fit',
+                  context.l10n.reportPreviewCouldFit(match.breed.name),
                   style: theme.textTheme.headlineSmall?.copyWith(
                     color: isDark
                         ? AppColors.textDarkPrimary
@@ -69,7 +71,7 @@ class ReportPreviewPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Your quiz highlighted the following signals. Use them as a starting point before making a commitment.',
+                  context.l10n.reportPreviewSignals,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark
                         ? AppColors.textDarkSecondary
@@ -80,7 +82,7 @@ class ReportPreviewPage extends StatelessWidget {
                 if (reasons.isNotEmpty) ...[
                   const SizedBox(height: 20),
                   Text(
-                    'Why this match works',
+                    context.l10n.reportPreviewWhyWorks,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -90,14 +92,14 @@ class ReportPreviewPage extends StatelessWidget {
                     (reason) => _PreviewPoint(
                       icon: Icons.check_circle_outline_rounded,
                       color: AppColors.success,
-                      text: reason,
+                      text: localizeMatchExplanation(context, reason),
                     ),
                   ),
                 ],
                 if (warnings.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Text(
-                    'Worth considering',
+                    context.l10n.reportPreviewWorthConsidering,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -107,7 +109,7 @@ class ReportPreviewPage extends StatelessWidget {
                     (warning) => _PreviewPoint(
                       icon: Icons.info_outline_rounded,
                       color: Colors.orange,
-                      text: warning,
+                      text: localizeMatchExplanation(context, warning),
                     ),
                   ),
                 ],
@@ -116,26 +118,26 @@ class ReportPreviewPage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'Unlock your full plan',
+            context.l10n.reportPreviewUnlockFullPlan,
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
-          const _PreviewPoint(
+          _PreviewPoint(
             icon: Icons.health_and_safety_outlined,
             color: AppColors.primary,
-            text: 'Health priorities and questions for your vet',
+            text: context.l10n.reportPreviewHealth,
           ),
-          const _PreviewPoint(
+          _PreviewPoint(
             icon: Icons.school_outlined,
             color: AppColors.primary,
-            text: 'Training guidance for the first weeks at home',
+            text: context.l10n.reportPreviewTraining,
           ),
-          const _PreviewPoint(
+          _PreviewPoint(
             icon: Icons.account_balance_wallet_outlined,
             color: AppColors.primary,
-            text: 'Monthly costs and a first-year ownership checklist',
+            text: context.l10n.reportPreviewCosts,
           ),
           const SizedBox(height: 4),
           Container(
@@ -144,14 +146,17 @@ class ReportPreviewPage extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.bookmark_border_rounded, color: AppColors.primary),
-                SizedBox(width: 10),
+                const Icon(
+                  Icons.bookmark_border_rounded,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Your matches are free. Choose a one-time credit pack only if you unlock this plan — no subscription. You can create an account later to keep it on every device.',
+                    context.l10n.reportPreviewCreditExplanation,
                   ),
                 ),
               ],
@@ -161,10 +166,13 @@ class ReportPreviewPage extends StatelessWidget {
           GenerateReportCard(
             breed: match.breed,
             paywallSource: 'quiz_results_preview',
-            reportTitle: 'Your full plan for ${match.breed.name}',
-            reportDescription:
-                'Unlock training, health, and first-year cost guidance tailored to your ${match.matchPercentage}% match.',
-            ctaLabel: 'See unlock options',
+            reportTitle: context.l10n.reportPreviewFullPlanTitle(
+              match.breed.name,
+            ),
+            reportDescription: context.l10n.reportPreviewFullPlanDescription(
+              match.matchPercentage,
+            ),
+            ctaLabel: context.l10n.reportPreviewUnlockOptions,
             personalization: personalization,
           ),
           const SizedBox(height: 24),

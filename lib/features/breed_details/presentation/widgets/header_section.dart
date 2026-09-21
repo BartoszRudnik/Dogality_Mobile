@@ -1,5 +1,6 @@
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class HeaderSection extends StatelessWidget {
@@ -40,7 +41,7 @@ class HeaderSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  '$matchPercentage% Match',
+                  context.l10n.resultsMatch(matchPercentage),
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: Colors.white,
                   ),
@@ -52,7 +53,7 @@ class HeaderSection extends StatelessWidget {
         Text(
           breed.description.isNotEmpty
               ? breed.description
-              : 'A wonderful companion waiting for the right owner.',
+              : context.l10n.breedDetailsDefaultDescription,
           style: theme.textTheme.bodyLarge?.copyWith(
             color: descriptionColor,
             height: 1.5,

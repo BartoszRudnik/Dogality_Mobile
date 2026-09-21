@@ -6,6 +6,7 @@ import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.d
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -79,7 +80,7 @@ class AddDogBottomSheet extends HookWidget {
         initialDate: DateTime.now(),
         firstDate: DateTime(2000),
         lastDate: DateTime.now(),
-        helpText: "Dog's birth date",
+        helpText: context.l10n.addDogBirthDate,
       );
       if (picked != null) {
         birthDate.value = picked;
@@ -94,7 +95,7 @@ class AddDogBottomSheet extends HookWidget {
       final userId = context.read<AuthCubit>().state.user.id;
 
       if (trainingFocus.value == null) {
-        saveError.value = 'Choose the first goal for your 7-day plan.';
+        saveError.value = context.l10n.addDogFocusRequired;
         return;
       }
 
@@ -120,11 +121,11 @@ class AddDogBottomSheet extends HookWidget {
           navigator.pop();
         }
         if (!didSave && context.mounted) {
-          saveError.value = 'We could not save this profile. Please try again.';
+          saveError.value = context.l10n.addDogSaveFailed;
         }
       } on Exception catch (_) {
         if (context.mounted) {
-          saveError.value = 'We could not save this profile. Please try again.';
+          saveError.value = context.l10n.addDogSaveFailed;
         }
       } finally {
         isSaving.value = false;
@@ -181,15 +182,15 @@ class AddDogBottomSheet extends HookWidget {
                   children: [
                     Text(
                       existingDog == null
-                          ? 'Add your dog'
-                          : 'Edit ${existingDog!.name}',
+                          ? context.l10n.addDogTitle
+                          : context.l10n.addDogEdit(existingDog!.name),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     if (showStepIndicator)
                       Text(
-                        'Step ${step.value} of 2',
+                        context.l10n.addDogStepProgress(step.value),
                       ),
                   ],
                 ),
@@ -237,8 +238,7 @@ class AddDogBottomSheet extends HookWidget {
                         photoUrl: existingDog?.photoUrl,
                         trainingFocus: trainingFocus.value,
                         focusError:
-                            saveError.value ==
-                            'Choose the first goal for your 7-day plan.',
+                            saveError.value == context.l10n.addDogFocusRequired,
                         ownerExperience: ownerExperience.value,
                         dailyTrainingMinutes: dailyTrainingMinutes.value,
                         homeEnvironment: homeEnvironment.value,
@@ -258,7 +258,9 @@ class AddDogBottomSheet extends HookWidget {
                                           leading: const Icon(
                                             Icons.camera_alt_outlined,
                                           ),
-                                          title: const Text('Take a photo'),
+                                          title: Text(
+                                            sheetContext.l10n.addDogTakePhoto,
+                                          ),
                                           onTap: () => Navigator.pop(
                                             sheetContext,
                                             ImageSource.camera,
@@ -268,8 +270,8 @@ class AddDogBottomSheet extends HookWidget {
                                           leading: const Icon(
                                             Icons.photo_library_outlined,
                                           ),
-                                          title: const Text(
-                                            'Choose from library',
+                                          title: Text(
+                                            sheetContext.l10n.addDogChoosePhoto,
                                           ),
                                           onTap: () => Navigator.pop(
                                             sheetContext,

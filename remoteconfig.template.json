@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "adoption_enabled": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "valueType": "BOOLEAN"
+    },
+    "enabled_app_locales": {
+      "defaultValue": {
+        "value": "en"
+      },
+      "description": "Locales enabled in the app. Roll out additional locales only after their TestFlight smoke test.",
+      "valueType": "STRING"
+    },
+    "min_version_ios": {
+      "defaultValue": {
+        "value": "1.0.0"
+      },
+      "valueType": "STRING"
+    },
+    "min_version_android": {
+      "defaultValue": {
+        "value": "1.0.0"
+      },
+      "valueType": "STRING"
+    }
+  }
+}

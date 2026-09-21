@@ -15,12 +15,16 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
   @override
   Future<Result<ComparisonResultModel, AppFailure>> getComparison(
     String breed1,
-    String breed2,
-  ) async {
+    String breed2, {
+    String? breed1Id,
+    String? breed2Id,
+  }) async {
     try {
       final resultData = await _remoteDataSource.compareBreeds(
         breed1,
         breed2,
+        breed1Id: breed1Id,
+        breed2Id: breed2Id,
       );
 
       final model = ComparisonResultModel.fromMap(resultData);
@@ -47,9 +51,16 @@ class ComparisonRepositoryImpl implements ComparisonRepository {
   @override
   Future<ComparisonResultModel?> getUnlockedReport(
     String breed1,
-    String breed2,
-  ) async {
-    final data = await _remoteDataSource.fetchUnlockedComparison(breed1, breed2);
+    String breed2, {
+    String? breed1Id,
+    String? breed2Id,
+  }) async {
+    final data = await _remoteDataSource.fetchUnlockedComparison(
+      breed1,
+      breed2,
+      breed1Id: breed1Id,
+      breed2Id: breed2Id,
+    );
 
     if (data != null) {
       return ComparisonResultModel(

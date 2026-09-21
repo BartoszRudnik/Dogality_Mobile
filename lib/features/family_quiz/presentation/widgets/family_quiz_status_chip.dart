@@ -1,5 +1,6 @@
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizStatusChip extends StatelessWidget {
@@ -21,11 +22,14 @@ class FamilyQuizStatusChip extends StatelessWidget {
     };
 
     final label = switch (status) {
-      FamilyQuizSessionStatus.waiting => 'Lobby',
-      FamilyQuizSessionStatus.inProgress => 'In progress',
-      FamilyQuizSessionStatus.analyzing => 'Analyzing',
-      FamilyQuizSessionStatus.completed => 'Completed',
-      FamilyQuizSessionStatus.expired => 'Expired',
+      FamilyQuizSessionStatus.waiting => context.l10n.familyQuizStatusLobby,
+      FamilyQuizSessionStatus.inProgress =>
+        context.l10n.familyQuizParticipantInProgress,
+      FamilyQuizSessionStatus.analyzing =>
+        context.l10n.familyQuizStatusAnalyzing,
+      FamilyQuizSessionStatus.completed =>
+        context.l10n.familyQuizParticipantDone,
+      FamilyQuizSessionStatus.expired => context.l10n.familyQuizStatusExpired,
     };
 
     return Container(

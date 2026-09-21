@@ -8,6 +8,7 @@ import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart'
 import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -69,8 +70,8 @@ class BreedDetailsFAB extends HookWidget {
               SnackBar(
                 content: Text(
                   wasFavorite
-                      ? 'Removed from your profile'
-                      : 'Saved to your profile',
+                      ? context.l10n.breedDetailsRemovedSaved
+                      : context.l10n.breedDetailsSaved,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
@@ -172,14 +173,16 @@ class BreedDetailsFAB extends HookWidget {
                     children: [
                       _FabMenuAction(
                         icon: Icons.pets_outlined,
-                        label: 'Add as My Dog',
+                        label: context.l10n.breedDetailsAddMyDog,
                         backgroundColor: AppColors.secondary,
                         onTap: onAddMyDogTap,
                       ),
                       const SizedBox(height: 16),
                       _FabMenuAction(
                         icon: isFav ? Icons.favorite : Icons.favorite_border,
-                        label: isFav ? 'Remove from Saved' : 'Save Breed',
+                        label: isFav
+                            ? context.l10n.breedDetailsRemoveSaved
+                            : context.l10n.breedDetailsSaveBreed,
                         backgroundColor: isFav
                             ? AppColors.error
                             : AppColors.secondary,
@@ -205,7 +208,9 @@ class BreedDetailsFAB extends HookWidget {
               label: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 180),
                 child: Text(
-                  isOpen.value ? 'Close' : 'Actions',
+                  isOpen.value
+                      ? context.l10n.breedDetailsClose
+                      : context.l10n.breedDetailsActions,
                   key: ValueKey('${isOpen.value}_$isFav'),
                   style: theme.textTheme.labelLarge?.copyWith(
                     fontSize: 16,

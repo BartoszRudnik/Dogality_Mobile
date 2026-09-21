@@ -2,6 +2,7 @@ import 'package:confetti/confetti.dart';
 import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
 import 'package:dogality/features/dog_training/presentation/widget/session_completion_sheet_score_update.dart';
 import 'package:dogality/features/dog_training/presentation/widget/session_completion_sheet_stat_pill.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -35,6 +36,7 @@ class SessionCompletionSheet extends HookWidget {
     );
 
     final theme = Theme.of(context);
+    final l10n = context.l10n;
 
     return Stack(
       alignment: Alignment.topCenter,
@@ -68,14 +70,14 @@ class SessionCompletionSheet extends HookWidget {
               const Text('🎉', style: TextStyle(fontSize: 48)),
               const SizedBox(height: 12),
               Text(
-                'Session Complete!',
+                l10n.trainingSessionComplete,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
-                'Great work with $dogName',
+                l10n.trainingGreatWorkWithDog(dogName),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: Colors.grey.shade600,
                 ),
@@ -91,7 +93,7 @@ class SessionCompletionSheet extends HookWidget {
                   ),
                   SessionCompletionSheetStatPill(
                     icon: '🔥',
-                    label: '${result.newStreak}-day streak',
+                    label: l10n.trainingDayStreak(result.newStreak),
                   ),
                   SessionCompletionSheetStatPill(
                     icon: '⭐',
@@ -122,15 +124,15 @@ class SessionCompletionSheet extends HookWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Level Up!',
-                              style: TextStyle(
+                            Text(
+                              l10n.trainingLevelUp,
+                              style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
                               ),
                             ),
                             Text(
-                              'You reached ${result.newLevel.label}',
+                              l10n.trainingReachedLevel(result.newLevel.label),
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.grey.shade600,
@@ -162,9 +164,9 @@ class SessionCompletionSheet extends HookWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text(
-                    'Continue',
-                    style: TextStyle(
+                  child: Text(
+                    l10n.commonContinue,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
