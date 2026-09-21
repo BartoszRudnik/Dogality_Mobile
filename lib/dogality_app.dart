@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/navigation/app_navigator_key.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/app_session_sync_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
@@ -67,6 +68,7 @@ class DogalityAppContent extends HookWidget {
     final onboardingDestination = useState(0);
     final updateService = sl<UpdateService>();
     final pendingFamilyQuizInviteCode = useState<String?>(null);
+    final localeCubit = context.watch<LocaleCubit>();
 
     final isUpdateRequired = useState(false);
 
@@ -126,6 +128,16 @@ class DogalityAppContent extends HookWidget {
         return null;
       },
       [updateService],
+    );
+
+    useEffect(
+      () {
+        sl<AnalyticsService>()
+            .setAppLanguage(localeCubit.contentLanguageCode)
+            .ignore();
+        return null;
+      },
+      [localeCubit.state.selectedLocale, localeCubit.state.enabledLocales],
     );
 
     return BlocBuilder<ThemeCubit, ThemeMode>(

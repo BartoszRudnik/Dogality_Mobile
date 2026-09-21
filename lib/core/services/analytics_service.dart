@@ -3,18 +3,25 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 class AnalyticsService {
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
+  Future<void> setAppLanguage(String languageCode) =>
+      _analytics.setUserProperty(
+        name: 'app_language',
+        value: languageCode,
+      );
+
   Future<void> logLanguageChanged({
-    required String languageCode,
+    required String previousLocale,
+    required String selectedLocale,
+    required String resolvedLocale,
     required bool isSystemDefault,
   }) async {
-    await _analytics.setUserProperty(
-      name: 'app_language',
-      value: languageCode,
-    );
+    await setAppLanguage(resolvedLocale);
     await _analytics.logEvent(
       name: 'language_changed',
       parameters: {
-        'language_code': languageCode,
+        'previous_locale': previousLocale,
+        'selected_locale': selectedLocale,
+        'resolved_locale': resolvedLocale,
         'is_system_default': isSystemDefault ? 1 : 0,
       },
     );
