@@ -497,6 +497,32 @@ function logAiUsage({
   });
 }
 
+// Emits the same cost dimensions for a cache response without pretending an
+// AI request took place. Report text and quiz answers deliberately never
+// enter the log payload.
+function logAiCacheHit({
+  operation,
+  locale,
+  source,
+}: {
+  operation: "breed_report" | "comparison" | "family_addendum";
+  locale: SupportedContentLocale;
+  source: string;
+}): void {
+  logger.info("AI content cache hit", {
+    operation,
+    locale,
+    sourceLocale: locale,
+    source,
+    inputTokens: 0,
+    outputTokens: 0,
+    totalTokens: 0,
+    estimatedCostUsd: 0,
+    cacheHit: true,
+    userCreditConsumed: false,
+  });
+}
+
 const LOCALIZED_CONTENT_RESERVATION_TTL_MS = 5 * 60 * 1000;
 
 function hasActiveLocaleReservation({
@@ -1216,6 +1242,11 @@ async function ensureUnlockedBreedReportLocale({
   const unlocked = unlockedSnap.data();
   const unlockedMarkdown = markdownForLocale({data: unlocked, locale});
   if (unlockedMarkdown) {
+    logAiCacheHit({
+      operation: "breed_report",
+      locale,
+      source: "unlocked_cache",
+    });
     return {
       report: reportWithLocalizedMarkdown({report: unlocked, markdown: unlockedMarkdown}),
       source: "unlocked_cache",
@@ -1250,6 +1281,11 @@ async function ensureUnlockedBreedReportLocale({
       }),
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     }, {merge: true});
+    logAiCacheHit({
+      operation: "breed_report",
+      locale,
+      source: "global_locale_cache",
+    });
     return {
       report: reportWithLocalizedMarkdown({report: unlocked, markdown: cachedMarkdown}),
       source: "global_locale_cache",
@@ -1291,6 +1327,11 @@ async function ensureUnlockedBreedReportLocale({
   });
 
   if (reservation.kind === "cached") {
+    logAiCacheHit({
+      operation: "breed_report",
+      locale,
+      source: "unlocked_cache",
+    });
     return {
       report: reportWithLocalizedMarkdown({report: unlocked, markdown: reservation.markdown}),
       source: "unlocked_cache",
@@ -1814,6 +1855,11 @@ async function getFamilyAddendumForLocale({
   const addendum = addendumSnap.data();
   const localizedMarkdown = markdownForLocale({data: entitlement, locale});
   if (localizedMarkdown) {
+    logAiCacheHit({
+      operation: "family_addendum",
+      locale,
+      source: "entitlement",
+    });
     return {
       addendum: {...entitlement, markdown: localizedMarkdown, locale},
       source: "entitlement",
@@ -1869,9 +1915,15 @@ async function getFamilyAddendumForLocale({
 
   if (reservation.kind === "entitlement" || reservation.kind === "shared_cache") {
     const latest = (await entitlementRef.get()).data() || entitlement;
+    const cacheSource = reservation.kind === "entitlement" ? "entitlement" : "shared_locale_cache";
+    logAiCacheHit({
+      operation: "family_addendum",
+      locale,
+      source: cacheSource,
+    });
     return {
       addendum: {...latest, markdown: reservation.markdown, locale},
-      source: reservation.kind === "entitlement" ? "entitlement" : "shared_locale_cache",
+      source: cacheSource,
     };
   }
   if (reservation.kind === "generating") {
@@ -2396,6 +2448,11 @@ async function returnUnlockedComparison({
   const unlockedMarkdown = markdownForLocale({data: unlocked, locale});
 
   if (unlockedMarkdown) {
+    logAiCacheHit({
+      operation: "comparison",
+      locale,
+      source: "unlocked_cache",
+    });
     return {markdown: unlockedMarkdown, source: "unlocked_cache"};
   }
 
@@ -2420,6 +2477,11 @@ async function returnUnlockedComparison({
       }),
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     }, {merge: true});
+    logAiCacheHit({
+      operation: "comparison",
+      locale,
+      source: "global_locale_cache",
+    });
     return {markdown: localizedMarkdown, source: "global_locale_cache"};
   }
 
@@ -2456,6 +2518,11 @@ async function returnUnlockedComparison({
     return {kind: "reserved" as const, markdown: ""};
   });
   if (reservation.kind === "cached") {
+    logAiCacheHit({
+      operation: "comparison",
+      locale,
+      source: "unlocked_cache",
+    });
     return {markdown: reservation.markdown, source: "unlocked_cache"};
   }
   if (reservation.kind === "generating") {
