@@ -563,5 +563,6 @@
   "exploreNoResultsDescription": "Try a different search or broaden your filters.",
   "exploreClearSearchAndFilters": "Clear search and filters",
   "exploreLoadFailed": "We couldn’t load breeds",
-  "exploreLoadFailedDescription": "Check your connection and try again."
+  "exploreLoadFailedDescription": "Check your connection and try again.",
+  "exploreCompareNow": "Compare now"
 }

@@ -563,5 +563,6 @@
   "exploreNoResultsDescription": "Spróbuj innego wyszukiwania lub rozszerz filtry.",
   "exploreClearSearchAndFilters": "Wyczyść wyszukiwanie i filtry",
   "exploreLoadFailed": "Nie udało się wczytać ras",
-  "exploreLoadFailedDescription": "Sprawdź połączenie i spróbuj ponownie."
+  "exploreLoadFailedDescription": "Sprawdź połączenie i spróbuj ponownie.",
+  "exploreCompareNow": "Porównaj teraz"
 }

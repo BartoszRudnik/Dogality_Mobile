@@ -563,5 +563,6 @@
   "exploreNoResultsDescription": "Essayez une autre recherche ou élargissez vos filtres.",
   "exploreClearSearchAndFilters": "Effacer la recherche et les filtres",
   "exploreLoadFailed": "Impossible de charger les races",
-  "exploreLoadFailedDescription": "Vérifiez votre connexion et réessayez."
+  "exploreLoadFailedDescription": "Vérifiez votre connexion et réessayez.",
+  "exploreCompareNow": "Comparer maintenant"
 }

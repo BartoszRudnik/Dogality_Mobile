@@ -3097,6 +3097,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get exploreLoadFailedDescription;
+
+  /// No description provided for @exploreCompareNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare now'**
+  String get exploreCompareNow;
 }
 
 class _AppLocalizationsDelegate

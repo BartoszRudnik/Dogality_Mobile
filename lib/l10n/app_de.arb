@@ -563,5 +563,6 @@
   "exploreNoResultsDescription": "Probiere eine andere Suche oder erweitere deine Filter.",
   "exploreClearSearchAndFilters": "Suche und Filter löschen",
   "exploreLoadFailed": "Rassen konnten nicht geladen werden",
-  "exploreLoadFailedDescription": "Prüfe deine Verbindung und versuche es erneut."
+  "exploreLoadFailedDescription": "Prüfe deine Verbindung und versuche es erneut.",
+  "exploreCompareNow": "Jetzt vergleichen"
 }
