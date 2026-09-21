@@ -724,5 +724,8 @@
   "trainingStreak": "Série",
   "trainingSessions": "Séances",
   "trainingProgress": "Progrès",
-  "trainingAgeUnknown": "Âge inconnu"
+  "trainingAgeUnknown": "Âge inconnu",
+  "breedDetailsDefaultDescription": "Un merveilleux compagnon qui attend la bonne personne.",
+  "historyCompatibility": "{percentage} % DE COMPATIBILITÉ",
+  "@historyCompatibility": {"placeholders": {"percentage": {}}}
 }

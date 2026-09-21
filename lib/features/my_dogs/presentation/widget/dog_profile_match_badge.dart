@@ -1,4 +1,5 @@
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class DogProfileMatchBadge extends StatelessWidget {
@@ -21,7 +22,7 @@ class DogProfileMatchBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        '$percent% Match',
+        context.l10n.resultsMatch(percent),
       ),
     );
   }
