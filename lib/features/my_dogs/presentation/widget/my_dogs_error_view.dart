@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -38,7 +39,7 @@ class MyDogsErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              message,
+              localizedErrorMessage(context, message),
               style: textTheme.bodyMedium?.copyWith(
                 fontSize: 16,
               ),
