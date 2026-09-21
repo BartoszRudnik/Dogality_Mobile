@@ -2698,4 +2698,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorContentGeneration =>
       'We could not prepare this content. Please try again.';
+
+  @override
+  String shareFamilyQuizInvite(Object sessionCode, Object inviteLink) {
+    return 'Join our Dogality Family Quiz to find our best family dog match. Use code $sessionCode or open: $inviteLink';
+  }
+
+  @override
+  String shareBreedResultText(Object link) {
+    return 'I found my perfect dog match on Dogality! Discover yours: $link 🐶 #SoulMutt #Dogality';
+  }
+
+  @override
+  String adoptionContactSubject(Object dogName) {
+    return 'Dogality: $dogName';
+  }
+
+  @override
+  String get mailFeedbackSubject => 'Feedback — Dogality app';
 }

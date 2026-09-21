@@ -113,7 +113,7 @@ class AdoptionDetailsLoadedView extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                 child: FilledButton.icon(
-                  onPressed: () => _contact(offer),
+                  onPressed: () => _contact(context, offer),
                   icon: const Icon(Icons.pets),
                   label: Text(context.l10n.adoptionContactShelter),
                 ),
@@ -123,7 +123,7 @@ class AdoptionDetailsLoadedView extends StatelessWidget {
     );
   }
 
-  Future<void> _contact(AdoptionOffer offer) async {
+  Future<void> _contact(BuildContext context, AdoptionOffer offer) async {
     final email = offer.shelter?.contactEmail;
     final phone = offer.shelter?.contactPhone;
     if (email != null) {
@@ -131,7 +131,7 @@ class AdoptionDetailsLoadedView extends StatelessWidget {
         scheme: 'mailto',
         path: email,
         queryParameters: {
-          'subject': 'Dogality: ${offer.dogName}',
+          'subject': context.l10n.adoptionContactSubject(offer.dogName),
         },
       );
       if (await canLaunchUrl(uri)) await launchUrl(uri);

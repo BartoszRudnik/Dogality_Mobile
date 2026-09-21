@@ -869,5 +869,12 @@
   "errorNetwork": "Es konnte keine Verbindung hergestellt werden. Prüfe deine Verbindung und versuche es erneut.",
   "errorContentPreparing": "Dieser Inhalt wird vorbereitet. Bitte versuche es in Kürze erneut.",
   "errorSignInRequired": "Melde dich an, um fortzufahren.",
-  "errorContentGeneration": "Dieser Inhalt konnte nicht erstellt werden. Bitte versuche es erneut."
+  "errorContentGeneration": "Dieser Inhalt konnte nicht erstellt werden. Bitte versuche es erneut.",
+  "shareFamilyQuizInvite": "Komm zum Familien-Quiz von Dogality und finde den besten Hund für eure Familie. Nutze den Code {sessionCode} oder öffne: {inviteLink}",
+  "@shareFamilyQuizInvite": {"placeholders": {"sessionCode": {}, "inviteLink": {}}},
+  "shareBreedResultText": "Ich habe meinen perfekten Hund bei Dogality gefunden! Finde deinen: {link} 🐶 #SoulMutt #Dogality",
+  "@shareBreedResultText": {"placeholders": {"link": {}}},
+  "adoptionContactSubject": "Anfrage zu {dogName} — Dogality",
+  "@adoptionContactSubject": {"placeholders": {"dogName": {}}},
+  "mailFeedbackSubject": "Feedback — Dogality App"
 }

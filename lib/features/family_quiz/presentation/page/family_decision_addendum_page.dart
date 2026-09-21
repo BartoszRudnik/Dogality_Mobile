@@ -1,5 +1,6 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
@@ -106,7 +107,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  retryError.message ?? context.l10n.familyAddendumUnlockFailed,
+                  _localizedUnlockError(context, retryError),
                 ),
               ),
             );
@@ -115,7 +116,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                error.message ?? context.l10n.familyAddendumUnlockFailed,
+                _localizedUnlockError(context, error),
               ),
             ),
           );
@@ -210,6 +211,19 @@ class FamilyDecisionAddendumPage extends HookWidget {
       throw StateError('Family decision addendum is unavailable.');
     }
     return markdown;
+  }
+
+  String _localizedUnlockError(
+    BuildContext context,
+    FirebaseFunctionsException error,
+  ) {
+    final localized = localizedErrorMessage(
+      context,
+      error.message ?? error.code,
+    );
+    return localized == context.l10n.errorGeneric
+        ? context.l10n.familyAddendumUnlockFailed
+        : localized;
   }
 }
 

@@ -869,5 +869,12 @@
   "errorNetwork": "No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.",
   "errorContentPreparing": "Este contenido se está preparando. Inténtalo de nuevo en un momento.",
   "errorSignInRequired": "Inicia sesión para continuar.",
-  "errorContentGeneration": "No pudimos preparar este contenido. Inténtalo de nuevo."
+  "errorContentGeneration": "No pudimos preparar este contenido. Inténtalo de nuevo.",
+  "shareFamilyQuizInvite": "Únete a nuestro Family Quiz de Dogality para encontrar el perro ideal para la familia. Usa el código {sessionCode} o abre: {inviteLink}",
+  "@shareFamilyQuizInvite": {"placeholders": {"sessionCode": {}, "inviteLink": {}}},
+  "shareBreedResultText": "¡He encontrado mi perro ideal en Dogality! Descubre el tuyo: {link} 🐶 #SoulMutt #Dogality",
+  "@shareBreedResultText": {"placeholders": {"link": {}}},
+  "adoptionContactSubject": "Consulta sobre {dogName} — Dogality",
+  "@adoptionContactSubject": {"placeholders": {"dogName": {}}},
+  "mailFeedbackSubject": "Comentarios — app Dogality"
 }

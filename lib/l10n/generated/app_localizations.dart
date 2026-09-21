@@ -4674,6 +4674,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not prepare this content. Please try again.'**
   String get errorContentGeneration;
+
+  /// No description provided for @shareFamilyQuizInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Join our Dogality Family Quiz to find our best family dog match. Use code {sessionCode} or open: {inviteLink}'**
+  String shareFamilyQuizInvite(Object sessionCode, Object inviteLink);
+
+  /// No description provided for @shareBreedResultText.
+  ///
+  /// In en, this message translates to:
+  /// **'I found my perfect dog match on Dogality! Discover yours: {link} 🐶 #SoulMutt #Dogality'**
+  String shareBreedResultText(Object link);
+
+  /// No description provided for @adoptionContactSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Dogality: {dogName}'**
+  String adoptionContactSubject(Object dogName);
+
+  /// No description provided for @mailFeedbackSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback — Dogality app'**
+  String get mailFeedbackSubject;
 }
 
 class _AppLocalizationsDelegate

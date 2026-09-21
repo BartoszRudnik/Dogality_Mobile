@@ -2736,4 +2736,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get errorContentGeneration =>
       'Dieser Inhalt konnte nicht erstellt werden. Bitte versuche es erneut.';
+
+  @override
+  String shareFamilyQuizInvite(Object sessionCode, Object inviteLink) {
+    return 'Komm zum Familien-Quiz von Dogality und finde den besten Hund für eure Familie. Nutze den Code $sessionCode oder öffne: $inviteLink';
+  }
+
+  @override
+  String shareBreedResultText(Object link) {
+    return 'Ich habe meinen perfekten Hund bei Dogality gefunden! Finde deinen: $link 🐶 #SoulMutt #Dogality';
+  }
+
+  @override
+  String adoptionContactSubject(Object dogName) {
+    return 'Anfrage zu $dogName — Dogality';
+  }
+
+  @override
+  String get mailFeedbackSubject => 'Feedback — Dogality App';
 }

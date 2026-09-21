@@ -8,7 +8,7 @@ class MailLauncherService {
       scheme: 'mailto',
       path: 'dogality.app@gmail.com',
       query: _encodeQueryParameters(<String, String>{
-        'subject': 'Feedback - Dogality App',
+        'subject': context.l10n.mailFeedbackSubject,
       }),
     );
 

@@ -869,5 +869,12 @@
   "errorNetwork": "Impossible de se connecter. Vérifiez votre connexion et réessayez.",
   "errorContentPreparing": "Ce contenu est en cours de préparation. Veuillez réessayer dans un instant.",
   "errorSignInRequired": "Connectez-vous pour continuer.",
-  "errorContentGeneration": "Impossible de préparer ce contenu. Veuillez réessayer."
+  "errorContentGeneration": "Impossible de préparer ce contenu. Veuillez réessayer.",
+  "shareFamilyQuizInvite": "Rejoignez notre quiz familial Dogality pour trouver le meilleur chien pour toute la famille. Utilisez le code {sessionCode} ou ouvrez : {inviteLink}",
+  "@shareFamilyQuizInvite": {"placeholders": {"sessionCode": {}, "inviteLink": {}}},
+  "shareBreedResultText": "J ai trouvé mon chien idéal sur Dogality ! Découvrez le vôtre : {link} 🐶 #SoulMutt #Dogality",
+  "@shareBreedResultText": {"placeholders": {"link": {}}},
+  "adoptionContactSubject": "Demande concernant {dogName} — Dogality",
+  "@adoptionContactSubject": {"placeholders": {"dogName": {}}},
+  "mailFeedbackSubject": "Retour — application Dogality"
 }

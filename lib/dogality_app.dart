@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/navigation/app_navigator_key.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/services/app_session_sync_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/core/services/update_service.dart';
@@ -266,7 +267,11 @@ class DogalityAppContent extends HookWidget {
                           }
                         } else if (state is DeepLinkError) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(state.message)),
+                            SnackBar(
+                              content: Text(
+                                localizedErrorMessage(context, state.message),
+                              ),
+                            ),
                           );
 
                           deepLinkCubit.reset();
