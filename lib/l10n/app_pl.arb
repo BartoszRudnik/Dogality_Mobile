@@ -851,5 +851,10 @@
   "trainingLevelPro": "Zaawansowany",
   "trainingLevelExpert": "Ekspert",
   "trainingLevelChampion": "Czempion",
-  "familyAddendumUnlockFailed": "Nie udało się odblokować planu rodzinnego. Spróbuj ponownie."
+  "familyAddendumUnlockFailed": "Nie udało się odblokować planu rodzinnego. Spróbuj ponownie.",
+  "authUserNotFound": "Nie znaleziono konta dla tych danych.",
+  "authWrongPassword": "Hasło jest nieprawidłowe.",
+  "authEmailInUse": "Konto z tym adresem e-mail już istnieje.",
+  "authInvalidEmail": "Wpisz prawidłowy adres e-mail.",
+  "authSignInCancelled": "Logowanie zostało anulowane."
 }

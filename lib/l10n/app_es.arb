@@ -851,5 +851,10 @@
   "trainingLevelPro": "Profesional",
   "trainingLevelExpert": "Experto",
   "trainingLevelChampion": "Campeón",
-  "familyAddendumUnlockFailed": "No se pudo desbloquear el plan familiar. Inténtalo de nuevo."
+  "familyAddendumUnlockFailed": "No se pudo desbloquear el plan familiar. Inténtalo de nuevo.",
+  "authUserNotFound": "No se encontró una cuenta con estos datos.",
+  "authWrongPassword": "La contraseña es incorrecta.",
+  "authEmailInUse": "Ya hay una cuenta con este correo electrónico.",
+  "authInvalidEmail": "Introduce una dirección de correo electrónico válida.",
+  "authSignInCancelled": "Se canceló el inicio de sesión."
 }

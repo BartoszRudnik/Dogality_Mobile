@@ -2655,4 +2655,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get familyAddendumUnlockFailed =>
       'Nie udało się odblokować planu rodzinnego. Spróbuj ponownie.';
+
+  @override
+  String get authUserNotFound => 'Nie znaleziono konta dla tych danych.';
+
+  @override
+  String get authWrongPassword => 'Hasło jest nieprawidłowe.';
+
+  @override
+  String get authEmailInUse => 'Konto z tym adresem e-mail już istnieje.';
+
+  @override
+  String get authInvalidEmail => 'Wpisz prawidłowy adres e-mail.';
+
+  @override
+  String get authSignInCancelled => 'Logowanie zostało anulowane.';
 }
