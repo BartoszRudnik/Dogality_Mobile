@@ -859,5 +859,10 @@
   "authSignInCancelled": "Die Anmeldung wurde abgebrochen.",
   "imageUnavailable": "Bild nicht verfügbar",
   "myDogsMixedBreedProfileDescription": "Ein allgemeines Trainingsprofil für {dogName}.",
-  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}},
+  "familyQuizParticipantRemoved": "Die Host-Person hat dich aus dieser Familiensitzung entfernt.",
+  "familyQuizSessionNotFound": "Diese Familiensitzung wurde nicht gefunden. Prüfe den Code und versuche es erneut.",
+  "familyQuizJoiningClosed": "Diese Familiensitzung hat bereits begonnen und kann nicht mehr betreten werden.",
+  "familyQuizAlreadyJoined": "Du nimmst bereits an dieser Familiensitzung teil.",
+  "familyQuizAccessDenied": "Du hast keinen Zugriff auf diese Familiensitzung."
 }

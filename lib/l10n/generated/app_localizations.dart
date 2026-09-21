@@ -4614,6 +4614,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A general training profile for {dogName}.'**
   String myDogsMixedBreedProfileDescription(Object dogName);
+
+  /// No description provided for @familyQuizParticipantRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The host removed you from this family session.'**
+  String get familyQuizParticipantRemoved;
+
+  /// No description provided for @familyQuizSessionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This family session was not found. Check the code and try again.'**
+  String get familyQuizSessionNotFound;
+
+  /// No description provided for @familyQuizJoiningClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This family session has already started and can no longer be joined.'**
+  String get familyQuizJoiningClosed;
+
+  /// No description provided for @familyQuizAlreadyJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already part of this family session.'**
+  String get familyQuizAlreadyJoined;
+
+  /// No description provided for @familyQuizAccessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to this family session.'**
+  String get familyQuizAccessDenied;
 }
 
 class _AppLocalizationsDelegate

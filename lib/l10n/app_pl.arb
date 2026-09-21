@@ -859,5 +859,10 @@
   "authSignInCancelled": "Logowanie zostało anulowane.",
   "imageUnavailable": "Obraz jest niedostępny",
   "myDogsMixedBreedProfileDescription": "Ogólny profil treningowy dla {dogName}.",
-  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}},
+  "familyQuizParticipantRemoved": "Host usunął Cię z tej sesji rodzinnej.",
+  "familyQuizSessionNotFound": "Nie znaleziono tej sesji rodzinnej. Sprawdź kod i spróbuj ponownie.",
+  "familyQuizJoiningClosed": "Ta sesja rodzinna już się rozpoczęła i nie można do niej dołączyć.",
+  "familyQuizAlreadyJoined": "Już bierzesz udział w tej sesji rodzinnej.",
+  "familyQuizAccessDenied": "Nie masz dostępu do tej sesji rodzinnej."
 }
