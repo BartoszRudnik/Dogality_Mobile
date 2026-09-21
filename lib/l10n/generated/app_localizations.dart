@@ -4566,6 +4566,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Champion'**
   String get trainingLevelChampion;
+
+  /// No description provided for @familyAddendumUnlockFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not unlock the family plan. Please try again.'**
+  String get familyAddendumUnlockFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -106,7 +106,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  retryError.message ?? 'Could not unlock the plan.',
+                  retryError.message ?? context.l10n.familyAddendumUnlockFailed,
                 ),
               ),
             );
@@ -114,7 +114,9 @@ class FamilyDecisionAddendumPage extends HookWidget {
         } else if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(error.message ?? 'Could not unlock the plan.'),
+              content: Text(
+                error.message ?? context.l10n.familyAddendumUnlockFailed,
+              ),
             ),
           );
         }

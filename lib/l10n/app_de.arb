@@ -850,5 +850,6 @@
   "trainingLevelGoodDog": "Guter Hund",
   "trainingLevelPro": "Profi",
   "trainingLevelExpert": "Experte",
-  "trainingLevelChampion": "Meister"
+  "trainingLevelChampion": "Meister",
+  "familyAddendumUnlockFailed": "Der Familienplan konnte nicht freigeschaltet werden. Bitte versuche es erneut."
 }
