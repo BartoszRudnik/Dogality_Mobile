@@ -572,5 +572,15 @@
   "comparisonUnlock": "Odblokuj porównanie AI",
   "comparisonUnlocked": "Porównanie odblokowane",
   "comparisonUnlockedDescription": "Twój ekspercki werdykt obok siebie jest gotowy, gdy go potrzebujesz.",
-  "comparisonViewFull": "Zobacz pełne porównanie"
+  "comparisonViewFull": "Zobacz pełne porównanie",
+  "comparisonTitle": "Porównanie",
+  "comparisonChangeBreeds": "Zmień rasy",
+  "comparisonEnergy": "Poziom energii",
+  "comparisonSize": "Rozmiar",
+  "comparisonTrainability": "Łatwość szkolenia",
+  "comparisonKids": "Dobry dla dzieci",
+  "comparisonBarking": "Szczekanie",
+  "comparisonGrooming": "Pielęgnacja",
+  "comparisonWhatDiffersMost": "Co różni się najbardziej",
+  "comparisonAlignedDescription": "Kluczowe wyniki dotyczące stylu życia są bardzo zbliżone. Skorzystaj z werdyktu AI, aby poznać praktyczne różnice."
 }

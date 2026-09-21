@@ -1813,4 +1813,35 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get comparisonViewFull => 'Zobacz pełne porównanie';
+
+  @override
+  String get comparisonTitle => 'Porównanie';
+
+  @override
+  String get comparisonChangeBreeds => 'Zmień rasy';
+
+  @override
+  String get comparisonEnergy => 'Poziom energii';
+
+  @override
+  String get comparisonSize => 'Rozmiar';
+
+  @override
+  String get comparisonTrainability => 'Łatwość szkolenia';
+
+  @override
+  String get comparisonKids => 'Dobry dla dzieci';
+
+  @override
+  String get comparisonBarking => 'Szczekanie';
+
+  @override
+  String get comparisonGrooming => 'Pielęgnacja';
+
+  @override
+  String get comparisonWhatDiffersMost => 'Co różni się najbardziej';
+
+  @override
+  String get comparisonAlignedDescription =>
+      'Kluczowe wyniki dotyczące stylu życia są bardzo zbliżone. Skorzystaj z werdyktu AI, aby poznać praktyczne różnice.';
 }

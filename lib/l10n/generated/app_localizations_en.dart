@@ -1800,4 +1800,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comparisonViewFull => 'View full comparison';
+
+  @override
+  String get comparisonTitle => 'Comparison';
+
+  @override
+  String get comparisonChangeBreeds => 'Change breeds';
+
+  @override
+  String get comparisonEnergy => 'Energy level';
+
+  @override
+  String get comparisonSize => 'Size';
+
+  @override
+  String get comparisonTrainability => 'Trainability';
+
+  @override
+  String get comparisonKids => 'Good with kids';
+
+  @override
+  String get comparisonBarking => 'Barking';
+
+  @override
+  String get comparisonGrooming => 'Grooming';
+
+  @override
+  String get comparisonWhatDiffersMost => 'What differs most';
+
+  @override
+  String get comparisonAlignedDescription =>
+      'Their key lifestyle scores are closely aligned. Use the AI verdict to explore the practical differences.';
 }
