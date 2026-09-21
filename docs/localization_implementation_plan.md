@@ -133,6 +133,36 @@ Run every item on a physical iPhone before enabling a locale in production:
 7. Monitor `language_changed`, `localized_content_loaded`,
    `report_translation_*` and the Functions token/cost logs during the test.
 
+## Firebase / Cloud Monitoring setup
+
+Create these dashboards from structured Cloud Functions logs before gradually
+enabling a new locale:
+
+- **Localized AI usage:** group `AI content generated` by `operation`,
+  `locale` and `sourceLocale`; chart `estimatedCostUsd`, `inputTokens` and
+  `outputTokens`.
+- **Cache efficiency:** group `AI content cache hit` by `operation` and
+  `locale`; calculate cache hits divided by all generated-plus-cache events.
+- **Translation reliability:** chart Flutter
+  `report_translation_started`, `report_translation_completed` and
+  `report_translation_failed` by `content_type` and `locale`.
+- **Purchase safety:** compare `purchase_completed`, `credit_granted` and
+  `userCreditConsumed` from Functions logs by locale; a translation must never
+  increase the last metric.
+
+Create alerts for a five-minute window when either condition is met:
+
+- at least five `report_translation_failed` events and a failure rate above
+  5%;
+- a non-zero `userCreditConsumed` value for `operation=translation`;
+- estimated localized AI cost rises above the agreed daily launch budget;
+- `localized_content_missing` appears for a shipped locale.
+
+Remote Config rollout order: keep `enabled_app_locales=en` initially, enable
+one locale at a time after the TestFlight checklist passes, and remove only
+the affected code from the list if monitoring finds a problem. The client
+falls back to English without changing entitlements or credits.
+
 ## Release criteria
 
 - `flutter analyze`, Flutter tests, Functions build/lint/tests and Firestore
