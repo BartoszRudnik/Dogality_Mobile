@@ -39,8 +39,9 @@
 4. **Localized static content**
    - Move breed titles, descriptions, tags and searchable aliases to locale
      maps keyed by immutable `breed.id`.
-   - Add `assets/json/breed_content_{en,es,fr,de,pl}.json` and validate that
-     all 86 breed IDs and every required content field are present.
+   - Add `assets/i18n/breeds/{es,fr,de,pl}.json` maps and validate that all 86
+     breed IDs and every required content field are present. English remains
+     the immutable base catalog.
    - Keep numeric breed specifications unchanged; translate only presentation
      fields and aliases.
    - Move training plan/session/step copy to locale maps keyed by plan, session
@@ -74,7 +75,8 @@
      around it.
 
 7. **Analytics and operations**
-   - Set the non-sensitive `app_language` user property after language change.
+   - Set the non-sensitive `app_language` user property at startup and after a
+     language change.
    - Record `language_changed`, localized-content cache source/miss and
      translation started/completed/failed with content type and locale only.
    - Add a Remote Config kill switch per locale. If disabled, retain English as
@@ -84,10 +86,10 @@
 
 1. Deploy Functions and Firestore rules first; existing English documents are
    treated as `en` without a mass AI translation.
-2. Run the one-time Firestore normalization script only to add explicit
-   `markdownByLocale.en` / `availableLocales: ['en']` where safe. It must not
-   grant new user entitlements, change report credits or touch another user's
-   report.
+2. Do not run a mass migration or a batch translation. Legacy `markdown` is
+   interpreted as English, and `markdownByLocale.en` is written lazily only
+   when a localized variant needs to be stored. Existing entitlements and
+   credit balances remain unchanged.
 3. Deploy the Flutter client only after the backend accepts every locale.
 4. Enable `es`, `fr`, `de` and `pl` remotely in stages. Monitor function
    errors, translation volume, token cost and purchase completion by locale.
@@ -109,6 +111,27 @@
   Family Addendum.
 - iOS: physical-device smoke test for EN/ES/FR/DE/PL, purchase/restore,
   permission dialogs, PDF glyphs, offline startup and App Store review flow.
+
+## Manual TestFlight checklist
+
+Run every item on a physical iPhone before enabling a locale in production:
+
+1. Select `System Default`, then each of EN, ES, FR, DE and PL; restart the
+   app after every selection and confirm the choice persists.
+2. Complete onboarding, a solo quiz, Explore filtering/search, Family Quiz,
+   My Dogs and a training session. Confirm no mixed-language UI appears.
+3. Purchase or restore one ownership report in English. Reopen it in ES, FR,
+   DE and PL and confirm each first translation keeps the wallet unchanged;
+   reopen each language a second time and confirm no new generation occurs.
+4. Repeat the prior check for a breed comparison and a Family Decision
+   Addendum. In a second account confirm that another user's entitlement is
+   never readable.
+5. Export and share a PDF in Polish, German, French and Spanish. Verify the
+   localized filename/footer, diacritics and emoji in the generated document.
+6. Relaunch offline in the last selected locale, then reconnect and verify
+   cached catalog content and report access recover normally.
+7. Monitor `language_changed`, `localized_content_loaded`,
+   `report_translation_*` and the Functions token/cost logs during the test.
 
 ## Release criteria
 
