@@ -540,11 +540,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get familyQuizCopyInviteCode => 'Copier le code d’invitation';
 
   @override
-  String get familyQuizPendingParticipant => '1 participant';
+  String get familyQuizPendingParticipant => 'Une personne';
 
   @override
   String familyQuizPendingParticipants(int count) {
-    return '$count participants';
+    return '$count personnes participantes';
   }
 
   @override
@@ -613,7 +613,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get familyQuizParticipants => 'Participants';
+  String get familyQuizParticipants => 'Membres participants';
 
   @override
   String get familyQuizLeaveTitle => 'Quitter le quiz ?';
@@ -841,7 +841,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get navQuiz => 'Quiz';
+  String get navQuiz => 'Questionnaire';
 
   @override
   String get navExplore => 'Explorer';
@@ -982,7 +982,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paywallCheckingCreditsStep => 'Vérification de vos crédits';
 
   @override
-  String get commonOk => 'OK';
+  String get commonOk => 'D accord';
 
   @override
   String historyQuizDate(Object date) {
@@ -1285,7 +1285,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String familyQuizParticipantsCount(int count) {
-    return 'Participants ($count)';
+    return 'Membres ($count)';
   }
 
   @override
@@ -1415,7 +1415,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String trainingPlanMeta(int minutes, Object difficulty) {
-    return '$minutes min · $difficulty';
+    return '$minutes min · niveau : $difficulty';
   }
 
   @override
@@ -1437,7 +1437,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun plan d éducation n est encore disponible pour ce chien.';
 
   @override
-  String get trainingPremium => 'Premium';
+  String get trainingPremium => 'Accès Premium';
 
   @override
   String trainingRoutinePreview(int days) {
@@ -1578,7 +1578,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get breedDetailsClose => 'Fermer';
 
   @override
-  String get breedDetailsActions => 'Actions';
+  String get breedDetailsActions => 'Vos actions';
 
   @override
   String get breedDetailsShareResult => 'Partager le résultat';
@@ -1627,7 +1627,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get historyUndo => 'Annuler';
 
   @override
-  String get exploreTitle => 'Dogopedia';
+  String get exploreTitle => 'Explorer Dogopedia';
 
   @override
   String get exploreCompare => 'Comparer';
@@ -1703,7 +1703,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exploreQuickColdWeather => 'Temps froid';
 
   @override
-  String get exploreSortAlphabetical => 'A–Z';
+  String get exploreSortAlphabetical => 'De A à Z';
 
   @override
   String get exploreSortBeginnerFriendly => 'Adapté aux débutants';
@@ -2036,7 +2036,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adoptionBreed => 'Race';
 
   @override
-  String get adoptionDescription => 'Description';
+  String get adoptionDescription => 'À propos de ce chien';
 
   @override
   String get adoptionHealth => 'Santé';
@@ -2170,7 +2170,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String familyQuizSessionCodeValue(Object code) {
-    return 'Code $code';
+    return 'Code de session : $code';
   }
 
   @override
@@ -2178,10 +2178,10 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count participants',
-      one: '1 participant',
+      other: '$count personnes',
+      one: 'Une personne',
     );
-    return '$_temp0 · $role';
+    return '$_temp0 · rôle : $role';
   }
 
   @override
@@ -2228,7 +2228,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String addDogMinutes(int minutes) {
-    return '$minutes min';
+    return '$minutes minutes';
   }
 
   @override
