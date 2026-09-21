@@ -2223,4 +2223,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String addDogMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String trainingFreePlanCompleted(Object dogName) {
+    return '¡$dogName completó el plan gratuito de 7 días! 🎉';
+  }
+
+  @override
+  String trainingKeepMomentum(Object planTitle) {
+    return 'Mantén el impulso con $planTitle.';
+  }
+
+  @override
+  String get trainingUnlockNextPlan => 'Desbloquear el siguiente plan';
+
+  @override
+  String get trainingRoutinesToPreview => 'Rutinas para previsualizar';
+
+  @override
+  String get trainingMorePlans => 'Más planes';
+
+  @override
+  String get trainingMorePlansToExplore => 'Más planes para explorar';
+
+  @override
+  String get changelogTitle => 'Novedades';
+
+  @override
+  String get changelogLoadFailed => 'No se pudo cargar el registro de cambios.';
 }

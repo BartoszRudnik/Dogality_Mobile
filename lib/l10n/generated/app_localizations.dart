@@ -3841,6 +3841,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min'**
   String addDogMinutes(int minutes);
+
+  /// No description provided for @trainingFreePlanCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName} completed the free 7-day plan! 🎉'**
+  String trainingFreePlanCompleted(Object dogName);
+
+  /// No description provided for @trainingKeepMomentum.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the momentum with {planTitle}.'**
+  String trainingKeepMomentum(Object planTitle);
+
+  /// No description provided for @trainingUnlockNextPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the next plan'**
+  String get trainingUnlockNextPlan;
+
+  /// No description provided for @trainingRoutinesToPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines to preview'**
+  String get trainingRoutinesToPreview;
+
+  /// No description provided for @trainingMorePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'More plans'**
+  String get trainingMorePlans;
+
+  /// No description provided for @trainingMorePlansToExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'More plans to explore'**
+  String get trainingMorePlansToExplore;
+
+  /// No description provided for @changelogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s New'**
+  String get changelogTitle;
+
+  /// No description provided for @changelogLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load changelog.'**
+  String get changelogLoadFailed;
 }
 
 class _AppLocalizationsDelegate

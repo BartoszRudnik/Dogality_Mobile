@@ -706,5 +706,15 @@
   "addDogTakePhoto": "Take a photo",
   "addDogChoosePhoto": "Choose from library",
   "addDogMinutes": "{minutes} min",
-  "@addDogMinutes": {"placeholders": {"minutes": {"type": "int"}}}
+  "@addDogMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "trainingFreePlanCompleted": "{dogName} completed the free 7-day plan! 🎉",
+  "@trainingFreePlanCompleted": {"placeholders": {"dogName": {}}},
+  "trainingKeepMomentum": "Keep the momentum with {planTitle}.",
+  "@trainingKeepMomentum": {"placeholders": {"planTitle": {}}},
+  "trainingUnlockNextPlan": "Unlock the next plan",
+  "trainingRoutinesToPreview": "Routines to preview",
+  "trainingMorePlans": "More plans",
+  "trainingMorePlansToExplore": "More plans to explore",
+  "changelogTitle": "What’s New",
+  "changelogLoadFailed": "Could not load changelog."
 }
