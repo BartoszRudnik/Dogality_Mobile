@@ -851,5 +851,10 @@
   "trainingLevelPro": "Pro",
   "trainingLevelExpert": "Expert",
   "trainingLevelChampion": "Champion",
-  "familyAddendumUnlockFailed": "Could not unlock the family plan. Please try again."
+  "familyAddendumUnlockFailed": "Could not unlock the family plan. Please try again.",
+  "authUserNotFound": "No account was found for these details.",
+  "authWrongPassword": "Your password is incorrect.",
+  "authEmailInUse": "An account already uses this email address.",
+  "authInvalidEmail": "Enter a valid email address.",
+  "authSignInCancelled": "Sign in was cancelled."
 }

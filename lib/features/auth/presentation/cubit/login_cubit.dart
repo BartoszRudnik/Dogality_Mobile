@@ -22,7 +22,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.failure,
-          errorMessage: _mapErrorToMessage(e),
+          errorMessage: _mapErrorToCode(e),
         ),
       );
     }
@@ -39,7 +39,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.failure,
-          errorMessage: _mapErrorToMessage(e),
+          errorMessage: _mapErrorToCode(e),
         ),
       );
     }
@@ -62,7 +62,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.failure,
-          errorMessage: _mapErrorToMessage(e),
+          errorMessage: _mapErrorToCode(e),
         ),
       );
     }
@@ -85,7 +85,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.failure,
-          errorMessage: _mapErrorToMessage(e),
+          errorMessage: _mapErrorToCode(e),
         ),
       );
     }
@@ -95,14 +95,14 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(status: LoginStatus.initial));
   }
 
-  String _mapErrorToMessage(Object error) {
+  String _mapErrorToCode(Object error) {
     final e = error.toString().toLowerCase();
 
-    if (e.contains('user-not-found')) return 'User not found';
-    if (e.contains('wrong-password')) return 'Wrong password';
-    if (e.contains('email-already-in-use')) return 'Email taken';
-    if (e.contains('invalid-email')) return 'Invalid format of email';
-    if (e.contains('sign_in_failed')) return 'Sign in canceled';
-    return 'Error occured: $error';
+    if (e.contains('user-not-found')) return 'userNotFound';
+    if (e.contains('wrong-password')) return 'wrongPassword';
+    if (e.contains('email-already-in-use')) return 'emailInUse';
+    if (e.contains('invalid-email')) return 'invalidEmail';
+    if (e.contains('sign_in_failed')) return 'signInCancelled';
+    return 'generic';
   }
 }

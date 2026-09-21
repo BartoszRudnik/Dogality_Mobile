@@ -4572,6 +4572,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not unlock the family plan. Please try again.'**
   String get familyAddendumUnlockFailed;
+
+  /// No description provided for @authUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No account was found for these details.'**
+  String get authUserNotFound;
+
+  /// No description provided for @authWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password is incorrect.'**
+  String get authWrongPassword;
+
+  /// No description provided for @authEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already uses this email address.'**
+  String get authEmailInUse;
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authSignInCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in was cancelled.'**
+  String get authSignInCancelled;
 }
 
 class _AppLocalizationsDelegate

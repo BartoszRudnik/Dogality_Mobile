@@ -2673,4 +2673,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get familyAddendumUnlockFailed =>
       'Der Familienplan konnte nicht freigeschaltet werden. Bitte versuche es erneut.';
+
+  @override
+  String get authUserNotFound => 'Für diese Angaben wurde kein Konto gefunden.';
+
+  @override
+  String get authWrongPassword => 'Dein Passwort ist nicht korrekt.';
+
+  @override
+  String get authEmailInUse =>
+      'Ein Konto verwendet bereits diese E-Mail-Adresse.';
+
+  @override
+  String get authInvalidEmail => 'Gib eine gültige E-Mail-Adresse ein.';
+
+  @override
+  String get authSignInCancelled => 'Die Anmeldung wurde abgebrochen.';
 }

@@ -2666,4 +2666,20 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get familyAddendumUnlockFailed =>
       'No se pudo desbloquear el plan familiar. Inténtalo de nuevo.';
+
+  @override
+  String get authUserNotFound => 'No se encontró una cuenta con estos datos.';
+
+  @override
+  String get authWrongPassword => 'La contraseña es incorrecta.';
+
+  @override
+  String get authEmailInUse => 'Ya hay una cuenta con este correo electrónico.';
+
+  @override
+  String get authInvalidEmail =>
+      'Introduce una dirección de correo electrónico válida.';
+
+  @override
+  String get authSignInCancelled => 'Se canceló el inicio de sesión.';
 }

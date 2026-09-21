@@ -57,7 +57,9 @@ class LoginScreen extends HookWidget {
             ..hideCurrentSnackBar()
             ..showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? context.l10n.authError),
+                content: Text(
+                  _localizedAuthError(context, state.errorMessage),
+                ),
                 backgroundColor: AppColors.error,
               ),
             );
@@ -334,3 +336,13 @@ class LoginScreen extends HookWidget {
     }
   }
 }
+
+String _localizedAuthError(BuildContext context, String? errorCode) =>
+    switch (errorCode) {
+      'userNotFound' => context.l10n.authUserNotFound,
+      'wrongPassword' => context.l10n.authWrongPassword,
+      'emailInUse' => context.l10n.authEmailInUse,
+      'invalidEmail' => context.l10n.authInvalidEmail,
+      'signInCancelled' => context.l10n.authSignInCancelled,
+      _ => context.l10n.authError,
+    };

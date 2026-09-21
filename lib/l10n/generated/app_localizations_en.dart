@@ -2637,4 +2637,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get familyAddendumUnlockFailed =>
       'Could not unlock the family plan. Please try again.';
+
+  @override
+  String get authUserNotFound => 'No account was found for these details.';
+
+  @override
+  String get authWrongPassword => 'Your password is incorrect.';
+
+  @override
+  String get authEmailInUse => 'An account already uses this email address.';
+
+  @override
+  String get authInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get authSignInCancelled => 'Sign in was cancelled.';
 }

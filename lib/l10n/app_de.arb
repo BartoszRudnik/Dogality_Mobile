@@ -851,5 +851,10 @@
   "trainingLevelPro": "Profi",
   "trainingLevelExpert": "Experte",
   "trainingLevelChampion": "Meister",
-  "familyAddendumUnlockFailed": "Der Familienplan konnte nicht freigeschaltet werden. Bitte versuche es erneut."
+  "familyAddendumUnlockFailed": "Der Familienplan konnte nicht freigeschaltet werden. Bitte versuche es erneut.",
+  "authUserNotFound": "Für diese Angaben wurde kein Konto gefunden.",
+  "authWrongPassword": "Dein Passwort ist nicht korrekt.",
+  "authEmailInUse": "Ein Konto verwendet bereits diese E-Mail-Adresse.",
+  "authInvalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+  "authSignInCancelled": "Die Anmeldung wurde abgebrochen."
 }
