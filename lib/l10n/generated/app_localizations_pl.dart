@@ -2328,4 +2328,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get forceUpdateNow => 'AKTUALIZUJ TERAZ';
+
+  @override
+  String get myDogsExploreRoutine =>
+      'Poznaj rutynę treningową, której może potrzebować ta rasa';
+
+  @override
+  String get myDogsSetFirstFocus => 'Ustaw pierwszy 7-dniowy cel treningowy';
+
+  @override
+  String myDogsTodayFocus(Object focus) {
+    return 'Dzisiaj: $focus · kontynuuj';
+  }
+
+  @override
+  String myDogsConsideringBreed(Object breedName) {
+    return 'Rozważasz · $breedName';
+  }
+
+  @override
+  String get myDogsTrainingPlan => 'Twój plan treningowy';
 }
