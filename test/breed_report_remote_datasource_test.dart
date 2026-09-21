@@ -51,6 +51,7 @@ void main() {
       auth: auth,
       firestore: firestore,
       functions: _MockFunctions(),
+      contentLanguageCode: () => 'en',
     );
   });
 

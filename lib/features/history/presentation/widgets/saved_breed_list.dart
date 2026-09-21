@@ -2,6 +2,7 @@ import 'package:dogality/features/breed_details/presentation/page/breed_details_
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_dog_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -40,7 +41,7 @@ class SavedBreedsList extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'No favorites yet',
+                  context.l10n.historyNoFavorites,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: emptyTitleColor,
                     fontWeight: FontWeight.w500,
@@ -48,7 +49,7 @@ class SavedBreedsList extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Take the quiz to find your soulmutt!',
+                  context.l10n.historyNoFavoritesDescription,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: emptySubtitleColor,
                   ),
@@ -59,7 +60,7 @@ class SavedBreedsList extends StatelessWidget {
                     onItemTapped(1);
                   },
                   icon: const Icon(Icons.pets),
-                  label: const Text('Explore breeds'),
+                  label: Text(context.l10n.historyExploreBreeds),
                 ),
               ],
             ),
@@ -91,19 +92,23 @@ class SavedBreedsList extends StatelessWidget {
                 onDismissed: (direction) async {
                   final historyCubit = context.read<BreedsHistoryCubit>();
                   final scaffoldMessenger = ScaffoldMessenger.of(context);
+                  final removedLabel = context.l10n.historyBreedRemoved(
+                    result.topMatchBreed.name,
+                  );
+                  final undoLabel = context.l10n.historyUndo;
 
                   await historyCubit.clearById(result.id!);
 
                   scaffoldMessenger.showSnackBar(
                     SnackBar(
                       content: Text(
-                        '${result.topMatchBreed.name} removed',
+                        removedLabel,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: Colors.white,
                         ),
                       ),
                       action: SnackBarAction(
-                        label: 'Undo',
+                        label: undoLabel,
                         onPressed: () async {
                           await historyCubit.add(result);
                         },

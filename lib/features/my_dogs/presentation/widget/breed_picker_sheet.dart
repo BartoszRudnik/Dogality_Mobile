@@ -3,6 +3,7 @@ import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -83,7 +84,7 @@ class BreedPickerSheet extends HookWidget {
                 controller: searchController,
                 autofocus: true,
                 decoration: InputDecoration(
-                  hintText: 'Search breeds...',
+                  hintText: context.l10n.breedPickerSearch,
                   hintStyle: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
@@ -120,13 +121,11 @@ class BreedPickerSheet extends HookWidget {
               color: Colors.transparent,
               child: ListTile(
                 leading: const CircleAvatar(child: Icon(Icons.pets_outlined)),
-                title: const Text('Mixed breed / unknown'),
-                subtitle: const Text(
-                  'You can still start a general training plan',
-                ),
+                title: Text(context.l10n.breedPickerMixed),
+                subtitle: Text(context.l10n.breedPickerMixedDescription),
                 onTap: () {
                   Navigator.pop(context);
-                  onSelected('mixed_unknown', 'Mixed breed / unknown');
+                  onSelected('mixed_unknown', context.l10n.breedPickerMixed);
                 },
               ),
             ),
@@ -200,7 +199,7 @@ class _EmptySearch extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No breeds found for "$query"',
+              context.l10n.breedPickerNoResults(query),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 20,

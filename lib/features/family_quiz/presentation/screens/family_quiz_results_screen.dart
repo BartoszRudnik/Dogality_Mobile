@@ -3,6 +3,7 @@ import 'package:dogality/features/family_quiz/presentation/page/family_decision_
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_results_body.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,7 +21,7 @@ class FamilyQuizResultsScreen extends StatelessWidget {
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               elevation: 0,
-              title: const Text('Family SoulMutts'),
+              title: Text(context.l10n.familyQuizResultsTitle),
               centerTitle: true,
             ),
             body: Center(
@@ -30,7 +31,7 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                   const CircularProgressIndicator(),
                   const SizedBox(height: 16),
                   Text(
-                    'Analyzing your family answers…',
+                    context.l10n.familyQuizAnalyzing,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
@@ -46,7 +47,7 @@ class FamilyQuizResultsScreen extends StatelessWidget {
             backgroundColor: Colors.transparent,
             elevation: 0,
             automaticallyImplyLeading: false,
-            title: const Text('Your Family SoulMutts'),
+            title: Text(context.l10n.familyQuizYourResultsTitle),
             centerTitle: true,
           ),
           bottomNavigationBar: SafeArea(
@@ -71,7 +72,7 @@ class FamilyQuizResultsScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
-              child: const Text('Start a New Family Quiz'),
+              child: Text(context.l10n.familyQuizStartNew),
             ),
           ),
           body: FamilyQuizResultsBody(

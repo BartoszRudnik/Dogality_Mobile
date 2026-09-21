@@ -1,6 +1,8 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_offer.dart';
+import 'package:dogality/features/adoption/presentation/utils/adoption_localization.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_details_info_row.dart';
 import 'package:dogality/features/adoption/presentation/widgets/adoption_details_shelter_section.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -46,41 +48,74 @@ class AdoptionDetailsLoadedView extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   '${offer.city}, ${offer.region}',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.grey,
+                  ),
                 ),
                 const SizedBox(height: 16),
-                AdoptionDetailsInfoRow('Age', '${offer.ageYears} years. ${offer.ageMonths} months.'),
-                const AdoptionDetailsInfoRow('Gender', 'Male'),
-                const AdoptionDetailsInfoRow('Size', 'Medium'),
-                if (offer.breedTags.isNotEmpty) const AdoptionDetailsInfoRow('Breed', 'Golden Retriever'),
-                if (offer.temperamentTags.isNotEmpty) const AdoptionDetailsInfoRow('Temperament', 'Friendly'),
+                AdoptionDetailsInfoRow(
+                  context.l10n.adoptionAge,
+                  context.l10n.adoptionAgeValue(
+                    offer.ageYears,
+                    offer.ageMonths,
+                  ),
+                ),
+                AdoptionDetailsInfoRow(
+                  context.l10n.adoptionGender,
+                  offer.sex.localizedLabel(context),
+                ),
+                AdoptionDetailsInfoRow(
+                  context.l10n.adoptionSize,
+                  offer.size.localizedLabel(context),
+                ),
+                if (offer.breedTags.isNotEmpty)
+                  AdoptionDetailsInfoRow(
+                    context.l10n.adoptionBreed,
+                    offer.breedTags.join(', '),
+                  ),
+                if (offer.temperamentTags.isNotEmpty)
+                  AdoptionDetailsInfoRow(
+                    context.l10n.adoptionTemperament,
+                    offer.temperamentTags
+                        .map((tag) => localizedTemperamentTag(context, tag))
+                        .join(', '),
+                  ),
                 if (offer.description != null) ...[
                   const SizedBox(height: 16),
-                  Text('Description', style: theme.textTheme.titleMedium),
+                  Text(
+                    context.l10n.adoptionDescription,
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   Text(offer.description!),
                 ],
                 if (offer.healthNotes != null) ...[
                   const SizedBox(height: 16),
-                  Text('Health', style: theme.textTheme.titleMedium),
+                  Text(
+                    context.l10n.adoptionHealth,
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   Text(offer.healthNotes!),
                 ],
                 const SizedBox(height: 32),
-                if (offer.shelter != null) AdoptionDetailsShelterSection(shelter: offer.shelter),
+                if (offer.shelter != null)
+                  AdoptionDetailsShelterSection(shelter: offer.shelter),
               ]),
             ),
           ),
         ],
       ),
-      bottomNavigationBar: offer.shelter?.contactEmail != null || offer.shelter?.contactPhone != null
+      bottomNavigationBar:
+          offer.shelter?.contactEmail != null ||
+              offer.shelter?.contactPhone != null
           ? SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                 child: FilledButton.icon(
-                  onPressed: () => _contact(offer),
+                  onPressed: () => _contact(context, offer),
                   icon: const Icon(Icons.pets),
-                  label: const Text('Contact the shelter'),
+                  label: Text(context.l10n.adoptionContactShelter),
                 ),
               ),
             )
@@ -88,11 +123,17 @@ class AdoptionDetailsLoadedView extends StatelessWidget {
     );
   }
 
-  Future<void> _contact(AdoptionOffer offer) async {
+  Future<void> _contact(BuildContext context, AdoptionOffer offer) async {
     final email = offer.shelter?.contactEmail;
     final phone = offer.shelter?.contactPhone;
     if (email != null) {
-      final uri = Uri.parse('mailto:$email?subject=Adopcja: ${offer.dogName}');
+      final uri = Uri(
+        scheme: 'mailto',
+        path: email,
+        queryParameters: {
+          'subject': context.l10n.adoptionContactSubject(offer.dogName),
+        },
+      );
       if (await canLaunchUrl(uri)) await launchUrl(uri);
     } else if (phone != null) {
       final uri = Uri.parse('tel:$phone');

@@ -76,6 +76,7 @@ import 'package:dogality/features/history/domain/repositories/breeds_history_rep
 import 'package:dogality/features/history/domain/repositories/reports_history_repository.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/my_dogs/data/datasource/dog_remote_datasource.dart';
 import 'package:dogality/features/my_dogs/data/repository/dog_profile_repository_impl.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
@@ -150,20 +151,32 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<PDFGeneratorService>(PDFGeneratorService.new)
     ..registerLazySingleton<NonceService>(NonceService.new)
     ..registerLazySingleton<BreedsLocalDataSource>(
-      BreedsLocalDataSourceImpl.new,
+      () => BreedsLocalDataSourceImpl(
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+        analyticsService: sl<AnalyticsService>(),
+      ),
     )
     ..registerLazySingleton<BreedReportDatasource>(
       () => BreedReportRemoteDatasource(
         functions: sl(),
         firestore: sl(),
         auth: sl(),
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+        analyticsService: sl<AnalyticsService>(),
       ),
     )
     ..registerLazySingleton<ComparisonDataSource>(
-      () => ComparisonRemoteDataSource(functions: sl()),
+      () => ComparisonRemoteDataSource(
+        functions: sl(),
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+        analyticsService: sl<AnalyticsService>(),
+      ),
     )
     ..registerLazySingleton<TrainingLocalDataSource>(
-      () => const TrainingLocalDataSourceImpl(),
+      () => TrainingLocalDataSourceImpl(
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+        analyticsService: sl<AnalyticsService>(),
+      ),
     )
     ..registerLazySingleton<AdoptionRemoteDataSource>(
       () => AdoptionRemoteDataSourceImpl(
@@ -346,6 +359,7 @@ Future<void> initInjectionContainer() async {
       ),
     )
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
+    ..registerLazySingleton<LocaleCubit>(LocaleCubit.new)
     ..registerFactory<QuizCubit>(
       () => QuizCubit(
         totalQuestions: quizQuestions.length,

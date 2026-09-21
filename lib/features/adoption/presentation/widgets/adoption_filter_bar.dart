@@ -1,4 +1,6 @@
 import 'package:dogality/features/adoption/domain/entities/adoption_filter.dart';
+import 'package:dogality/features/adoption/presentation/utils/adoption_localization.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class AdoptionFilterBar extends StatelessWidget {
@@ -18,45 +20,49 @@ class AdoptionFilterBar extends StatelessWidget {
     final chips = <_FilterChipData>[
       if (filter.breedTag != null)
         _FilterChipData(
-          label: 'Breed: ${filter.breedTag}',
+          label: context.l10n.adoptionFilterBreed(filter.breedTag!),
           onDeleted: () => onFilterChanged(
             filter.copyWith(breedTag: null),
           ),
         ),
       if (filter.city != null)
         _FilterChipData(
-          label: 'City: ${filter.city}',
+          label: context.l10n.adoptionFilterCity(filter.city!),
           onDeleted: () => onFilterChanged(
             filter.copyWith(city: null),
           ),
         ),
       if (filter.region != null)
         _FilterChipData(
-          label: 'Region: ${filter.region}',
+          label: context.l10n.adoptionFilterRegion(filter.region!),
           onDeleted: () => onFilterChanged(
             filter.copyWith(region: null),
           ),
         ),
       if (filter.size != null)
         _FilterChipData(
-          label: 'Size: ${filter.size!.name}',
+          label: context.l10n.adoptionFilterSize(
+            filter.size!.localizedLabel(context),
+          ),
           onDeleted: () => onFilterChanged(
             filter.copyWith(size: null),
           ),
         ),
       if (filter.maxAgeYears != null)
         _FilterChipData(
-          label: 'Max age: ${filter.maxAgeYears} years',
+          label: context.l10n.adoptionFilterMaxAge(filter.maxAgeYears!),
           onDeleted: () => onFilterChanged(
             filter.copyWith(maxAgeYears: null),
           ),
         ),
       ...filter.temperamentTags.map(
         (tag) => _FilterChipData(
-          label: tag,
+          label: localizedTemperamentTag(context, tag),
           onDeleted: () => onFilterChanged(
             filter.copyWith(
-              temperamentTags: filter.temperamentTags.where((t) => t != tag).toList(),
+              temperamentTags: filter.temperamentTags
+                  .where((t) => t != tag)
+                  .toList(),
             ),
           ),
         ),
@@ -85,7 +91,7 @@ class AdoptionFilterBar extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.close, size: 20),
-            tooltip: 'Clear filters',
+            tooltip: context.l10n.adoptionClearFilters,
             onPressed: onClear,
           ),
         ],

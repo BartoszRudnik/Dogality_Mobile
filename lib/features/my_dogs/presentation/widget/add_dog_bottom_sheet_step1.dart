@@ -1,5 +1,6 @@
 import 'package:dogality/features/my_dogs/presentation/widget/breed_picker_sheet.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class AddDogBottomSheetStep1 extends StatelessWidget {
@@ -30,6 +31,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final selectedBreedLabel = selectedBreedId == 'mixed_unknown'
+        ? context.l10n.breedPickerMixed
+        : selectedBreedName;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -39,7 +43,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Breed',
+              context.l10n.addDogBreed,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -48,9 +52,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
             const SizedBox(height: 8),
             Semantics(
               button: true,
-              label: selectedBreedName == null
-                  ? 'Select breed'
-                  : 'Selected breed: $selectedBreedName',
+              label: selectedBreedLabel == null
+                  ? context.l10n.addDogSelectBreed
+                  : context.l10n.addDogSelectedBreed(selectedBreedLabel),
               child: GestureDetector(
                 onTap: () => _openBreedPicker(context),
                 child: Container(
@@ -63,8 +67,8 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          selectedBreedName ?? 'Select a breed',
-                          style: selectedBreedName == null
+                          selectedBreedLabel ?? context.l10n.addDogSelectBreed,
+                          style: selectedBreedLabel == null
                               ? theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 14,
@@ -86,7 +90,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'This profile is for',
+              context.l10n.addDogProfilePurpose,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -115,16 +119,16 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                   TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: false,
-                  label: Text('My dog'),
-                  icon: Icon(Icons.pets_outlined),
+                  label: Text(context.l10n.addDogMyDog),
+                  icon: const Icon(Icons.pets_outlined),
                 ),
                 ButtonSegment(
                   value: true,
-                  label: Text('Considering'),
-                  icon: Icon(Icons.favorite_border),
+                  label: Text(context.l10n.addDogConsidering),
+                  icon: const Icon(Icons.favorite_border),
                 ),
               ],
               selected: {isConsidering},
@@ -134,7 +138,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              "Dog's name",
+              context.l10n.addDogName,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -149,7 +153,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                 fontSize: 16,
               ),
               decoration: InputDecoration(
-                hintText: 'e.g. Buddy',
+                hintText: context.l10n.addDogExampleName,
                 hintStyle: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
@@ -170,8 +174,9 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                 ),
                 contentPadding: const EdgeInsets.all(16),
               ),
-              validator: (v) =>
-                  v == null || v.trim().isEmpty ? 'Enter a name' : null,
+              validator: (v) => v == null || v.trim().isEmpty
+                  ? context.l10n.addDogEnterName
+                  : null,
             ),
             const SizedBox(height: 24),
             SizedBox(
@@ -190,7 +195,7 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  'Next →',
+                  '${context.l10n.addDogNext} →',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,

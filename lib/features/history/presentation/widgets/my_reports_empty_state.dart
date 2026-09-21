@@ -1,4 +1,5 @@
 import 'package:dogality/features/history/presentation/cubit/reports_history_cubit.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,7 +15,7 @@ class MyReportsEmptyState extends StatelessWidget {
           Icon(Icons.folder_open, size: 80, color: Colors.grey[300]),
           const SizedBox(height: 16),
           Text(
-            'No reports unlocked yet',
+            context.l10n.historyNoReports,
             style: TextStyle(color: Colors.grey[600], fontSize: 16),
           ),
           const SizedBox(height: 24),
@@ -23,7 +24,7 @@ class MyReportsEmptyState extends StatelessWidget {
               await context.read<ReportsHistoryCubit>().loadReports();
             },
             icon: const Icon(Icons.refresh),
-            label: const Text('Refresh'),
+            label: Text(context.l10n.historyRefresh),
           ),
         ],
       ),

@@ -3,6 +3,7 @@ import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/screen/my_dogs_screen.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,7 +23,10 @@ class MyDogsPage extends StatelessWidget {
       builder: (context, userId) {
         if (userId == null) {
           return Scaffold(
-            appBar: AppBar(title: const Text('My Dogs'), centerTitle: true),
+            appBar: AppBar(
+              title: Text(context.l10n.myDogsTitle),
+              centerTitle: true,
+            ),
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
@@ -32,13 +36,13 @@ class MyDogsPage extends StatelessWidget {
                     const Text('🐾', style: TextStyle(fontSize: 56)),
                     const SizedBox(height: 16),
                     Text(
-                      'Your dog’s progress, in one place.',
+                      context.l10n.myDogsGuestTitle,
                       style: Theme.of(context).textTheme.titleLarge,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Save personalised training, daily routines and milestones for every dog you care about.',
+                    Text(
+                      context.l10n.myDogsGuestDescription,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 24),
@@ -49,10 +53,10 @@ class MyDogsPage extends StatelessWidget {
                               const LoginPage(analyticsSource: 'my_dogs'),
                         ),
                       ),
-                      child: const Text('Sign in to add your dog'),
+                      child: Text(context.l10n.myDogsSignIn),
                     ),
                     const SizedBox(height: 8),
-                    const Text('Your first dog and starter plan are free.'),
+                    Text(context.l10n.myDogsFirstDogFree),
                   ],
                 ),
               ),

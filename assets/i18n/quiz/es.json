@@ -1,0 +1,15 @@
+{
+  "living_space": {"title":"¿Dónde vivirá tu perro?","options":{"1":"Apartamento acogedor","3":"Casa con jardín pequeño","5":"Casa con jardín grande / finca"}},
+  "dog_size": {"title":"¿Qué tamaño de perro prefieres?","options":{"1":"Pequeño / de regazo (menos de 10 kg)","3":"Mediano (10–25 kg)","5":"Grande / gigante (más de 25 kg)"}},
+  "activity_level": {"title":"¿Qué tan activo eres los fines de semana?","options":{"1":"Netflix y relax (actividad baja)","3":"Paseos tranquilos (moderada)","5":"Senderismo / correr (actividad alta)"}},
+  "experience": {"title":"¿Qué experiencia tienes con perros?","options":{"1":"Será mi primer perro","3":"He tenido un perro antes","5":"Con experiencia / adiestrador"}},
+  "time_commitment": {"title":"¿Cuánto tiempo estará solo el perro cada día?","options":{"1":"Siempre conmigo (teletrabajo)","3":"Unas horas (4–6 h)","5":"Jornada laboral completa (8 h+)"}},
+  "trainability_preference": {"title":"¿Qué esperas del entrenamiento?","options":{"5":"Deseoso de complacer (fácil de entrenar)","1":"Pensador independiente (acepto el reto)"}},
+  "kids": {"title":"¿Hay niños pequeños en casa?","options":{"true":"Sí, bebés o niños pequeños","false":"No / solo niños mayores"}},
+  "climate": {"title":"¿Qué describe mejor el clima de tu zona?","options":{"1":"Mayormente caluroso / soleado","3":"Moderado / variable","5":"Inviernos fríos / con nieve"}},
+  "barking": {"title":"¿Qué importancia tiene para ti un perro tranquilo?","options":{"1":"Muy importante: necesito una raza silenciosa","5":"El ruido no me importa"}},
+  "grooming": {"title":"¿Cuánto tiempo tienes para cepillado y peluquería?","options":{"1":"Mínimo (lavar y listo)","5":"Puedo cepillar a diario / ir a la peluquería"}},
+  "hypoallergenic": {"title":"¿Tienes alergias o preocupación por la muda?","options":{"true":"Sí: necesito una raza hipoalergénica o con poca muda","false":"No: la muda no me preocupa"}},
+  "budget": {"title":"¿Cuál es tu presupuesto mensual para comida y veterinario?","options":{"1":"Económico (perro pequeño / saludable)","5":"Flexible / elevado"}},
+  "dog_role": {"title":"¿Cuál será el papel principal de tu perro?","options":{"1":"Compañero / mimoso","3":"Ambos: compañero activo y perro de familia","5":"Compañero activo / perro guardián"}}
+}

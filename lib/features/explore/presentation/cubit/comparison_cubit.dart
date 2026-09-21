@@ -27,11 +27,15 @@ class ComparisonCubit extends Cubit<ComparisonState> {
     String breed1,
     String breed2, {
     required String analyticsSource,
+    String? breed1Id,
+    String? breed2Id,
   }) async {
     emit(const ComparisonLoading());
     await _requestComparison(
       breed1: breed1,
       breed2: breed2,
+      breed1Id: breed1Id,
+      breed2Id: breed2Id,
       attempt: 1,
       analyticsSource: analyticsSource,
       showPaywallOnQuota: true,
@@ -42,6 +46,8 @@ class ComparisonCubit extends Cubit<ComparisonState> {
     String breed1,
     String breed2, {
     required String analyticsSource,
+    String? breed1Id,
+    String? breed2Id,
   }) async {
     emit(const ComparisonLoading(isPostPurchase: true));
 
@@ -56,6 +62,8 @@ class ComparisonCubit extends Cubit<ComparisonState> {
       final shouldRetry = await _requestComparison(
         breed1: breed1,
         breed2: breed2,
+        breed1Id: breed1Id,
+        breed2Id: breed2Id,
         attempt: attempt + 1,
         analyticsSource: analyticsSource,
         showPaywallOnQuota: false,
@@ -77,6 +85,8 @@ class ComparisonCubit extends Cubit<ComparisonState> {
     required int attempt,
     required String analyticsSource,
     required bool showPaywallOnQuota,
+    String? breed1Id,
+    String? breed2Id,
   }) async {
     await _analyticsService.logComparisonReportGenerationStarted(
       breedA: breed1,
@@ -85,7 +95,12 @@ class ComparisonCubit extends Cubit<ComparisonState> {
       source: analyticsSource,
     );
 
-    final result = await _repository.getComparison(breed1, breed2);
+    final result = await _repository.getComparison(
+      breed1,
+      breed2,
+      breed1Id: breed1Id,
+      breed2Id: breed2Id,
+    );
 
     switch (result) {
       case Success(value: final report):
@@ -131,9 +146,19 @@ class ComparisonCubit extends Cubit<ComparisonState> {
     }
   }
 
-  Future<void> checkAvailability(String breed1, String breed2) async {
+  Future<void> checkAvailability(
+    String breed1,
+    String breed2, {
+    String? breed1Id,
+    String? breed2Id,
+  }) async {
     try {
-      final report = await _repository.getUnlockedReport(breed1, breed2);
+      final report = await _repository.getUnlockedReport(
+        breed1,
+        breed2,
+        breed1Id: breed1Id,
+        breed2Id: breed2Id,
+      );
 
       if (report != null) {
         emit(ComparisonAvailable(report: report));

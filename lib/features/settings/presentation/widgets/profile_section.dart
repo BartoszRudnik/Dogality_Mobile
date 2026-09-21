@@ -8,6 +8,7 @@ import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/settings/presentation/widgets/anonymous_user_banner.dart';
 import 'package:dogality/features/settings/presentation/widgets/settings_page_settings_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -24,6 +25,7 @@ class ProfileSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final user = context.select<AuthCubit, UserEntity>(
       (cubit) => cubit.state.user,
     );
@@ -64,7 +66,7 @@ class ProfileSection extends StatelessWidget {
                         maxLines: 1,
                       ),
                       Text(
-                        'Account Secured',
+                        l10n.profileAccountSecured,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: Colors.green,
                         ),
@@ -77,29 +79,25 @@ class ProfileSection extends StatelessWidget {
           ),
           SettingsPageSettingsTile(
             icon: Icons.logout,
-            title: 'Log Out',
+            title: l10n.profileLogOut,
             iconColor: Colors.red,
             onTap: () async {
               final confirm = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog.adaptive(
-                  title: const Text(
-                    'Log Out?',
-                  ),
-                  content: const Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Text(
-                      'Are you sure you want to log out?',
-                    ),
+                  title: Text(l10n.profileLogOutTitle),
+                  content: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(l10n.profileLogOutDescription),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, false),
-                      child: const Text('Cancel'),
+                      child: Text(l10n.cancel),
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, true),
-                      child: const Text('Confirm'),
+                      child: Text(l10n.profileConfirm),
                     ),
                   ],
                 ),
@@ -112,7 +110,7 @@ class ProfileSection extends StatelessWidget {
           ),
           SettingsPageSettingsTile(
             icon: Icons.delete_outline,
-            title: 'Delete Account',
+            title: l10n.profileDeleteAccount,
             iconColor: Colors.red,
             onTap: () async {
               final authCubit = context.read<AuthCubit>();
@@ -124,23 +122,19 @@ class ProfileSection extends StatelessWidget {
               final confirm = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog.adaptive(
-                  title: const Text(
-                    'Delete Account?',
-                  ),
+                  title: Text(l10n.profileDeleteAccountTitle),
                   content: Padding(
                     padding: const EdgeInsets.all(8),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'This action is permanent and cannot be undone.',
-                        ),
+                        Text(l10n.profileDeleteAccountPermanent),
                         const SizedBox(height: 12),
                         Text(
                           hasActiveSubscription
-                              ? 'An active subscription was found. Cancel it in Apple Subscription Settings before deleting your account to avoid future charges.'
-                              : 'Deleting your Dogality account does not cancel Apple subscriptions. If you have one, cancel it in Apple Subscription Settings to avoid future charges.',
+                              ? l10n.profileActiveSubscriptionWarning
+                              : l10n.profileSubscriptionWarning,
                         ),
                         if (credits > 0) ...[
                           const SizedBox(height: 12),
@@ -163,8 +157,7 @@ class ProfileSection extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    'You have $credits unused credit${credits > 1 ? 's' : ''} '
-                                    'that will be permanently lost.',
+                                    l10n.profileUnusedCredits(credits),
                                   ),
                                 ),
                               ],
@@ -177,17 +170,17 @@ class ProfileSection extends StatelessWidget {
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, false),
-                      child: const Text('Cancel'),
+                      child: Text(l10n.cancel),
                     ),
                     TextButton(
                       onPressed: () => _openManageSubscriptions(context),
-                      child: const Text('Manage subscription'),
+                      child: Text(l10n.profileManageSubscription),
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, true),
-                      child: const Text(
-                        'Delete account',
-                        style: TextStyle(color: Colors.red),
+                      child: Text(
+                        l10n.profileDeleteAccount,
+                        style: const TextStyle(color: Colors.red),
                       ),
                     ),
                   ],
@@ -203,7 +196,7 @@ class ProfileSection extends StatelessWidget {
         if (user.reportCredits > 0 || user.hasUnlimitedComparisons) ...[
           const SizedBox(height: 24),
           Text(
-            'PURCHASES',
+            l10n.profilePurchases,
             style: theme.textTheme.labelSmall?.copyWith(
               color: Colors.grey,
             ),
@@ -213,14 +206,14 @@ class ProfileSection extends StatelessWidget {
             SettingsPageSettingsTile(
               icon: Icons.verified,
               iconColor: AppColors.primary,
-              title: 'Decision Bundle (Active)',
-              subtitle: 'Unlimited AI Comparisons',
+              title: l10n.profileDecisionBundleActive,
+              subtitle: l10n.profileUnlimitedComparisons,
               onTap: () {},
             ),
           if (user.reportCredits > 0)
             SettingsPageSettingsTile(
               icon: Icons.description_outlined,
-              title: 'Available Report Credits',
+              title: l10n.profileAvailableCredits,
               trailing: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -269,8 +262,8 @@ class ProfileSection extends StatelessWidget {
       if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not open Apple Subscription Settings.'),
+        SnackBar(
+          content: Text(context.l10n.profileManageSubscriptionError),
           behavior: SnackBarBehavior.fixed,
         ),
       );
@@ -285,16 +278,16 @@ class ProfileSection extends StatelessWidget {
       showDialog<void>(
         context: context,
         barrierDismissible: false,
-        builder: (_) => const AlertDialog.adaptive(
+        builder: (_) => AlertDialog.adaptive(
           content: Row(
             children: [
-              SizedBox(
+              const SizedBox(
                 width: 24,
                 height: 24,
                 child: CircularProgressIndicator(strokeWidth: 3),
               ),
-              SizedBox(width: 16),
-              Expanded(child: Text('Deleting your account…')),
+              const SizedBox(width: 16),
+              Expanded(child: Text(context.l10n.profileDeletingAccount)),
             ],
           ),
         ),
@@ -308,8 +301,8 @@ class ProfileSection extends StatelessWidget {
 
       Navigator.of(context, rootNavigator: true).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your account has been deleted.'),
+        SnackBar(
+          content: Text(context.l10n.profileAccountDeleted),
           behavior: SnackBarBehavior.fixed,
         ),
       );
@@ -319,12 +312,10 @@ class ProfileSection extends StatelessWidget {
       Navigator.of(context, rootNavigator: true).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'We could not delete your account. Check your connection and try again.',
-          ),
+          content: Text(context.l10n.profileDeleteAccountFailed),
           behavior: SnackBarBehavior.fixed,
           action: SnackBarAction(
-            label: 'Retry',
+            label: context.l10n.tryAgain,
             onPressed: () => unawaited(_deleteAccount(context, authCubit)),
           ),
         ),

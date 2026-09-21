@@ -10,6 +10,9 @@ class _FakeTrainingLocalDataSource implements TrainingLocalDataSource {
   final List<TrainingPlanModel> plans;
 
   @override
+  String get contentLocale => 'en';
+
+  @override
   Future<List<TrainingPlanModel>> getTrainingPlans() async => plans;
 }
 

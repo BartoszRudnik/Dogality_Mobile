@@ -1,0 +1,256 @@
+{
+  "settle_on_mat": {
+    "title": "Entspannen auf der Matte",
+    "description": "Bringe deinem Hund bei, auf einer Matte zu ruhen, statt herumzulaufen, zu winseln oder dir überallhin zu folgen.",
+    "sessions": {
+      "mat_001": {
+        "title": "Die Matte bedeutet Entspannung",
+        "tip": "Die Matte soll deinen Hund wie ein Magnet anziehen. Belohne seine Entscheidung, daraufzugehen.",
+        "steps": [
+          "Lege eine Matte oder eine kleine Decke in einem ruhigen Raum auf den Boden.",
+          "Sobald dein Hund sie ansieht, beschnuppert oder betritt, sage „Ja!“ und wirf ein Leckerli auf die Matte.",
+          "Belohne weiter jede Interaktion mit der Matte.",
+          "Bitte noch nicht um Sitz oder Platz. Lass die Neugier die Arbeit machen.",
+          "Wiederhole dies fünf Minuten lang, bis dein Hund bewusst zur Matte zurückkehrt.",
+          "Beende die Übung, solange dein Hund noch mehr möchte."
+        ]
+      },
+      "mat_002": {
+        "title": "Platz auf der Matte",
+        "tip": "Belohne niedriges, ruhiges Verhalten stärker als aufgeregte Bewegung.",
+        "steps": [
+          "Warte, bis dein Hund die Matte betritt.",
+          "Führe ihn bei Bedarf sanft ins Platz.",
+          "Sobald die Ellbogen die Matte berühren, sage „Ja!“ und belohne zwischen den Pfoten.",
+          "Gib die Leckerlis langsam, damit der Körper niedrig und ruhig bleibt.",
+          "Mache Pausen zwischen den Leckerlis, um entspanntes Liegen zu fördern.",
+          "Übe 10 erfolgreiche Platzsignale auf der Matte."
+        ]
+      },
+      "mat_003": {
+        "title": "Entspannung im Alltag",
+        "tip": "Das Ziel ist Ruhe, nicht Gehorsam um des Gehorsams willen.",
+        "steps": [
+          "Schicke oder führe deinen Hund auf die Matte, während du in der Nähe sitzt.",
+          "Belohne alle paar Sekunden, wenn er ruhig auf der Matte bleibt.",
+          "Vergrößere nach und nach die Zeit zwischen den Belohnungen.",
+          "Wenn dein Hund aufsteht, setze ruhig zurück und beginne erneut.",
+          "Übe, während du liest, arbeitest oder Kaffee trinkst.",
+          "Beende nach drei erfolgreichen ruhigen Minuten."
+        ]
+      }
+    }
+  },
+  "leash_pulling_basic": {
+    "title":"Nicht mehr an der Leine ziehen", "description":"Bringe deinem Hund bei, ruhig neben dir zu laufen, ohne zu ziehen.",
+    "sessions": {
+      "leash_001":{"title":"Stopp und warten","tip":"Stille ist die Botschaft. Wiederhole keine Kommandos.","steps":["Lege die Leine an und gehe in einen ruhigen Bereich mit wenigen Ablenkungen.","Beginne in normalem Tempo zu laufen.","Sobald dein Hund zieht, bleib vollständig stehen. Ziehe nicht an der Leine und sprich nicht.","Warte still, bis die Leine locker wird und dein Hund zu dir schaut.","Sobald sie locker ist, sage „Ja!“ und gehe als Belohnung weiter.","Wiederhole 10 Mal. Ende mit einem Erfolg."]},
+      "leash_002":{"title":"Richtungswechsel","tip":"Du wirst unvorhersehbar – dein Hund muss auf dich achten.","steps":["Gehe mit deinem Hund an lockerer Leine.","Dreh dich ohne Vorwarnung in die entgegengesetzte Richtung.","Folgt er ohne Ziehen, sage „Ja!“ und gib ein Leckerli.","Zieht er, halte an, warte auf lockere Leine und versuche es erneut.","Mache 15 Richtungswechsel in 5 Minuten.","Beende die Einheit mit einer Minute ruhigem Gehen."]},
+      "leash_003":{"title":"Magisches Fuß","tip":"Gib Leckerlis an deiner Hüfte, um das Muskelgedächtnis für die Fußposition aufzubauen.","steps":["Halte ein Leckerli an deiner linken Hüfte, Hund links neben dir.","Sage einmal „Fuß“ und beginne zu gehen.","Gib alle 3–4 Schritte ein Leckerli, solange dein Hund an deiner Hüfte bleibt.","Wenn er nach vorn zieht, halte an, setze zurück und beginne erneut.","Übe 5 Minuten in 30-Sekunden-Abschnitten.","Beende mit einem Jackpot: 3 Leckerlis nacheinander für ein perfektes Fuß."]},
+      "leash_004":{"title":"Blickkontakt belohnen","tip":"Ein Blick zurück zu dir ist eine Wahl, die sich lohnt.","steps":["Gehe in einem ruhigen Bereich an lockerer Leine.","Jedes Mal, wenn dein Hund dich von selbst ansieht, sage „Ja!“ und belohne an deinem Bein.","Gehe nach der Belohnung weiter, damit Blickkontakt den Spaziergang nicht beendet.","Wenn die Leine straff wird, halte an und warte auf Lockerheit.","Sammle 15 freiwillige Blickkontakte."]},
+      "leash_005":{"title":"Schnüffelpausen auf Signal","tip":"Erlaubte Schnüffelpausen machen höfliches Gehen leichter.","steps":["Geht gemeinsam 10 Schritte an lockerer Leine.","Sage „geh schnüffeln“ und lass deinen Hund kurz erkunden.","Rufe ihn mit einem Leckerli an deiner Hüfte zurück an deine Seite.","Setze den lockeren Spaziergang für weitere 10 Schritte fort.","Wiederhole 6 ruhige Geh-und-Schnüffel-Zyklen."]},
+      "leash_006":{"title":"An einer leichten Ablenkung vorbeigehen","tip":"Abstand macht Übung möglich; wähle zuerst eine leichte Ablenkung.","steps":["Wähle einen ruhigen Weg mit einer leichten Ablenkung in angenehmem Abstand.","Bevor dein Hund zieht, gib ein Leckerli an deiner Hüfte und gehe weiter.","Belohne alle paar Schritte, solange die Leine locker bleibt.","Fixiert er sich, mache eine sanfte Kehrtwende und schaffe mehr Abstand.","Beende nach 5 entspannten Vorbeigängen."]},
+      "leash_007":{"title":"Dein echter Spaziergang","tip":"Fortschritt ist ein ruhigerer Spaziergang, nicht jede Sekunde perfektes Fuß.","steps":["Mache euren üblichen kurzen Spaziergang mit Stopp-und-Warten, Blickkontakten und Schnüffelpausen.","Belohne die ersten lockeren Schritte häufig.","Wähle einen schwierigen Moment und erleichtere ihn durch mehr Abstand oder Richtungswechsel.","Bemerke eine Verbesserung seit Tag eins und feiere sie.","Beende den Spaziergang, bevor einer von euch frustriert ist."]}
+    }
+  },
+  "calm_greetings": {
+    "title":"Ruhige Begrüßungen", "description":"Stoppe das Anspringen von Gästen und bringe deinem Hund höfliches Begrüßen bei.",
+    "sessions": {
+      "greetings_001":{"title":"Vier Pfoten auf dem Boden","tip":"Jede Person im Haushalt muss diese Regel befolgen. Unstimmigkeit bremst den Fortschritt.","steps":["Gehe ruhig auf deinen Hund zu.","Springt er hoch, dreh dich sofort weg. Kein Blickkontakt, keine Berührung.","Sobald alle vier Pfoten den Boden berühren, dreh dich um, geh in die Hocke und lobe ruhig.","Springt er erneut, dreh dich wieder sofort weg.","Wiederhole, bis er versteht: vier Pfoten bedeuten Aufmerksamkeit, Springen bringt nichts.","Übe 10 Annäherungen."]},
+      "greetings_002":{"title":"Sitz zum Begrüßen","tip":"Sitzen ist körperlich unvereinbar mit Springen. Nutze das.","steps":["Gehe mit einem versteckten Leckerli in der Hand auf deinen Hund zu.","Bevor er springen kann, bitte um „Sitz“.","Setzt er sich, belohne sofort und schenke ruhige Zuwendung.","Springt er vor dem Sitzen, setze zurück. Warte und frage erneut.","Reduziere das Leckerli schrittweise und nutze Berührung als Belohnung.","Mache 15 Wiederholungen, wenn möglich mit verschiedenen Haushaltsmitgliedern."]},
+      "greetings_003":{"title":"Die Türübung","tip":"Übung erleichtert den echten Moment. Spiele bei Bedarf die Türklingel nach.","steps":["Klingele an deiner eigenen Tür oder klopfe.","Dein Hund wird wahrscheinlich reagieren – warte, bis er sich beruhigt.","Bitte um Sitz, bevor du die Tür öffnest.","Öffne sie einen Spalt. Hält er Sitz, öffne weiter.","Bricht er ab, schließe die Tür, setze zurück und versuche es erneut.","Wiederhole 8 Mal, bis Sitz an der Tür automatisch wird."]}
+    }
+  },
+  "separation_anxiety_intro": {
+    "title":"Grundlagen des Alleinbleibens", "description":"Hilf deinem Hund, sich sicher und ruhig zu fühlen, wenn er allein bleibt.",
+    "sessions": {
+      "separation_001":{"title":"Kurze Abgänge","tip":"Keine großen Abschiedsrituale – sie verstärken Angst. Geh ruhig, als wäre es nichts Besonderes.","steps":["Bereite einen Kong oder Kauartikel mit etwas Leckerem vor.","Gib ihn deinem Hund und verlasse sofort für 10 Sekunden den Raum.","Komm ruhig zurück und mache kein großes Ereignis daraus.","Wiederhole und erhöhe langsam: 30 Sekunden, 1 Minute, 2 Minuten.","Höre vor Anzeichen von Stress auf. Beende, solange dein Hund noch ruhig ist.","Mache heute 5 Wiederholungen."]},
+      "separation_002":{"title":"Einen sicheren Ort aufbauen","tip":"Box oder Matte soll ein Ort sein, den dein Hund selbst wählt – niemals eine Strafe.","steps":["Bestimme einen festen Ort: Box, Matte oder Ecke.","Wirf über den Tag verteilt zufällig Leckerlis dorthin, ohne etwas zu verlangen.","Lass deinen Hund selbst hineingehen und erkunden.","Wenn er gern hineingeht, füge ein Signalwort wie „Platz“ oder „Körbchen“ hinzu.","Füttere heute eine Mahlzeit in diesem Bereich.","Zwinge ihn niemals hinein."]},
+      "separation_003":{"title":"Abgangssignale","tip":"Schlüssel und Mantel sollen nichts Besonderes bedeuten, nicht Panik.","steps":["Nimm deine Schlüssel und setz dich wieder hin. Geh nicht.","Wiederhole 10 Mal, bis dein Hund nicht mehr auf die Schlüssel reagiert.","Zieh nun deinen Mantel an und setz dich hin. Geh weiterhin nicht.","Wiederhole bis zu einer neutralen Reaktion.","Zum Schluss Mantel an, Schlüssel nehmen, 30 Sekunden hinausgehen und zurückkommen.","Belohne bei der Rückkehr großzügig Ruhe, nicht das Wiedersehen."]}
+    }
+  },
+  "barking_control": {
+    "title":"Ruhe auf Signal", "description":"Bringe deinem Hund bei, auf Bitte mit dem Bellen aufzuhören.",
+    "sessions": {
+      "barking_001":{"title":"Zuerst Bellen beibringen","tip":"Du kannst Ruhe nicht lehren, ohne vorher Bellen zu lehren. Das klingt widersinnig, stimmt aber.","steps":["Finde heraus, was Bellen auslöst: Klingel, Klopfen oder ein Spielzeug.","Löse das Bellen absichtlich aus. Lass deinen Hund 2–3 Mal bellen.","Sage einmal ruhig „Ruhe“ und halte dann ein Leckerli an die Nase.","Er wird zum Schnüffeln aufhören. In dem Moment der Stille: „Ja!“ und Leckerli.","Verlängere die Stille vor der Belohnung schrittweise.","Mache 10 Wiederholungen."]},
+      "barking_002":{"title":"Ruhe bleibt ruhig","tip":"Belohne die Fortsetzung der Stille, nicht nur den ersten ruhigen Moment.","steps":["Löse das Bellen aus. Sage einmal „Ruhe“.","Wenn dein Hund aufhört, beginne still zu zählen.","Belohne nach 2 Sekunden Stille, dann nach 4 und 8.","Bellt er vor der Belohnung wieder, setze ohne Strafe zurück.","Ziel: 10 Sekunden Ruhe auf Signal am Ende der Einheit.","Mache 12 Wiederholungen."]},
+      "barking_003":{"title":"Ruhe im echten Leben","tip":"Übe am tatsächlichen Auslöser: Fenster, Tür oder Zaun.","steps":["Stell dich in die Nähe des Auslösers, etwa einer Tür oder eines Fensters.","Wenn Bellen beginnt, sage einmal „Ruhe“.","Belohne den ersten stillen Moment – warte noch nicht auf perfekte Dauer.","Fordere vor der Belohnung schrittweise mehr Stille.","Kann dein Hund nicht aufhören, verringere die Intensität des Auslösers.","8 erfolgreiche „Ruhe“-Reaktionen beenden die Einheit."]}
+    }
+  },
+  "impulse_control_basic": {
+    "title":"Grundlagen der Impulskontrolle", "description":"Bringe deinem Hund bei, vor Greifen, Losspringen oder Losstürmen innezuhalten und nachzudenken.",
+    "sessions": {
+      "impulse_001":{"title":"Warte, bis die Hand aufgeht","tip":"Selbstkontrolle beginnt, wenn dein Hund lernt, dass Drängen nie funktioniert.","steps":["Lege ein Leckerli in deine geschlossene Faust und lass deinen Hund sie untersuchen.","Bleib still und ruhig, während er deine Hand leckt, betastet oder anstupst.","Sobald er auch nur etwas zurückweicht, sage „Ja!“ und öffne die Hand.","Stürzt er zum Leckerli, schließe die Hand wieder.","Wiederhole, bis er schnell versteht, dass Zurückweichen Belohnungen erscheinen lässt.","Übe 15 Wiederholungen."]},
+      "impulse_002":{"title":"Geduld am Napf","tip":"Das Absenken des Napfs ist die Belohnung. Hast macht ihn wieder verschwinden.","steps":["Bereite den Futternapf vor und halte ihn auf Brusthöhe.","Senke ihn langsam zum Boden.","Springt dein Hund oder drängt vor, hebe ihn sofort wieder hoch.","Senke ihn nur wieder ab, wenn dein Hund ruhiger ist.","Stelle den Napf erst ab, wenn er ohne Vorstürmen warten kann.","Übe 5 ruhige Napfplatzierungen."]},
+      "impulse_003":{"title":"Pause an der Tür","tip":"Ein Hund, der an der Tür pausieren kann, ist überall leichter zu führen.","steps":["Gehe mit deinem angeleinten Hund zu einer geschlossenen Tür.","Greife zur Klinke und beginne, die Tür langsam zu öffnen.","Stürmt dein Hund vor, schließe die Tür wieder.","Macht er eine Pause, sage „Ja!“ und öffne etwas weiter.","Lass ihn nur durch, wenn er ruhig bleibt.","Wiederhole 10 Mal an verschiedenen Türen."]}
+    }
+  },
+  "door_manners": {
+    "title":"Gute Manieren an der Tür", "description":"Bringe deinem Hund bei, nicht durch Türen zu stürmen und vor dem Herausgehen ruhig zu warten.",
+    "sessions": {
+      "door_001":{"title":"Tür einen Spalt öffnen","tip":"Die sich öffnende Tür ist die Belohnung. Ruhe hält sie offen.","steps":["Leine deinen Hund an und stell dich an die Tür.","Beginne, die Tür nur einen kleinen Spalt zu öffnen.","Bewegt sich dein Hund vor, schließe sie sofort.","Bleibt er zurück oder zögert, sage „Ja!“ und öffne etwas weiter.","Wiederhole, bis dein Hund versteht, dass Hast Türen schließt.","Mache 10 Wiederholungen."]},
+      "door_002":{"title":"Am Übergang warten","tip":"Bring deinem Hund bei, dass die Linie an der Tür wirklich zählt.","steps":["Öffne die Tür halb, während dein Hund drinnen wartet.","Markiere und belohne jede Pause vor dem Überschreiten der Schwelle.","Geht dein Hund unaufgefordert durch, führe ihn ruhig zurück und setze zurück.","Baue langsam eine Pause von 2–3 Sekunden auf.","Halte deinen Körper ruhig und berechenbar.","Übe 10 saubere Wiederholungen."]},
+      "door_003":{"title":"Durch die Tür auf Freigabe","tip":"Ein Freigabewort macht die Regel klar: erst warten, dann gehen.","steps":["Bitte deinen Hund, an der offenen Tür zu pausieren.","Zähle still bis zwei.","Sage ein Freigabewort wie „okay“ und geht gemeinsam hindurch.","Bricht er früh los, setze ohne Frust zurück.","Belohne besonders ruhige Ausgänge großzügig.","Übe wenn möglich an Haustür, Gartentor und Box."]}
+    }
+  },
+  "confidence_builder": {
+    "title":"Selbstvertrauen aufbauen", "description":"Hilf sensiblen oder vorsichtigen Hunden, sich sicherer, mutiger und neugieriger zu fühlen.",
+    "sessions": {
+      "confidence_001":{"title":"Leichte Erfolge","tip":"Selbstvertrauen wächst durch Erfolg, nicht durch Druck.","steps":["Beginne mit 3 Signalen, die dein Hund bereits gut kennt.","Belohne jeden Erfolg großzügig mit Lob und Leckerlis.","Halte deine Stimme ruhig und fröhlich.","Führe heute nichts Schwieriges ein.","Das Ziel ist, dass dein Hund sich kompetent und erfolgreich fühlt.","Beende nach 5 Minuten leichter Erfolge."]},
+      "confidence_002":{"title":"Etwas Neues erkunden","tip":"Lass den Hund Neugier wählen. Erzwinge niemals Annäherung.","steps":["Lege einen neuen, nicht beängstigenden Gegenstand in den Raum, etwa einen Karton oder Schirm auf den Boden.","Lass deinen Hund ihn aus der Entfernung bemerken.","Belohne jeden Blick, Schritt darauf zu oder jedes Schnüffeln.","Weicht dein Hund zurück, ist das in Ordnung: nimm Druck heraus und belohne weiter Beobachtung.","Lass ihn in seinem Tempo erkunden.","Beende, bevor er sich überfordert fühlt."]},
+      "confidence_003":{"title":"Selbstvertrauens-Spaziergang","tip":"Kurze erfolgreiche Ausflüge sind besser als lange stressige.","steps":["Nimm deinen Hund in eine ruhige Umgebung mit Platz für freie Bewegung.","Belohne freiwillige Check-ins und neugieriges Schnüffeln.","Lass deinen Hund wenn möglich das Tempo wählen.","Meide vorerst volle oder laute Orte.","Geh, solange dein Hund sich noch wohlfühlt.","Feiere ruhigen Mut, nicht erzwungene Konfrontation."]}
+    }
+  },
+  "polite_passing": {
+    "title":"Höflich vorbeigehen", "description":"Bringe deinem Hund bei, beim Vorbeigehen an Menschen, Hunden, Fahrrädern oder Ablenkungen ruhig zu bleiben.",
+    "sessions": {
+      "passing_001":{"title":"Auslöser markieren","tip":"Abstand ist dein Freund. Beginne weit genug entfernt, damit dein Hund noch denken kann.","steps":["Entdecke eine leichte Ablenkung in angenehmem Abstand.","Sobald dein Hund sie bemerkt, sage „Ja!“ und gib ein Leckerli.","Wiederhole jedes Mal, wenn er den Auslöser ruhig ansieht.","Wird dein Hund zu aufgeregt, schaffe sofort mehr Abstand.","Dein Ziel ist ruhiges Wahrnehmen, nicht perfekter Gehorsam.","Mache 10 erfolgreiche Auslöser-Markieren-Belohnen-Wiederholungen."]},
+      "passing_002":{"title":"Schauen und zurückschauen","tip":"Der Erfolg ist die erneute Verbindung mit dir nach dem Wahrnehmen der Welt.","steps":["Stell dich weit entfernt von einem vorbeigehenden Auslöser auf.","Lass deinen Hund ihn kurz ansehen.","Sobald er wieder zu dir schaut, sage „Ja!“ und belohne.","Kann er sich nicht lösen, ist der Auslöser zu nah.","Halte Wiederholungen kurz und leicht.","Übe 5 Minuten."]},
+      "passing_003":{"title":"Ruhig vorbeigehen","tip":"Bewegung macht es schwieriger. Verringere bei Bedarf die Schwierigkeit.","steps":["Gehe parallel zu einer leichten Ablenkung in sicherem Abstand.","Belohne deinen Hund, wenn er sich beim Gehen bei dir eincheckt.","Bleibt er ruhig, verringere den Abstand schrittweise etwas.","Spann er sich an, gehe in einem Bogen weg und schaffe Raum.","Halte die Leine locker und deine Stimme neutral.","Beende nach 6 ruhigen Vorbeigängen."]}
+    }
+  },
+  "place_command_basic": {
+    "title":"„Platz“-Kommando", "description":"Bringe deinem Hund bei, zu einem bestimmten Ort zu gehen und dort ruhig zu bleiben, bis du ihn freigibst.",
+    "sessions": {
+      "place_001":{"title":"Geh auf deinen Platz","tip":"Der Platz soll klar und lohnend werden, bevor du Dauer verlangst.","steps":["Wähle ein Bett, eine Matte oder eine niedrige Plattform als Ziel.","Führe deinen Hund mit einem Leckerli darauf.","Sobald alle vier Pfoten darauf sind, sage „Ja!“ und belohne.","Gib ihn frei, den Platz zu verlassen, und wiederhole.","Halte Wiederholungen schnell und klar.","Übe 15 Wiederholungen."]},
+      "place_002":{"title":"Signal hinzufügen","tip":"Sage das Signal vor der Bewegung, sobald das Muster klar ist.","steps":["Zeige auf den Platz und sage einmal „Platz“.","Führe bei Bedarf und belohne dann auf Matte oder Bett.","Mache vor der Freigabe eine kurze Pause.","Verringere die Führung nach und nach.","Belohne schnelle, sichere Reaktionen großzügig.","Übe 12 Wiederholungen."]},
+      "place_003":{"title":"Dauer aufbauen","tip":"Belohne ruhiges Bleiben, nicht nur das Ankommen.","steps":["Schicke deinen Hund auf den Platz.","Warte 2 Sekunden und belohne dort.","Erhöhe schrittweise auf 5, dann 10 Sekunden.","Verlässt er den Platz früh, setze ruhig zurück und erleichtere.","Füge am Ende ein Freigabewort hinzu.","Beende nach 5 starken Haltephasen."]}
+    }
+  },
+  "recall_basic": {
+    "title":"Zuverlässiger Rückruf", "description":"Bringe deinem Hund bei, jedes Mal zuverlässig zu dir zu kommen, wenn du ihn rufst.",
+    "sessions": {
+      "recall_001":{"title":"Die beste Party","tip":"Zu dir zu kommen soll immer das Beste sein, was deinem Hund passiert.","steps":["Bereite 10 kleine, besonders gute Leckerli vor, etwa Huhn oder Käse.","Rufe den Namen deines Hundes und dann fröhlich „Komm!“.","Sobald er sich auf dich zubewegt, lobe ihn weiter begeistert.","Bei dir angekommen gibt es eine kleine Leckerli-Party: fünf Stück nacheinander und viel Lob.","Rufe „Komm“ heute nie für etwas Unangenehmes.","Wiederhole es 10-mal im Haus, bevor du draußen übst."]},
+      "recall_002":{"title":"Rückruf an der Schleppleine","tip":"Die Schleppleine gibt Freiheit, ohne dass dein Hund dich ignorieren kann.","steps":["Befestige eine 5- bis 10-Meter-Schleppleine am Geschirr.","Lass deinen Hund frei schnüffeln und erkunden.","Wenn er abgelenkt ist, rufe einmal fröhlich „Komm!“.","Reagiert er nach drei Sekunden nicht, hole die Leine sanft ein.","Kommt er an, folgt jedes Mal eine große Leckerli-Party.","Übe acht Rückrufe und höre auf, bevor ihm langweilig wird."]},
+      "recall_003":{"title":"Das Weglaufspiel","tip":"Hunde jagen gern. Nutze diesen Instinkt gegen Ablenkung.","steps":["Rufe „Komm!“ und drehe dich sofort um, um von deinem Hund wegzulaufen.","Dein Hund soll dir folgen; belohne seinen Jagdinstinkt.","Wenn er dich erreicht, feiere mit Leckerli und großem Lob.","Übe in einem sicher eingezäunten Bereich.","Mache 10 Wiederholungen und wechsle jedes Mal die Richtung.","Setze dich zum Schluss auf den Boden; dein Hund soll zu dir kommen."]},
+      "recall_004":{"title":"Halsband bedeutet Leckerli","tip":"Ein Rückruf ist erst komplett, wenn du deinen Hund sicher festhalten kannst.","steps":["Rufe deinen Hund drinnen aus wenigen Schritten Entfernung.","Bei dir angekommen berührst du sanft sein Halsband und gibst dann ein Leckerli.","Gib ihn sofort wieder zum Spielen oder Schnüffeln frei.","Halte die Berührung leicht und kurz, damit sie nichts Unangenehmes ankündigt.","Übe 10 fröhliche Rückrufe mit Halsbandberührung."]},
+      "recall_005":{"title":"Pingpong-Rückruf","tip":"Mit zwei Menschen wird der Rückruf zu einem lustigen Fangspiel mit vielen leichten Erfolgen.","steps":["Stellt euch mit einer zweiten Person in sicherem Abstand gegenüber.","Eine Person ruft einmal, belohnt das Ankommen, dann ruft die andere.","Halte den Abstand so leicht, dass dein Hund sofort Erfolg hat.","Nutze unterschiedliche Leckerli nur, wenn dein Hund mehr Motivation braucht.","Macht 12 Hin-und-her-Rückrufe."]},
+      "recall_006":{"title":"Weg vom Schnüffeln","tip":"Tritt noch nicht gegen den stärksten Geruch an; beginne mit einer leichten Ablenkung.","steps":["Nutze die Schleppleine an einem ruhigen Ort draußen.","Lass deinen Hund kurz schnüffeln und rufe dann einmal fröhlich.","Geh rückwärts, sobald er sich umdreht, und belohne großzügig bei dir.","Gib ihn nach der Belohnung wieder zum Schnüffeln frei.","Übe sechs leichte Rückrufe aus mildem Schnüffeln."]},
+      "recall_007":{"title":"Dein Rückruf-Check","tip":"Schütze das Signal: Wenn Erfolg unwahrscheinlich ist, nutze die Schleppleine und mach es leichter.","steps":["Wähle drei vertraute Orte mit wenig Ablenkung.","Bitte an jedem Ort um einen Rückruf und belohne jeden Erfolg.","Berühre kurz das Halsband und gib deinen Hund dann wieder zu etwas Schönem frei.","Ist ein Ort schwer, geh näher heran und hilf mit der Leine statt das Signal zu wiederholen.","Beende mit dem leichtesten Rückruf und einer Leckerli-Party."]}
+    }
+  },
+  "leave_it_basic": {
+    "title":"Lass es", "description":"Bringe deinem Hund bei, Dinge auf Signal zu ignorieren und sich für dich zu entscheiden.",
+    "sessions": {
+      "leaveit_001":{"title":"Geschlossene Hand","tip":"Eine ruhige Hand und gutes Timing machen das Signal verständlich.","steps":["Nimm ein Leckerli in die geschlossene Faust und halte sie deinem Hund hin.","Er wird schnüffeln, lecken oder mit der Pfote daran gehen.","Warte still auf den ersten Moment, in dem er sich zurückzieht.","Sage „Ja!“ und gib ein anderes Leckerli aus der anderen Hand.","Öffne die Faust erst, wenn er zuverlässig wegschaut.","Übe 10 kurze Wiederholungen."]},
+      "leaveit_002":{"title":"Offene Hand","tip":"Dein Hund gewinnt, wenn er die Versuchung liegen lässt und dich anschaut.","steps":["Lege ein Leckerli auf deine offene Handfläche.","Sage einmal „Lass es“ und schließe die Hand, wenn er danach geht.","Bleibt er weg, markiere und belohne aus der anderen Hand.","Erhöhe die Zeit mit offener Hand langsam auf drei Sekunden.","Halte deine Stimme ruhig und wiederhole das Signal nicht.","Beende nach acht guten Entscheidungen."]},
+      "leaveit_003":{"title":"Leckerli auf dem Boden","tip":"Sichere den Erfolg: Decke das Leckerli bei Bedarf mit deinem Fuß ab.","steps":["Lege ein Leckerli auf den Boden und sichere es mit deiner Hand oder deinem Fuß.","Sage „Lass es“ einmal, bevor dein Hund daran kommt.","Schaut er weg oder zu dir, markiere und belohne aus deiner Hand.","Lässt er es zuverlässig liegen, entferne die Abdeckung kurz.","Wenn er zugreift, decke ruhig wieder ab und mache es leichter.","Übe sechs erfolgreiche Wiederholungen."]}
+    }
+  },
+  "drop_it_basic": {
+    "title":"Gib aus", "description":"Bringe deinem Hund bei, Gegenstände ruhig loszulassen und dadurch etwas Besseres zu bekommen.",
+    "sessions": {
+      "dropit_001":{"title":"Tauschgeschäft","tip":"Zeige deinem Hund, dass Loslassen nicht bedeutet, dass der Spaß endet.","steps":["Gib deinem Hund ein langweiliges Spielzeug zum Halten.","Halte ein hochwertiges Leckerli direkt an seine Nase.","Sobald er das Spielzeug fallen lässt, sage „Aus“ und gib das Leckerli.","Heb das Spielzeug auf und gib es ihm zurück.","Wiederhole den Ablauf ruhig und ohne Ziehen.","Übe 10 Tauschgeschäfte."]},
+      "dropit_002":{"title":"Signal vor dem Tausch","tip":"Das Wort kommt, bevor das Leckerli sichtbar wird.","steps":["Gib deinem Hund wieder ein Spielzeug.","Sage einmal „Aus“ und warte eine Sekunde.","Zeige erst dann das Leckerli als Hilfe.","Lässt dein Hund los, belohne und gib das Spielzeug zurück.","Wenn er nicht loslässt, mach den Tausch leichter statt zu wiederholen.","Übe acht erfolgreiche Wiederholungen."]},
+      "dropit_003":{"title":"Mit Bewegung üben","tip":"Übe nur mit sicheren Gegenständen, die dein Hund gern hergibt.","steps":["Spiele kurz Zerrspiel mit einem weichen Spielzeug.","Halte still, sage „Aus“ und warte auf das Loslassen.","Markiere das Loslassen, belohne und starte das Spiel wieder.","Variiere langsam die Dauer des Spiels vor dem Signal.","Beende bei einem besonders guten Loslassen.","Mache sechs ruhige Wiederholungen."]}
+    }
+  },
+  "focus_basic": {
+    "title":"Fokus auf dich", "description":"Baue eine verlässliche Aufmerksamkeit auf, damit dein Hund dich auch bei Ablenkung wahrnimmt.",
+    "sessions": {
+      "focus_001":{"title":"Name bedeutet Blick","tip":"Belohne den Blickkontakt, nicht das Wiederholen des Namens.","steps":["Warte, bis dein Hund in deiner Nähe entspannt ist.","Sage seinen Namen einmal in ruhigem Ton.","Schaut er dich an, markiere sofort und belohne.","Reagiert er nicht, warte kurz statt den Namen zu wiederholen.","Mach die Übung in einem ruhigen Raum leicht.","Sammle 15 gute Blickkontakte."]},
+      "focus_002":{"title":"Handtarget","tip":"Ein klares Ziel gibt deinem Hund etwas Einfaches, auf das er sich konzentrieren kann.","steps":["Halte deine offene Hand wenige Zentimeter vor die Nase deines Hundes.","Berührt er sie, markiere und belohne.","Wiederhole, bis er die Hand sofort anstupst.","Bewege deine Hand langsam nach links und rechts.","Belohne jedes Folgen ohne Ziehen an der Leine.","Übe 12 kurze Wiederholungen."]},
+      "focus_003":{"title":"Schau mich an","tip":"Das Signal soll freundlich sein, nicht eine Forderung nach langem Starren.","steps":["Halte ein Leckerli neben dein Gesicht.","Sobald dein Hund in deine Augen schaut, sage „Schau“ und belohne.","Verlängere den Blickkontakt auf eine, dann zwei Sekunden.","Gib die Belohnung tief, damit er entspannt bleibt.","Wenn er wegschaut, beginne einfach neu.","Übe zehn lockere Wiederholungen."]},
+      "focus_004":{"title":"Fokus in Bewegung","tip":"Bewegung ist eine leichte Ablenkung; belohne das freiwillige Einchecken.","steps":["Gehe in einem ruhigen Raum langsam los.","Sage den Namen deines Hundes einmal, während ihr geht.","Schaut er dich an, markiere und belohne neben deinem Bein.","Ändere sanft die Richtung und belohne, wenn er mitkommt.","Halte die Einheit kurz und fröhlich."]},
+      "focus_005":{"title":"Leichte Ablenkung","tip":"Füge nur eine Ablenkung hinzu, die dein Hund gut bewältigen kann.","steps":["Lege ein neutrales Spielzeug einige Meter entfernt hin.","Bitte um einen Blickkontakt, bevor dein Hund dorthin geht.","Belohne die Entscheidung für dich großzügig.","Ist das Spielzeug zu schwer, vergrößere den Abstand.","Beende nach acht erfolgreichen Blickkontakten."]},
+      "focus_006":{"title":"Draußen einchecken","tip":"Draußen gilt: erst Distanz schaffen, dann um Aufmerksamkeit bitten.","steps":["Wähle einen ruhigen Ort draußen mit viel Abstand zu Reizen.","Warte auf einen freiwilligen Blick deines Hundes und belohne ihn.","Nutze sein Signal nur einmal, wenn er entspannt ist.","Mache nach jeder Belohnung eine kleine Schnüffelpause.","Übe sechs leichte Wiederholungen."]},
+      "focus_007":{"title":"Dein Fokus-Check","tip":"Ein guter Fokusplan endet mit vielen leichten Erfolgen.","steps":["Beginne im Haus mit drei einfachen Blickkontakten.","Übe danach drei Handtargets in Bewegung.","Mache draußen drei leichte Eincheck-Momente.","Wird es schwer, reduziere sofort die Ablenkung.","Beende mit Lob und einer entspannten Schnüffelpause."]}
+    }
+  },
+  "quiet_home_basics": {
+    "title":"Ruhiges Zuhause", "description":"Etabliere kleine, machbare Routinen für einen ruhigeren Alltag zu Hause.",
+    "sessions": {
+      "quietbasic_001":{"title":"Ruheplatz finden","tip":"Ein fester Platz macht Entspannung vorhersehbar.","steps":["Lege eine Matte an einen ruhigen Ort.","Belohne deinen Hund, wenn er sich freiwillig darauf entspannt.","Übe fünf ruhige Momente."]},
+      "quietbasic_002":{"title":"Leise belohnen","tip":"Belohne die Stille, bevor dein Hund laut werden muss.","steps":["Warte auf einen ruhigen Moment zu Hause.","Lege still ein Leckerli zwischen die Pfoten deines Hundes.","Wiederhole dies über den Tag verteilt fünfmal."]},
+      "quietbasic_003":{"title":"Ruhige Begrüßung","tip":"Deine Energie beeinflusst die Energie deines Hundes.","steps":["Komm nach Hause und bewege dich bewusst langsam.","Warte zwei Sekunden auf vier Pfoten am Boden.","Begrüße und belohne erst dann ruhig."]},
+      "quietbasic_004":{"title":"Entspannungssignal","tip":"Ein immer gleiches Wort kann später Ruhe ankündigen.","steps":["Sag leise „Pause“, wenn dein Hund bereits entspannt liegt.","Gib danach ein ruhiges Leckerli.","Wiederhole das bei drei natürlichen Ruhephasen."]},
+      "quietbasic_005":{"title":"Kurze Auszeit","tip":"Eine Pause ist leichter, wenn zuvor Bedürfnisse erfüllt sind.","steps":["Gib deinem Hund nach einem Spaziergang einen Kauartikel.","Setz dich ruhig in die Nähe, ohne zu interagieren.","Lass fünf ruhige Minuten entstehen."]},
+      "quietbasic_006":{"title":"Reize reduzieren","tip":"Weniger Reize bedeuten oft schnelleres Lernen.","steps":["Schließe für zehn Minuten Vorhänge oder eine Tür bei Außenreizen.","Biete deinem Hund seinen Ruheplatz an.","Belohne jede selbst gewählte Entspannung."]},
+      "quietbasic_007":{"title":"Ruhiger Tagesabschluss","tip":"Wiederholung macht die Abendroutine verlässlich.","steps":["Mach eine kurze, ruhige Schnüffelrunde oder ein einfaches Suchspiel.","Führe deinen Hund anschließend zu seinem Ruheplatz.","Beende mit einem Kauartikel und gedimmter Umgebung."]}
+    }
+  },
+  "home_enrichment": {
+    "title":"Beschäftigung zu Hause", "description":"Biete deinem Hund einfache, sichere Denkaufgaben für einen erfüllteren Alltag.",
+    "sessions": {
+      "enrichment_001":{"title":"Leckerli-Suche","tip":"Nasenarbeit ist anstrengend, ohne deinen Hund aufzudrehen.","steps":["Lass deinen Hund kurz warten oder halte ihn in einem anderen Raum.","Verstecke fünf Leckerli an leicht sichtbaren Stellen.","Sag „Such!“ und lass ihn sie mit der Nase finden.","Hilf nur, wenn er feststeckt, und halte es leicht.","Beende, wenn alle Fundstücke gefunden sind."]},
+      "enrichment_002":{"title":"Futterspielzeug","tip":"Wähle Aufgaben, die sicher und zu deinem Hund passen.","steps":["Fülle ein geeignetes Futterspielzeug mit einem Teil der Mahlzeit.","Zeige deinem Hund, wie das erste Stück herauskommt.","Lass ihn in Ruhe daran arbeiten.","Nimm es weg, wenn er frustriert wird, und wähle nächstes Mal eine leichtere Variante.","Notiere, welche Schwierigkeit ihm Spaß macht."]},
+      "enrichment_003":{"title":"Kartonsuche","tip":"Alltagsgegenstände können eine günstige Beschäftigung sein.","steps":["Stelle drei leere, sichere Kartons offen auf den Boden.","Lege ein Leckerli in einen der Kartons.","Lass deinen Hund wählen und mit der Nase suchen.","Wechsle die Position und wiederhole fünfmal.","Räume Kartons weg, sobald die Übung vorbei ist."]}
+    }
+  },
+  "jumping_up_basics": {
+    "title":"Vier Pfoten am Boden", "description":"Bringe deinem Hund bei, Menschen ruhig zu begrüßen, ohne hochzuspringen.",
+    "sessions": {
+      "fourpaws_001":{"title":"Ruhe wird belohnt","tip":"Aufmerksamkeit kommt nur, wenn alle vier Pfoten unten bleiben.","steps":["Stell dich ruhig vor deinen Hund.","Springt er hoch, drehe dich wortlos weg.","Sobald alle vier Pfoten den Boden berühren, sag „Ja!“ und belohne tief.","Gib nur dann sanfte Aufmerksamkeit.","Übe fünf kurze Begrüßungen."]},
+      "fourpaws_002":{"title":"Sitzen zur Begrüßung","tip":"Ein leichtes Alternativverhalten ersetzt das Springen.","steps":["Bitte deinen Hund vor einer Begrüßung um „Sitz“.","Belohne sofort, solange er sitzt.","Beuge dich nur langsam zu ihm herunter.","Steht er auf oder springt, geh einen Schritt zurück und beginne neu.","Übe mit fünf ruhigen Begrüßungen."]},
+      "fourpaws_003":{"title":"Mit Besuch üben","tip":"Ein Helfer macht die Übung realistischer, aber halte sie leicht.","steps":["Bitte einen Helfer, langsam einen Schritt auf deinen Hund zuzugehen.","Belohne vier Pfoten am Boden oder ein Sitz.","Der Helfer begrüßt nur bei ruhigem Verhalten.","Springt dein Hund, dreht sich der Helfer ruhig weg.","Beende nach fünf erfolgreichen Begrüßungen."]}
+    }
+  },
+  "crate_home_alone_routine": {
+    "title":"Sicher allein zu Hause", "description":"Baue eine ruhige Routine für kurze, sichere Zeiten allein auf.",
+    "sessions": {
+      "crate_001":{"title":"Sicherer Ort","tip":"Box oder Ruheplatz soll freiwillig und positiv sein.","steps":["Wähle einen offenen, bequemen Ruheplatz.","Wirf über den Tag verteilt Leckerli hinein.","Lass deinen Hund selbst hinein- und herausgehen.","Füttere dort eine kleine Mahlzeit oder einen Kauartikel.","Schließe die Tür heute nicht.","Mache sechs freiwillige Wiederholungen."]},
+      "crate_002":{"title":"Kurze Distanz","tip":"Kleine, erfolgreiche Abstände schaffen Vertrauen.","steps":["Gib deinem Hund am Ruheplatz etwas zum Kauen.","Gehe einen Schritt weg und kehre sofort zurück.","Wiederhole mit zwei, dann drei Schritten Abstand.","Komm zurück, bevor dein Hund unruhig wird.","Halte deine Rückkehr ruhig und unspektakulär.","Übe acht kurze Abstände."]},
+      "crate_003":{"title":"Kurze Abgänge","tip":"Der Hund soll lernen, dass du zuverlässig wiederkommst.","steps":["Gib einen Kauartikel am sicheren Ort.","Verlasse den Raum für 10 Sekunden.","Komm ruhig zurück und warte einen Moment, bevor du interagierst.","Erhöhe nur bei entspannter Körpersprache auf 20 Sekunden.","Bei Stress verkürze die Dauer wieder.","Beende nach fünf ruhigen Abgängen."]}
+    }
+  },
+  "settle_in_public": {
+    "title":"Entspannt in der Öffentlichkeit", "description":"Hilf deinem Hund, auch an belebten Orten ruhig auf seiner Matte zu bleiben.",
+    "sessions": {
+      "publicsettle_001":{"title":"Matte an neuem Ort","tip":"Beginne an einem ruhigen Ort außerhalb der Wohnung.","steps":["Nimm die vertraute Matte an einen ruhigen Außenbereich mit.","Schicke deinen Hund auf die Matte und belohne ihn dort.","Bleibe zunächst nur eine Minute.","Belohne ruhiges Liegen mehrfach.","Gib frei, bevor er unruhig wird.","Wiederhole drei kurze Aufenthalte."]},
+      "publicsettle_002":{"title":"Leichte Bewegung","tip":"Bewegung in Distanz ist die erste echte Ablenkung.","steps":["Wähle einen Ort, an dem Menschen weit entfernt vorbeigehen.","Belohne deinen Hund für jedes ruhige Schauen und Zurückkehren zur Matte.","Bewege dich selbst einen Schritt und kehre zurück.","Wenn er aufsteht, führe ihn freundlich zurück und erleichtere.","Halte die Leine locker.","Übe fünf ruhige Minuten."]},
+      "publicsettle_003":{"title":"Kurzer Café-Test","tip":"Ein früher Erfolg ist wichtiger als lange Dauer.","steps":["Wähle einen ruhigen Tisch am Rand oder einen ähnlichen Ort.","Gib deinem Hund die Matte und einen sicheren Kauartikel.","Belohne entspanntes Liegen, während du kurz sitzt.","Verlasse den Ort bei ersten Anzeichen von Überforderung.","Notiere, welche Distanz und Dauer gut funktioniert haben.","Beende mit einem ruhigen Spaziergang."]}
+    }
+  },
+  "loose_leash_around_triggers": {
+    "title":"Lockere Leine bei Auslösern", "description":"Übe sichere Distanz und lockere Leine, wenn etwas Aufregendes auftaucht.",
+    "sessions": {
+      "triggerleash_001":{"title":"Auslöser auf Abstand","tip":"Abstand ist ein Trainingswerkzeug, kein Rückschritt.","steps":["Wähle einen Auslöser, den dein Hund aus großer Distanz bemerkt.","Bleib so weit weg, dass dein Hund noch Futter nehmen kann.","Belohne ruhiges Anschauen und dann den Blick zu dir.","Gehe in einem Bogen weg, bevor Spannung entsteht.","Halte die Leine locker und die Einheit kurz.","Mache fünf ruhige Beobachtungen."]},
+      "triggerleash_002":{"title":"U-Turn","tip":"Ein freundlicher Richtungswechsel verhindert, dass die Situation zu schwer wird.","steps":["Übe zunächst ohne Auslöser einen fröhlichen Kehrtwende-Satz wie „Mit mir!“.","Drehe dich um und belohne deinen Hund, wenn er dir folgt.","Wende das Signal bei einem frühen Anzeichen von Anspannung an.","Vergrößere danach den Abstand zum Auslöser.","Lobe lockere Leine und freiwilliges Folgen.","Übe acht leichte Kehrtwenden."]},
+      "triggerleash_003":{"title":"Parallel gehen","tip":"Seitlicher Abstand ist oft leichter als direktes Entgegenkommen.","steps":["Gehe mit großem Abstand parallel zu einer milden Ablenkung.","Belohne deinen Hund für lockere Leine und Einchecken.","Verringere den Abstand nur bei mehreren ruhigen Schritten.","Wird dein Hund steif, gehe in einem Bogen wieder weiter weg.","Beende bevor er überfordert ist.","Mache sechs erfolgreiche Passagen."]}
+    }
+  },
+  "puppy_foundations": {
+    "title":"Welpen-Grundlagen", "description":"Baue kurze, freundliche Gewohnheiten für einen sicheren Start deines Welpen auf.",
+    "sessions": {
+      "puppyfoundation_001":{"title":"Name und Nähe","tip":"Halte Welpenübungen sehr kurz und leicht.","steps":["Sage den Namen deines Welpen einmal, wenn er nah bei dir ist.","Schaut er dich an, belohne sofort.","Geh zwei Schritte weg und belohne, wenn er dir folgt.","Mache viele kleine Pausen zum Schnüffeln.","Beende nach fünf fröhlichen Wiederholungen."]},
+      "puppyfoundation_002":{"title":"Sanfte Berührung","tip":"Freiwillige Berührung schafft Vertrauen für die spätere Pflege.","steps":["Berühre kurz eine Pfote oder ein Ohr, während dein Welpe entspannt ist.","Gib sofort ein Leckerli und nimm die Hand wieder weg.","Wiederhole mit verschiedenen, leichten Körperstellen.","Höre auf, bevor dein Welpe ausweicht.","Mache zehn sehr kurze Berührungen."]},
+      "puppyfoundation_003":{"title":"Ruhige Pause","tip":"Schlaf und Ruhe sind bei Welpen genauso wichtig wie Beschäftigung.","steps":["Führe deinen Welpen nach einer kurzen Aktivität zu seinem Ruheplatz.","Gib etwas Sicheres zum Kauen.","Reduziere Licht und Bewegung im Raum.","Lass ihn selbst zur Ruhe kommen, ohne ihn zu unterhalten.","Wiederhole diese Routine heute zweimal."]}
+    }
+  },
+  "car_ride_confidence": {
+    "title":"Sicher Autofahren", "description":"Baue die Sicherheit deines Hundes rund um das Auto Schritt für Schritt auf.",
+    "sessions": {
+      "carride_001":{"title":"Auto ohne Fahrt","tip":"Das Auto soll zuerst ein ruhiger, vorhersehbarer Ort werden.","steps":["Parke sicher und öffne die Autotür.","Lass deinen Hund in seinem Tempo in die Nähe gehen.","Belohne ruhiges Schnüffeln am Auto.","Hilf nur wenn nötig in den gesicherten Platz im Auto.","Steig nach einer Minute wieder aus und beende positiv."]},
+      "carride_002":{"title":"Motor an","tip":"Gewöhne deinen Hund an Geräusche, ohne sofort loszufahren.","steps":["Sichere deinen Hund wie gewohnt im Auto.","Starte den Motor für wenige Sekunden.","Gib ein ruhiges Leckerli, solange er entspannt bleibt.","Stell den Motor wieder aus und steig aus.","Wiederhole nur drei kurze Durchgänge."]},
+      "carride_003":{"title":"Sehr kurze Fahrt","tip":"Eine Fahrt von wenigen Minuten ist genug für den ersten Erfolg.","steps":["Wähle eine ruhige Strecke von zwei bis drei Minuten.","Fahre sanft und vermeide unnötige Stopps.","Halte danach an einem angenehmen Ort an.","Gib deinem Hund Zeit zum ruhigen Schnüffeln.","Notiere Zeichen von Wohlbefinden oder Unwohlsein für die nächste Fahrt."]}
+    }
+  },
+  "cooperative_care_basics": {
+    "title":"Kooperative Pflege", "description":"Mache alltägliche Pflege durch freiwillige, kurze Übungen angenehmer.",
+    "sessions": {
+      "care_001":{"title":"Bürste zeigen","tip":"Der Hund darf jederzeit Abstand nehmen; Druck schadet dem Vertrauen.","steps":["Lege die Bürste in etwas Abstand auf den Boden.","Belohne deinen Hund für ruhiges Anschauen oder Annähern.","Berühre kurz Schulter oder Rücken mit der Rückseite der Bürste.","Gib ein Leckerli und nimm die Bürste wieder weg.","Wiederhole fünf freiwillige Berührungen."]},
+      "care_002":{"title":"Pfoten kurz halten","tip":"Kurze Berührungen sind besser als langes Festhalten.","steps":["Berühre eine Pfote für eine Sekunde.","Belohne sofort und lass wieder los.","Wiederhole an verschiedenen Pfoten, wenn dein Hund entspannt ist.","Heb die Pfote nicht hoch, wenn dein Hund ausweicht.","Mache acht ruhige Wiederholungen."]},
+      "care_003":{"title":"Mini-Pflege","tip":"Höre mit einem guten Gefühl auf, nicht erst bei Widerstand.","steps":["Bitte deinen Hund auf eine rutschfeste Matte.","Bürste einmal sanft über eine leicht zugängliche Stelle.","Belohne und mache eine Pause.","Wiederhole maximal fünf kurze Bürstenstriche.","Beende mit einem besonderen Leckerli oder einem ruhigen Spiel."]}
+    }
+  },
+  "post_walk_settle": {
+    "title":"Nach dem Spaziergang runterfahren", "description":"Hilf deinem Hund, nach Bewegung in eine ruhige Erholung zu wechseln.",
+    "sessions": {
+      "postwalk_001":{"title":"Ruhig ankommen","tip":"Der Übergang beginnt schon an der Haustür.","steps":["Komm nach dem Spaziergang langsam in die Wohnung.","Nimm Geschirr und Leine ruhig ab.","Gib deinem Hund Wasser und eine Minute zum Orientieren.","Führe ihn zu seinem Ruheplatz.","Belohne ruhiges Hinlegen."]},
+      "postwalk_002":{"title":"Schnüffeln statt Hochdrehen","tip":"Eine kleine Denkaufgabe kann besser beruhigen als weiteres Spiel.","steps":["Streue einen kleinen Teil des Futters auf eine Schnüffelmatte oder ein Handtuch.","Lass deinen Hund ruhig suchen.","Halte den Raum in dieser Zeit möglichst leise.","Räume die Aufgabe weg, wenn sie beendet ist.","Gib anschließend Zeit zum Ausruhen."]},
+      "postwalk_003":{"title":"Entspannungsroutine","tip":"Wiederkehrende Abläufe signalisieren: Jetzt ist Pause.","steps":["Wähle ein gleiches Wort wie „Pause“ für den Ruhebeginn.","Gib es, wenn dein Hund sich am Ruheplatz niederlässt.","Belohne einmal ruhig zwischen die Pfoten.","Setz dich für zwei Minuten ohne weitere Ansprache in die Nähe.","Wiederhole diese Routine nach dem nächsten Spaziergang."]}
+    }
+  },
+  "confidence_basics": {
+    "title":"Selbstvertrauen im Alltag", "description":"Stärke das Vertrauen deines Hundes mit kleinen, sicheren Erfolgserlebnissen.",
+    "sessions": {
+      "confidencebasic_001":{"title":"Leichte Wahl","tip":"Erfolg entsteht, wenn dein Hund selbst entscheiden darf.","steps":["Lege zwei sichere Gegenstände mit Abstand auf den Boden.","Lass deinen Hund einen davon freiwillig erkunden.","Belohne ruhiges Annähern und Schnüffeln."]},
+      "confidencebasic_002":{"title":"Neue Unterlage","tip":"Eine kleine Veränderung reicht für heute.","steps":["Lege ein Handtuch oder eine Matte flach auf den Boden.","Belohne jede Pfote, die dein Hund freiwillig darauf setzt.","Beende nach fünf leichten Erfolgen."]},
+      "confidencebasic_003":{"title":"Geräusch auf Abstand","tip":"Geräusche bleiben leise und weit genug entfernt.","steps":["Mache ein sehr leises Alltagsgeräusch in Distanz.","Belohne deinen Hund, wenn er ruhig bleibt oder zu dir schaut.","Höre auf, bevor er angespannt wird."]},
+      "confidencebasic_004":{"title":"Mini-Hindernis","tip":"Niedrig und sicher ist besser als mutig und schwierig.","steps":["Lege einen niedrigen Besenstiel oder ein Kissen als kleine Grenze hin.","Führe deinen Hund langsam darüber oder daran vorbei.","Belohne die freiwillige Bewegung sofort."]},
+      "confidencebasic_005":{"title":"Bekannter Ort, neue Richtung","tip":"Neuheit dosieren, nicht überfordern.","steps":["Gehe einen vertrauten Weg in umgekehrter Richtung.","Lass deinen Hund öfter schnüffeln und entscheiden.","Belohne ruhige Erkundung."]},
+      "confidencebasic_006":{"title":"Einfaches Können","tip":"Bekannte Signale erinnern deinen Hund an seine Kompetenz.","steps":["Bitte um zwei Signale, die dein Hund sicher kann.","Belohne jeden Erfolg großzügig.","Beende mit seinem liebsten leichten Signal."]},
+      "confidencebasic_007":{"title":"Wochenrückblick","tip":"Wiederhole nur das, was sich leicht und gut angefühlt hat.","steps":["Wähle zwei Übungen aus dieser Woche, die dein Hund mochte.","Mache sie in sehr leichter Form erneut.","Beende mit Lob, Ruhe und etwas Schönem zum Kauen."]}
+    }
+  }
+}

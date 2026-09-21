@@ -9,6 +9,7 @@ import 'package:dogality/features/breed_details/presentation/widgets/stats_secti
 import 'package:dogality/features/breed_details/presentation/widgets/tags_wrap.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:palette_generator/palette_generator.dart';
@@ -105,7 +106,7 @@ class BreedDetailsScreen extends HookWidget {
                   StatsSection(breed: breed),
                   const SizedBox(height: 32),
                   Text(
-                    'Personality & Needs',
+                    context.l10n.breedDetailsPersonalityNeeds,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 16),
@@ -117,12 +118,12 @@ class BreedDetailsScreen extends HookWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Essential Starter Pack',
+                    context.l10n.breedDetailsEssentialStarterPack,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "Recommended items for ${breed.name}'s specific needs.",
+                    context.l10n.breedDetailsStarterPackDescription(breed.name),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).brightness == Brightness.dark
                           ? AppColors.textDarkSecondary

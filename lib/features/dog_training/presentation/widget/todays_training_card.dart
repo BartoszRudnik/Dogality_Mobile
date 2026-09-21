@@ -1,4 +1,5 @@
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class TodaysTrainingCard extends StatelessWidget {
@@ -43,8 +44,15 @@ class TodaysTrainingCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               sessionTitle == null
-                  ? '${plan.durationMinutes} min · ${plan.difficulty}'
-                  : 'Day $day of ${plan.sessions.length} · $sessionTitle',
+                  ? context.l10n.trainingPlanMeta(
+                      plan.durationMinutes,
+                      plan.difficulty,
+                    )
+                  : context.l10n.trainingDayOf(
+                      day ?? 1,
+                      plan.sessions.length,
+                      sessionTitle ?? '',
+                    ),
             ),
             const SizedBox(height: 16),
             FilledButton(
@@ -55,10 +63,10 @@ class TodaysTrainingCard extends StatelessWidget {
                 children: [
                   Text(
                     isPreview
-                        ? 'Preview today’s routine'
+                        ? context.l10n.trainingPreviewRoutine
                         : isCompleted
-                        ? 'Repeat Session'
-                        : 'Start Today’s Training',
+                        ? context.l10n.trainingRepeatSession
+                        : context.l10n.trainingStartToday,
                   ),
                   if (isLocked) const Icon(Icons.lock_outline),
                 ],

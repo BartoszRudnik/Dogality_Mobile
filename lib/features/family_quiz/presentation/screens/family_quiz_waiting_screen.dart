@@ -4,6 +4,7 @@ import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_participant_tile.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -57,7 +58,10 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   .length;
         final remainingCount = (session.participants.length - completedCount)
             .clamp(0, session.participants.length);
-        final expiryMessage = _buildExpiryMessage(session.expiresAt);
+        final pendingPeopleLabel = remainingCount == 1
+            ? context.l10n.familyQuizPendingParticipant
+            : context.l10n.familyQuizPendingParticipants(remainingCount);
+        final expiryMessage = _buildExpiryMessage(context, session.expiresAt);
         final isExpiringSoon = _isExpiringSoon(session.expiresAt);
 
         return Scaffold(
@@ -65,7 +69,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
             backgroundColor: Colors.transparent,
             elevation: 0,
             automaticallyImplyLeading: false,
-            title: const Text('Family Quiz'),
+            title: Text(context.l10n.familyQuizTitle),
             centerTitle: true,
           ),
           bottomNavigationBar: SafeArea(
@@ -100,11 +104,11 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                       label: Text(
                         isUpdatingJoining
                             ? (session.joiningClosed
-                                  ? 'Reopening joining…'
-                                  : 'Closing joining…')
+                                  ? context.l10n.familyQuizReopeningJoining
+                                  : context.l10n.familyQuizClosingJoining)
                             : (session.joiningClosed
-                                  ? 'Reopen joining'
-                                  : 'Close joining'),
+                                  ? context.l10n.familyQuizReopenJoining
+                                  : context.l10n.familyQuizCloseJoining),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -112,11 +116,12 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   OutlinedButton.icon(
                     onPressed: () async {
                       await sl<ShareService>().shareFamilyQuizInvite(
+                        context: context,
                         sessionCode: session.code,
                       );
                     },
                     icon: const Icon(Icons.notifications_active_outlined),
-                    label: const Text('Remind family'),
+                    label: Text(context.l10n.familyQuizRemindFamily),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
@@ -126,12 +131,16 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                       );
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Invite code copied.')),
+                          SnackBar(
+                            content: Text(
+                              context.l10n.familyQuizInviteCodeCopied,
+                            ),
+                          ),
                         );
                       }
                     },
                     icon: const Icon(Icons.copy_rounded),
-                    label: const Text('Copy invite code'),
+                    label: Text(context.l10n.familyQuizCopyInviteCode),
                   ),
                   if (isHost &&
                       hasCompletedOwnAnswers &&
@@ -139,23 +148,24 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     FilledButton.icon(
                       onPressed: () async {
-                        final pendingPeopleLabel = remainingCount == 1
-                            ? '1 participant'
-                            : '$remainingCount participants';
                         final shouldGenerate = await showDialog<bool>(
                           context: context,
                           builder: (dialogContext) => AlertDialog(
                             title: Text(
-                              'Generate without $pendingPeopleLabel?',
+                              context.l10n.familyQuizGenerateWithoutTitle(
+                                pendingPeopleLabel,
+                              ),
                             ),
                             content: Text(
-                              '$pendingPeopleLabel ${remainingCount == 1 ? 'has' : 'have'} not finished. They will not be included in this result, and joining will close. You can start a new session to include them later.',
+                              context.l10n.familyQuizGenerateWithoutDescription(
+                                pendingPeopleLabel,
+                              ),
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () =>
                                     Navigator.of(dialogContext).pop(false),
-                                child: const Text('Keep waiting'),
+                                child: Text(context.l10n.familyQuizKeepWaiting),
                               ),
                               FilledButton(
                                 onPressed: () =>
@@ -163,7 +173,9 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                                 style: FilledButton.styleFrom(
                                   backgroundColor: AppColors.primary,
                                 ),
-                                child: const Text('Generate without them'),
+                                child: Text(
+                                  context.l10n.familyQuizGenerateWithoutThem,
+                                ),
                               ),
                             ],
                           ),
@@ -179,7 +191,9 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                       ),
                       icon: const Icon(Icons.auto_awesome_rounded),
                       label: Text(
-                        'Generate now without ${remainingCount == 1 ? '1 participant' : '$remainingCount participants'}',
+                        context.l10n.familyQuizGenerateNowWithout(
+                          pendingPeopleLabel,
+                        ),
                       ),
                     ),
                   ],
@@ -190,7 +204,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     await context.read<FamilyQuizSessionCubit>().leaveSession();
                     if (context.mounted) Navigator.of(context).pop();
                   },
-                  child: const Text('Leave — we’ll save your session'),
+                  child: Text(context.l10n.familyQuizLeaveSaved),
                 ),
               ],
             ),
@@ -228,8 +242,8 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   const SizedBox(height: 20),
                   Text(
                     isAnalyzing
-                        ? 'Finding your family\nSoulMutt…'
-                        : 'Great job!\nWaiting for others…',
+                        ? context.l10n.familyQuizFinding
+                        : context.l10n.familyQuizWaiting,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                       height: 1.3,
@@ -239,8 +253,12 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     isAnalyzing
-                        ? 'Everyone is done. We are combining your answers into one family result now.'
-                        : '$completedCount of ${session.participants.length} people finished · $remainingCount left',
+                        ? context.l10n.familyQuizEveryoneDone
+                        : context.l10n.familyQuizProgress(
+                            completedCount,
+                            session.participants.length,
+                            remainingCount,
+                          ),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey[500],
                     ),
@@ -250,8 +268,10 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       isHost
-                          ? 'The result will be calculated automatically when the remaining people finish. ${session.joiningClosed ? 'Joining is closed, but current participants can still answer.' : 'Closing joining only stops new people from joining.'}'
-                          : 'Your answers are saved. The family result will appear automatically after everyone in this session finishes.',
+                          ? (session.joiningClosed
+                                ? context.l10n.familyQuizHostWaitingClosed
+                                : context.l10n.familyQuizHostWaitingOpen)
+                          : context.l10n.familyQuizParticipantWaiting,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Colors.grey[600],
                         height: 1.35,
@@ -303,7 +323,7 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   Text(
-                    'Participants',
+                    context.l10n.familyQuizParticipants,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: Colors.grey[600],
@@ -345,18 +365,18 @@ bool _isExpiringSoon(DateTime expiresAt) {
   return expiresAt.difference(DateTime.now()).inMinutes <= 60;
 }
 
-String _buildExpiryMessage(DateTime expiresAt) {
+String _buildExpiryMessage(BuildContext context, DateTime expiresAt) {
   final remaining = expiresAt.difference(DateTime.now());
   if (remaining.inMinutes <= 0) {
-    return 'Session is about to expire.';
+    return context.l10n.familyQuizSessionExpired;
   }
 
   final hours = remaining.inHours;
   final minutes = remaining.inMinutes.remainder(60);
 
   if (hours > 0) {
-    return 'Session expires in ${hours}h ${minutes}m';
+    return context.l10n.familyQuizSessionExpiresHours(hours, minutes);
   }
 
-  return 'Session expires in ${remaining.inMinutes} min';
+  return context.l10n.familyQuizSessionExpiresMinutes(remaining.inMinutes);
 }

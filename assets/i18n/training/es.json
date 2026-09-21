@@ -1,0 +1,257 @@
+{
+  "settle_on_mat": {
+    "title": "Relajarse en la manta",
+    "description": "Enseña a tu perro a descansar en una manta en lugar de pasear, quejarse o seguirte por toda la casa.",
+    "sessions": {
+      "mat_001": {
+        "title": "La manta significa calma",
+        "tip": "La manta debe sentirse como un imán. Premia la elección de subir a ella.",
+        "steps": [
+          "Coloca una manta o una pequeña alfombra en el suelo de una habitación tranquila.",
+          "En cuanto tu perro la mire, la huela o pise, di «¡sí!» y lanza un premio sobre la manta.",
+          "Sigue premiando cada interacción con la manta.",
+          "Aún no pidas sentado ni tumbado. Deja que la curiosidad haga el trabajo.",
+          "Repite durante cinco minutos hasta que tu perro vuelva a la manta a propósito.",
+          "Termina mientras todavía quiera más."
+        ]
+      },
+      "mat_002": {
+        "title": "Túmbate en la manta",
+        "tip": "Premia más los comportamientos bajos y tranquilos que el movimiento excitado.",
+        "steps": [
+          "Espera a que tu perro entre en la manta.",
+          "Si hace falta, guíalo suavemente para que se tumbe.",
+          "En cuanto los codos toquen la manta, di «¡sí!» y recompensa entre sus patas.",
+          "Da los premios despacio para mantener el cuerpo bajo y tranquilo.",
+          "Haz pausas entre premios para animarlo a permanecer relajado.",
+          "Practica 10 tumbados exitosos en la manta."
+        ]
+      },
+      "mat_003": {
+        "title": "Calma en la vida real",
+        "tip": "El objetivo es la calma, no la obediencia por la obediencia.",
+        "steps": [
+          "Envía o guía a tu perro a la manta mientras te sientas cerca.",
+          "Premia cada pocos segundos por permanecer tranquilo en la manta.",
+          "Aumenta poco a poco el tiempo entre premios.",
+          "Si se va, vuelve con calma al inicio y empieza de nuevo.",
+          "Practica mientras lees, trabajas o tomas un café.",
+          "Termina tras tres minutos tranquilos y exitosos."
+        ]
+      }
+    }
+  },
+  "leash_pulling_basic": {
+    "title": "Deja de tirar de la correa",
+    "description": "Enseña a tu perro a caminar tranquilo a tu lado sin tirar.",
+    "sessions": {
+      "leash_001": {"title":"Detente y espera","tip":"El silencio es el mensaje. No repitas las órdenes.","steps":["Coloca la correa y ve a una zona tranquila con pocas distracciones.","Empieza a caminar a un ritmo normal.","En cuanto el perro tire, detente por completo. No tires de la correa ni hables.","Espera en silencio hasta que la correa quede floja y el perro te mire.","En cuanto haya holgura, di «¡sí!» y continúa caminando como recompensa.","Repite 10 veces. Termina con un éxito."]},
+      "leash_002": {"title":"Cambio de dirección","tip":"Te vuelves imprevisible; tu perro tiene que estar pendiente de ti.","steps":["Empieza a caminar con la correa floja.","Sin avisar, gira en la dirección contraria.","Si el perro te sigue sin tirar, di «¡sí!» y dale un premio.","Si tira, detente, espera a que haya holgura y vuelve a intentarlo.","Haz 15 cambios de dirección en 5 minutos.","Termina con un minuto de paseo tranquilo."]},
+      "leash_003": {"title":"Junto mágico","tip":"Da premios a la altura de tu cadera para crear memoria muscular de la posición junto.","steps":["Sostén un premio junto a la cadera izquierda, con el perro a tu izquierda.","Di una vez «junto» y empieza a caminar.","Da el premio cada 3 o 4 pasos mientras el perro permanezca junto a tu cadera.","Si se adelanta, detente, reinicia y vuelve a empezar.","Practica 5 minutos en bloques de 30 segundos.","Termina con un premio grande: 3 golosinas seguidas por un junto perfecto."]},
+      "leash_004": {"title":"Premia cuando te mira","tip":"Una mirada hacia ti es una elección que merece recompensa.","steps":["Camina por una zona tranquila con la correa floja.","Cada vez que el perro te mire por iniciativa propia, di «¡sí!» y recompensa junto a tu pierna.","Sigue caminando tras el premio para que mirarte no termine el paseo.","Si la correa se tensa, detente y espera holgura antes de continuar.","Reúne 15 miradas voluntarias."]},
+      "leash_005": {"title":"Pausas para olfatear con señal","tip":"Las pausas permitidas para olfatear hacen más fácil mantener un paseo educado.","steps":["Caminen juntos 10 pasos con la correa floja.","Di «ve a oler» y deja que el perro explore un momento.","Llámalo de nuevo a tu lado con un premio junto a tu cadera.","Retoma el paseo flojo durante otros 10 pasos.","Repite 6 ciclos tranquilos de caminar y olfatear."]},
+      "leash_006": {"title":"Pasa junto a una distracción suave","tip":"La distancia hace posible la práctica; primero elige una distracción fácil.","steps":["Elige un camino tranquilo con una distracción suave a una distancia cómoda.","Antes de que tire, da un premio junto a tu cadera y sigue caminando.","Recompensa cada pocos pasos mientras la correa siga floja.","Si se fija demasiado, haz un giro suave en U y crea más espacio.","Termina después de 5 pasadas relajadas."]},
+      "leash_007": {"title":"Tu paseo real","tip":"El progreso es un paseo más tranquilo, no un junto perfecto cada segundo.","steps":["Haz tu paseo corto habitual usando detenerse y esperar, miradas y pausas para olfatear.","Premia con frecuencia los primeros pasos con correa floja.","Elige un momento difícil y hazlo más fácil añadiendo distancia o cambiando de dirección.","Observa una mejora respecto al primer día y celébrala.","Termina el paseo antes de que alguno de los dos se frustre."]}
+    }
+  },
+  "recall_basic": {
+    "title":"Llamada fiable", "description":"Entrena a tu perro para que acuda a ti cada vez que lo llamas.",
+    "sessions": {
+      "recall_001":{"title":"El truco de la fiesta","tip":"Acudir a ti debe ser siempre lo mejor que le haya pasado a tu perro.","steps":["Prepara 10 premios pequeños y muy valiosos, como pollo o queso, no pienso.","Di el nombre de tu perro y «¡ven!» con voz alegre y entusiasta.","Cuando empiece a moverse hacia ti, sigue animándolo.","Cuando llegue, haz una fiesta de premios: 5 golosinas una a una y muchos elogios.","Hoy no uses «ven» para nada desagradable.","Repite 10 veces en casa antes de intentarlo fuera."]},
+      "recall_002":{"title":"Llamada con correa larga","tip":"La correa larga da libertad sin el riesgo de que tu perro te ignore.","steps":["Sujeta una línea de entrenamiento de 5 a 10 metros al arnés.","Deja que tu perro olfatee y explore libremente.","Cuando esté distraído, di «¡ven!» una vez con voz alegre.","Si no responde en 3 segundos, recoge suavemente la línea.","Cuando llegue, haz una gran fiesta de premios, siempre.","Practica 8 llamadas y termina antes de que se aburra."]},
+      "recall_003":{"title":"El juego de huir","tip":"A los perros les encanta perseguir. Usa ese instinto contra las distracciones.","steps":["Di «¡ven!» e inmediatamente date la vuelta y aléjate trotando.","Tu perro debería perseguirte; premia ese instinto.","Cuando te alcance, fiesta de premios y gran celebración.","Practica en una zona cerrada y segura.","Haz 10 repeticiones cambiando de dirección cada vez.","Termina sentándote en el suelo: tu perro debería acercarse a ti."]},
+      "recall_004":{"title":"El collar trae premios","tip":"La llamada no termina hasta que puedes sujetar a tu perro de forma segura.","steps":["Llama a tu perro desde unos pasos de distancia en casa.","Cuando llegue, toca suavemente su collar y dale un premio.","Suéltalo de inmediato para que vuelva a jugar u olfatear.","Mantén el toque ligero y breve para que nunca anuncie algo desagradable.","Practica 10 llamadas felices con toque de collar."]},
+      "recall_005":{"title":"Llamada de ping-pong","tip":"Dos personas convierten la llamada en un divertido juego de persecución con muchos éxitos fáciles.","steps":["Colócate a varios metros de un ayudante en un lugar seguro.","Una persona llama una vez y recompensa la llegada; después llama la otra.","Mantén una distancia suficientemente fácil para que el perro tenga éxito al instante.","Usa premios diferentes solo si necesita motivación extra.","Completa 12 llamadas de ida y vuelta."]},
+      "recall_006":{"title":"Llamada lejos de los olores","tip":"No compitas todavía con el olor más difícil; empieza con uno fácil.","steps":["Usa una línea larga en una zona exterior tranquila.","Deja que olfatee unos segundos y luego llama una vez con voz alegre.","Retrocede mientras gira hacia ti y recompensa generosamente al llegar.","Tras el premio, déjalo volver a olfatear.","Practica 6 llamadas fáciles desde un olfateo suave."]},
+      "recall_007":{"title":"Tu comprobación de llamada","tip":"Protege la señal: si el éxito es poco probable, usa la línea larga y hazlo más fácil.","steps":["Elige tres lugares familiares con pocas distracciones.","Pide una llamada en cada lugar y recompensa todos los éxitos.","Incluye un toque de collar y luego deja volver al perro a algo agradable.","Si un lugar es difícil, acércate y ayuda con la línea en vez de repetir la señal.","Termina con la llamada más fácil y una fiesta de premios."]}
+    }
+  },
+  "focus_basic": {
+    "title":"Concentración y contacto visual", "description":"Enseña a tu perro a mirarte a la orden, la base de todo entrenamiento.",
+    "sessions": {
+      "focus_001":{"title":"El juego del nombre","tip":"Di el nombre una vez. Nunca lo repitas: hacerlo enseña a ignorarlo.","steps":["Siéntate con tu perro en una habitación tranquila, sin distracciones.","Espera a que aparte la mirada.","Di su nombre una sola vez, solo el nombre.","En cuanto haga contacto visual, di «¡sí!» y dale un premio.","Mira hacia otro lado y espera a que él también lo haga. Repite.","Haz 20 repeticiones. Sesión completada."]},
+      "focus_002":{"title":"Mírame","tip":"Aumenta la duración lentamente: 1 segundo esta semana, 5 la próxima.","steps":["Sostén un premio a la altura de tus ojos entre dos dedos.","Tu perro mirará el premio; espera con paciencia.","Cuando pase la mirada del premio a TUS ojos, di «¡sí!» y recompensa.","Aumenta gradualmente el tiempo entre contacto visual y premio.","Objetivo: 3 segundos de contacto visual al final de esta sesión.","Practica 15 repeticiones."]},
+      "focus_003":{"title":"Concentración con distracciones","tip":"Si falla, lo hiciste demasiado difícil demasiado pronto. Vuelve a un entorno más fácil.","steps":["Lleva el ejercicio fuera o a un lugar con distracciones suaves.","Pide contacto visual con «mírame».","Al principio recompensa rápido: incluso un segundo de atención cuenta.","Aumenta hasta 5 segundos de contacto visual sostenido fuera.","Si no puede concentrarse, aléjate más de la distracción.","10 repeticiones exitosas completan la sesión."]},
+      "focus_004":{"title":"Encuentra mi mano","tip":"Un objetivo sencillo con la mano da a tu perro una forma fácil de reconectar contigo.","steps":["Extiende la palma abierta a pocos centímetros de su nariz.","Cuando la toque con la nariz, di «¡sí!» y recompensa.","Mueve la mano lentamente a cada lado y premia cada toque.","Mantén el ejercicio corto y divertido.","Haz 15 toques de mano exitosos."]},
+      "focus_005":{"title":"Deja el premio","tip":"Apartar la mirada de una tentación es una forma potente de autocontrol.","steps":["Sostén un premio de poco valor en un puño cerrado.","Espera en silencio hasta que deje de investigar tu mano, aunque sea un segundo.","Di «¡sí!» y recompensa desde la otra mano.","Abre el puño solo cuando aparte la mirada de forma constante.","Practica 10 repeticiones tranquilas."]},
+      "focus_006":{"title":"Atención antes de la puerta","tip":"Practica la atención antes de que comience la excitación, no después de que te supere.","steps":["Ponte a unos pasos de una puerta interior o exterior.","Pide contacto visual antes de tocar el pomo.","Recompensa, abre un poco la puerta y pide de nuevo.","Cierra la puerta y reinicia si tu perro se adelanta.","Completa 6 aproximaciones tranquilas a la puerta."]},
+      "focus_007":{"title":"Atención en la vida diaria","tip":"Usa pequeñas comprobaciones durante el día en vez de un ejercicio largo.","steps":["Elige tres momentos diarios: antes de comer, pasear y jugar.","Pide un segundo de contacto visual en cada momento.","Recompensa con aquello que el perro ya iba a disfrutar.","Mantén la señal sencilla y dilo solo una vez.","Observa en qué momento responde más rápido."]}
+    }
+  },
+  "calm_greetings": {
+    "title":"Saludos tranquilos", "description":"Evita que tu perro salte sobre las visitas y enséñale a saludar con educación.",
+    "sessions": {
+      "greetings_001":{"title":"Cuatro patas en el suelo","tip":"Todas las personas de casa deben seguir esta regla. La inconsistencia frena el progreso.","steps":["Acércate a tu perro con calma.","Si salta, dale la espalda de inmediato. Sin contacto visual ni caricias.","En cuanto las cuatro patas toquen el suelo, date la vuelta, agáchate y elógialo con calma.","Si vuelve a saltar, aléjate otra vez al instante.","Repite hasta que entienda: cuatro patas en el suelo significa atención; saltar no consigue nada.","Practica 10 aproximaciones."]},
+      "greetings_002":{"title":"Sentado para saludar","tip":"Sentarse es incompatible físicamente con saltar. Aprovéchalo.","steps":["Acércate con un premio escondido en la mano.","Antes de que pueda saltar, pide «siéntate».","Si se sienta, recompensa de inmediato y ofrece afecto tranquilo.","Si salta antes de sentarse, reinicia. Espera y vuelve a pedirlo.","Reduce poco a poco los premios y usa las caricias como recompensa.","Haz 15 repeticiones, con distintas personas de la familia si es posible."]},
+      "greetings_003":{"title":"El ejercicio de la puerta","tip":"Practicar hace más fácil el momento real. Simula el timbre si hace falta.","steps":["Toca tu propio timbre o llama a la puerta.","Probablemente tu perro reaccione: espera a que se calme.","Pide un sentado antes de abrir.","Abre una rendija. Si mantiene el sentado, abre más.","Si rompe la posición, cierra la puerta, reinicia e inténtalo de nuevo.","Repite 8 veces hasta que el sentado en la puerta sea automático."]}
+    }
+  },
+  "separation_anxiety_intro": {
+    "title":"Bases para estar solo", "description":"Ayuda a tu perro a sentirse seguro y tranquilo cuando se queda solo.",
+    "sessions": {
+      "separation_001":{"title":"Salidas cortas","tip":"Sin grandes rituales de despedida: amplifican la ansiedad. Sal con calma, como si no pasara nada.","steps":["Prepara un Kong o masticable relleno de algo delicioso.","Dáselo y sal de la habitación durante 10 segundos.","Regresa con calma; no lo conviertas en un acontecimiento.","Repite aumentando gradualmente el tiempo: 30 segundos, 1 minuto y 2 minutos.","Detente antes de cualquier señal de estrés. Termina mientras siga tranquilo.","Haz hoy 5 repeticiones."]},
+      "separation_002":{"title":"Crear un espacio seguro","tip":"La jaula o manta debe ser un lugar al que el perro elija ir, nunca un castigo.","steps":["Designa un lugar concreto: jaula, manta o rincón.","Deja premios allí de vez en cuando durante el día sin pedir nada.","Permite que entre e investigue por decisión propia.","Cuando entre cómodo, añade una señal como «sitio» o «cama».","Dale hoy una comida dentro de ese espacio.","Nunca lo fuerces a entrar."]},
+      "separation_003":{"title":"Señales de salida","tip":"El objetivo es que las llaves o el abrigo no signifiquen pánico, sino nada especial.","steps":["Coge las llaves y vuelve a sentarte. No salgas.","Repite 10 veces hasta que deje de reaccionar a las llaves.","Ahora ponte el abrigo y siéntate. Tampoco salgas.","Repite hasta conseguir una respuesta neutral.","Por último, ponte el abrigo, coge las llaves, sal 30 segundos y vuelve.","Al regresar recompensa generosamente la calma, no el reencuentro."]}
+    }
+  },
+  "barking_control": {
+    "title":"Silencio a la orden", "description":"Enseña a tu perro a dejar de ladrar cuando se lo pides.",
+    "sessions": {
+      "barking_001":{"title":"Primero enseña a ladrar","tip":"No puedes enseñar silencio sin enseñar antes a ladrar. Parece contradictorio, pero es cierto.","steps":["Encuentra qué provoca los ladridos: timbre, golpe o juguete.","Provoca el ladrido de forma deliberada. Déjalo ladrar 2 o 3 veces.","Di «silencio» una vez con calma y acerca un premio a su nariz.","Dejará de ladrar para oler. En cuanto esté callado, di «¡sí!» y premia.","Aumenta gradualmente la duración del silencio antes de recompensar.","Haz 10 repeticiones."]},
+      "barking_002":{"title":"El silencio se mantiene","tip":"Recompensa que continúe el silencio, no solo el primer instante de calma.","steps":["Provoca el ladrido y di «silencio» una vez.","Cuando pare, empieza a contar en silencio.","Premia a los 2 segundos de silencio; luego a los 4 y a los 8.","Si ladra de nuevo antes del premio, reinicia sin castigo.","Objetivo: 10 segundos de silencio a la señal al final de la sesión.","Haz 12 repeticiones."]},
+      "barking_003":{"title":"Silencio en la vida real","tip":"Practica donde está el detonante real: ventana, puerta o valla.","steps":["Colócate cerca del detonante, como una puerta o ventana.","Cuando empiece a ladrar, di «silencio» una vez.","Premia el primer instante de silencio; todavía no esperes una duración perfecta.","Pide gradualmente más silencio antes de premiar.","Si no puede parar, reduce la intensidad del detonante.","8 respuestas exitosas a «silencio» completan la sesión."]}
+    }
+  },
+  "impulse_control_basic": {
+    "title":"Bases de autocontrol", "description":"Enseña a tu perro a detenerse y pensar antes de agarrar, lanzarse o salir disparado.",
+    "sessions": {
+      "impulse_001":{"title":"Espera a que se abra la mano","tip":"El autocontrol empieza cuando aprende que presionar nunca funciona.","steps":["Pon un premio en el puño cerrado y deja que lo investigue.","Quédate quieto y en silencio mientras lame, da con la pata o empuja tu mano.","En cuanto retroceda aunque sea un poco, di «¡sí!» y abre la mano.","Si se lanza hacia el premio, vuelve a cerrar la mano.","Repite hasta que aprenda rápido que apartarse hace aparecer recompensas.","Practica 15 repeticiones."]},
+      "impulse_002":{"title":"Paciencia con el cuenco","tip":"Bajar el cuenco es la recompensa. La prisa hace que desaparezca.","steps":["Prepara el cuenco de comida y sostenlo a la altura del pecho.","Bájalo lentamente hacia el suelo.","Si tu perro salta o se lanza hacia delante, súbelo de inmediato.","Bájalo otra vez solo cuando esté más tranquilo.","Pon el cuenco en el suelo solo cuando pueda esperar sin abalanzarse.","Practica 5 colocaciones tranquilas del cuenco."]},
+      "impulse_003":{"title":"Pausa en la puerta","tip":"Un perro que puede detenerse en una puerta es más fácil de gestionar en cualquier lugar.","steps":["Ve hacia una puerta cerrada con el perro atado.","Alcanza el pomo y empieza a abrir despacio.","Si se lanza hacia delante, vuelve a cerrar la puerta.","Si hace una pausa, di «¡sí!» y abre un poco más.","Déjalo pasar solo cuando se mantenga tranquilo.","Repite 10 veces en puertas diferentes."]}
+    }
+  },
+  "door_manners": {
+    "title":"Buenos modales en la puerta", "description":"Enseña a tu perro a no abalanzarse hacia las puertas y a esperar tranquilo antes de salir.",
+    "sessions": {
+      "door_001":{"title":"Abre una rendija","tip":"La puerta que se abre es la recompensa. La calma la mantiene abierta.","steps":["Pon la correa a tu perro y colócate junto a la puerta.","Empieza a abrirla solo unos centímetros.","Si avanza, ciérrala de inmediato.","Si se queda atrás o duda, di «¡sí!» y abre un poco más.","Repite hasta que entienda que precipitarse cierra las puertas.","Haz 10 repeticiones."]},
+      "door_002":{"title":"Espera en el umbral","tip":"Enseña que la línea del umbral importa de verdad.","steps":["Abre la puerta a medias mientras el perro espera dentro.","Marca y recompensa cualquier pausa antes de cruzar el umbral.","Si cruza sin invitación, guíalo de vuelta con calma y reinicia.","Aumenta poco a poco una pausa de 2 a 3 segundos.","Mantén un cuerpo tranquilo y predecible.","Practica 10 repeticiones limpias."]},
+      "door_003":{"title":"Salir con señal","tip":"Una señal de liberación aclara la regla: primero espera y después ve.","steps":["Pide a tu perro que haga una pausa frente a la puerta abierta.","Cuenta mentalmente hasta dos.","Di una palabra de liberación como «vale» y salgan juntos.","Si rompe la pausa antes, reinicia sin frustración.","Recompensa mucho las salidas más tranquilas.","Practica con la puerta principal, la verja y la jaula si es posible."]}
+    }
+  },
+  "confidence_builder": {
+    "title":"Construir confianza", "description":"Ayuda a perros sensibles o cautelosos a sentirse más seguros, valientes y dispuestos a explorar.",
+    "sessions": {
+      "confidence_001":{"title":"Éxitos fáciles","tip":"La confianza crece con el éxito, no con la presión.","steps":["Empieza con 3 señales que tu perro ya conozca bien.","Recompensa generosamente cada éxito con elogios y premios.","Mantén una voz tranquila y alegre.","No introduzcas hoy nada difícil.","El objetivo es que tu perro se sienta capaz y exitoso.","Termina tras 5 minutos de éxitos fáciles."]},
+      "confidence_002":{"title":"Explora algo nuevo","tip":"Deja que el perro elija la curiosidad. Nunca fuerces el acercamiento.","steps":["Coloca en la habitación un objeto nuevo que no asuste, como una caja o un paraguas en el suelo.","Deja que lo observe desde la distancia.","Recompensa cualquier mirada, paso hacia él u olfateo.","Si se aleja, está bien: reduce la presión y sigue premiando la observación.","Permite explorar a su propio ritmo.","Termina antes de que se sienta abrumado."]},
+      "confidence_003":{"title":"Paseo de confianza","tip":"Las salidas cortas y exitosas son mejores que las largas y estresantes.","steps":["Lleva a tu perro a un entorno tranquilo con espacio para moverse libremente.","Recompensa que te mire voluntariamente y olfatee con curiosidad.","Deja que elija el ritmo siempre que sea posible.","Por ahora evita lugares ruidosos o llenos de gente.","Vete mientras todavía se sienta cómodo.","Celebra la valentía tranquila, no la exposición forzada."]}
+    }
+  },
+  "polite_passing": {
+    "title":"Cruzar con educación", "description":"Enseña a tu perro a mantener la calma al pasar junto a personas, perros, bicicletas o distracciones.",
+    "sessions": {
+      "passing_001":{"title":"Marca el detonante","tip":"La distancia es tu aliada. Empieza lo bastante lejos para que tu perro pueda pensar.","steps":["Observa una distracción suave a una distancia cómoda.","En cuanto tu perro la note, di «¡sí!» y dale un premio.","Repite cada vez que mire el detonante con calma.","Si se excita demasiado, crea más distancia de inmediato.","El objetivo es notar con calma, no una obediencia perfecta.","Haz 10 secuencias exitosas de detonante, marca y premio."]},
+      "passing_002":{"title":"Mira y vuelve a mirarme","tip":"El éxito es volver a conectar contigo después de notar el mundo.","steps":["Ponte lejos de un detonante que pasa.","Deja que tu perro lo mire brevemente.","Cuando vuelva a mirarte, di «¡sí!» y recompensa.","Si no puede desconectar, el detonante está demasiado cerca.","Mantén las repeticiones cortas y fáciles.","Practica durante 5 minutos."]},
+      "passing_003":{"title":"Pasa con calma","tip":"El movimiento lo hace más difícil. Baja la dificultad si es necesario.","steps":["Camina en paralelo a una distracción suave a una distancia segura.","Premia cuando te mire mientras se mueve.","Si se mantiene tranquilo, reduce poco a poco la distancia.","Si se tensa, aléjate en arco y crea espacio.","Mantén la correa floja y la voz neutral.","Termina después de 6 pasadas tranquilas."]}
+    }
+  },
+  "place_command_basic": {
+    "title":"Orden «a tu sitio»", "description":"Enseña a tu perro a ir a un lugar concreto y quedarse tranquilo hasta que lo liberes.",
+    "sessions": {
+      "place_001":{"title":"Ve a tu sitio","tip":"El lugar debe ser claro y gratificante antes de pedir duración.","steps":["Elige una cama, manta o plataforma baja como objetivo.","Guía a tu perro hacia ella con un premio.","Cuando las cuatro patas estén encima, di «¡sí!» y recompensa.","Libéralo para que salga y repite.","Mantén repeticiones rápidas y claras.","Practica 15 repeticiones."]},
+      "place_002":{"title":"Añade la señal","tip":"Di la señal antes del movimiento cuando el patrón sea evidente.","steps":["Señala el sitio y di «a tu sitio» una vez.","Guía si hace falta y recompensa sobre la manta o cama.","Haz una pausa breve antes de liberarlo.","Reduce poco a poco la guía.","Recompensa mucho las respuestas rápidas y seguras.","Practica 12 repeticiones."]},
+      "place_003":{"title":"Aumenta la duración","tip":"Premia quedarse tranquilo, no solo llegar.","steps":["Envía a tu perro a su sitio.","Espera 2 segundos y recompensa allí mismo.","Aumenta gradualmente a 5 y luego 10 segundos.","Si sale antes, reinicia con calma y hazlo más fácil.","Añade una palabra de liberación al terminar.","Termina después de 5 permanencias sólidas."]}
+    }
+  },
+  "drop_it_basic": {
+    "title":"Bases de «suelta»", "description":"Enseña a tu perro a soltar juguetes y objetos sin tirar, protegerlos ni perseguirlos.",
+    "sessions": {
+      "dropit_001":{"title":"Intercambio mejor","tip":"Soltar debe sentirse rentable, no como perder el premio.","steps":["Dale a tu perro un juguete de poco valor.","Acerca un premio de alto valor a su nariz.","En cuanto suelte el juguete, di «¡sí!» y dale el premio.","Devuelve el juguete enseguida para mostrar que soltar no siempre termina el juego.","Repite 10 veces.","Manténlo fácil y divertido."]},
+      "dropit_002":{"title":"Añade la señal","tip":"Di la señal justo antes de que suelte, no después de que ya haya ocurrido.","steps":["Ofrece el juguete de nuevo.","Di «suelta» una vez y luego presenta el premio.","Cuando lo deje, di «¡sí!» y recompensa.","Devuelve el juguete tras unas pocas repeticiones.","Repite hasta que la señal empiece a anticipar que va a soltar.","Practica durante 5 minutos."]},
+      "dropit_003":{"title":"Suelta durante el juego","tip":"La prueba real ocurre con excitación, no en un ejercicio tranquilo.","steps":["Juega un rato a tirar de una cuerda o a traer.","Haz una pausa y di «suelta» una vez.","Recompensa que suelte con un premio o reiniciando el juego.","Mantén las sesiones cortas para que la excitación sea manejable.","Si se atasca, vuelve a intercambios más fáciles.","Practica 8 soltadas exitosas."]}
+    }
+  },
+  "home_enrichment": {
+    "title":"Enriquecimiento en casa", "description":"Ofrece a tu perro actividades sencillas y seguras que estimulan la mente en casa.",
+    "sessions": {
+      "enrichment_001":{"title":"Búsqueda de premios","tip":"Usar la nariz es calmante y requiere poca excitación.","steps":["Elige una habitación tranquila y prepara varios premios pequeños.","Deja que tu perro te vea esconder 3 premios fáciles cerca.","Di una señal como «busca» y deja que los encuentre.","Repite con algunos premios ligeramente más escondidos.","Mantén la sesión corta y termina mientras siga interesado."]},
+      "enrichment_002":{"title":"Caja de exploración","tip":"Las opciones sencillas pueden ser más interesantes que un juguete nuevo.","steps":["Coloca algunos premios en una caja de cartón resistente y poco profunda.","Añade dos bolas de papel seguras o una toalla doblada, dejando la comida accesible.","Deja que investigue la caja sin órdenes adicionales.","Supervisa de cerca y retírala si empieza a comer cartón.","Termina el juego antes de que aparezca frustración."]},
+      "enrichment_003":{"title":"Rotación de juguetes","tip":"Un juguete conocido puede volver a sentirse nuevo tras una pausa corta.","steps":["Elige tres juguetes seguros que a tu perro ya le gusten.","Ofrece hoy solo uno para una breve sesión de juego.","Guárdalo mientras todavía tenga interés.","Mantén los otros juguetes fuera de la vista hasta otro día.","Observa qué juguete lo mantiene ocupado durante más tiempo."]}
+    }
+  },
+  "puppy_foundations": {
+    "title":"Bases para cachorros", "description":"Crea hábitos diarios que ayudan a un perro joven a sentirse seguro, atento y fácil de convivir.",
+    "sessions": {
+      "puppyfoundation_001":{"title":"El nombre significa cosas buenas","tip":"Usa el nombre de tu cachorro para invitar a la atención, nunca como advertencia.","steps":["Elige una habitación tranquila y prepara 10 premios diminutos.","Di el nombre de tu cachorro una vez con voz cálida.","En cuanto te mire, márcalo con «¡sí!» y dale un premio.","Si no mira, hazlo más fácil acercándote en lugar de repetir el nombre.","Termina tras 10 contactos felices."]},
+      "puppyfoundation_002":{"title":"Sígueme","tip":"Seguirte es la primera versión de una llamada fiable.","steps":["Aléjate unos pasos de tu cachorro en un espacio interior seguro.","Cuando decida seguirte, elógialo y recompensa junto a tu pierna.","Cambia de dirección lentamente y premia cada vez que te alcance.","Mantén el juego divertido; nunca tires de él hacia ti.","Haz de 8 a 10 repeticiones cortas de sígueme."]},
+      "puppyfoundation_003":{"title":"Descanso tranquilo","tip":"Recompensa los momentos de quietud que quieres ver más a menudo.","steps":["Siéntate cerca de tu cachorro con una manta o toalla pequeña al lado.","Coloca un premio sobre la manta y deja que suba.","Cuando haga una pausa, se siente o se tumbe, deja otro premio entre sus patas.","Mantén la habitación aburrida y las recompensas lentas.","Termina después de un minuto relajado sobre la manta."]}
+    }
+  },
+  "car_ride_confidence": {
+    "title":"Viajes tranquilos en coche", "description":"Ayuda a tu perro a sentirse más seguro y cómodo con los viajes en coche, paso a paso.",
+    "sessions": {
+      "carride_001":{"title":"El coche es una estación de premios","tip":"No empieces con un viaje. Primero haz que el coche aparcado sea predecible.","steps":["Aparca de forma segura y abre la puerta sin arrancar el motor.","Deja que tu perro se acerque a su propio ritmo.","Premia que mire, olfatee o dé un paso hacia el coche con calma.","Si está cómodo, ofrece premios justo dentro de su zona de viaje asegurada.","Vete antes de que empiece a preocuparse."]},
+      "carride_002":{"title":"Descansa mientras está aparcado","tip":"Un tiempo corto y tranquilo en un coche inmóvil crea una base más fuerte que forzar un viaje.","steps":["Asegura a tu perro de forma segura en su configuración habitual de viaje.","Siéntate con él uno o dos minutos tranquilos con el motor apagado.","Premia un cuerpo relajado, como cara suave, sentado o tumbado.","Termina mientras siga cómodo.","Repite una vez si la primera repetición fue fácil."]},
+      "carride_003":{"title":"Un viaje pequeño y exitoso","tip":"Aumenta la duración lentamente y termina en un lugar agradable cuando sea posible.","steps":["Empieza con una ruta de solo unos minutos.","Mantén el coche fresco, suave y tranquilo.","Conduce a un lugar agradable para olfatear, no solo al veterinario.","Elogia con calma después de salir del coche de forma segura.","Si muestra angustia o mareo, no aumentes la dificultad y consulta al veterinario."]}
+    }
+  },
+  "cooperative_care_basics": {
+    "title":"Manipulación y cuidados suaves", "description":"Haz más tranquilos los controles diarios, el aseo y la preparación veterinaria con práctica basada en el consentimiento.",
+    "sessions": {
+      "care_001":{"title":"Elección de apoyar la barbilla","tip":"Apoyar voluntariamente la barbilla le da una forma sencilla de aceptar la manipulación.","steps":["Mantén la palma abierta baja y quieta cerca de la barbilla de tu perro.","Recompensa cualquier movimiento suave hacia tu mano o sobre ella.","Aumenta hasta un segundo con la barbilla apoyada en tu palma.","Retira la mano tras cada premio para que pueda elegir de nuevo.","Detente inmediatamente si se aleja o parece incómodo."]},
+      "care_002":{"title":"Tocar la pata","tip":"Toques pequeños con descansos frecuentes son más amables y eficaces que sujetar.","steps":["Espera a que ofrezca apoyar la barbilla o permanezca tranquilo.","Toca brevemente un hombro y recompensa.","Baja gradualmente por la pata solo mientras siga cómodo.","Toca una pata durante un segundo, premia y suelta.","Practica solo de 3 a 5 repeticiones suaves por pata."]},
+      "care_003":{"title":"Presenta la herramienta","tip":"El cepillo o lima debe anunciar premios antes de hacer ningún trabajo.","steps":["Muestra la herramienta de aseo desde una distancia cómoda y da un premio.","Toca su hombro con la herramienta durante un segundo y recompensa.","Si sigue relajado, cepilla una vez con suavidad o toca una uña con la lima.","Mantén la sesión más corta de lo que crees necesario.","Termina con un éxito fácil y guarda la herramienta."]}
+    }
+  },
+  "post_walk_settle": {
+    "title":"Bajar revoluciones después del paseo", "description":"Crea una rutina suave que ayude a tu perro a relajarse después de un paseo o juego emocionante.",
+    "sessions": {
+      "postwalk_001":{"title":"La rutina de llegada","tip":"Una secuencia predecible indica que el tiempo activo ha terminado.","steps":["Después del paseo, ofrece agua y ve con calma a la misma zona tranquila de casa.","Coloca una manta o cama y esparce algunos premios encima.","Mantén los saludos y la conversación tranquilos durante dos minutos.","Recompensa a tu perro por elegir tumbarse o relajarse.","Repite esta misma secuencia tras la siguiente salida."]},
+      "postwalk_002":{"title":"Tiempo de masticar despacio","tip":"Masticar puede ayudar a un perro a descomprimirse cuando es seguro y supervisado.","steps":["Elige un masticable seguro y adecuado a su edad, o un juguete relleno que ya maneje bien.","Ofrécelo sobre la manta de descanso después del paseo.","Deja que trabaje tranquilo sin añadir juego ni excitación.","Retíralo al terminar si necesita supervisión.","Observa si la misma preparación acorta su tiempo para relajarse."]},
+      "postwalk_003":{"title":"Construye una pausa más larga","tip":"Aumenta el tiempo de calma en incrementos pequeños; un perro inquieto necesita un paso más fácil, no una corrección.","steps":["Empieza con tu rutina de llegada habitual.","Recompensa la relajación tranquila a los 30 segundos y después al minuto.","Si se levanta, guíalo de vuelta reiniciando la rutina en lugar de regañarlo.","Busca tres minutos de calma antes de terminar la sesión.","Usa la rutina tras el próximo paseo para que se vuelva familiar."]}
+    }
+  },
+  "leave_it_basic": {
+    "title":"Bases de «déjalo»", "description":"Enseña a tu perro a alejarse de comida, basura y objetos tentadores a la señal.",
+    "sessions": {
+      "leaveit_001":{"title":"Déjalo con el puño cerrado","tip":"Recompensa desde la otra mano para que aprenda a desconectar en lugar de esforzarse más.","steps":["Pon un premio en el puño cerrado y preséntaselo.","Deja que lo olfatee, lama e investigue sin mover la mano.","Cuando se aparte o deje de intentarlo, di «¡sí!» y recompensa desde la otra mano.","Repite hasta que se aparte de inmediato al ver el puño cerrado.","Mantén un ritmo rápido y claro.","Haz 15 repeticiones."]},
+      "leaveit_002":{"title":"Prueba de palma abierta","tip":"Hazlo más difícil solo cuando tu perro esté ganando en la versión fácil.","steps":["Sostén un premio sobre la palma abierta.","Si se acerca, cierra la mano de inmediato.","Si duda o aparta la mirada, di «¡sí!» y recompensa desde la otra mano.","Aumenta gradualmente el tiempo que el premio queda visible.","No te apresures a añadir la señal verbal si aún no lo logra con facilidad.","Practica durante 5 minutos."]},
+      "leaveit_003":{"title":"Déjalo en el suelo","tip":"Tu pie es la red de seguridad. Úsalo para evitar errores, no para asustar al perro.","steps":["Pon un premio en el suelo y cúbrelo suavemente con el pie.","Espera a que deje de intentar conseguirlo.","Cuando desconecte y aparte la mirada, di «¡sí!» y recompensa desde la mano.","Repite hasta que se aparte con fiabilidad del objeto en el suelo.","Añade «déjalo» cuando el patrón sea claro.","Practica 12 repeticiones exitosas."]}
+    }
+  },
+  "crate_home_alone_routine": {
+    "title":"Rutina de jaula y quedarse solo", "description":"Enseña a tu perro a relajarse en su espacio seguro y mantener la calma durante breves rutinas de soledad.",
+    "sessions": {
+      "crate_001":{"title":"Espacio seguro = cosas buenas","tip":"La jaula o cama debe sentirse elegida, nunca forzada.","steps":["Coloca algunos premios dentro de la jaula, corral o zona de descanso mientras tu perro observa.","Déjalo entrar libremente; todavía no cierres la puerta.","Cada vez que entre, di «¡sí!» y deja otro premio dentro.","Tira premios fuera para reiniciar y deja que elija volver a entrar.","Mantén el cuerpo relajado y no te quedes encima del espacio.","Practica 10 entradas fáciles y termina mientras aún se sienta seguro."]},
+      "crate_002":{"title":"Estancias tranquilas cortas","tip":"La duración llega después de la comodidad. No apresures la parte de puerta cerrada.","steps":["Guía a tu perro al espacio seguro con un premio o masticable.","Cuando se acomode, cierra la puerta o aléjate solo de 5 a 10 segundos.","Regresa tranquilo y abre antes de que se inquiete.","Repite aumentando lentamente a 20 o 30 segundos de calma.","Si se queja o se levanta rápido, haz más fácil la siguiente repetición.","Haz hoy 5 repeticiones tranquilas exitosas."]},
+      "crate_003":{"title":"Mini rutina de salida","tip":"Practica la rutina, no una ausencia larga. La repetición tranquila supera a los grandes saltos.","steps":["Da un masticable o juguete relleno en su espacio seguro.","Coge las llaves, ponte los zapatos y camina hacia la puerta con calma.","Sal de 10 a 20 segundos y vuelve sin excitación.","Espera un momento antes de saludar para que la calma siga siendo normal.","Repite de 4 a 6 veces manteniendo cada intento fácil y silencioso.","Termina antes de que muestre estrés. El éxito hoy es que se mantenga relajado."]}
+    }
+  },
+  "settle_in_public": {
+    "title":"Relajarse en público", "description":"Enseña a tu perro a descansar a tu lado en cafeterías, parques, bancos y otros lugares reales.",
+    "sessions": {
+      "publicsettle_001":{"title":"Manta fuera de la puerta","tip":"Lugar nuevo, mismo patrón de calma. Empieza cerca de casa.","steps":["Lleva la manta de tu perro justo fuera de tu casa o edificio.","Guíalo a la manta o indícale que suba.","Recompensa cualquier sentado, tumbado o postura corporal relajada sobre ella.","Si se levanta a menudo, premia antes y baja la dificultad.","Mantén la sesión tranquila y corta: se trata de relajarse, no de obediencia.","Termina tras 2 minutos tranquilos en total."]},
+      "publicsettle_002":{"title":"Relajarse junto al banco","tip":"Tu perro no necesita no hacer nada. La observación tranquila cuenta.","steps":["Ve a un banco tranquilo, entrada de edificio o borde de parque calmado.","Ponte de pie o siéntate con el perro con correa a tu lado.","Recompensa cada mirada hacia ti, sentado relajado o tumbado.","Si se queda mirando fijo, se queja o vigila demasiado, aléjate de la actividad.","Da premios bajos y despacio para fomentar un cuerpo tranquilo.","Practica 5 minutos, buscando más calma que movimiento."]},
+      "publicsettle_003":{"title":"Calma en una parada real","tip":"Elige primero un lugar cotidiano fácil, no el más difícil.","steps":["Elige una parada sencilla, como el borde tranquilo de una cafetería, un banco de parque o fuera de una tienda.","Pide que se relaje sobre la manta o junto a tu silla.","Al principio premia la calma cada pocos segundos y luego alarga el tiempo entre premios.","Si se inquieta, levántate, crea espacio y reinicia antes de intentarlo otra vez.","Mantén la correa floja y tu propia energía tranquila.","Termina tras 3 minutos tranquilos exitosos en el lugar real."]}
+    }
+  },
+  "jumping_up_basics": {
+    "title":"Cuatro patas en el suelo", "description":"Sustituye los saltos por un saludo tranquilo que tus visitas puedan disfrutar.",
+    "sessions": {
+      "fourpaws_001":{"title":"Premia el suelo","tip":"La atención es una recompensa: ofrécela solo cuando las patas estén abajo.","steps":["Quédate quieto con los premios preparados a tu lado.","Cuando las cuatro patas estén en el suelo, di «¡sí!» con calma y deja caer un premio.","Si salta, date la vuelta sin hablar ni empujarlo.","Vuelve a girarte en cuanto las patas regresen al suelo.","Practica 10 repeticiones tranquilas."]},
+      "fourpaws_002":{"title":"Saludo con sentado","tip":"Pide la conducta alternativa antes de que crezca la excitación.","steps":["Acércate a tu perro y haz una pausa antes de que salte.","Pide «siéntate» una vez si lo conoce, o espera tranquilo a que las patas permanezcan abajo.","Da cariño y premio solo cuando esté tranquilo.","Aléjate unos pasos y repite.","Haz 8 saludos cortos."]},
+      "fourpaws_003":{"title":"Practica la puerta","tip":"Prepara un ensayo fácil antes de usar la habilidad con visitas reales.","steps":["Pide a alguien de casa que salga y llame suavemente a la puerta.","Premia cuatro patas en el suelo antes de que la persona entre.","Si sube la excitación, pide a la persona que vuelva a salir y facilita el siguiente intento.","Mantén a la visita tranquila y el saludo breve.","Termina tras 3 saludos exitosos en la puerta."]}
+    }
+  },
+  "loose_leash_around_triggers": {
+    "title":"Correa floja ante distracciones", "description":"Enseña a tu perro a seguir conectado contigo con correa cuando aparecen personas, perros, bicicletas u olores.",
+    "sessions": {
+      "triggerleash_001":{"title":"Ve el estímulo, busca el junto","tip":"No esperes a que tire. Premia la primera buena elección.","steps":["Camina donde puedan aparecer distracciones suaves a distancia.","Cuando tu perro note un estímulo, lleva un premio a tu cadera.","Si se coloca cerca de ti, di «¡sí!» y recompensa a tu lado.","Da de 3 a 5 pasos tranquilos juntos y después libera con voz neutral.","Si se fija o se lanza, crea más distancia y facilita el ejercicio.","Practica 8 momentos tranquilos de estímulo a junto."]},
+      "triggerleash_002":{"title":"Aléjate en arco y reconecta","tip":"La distancia no es un fracaso; es una estrategia de entrenamiento.","steps":["Cuando aparezca un estímulo, curva el camino con calma en lugar de ir directo hacia él.","Mientras haces el arco, recompensa por quedarse contigo con la correa floja.","Mantén un ritmo estable y la correa tranquila.","Si te mira, vuelve a premiar a la altura de la cadera.","El objetivo es moverse suave, no quedarse quieto luchando.","Haz de 6 a 8 arcos exitosos alrededor de estímulos suaves."]},
+      "triggerleash_003":{"title":"Pasa y recupérate","tip":"Pasar es solo la mitad de la habilidad; recuperarse después también importa.","steps":["Prepara un paso fácil a una distancia manejable de una persona, perro o bicicleta.","Da premios a tu cadera mientras pasas, uno cada pocos pasos si hace falta.","Tras pasar, sigue andando y recompensa cuando tu perro vuelva a relajarse.","Busca correa floja, cuerpo más suave o una mirada hacia ti después de pasar.","Si fue desordenado, aumenta la distancia en el siguiente intento en vez de repetir el error.","Termina tras 5 repeticiones tranquilas de pasar y recuperarse."]}
+    }
+  },
+  "quiet_home_basics": {
+    "title":"Hogar más tranquilo, menos ladridos", "description":"Crea respuestas más tranquilas a los sonidos cotidianos antes de que ladrar se convierta en hábito.",
+    "sessions": {
+      "quietbasic_001":{"title":"Observa el silencio","tip":"Recompensar el silencio antes del estímulo es más fácil que detener un episodio completo de ladridos.","steps":["Siéntate cerca de un estímulo habitual, como ventana o pasillo.","Cuando note un sonido y se mantenga callado, di «¡sí!» y da un premio.","Reúne 10 observaciones silenciosas y termina la sesión."]},
+      "quietbasic_002":{"title":"Sonido a distancia","tip":"Mantén los sonidos lo bastante suaves para que tu perro pueda pensar y comer.","steps":["Reproduce muy bajo una grabación de timbre o sonido de calle.","Da un premio mientras permanezca tranquilo.","Termina después de 5 asociaciones exitosas de sonido y premio."]},
+      "quietbasic_003":{"title":"Encuentra tu manta","tip":"Un lugar predecible da a tu perro otra tarea cuando algo ocurre fuera.","steps":["Coloca una manta lejos del estímulo principal.","Premia que suba y después que se tumbe.","Practica enviarlo a la manta 8 veces sin estímulo real."]},
+      "quietbasic_004":{"title":"Óyelo y conéctate","tip":"Mirarte sustituye vigilar y escalar ante la ventana o puerta.","steps":["Espera un sonido cotidiano suave.","Cuando te mire, recompensa a tu lado.","Si empieza a ladrar, crea distancia con calma y facilita el siguiente intento."]},
+      "quietbasic_005":{"title":"Ensayo de timbre","tip":"Prepara una práctica tranquila antes de pedir la habilidad ante una visita real.","steps":["Pide a alguien que llame suavemente una vez.","Guía a tu perro a la manta y recompensa patas tranquilas y boca silenciosa.","Repite 5 llamadas fáciles manteniendo a la persona fuera."]},
+      "quietbasic_006":{"title":"Premia la recuperación","tip":"El objetivo no es cero reacción, sino volver a la calma más rápido.","steps":["Tras un estímulo suave, espera la primera pausa en los ladridos o respiración relajada.","Marca la pausa y guía a una actividad tranquila como la manta o premios dispersos.","Anota una situación en la que recuperó antes que anteriormente."]},
+      "quietbasic_007":{"title":"Tu rutina de hogar tranquilo","tip":"Usa siempre la misma rutina corta: distancia, manta, premio y recuperación.","steps":["Elige hoy tu estímulo leve más frecuente.","Usa la manta y premia la primera elección tranquila.","Termina celebrando una recuperación más rápida, incluso si hubo algún ladrido."]}
+    }
+  },
+  "confidence_basics": {
+    "title":"Confianza cotidiana", "description":"Ayuda a un perro preocupado a ganar confianza con pequeños éxitos diarios seguros y voluntarios.",
+    "sessions": {
+      "confidencebasic_001":{"title":"Observación segura","tip":"La confianza empieza a una distancia donde tu perro puede mantenerse relajado.","steps":["Elige un lugar tranquilo donde pueda observar sin que nadie se acerque.","Premia mirar con calma, olfatear o elegir quedarse cerca de ti.","Vete antes de que se sienta abrumado."]},
+      "confidencebasic_002":{"title":"Elegir explorar","tip":"Dejar que tu perro elija el ritmo genera confianza.","steps":["Coloca en el suelo un objeto nuevo, familiar e inofensivo.","Premia que lo mire, se acerque u olfatee.","Nunca tires de él para acercarlo; termina tras unas pocas exploraciones voluntarias."]},
+      "confidencebasic_003":{"title":"Rastro de premios","tip":"Un rastro de olor fácil fomenta el movimiento sin presión.","steps":["Coloca un rastro corto de premios por una habitación conocida.","Deja que los encuentre a su propia velocidad.","Repite una vez con un recorrido ligeramente distinto solo si sigue relajado."]},
+      "confidencebasic_004":{"title":"Una superficie nueva","tip":"Una toalla, esterilla de yoga o cartón puede ser un pequeño reto de confianza.","steps":["Coloca una superficie estable y antideslizante en el suelo.","Premia que la mire y después que pise encima.","Detente ante la primera duda; no empujes ni atraigas a través de ella."]},
+      "confidencebasic_005":{"title":"Compañero tranquilo","tip":"Una persona relajada puede ser un puente útil hacia situaciones nuevas.","steps":["Pide a un ayudante tranquilo que se siente de lado a varios metros.","Premia que tu perro te mire o mantenga el cuerpo suelto.","Deja que se acerque solo si lo elige y termina en un momento tranquilo."]},
+      "confidencebasic_006":{"title":"Pequeño éxito exterior","tip":"Una salida corta y exitosa vale más que una larga y estresante.","steps":["Visita un lugar exterior tranquilo solo unos minutos.","Premia olfatear, mirarte y cualquier exploración relajada.","Vuelve a casa mientras aún se sienta cómodo."]},
+      "confidencebasic_007":{"title":"Repite el mejor éxito","tip":"Repetir el éxito es cómo la confianza se vuelve familiar.","steps":["Elige el ejercicio de esta semana que a tu perro le resultó más fácil.","Repítelo con la misma preparación de baja presión.","Anota algo que ahora sea más fácil y úsalo otra vez mañana."]}
+    }
+  }
+}

@@ -2,6 +2,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_session_lookup.dart';
 import 'package:dogality/features/family_quiz/domain/usecases/watch_active_family_quiz_sessions.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_active_session_card.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizActiveSessionsSection extends StatelessWidget {
@@ -44,7 +45,7 @@ class FamilyQuizActiveSessionsSection extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Could not load active sessions.',
+                    context.l10n.familyQuizActiveSessionsLoadFailed,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: isDark ? Colors.grey[400] : Colors.grey[600],
                     ),
@@ -70,14 +71,14 @@ class FamilyQuizActiveSessionsSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Your active sessions',
+                  context.l10n.familyQuizActiveSessions,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Your active family sessions will appear here once you create or join one while signed in.',
+                  context.l10n.familyQuizActiveSessionsEmpty,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark ? Colors.grey[400] : Colors.grey[600],
                   ),
@@ -91,7 +92,7 @@ class FamilyQuizActiveSessionsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Your active sessions',
+              context.l10n.familyQuizActiveSessions,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

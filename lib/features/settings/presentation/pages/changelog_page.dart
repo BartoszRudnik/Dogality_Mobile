@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
@@ -9,7 +10,7 @@ class ChangelogPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("What's New"),
+        title: Text(context.l10n.changelogTitle),
         elevation: 0,
       ),
       body: FutureBuilder<String>(
@@ -22,7 +23,7 @@ class ChangelogPage extends StatelessWidget {
           if (snapshot.hasError) {
             return Center(
               child: Text(
-                'Could not load changelog.',
+                context.l10n.changelogLoadFailed,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             );
@@ -33,11 +34,10 @@ class ChangelogPage extends StatelessWidget {
               data: snapshot.data!,
               styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
                   .copyWith(
-                    h1: Theme.of(context).textTheme.headlineMedium
-                        ?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).primaryColor,
-                        ),
+                    h1: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).primaryColor,
+                    ),
                     h2: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

@@ -9,6 +9,7 @@ import 'package:dogality/features/breed_report/presentation/widget/package_card.
 import 'package:dogality/features/breed_report/presentation/widget/pending_credit_confirmation_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -67,6 +68,7 @@ class PaywallPage extends HookWidget {
     final purchaseProgress = useState(_PurchaseProgress.purchasing);
 
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final isComparison = comparisonPreview != null;
 
     Future<void> fetchOfferings() async {
@@ -120,10 +122,8 @@ class PaywallPage extends HookWidget {
       if (!backendConfirmed) {
         if (showPendingMessage) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Purchase completed. Credit confirmation is still pending — you can safely come back later.',
-              ),
+            SnackBar(
+              content: Text(l10n.paywallCreditConfirmationPending),
               behavior: SnackBarBehavior.fixed,
             ),
           );
@@ -146,8 +146,8 @@ class PaywallPage extends HookWidget {
       if (!context.mounted) return false;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Credits added to your account! 🎉'),
+        SnackBar(
+          content: Text(l10n.paywallCreditsAdded),
           behavior: SnackBarBehavior.fixed,
         ),
       );
@@ -195,10 +195,8 @@ class PaywallPage extends HookWidget {
         } on Exception catch (_) {
           if (context.mounted) {
             scaffoldMessenger.showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Purchase completed, but recovery could not be saved. Keep this screen open while we confirm your credits.',
-                ),
+              SnackBar(
+                content: Text(l10n.paywallRecoveryNotSaved),
                 behavior: SnackBarBehavior.fixed,
               ),
             );
@@ -219,10 +217,8 @@ class PaywallPage extends HookWidget {
         } on Exception catch (_) {
           if (context.mounted) {
             scaffoldMessenger.showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Purchase completed. We could not check your credits yet — you can safely try again shortly.',
-                ),
+              SnackBar(
+                content: Text(l10n.paywallCreditCheckUnavailable),
                 behavior: SnackBarBehavior.fixed,
               ),
             );
@@ -240,7 +236,7 @@ class PaywallPage extends HookWidget {
         if (e != PurchasesErrorCode.purchaseCancelledError) {
           scaffoldMessenger.showSnackBar(
             SnackBar(
-              content: Text('Purchase failed: ${e.name}'),
+              content: Text(l10n.paywallPurchaseFailed),
               behavior: SnackBarBehavior.fixed,
               backgroundColor: Colors.red,
             ),
@@ -256,8 +252,8 @@ class PaywallPage extends HookWidget {
         );
 
         scaffoldMessenger.showSnackBar(
-          const SnackBar(
-            content: Text('Purchase could not be completed. Please try again.'),
+          SnackBar(
+            content: Text(l10n.paywallPurchaseFailed),
             behavior: SnackBarBehavior.fixed,
             backgroundColor: Colors.red,
           ),
@@ -332,6 +328,7 @@ class PaywallPage extends HookWidget {
             decisionPackage.value!.storeProduct.currencyCode,
           );
     final decisionSavings = _decisionSavings(
+      context,
       starterPackage.value,
       decisionPackage.value,
     );
@@ -372,8 +369,8 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 16),
                   Text(
                     isComparison
-                        ? 'Unlock your expert comparison'
-                        : 'Unlock your full decision plan',
+                        ? l10n.paywallUnlockComparison
+                        : l10n.paywallUnlockPlan,
                     style: theme.textTheme.displaySmall?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -382,8 +379,8 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 8),
                   Text(
                     isComparison
-                        ? 'One credit unlocks this pair. No subscription.'
-                        : 'One-time credits. No subscription.',
+                        ? l10n.paywallComparisonOneCredit
+                        : l10n.paywallOneTimeCredits,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white60,
                     ),
@@ -399,18 +396,18 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 24),
                   BenefitRow(
                     text: isComparison
-                        ? 'Clear verdict for each owner lifestyle'
-                        : 'Personalized fit and deal breakers',
+                        ? l10n.paywallComparisonBenefitVerdict
+                        : l10n.paywallPlanBenefitFit,
                   ),
                   BenefitRow(
                     text: isComparison
-                        ? 'Side-by-side energy, training and home needs'
-                        : 'Training, health and cost guidance',
+                        ? l10n.paywallComparisonBenefitNeeds
+                        : l10n.paywallPlanBenefitGuidance,
                   ),
                   BenefitRow(
                     text: isComparison
-                        ? 'Practical trade-offs before you decide'
-                        : 'First-year ownership checklist',
+                        ? l10n.paywallComparisonBenefitTradeoffs
+                        : l10n.paywallPlanBenefitChecklist,
                   ),
                   const SizedBox(height: 28),
                   if (isLoading.value)
@@ -431,11 +428,13 @@ class PaywallPage extends HookWidget {
                   else if (packagesReady) ...[
                     if (starterPackage.value != null)
                       PackageCard(
-                        title: '🐾 Starter Pack',
-                        subtitle: '1 AI Report · the easiest way to start',
+                        title: l10n.paywallStarterPack,
+                        subtitle: l10n.paywallStarterSubtitle,
                         priceString:
                             starterPackage.value!.storeProduct.priceString,
-                        unitPriceString: '${starterUnitPrice!} per report',
+                        unitPriceString: l10n.paywallPerReport(
+                          starterUnitPrice!,
+                        ),
                         isSelected:
                             selectedPackage.value == starterPackage.value,
                         onTap: () => selectPackage(starterPackage.value!),
@@ -443,15 +442,17 @@ class PaywallPage extends HookWidget {
                     const SizedBox(height: 12),
                     if (decisionPackage.value != null)
                       PackageCard(
-                        title: '🏆 Decision Pack',
-                        subtitle: '5 AI Reports',
+                        title: l10n.paywallDecisionPack,
+                        subtitle: l10n.paywallDecisionSubtitle,
                         priceString:
                             decisionPackage.value!.storeProduct.priceString,
-                        unitPriceString: '${decisionUnitPrice!} per report',
+                        unitPriceString: l10n.paywallPerReport(
+                          decisionUnitPrice!,
+                        ),
                         savingsText: decisionSavings,
                         isSelected:
                             selectedPackage.value == decisionPackage.value,
-                        badge: 'BEST VALUE',
+                        badge: l10n.paywallBestValue,
                         onTap: () => selectPackage(decisionPackage.value!),
                       ),
                     const SizedBox(height: 20),
@@ -473,8 +474,13 @@ class PaywallPage extends HookWidget {
                         ),
                         child: Text(
                           selectedPackage.value != null
-                              ? 'Buy for ${selectedPackage.value!.storeProduct.priceString}'
-                              : 'Select a pack',
+                              ? l10n.paywallBuyFor(
+                                  selectedPackage
+                                      .value!
+                                      .storeProduct
+                                      .priceString,
+                                )
+                              : l10n.paywallSelectPack,
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -487,7 +493,7 @@ class PaywallPage extends HookWidget {
                   const SizedBox(height: 16),
                   Center(
                     child: Text(
-                      'Credits never expire. No recurring charges.',
+                      l10n.paywallCreditsNeverExpire,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white38,
                       ),
@@ -501,7 +507,7 @@ class PaywallPage extends HookWidget {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: 'Terms and Conditions',
+                            text: l10n.termsOfService,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w500,
@@ -514,9 +520,9 @@ class PaywallPage extends HookWidget {
                                 );
                               },
                           ),
-                          const TextSpan(text: ' and '),
+                          TextSpan(text: l10n.paywallTermsConnector),
                           TextSpan(
-                            text: 'Privacy Policy',
+                            text: l10n.privacyPolicy,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w500,
@@ -546,7 +552,11 @@ class PaywallPage extends HookWidget {
     return NumberFormat.simpleCurrency(name: currencyCode).format(price);
   }
 
-  String? _decisionSavings(Package? starterPackage, Package? decisionPackage) {
+  String? _decisionSavings(
+    BuildContext context,
+    Package? starterPackage,
+    Package? decisionPackage,
+  ) {
     if (starterPackage == null || decisionPackage == null) return null;
     if (starterPackage.storeProduct.currencyCode !=
         decisionPackage.storeProduct.currencyCode) {
@@ -563,7 +573,10 @@ class PaywallPage extends HookWidget {
       decisionPackage.storeProduct.currencyCode,
     );
 
-    return 'Save $formattedSavings ($savingsPercent%) vs 5 Starter Packs';
+    return context.l10n.paywallDecisionSavings(
+      formattedSavings,
+      savingsPercent,
+    );
   }
 
   Future<void> _launchUrl(String url, BuildContext context) async {
@@ -578,12 +591,12 @@ class PaywallPage extends HookWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Could not launch $url',
+              context.l10n.paywallCouldNotOpenLink,
             ),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.fixed,
             action: SnackBarAction(
-              label: 'OK',
+              label: context.l10n.commonOk,
               textColor: Colors.white,
               onPressed: () {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -618,7 +631,7 @@ class _ReportPreviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'YOUR FREE REPORT PREVIEW',
+            context.l10n.paywallReportPreview,
             style: theme.textTheme.labelSmall?.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
@@ -628,8 +641,11 @@ class _ReportPreviewCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             preview.matchPercentage == null
-                ? '${preview.breedName} ownership plan'
-                : '${preview.matchPercentage}% match · ${preview.breedName}',
+                ? context.l10n.paywallOwnershipPlan(preview.breedName)
+                : context.l10n.paywallMatchWithBreed(
+                    preview.matchPercentage!,
+                    preview.breedName,
+                  ),
             style: theme.textTheme.titleLarge?.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w700,
@@ -638,7 +654,7 @@ class _ReportPreviewCard extends StatelessWidget {
           if (reasons.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(
-              'Why this could work for you',
+              context.l10n.paywallWhyItWorks,
               style: theme.textTheme.titleSmall?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
@@ -660,7 +676,7 @@ class _ReportPreviewCard extends StatelessWidget {
           if (warning != null) ...[
             const SizedBox(height: 8),
             Text(
-              'Consider: $warning',
+              context.l10n.paywallConsider(warning),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.orange[200],
                 fontWeight: FontWeight.w600,
@@ -669,7 +685,7 @@ class _ReportPreviewCard extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           Text(
-            'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.',
+            context.l10n.paywallFullPlanPreview,
             style: theme.textTheme.bodySmall?.copyWith(
               color: Colors.white60,
               height: 1.35,
@@ -701,7 +717,7 @@ class _ComparisonPreviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'YOUR FREE COMPARISON PREVIEW',
+            context.l10n.paywallComparisonPreview,
             style: theme.textTheme.labelSmall?.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
@@ -718,7 +734,7 @@ class _ComparisonPreviewCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'You already have the factual snapshot. Unlock the expert verdict, the lifestyle trade-offs and the better fit for your home.',
+            context.l10n.paywallComparisonPreviewDescription,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: Colors.white70,
               height: 1.35,
@@ -743,8 +759,8 @@ class _PurchaseProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final paymentConfirmed = progress == _PurchaseProgress.checkingCredits;
     final nextStep = preparesComparison
-        ? 'Preparing your comparison'
-        : 'Preparing your report';
+        ? context.l10n.paywallPreparingComparison
+        : context.l10n.paywallPreparingReport;
 
     return Center(
       child: Column(
@@ -752,7 +768,9 @@ class _PurchaseProgressCard extends StatelessWidget {
           const CircularProgressIndicator(color: AppColors.primary),
           const SizedBox(height: 16),
           Text(
-            paymentConfirmed ? 'Payment confirmed' : 'Completing your purchase',
+            paymentConfirmed
+                ? context.l10n.paywallPaymentConfirmed
+                : context.l10n.paywallCompletingPurchase,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -761,12 +779,12 @@ class _PurchaseProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           _PurchaseProgressStep(
-            label: 'Payment confirmed',
+            label: context.l10n.paywallPaymentConfirmed,
             isComplete: paymentConfirmed,
             isActive: !paymentConfirmed,
           ),
           _PurchaseProgressStep(
-            label: 'Checking your credits',
+            label: context.l10n.paywallCheckingCreditsStep,
             isActive: paymentConfirmed,
           ),
           _PurchaseProgressStep(label: nextStep),

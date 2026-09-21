@@ -1,0 +1,54 @@
+{
+  "displayName": "Dogality – localized AI content",
+  "gridLayout": {
+    "columns": 12,
+    "widgets": [
+      {
+        "title": "AI generation and cache hits",
+        "xyChart": {
+          "chartOptions": {
+            "mode": "COLOR"
+          },
+          "dataSets": [
+            {
+              "timeSeriesQuery": {
+                "timeSeriesFilter": {
+                  "filter": "metric.type=\"logging.googleapis.com/user/dogality_ai_content_generated_total\"",
+                  "aggregation": {
+                    "alignmentPeriod": "3600s",
+                    "perSeriesAligner": "ALIGN_SUM"
+                  }
+                }
+              },
+              "plotType": "LINE",
+              "legendTemplate": "AI generations"
+            },
+            {
+              "timeSeriesQuery": {
+                "timeSeriesFilter": {
+                  "filter": "metric.type=\"logging.googleapis.com/user/dogality_ai_content_cache_hit_total\"",
+                  "aggregation": {
+                    "alignmentPeriod": "3600s",
+                    "perSeriesAligner": "ALIGN_SUM"
+                  }
+                }
+              },
+              "plotType": "LINE",
+              "legendTemplate": "Cache hits"
+            }
+          ],
+          "yAxis": {
+            "label": "Requests per hour",
+            "scale": "LINEAR"
+          }
+        }
+      },
+      {
+        "title": "Rollout guardrail",
+        "text": {
+          "content": "Enable the next locale only after its TestFlight smoke test. Compare the generation count with cache hits for 24–48 hours; pause the rollout if failures or unexpected generation volume appear."
+        }
+      }
+    ]
+  }
+}

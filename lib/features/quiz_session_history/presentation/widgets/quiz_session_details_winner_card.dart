@@ -1,5 +1,6 @@
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class QuizSessionDetailsWinnerCard extends StatelessWidget {
@@ -61,7 +62,9 @@ class QuizSessionDetailsWinnerCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                '${match.percentage.toStringAsFixed(0)}% COMPATIBILITY',
+                context.l10n.historyCompatibility(
+                  match.percentage.toStringAsFixed(0),
+                ),
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,

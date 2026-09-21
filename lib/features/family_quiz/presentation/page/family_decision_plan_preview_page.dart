@@ -5,6 +5,7 @@ import 'package:dogality/features/family_quiz/presentation/page/family_decision_
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -36,8 +37,8 @@ class FamilyDecisionPlanPreviewPage extends HookWidget {
     );
 
     if (topMatch == null) {
-      return const Scaffold(
-        body: Center(child: Text('No family match is available yet.')),
+      return Scaffold(
+        body: Center(child: Text(context.l10n.familyPlanNoMatch)),
       );
     }
 
@@ -52,8 +53,8 @@ class FamilyDecisionPlanPreviewPage extends HookWidget {
 
         final breed = snapshot.data;
         if (breed == null) {
-          return const Scaffold(
-            body: Center(child: Text('This breed is not available right now.')),
+          return Scaffold(
+            body: Center(child: Text(context.l10n.familyPlanBreedUnavailable)),
           );
         }
 
@@ -83,7 +84,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your family decision plan'),
+        title: Text(context.l10n.familyPlanTitle),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -104,7 +105,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'FAMILY ${topMatch.matchPercentage}% MATCH',
+                  context.l10n.familyPlanMatch(topMatch.matchPercentage),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w700,
@@ -113,7 +114,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${breed.name} could work for your household',
+                  context.l10n.familyPlanBreedCouldWork(breed.name),
                   style: theme.textTheme.headlineSmall?.copyWith(
                     color: isDark
                         ? AppColors.textDarkPrimary
@@ -123,7 +124,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Built from ${result.participantCount} answers. It balances your shared needs and calls out the trade-offs to resolve together.',
+                  context.l10n.familyPlanBuiltFrom(result.participantCount),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: isDark
                         ? AppColors.textDarkSecondary
@@ -134,7 +135,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
                 if (topMatch.strengths.isNotEmpty) ...[
                   const SizedBox(height: 20),
                   Text(
-                    'Why this works for your family',
+                    context.l10n.familyPlanWhyWorks,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -154,7 +155,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
                     topMatch.warnings.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Text(
-                    'Discuss before you decide',
+                    context.l10n.familyPlanDiscuss,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -184,26 +185,26 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'Unlock your family plan',
+            context.l10n.familyPlanUnlockTitle,
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
-          const _FamilyPreviewPoint(
+          _FamilyPreviewPoint(
             icon: Icons.balance_rounded,
             color: AppColors.primary,
-            text: 'Shared deal breakers and practical compromises',
+            text: context.l10n.familyPlanBenefitDealBreakers,
           ),
-          const _FamilyPreviewPoint(
+          _FamilyPreviewPoint(
             icon: Icons.home_outlined,
             color: AppColors.primary,
-            text: 'Training and home-routine guidance for your household',
+            text: context.l10n.familyPlanBenefitRoutine,
           ),
-          const _FamilyPreviewPoint(
+          _FamilyPreviewPoint(
             icon: Icons.account_balance_wallet_outlined,
             color: AppColors.primary,
-            text: 'First-year cost and ownership checklist',
+            text: context.l10n.familyPlanBenefitChecklist,
           ),
           const SizedBox(height: 4),
           Container(
@@ -212,9 +213,7 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Text(
-              'Your family matches are free. One report credit unlocks this shared decision plan — no subscription.',
-            ),
+            child: Text(context.l10n.familyPlanFreeMatches),
           ),
           const SizedBox(height: 16),
           _FamilyAddendumCta(
@@ -258,7 +257,7 @@ class _FamilyAddendumCta extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
       ),
       icon: const Icon(Icons.groups_rounded),
-      label: const Text('View family plan options'),
+      label: Text(context.l10n.familyPlanViewOptions),
     ),
   );
 }

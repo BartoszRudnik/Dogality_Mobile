@@ -1,0 +1,432 @@
+{
+  "labrador": {
+    "name": "Labrador retriever",
+    "description": "Przyjazny, aktywny i otwarty. Popularny pies rodzinny, który lubi być blisko ludzi.",
+    "search_aliases": ["labrador", "retriever"]
+  },
+  "germanshepherd": {
+    "name": "Owczarek niemiecki",
+    "description": "Pewny siebie, odważny i inteligentny. Wszechstronny pies pracujący potrzebujący zajęcia dla głowy.",
+    "search_aliases": ["owczarek niemiecki", "owczarek", "german shepherd"]
+  },
+  "goldenretriever": {
+    "name": "Golden retriever",
+    "description": "Inteligentny, przyjazny i oddany. Zwykle świetnie odnajduje się wśród ludzi i innych psów.",
+    "search_aliases": ["golden retriever", "golden"]
+  },
+  "frenchbulldog": {
+    "name": "Buldog francuski",
+    "description": "Elastyczny, wesoły i bystry. Dobry kompan do życia w mieście.",
+    "search_aliases": ["buldog francuski", "francuz", "french bulldog"]
+  },
+  "bulldog": {
+    "name": "Buldog angielski",
+    "description": "Spokojny, odważny i przyjazny. Dystyngowany domator, który ceni wygodę.",
+    "search_aliases": ["buldog angielski", "buldog", "bulldog"]
+  },
+  "poodle_standard": {
+    "name": "Pudel duży",
+    "description": "Dumny, aktywny i bardzo inteligentny. Ma sierść przyjazną alergikom, ale wymaga regularnej pielęgnacji.",
+    "search_aliases": ["pudel duzy", "pudel", "standard poodle"]
+  },
+  "beagle": {
+    "name": "Beagle",
+    "description": "Wesoły, ciekawski i głośny. Podąża za zapachem, więc potrzebuje bezpiecznych spacerów.",
+    "search_aliases": ["beagle", "bigl"]
+  },
+  "rottweiler": {
+    "name": "Rottweiler",
+    "description": "Lojalny, czuły i pewny siebie opiekun. Najlepiej czuje się z doświadczonym przewodnikiem.",
+    "search_aliases": ["rottweiler", "rotweiler"]
+  },
+  "pointer_gs": {
+    "name": "Wyżeł niemiecki krótkowłosy",
+    "description": "Przyjazny, inteligentny i chętny do współpracy. Potrzebuje intensywnego, codziennego ruchu.",
+    "search_aliases": ["wyzel niemiecki krotkowlosy", "wyzel", "german shorthaired pointer"]
+  },
+  "dachshund": {
+    "name": "Jamnik",
+    "description": "Zadziorny, ciekawski i przyjazny. Ma charakter dużego psa w małym ciele.",
+    "search_aliases": ["jamnik", "dachshund"]
+  },
+  "corgi": {
+    "name": "Welsh corgi pembroke",
+    "description": "Czuły, inteligentny i czujny. Pies pasterski, który lubi dawać znać głosem.",
+    "search_aliases": ["corgi", "welsh corgi", "pembroke"]
+  },
+  "australianshepherd": {
+    "name": "Owczarek australijski",
+    "description": "Inteligentny, nastawiony na pracę i pełen energii. Potrzebuje zadania do wykonania.",
+    "search_aliases": ["owczarek australijski", "aussie", "australian shepherd"]
+  },
+  "yorkie": {
+    "name": "Yorkshire terrier",
+    "description": "Żwawy, odważny i czuły. Kanapowiec z prawdziwie terierowym temperamentem.",
+    "search_aliases": ["york", "yorkshire terrier", "yorkie"]
+  },
+  "boxer": {
+    "name": "Bokser",
+    "description": "Wesoły, bystry i aktywny. Często długo zachowuje szczenięcą energię.",
+    "search_aliases": ["bokser", "boxer"]
+  },
+  "greatdane": {
+    "name": "Dog niemiecki",
+    "description": "Przyjazny, cierpliwy i godny zaufania. Łagodny olbrzym.",
+    "search_aliases": ["dog niemiecki", "great dane"]
+  },
+  "husky": {
+    "name": "Husky syberyjski",
+    "description": "Lojalny, otwarty i psotny. Uwielbia biegać, a przy okazji potrafi być mistrzem ucieczek.",
+    "search_aliases": ["husky", "husky syberyjski", "siberian husky"]
+  },
+  "doberman": {
+    "name": "Doberman",
+    "description": "Nieustraszony, lojalny i czujny. Bardzo związany z rodziną, którą chce chronić.",
+    "search_aliases": ["doberman", "doberman pinscher"]
+  },
+  "cavalier": {
+    "name": "Cavalier king charles spaniel",
+    "description": "Czuły, łagodny i elegancki. Jeden z najbardziej przytulnych kompanów.",
+    "search_aliases": ["cavalier", "cavalier king charles spaniel"]
+  },
+  "minischnauzer": {
+    "name": "Sznaucer miniaturowy",
+    "description": "Przyjazny, inteligentny i posłuszny. Czujny mały stróż o dużej osobowości.",
+    "search_aliases": ["sznaucer miniaturowy", "sznaucer", "miniature schnauzer"]
+  },
+  "shihtzu": {
+    "name": "Shih tzu",
+    "description": "Czuły, wesoły i towarzyski. Od początku hodowany przede wszystkim jako pies do towarzystwa.",
+    "search_aliases": ["shih tzu", "shihtzu"]
+  },
+  "bostonterrier": {
+    "name": "Boston terrier",
+    "description": "Przyjazny, bystry i zabawny. Nazywany amerykańskim dżentelmenem.",
+    "search_aliases": ["boston terrier", "boston"]
+  },
+  "pomeranian": {
+    "name": "Szpic miniaturowy",
+    "description": "Ciekawski, odważny i pełen życia. Mały pies z wielkim temperamentem.",
+    "search_aliases": ["szpic miniaturowy", "pomeranian", "pom"]
+  },
+  "havanese": {
+    "name": "Hawańczyk",
+    "description": "Inteligentny, otwarty i pogodny. Niewielki, wytrzymały pies o ogromnym uroku.",
+    "search_aliases": ["hawanczyk", "havanese"]
+  },
+  "shetlandsheepdog": {
+    "name": "Owczarek szetlandzki",
+    "description": "Bystry, wesoły i energiczny. Wrażliwy pies pasterski, który bywa bardzo wokalny.",
+    "search_aliases": ["owczarek szetlandzki", "sheltie", "shetland sheepdog"]
+  },
+  "bernese": {
+    "name": "Berneński pies pasterski",
+    "description": "Dobroduszny, spokojny i silny. Lubi chłód oraz życie blisko rodziny.",
+    "search_aliases": ["bernenski pies pasterski", "bernczyk", "bernese mountain dog"]
+  },
+  "brittany": {
+    "name": "Epagneul bretoński",
+    "description": "Bystry, radosny i pełen zapału. Potrzebuje dużo codziennego ruchu.",
+    "search_aliases": ["epagneul bretonski", "brittany"]
+  },
+  "spaniel_springer": {
+    "name": "Springer spaniel angielski",
+    "description": "Przyjazny, wesoły i posłuszny. Lubi wodę oraz aportowanie.",
+    "search_aliases": ["springer spaniel", "spaniel angielski", "english springer spaniel"]
+  },
+  "mastiff": {
+    "name": "Mastif angielski",
+    "description": "Odważny, dostojny i dobroduszny. Potężny pies o opiekuńczym usposobieniu.",
+    "search_aliases": ["mastif", "mastif angielski", "mastiff"]
+  },
+  "vizsla": {
+    "name": "Wyżeł węgierski krótkowłosy",
+    "description": "Czuły, energiczny i łagodny. Prawdziwy pies-przylepa dla aktywnej rodziny.",
+    "search_aliases": ["wyzel wegierski", "vizsla", "wyżeł węgierski"]
+  },
+  "pug": {
+    "name": "Mops",
+    "description": "Uroczy, psotny i kochający. Może mieć trudności oddechowe, o których warto pamiętać.",
+    "search_aliases": ["mops", "pug"]
+  },
+  "chihuahua": {
+    "name": "Chihuahua",
+    "description": "Uroczy, elegancki i zadziorny. Niewielki pies o ogromnej osobowości.",
+    "search_aliases": ["chihuahua", "cziłała"]
+  },
+  "malinois": {
+    "name": "Owczarek belgijski malinois",
+    "description": "Pewny siebie, inteligentny i pracowity. Rasa wymagająca, nie dla początkujących.",
+    "search_aliases": ["malinois", "owczarek belgijski", "belgian malinois"]
+  },
+  "weimaraner": {
+    "name": "Wyżeł weimarski",
+    "description": "Przyjazny, odważny i posłuszny. Potrzebuje naprawdę dużo ruchu.",
+    "search_aliases": ["wyzel weimarski", "weimaraner"]
+  },
+  "newfoundland": {
+    "name": "Nowofundland",
+    "description": "Słodki, cierpliwy i oddany. Świetny pływak oraz łagodny rodzinny olbrzym.",
+    "search_aliases": ["nowofundland", "newfoundland"]
+  },
+  "collie": {
+    "name": "Owczarek szkocki długowłosy",
+    "description": "Elegancki, oddany i dumny. Klasyczny pies rodzinny znany z historii Lassie.",
+    "search_aliases": ["collie", "owczarek szkocki", "rough collie"]
+  },
+  "basset": {
+    "name": "Basset hound",
+    "description": "Uroczy, cierpliwy i spokojny. Bywa uparty, ale jest bardzo czuły.",
+    "search_aliases": ["basset", "basset hound"]
+  },
+  "bordercollie": {
+    "name": "Border collie",
+    "description": "Wyjątkowo bystry pracoholik. Bez zajęcia może się frustrować i niszczyć rzeczy.",
+    "search_aliases": ["border collie", "border"]
+  },
+  "akita": {
+    "name": "Akita",
+    "description": "Odważna, dostojna i głęboko lojalna. Zwykle zachowuje rezerwę wobec obcych.",
+    "search_aliases": ["akita", "akita inu"]
+  },
+  "stbernard": {
+    "name": "Bernardyn",
+    "description": "Wesoły, uroczy i ciekawski. Słynny pies ratowniczy o wielkim sercu.",
+    "search_aliases": ["bernardyn", "saint bernard", "st bernard"]
+  },
+  "bullterrier": {
+    "name": "Bull terrier",
+    "description": "Wesoły, uroczy i psotny. Często zachowuje się jak dziecko w psim kostiumie.",
+    "search_aliases": ["bull terrier", "bulterier"]
+  },
+  "chow": {
+    "name": "Chow chow",
+    "description": "Dostojny, bystry i poważny. Zwykle jest bardzo zdystansowany wobec obcych.",
+    "search_aliases": ["chow chow", "chow"]
+  },
+  "englishcocker": {
+    "name": "Cocker spaniel angielski",
+    "description": "Wesoły, chętny do współpracy i aktywny. Dobry pies myśliwski i rodzinny kompan.",
+    "search_aliases": ["cocker spaniel", "cocker angielski", "english cocker spaniel"]
+  },
+  "samoyed": {
+    "name": "Samojed",
+    "description": "Przyjazny, łagodny i elastyczny. Znany z charakterystycznego samojedzkiego uśmiechu.",
+    "search_aliases": ["samojed", "samoyed"]
+  },
+  "whippet": {
+    "name": "Whippet",
+    "description": "Czuły, wesoły i spokojny. Szybki biegacz, który w domu chętnie odpoczywa na kanapie.",
+    "search_aliases": ["whippet"]
+  },
+  "dalmatian": {
+    "name": "Dalmatyńczyk",
+    "description": "Dostojny, inteligentny i otwarty. Stworzony do długiego biegu u boku powozów.",
+    "search_aliases": ["dalmatynczyk", "dalmatian"]
+  },
+  "malamute": {
+    "name": "Alaskan malamute",
+    "description": "Czuły, lojalny i wesoły. Zbudowany do ciężkiej pracy zaprzęgowej.",
+    "search_aliases": ["malamute", "alaskan malamute"]
+  },
+  "sharpei": {
+    "name": "Shar pei",
+    "description": "Lojalny, niezależny i spokojny. Rozpoznawalny dzięki charakterystycznym fałdom skóry.",
+    "search_aliases": ["shar pei", "sharpei"]
+  },
+  "greyhound": {
+    "name": "Chart angielski",
+    "description": "Łagodny, niezależny i szlachetny. Bardzo szybki pies, który w domu lubi kanapę.",
+    "search_aliases": ["chart angielski", "greyhound"]
+  },
+  "papillon": {
+    "name": "Papillon",
+    "description": "Radosny, czujny i przyjazny. Mały sportowiec z uszami przypominającymi motyla.",
+    "search_aliases": ["papillon"]
+  },
+  "cairn": {
+    "name": "Cairn terrier",
+    "description": "Czujny, pogodny i zajęty wszystkim dookoła. To pies z filmu Czarnoksiężnik z Oz.",
+    "search_aliases": ["cairn terrier", "cairn"]
+  },
+  "westie": {
+    "name": "West highland white terrier",
+    "description": "Lojalny, radosny i zabawny. Duży duch w małym ciele.",
+    "search_aliases": ["westie", "west highland white terrier"]
+  },
+  "rhodesian": {
+    "name": "Rhodesian ridgeback",
+    "description": "Dostojny, zrównoważony i czuły. Nazywany afrykańskim psem lwów.",
+    "search_aliases": ["rhodesian ridgeback", "ridgeback"]
+  },
+  "bichon": {
+    "name": "Bichon frise",
+    "description": "Wesoły, ciekawski i pełen energii. Puszysty kompan o sierści przyjaznej alergikom.",
+    "search_aliases": ["bichon frise", "bichon"]
+  },
+  "shiba": {
+    "name": "Shiba inu",
+    "description": "Czujna, aktywna i uważna. Ma niezależny, nieco koci charakter.",
+    "search_aliases": ["shiba inu", "shiba"]
+  },
+  "greatpyr": {
+    "name": "Pirenejski pies górski",
+    "description": "Inteligentny, cierpliwy i spokojny. Majestatyczny stróż stada.",
+    "search_aliases": ["pirenejski pies gorski", "great pyrenees"]
+  },
+  "scottie": {
+    "name": "Terier szkocki",
+    "description": "Pewny siebie, niezależny i pełen temperamentu. Ma opinię prawdziwego twardziela.",
+    "search_aliases": ["terier szkocki", "scottie", "scottish terrier"]
+  },
+  "staffie": {
+    "name": "Staffordshire bull terrier",
+    "description": "Bystry, odważny i wytrwały. Często bardzo dobrze odnajduje się przy dzieciach.",
+    "search_aliases": ["staffordshire bull terrier", "staffie"]
+  },
+  "airedale": {
+    "name": "Airedale terrier",
+    "description": "Bystry, pewny siebie i dumny. Nazywany królem terierów.",
+    "search_aliases": ["airedale terrier", "airedale"]
+  },
+  "basenji": {
+    "name": "Basenji",
+    "description": "Niezależny, inteligentny i opanowany. Słynie z nietypowej, cichej wokalizacji.",
+    "search_aliases": ["basenji"]
+  },
+  "irishsetter": {
+    "name": "Seter irlandzki",
+    "description": "Aktywny, otwarty i łagodny. Zachwyca piękną rudą szatą.",
+    "search_aliases": ["seter irlandzki", "irish setter"]
+  },
+  "bullmastiff": {
+    "name": "Bullmastiff",
+    "description": "Odważny, czuły i lojalny. Naturalny opiekun rodziny.",
+    "search_aliases": ["bullmastiff", "bulmastif"]
+  },
+  "heeler": {
+    "name": "Australian cattle dog",
+    "description": "Czujny, ciekawski i przyjazny. Potrzebuje poważnego zadania do wykonania.",
+    "search_aliases": ["australian cattle dog", "heeler", "blue heeler"]
+  },
+  "oldenglish": {
+    "name": "Owczarek staroangielski",
+    "description": "Elastyczny, łagodny i inteligentny. Puszysty pies pasterski o łagodnym spojrzeniu.",
+    "search_aliases": ["owczarek staroangielski", "bobtail", "old english sheepdog"]
+  },
+  "keeshond": {
+    "name": "Keeshond",
+    "description": "Przyjazny, żywy i otwarty. Rozpoznawalny po okularach z ciemnego umaszczenia.",
+    "search_aliases": ["keeshond"]
+  },
+  "komondor": {
+    "name": "Komondor",
+    "description": "Dostojny, odważny i lojalny. Pies o charakterystycznej szacie przypominającej dredy.",
+    "search_aliases": ["komondor"]
+  },
+  "lhasa": {
+    "name": "Lhasa apso",
+    "description": "Pewny siebie, inteligentny i zabawny. Ma arystokratyczne korzenie.",
+    "search_aliases": ["lhasa apso", "lhasa"]
+  },
+  "saluki": {
+    "name": "Saluki",
+    "description": "Łagodny, dostojny i niezależny. Starożytny biegacz pustynny.",
+    "search_aliases": ["saluki"]
+  },
+  "norwich": {
+    "name": "Norwich terrier",
+    "description": "Czuły, czujny i ciekawski. Doskonały mały towarzysz.",
+    "search_aliases": ["norwich terrier", "norwich"]
+  },
+  "briard": {
+    "name": "Briard",
+    "description": "Pewny siebie, inteligentny i wierny. Wielkie serce ukryte w futrze.",
+    "search_aliases": ["briard"]
+  },
+  "finnishspitz": {
+    "name": "Szpic fiński",
+    "description": "Aktywny, przyjazny i wierny. Znany jako szczekający pies ptasi.",
+    "search_aliases": ["szpic finski", "finnish spitz"]
+  },
+  "afghan": {
+    "name": "Chart afgański",
+    "description": "Niezależny, słodki i zabawny. Wymaga wielu godzin pielęgnacji.",
+    "search_aliases": ["chart afganski", "afghan hound"]
+  },
+  "bloodhound": {
+    "name": "Bloodhound",
+    "description": "Czuły, uparty i łagodny. Ma jeden z najlepszych nosów na świecie.",
+    "search_aliases": ["bloodhound"]
+  },
+  "bouvier": {
+    "name": "Bouvier des flandres",
+    "description": "Silny, odważny i czuły. Wszechstronny, mocny pies gospodarski.",
+    "search_aliases": ["bouvier des flandres", "bouvier"]
+  },
+  "kuvasz": {
+    "name": "Kuvasz",
+    "description": "Opiekuńczy, lojalny i cierpliwy. Królewski pies stróżujący z Węgier.",
+    "search_aliases": ["kuvasz"]
+  },
+  "schipperke": {
+    "name": "Schipperke",
+    "description": "Czujny, ciekawski i energiczny. Nazywany małym kapitanem barki.",
+    "search_aliases": ["schipperke"]
+  },
+  "borzoi": {
+    "name": "Borzoi",
+    "description": "Cichy, elegancki i koci w zachowaniu. Rosyjski chart wilczy.",
+    "search_aliases": ["borzoi", "chart rosyjski"]
+  },
+  "bedlington": {
+    "name": "Bedlington terrier",
+    "description": "Lojalny, uroczy i wesoły. Wyglądem przypomina małą owieczkę.",
+    "search_aliases": ["bedlington terrier", "bedlington"]
+  },
+  "irishwolfhound": {
+    "name": "Wilczarz irlandzki",
+    "description": "Spokojny, dostojny i życzliwy. Najwyższy ze wszystkich psów.",
+    "search_aliases": ["wilczarz irlandzki", "irish wolfhound"]
+  },
+  "italian": {
+    "name": "Charcik włoski",
+    "description": "Czujny, wesoły i wrażliwy. Miniaturowy chart stworzony do bliskości.",
+    "search_aliases": ["charcik wloski", "italian greyhound"]
+  },
+  "leonberg": {
+    "name": "Leonberger",
+    "description": "Przyjazny, łagodny i wesoły. Wielki rodzinny kompan.",
+    "search_aliases": ["leonberger"]
+  },
+  "tibetan": {
+    "name": "Terier tybetański",
+    "description": "Czuły, wrażliwy i bystry. Wbrew nazwie nie jest prawdziwym terierem.",
+    "search_aliases": ["terier tybetanski", "tibetan terrier"]
+  },
+  "coton": {
+    "name": "Coton de tulear",
+    "description": "Bystry, beztroski i uroczy. Królewski pies Madagaskaru.",
+    "search_aliases": ["coton de tulear", "coton"]
+  },
+  "maltese": {
+    "name": "Maltańczyk",
+    "description": "Łagodny, żywy i czuły. Klasyczny mały pies do towarzystwa.",
+    "search_aliases": ["maltanczyk", "maltese"]
+  },
+  "kerryblue": {
+    "name": "Kerry blue terrier",
+    "description": "Inteligentny, pełen temperamentu i oddany. Wszechstronny terier z klasą.",
+    "search_aliases": ["kerry blue terrier", "kerry blue"]
+  },
+  "irishwaterspaniel": {
+    "name": "Irlandzki spaniel wodny",
+    "description": "Kędzierzawy, bystry i energiczny. Odważny aporter, który uwielbia wodę.",
+    "search_aliases": ["irlandzki spaniel wodny", "irish water spaniel"]
+  },
+  "softcoatedwheaten": {
+    "name": "Terier irlandzki pszeniczny miękkowłosy",
+    "description": "Przyjazny, radosny i elastyczny. Wesoły terier o miękkiej szacie.",
+    "search_aliases": ["terier irlandzki pszeniczny", "soft coated wheaten terrier", "wheaten"]
+  }
+}

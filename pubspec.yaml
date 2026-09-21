@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   cupertino_icons: ^1.0.9
   flutter_bloc: ^9.1.1
@@ -71,6 +73,7 @@ dev_dependencies:
   mocktail: ^1.0.5
 
 flutter:
+  generate: true
   uses-material-design: true
 
   config:
@@ -79,6 +82,9 @@ flutter:
   assets:
     - assets/json/breeds_data.json
     - assets/json/training_plans.json
+    - assets/i18n/breeds/
+    - assets/i18n/quiz/
+    - assets/i18n/training/
     - assets/changelog/CHANGELOG.md
     - assets/images/app_icon.png
     - assets/images/splash_screen.png

@@ -1,6 +1,7 @@
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_participant.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FamilyQuizParticipantTile extends StatelessWidget {
@@ -24,17 +25,17 @@ class FamilyQuizParticipantTile extends StatelessWidget {
       FamilyQuizParticipantStatus.joined => (
         Icons.hourglass_top_rounded,
         isDark ? Colors.grey[400]! : Colors.grey[500]!,
-        'Waiting',
+        context.l10n.familyQuizParticipantWaitingStatus,
       ),
       FamilyQuizParticipantStatus.started => (
         Icons.edit_rounded,
         AppColors.primary,
-        'In progress',
+        context.l10n.familyQuizParticipantInProgress,
       ),
       FamilyQuizParticipantStatus.completed => (
         Icons.check_circle_rounded,
         Colors.green,
-        'Done',
+        context.l10n.familyQuizParticipantDone,
       ),
     };
 
@@ -56,7 +57,9 @@ class FamilyQuizParticipantTile extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Text(
-            '${participant.displayName}${isMe ? ' (you)' : ''}',
+            isMe
+                ? context.l10n.familyQuizParticipantYou(participant.displayName)
+                : participant.displayName,
             style: theme.textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w500,
             ),
@@ -71,7 +74,7 @@ class FamilyQuizParticipantTile extends StatelessWidget {
         if (onRemove != null) ...[
           const SizedBox(width: 4),
           IconButton(
-            tooltip: 'Remove participant',
+            tooltip: context.l10n.familyQuizRemoveParticipant,
             onPressed: onRemove,
             icon: const Icon(Icons.person_remove_outlined),
             color: Colors.redAccent,

@@ -1,12 +1,16 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
+import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class FamilyDecisionAddendumPage extends HookWidget {
@@ -26,20 +30,23 @@ class FamilyDecisionAddendumPage extends HookWidget {
     final reloadKey = useState(0);
     final isGenerating = useState(false);
     final progressMessage = useState<String?>(null);
+    final localeCubit = context.watch<LocaleCubit>();
+    final locale = localeCubit.contentLanguageCode;
     final loadFuture = useMemoized(
-      _getAddendum,
-      [sessionId, breed.id, reloadKey.value],
+      () => _getAddendum(locale),
+      [sessionId, breed.id, locale, reloadKey.value],
     );
     final snapshot = useFuture(loadFuture);
 
     Future<void> generate() async {
       try {
-        progressMessage.value = 'Creating your family plan…';
+        progressMessage.value = context.l10n.familyAddendumCreating;
         await FirebaseFunctions.instance
             .httpsCallable('generateFamilyDecisionAddendum')
             .call<Map<String, dynamic>>({
               'sessionId': sessionId,
               'breedId': breed.id,
+              'locale': locale,
             });
         sl<AnalyticsService>()
             .logFamilyPlanUnlocked(
@@ -80,7 +87,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
 
     Future<void> unlock() async {
       isGenerating.value = true;
-      progressMessage.value = 'Checking your available credit…';
+      progressMessage.value = context.l10n.familyAddendumCheckingCredit;
       try {
         // The backend consumes an existing credit atomically. The paywall is
         // shown only when the wallet genuinely has no credit available.
@@ -92,7 +99,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
           final purchased = await buyCredits();
           if (!purchased || !context.mounted) return;
           isGenerating.value = true;
-          progressMessage.value = 'Payment confirmed. Preparing your plan…';
+          progressMessage.value = context.l10n.familyAddendumPaymentConfirmed;
           try {
             await generate();
           } on FirebaseFunctionsException catch (retryError) {
@@ -100,7 +107,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  retryError.message ?? 'Could not unlock the plan.',
+                  _localizedUnlockError(context, retryError),
                 ),
               ),
             );
@@ -108,7 +115,9 @@ class FamilyDecisionAddendumPage extends HookWidget {
         } else if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(error.message ?? 'Could not unlock the plan.'),
+              content: Text(
+                _localizedUnlockError(context, error),
+              ),
             ),
           );
         }
@@ -119,7 +128,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Family decision addendum'),
+        title: Text(context.l10n.familyAddendumTitle),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -132,7 +141,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
               const CircularProgressIndicator(),
               const SizedBox(height: 16),
               Text(
-                progressMessage.value ?? 'Checking your family plan…',
+                progressMessage.value ?? context.l10n.familyAddendumChecking,
                 style: Theme.of(context).textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),
@@ -168,7 +177,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Could not load this family plan. Please try again.',
+                  context.l10n.familyAddendumLoadFailed,
                   style: Theme.of(context).textTheme.bodyLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -176,7 +185,7 @@ class FamilyDecisionAddendumPage extends HookWidget {
                 FilledButton.icon(
                   onPressed: () => reloadKey.value++,
                   icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('Try again'),
+                  label: Text(context.l10n.tryAgain),
                 ),
               ],
             ),
@@ -186,12 +195,13 @@ class FamilyDecisionAddendumPage extends HookWidget {
     );
   }
 
-  Future<String> _getAddendum() async {
+  Future<String> _getAddendum(String locale) async {
     final response = await FirebaseFunctions.instance
         .httpsCallable('getFamilyDecisionAddendum')
         .call<Map<String, dynamic>>({
           'sessionId': sessionId,
           'breedId': breed.id,
+          'locale': locale,
         });
     final addendum = Map<String, dynamic>.from(
       response.data['addendum'] as Map<dynamic, dynamic>,
@@ -201,6 +211,19 @@ class FamilyDecisionAddendumPage extends HookWidget {
       throw StateError('Family decision addendum is unavailable.');
     }
     return markdown;
+  }
+
+  String _localizedUnlockError(
+    BuildContext context,
+    FirebaseFunctionsException error,
+  ) {
+    final localized = localizedErrorMessage(
+      context,
+      error.message ?? error.code,
+    );
+    return localized == context.l10n.errorGeneric
+        ? context.l10n.familyAddendumUnlockFailed
+        : localized;
   }
 }
 
@@ -224,7 +247,7 @@ class _FamilyAddendumHeader extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
     ),
     child: Text(
-      'A shared companion to your $breedName ownership report, built for $participantCount family members.',
+      context.l10n.familyAddendumHeader(breedName, participantCount),
       style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
     ),
   );
@@ -256,7 +279,7 @@ class _UnlockAddendumCard extends StatelessWidget {
         const Icon(Icons.groups_rounded, color: AppColors.primary, size: 42),
         const SizedBox(height: 14),
         Text(
-          'Unlock your family addendum',
+          context.l10n.familyAddendumUnlockTitle,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -264,7 +287,7 @@ class _UnlockAddendumCard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Keep your individual $breedName ownership report. One credit adds the shared verdict, deal-breakers and division of care for this family session.',
+          context.l10n.familyAddendumUnlockDescription(breedName),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 18),
@@ -282,7 +305,9 @@ class _UnlockAddendumCard extends StatelessWidget {
                 )
               : const Icon(Icons.auto_awesome_rounded),
           label: Text(
-            isGenerating ? 'Preparing your plan…' : 'Unlock family plan',
+            isGenerating
+                ? context.l10n.familyAddendumPreparing
+                : context.l10n.familyAddendumUnlock,
           ),
         ),
       ],

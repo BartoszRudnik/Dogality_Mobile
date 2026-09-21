@@ -2,6 +2,7 @@ import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/utils/confirm_delete.dart';
 import 'package:dogality/features/my_dogs/presentation/utils/open_add_dog_sheet.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class DogProfileCardMenu extends StatelessWidget {
@@ -33,19 +34,22 @@ class DogProfileCardMenu extends StatelessWidget {
         }
       },
       itemBuilder: (_) => [
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'edit',
           child: ListTile(
-            leading: Icon(Icons.edit_outlined),
-            title: Text('Edit profile'),
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(context.l10n.myDogsEditProfile),
             contentPadding: EdgeInsets.zero,
           ),
         ),
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'delete',
           child: ListTile(
-            leading: Icon(Icons.delete_outline, color: Colors.red),
-            title: Text('Remove', style: TextStyle(color: Colors.red)),
+            leading: const Icon(Icons.delete_outline, color: Colors.red),
+            title: Text(
+              context.l10n.myDogsRemove,
+              style: const TextStyle(color: Colors.red),
+            ),
             contentPadding: EdgeInsets.zero,
           ),
         ),
