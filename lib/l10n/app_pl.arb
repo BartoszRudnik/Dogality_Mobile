@@ -716,5 +716,13 @@
   "trainingMorePlans": "Więcej planów",
   "trainingMorePlansToExplore": "Więcej planów do poznania",
   "changelogTitle": "Co nowego",
-  "changelogLoadFailed": "Nie udało się załadować listy zmian."
+  "changelogLoadFailed": "Nie udało się załadować listy zmian.",
+  "trainingPlanningProfile": "Profil planowania",
+  "trainingPlanningProfileDescription": "Poznaj rutynę, której ta rasa może potrzebować, zanim zamieszka z Tobą.",
+  "trainingBreedAge": "{breedName} · {age} lat",
+  "@trainingBreedAge": {"placeholders": {"breedName": {}, "age": {"type": "int"}}},
+  "trainingStreak": "Seria",
+  "trainingSessions": "Sesje",
+  "trainingProgress": "Postęp",
+  "trainingAgeUnknown": "Wiek nieznany"
 }

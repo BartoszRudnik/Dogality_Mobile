@@ -716,5 +716,13 @@
   "trainingMorePlans": "More plans",
   "trainingMorePlansToExplore": "More plans to explore",
   "changelogTitle": "What’s New",
-  "changelogLoadFailed": "Could not load changelog."
+  "changelogLoadFailed": "Could not load changelog.",
+  "trainingPlanningProfile": "Planning profile",
+  "trainingPlanningProfileDescription": "Explore the routine this breed may need before you bring them home.",
+  "trainingBreedAge": "{breedName} · {age} years old",
+  "@trainingBreedAge": {"placeholders": {"breedName": {}, "age": {"type": "int"}}},
+  "trainingStreak": "Streak",
+  "trainingSessions": "Sessions",
+  "trainingProgress": "Progress",
+  "trainingAgeUnknown": "Age unknown"
 }

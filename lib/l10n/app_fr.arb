@@ -716,5 +716,13 @@
   "trainingMorePlans": "Plus de plans",
   "trainingMorePlansToExplore": "Plus de plans à explorer",
   "changelogTitle": "Nouveautés",
-  "changelogLoadFailed": "Impossible de charger le journal des modifications."
+  "changelogLoadFailed": "Impossible de charger le journal des modifications.",
+  "trainingPlanningProfile": "Profil de préparation",
+  "trainingPlanningProfileDescription": "Découvrez la routine dont cette race pourrait avoir besoin avant de l accueillir chez vous.",
+  "trainingBreedAge": "{breedName} · {age} ans",
+  "@trainingBreedAge": {"placeholders": {"breedName": {}, "age": {"type": "int"}}},
+  "trainingStreak": "Série",
+  "trainingSessions": "Séances",
+  "trainingProgress": "Progrès",
+  "trainingAgeUnknown": "Âge inconnu"
 }

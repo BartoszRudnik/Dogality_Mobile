@@ -2231,4 +2231,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changelogLoadFailed => 'Could not load changelog.';
+
+  @override
+  String get trainingPlanningProfile => 'Planning profile';
+
+  @override
+  String get trainingPlanningProfileDescription =>
+      'Explore the routine this breed may need before you bring them home.';
+
+  @override
+  String trainingBreedAge(Object breedName, int age) {
+    return '$breedName · $age years old';
+  }
+
+  @override
+  String get trainingStreak => 'Streak';
+
+  @override
+  String get trainingSessions => 'Sessions';
+
+  @override
+  String get trainingProgress => 'Progress';
+
+  @override
+  String get trainingAgeUnknown => 'Age unknown';
 }
