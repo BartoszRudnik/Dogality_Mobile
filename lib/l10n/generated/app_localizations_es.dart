@@ -2728,4 +2728,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get errorContentGeneration =>
       'No pudimos preparar este contenido. Inténtalo de nuevo.';
+
+  @override
+  String shareFamilyQuizInvite(Object sessionCode, Object inviteLink) {
+    return 'Únete a nuestro Family Quiz de Dogality para encontrar el perro ideal para la familia. Usa el código $sessionCode o abre: $inviteLink';
+  }
+
+  @override
+  String shareBreedResultText(Object link) {
+    return '¡He encontrado mi perro ideal en Dogality! Descubre el tuyo: $link 🐶 #SoulMutt #Dogality';
+  }
+
+  @override
+  String adoptionContactSubject(Object dogName) {
+    return 'Consulta sobre $dogName — Dogality';
+  }
+
+  @override
+  String get mailFeedbackSubject => 'Comentarios — app Dogality';
 }

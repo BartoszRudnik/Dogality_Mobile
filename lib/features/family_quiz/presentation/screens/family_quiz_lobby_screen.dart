@@ -61,6 +61,7 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
                           OutlinedButton.icon(
                             onPressed: () async {
                               await sl<ShareService>().shareFamilyQuizInvite(
+                                context: context,
                                 sessionCode: session.code,
                               );
                             },

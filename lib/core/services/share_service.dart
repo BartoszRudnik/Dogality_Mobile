@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/sharing/presentation/widgets/social_share_card.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
@@ -20,21 +21,24 @@ class ShareService {
     return 'https://dogality-2c71d.web.app/family-quiz?code=$normalizedCode';
   }
 
-  String buildFamilyQuizInviteMessage(String sessionCode) {
+  String buildFamilyQuizInviteMessage(
+    BuildContext context,
+    String sessionCode,
+  ) {
     final normalizedCode = sessionCode.trim().toUpperCase();
     final inviteLink = buildFamilyQuizInviteLink(normalizedCode);
 
-    return 'Join our Dogality Family Quiz to find our best family dog match. '
-        'Use code $normalizedCode or open: $inviteLink';
+    return context.l10n.shareFamilyQuizInvite(normalizedCode, inviteLink);
   }
 
   Future<void> shareFamilyQuizInvite({
+    required BuildContext context,
     required String sessionCode,
   }) async {
     try {
       await SharePlus.instance.share(
         ShareParams(
-          text: buildFamilyQuizInviteMessage(sessionCode),
+          text: buildFamilyQuizInviteMessage(context, sessionCode),
         ),
       );
 
@@ -49,6 +53,7 @@ class ShareService {
   }) async {
     try {
       final deepLink = 'https://dogality-2c71d.web.app/breed/${breed.id}';
+      final shareText = context.l10n.shareBreedResultText(deepLink);
 
       final imageBytes = await _screenshotController.captureFromWidget(
         SocialShareCard(breed: breed, matchPercentage: matchPercentage),
@@ -68,8 +73,7 @@ class ShareService {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(imagePath.path)],
-          text:
-              'I found my perfect dog match on Dogality! Discover yours: $deepLink 🐶 #SoulMutt #Dogality',
+          text: shareText,
         ),
       );
     } on Exception catch (_) {}

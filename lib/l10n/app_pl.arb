@@ -869,5 +869,12 @@
   "errorNetwork": "Nie udało się połączyć. Sprawdź połączenie i spróbuj ponownie.",
   "errorContentPreparing": "Ta treść jest przygotowywana. Spróbuj ponownie za chwilę.",
   "errorSignInRequired": "Zaloguj się, aby kontynuować.",
-  "errorContentGeneration": "Nie udało się przygotować tej treści. Spróbuj ponownie."
+  "errorContentGeneration": "Nie udało się przygotować tej treści. Spróbuj ponownie.",
+  "shareFamilyQuizInvite": "Dołącz do rodzinnego quizu Dogality, aby znaleźć psa najlepiej pasującego do całej rodziny. Użyj kodu {sessionCode} lub otwórz: {inviteLink}",
+  "@shareFamilyQuizInvite": {"placeholders": {"sessionCode": {}, "inviteLink": {}}},
+  "shareBreedResultText": "Znalazłem idealne dopasowanie psa w Dogality! Znajdź swoje: {link} 🐶 #SoulMutt #Dogality",
+  "@shareBreedResultText": {"placeholders": {"link": {}}},
+  "adoptionContactSubject": "Zapytanie o {dogName} — Dogality",
+  "@adoptionContactSubject": {"placeholders": {"dogName": {}}},
+  "mailFeedbackSubject": "Opinia — aplikacja Dogality"
 }

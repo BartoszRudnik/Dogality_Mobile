@@ -869,5 +869,12 @@
   "errorNetwork": "We could not connect. Check your connection and try again.",
   "errorContentPreparing": "This content is being prepared. Please try again shortly.",
   "errorSignInRequired": "Please sign in to continue.",
-  "errorContentGeneration": "We could not prepare this content. Please try again."
+  "errorContentGeneration": "We could not prepare this content. Please try again.",
+  "shareFamilyQuizInvite": "Join our Dogality Family Quiz to find our best family dog match. Use code {sessionCode} or open: {inviteLink}",
+  "@shareFamilyQuizInvite": {"placeholders": {"sessionCode": {}, "inviteLink": {}}},
+  "shareBreedResultText": "I found my perfect dog match on Dogality! Discover yours: {link} 🐶 #SoulMutt #Dogality",
+  "@shareBreedResultText": {"placeholders": {"link": {}}},
+  "adoptionContactSubject": "Dogality: {dogName}",
+  "@adoptionContactSubject": {"placeholders": {"dogName": {}}},
+  "mailFeedbackSubject": "Feedback — Dogality app"
 }
