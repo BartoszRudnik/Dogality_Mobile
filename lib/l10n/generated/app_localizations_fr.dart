@@ -2332,4 +2332,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyQuizStatusExpired => 'Expirée';
+
+  @override
+  String get forceUpdateTitle => 'Mise à jour requise';
+
+  @override
+  String get forceUpdateDescription =>
+      'Pour continuer à utiliser Dogality, veuillez installer la dernière version. Cette mise à jour contient des corrections et améliorations importantes.';
+
+  @override
+  String get forceUpdateNow => 'METTRE À JOUR';
 }

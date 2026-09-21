@@ -739,5 +739,8 @@
   "familyQuizPastSessionsEmpty": "Ukończone quizy rodzinne pojawią się tutaj po zakończeniu pierwszej sesji.",
   "familyQuizStatusLobby": "Poczekalnia",
   "familyQuizStatusAnalyzing": "Analizowanie",
-  "familyQuizStatusExpired": "Wygasła"
+  "familyQuizStatusExpired": "Wygasła",
+  "forceUpdateTitle": "Wymagana aktualizacja",
+  "forceUpdateDescription": "Aby dalej korzystać z Dogality, zaktualizuj aplikację do najnowszej wersji. Aktualizacja zawiera ważne poprawki i ulepszenia.",
+  "forceUpdateNow": "AKTUALIZUJ TERAZ"
 }

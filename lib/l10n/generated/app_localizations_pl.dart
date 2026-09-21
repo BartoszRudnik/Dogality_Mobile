@@ -2318,4 +2318,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get familyQuizStatusExpired => 'Wygasła';
+
+  @override
+  String get forceUpdateTitle => 'Wymagana aktualizacja';
+
+  @override
+  String get forceUpdateDescription =>
+      'Aby dalej korzystać z Dogality, zaktualizuj aplikację do najnowszej wersji. Aktualizacja zawiera ważne poprawki i ulepszenia.';
+
+  @override
+  String get forceUpdateNow => 'AKTUALIZUJ TERAZ';
 }
