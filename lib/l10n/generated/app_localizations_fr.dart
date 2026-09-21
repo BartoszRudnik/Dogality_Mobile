@@ -1740,4 +1740,61 @@ class AppLocalizationsFr extends AppLocalizations {
   String exploreShowing(Object summary) {
     return 'Affichage : $summary';
   }
+
+  @override
+  String get exploreSavedBreed => 'Race enregistrée';
+
+  @override
+  String get exploreTraitLowEnergy => 'Peu énergique';
+
+  @override
+  String get exploreTraitModerateEnergy => 'Énergie modérée';
+
+  @override
+  String get exploreTraitHighEnergy => 'Très énergique';
+
+  @override
+  String get exploreTraitFamilyFriendly => 'Adapté aux familles';
+
+  @override
+  String get exploreTraitIndependent => 'Indépendant';
+
+  @override
+  String get exploreReportUnlocked => 'Rapport débloqué';
+
+  @override
+  String get exploreQuizMatches => 'Vos correspondances du quiz';
+
+  @override
+  String get exploreFromLatestQuiz => 'Depuis votre dernier quiz';
+
+  @override
+  String get exploreRecentlyViewed => 'Consulté récemment';
+
+  @override
+  String get exploreViewDetails => 'Voir les détails';
+
+  @override
+  String get exploreSavedBreeds => 'Races enregistrées';
+
+  @override
+  String get exploreSaved => 'Enregistrée';
+
+  @override
+  String get exploreNoResults => 'Aucune race ne correspond à ces filtres';
+
+  @override
+  String get exploreNoResultsDescription =>
+      'Essayez une autre recherche ou élargissez vos filtres.';
+
+  @override
+  String get exploreClearSearchAndFilters =>
+      'Effacer la recherche et les filtres';
+
+  @override
+  String get exploreLoadFailed => 'Impossible de charger les races';
+
+  @override
+  String get exploreLoadFailedDescription =>
+      'Vérifiez votre connexion et réessayez.';
 }

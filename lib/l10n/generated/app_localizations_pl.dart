@@ -1729,4 +1729,60 @@ class AppLocalizationsPl extends AppLocalizations {
   String exploreShowing(Object summary) {
     return 'Pokazujemy: $summary';
   }
+
+  @override
+  String get exploreSavedBreed => 'Zapisana rasa';
+
+  @override
+  String get exploreTraitLowEnergy => 'Niska energia';
+
+  @override
+  String get exploreTraitModerateEnergy => 'Umiarkowana energia';
+
+  @override
+  String get exploreTraitHighEnergy => 'Wysoka energia';
+
+  @override
+  String get exploreTraitFamilyFriendly => 'Dla rodzin';
+
+  @override
+  String get exploreTraitIndependent => 'Niezależny';
+
+  @override
+  String get exploreReportUnlocked => 'Raport odblokowany';
+
+  @override
+  String get exploreQuizMatches => 'Twoje dopasowania z quizu';
+
+  @override
+  String get exploreFromLatestQuiz => 'Z Twojego ostatniego quizu';
+
+  @override
+  String get exploreRecentlyViewed => 'Ostatnio oglądane';
+
+  @override
+  String get exploreViewDetails => 'Zobacz szczegóły';
+
+  @override
+  String get exploreSavedBreeds => 'Zapisane rasy';
+
+  @override
+  String get exploreSaved => 'Zapisana';
+
+  @override
+  String get exploreNoResults => 'Żadna rasa nie pasuje do tych filtrów';
+
+  @override
+  String get exploreNoResultsDescription =>
+      'Spróbuj innego wyszukiwania lub rozszerz filtry.';
+
+  @override
+  String get exploreClearSearchAndFilters => 'Wyczyść wyszukiwanie i filtry';
+
+  @override
+  String get exploreLoadFailed => 'Nie udało się wczytać ras';
+
+  @override
+  String get exploreLoadFailedDescription =>
+      'Sprawdź połączenie i spróbuj ponownie.';
 }

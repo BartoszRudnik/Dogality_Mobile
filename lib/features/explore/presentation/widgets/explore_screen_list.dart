@@ -1,9 +1,11 @@
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/explore/presentation/utils/explore_filter_localization.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -71,7 +73,7 @@ class ExploreScreenList extends StatelessWidget {
           hasScrollBody: false,
           child: _ExploreEmptyState(
             searchQuery: loadedState.searchQuery,
-            filterLabels: loadedState.filter.labels,
+            filterLabels: loadedState.filter.localizedLabels(context),
             onClear: context.read<ExploreCubit>().clearSearchAndFilters,
           ),
         );
@@ -190,11 +192,15 @@ class ExploreScreenList extends StatelessWidget {
                                           ),
                                         ),
                                         if (isSaved)
-                                          const Padding(
-                                            padding: EdgeInsets.only(left: 6),
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 6,
+                                            ),
                                             child: Tooltip(
-                                              message: 'Saved breed',
-                                              child: Icon(
+                                              message: context
+                                                  .l10n
+                                                  .exploreSavedBreed,
+                                              child: const Icon(
                                                 Icons.favorite,
                                                 size: 16,
                                                 color: AppColors.error,
@@ -207,7 +213,7 @@ class ExploreScreenList extends StatelessWidget {
                                     Wrap(
                                       spacing: 6,
                                       runSpacing: 6,
-                                      children: _cardTraits(breed)
+                                      children: _cardTraits(context, breed)
                                           .map(
                                             (trait) => _BreedTraitChip(
                                               label: trait,
@@ -249,26 +255,26 @@ class ExploreScreenList extends StatelessWidget {
     return const SizedBox.shrink();
   }
 
-  List<String> _cardTraits(Breed breed) {
+  List<String> _cardTraits(BuildContext context, Breed breed) {
     final size = switch (breed.specs.size) {
-      <= 2 => 'Small',
-      3 => 'Medium',
-      _ => 'Large',
+      <= 2 => context.l10n.exploreSizeSmall,
+      3 => context.l10n.exploreSizeMedium,
+      _ => context.l10n.exploreSizeLarge,
     };
     final energy = switch (breed.specs.energyLevel) {
-      <= 2 => 'Low energy',
-      3 => 'Moderate energy',
-      _ => 'High energy',
+      <= 2 => context.l10n.exploreTraitLowEnergy,
+      3 => context.l10n.exploreTraitModerateEnergy,
+      _ => context.l10n.exploreTraitHighEnergy,
     };
     final lifestyleTrait = breed.specs.kidsFriendly >= 4
-        ? 'Family-friendly'
+        ? context.l10n.exploreTraitFamilyFriendly
         : breed.specs.trainability >= 4
-        ? 'Easy to train'
+        ? context.l10n.exploreQuickEasyTraining
         : breed.specs.groomingNeeds <= 2
-        ? 'Low grooming'
+        ? context.l10n.exploreQuickLowGrooming
         : breed.specs.barkingLevel <= 2
-        ? 'Quieter'
-        : 'Independent';
+        ? context.l10n.exploreQuickQuiet
+        : context.l10n.exploreTraitIndependent;
 
     return [size, energy, lifestyleTrait];
   }
@@ -317,14 +323,18 @@ class _ReportUnlockedBadge extends StatelessWidget {
         color: AppColors.success.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.lock_open_rounded, size: 13, color: AppColors.success),
-          SizedBox(width: 4),
+          const Icon(
+            Icons.lock_open_rounded,
+            size: 13,
+            color: AppColors.success,
+          ),
+          const SizedBox(width: 4),
           Text(
-            'Report unlocked',
-            style: TextStyle(
+            context.l10n.exploreReportUnlocked,
+            style: const TextStyle(
               color: AppColors.success,
               fontSize: 10,
               fontWeight: FontWeight.w700,
@@ -362,14 +372,14 @@ class _ExplorePersonalSections extends StatelessWidget {
         children: [
           if (latestQuizMatches.isNotEmpty)
             _PersonalBreedSection(
-              title: 'Your quiz matches',
-              subtitle: 'From your latest quiz',
+              title: context.l10n.exploreQuizMatches,
+              subtitle: context.l10n.exploreFromLatestQuiz,
               source: 'explore_quiz_matches',
               items: latestQuizMatches
                   .map(
                     (match) => _PersonalBreedItem(
                       breed: match.breed,
-                      caption: '${match.percentage}% match',
+                      caption: context.l10n.resultsMatch(match.percentage),
                       accent: AppColors.primary,
                       matchPercentage: match.percentage,
                     ),
@@ -380,13 +390,13 @@ class _ExplorePersonalSections extends StatelessWidget {
           if (recentlyViewedBreeds.isNotEmpty) ...[
             const SizedBox(height: 24),
             _PersonalBreedSection(
-              title: 'Recently viewed',
+              title: context.l10n.exploreRecentlyViewed,
               source: 'explore_recently_viewed',
               items: recentlyViewedBreeds
                   .map(
                     (breed) => _PersonalBreedItem(
                       breed: breed,
-                      caption: 'View details',
+                      caption: context.l10n.exploreViewDetails,
                     ),
                   )
                   .toList(),
@@ -396,14 +406,14 @@ class _ExplorePersonalSections extends StatelessWidget {
           if (savedBreeds.isNotEmpty) ...[
             const SizedBox(height: 24),
             _PersonalBreedSection(
-              title: 'Saved breeds',
+              title: context.l10n.exploreSavedBreeds,
               source: 'explore_saved_breeds',
               items: savedBreeds
                   .take(6)
                   .map(
                     (breed) => _PersonalBreedItem(
                       breed: breed,
-                      caption: 'Saved',
+                      caption: context.l10n.exploreSaved,
                       icon: Icons.favorite,
                       accent: AppColors.error,
                     ),
@@ -609,7 +619,8 @@ class _ExploreEmptyState extends StatelessWidget {
         ? AppColors.textDarkSecondary
         : AppColors.textLightSecondary;
     final activeCriteria = [
-      if (searchQuery.isNotEmpty) 'Search: “$searchQuery”',
+      if (searchQuery.isNotEmpty)
+        context.l10n.exploreSearchCriterion(searchQuery),
       ...filterLabels,
     ];
 
@@ -626,7 +637,7 @@ class _ExploreEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No breeds match these filters',
+              context.l10n.exploreNoResults,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
@@ -634,7 +645,7 @@ class _ExploreEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Try a different search or broaden your filters.',
+              context.l10n.exploreNoResultsDescription,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(color: detailColor),
             ),
@@ -658,7 +669,7 @@ class _ExploreEmptyState extends StatelessWidget {
             FilledButton.icon(
               onPressed: onClear,
               icon: const Icon(Icons.restart_alt_rounded),
-              label: const Text('Clear search and filters'),
+              label: Text(context.l10n.exploreClearSearchAndFilters),
             ),
           ],
         ),
@@ -692,7 +703,7 @@ class _ExploreLoadError extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'We couldn’t load breeds',
+              context.l10n.exploreLoadFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
@@ -700,7 +711,7 @@ class _ExploreLoadError extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Check your connection and try again.',
+              context.l10n.exploreLoadFailedDescription,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(color: detailColor),
             ),
@@ -708,7 +719,7 @@ class _ExploreLoadError extends StatelessWidget {
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Try again'),
+              label: Text(context.l10n.tryAgain),
             ),
           ],
         ),

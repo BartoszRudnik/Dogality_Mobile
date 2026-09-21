@@ -2989,6 +2989,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing: {summary}'**
   String exploreShowing(Object summary);
+
+  /// No description provided for @exploreSavedBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved breed'**
+  String get exploreSavedBreed;
+
+  /// No description provided for @exploreTraitLowEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Low energy'**
+  String get exploreTraitLowEnergy;
+
+  /// No description provided for @exploreTraitModerateEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate energy'**
+  String get exploreTraitModerateEnergy;
+
+  /// No description provided for @exploreTraitHighEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'High energy'**
+  String get exploreTraitHighEnergy;
+
+  /// No description provided for @exploreTraitFamilyFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family-friendly'**
+  String get exploreTraitFamilyFriendly;
+
+  /// No description provided for @exploreTraitIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent'**
+  String get exploreTraitIndependent;
+
+  /// No description provided for @exploreReportUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Report unlocked'**
+  String get exploreReportUnlocked;
+
+  /// No description provided for @exploreQuizMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quiz matches'**
+  String get exploreQuizMatches;
+
+  /// No description provided for @exploreFromLatestQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'From your latest quiz'**
+  String get exploreFromLatestQuiz;
+
+  /// No description provided for @exploreRecentlyViewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get exploreRecentlyViewed;
+
+  /// No description provided for @exploreViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get exploreViewDetails;
+
+  /// No description provided for @exploreSavedBreeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved breeds'**
+  String get exploreSavedBreeds;
+
+  /// No description provided for @exploreSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get exploreSaved;
+
+  /// No description provided for @exploreNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No breeds match these filters'**
+  String get exploreNoResults;
+
+  /// No description provided for @exploreNoResultsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or broaden your filters.'**
+  String get exploreNoResultsDescription;
+
+  /// No description provided for @exploreClearSearchAndFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search and filters'**
+  String get exploreClearSearchAndFilters;
+
+  /// No description provided for @exploreLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load breeds'**
+  String get exploreLoadFailed;
+
+  /// No description provided for @exploreLoadFailedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get exploreLoadFailedDescription;
 }
 
 class _AppLocalizationsDelegate
