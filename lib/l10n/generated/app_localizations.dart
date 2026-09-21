@@ -2791,6 +2791,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get historyUndo;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dogopedia'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get exploreCompare;
+
+  /// No description provided for @exploreCancelComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel ({count}/2)'**
+  String exploreCancelComparison(int count);
+
+  /// No description provided for @exploreSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search breeds…'**
+  String get exploreSearchHint;
+
+  /// No description provided for @exploreClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get exploreClearSearch;
+
+  /// No description provided for @exploreFilterBreeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter breeds'**
+  String get exploreFilterBreeds;
+
+  /// No description provided for @exploreQuickPicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick picks'**
+  String get exploreQuickPicks;
+
+  /// No description provided for @exploreEnergyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy level'**
+  String get exploreEnergyLevel;
+
+  /// No description provided for @exploreAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get exploreAny;
+
+  /// No description provided for @exploreEnergyUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {value}/5'**
+  String exploreEnergyUpTo(int value);
+
+  /// No description provided for @exploreSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get exploreSortBy;
+
+  /// No description provided for @exploreClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get exploreClearFilters;
+
+  /// No description provided for @exploreShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get exploreShowResults;
+
+  /// No description provided for @exploreSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get exploreSize;
+
+  /// No description provided for @exploreSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get exploreSizeSmall;
+
+  /// No description provided for @exploreSizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get exploreSizeMedium;
+
+  /// No description provided for @exploreSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get exploreSizeLarge;
+
+  /// No description provided for @exploreQuickApartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Apartment-friendly'**
+  String get exploreQuickApartment;
+
+  /// No description provided for @exploreQuickKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Good with kids'**
+  String get exploreQuickKids;
+
+  /// No description provided for @exploreQuickQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quieter'**
+  String get exploreQuickQuiet;
+
+  /// No description provided for @exploreQuickLowGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Low grooming'**
+  String get exploreQuickLowGrooming;
+
+  /// No description provided for @exploreQuickEasyTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy to train'**
+  String get exploreQuickEasyTraining;
+
+  /// No description provided for @exploreQuickWarmWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm weather'**
+  String get exploreQuickWarmWeather;
+
+  /// No description provided for @exploreQuickColdWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold weather'**
+  String get exploreQuickColdWeather;
+
+  /// No description provided for @exploreSortAlphabetical.
+  ///
+  /// In en, this message translates to:
+  /// **'A–Z'**
+  String get exploreSortAlphabetical;
+
+  /// No description provided for @exploreSortBeginnerFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner-friendly'**
+  String get exploreSortBeginnerFriendly;
+
+  /// No description provided for @exploreFilterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} size'**
+  String exploreFilterSize(Object size);
+
+  /// No description provided for @exploreFilterEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy up to {value}/5'**
+  String exploreFilterEnergy(int value);
+
+  /// No description provided for @exploreFilterSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {sort}'**
+  String exploreFilterSort(Object sort);
+
+  /// No description provided for @exploreSearchCriterion.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: “{query}”'**
+  String exploreSearchCriterion(Object query);
+
+  /// No description provided for @exploreSelectTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Select two breeds to compare.'**
+  String get exploreSelectTwo;
+
+  /// No description provided for @exploreSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 2 breeds selected.'**
+  String exploreSelectedCount(int count);
+
+  /// No description provided for @exploreShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing: {summary}'**
+  String exploreShowing(Object summary);
 }
 
 class _AppLocalizationsDelegate

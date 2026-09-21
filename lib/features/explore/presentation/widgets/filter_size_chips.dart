@@ -1,5 +1,7 @@
 import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
+import 'package:dogality/features/explore/presentation/utils/explore_filter_localization.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class FilterSizeChips extends StatelessWidget {
@@ -19,7 +21,7 @@ class FilterSizeChips extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Size', style: theme.textTheme.titleMedium),
+        Text(context.l10n.exploreSize, style: theme.textTheme.titleMedium),
         const SizedBox(height: 12),
         Wrap(
           spacing: 10,
@@ -28,7 +30,7 @@ class FilterSizeChips extends StatelessWidget {
 
             return ChoiceChip(
               label: Text(
-                size.label,
+                size.localizedLabel(context),
                 style: isSelected
                     ? const TextStyle(color: AppColors.surfaceLight)
                     : null,

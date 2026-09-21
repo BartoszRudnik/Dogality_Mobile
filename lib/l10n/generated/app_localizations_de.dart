@@ -1623,4 +1623,119 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get historyUndo => 'Rückgängig';
+
+  @override
+  String get exploreTitle => 'Dogopedia';
+
+  @override
+  String get exploreCompare => 'Vergleichen';
+
+  @override
+  String exploreCancelComparison(int count) {
+    return 'Abbrechen ($count/2)';
+  }
+
+  @override
+  String get exploreSearchHint => 'Rassen suchen…';
+
+  @override
+  String get exploreClearSearch => 'Suche löschen';
+
+  @override
+  String get exploreFilterBreeds => 'Rassen filtern';
+
+  @override
+  String get exploreQuickPicks => 'Schnellauswahl';
+
+  @override
+  String get exploreEnergyLevel => 'Energielevel';
+
+  @override
+  String get exploreAny => 'Beliebig';
+
+  @override
+  String exploreEnergyUpTo(int value) {
+    return 'Bis zu $value/5';
+  }
+
+  @override
+  String get exploreSortBy => 'Sortieren nach';
+
+  @override
+  String get exploreClearFilters => 'Filter löschen';
+
+  @override
+  String get exploreShowResults => 'Ergebnisse anzeigen';
+
+  @override
+  String get exploreSize => 'Größe';
+
+  @override
+  String get exploreSizeSmall => 'Klein';
+
+  @override
+  String get exploreSizeMedium => 'Mittel';
+
+  @override
+  String get exploreSizeLarge => 'Groß';
+
+  @override
+  String get exploreQuickApartment => 'Wohnungsfreundlich';
+
+  @override
+  String get exploreQuickKids => 'Gut mit Kindern';
+
+  @override
+  String get exploreQuickQuiet => 'Ruhiger';
+
+  @override
+  String get exploreQuickLowGrooming => 'Wenig Pflege';
+
+  @override
+  String get exploreQuickEasyTraining => 'Leicht zu trainieren';
+
+  @override
+  String get exploreQuickWarmWeather => 'Warmes Wetter';
+
+  @override
+  String get exploreQuickColdWeather => 'Kaltes Wetter';
+
+  @override
+  String get exploreSortAlphabetical => 'A–Z';
+
+  @override
+  String get exploreSortBeginnerFriendly => 'Anfängerfreundlich';
+
+  @override
+  String exploreFilterSize(Object size) {
+    return 'Größe $size';
+  }
+
+  @override
+  String exploreFilterEnergy(int value) {
+    return 'Energie bis $value/5';
+  }
+
+  @override
+  String exploreFilterSort(Object sort) {
+    return 'Sortierung: $sort';
+  }
+
+  @override
+  String exploreSearchCriterion(Object query) {
+    return 'Suche: “$query”';
+  }
+
+  @override
+  String get exploreSelectTwo => 'Wähle zwei Rassen zum Vergleichen aus.';
+
+  @override
+  String exploreSelectedCount(int count) {
+    return '$count von 2 Rassen ausgewählt.';
+  }
+
+  @override
+  String exploreShowing(Object summary) {
+    return 'Anzeige: $summary';
+  }
 }
