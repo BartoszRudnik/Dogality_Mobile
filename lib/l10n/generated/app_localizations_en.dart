@@ -2090,4 +2090,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String premiumContinueWithSubscription(Object cadence, Object price) {
     return 'Continue with $cadence · $price';
   }
+
+  @override
+  String get historyBreedReports => 'Breed reports';
+
+  @override
+  String get historyComparisonReports => 'Comparison reports';
+
+  @override
+  String get historyReportsLoadFailed => 'Failed to load reports';
+
+  @override
+  String get historyNoReports => 'No reports unlocked yet';
+
+  @override
+  String get historyRefresh => 'Refresh';
+
+  @override
+  String historySavedOn(Object date) {
+    return 'Saved on $date';
+  }
+
+  @override
+  String historyMatch(int percentage) {
+    return '$percentage% match';
+  }
+
+  @override
+  String get historyShareResult => 'Share result';
+
+  @override
+  String get historyViewAiReport => 'View AI report';
+
+  @override
+  String historyUnlocked(Object date) {
+    return 'Unlocked: $date';
+  }
+
+  @override
+  String get historyNoFavorites => 'No favorites yet';
+
+  @override
+  String get historyNoFavoritesDescription =>
+      'Take the quiz to find your soulmutt!';
+
+  @override
+  String get historyExploreBreeds => 'Explore breeds';
+
+  @override
+  String historyBreedRemoved(Object breedName) {
+    return '$breedName removed';
+  }
 }

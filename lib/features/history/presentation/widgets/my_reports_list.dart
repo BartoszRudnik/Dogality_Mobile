@@ -3,6 +3,7 @@ import 'package:dogality/features/history/presentation/widgets/comparison_card.d
 import 'package:dogality/features/history/presentation/widgets/my_reports_empty_state.dart';
 import 'package:dogality/features/history/presentation/widgets/my_reports_list_section_header.dart';
 import 'package:dogality/features/history/presentation/widgets/single_report_card.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,7 +29,9 @@ class MyReportsList extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: [
                 if (state.singleReports.isNotEmpty) ...[
-                  const MyReportsListSectionHeader(title: 'Breed Reports'),
+                  MyReportsListSectionHeader(
+                    title: context.l10n.historyBreedReports,
+                  ),
                   ...state.singleReports.map(
                     (item) => SingleReportCard(item: item),
                   ),
@@ -36,7 +39,9 @@ class MyReportsList extends StatelessWidget {
                 ],
 
                 if (state.comparisons.isNotEmpty) ...[
-                  const MyReportsListSectionHeader(title: 'Comparison Reports'),
+                  MyReportsListSectionHeader(
+                    title: context.l10n.historyComparisonReports,
+                  ),
                   ...state.comparisons.map(
                     (item) => ComparisonCard(item: item),
                   ),
@@ -51,11 +56,12 @@ class MyReportsList extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('Failed to load reports'),
+              Text(context.l10n.historyReportsLoadFailed),
               const SizedBox(height: 8),
               ElevatedButton(
-                onPressed: () => context.read<ReportsHistoryCubit>().loadReports(),
-                child: const Text('Retry'),
+                onPressed: () =>
+                    context.read<ReportsHistoryCubit>().loadReports(),
+                child: Text(context.l10n.tryAgain),
               ),
             ],
           ),
