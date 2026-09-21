@@ -6,6 +6,7 @@ import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 class FamilyQuizActiveSessionCard extends StatelessWidget {
   const FamilyQuizActiveSessionCard({
@@ -60,7 +61,7 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             context.l10n.familyQuizExpiresAt(
-              _formatDateTime(session.expiresAt),
+              _formatDateTime(context, session.expiresAt),
             ),
             style: theme.textTheme.bodySmall?.copyWith(
               color: isDark ? Colors.grey[500] : Colors.grey[700],
@@ -93,15 +94,8 @@ class FamilyQuizActiveSessionCard extends StatelessWidget {
     );
   }
 
-  String _formatDateTime(DateTime dateTime) {
-    final date = dateTime.toLocal();
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    final year = date.year;
-
-    final hour = date.hour.toString().padLeft(2, '0');
-    final minute = date.minute.toString().padLeft(2, '0');
-
-    return '$day.$month.$year, $hour:$minute';
+  String _formatDateTime(BuildContext context, DateTime dateTime) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return DateFormat.yMMMd(locale).add_Hm().format(dateTime.toLocal());
   }
 }

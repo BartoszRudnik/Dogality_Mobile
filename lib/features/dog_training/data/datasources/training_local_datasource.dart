@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/dog_training/data/models/training_plan_model.dart';
 import 'package:flutter/services.dart';
 
@@ -12,9 +13,12 @@ abstract class TrainingLocalDataSource {
 class TrainingLocalDataSourceImpl implements TrainingLocalDataSource {
   TrainingLocalDataSourceImpl({
     required String Function() contentLanguageCode,
-  }) : _contentLanguageCode = contentLanguageCode;
+    AnalyticsService? analyticsService,
+  }) : _contentLanguageCode = contentLanguageCode,
+       _analyticsService = analyticsService;
 
   final String Function() _contentLanguageCode;
+  final AnalyticsService? _analyticsService;
 
   static const _assetPath = 'assets/json/training_plans.json';
   static const _localizedAssetDirectory = 'assets/i18n/training';
@@ -42,14 +46,37 @@ class TrainingLocalDataSourceImpl implements TrainingLocalDataSource {
   }
 
   Future<Map<String, dynamic>> _loadLocalizedContent(String locale) async {
-    if (locale == 'en') return const {};
+    if (locale == 'en') {
+      _analyticsService
+          ?.logLocalizedContentLoaded(
+            contentType: 'training_catalog',
+            locale: locale,
+            source: 'base_catalog',
+          )
+          .ignore();
+      return const {};
+    }
 
     try {
       final raw = await rootBundle.loadString(
         '$_localizedAssetDirectory/$locale.json',
       );
-      return Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      final catalog = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      _analyticsService
+          ?.logLocalizedContentLoaded(
+            contentType: 'training_catalog',
+            locale: locale,
+            source: 'localized_asset',
+          )
+          .ignore();
+      return catalog;
     } on Object {
+      _analyticsService
+          ?.logLocalizedContentMissing(
+            contentType: 'training_catalog',
+            locale: locale,
+          )
+          .ignore();
       return const {};
     }
   }

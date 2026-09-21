@@ -153,6 +153,7 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<BreedsLocalDataSource>(
       () => BreedsLocalDataSourceImpl(
         contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+        analyticsService: sl<AnalyticsService>(),
       ),
     )
     ..registerLazySingleton<BreedReportDatasource>(
@@ -172,6 +173,7 @@ Future<void> initInjectionContainer() async {
     ..registerLazySingleton<TrainingLocalDataSource>(
       () => TrainingLocalDataSourceImpl(
         contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+        analyticsService: sl<AnalyticsService>(),
       ),
     )
     ..registerLazySingleton<AdoptionRemoteDataSource>(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/quiz/data/datasources/breeds_local_data_source.dart';
 import 'package:dogality/features/quiz/data/models/breed_model.dart';
 import 'package:flutter/services.dart';
@@ -7,9 +8,12 @@ import 'package:flutter/services.dart';
 class BreedsLocalDataSourceImpl implements BreedsLocalDataSource {
   BreedsLocalDataSourceImpl({
     required String Function() contentLanguageCode,
-  }) : _contentLanguageCode = contentLanguageCode;
+    AnalyticsService? analyticsService,
+  }) : _contentLanguageCode = contentLanguageCode,
+       _analyticsService = analyticsService;
 
   final String Function() _contentLanguageCode;
+  final AnalyticsService? _analyticsService;
 
   @override
   String get contentLocale => _contentLanguageCode();
@@ -37,13 +41,36 @@ class BreedsLocalDataSourceImpl implements BreedsLocalDataSource {
   }
 
   Future<Map<String, dynamic>> _loadLocalizedContent(String locale) async {
-    if (locale == 'en') return const {};
+    if (locale == 'en') {
+      _analyticsService
+          ?.logLocalizedContentLoaded(
+            contentType: 'breed_catalog',
+            locale: locale,
+            source: 'base_catalog',
+          )
+          .ignore();
+      return const {};
+    }
     try {
       final jsonString = await rootBundle.loadString(
         'assets/i18n/breeds/$locale.json',
       );
-      return Map<String, dynamic>.from(jsonDecode(jsonString) as Map);
-    } on FormatException {
+      final catalog = Map<String, dynamic>.from(jsonDecode(jsonString) as Map);
+      _analyticsService
+          ?.logLocalizedContentLoaded(
+            contentType: 'breed_catalog',
+            locale: locale,
+            source: 'localized_asset',
+          )
+          .ignore();
+      return catalog;
+    } on Object {
+      _analyticsService
+          ?.logLocalizedContentMissing(
+            contentType: 'breed_catalog',
+            locale: locale,
+          )
+          .ignore();
       return const {};
     }
   }
