@@ -1,8 +1,10 @@
 import 'package:dogality/features/explore/domain/entities/breed_filter.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
+import 'package:dogality/features/explore/presentation/utils/explore_filter_localization.dart';
 import 'package:dogality/features/explore/presentation/widgets/filter_size_chips.dart';
 import 'package:dogality/features/explore/presentation/widgets/filter_slider_section.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -30,7 +32,7 @@ class BreedFilterSheet extends HookWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Filter breeds',
+              context.l10n.exploreFilterBreeds,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -40,7 +42,10 @@ class BreedFilterSheet extends HookWidget {
             Expanded(
               child: ListView(
                 children: [
-                  Text('Quick picks', style: theme.textTheme.titleMedium),
+                  Text(
+                    context.l10n.exploreQuickPicks,
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
@@ -51,7 +56,7 @@ class BreedFilterSheet extends HookWidget {
                       );
                       return FilterChip(
                         label: Text(
-                          filter.label,
+                          filter.localizedLabel(context),
                           style: theme.textTheme.labelLarge?.copyWith(
                             color: isSelected ? Colors.white : null,
                             fontWeight: FontWeight.w600,
@@ -88,12 +93,14 @@ class BreedFilterSheet extends HookWidget {
                   ),
                   const Divider(height: 32),
                   FilterSliderSection(
-                    title: 'Energy level',
+                    title: context.l10n.exploreEnergyLevel,
                     value: tempFilter.value.maxEnergy?.toDouble() ?? 0,
                     max: 5,
                     label: tempFilter.value.maxEnergy == null
-                        ? 'Any'
-                        : 'Up to ${tempFilter.value.maxEnergy}/5',
+                        ? context.l10n.exploreAny
+                        : context.l10n.exploreEnergyUpTo(
+                            tempFilter.value.maxEnergy!,
+                          ),
                     onChanged: (val) {
                       if (val == 0) {
                         tempFilter.value = BreedFilter(
@@ -109,7 +116,10 @@ class BreedFilterSheet extends HookWidget {
                     },
                   ),
                   const Divider(height: 32),
-                  Text('Sort by', style: theme.textTheme.titleMedium),
+                  Text(
+                    context.l10n.exploreSortBy,
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
@@ -118,7 +128,7 @@ class BreedFilterSheet extends HookWidget {
                       final isSelected = tempFilter.value.sort == sort;
                       return ChoiceChip(
                         label: Text(
-                          sort.label,
+                          sort.localizedLabel(context),
                           style: theme.textTheme.labelLarge?.copyWith(
                             color: isSelected ? Colors.white : null,
                             fontWeight: FontWeight.w600,
@@ -149,7 +159,7 @@ class BreedFilterSheet extends HookWidget {
                       contextCubit.clearFilters();
                       Navigator.pop(context);
                     },
-                    child: const Text('Clear filters'),
+                    child: Text(context.l10n.exploreClearFilters),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -159,7 +169,7 @@ class BreedFilterSheet extends HookWidget {
                       contextCubit.updateFilter(tempFilter.value);
                       Navigator.pop(context);
                     },
-                    child: const Text('Show results'),
+                    child: Text(context.l10n.exploreShowResults),
                   ),
                 ),
               ],
