@@ -460,10 +460,16 @@ function logAiUsage({
   operation,
   locale,
   response,
+  sourceLocale,
+  cacheHit = false,
+  userCreditConsumed = false,
 }: {
   operation: "breed_report" | "comparison" | "family_addendum" | "translation";
   locale: SupportedContentLocale;
   response: {usageMetadata?: unknown};
+  sourceLocale?: SupportedContentLocale;
+  cacheHit?: boolean;
+  userCreditConsumed?: boolean;
 }): void {
   const usage = response.usageMetadata as {
     promptTokenCount?: number;
@@ -481,10 +487,13 @@ function logAiUsage({
   logger.info("AI content generated", {
     operation,
     locale,
+    sourceLocale: sourceLocale || locale,
     inputTokens,
     outputTokens,
     totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens,
     estimatedCostUsd: Number(estimatedCostUsd.toFixed(6)),
+    cacheHit,
+    userCreditConsumed,
   });
 }
 
@@ -529,7 +538,12 @@ ${markdown}`);
       reason: "TRANSLATION_EMPTY",
     });
   }
-  logAiUsage({operation: "translation", locale: targetLocale, response: result.response});
+  logAiUsage({
+    operation: "translation",
+    locale: targetLocale,
+    sourceLocale,
+    response: result.response,
+  });
   return translated;
 }
 
@@ -1579,7 +1593,12 @@ Provide exactly five creative name suggestions as a bullet list. Start directly 
             reason: "BREED_REPORT_EMPTY",
           });
         }
-        logAiUsage({operation: "breed_report", locale, response: result.response});
+        logAiUsage({
+          operation: "breed_report",
+          locale,
+          response: result.response,
+          userCreditConsumed: reservation.charged,
+        });
         reportData = {
           ...reportData,
           reportId,
@@ -2725,7 +2744,12 @@ export const compareBreeds = onCall(
       if (!generatedMarkdown?.trim()) {
         throw new HttpsError("internal", "Comparison generation returned no content.");
       }
-      logAiUsage({operation: "comparison", locale, response: result.response});
+      logAiUsage({
+        operation: "comparison",
+        locale,
+        response: result.response,
+        userCreditConsumed: reservation.creditReserved,
+      });
 
       const markdown = await db.runTransaction(async (tx) => {
         const currentComparison = await tx.get(comparisonRef);
