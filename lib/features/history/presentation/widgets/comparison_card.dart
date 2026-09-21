@@ -4,6 +4,7 @@ import 'package:dogality/features/explore/presentation/screen/comparison_report_
 import 'package:dogality/features/history/domain/entities/unlocked_comparison_item.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class ComparisonCard extends StatelessWidget {
   const ComparisonCard({
@@ -39,7 +40,9 @@ class ComparisonCard extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          context.l10n.historyUnlocked(_formatDate(item.unlockedAt)),
+          context.l10n.historyUnlocked(
+            _formatDate(context, item.unlockedAt),
+          ),
         ),
         trailing: const Icon(
           Icons.arrow_forward_ios,
@@ -74,7 +77,9 @@ class ComparisonCard extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
+  String _formatDate(BuildContext context, DateTime date) {
+    return DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(date);
   }
 }

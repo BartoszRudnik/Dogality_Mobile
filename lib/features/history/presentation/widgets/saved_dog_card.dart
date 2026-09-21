@@ -8,6 +8,7 @@ import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 class SavedDogCard extends StatelessWidget {
   const SavedDogCard({
@@ -80,7 +81,9 @@ class SavedDogCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      context.l10n.historySavedOn(_formatDate(result.date)),
+                      context.l10n.historySavedOn(
+                        _formatDate(context, result.date),
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontSize: 12,
                         color: dateColor,
@@ -168,7 +171,9 @@ class SavedDogCard extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.day}.${date.month}.${date.year}';
+  String _formatDate(BuildContext context, DateTime date) {
+    return DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(date);
   }
 }
