@@ -582,5 +582,18 @@
   "comparisonBarking": "Aboiements",
   "comparisonGrooming": "Entretien",
   "comparisonWhatDiffersMost": "Les plus grandes différences",
-  "comparisonAlignedDescription": "Leurs scores clés de mode de vie sont très proches. Utilisez le verdict IA pour explorer les différences concrètes."
+  "comparisonAlignedDescription": "Leurs scores clés de mode de vie sont très proches. Utilisez le verdict IA pour explorer les différences concrètes.",
+  "adoptionNoDogs": "Aucun chien trouvé",
+  "adoptionNoDogsDescription": "Nous n avons trouvé aucun chien correspondant à vos critères.\nEssayez de modifier les filtres.",
+  "adoptionClearFilters": "Effacer les filtres",
+  "adoptionFilterBreed": "Race : {value}",
+  "@adoptionFilterBreed": {"placeholders": {"value": {}}},
+  "adoptionFilterCity": "Ville : {value}",
+  "@adoptionFilterCity": {"placeholders": {"value": {}}},
+  "adoptionFilterRegion": "Région : {value}",
+  "@adoptionFilterRegion": {"placeholders": {"value": {}}},
+  "adoptionFilterSize": "Taille : {value}",
+  "@adoptionFilterSize": {"placeholders": {"value": {}}},
+  "adoptionFilterMaxAge": "Âge maximum : {years} ans",
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
 }

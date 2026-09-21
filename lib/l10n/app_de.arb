@@ -582,5 +582,18 @@
   "comparisonBarking": "Bellen",
   "comparisonGrooming": "Pflege",
   "comparisonWhatDiffersMost": "Die größten Unterschiede",
-  "comparisonAlignedDescription": "Ihre wichtigsten Lebensstilwerte liegen nah beieinander. Nutze das KI-Urteil, um die praktischen Unterschiede zu erkunden."
+  "comparisonAlignedDescription": "Ihre wichtigsten Lebensstilwerte liegen nah beieinander. Nutze das KI-Urteil, um die praktischen Unterschiede zu erkunden.",
+  "adoptionNoDogs": "Keine Hunde gefunden",
+  "adoptionNoDogsDescription": "Wir haben keine Hunde gefunden, die deinen Kriterien entsprechen.\nVersuche, die Filter zu ändern.",
+  "adoptionClearFilters": "Filter löschen",
+  "adoptionFilterBreed": "Rasse: {value}",
+  "@adoptionFilterBreed": {"placeholders": {"value": {}}},
+  "adoptionFilterCity": "Stadt: {value}",
+  "@adoptionFilterCity": {"placeholders": {"value": {}}},
+  "adoptionFilterRegion": "Region: {value}",
+  "@adoptionFilterRegion": {"placeholders": {"value": {}}},
+  "adoptionFilterSize": "Größe: {value}",
+  "@adoptionFilterSize": {"placeholders": {"value": {}}},
+  "adoptionFilterMaxAge": "Maximales Alter: {years} Jahre",
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
 }

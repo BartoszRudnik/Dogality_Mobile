@@ -582,5 +582,18 @@
   "comparisonBarking": "Szczekanie",
   "comparisonGrooming": "Pielęgnacja",
   "comparisonWhatDiffersMost": "Co różni się najbardziej",
-  "comparisonAlignedDescription": "Kluczowe wyniki dotyczące stylu życia są bardzo zbliżone. Skorzystaj z werdyktu AI, aby poznać praktyczne różnice."
+  "comparisonAlignedDescription": "Kluczowe wyniki dotyczące stylu życia są bardzo zbliżone. Skorzystaj z werdyktu AI, aby poznać praktyczne różnice.",
+  "adoptionNoDogs": "Nie znaleziono psów",
+  "adoptionNoDogsDescription": "Nie znaleźliśmy psów pasujących do Twoich kryteriów.\nSpróbuj zmienić filtry.",
+  "adoptionClearFilters": "Wyczyść filtry",
+  "adoptionFilterBreed": "Rasa: {value}",
+  "@adoptionFilterBreed": {"placeholders": {"value": {}}},
+  "adoptionFilterCity": "Miasto: {value}",
+  "@adoptionFilterCity": {"placeholders": {"value": {}}},
+  "adoptionFilterRegion": "Region: {value}",
+  "@adoptionFilterRegion": {"placeholders": {"value": {}}},
+  "adoptionFilterSize": "Rozmiar: {value}",
+  "@adoptionFilterSize": {"placeholders": {"value": {}}},
+  "adoptionFilterMaxAge": "Maksymalny wiek: {years} lat",
+  "@adoptionFilterMaxAge": {"placeholders": {"years": {"type": "int"}}}
 }

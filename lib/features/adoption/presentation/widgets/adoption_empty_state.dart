@@ -1,3 +1,4 @@
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class AdoptionEmptyState extends StatelessWidget {
@@ -15,21 +16,21 @@ class AdoptionEmptyState extends StatelessWidget {
           children: [
             const Icon(Icons.search_off, size: 64, color: Colors.grey),
             const SizedBox(height: 16),
-            const Text(
-              'No dogs found',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            Text(
+              context.l10n.adoptionNoDogs,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "We didn't find any dogs matching your criteria.\nTry changing the filters.",
+            Text(
+              context.l10n.adoptionNoDogsDescription,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey),
+              style: const TextStyle(color: Colors.grey),
             ),
             if (onResetFilter != null) ...[
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: onResetFilter,
-                child: const Text('Clear filters'),
+                child: Text(context.l10n.adoptionClearFilters),
               ),
             ],
           ],
