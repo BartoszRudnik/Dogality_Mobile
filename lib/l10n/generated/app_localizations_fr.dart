@@ -2721,4 +2721,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get familyQuizAccessDenied =>
       'Vous n avez pas accès à cette session familiale.';
+
+  @override
+  String get errorGeneric => 'Un problème est survenu. Veuillez réessayer.';
+
+  @override
+  String get errorNetwork =>
+      'Impossible de se connecter. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get errorContentPreparing =>
+      'Ce contenu est en cours de préparation. Veuillez réessayer dans un instant.';
+
+  @override
+  String get errorSignInRequired => 'Connectez-vous pour continuer.';
+
+  @override
+  String get errorContentGeneration =>
+      'Impossible de préparer ce contenu. Veuillez réessayer.';
 }

@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/quiz_session_history/presentation/widgets/quiz_session_history_empty_view.dart';
 import 'package:dogality/features/quiz_session_history/presentation/widgets/quiz_session_history_list_view.dart';
@@ -28,7 +29,9 @@ class QuizSessionHistoryScreen extends StatelessWidget {
         }
 
         if (state is QuizSessionHistoryError) {
-          return Center(child: Text(state.message));
+          return Center(
+            child: Text(localizedErrorMessage(context, state.message)),
+          );
         }
 
         return const SizedBox.shrink();

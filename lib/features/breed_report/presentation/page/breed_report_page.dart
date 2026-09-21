@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
@@ -94,7 +95,7 @@ class BreedReportPage extends HookWidget {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          state.message,
+                          localizedErrorMessage(context, state.message),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),

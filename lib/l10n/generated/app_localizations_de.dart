@@ -2717,4 +2717,23 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get familyQuizAccessDenied =>
       'Du hast keinen Zugriff auf diese Familiensitzung.';
+
+  @override
+  String get errorGeneric =>
+      'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get errorNetwork =>
+      'Es konnte keine Verbindung hergestellt werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get errorContentPreparing =>
+      'Dieser Inhalt wird vorbereitet. Bitte versuche es in Kürze erneut.';
+
+  @override
+  String get errorSignInRequired => 'Melde dich an, um fortzufahren.';
+
+  @override
+  String get errorContentGeneration =>
+      'Dieser Inhalt konnte nicht erstellt werden. Bitte versuche es erneut.';
 }

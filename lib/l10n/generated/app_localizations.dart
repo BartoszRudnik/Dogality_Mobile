@@ -4644,6 +4644,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You do not have access to this family session.'**
   String get familyQuizAccessDenied;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorGeneric;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not connect. Check your connection and try again.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorContentPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'This content is being prepared. Please try again shortly.'**
+  String get errorContentPreparing;
+
+  /// No description provided for @errorSignInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to continue.'**
+  String get errorSignInRequired;
+
+  /// No description provided for @errorContentGeneration.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not prepare this content. Please try again.'**
+  String get errorContentGeneration;
 }
 
 class _AppLocalizationsDelegate

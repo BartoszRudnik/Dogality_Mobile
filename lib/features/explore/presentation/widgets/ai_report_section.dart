@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
@@ -160,7 +161,7 @@ class AIReportSection extends StatelessWidget {
           ),
           ComparisonAccountRequired() => const _ComparisonLoadingCard(),
           ComparisonFailure(:final message) => _ComparisonFailureCard(
-            message: message,
+            message: localizedErrorMessage(context, message),
             onRetry: () => requestComparison(comparisonCubit),
           ),
           ComparisonPremiumRequired() => _ComparisonPremiumCard(
