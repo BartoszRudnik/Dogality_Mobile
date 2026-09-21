@@ -739,5 +739,8 @@
   "familyQuizPastSessionsEmpty": "Deine abgeschlossenen Familien-Quizze erscheinen hier nach deiner ersten abgeschlossenen Sitzung.",
   "familyQuizStatusLobby": "Warteraum",
   "familyQuizStatusAnalyzing": "Wird analysiert",
-  "familyQuizStatusExpired": "Abgelaufen"
+  "familyQuizStatusExpired": "Abgelaufen",
+  "forceUpdateTitle": "Update erforderlich",
+  "forceUpdateDescription": "Bitte aktualisiere Dogality auf die neueste Version, um die App weiter zu nutzen. Dieses Update enthält wichtige Fehlerbehebungen und Verbesserungen.",
+  "forceUpdateNow": "JETZT AKTUALISIEREN"
 }

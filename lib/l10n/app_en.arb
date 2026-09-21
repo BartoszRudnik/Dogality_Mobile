@@ -739,5 +739,8 @@
   "familyQuizPastSessionsEmpty": "Your completed family quizzes will appear here once your first session is finished.",
   "familyQuizStatusLobby": "Lobby",
   "familyQuizStatusAnalyzing": "Analyzing",
-  "familyQuizStatusExpired": "Expired"
+  "familyQuizStatusExpired": "Expired",
+  "forceUpdateTitle": "Update required",
+  "forceUpdateDescription": "To continue using Dogality, please update to the latest version. This update includes critical fixes and improvements.",
+  "forceUpdateNow": "UPDATE NOW"
 }

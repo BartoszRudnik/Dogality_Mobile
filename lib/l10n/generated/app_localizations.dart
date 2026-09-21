@@ -4015,6 +4015,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get familyQuizStatusExpired;
+
+  /// No description provided for @forceUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get forceUpdateTitle;
+
+  /// No description provided for @forceUpdateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To continue using Dogality, please update to the latest version. This update includes critical fixes and improvements.'**
+  String get forceUpdateDescription;
+
+  /// No description provided for @forceUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'UPDATE NOW'**
+  String get forceUpdateNow;
 }
 
 class _AppLocalizationsDelegate

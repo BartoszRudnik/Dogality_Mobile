@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -47,17 +48,17 @@ class ForceUpdatePage extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'Update Required',
+                context.l10n.forceUpdateTitle,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
-              const Text(
-                'To continue using Dogality, please update to the latest version. This update includes critical fixes and improvements.',
+              Text(
+                context.l10n.forceUpdateDescription,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16),
+                style: const TextStyle(fontSize: 16),
               ),
               const SizedBox(height: 40),
               SizedBox(
@@ -69,9 +70,9 @@ class ForceUpdatePage extends StatelessWidget {
                     backgroundColor: Theme.of(context).primaryColor,
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text(
-                    'UPDATE NOW',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.forceUpdateNow,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
