@@ -724,5 +724,8 @@
   "trainingStreak": "Serie",
   "trainingSessions": "Einheiten",
   "trainingProgress": "Fortschritt",
-  "trainingAgeUnknown": "Alter unbekannt"
+  "trainingAgeUnknown": "Alter unbekannt",
+  "breedDetailsDefaultDescription": "Ein wunderbarer Begleiter, der auf die richtige Person wartet.",
+  "historyCompatibility": "{percentage} % KOMPATIBILITÄT",
+  "@historyCompatibility": {"placeholders": {"percentage": {}}}
 }

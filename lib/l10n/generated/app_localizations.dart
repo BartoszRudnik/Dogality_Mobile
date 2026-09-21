@@ -3931,6 +3931,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Age unknown'**
   String get trainingAgeUnknown;
+
+  /// No description provided for @breedDetailsDefaultDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A wonderful companion waiting for the right owner.'**
+  String get breedDetailsDefaultDescription;
+
+  /// No description provided for @historyCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentage}% COMPATIBILITY'**
+  String historyCompatibility(Object percentage);
 }
 
 class _AppLocalizationsDelegate

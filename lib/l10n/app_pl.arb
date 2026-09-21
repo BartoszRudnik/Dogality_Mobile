@@ -724,5 +724,8 @@
   "trainingStreak": "Seria",
   "trainingSessions": "Sesje",
   "trainingProgress": "Postęp",
-  "trainingAgeUnknown": "Wiek nieznany"
+  "trainingAgeUnknown": "Wiek nieznany",
+  "breedDetailsDefaultDescription": "Wspaniały towarzysz czekający na właściwego opiekuna.",
+  "historyCompatibility": "{percentage}% DOPASOWANIA",
+  "@historyCompatibility": {"placeholders": {"percentage": {}}}
 }

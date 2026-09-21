@@ -2255,4 +2255,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingAgeUnknown => 'Age unknown';
+
+  @override
+  String get breedDetailsDefaultDescription =>
+      'A wonderful companion waiting for the right owner.';
+
+  @override
+  String historyCompatibility(Object percentage) {
+    return '$percentage% COMPATIBILITY';
+  }
 }

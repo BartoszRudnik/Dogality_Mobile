@@ -724,5 +724,8 @@
   "trainingStreak": "Streak",
   "trainingSessions": "Sessions",
   "trainingProgress": "Progress",
-  "trainingAgeUnknown": "Age unknown"
+  "trainingAgeUnknown": "Age unknown",
+  "breedDetailsDefaultDescription": "A wonderful companion waiting for the right owner.",
+  "historyCompatibility": "{percentage}% COMPATIBILITY",
+  "@historyCompatibility": {"placeholders": {"percentage": {}}}
 }
