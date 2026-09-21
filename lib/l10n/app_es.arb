@@ -859,5 +859,10 @@
   "authSignInCancelled": "Se canceló el inicio de sesión.",
   "imageUnavailable": "Imagen no disponible",
   "myDogsMixedBreedProfileDescription": "Un perfil de entrenamiento general para {dogName}.",
-  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}}
+  "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}},
+  "familyQuizParticipantRemoved": "La persona anfitriona te ha eliminado de esta sesión familiar.",
+  "familyQuizSessionNotFound": "No se encontró esta sesión familiar. Revisa el código e inténtalo de nuevo.",
+  "familyQuizJoiningClosed": "Esta sesión familiar ya ha empezado y no se puede volver a unir nadie.",
+  "familyQuizAlreadyJoined": "Ya formas parte de esta sesión familiar.",
+  "familyQuizAccessDenied": "No tienes acceso a esta sesión familiar."
 }

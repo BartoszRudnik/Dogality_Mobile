@@ -2660,4 +2660,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String myDogsMixedBreedProfileDescription(Object dogName) {
     return 'A general training profile for $dogName.';
   }
+
+  @override
+  String get familyQuizParticipantRemoved =>
+      'The host removed you from this family session.';
+
+  @override
+  String get familyQuizSessionNotFound =>
+      'This family session was not found. Check the code and try again.';
+
+  @override
+  String get familyQuizJoiningClosed =>
+      'This family session has already started and can no longer be joined.';
+
+  @override
+  String get familyQuizAlreadyJoined =>
+      'You are already part of this family session.';
+
+  @override
+  String get familyQuizAccessDenied =>
+      'You do not have access to this family session.';
 }
