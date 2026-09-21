@@ -82,6 +82,10 @@ void main() {
         .cast<Map<String, dynamic>>()
         .map((breed) => breed['id'] as String)
         .toSet();
+    final baseDescriptions = {
+      for (final breed in baseBreeds.cast<Map<String, dynamic>>())
+        breed['id'] as String: breed['description'] as String,
+    };
 
     for (final locale in const ['es', 'fr', 'de', 'pl']) {
       final catalogFile = File('assets/i18n/breeds/$locale.json');
@@ -113,6 +117,13 @@ void main() {
           (content['description'] as String).trim(),
           isNotEmpty,
           reason: '$locale:${entry.key} description',
+        );
+        expect(
+          content['description'],
+          isNot(baseDescriptions[entry.key]),
+          reason:
+              '$locale:${entry.key} description must not silently fall back '
+              'to the English catalog',
         );
         expect(
           content['search_aliases'],
@@ -350,6 +361,17 @@ void main() {
           final translation = Map<String, dynamic>.from(localized[id] as Map);
           expect((translation['title'] as String).trim(), isNotEmpty);
           expect((translation['description'] as String).trim(), isNotEmpty);
+          expect(
+            translation['title'],
+            isNot(plan['title']),
+            reason: '$locale:$id plan title must not fall back to English',
+          );
+          expect(
+            translation['description'],
+            isNot(plan['description']),
+            reason:
+                '$locale:$id plan description must not fall back to English',
+          );
           final sessions = Map<String, dynamic>.from(
             translation['sessions'] as Map,
           );
@@ -367,11 +389,32 @@ void main() {
             );
             expect((content['title'] as String).trim(), isNotEmpty);
             expect((content['tip'] as String).trim(), isNotEmpty);
+            expect(
+              content['title'],
+              isNot(session['title']),
+              reason:
+                  '$locale:$sessionId session title must not fall back to '
+                  'English',
+            );
+            expect(
+              content['tip'],
+              isNot(session['tip']),
+              reason:
+                  '$locale:$sessionId session tip must not fall back to '
+                  'English',
+            );
             final steps = content['steps'] as List<dynamic>;
             expect(steps.length, (session['steps'] as List<dynamic>).length);
             expect(
               steps.every((step) => step is String && step.trim().isNotEmpty),
               isTrue,
+            );
+            expect(
+              steps,
+              isNot(session['steps']),
+              reason:
+                  '$locale:$sessionId training steps must not silently fall '
+                  'back to English',
             );
           }
         }
