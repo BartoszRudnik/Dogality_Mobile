@@ -749,5 +749,9 @@
   "@myDogsTodayFocus": {"placeholders": {"focus": {}}},
   "myDogsConsideringBreed": "En consideración · {breedName}",
   "@myDogsConsideringBreed": {"placeholders": {"breedName": {}}},
-  "myDogsTrainingPlan": "Tu plan de entrenamiento"
+  "myDogsTrainingPlan": "Tu plan de entrenamiento",
+  "trainingExploreFocus": "Explora: {focus}",
+  "@trainingExploreFocus": {"placeholders": {"focus": {}}},
+  "trainingDogSevenDayPlan": "Plan de 7 días de {dogName}: {focus}",
+  "@trainingDogSevenDayPlan": {"placeholders": {"dogName": {}, "focus": {}}}
 }
