@@ -88,6 +88,7 @@ class ComparisonRemoteDataSource implements ComparisonDataSource {
     required String locale,
   }) {
     final source = response['source'] as String? ?? 'unknown';
+    final sourceLocale = response['sourceLocale'] as String?;
     _analyticsService
         ?.logLocalizedContentLoaded(
           contentType: 'breed_comparison',
@@ -100,6 +101,7 @@ class ComparisonRemoteDataSource implements ComparisonDataSource {
           ?.logReportTranslationStarted(
             contentType: 'breed_comparison',
             locale: locale,
+            sourceLocale: sourceLocale,
           )
           .ignore();
       _analyticsService

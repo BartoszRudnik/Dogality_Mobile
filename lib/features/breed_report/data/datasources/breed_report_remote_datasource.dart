@@ -128,6 +128,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
     required String locale,
   }) {
     final source = response['source'] as String? ?? 'unknown';
+    final sourceLocale = response['sourceLocale'] as String?;
     _analyticsService
         ?.logLocalizedContentLoaded(
           contentType: 'breed_report',
@@ -140,6 +141,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
           ?.logReportTranslationStarted(
             contentType: 'breed_report',
             locale: locale,
+            sourceLocale: sourceLocale,
           )
           .ignore();
       _analyticsService
