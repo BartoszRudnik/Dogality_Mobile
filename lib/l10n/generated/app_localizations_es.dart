@@ -2622,4 +2622,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String addDogSelectedBirthDate(Object date) {
     return 'Fecha de nacimiento seleccionada: $date';
   }
+
+  @override
+  String get shareItsAMatch => '¡HAY COINCIDENCIA!';
+
+  @override
+  String get shareFoundSoulMutt => 'He encontrado a mi\nSoulMutt.';
+
+  @override
+  String shareCompatibility(int percentage) {
+    return '$percentage% de compatibilidad';
+  }
+
+  @override
+  String get shareDogalityApp => 'App Dogality';
+
+  @override
+  String get mailCouldNotOpen => 'No se pudo abrir tu app de correo.';
+
+  @override
+  String trainingLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get trainingLevelPup => 'Cachorro';
+
+  @override
+  String get trainingLevelLearner => 'Principiante';
+
+  @override
+  String get trainingLevelGoodDog => 'Buen perro';
+
+  @override
+  String get trainingLevelPro => 'Profesional';
+
+  @override
+  String get trainingLevelExpert => 'Experto';
+
+  @override
+  String get trainingLevelChampion => 'Campeón';
 }

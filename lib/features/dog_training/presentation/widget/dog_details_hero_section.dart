@@ -110,8 +110,8 @@ class DogDetailsHeroSection extends StatelessWidget {
                 Expanded(
                   child: StatCard(
                     emoji: '🏆',
-                    value: 'Lv. ${dog.level.value}',
-                    label: dog.level.label,
+                    value: context.l10n.trainingLevel(dog.level.value),
+                    label: _levelLabel(context, dog.level.name),
                   ),
                 ),
               ],
@@ -146,4 +146,14 @@ class DogDetailsHeroSection extends StatelessWidget {
         'senior' => context.l10n.addDogAgeSenior,
         _ => context.l10n.trainingAgeUnknown,
       };
+
+  String _levelLabel(BuildContext context, String level) => switch (level) {
+    'pup' => context.l10n.trainingLevelPup,
+    'learner' => context.l10n.trainingLevelLearner,
+    'goodDog' => context.l10n.trainingLevelGoodDog,
+    'pro' => context.l10n.trainingLevelPro,
+    'expert' => context.l10n.trainingLevelExpert,
+    'champion' => context.l10n.trainingLevelChampion,
+    _ => context.l10n.trainingLevelLearner,
+  };
 }
