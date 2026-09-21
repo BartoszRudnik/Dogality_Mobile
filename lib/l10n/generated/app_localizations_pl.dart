@@ -835,7 +835,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get navQuiz => 'Quiz';
+  String get navQuiz => 'Test';
 
   @override
   String get navExplore => 'Odkrywaj';
@@ -974,7 +974,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get paywallCheckingCreditsStep => 'Sprawdzanie Twoich kredytów';
 
   @override
-  String get commonOk => 'OK';
+  String get commonOk => 'Rozumiem';
 
   @override
   String historyQuizDate(Object date) {
@@ -1404,7 +1404,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String trainingPlanMeta(int minutes, Object difficulty) {
-    return '$minutes min · $difficulty';
+    return '$minutes min · poziom: $difficulty';
   }
 
   @override
@@ -1426,7 +1426,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie ma jeszcze dostępnych planów treningowych dla tego psa.';
 
   @override
-  String get trainingPremium => 'Premium';
+  String get trainingPremium => 'Dostęp Premium';
 
   @override
   String trainingRoutinePreview(int days) {
@@ -1616,7 +1616,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get historyUndo => 'Cofnij';
 
   @override
-  String get exploreTitle => 'Dogopedia';
+  String get exploreTitle => 'Odkrywaj Dogopedię';
 
   @override
   String get exploreCompare => 'Porównaj';
@@ -1692,7 +1692,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get exploreQuickColdWeather => 'Zimna pogoda';
 
   @override
-  String get exploreSortAlphabetical => 'A–Z';
+  String get exploreSortAlphabetical => 'Alfabetycznie';
 
   @override
   String get exploreSortBeginnerFriendly => 'Dla początkujących';
@@ -1867,7 +1867,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String adoptionFilterRegion(Object value) {
-    return 'Region: $value';
+    return 'Obszar: $value';
   }
 
   @override
@@ -1932,7 +1932,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get adoptionCity => 'Miasto';
 
   @override
-  String get adoptionRegion => 'Region';
+  String get adoptionRegion => 'Obszar';
 
   @override
   String get adoptionSize => 'Rozmiar';
@@ -1947,7 +1947,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get adoptionClearAgeLimit => 'Usuń limit wieku';
 
   @override
-  String get adoptionTemperament => 'Temperament';
+  String get adoptionTemperament => 'Usposobienie';
 
   @override
   String get adoptionReset => 'Resetuj';
@@ -2215,7 +2215,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String addDogMinutes(int minutes) {
-    return '$minutes min';
+    return '$minutes minut';
   }
 
   @override

@@ -841,7 +841,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get navQuiz => 'Quiz';
+  String get navQuiz => 'Cuestionario';
 
   @override
   String get navExplore => 'Explorar';
@@ -1411,7 +1411,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String trainingPlanMeta(int minutes, Object difficulty) {
-    return '$minutes min · $difficulty';
+    return '$minutes min · dificultad: $difficulty';
   }
 
   @override
@@ -1433,7 +1433,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no hay planes de entrenamiento disponibles para este perro.';
 
   @override
-  String get trainingPremium => 'Premium';
+  String get trainingPremium => 'Acceso Premium';
 
   @override
   String trainingRoutinePreview(int days) {
@@ -1621,7 +1621,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get historyUndo => 'Deshacer';
 
   @override
-  String get exploreTitle => 'Dogopedia';
+  String get exploreTitle => 'Explora Dogopedia';
 
   @override
   String get exploreCompare => 'Comparar';
@@ -1697,7 +1697,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exploreQuickColdWeather => 'Clima frío';
 
   @override
-  String get exploreSortAlphabetical => 'A–Z';
+  String get exploreSortAlphabetical => 'De la A a la Z';
 
   @override
   String get exploreSortBeginnerFriendly => 'Para principiantes';
@@ -1886,7 +1886,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get comparisonSimilar => 'Similar';
+  String get comparisonSimilar => 'Parecido';
 
   @override
   String get comparisonMoreEnergetic => 'Con más energía';
@@ -2221,7 +2221,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String addDogMinutes(int minutes) {
-    return '$minutes min';
+    return '$minutes minutos';
   }
 
   @override
