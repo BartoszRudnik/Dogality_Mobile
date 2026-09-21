@@ -2391,4 +2391,79 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trainingBadgeFocusedPupDescription => 'Wynik 50 lub więcej';
+
+  @override
+  String get historyQuizResultUnavailable =>
+      'Ten wynik quizu nie jest już dostępny.';
+
+  @override
+  String historyNextForTopMatch(Object breedName) {
+    return 'CO DALEJ DLA TWOJEGO TOP 1 · $breedName';
+  }
+
+  @override
+  String get historyPlanReady => 'Twój plan decyzji jest gotowy';
+
+  @override
+  String historyPlanForBreed(Object breedName) {
+    return 'Twój plan decyzji dla rasy $breedName';
+  }
+
+  @override
+  String get historyPlanRefresh => 'Odśwież swój plan decyzji';
+
+  @override
+  String historyPlanReadyDescription(Object breedName) {
+    return 'Zapisany plan dla rasy $breedName czeka, gdy tylko go potrzebujesz.';
+  }
+
+  @override
+  String historyPlanPreviewDescription(Object breedName) {
+    return 'Sprawdź, dlaczego $breedName pasuje do Twojego quizu, a następnie odblokuj spersonalizowane wskazówki o treningu, zdrowiu i kosztach pierwszego roku.';
+  }
+
+  @override
+  String get historyPlanOlderDescription =>
+      'Ten starszy wynik nie zawiera odpowiedzi potrzebnych do stworzenia spersonalizowanego planu. Wypełnij nowy quiz, aby odświeżyć rekomendację.';
+
+  @override
+  String get historyCheckingPlan => 'Sprawdzamy Twój plan…';
+
+  @override
+  String get historyViewUnlockedPlan => 'Zobacz odblokowany plan';
+
+  @override
+  String historyPreviewBreedPlan(Object breedName) {
+    return 'Zobacz plan dla rasy $breedName';
+  }
+
+  @override
+  String get historyRetakeQuiz => 'Wypełnij quiz ponownie';
+
+  @override
+  String get historyCompareTopTwoTitle =>
+      'Wybierasz między dwoma najlepszymi wynikami?';
+
+  @override
+  String historyCompareTopTwoDescription(
+    Object firstBreed,
+    int firstPercentage,
+    Object secondBreed,
+    int secondPercentage,
+  ) {
+    return '$firstBreed ($firstPercentage%) i $secondBreed ($secondPercentage%) są bardzo zbliżonymi wynikami. Porównaj ich kompromisy stylu życia obok siebie.';
+  }
+
+  @override
+  String get historyCompareTopTwoAction => 'Porównaj najlepsze wyniki';
+
+  @override
+  String get historyFamilyQuizTitle => 'Podejmujesz decyzję z kimś jeszcze?';
+
+  @override
+  String get historyFamilyQuizDescription =>
+      'Zaproś domowników do osobnych odpowiedzi i wspólnie znajdźcie jedną rasę, która pasuje wszystkim.';
+
+  @override
+  String get historyFamilyQuizAction => 'Rozpocznij quiz rodzinny';
 }

@@ -2406,4 +2406,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trainingBadgeFocusedPupDescription => 'Score de 50 ou plus';
+
+  @override
+  String get historyQuizResultUnavailable =>
+      'Ce résultat de quiz n est plus disponible.';
+
+  @override
+  String historyNextForTopMatch(Object breedName) {
+    return 'LA SUITE POUR VOTRE MEILLEUR RÉSULTAT · $breedName';
+  }
+
+  @override
+  String get historyPlanReady => 'Votre plan de décision est prêt';
+
+  @override
+  String historyPlanForBreed(Object breedName) {
+    return 'Votre plan de décision pour $breedName';
+  }
+
+  @override
+  String get historyPlanRefresh => 'Actualisez votre plan de décision';
+
+  @override
+  String historyPlanReadyDescription(Object breedName) {
+    return 'Votre plan enregistré pour $breedName est prêt quand vous en avez besoin.';
+  }
+
+  @override
+  String historyPlanPreviewDescription(Object breedName) {
+    return 'Découvrez pourquoi $breedName correspond à votre quiz, puis débloquez des conseils personnalisés sur le dressage, la santé et le coût de la première année.';
+  }
+
+  @override
+  String get historyPlanOlderDescription =>
+      'Cet ancien résultat ne contient pas les réponses nécessaires à un plan personnalisé. Faites un nouveau quiz pour actualiser votre recommandation.';
+
+  @override
+  String get historyCheckingPlan => 'Vérification de votre plan…';
+
+  @override
+  String get historyViewUnlockedPlan => 'Voir votre plan débloqué';
+
+  @override
+  String historyPreviewBreedPlan(Object breedName) {
+    return 'Prévisualiser le plan de $breedName';
+  }
+
+  @override
+  String get historyRetakeQuiz => 'Refaire le quiz';
+
+  @override
+  String get historyCompareTopTwoTitle =>
+      'Vous hésitez entre vos deux meilleurs résultats ?';
+
+  @override
+  String historyCompareTopTwoDescription(
+    Object firstBreed,
+    int firstPercentage,
+    Object secondBreed,
+    int secondPercentage,
+  ) {
+    return '$firstBreed ($firstPercentage %) et $secondBreed ($secondPercentage %) sont très proches. Comparez leurs compromis de mode de vie côte à côte.';
+  }
+
+  @override
+  String get historyCompareTopTwoAction => 'Comparer vos meilleurs résultats';
+
+  @override
+  String get historyFamilyQuizTitle => 'Vous décidez avec quelqu un d autre ?';
+
+  @override
+  String get historyFamilyQuizDescription =>
+      'Invitez les membres de votre foyer à répondre séparément et trouvez ensemble une race qui convient à tous.';
+
+  @override
+  String get historyFamilyQuizAction => 'Lancer un quiz familial';
 }

@@ -4141,6 +4141,119 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Score reached 50+'**
   String get trainingBadgeFocusedPupDescription;
+
+  /// No description provided for @historyQuizResultUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz result is no longer available.'**
+  String get historyQuizResultUnavailable;
+
+  /// No description provided for @historyNextForTopMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT FOR YOUR #1 MATCH · {breedName}'**
+  String historyNextForTopMatch(Object breedName);
+
+  /// No description provided for @historyPlanReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision plan is ready'**
+  String get historyPlanReady;
+
+  /// No description provided for @historyPlanForBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision plan for {breedName}'**
+  String historyPlanForBreed(Object breedName);
+
+  /// No description provided for @historyPlanRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh your decision plan'**
+  String get historyPlanRefresh;
+
+  /// No description provided for @historyPlanReadyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved plan for {breedName} is ready whenever you need it.'**
+  String historyPlanReadyDescription(Object breedName);
+
+  /// No description provided for @historyPlanPreviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Review why {breedName} fits your quiz, then unlock tailored training, health and first-year cost guidance.'**
+  String historyPlanPreviewDescription(Object breedName);
+
+  /// No description provided for @historyPlanOlderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This older result does not include the answers needed for a tailored plan. Take a fresh quiz to update your recommendation.'**
+  String get historyPlanOlderDescription;
+
+  /// No description provided for @historyCheckingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your plan…'**
+  String get historyCheckingPlan;
+
+  /// No description provided for @historyViewUnlockedPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'View your unlocked plan'**
+  String get historyViewUnlockedPlan;
+
+  /// No description provided for @historyPreviewBreedPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview {breedName}’s plan'**
+  String historyPreviewBreedPlan(Object breedName);
+
+  /// No description provided for @historyRetakeQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake your quiz'**
+  String get historyRetakeQuiz;
+
+  /// No description provided for @historyCompareTopTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deciding between your top two?'**
+  String get historyCompareTopTwoTitle;
+
+  /// No description provided for @historyCompareTopTwoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{firstBreed} ({firstPercentage}%) and {secondBreed} ({secondPercentage}%) are close matches. See the lifestyle trade-offs side by side.'**
+  String historyCompareTopTwoDescription(
+    Object firstBreed,
+    int firstPercentage,
+    Object secondBreed,
+    int secondPercentage,
+  );
+
+  /// No description provided for @historyCompareTopTwoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare your top matches'**
+  String get historyCompareTopTwoAction;
+
+  /// No description provided for @historyFamilyQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deciding with someone else?'**
+  String get historyFamilyQuizTitle;
+
+  /// No description provided for @historyFamilyQuizDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your household to answer separately and find one shared match together.'**
+  String get historyFamilyQuizDescription;
+
+  /// No description provided for @historyFamilyQuizAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a Family Quiz'**
+  String get historyFamilyQuizAction;
 }
 
 class _AppLocalizationsDelegate

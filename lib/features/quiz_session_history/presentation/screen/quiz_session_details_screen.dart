@@ -32,11 +32,11 @@ class QuizSessionDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toLanguageTag();
     if (session.matches.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Text(
-            'This quiz result is no longer available.',
+            context.l10n.historyQuizResultUnavailable,
             textAlign: TextAlign.center,
           ),
         ),
@@ -181,7 +181,7 @@ class _TopMatchPlanConnector extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Text(
-          'NEXT FOR YOUR #1 MATCH · $breedName',
+          context.l10n.historyNextForTopMatch(breedName),
           style: theme.textTheme.labelSmall?.copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w700,
@@ -228,22 +228,22 @@ class _HistoryDecisionPlanCard extends StatelessWidget {
               state is BreedReportInitial || state is BreedReportLoading;
           final isDark = Theme.of(context).brightness == Brightness.dark;
           final title = isAvailable
-              ? 'Your decision plan is ready'
+              ? context.l10n.historyPlanReady
               : session.hasPersonalization
-              ? 'Your decision plan for ${match.breed.name}'
-              : 'Refresh your decision plan';
+              ? context.l10n.historyPlanForBreed(match.breed.name)
+              : context.l10n.historyPlanRefresh;
           final description = isAvailable
-              ? 'Your saved plan for ${match.breed.name} is ready whenever you need it.'
+              ? context.l10n.historyPlanReadyDescription(match.breed.name)
               : session.hasPersonalization
-              ? 'Review why ${match.breed.name} fits your quiz, then unlock tailored training, health and first-year cost guidance.'
-              : 'This older result does not include the answers needed for a tailored plan. Take a fresh quiz to update your recommendation.';
+              ? context.l10n.historyPlanPreviewDescription(match.breed.name)
+              : context.l10n.historyPlanOlderDescription;
           final actionLabel = isChecking
-              ? 'Checking your plan…'
+              ? context.l10n.historyCheckingPlan
               : isAvailable
-              ? 'View your unlocked plan'
+              ? context.l10n.historyViewUnlockedPlan
               : session.hasPersonalization
-              ? "Preview ${match.breed.name}'s plan"
-              : 'Retake your quiz';
+              ? context.l10n.historyPreviewBreedPlan(match.breed.name)
+              : context.l10n.historyRetakeQuiz;
 
           return _ActionCard(
             icon: isAvailable
@@ -361,10 +361,14 @@ class _HistoryComparisonCard extends StatelessWidget {
 
     return _ActionCard(
       icon: Icons.compare_arrows_rounded,
-      title: 'Deciding between your top two?',
-      description:
-          '${topMatch.breed.name} (${topMatch.percentage}%) and ${secondMatch.breed.name} (${secondMatch.percentage}%) are close matches. See the lifestyle trade-offs side by side.',
-      actionLabel: 'Compare your top matches',
+      title: context.l10n.historyCompareTopTwoTitle,
+      description: context.l10n.historyCompareTopTwoDescription(
+        topMatch.breed.name,
+        topMatch.percentage,
+        secondMatch.breed.name,
+        secondMatch.percentage,
+      ),
+      actionLabel: context.l10n.historyCompareTopTwoAction,
       onTap: onTap,
       backgroundColor: isDark
           ? AppColors.surfaceDark
@@ -385,10 +389,9 @@ class _HistoryFamilyQuizCard extends StatelessWidget {
 
     return _ActionCard(
       icon: Icons.groups_rounded,
-      title: 'Deciding with someone else?',
-      description:
-          'Invite your household to answer separately and find one shared match together.',
-      actionLabel: 'Start a Family Quiz',
+      title: context.l10n.historyFamilyQuizTitle,
+      description: context.l10n.historyFamilyQuizDescription,
+      actionLabel: context.l10n.historyFamilyQuizAction,
       onTap: onTap,
       backgroundColor: isDark
           ? AppColors.surfaceDark
