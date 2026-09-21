@@ -19,6 +19,7 @@ import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart'
 import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -293,12 +294,16 @@ class _DogDetailsContent extends HookWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${dog.name} completed the free 7-day plan! 🎉',
+                                  context.l10n.trainingFreePlanCompleted(
+                                    dog.name,
+                                  ),
                                   style: theme.textTheme.titleMedium,
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  'Keep the momentum with ${nextPremiumPlan.title}.',
+                                  context.l10n.trainingKeepMomentum(
+                                    nextPremiumPlan.title,
+                                  ),
                                 ),
                                 const SizedBox(height: 12),
                                 FilledButton(
@@ -319,7 +324,9 @@ class _DogDetailsContent extends HookWidget {
                                       ),
                                     );
                                   },
-                                  child: const Text('Unlock the next plan'),
+                                  child: Text(
+                                    context.l10n.trainingUnlockNextPlan,
+                                  ),
                                 ),
                               ],
                             ),
@@ -333,10 +340,10 @@ class _DogDetailsContent extends HookWidget {
                       const SizedBox(height: 24),
                       Text(
                         dog.isConsidering
-                            ? 'Routines to preview'
+                            ? context.l10n.trainingRoutinesToPreview
                             : hasPremiumAccess
-                            ? 'More plans'
-                            : 'More plans to explore',
+                            ? context.l10n.trainingMorePlans
+                            : context.l10n.trainingMorePlansToExplore,
                         style: theme.textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),

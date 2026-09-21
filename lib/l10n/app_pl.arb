@@ -706,5 +706,15 @@
   "addDogTakePhoto": "Zrób zdjęcie",
   "addDogChoosePhoto": "Wybierz z biblioteki",
   "addDogMinutes": "{minutes} min",
-  "@addDogMinutes": {"placeholders": {"minutes": {"type": "int"}}}
+  "@addDogMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "trainingFreePlanCompleted": "{dogName} ukończył(a) bezpłatny plan 7-dniowy! 🎉",
+  "@trainingFreePlanCompleted": {"placeholders": {"dogName": {}}},
+  "trainingKeepMomentum": "Utrzymaj tempo z planem {planTitle}.",
+  "@trainingKeepMomentum": {"placeholders": {"planTitle": {}}},
+  "trainingUnlockNextPlan": "Odblokuj kolejny plan",
+  "trainingRoutinesToPreview": "Rutyny do podglądu",
+  "trainingMorePlans": "Więcej planów",
+  "trainingMorePlansToExplore": "Więcej planów do poznania",
+  "changelogTitle": "Co nowego",
+  "changelogLoadFailed": "Nie udało się załadować listy zmian."
 }
