@@ -1237,7 +1237,11 @@ async function ensureUnlockedBreedReportLocale({
   localizedCacheRef: FirebaseFirestore.DocumentReference;
   locale: SupportedContentLocale;
   apiKey: string;
-}): Promise<{report: FirebaseFirestore.DocumentData; source: string}> {
+}): Promise<{
+  report: FirebaseFirestore.DocumentData;
+  source: string;
+  sourceLocale: SupportedContentLocale;
+}> {
   const unlockedSnap = await unlockedRef.get();
   const unlocked = unlockedSnap.data();
   const unlockedMarkdown = markdownForLocale({data: unlocked, locale});
@@ -1250,6 +1254,7 @@ async function ensureUnlockedBreedReportLocale({
     return {
       report: reportWithLocalizedMarkdown({report: unlocked, markdown: unlockedMarkdown}),
       source: "unlocked_cache",
+      sourceLocale: locale,
     };
   }
 
@@ -1289,6 +1294,7 @@ async function ensureUnlockedBreedReportLocale({
     return {
       report: reportWithLocalizedMarkdown({report: unlocked, markdown: cachedMarkdown}),
       source: "global_locale_cache",
+      sourceLocale: locale,
     };
   }
 
@@ -1335,6 +1341,7 @@ async function ensureUnlockedBreedReportLocale({
     return {
       report: reportWithLocalizedMarkdown({report: unlocked, markdown: reservation.markdown}),
       source: "unlocked_cache",
+      sourceLocale: locale,
     };
   }
   if (reservation.kind === "generating") {
@@ -1408,6 +1415,7 @@ async function ensureUnlockedBreedReportLocale({
     return {
       report: reportWithLocalizedMarkdown({report: latestUnlock.data(), markdown: saved}),
       source: "translated",
+      sourceLocale: source.locale,
     };
   } catch (error) {
     await db.runTransaction(async (tx) => {
@@ -1435,7 +1443,11 @@ async function getUnlockedBreedReportForLocale({
   breedId: string;
   locale: SupportedContentLocale;
   apiKey: string;
-}): Promise<{report: FirebaseFirestore.DocumentData; source: string}> {
+}): Promise<{
+  report: FirebaseFirestore.DocumentData;
+  source: string;
+  sourceLocale: SupportedContentLocale;
+}> {
   const unlockedRef = db.collection("users").doc(userId)
     .collection("unlocked_reports").doc(breedId);
   const unlocked = (await unlockedRef.get()).data();
@@ -1591,6 +1603,7 @@ export const generateBreedReport = onCall(
           markdown: reservation.markdown,
         }),
         source: "unlocked_cache",
+        sourceLocale: locale,
       };
     }
     if (reservation.kind === "existing") {
@@ -1690,6 +1703,7 @@ Provide exactly five creative name suggestions as a bullet list. Start directly 
         status: "success",
         report: reportWithLocalizedMarkdown({report: reportData, markdown}),
         source,
+        sourceLocale: locale,
       };
     } catch (error) {
       await db.runTransaction(async (tx) => {
@@ -2436,7 +2450,11 @@ async function returnUnlockedComparison({
   breed2: string;
   locale: SupportedContentLocale;
   apiKey: string;
-}): Promise<{ markdown: string; source: string }> {
+}): Promise<{
+  markdown: string;
+  source: string;
+  sourceLocale: SupportedContentLocale;
+}> {
   const docId = comparisonDocId(breed1, breed2);
   const unlockedRef = db
     .collection("users")
@@ -2453,7 +2471,7 @@ async function returnUnlockedComparison({
       locale,
       source: "unlocked_cache",
     });
-    return {markdown: unlockedMarkdown, source: "unlocked_cache"};
+    return {markdown: unlockedMarkdown, source: "unlocked_cache", sourceLocale: locale};
   }
 
   if (!unlockedSnap.exists) {
@@ -2482,7 +2500,11 @@ async function returnUnlockedComparison({
       locale,
       source: "global_locale_cache",
     });
-    return {markdown: localizedMarkdown, source: "global_locale_cache"};
+    return {
+      markdown: localizedMarkdown,
+      source: "global_locale_cache",
+      sourceLocale: locale,
+    };
   }
 
   const baseCacheRef = comparisonCacheReference({
@@ -2523,7 +2545,11 @@ async function returnUnlockedComparison({
       locale,
       source: "unlocked_cache",
     });
-    return {markdown: reservation.markdown, source: "unlocked_cache"};
+    return {
+      markdown: reservation.markdown,
+      source: "unlocked_cache",
+      sourceLocale: locale,
+    };
   }
   if (reservation.kind === "generating") {
     throw new HttpsError(
@@ -2575,7 +2601,7 @@ async function returnUnlockedComparison({
         [`localeReservations.${locale}`]: admin.firestore.FieldValue.delete(),
       });
     });
-    return {markdown, source: "translated"};
+    return {markdown, source: "translated", sourceLocale: source.locale};
   } catch (error) {
     await db.runTransaction(async (tx) => {
       const current = (await tx.get(unlockedRef)).data();
@@ -2679,7 +2705,11 @@ export const compareBreeds = onCall(
           locale,
         });
         if (existingMarkdown) {
-          return {markdown: existingMarkdown, source: "unlocked_cache"};
+          return {
+            markdown: existingMarkdown,
+            source: "unlocked_cache",
+            sourceLocale: locale,
+          };
         }
 
         if (!userSnap.exists) {
@@ -2714,7 +2744,7 @@ export const compareBreeds = onCall(
           }),
         });
 
-        return {markdown: cachedMarkdown, source: "cache"};
+        return {markdown: cachedMarkdown, source: "cache", sourceLocale: locale};
       });
 
       return cachedUnlock;
@@ -2776,7 +2806,11 @@ export const compareBreeds = onCall(
     });
 
     if (reservation.alreadyUnlocked) {
-      return {markdown: reservation.markdown, source: "unlocked_cache"};
+      return {
+        markdown: reservation.markdown,
+        source: "unlocked_cache",
+        sourceLocale: locale,
+      };
     }
 
     try {
@@ -2859,7 +2893,11 @@ export const compareBreeds = onCall(
           `Unlimited user ${userId} accessed comparison: ${docId}`
       );
 
-      return {markdown, source: markdown == generatedMarkdown ? "gemini" : "cache"};
+      return {
+        markdown,
+        source: markdown == generatedMarkdown ? "gemini" : "cache",
+        sourceLocale: locale,
+      };
     } catch (error) {
       await db.runTransaction(async (tx) => {
         const reservationSnap = await tx.get(unlockedRef);
