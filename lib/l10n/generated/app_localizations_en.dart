@@ -1716,4 +1716,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String exploreShowing(Object summary) {
     return 'Showing: $summary';
   }
+
+  @override
+  String get exploreSavedBreed => 'Saved breed';
+
+  @override
+  String get exploreTraitLowEnergy => 'Low energy';
+
+  @override
+  String get exploreTraitModerateEnergy => 'Moderate energy';
+
+  @override
+  String get exploreTraitHighEnergy => 'High energy';
+
+  @override
+  String get exploreTraitFamilyFriendly => 'Family-friendly';
+
+  @override
+  String get exploreTraitIndependent => 'Independent';
+
+  @override
+  String get exploreReportUnlocked => 'Report unlocked';
+
+  @override
+  String get exploreQuizMatches => 'Your quiz matches';
+
+  @override
+  String get exploreFromLatestQuiz => 'From your latest quiz';
+
+  @override
+  String get exploreRecentlyViewed => 'Recently viewed';
+
+  @override
+  String get exploreViewDetails => 'View details';
+
+  @override
+  String get exploreSavedBreeds => 'Saved breeds';
+
+  @override
+  String get exploreSaved => 'Saved';
+
+  @override
+  String get exploreNoResults => 'No breeds match these filters';
+
+  @override
+  String get exploreNoResultsDescription =>
+      'Try a different search or broaden your filters.';
+
+  @override
+  String get exploreClearSearchAndFilters => 'Clear search and filters';
+
+  @override
+  String get exploreLoadFailed => 'We couldn’t load breeds';
+
+  @override
+  String get exploreLoadFailedDescription =>
+      'Check your connection and try again.';
 }

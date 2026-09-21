@@ -1734,4 +1734,60 @@ class AppLocalizationsEs extends AppLocalizations {
   String exploreShowing(Object summary) {
     return 'Mostrando: $summary';
   }
+
+  @override
+  String get exploreSavedBreed => 'Raza guardada';
+
+  @override
+  String get exploreTraitLowEnergy => 'Baja energía';
+
+  @override
+  String get exploreTraitModerateEnergy => 'Energía moderada';
+
+  @override
+  String get exploreTraitHighEnergy => 'Energía alta';
+
+  @override
+  String get exploreTraitFamilyFriendly => 'Ideal para familias';
+
+  @override
+  String get exploreTraitIndependent => 'Independiente';
+
+  @override
+  String get exploreReportUnlocked => 'Informe desbloqueado';
+
+  @override
+  String get exploreQuizMatches => 'Tus coincidencias del quiz';
+
+  @override
+  String get exploreFromLatestQuiz => 'De tu último quiz';
+
+  @override
+  String get exploreRecentlyViewed => 'Visto recientemente';
+
+  @override
+  String get exploreViewDetails => 'Ver detalles';
+
+  @override
+  String get exploreSavedBreeds => 'Razas guardadas';
+
+  @override
+  String get exploreSaved => 'Guardada';
+
+  @override
+  String get exploreNoResults => 'Ninguna raza coincide con estos filtros';
+
+  @override
+  String get exploreNoResultsDescription =>
+      'Prueba otra búsqueda o amplía los filtros.';
+
+  @override
+  String get exploreClearSearchAndFilters => 'Borrar búsqueda y filtros';
+
+  @override
+  String get exploreLoadFailed => 'No pudimos cargar las razas';
+
+  @override
+  String get exploreLoadFailedDescription =>
+      'Comprueba tu conexión e inténtalo de nuevo.';
 }
