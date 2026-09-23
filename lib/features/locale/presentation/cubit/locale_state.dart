@@ -16,6 +16,14 @@ class LocaleState extends Equatable {
   final AppLocale? selectedLocale;
   final Set<AppLocale> enabledLocales;
 
+  /// Keep the saved preference when a locale is temporarily disabled, while
+  /// displaying English until it is available again.
+  AppLocale? get effectiveSelectedLocale {
+    final selected = selectedLocale;
+    if (selected == null) return null;
+    return enabledLocales.contains(selected) ? selected : AppLocale.fallback;
+  }
+
   LocaleState copyWith({
     AppLocale? selectedLocale,
     Set<AppLocale>? enabledLocales,

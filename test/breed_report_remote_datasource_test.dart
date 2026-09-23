@@ -109,4 +109,17 @@ void main() {
       verifyNever(() => firestore.collection('breed_reports'));
     },
   );
+
+  test(
+    'does not treat a failed entitlement lookup as a missing report',
+    () async {
+      arrangeUserReport(userId: 'user-a', exists: true);
+      when(() => reportDocument.get()).thenThrow(Exception('offline'));
+
+      await expectLater(
+        datasource.fetchExistingBreedReport(breedId: breedId),
+        throwsException,
+      );
+    },
+  );
 }

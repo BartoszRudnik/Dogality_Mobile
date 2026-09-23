@@ -8,9 +8,9 @@
     },
     "enabled_app_locales": {
       "defaultValue": {
-        "value": "en"
+        "value": "en,es,fr,de,pl"
       },
-      "description": "Locales enabled in the app. Roll out additional locales only after their TestFlight smoke test.",
+      "description": "Locales enabled in the app. Remove a locale temporarily if production monitoring detects a problem.",
       "valueType": "STRING"
     },
     "min_version_ios": {

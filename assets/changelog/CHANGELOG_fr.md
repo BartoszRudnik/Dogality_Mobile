@@ -1,0 +1,66 @@
+# Nouveautés
+
+## v1.0.0
+- Lancement de Dogality !
+- Découvrez plus de 85 races de chiens.
+
+## v1.0.1
+- Découvrez **Mes chiens** : créez et gérez leurs profils avec photo, nom et race.
+- Ajout des **programmes d'éducation** avec des séances quotidiennes détaillées étape par étape.
+- Les programmes sont recommandés selon la race et les caractéristiques de votre chien.
+- La liaison des comptes a été améliorée : vos chiens, crédits et rapports débloqués sont conservés lorsque vous vous connectez après avoir utilisé l'application sans compte.
+- Corrections et améliorations des performances.
+
+## v1.0.2
+- Découvrez le **Quiz familial** : créez une session commune ou rejoignez-la avec un code.
+- Amélioration des invitations et du déroulement des sessions.
+- Corrections et améliorations des performances.
+
+## v1.0.3
+- Améliorations des performances et de la stabilité.
+- Moins d'attente et une navigation plus fluide.
+
+## v1.0.4
+- Améliorations des performances et de la stabilité.
+- Une application plus réactive sur les écrans principaux.
+
+## v1.0.5
+- Ajout de la rubrique **Adoption** pour découvrir des chiens qui cherchent un foyer.
+- Recherche d'adoption améliorée grâce aux recommandations et aux filtres par race.
+- Stabilité, finition et performances améliorées.
+
+## v1.0.6
+- Ajout de nouvelles langues sur la fiche App Store de l'application.
+
+## v1.0.7
+- Ajout d'un aperçu du plan de décision sous votre meilleur résultat au quiz.
+- Les rapports de race sont désormais personnalisés selon vos réponses et votre mode de vie.
+- L'historique vous permet de rouvrir plus facilement les rapports débloqués.
+- Les demandes d'évaluation sur l'App Store arrivent après des étapes plus pertinentes.
+- **Mes chiens** propose la modification des profils, les photos, les chiens croisés et des profils pour les chiens que vous envisagez d'adopter.
+- Ajout de routines personnalisées sur sept jours, de nouveaux programmes et de meilleures recommandations pour tous les chiens, y compris les chiens croisés.
+- Amélioration du suivi des progrès, des séries de jours, de la suppression avec annulation et du choix du programme suivant.
+- Parcours d'abonnement Premium de Mes chiens plus clair, avec les prix réels de la boutique, la restauration des achats et de meilleures options de réessai.
+- Accessibilité et utilisation sur les petits écrans améliorées pendant la création des profils et l'éducation.
+
+## v1.0.8
+- Un rapport de race débloqué est maintenant accessible depuis les résultats du quiz comme depuis la fiche de la race.
+- Confidentialité et achats mieux protégés : seul le compte ayant débloqué un rapport peut y accéder.
+- Amélioration de la suppression des comptes, des autorisations pour les photos et du démarrage hors ligne.
+- Corrections et améliorations de la stabilité.
+
+## v1.0.9
+- Le **Quiz familial** a été repensé avec une configuration du foyer plus claire, une progression récupérable et de meilleurs outils pour la personne qui crée la session.
+- Les résultats communs présentent les meilleures correspondances, les compromis importants et des questions concrètes à discuter.
+- Ajout du **complément de décision familiale** : points décisifs, partage des responsabilités et prochaines étapes pour le foyer.
+- Confidentialité, sécurité des sessions et protection des achats améliorées.
+- Reprise des sessions, rappels et écran d'attente plus clairs.
+- Corrections et améliorations de la stabilité.
+
+## v1.0.10
+- Les achats de crédits pour les rapports sont plus fiables, avec une option de réessai claire si les offres ne se chargent pas.
+- Les crédits en attente sont restaurés et vérifiés à nouveau à la réouverture de l'application.
+- Mise à jour des liens vers les Conditions d'utilisation sur les écrans d'achat.
+- Ajout de l'espagnol, du français, de l'allemand et du polonais dans l'application, les quiz, le catalogue des races et les programmes d'éducation.
+- Vous pouvez ouvrir un rapport d'IA déjà débloqué dans une autre langue sans dépenser un nouveau crédit.
+- Meilleure conservation de la langue choisie et meilleure récupération lorsqu'un rapport ou une comparaison ne se charge pas.
