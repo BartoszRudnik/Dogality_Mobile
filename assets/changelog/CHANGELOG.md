@@ -61,3 +61,6 @@
 - Improved the reliability of report-credit purchases with clearer retry states when purchase options cannot be loaded.
 - Pending report credits are now safely restored and rechecked after reopening the app.
 - Updated the Terms of Service links across paywalls.
+- Added Spanish, French, German and Polish across the app, quizzes, breed catalog and training plans.
+- Unlocked AI reports can be opened in another language without spending another credit.
+- Improved language persistence and recovery when a report or comparison cannot be loaded.

@@ -200,8 +200,10 @@ class BreedReportCubit extends Cubit<BreedReportState> {
     switch (result) {
       case Success(value: final report):
         emit(BreedReportAvailable(report));
-      case Failure():
+      case Failure(error: ReportNotFoundFailure()):
         emit(BreedReportMissing());
+      case Failure(error: final failure):
+        emit(BreedReportError(failure.message));
     }
   }
 

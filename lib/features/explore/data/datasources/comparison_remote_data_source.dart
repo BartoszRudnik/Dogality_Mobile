@@ -78,8 +78,6 @@ class ComparisonRemoteDataSource implements ComparisonDataSource {
         return null;
       }
       rethrow;
-    } on Exception catch (_) {
-      return null;
     }
   }
 

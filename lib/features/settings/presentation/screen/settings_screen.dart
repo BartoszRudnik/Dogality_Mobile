@@ -15,10 +15,13 @@ import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
+
+  static final Future<PackageInfo> _packageInfo = PackageInfo.fromPlatform();
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +79,7 @@ class SettingsScreen extends StatelessWidget {
             title: context.l10n.language,
             subtitle: _localeName(
               context,
-              localeState.selectedLocale,
+              localeState.effectiveSelectedLocale,
               isSystemDefault: localeState.selectedLocale == null,
             ),
             onTap: () => _showLanguagePicker(context),
@@ -147,11 +150,16 @@ class SettingsScreen extends StatelessWidget {
               context,
             ),
           ),
-          SettingsPageSettingsTile(
-            icon: Icons.info_outline,
-            title: context.l10n.version,
-            subtitle: '1.0.0 (Build 1)',
-            trailing: const SizedBox.shrink(),
+          FutureBuilder<PackageInfo>(
+            future: _packageInfo,
+            builder: (context, snapshot) => SettingsPageSettingsTile(
+              icon: Icons.info_outline,
+              title: context.l10n.version,
+              subtitle: snapshot.hasData
+                  ? '${snapshot.data!.version} (${snapshot.data!.buildNumber})'
+                  : null,
+              trailing: const SizedBox.shrink(),
+            ),
           ),
         ],
       ),
@@ -326,7 +334,7 @@ class _LanguagePicker extends StatelessWidget {
               if (localeState.enabledLocales.contains(locale))
                 _LanguageOption(
                   label: SettingsScreen._languageName(context, locale),
-                  isSelected: localeState.selectedLocale == locale,
+                  isSelected: localeState.effectiveSelectedLocale == locale,
                   onTap: () => onSelected(locale),
                 ),
           ],

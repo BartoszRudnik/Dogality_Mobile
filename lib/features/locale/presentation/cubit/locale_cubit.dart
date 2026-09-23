@@ -20,15 +20,13 @@ class LocaleCubit extends HydratedCubit<LocaleState> {
 
   void updateEnabledLocales(Iterable<AppLocale> locales) {
     final configured = locales.toSet();
-    final enabled = configured.isEmpty ? AppLocale.values.toSet() : configured;
-    final selected = state.selectedLocale;
+    final enabled = configured.isEmpty
+        ? AppLocale.values.toSet()
+        : {...configured, AppLocale.fallback};
 
     emit(
       state.copyWith(
         enabledLocales: enabled,
-        selectedLocale: selected != null && !enabled.contains(selected)
-            ? AppLocale.fallback
-            : selected,
       ),
     );
   }
