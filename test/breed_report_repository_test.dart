@@ -1,21 +1,27 @@
+import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/breed_report/data/datasources/breed_report_datasource.dart';
+import 'package:dogality/features/breed_report/data/repositories/breed_report_availability_impl.dart';
 import 'package:dogality/features/breed_report/data/repositories/breed_report_repository_impl.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeBreedReportDatasource implements BreedReportDatasource {
-  _FakeBreedReportDatasource({this.cachedReport});
+  _FakeBreedReportDatasource({this.cachedReport, this.lookupError});
 
   final Map<String, dynamic>? cachedReport;
+  final Exception? lookupError;
   int generationCalls = 0;
 
   @override
   Future<Map<String, dynamic>?> fetchExistingBreedReport({
     required String breedId,
     BreedReportPersonalization? personalization,
-  }) async => cachedReport;
+  }) async {
+    if (lookupError case final error?) throw error;
+    return cachedReport;
+  }
 
   @override
   Future<Map<String, dynamic>> generateBreedReport({
@@ -68,6 +74,26 @@ void main() {
         'Generated report for Maltese',
       );
       expect(datasource.generationCalls, 1);
+    },
+  );
+
+  test(
+    'availability distinguishes an absent report from a lookup failure',
+    () async {
+      final absent = BreedReportAvailabilityRepositoryImpl(
+        breedReportRemoteDataSource: _FakeBreedReportDatasource(),
+      );
+      final failed = BreedReportAvailabilityRepositoryImpl(
+        breedReportRemoteDataSource: _FakeBreedReportDatasource(
+          lookupError: Exception('offline'),
+        ),
+      );
+
+      final absentResult = await absent.checkBreedReportAvailability('maltese');
+      final failedResult = await failed.checkBreedReportAvailability('maltese');
+
+      expect((absentResult as Failure).error, isA<ReportNotFoundFailure>());
+      expect((failedResult as Failure).error, isA<ServerFailure>());
     },
   );
 }
