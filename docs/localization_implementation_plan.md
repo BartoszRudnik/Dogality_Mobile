@@ -158,10 +158,13 @@ Create alerts for a five-minute window when either condition is met:
 - estimated localized AI cost rises above the agreed daily launch budget;
 - `localized_content_missing` appears for a shipped locale.
 
-Remote Config rollout order: keep `enabled_app_locales=en` initially, enable
-one locale at a time after the TestFlight checklist passes, and remove only
-the affected code from the list if monitoring finds a problem. The client
-falls back to English without changing entitlements or credits.
+The release-owner-approved rollout enables `en,es,fr,de,pl` together through
+`enabled_app_locales`. If monitoring finds a problem, remove only the affected
+locale from that list. The client falls back to English without changing the
+saved language preference, entitlements or credits; re-enabling the locale
+restores the user's choice. The five-language device and purchase smoke test
+remains a release-acceptance task, not a prerequisite to publishing this
+Remote Config allow-list.
 
 ## Release criteria
 

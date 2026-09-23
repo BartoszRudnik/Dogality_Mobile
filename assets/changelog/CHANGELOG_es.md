@@ -1,0 +1,66 @@
+# Novedades
+
+## v1.0.0
+- ¡Lanzamiento de Dogality!
+- Explora más de 85 razas de perros.
+
+## v1.0.1
+- Presentamos **Mis perros**: crea y gestiona perfiles con foto, nombre y raza.
+- Añadimos **Planes de entrenamiento** con sesiones diarias y pasos claros.
+- Los planes se recomiendan según la raza y las características de tu perro.
+- Mejoramos la vinculación de cuentas: tus perros, créditos e informes desbloqueados se conservan al iniciar sesión después de usar la app sin cuenta.
+- Correcciones y mejoras de rendimiento.
+
+## v1.0.2
+- Presentamos el **Cuestionario familiar**: crea una sesión compartida o únete con un código.
+- Mejoramos las invitaciones y el desarrollo de las sesiones.
+- Correcciones y mejoras de rendimiento.
+
+## v1.0.3
+- Mejoras de rendimiento y estabilidad.
+- Menos esperas y navegación más fluida.
+
+## v1.0.4
+- Mejoras de rendimiento y estabilidad.
+- Mayor rapidez de respuesta en las pantallas principales.
+
+## v1.0.5
+- Añadimos **Adopción** para descubrir perros que buscan un hogar.
+- Mejoramos la búsqueda de adopciones con recomendaciones y filtros por raza.
+- Más estabilidad, detalles pulidos y mejor rendimiento.
+
+## v1.0.6
+- Añadimos nuevos idiomas a la ficha de la app en App Store.
+
+## v1.0.7
+- Añadimos una vista previa del plan de decisión debajo de tu mejor resultado del cuestionario.
+- Los informes de raza ahora se personalizan según tus respuestas y tu estilo de vida.
+- Mejoramos el historial para que puedas volver a abrir los informes desbloqueados.
+- Pedimos valoraciones en App Store después de momentos más relevantes.
+- Ampliamos **Mis perros** con edición de perfiles, fotos, razas mixtas y perfiles de perros que estás considerando.
+- Añadimos rutinas personalizadas de siete días, más planes y recomendaciones para todos los perros, incluidos los mestizos.
+- Mejoramos el seguimiento del progreso, las rachas, la eliminación con opción de deshacer y la elección del siguiente plan.
+- Aclaramos el proceso de suscripción Premium de Mis perros con precios reales de la tienda, restauración de compras y reintentos.
+- Mejoramos la accesibilidad y el uso en pantallas pequeñas al configurar perfiles y durante el entrenamiento.
+
+## v1.0.8
+- Un informe de IA desbloqueado por raza ahora está disponible tanto en los resultados del cuestionario como en los detalles de la raza.
+- Reforzamos la privacidad y la protección de las compras: solo la cuenta que desbloqueó un informe puede acceder a él.
+- Mejoramos la eliminación de cuentas, los permisos de fotos y el inicio sin conexión.
+- Correcciones y mejoras de estabilidad.
+
+## v1.0.9
+- Rediseñamos el **Cuestionario familiar** con una configuración del hogar más clara, progreso recuperable y mejores controles para quien crea la sesión.
+- Los resultados compartidos muestran las mejores coincidencias, los compromisos importantes y preguntas útiles para conversar.
+- Añadimos el **Complemento de decisión familiar**, con aspectos decisivos, responsabilidades y próximos pasos para el hogar.
+- Mejoramos la privacidad, la seguridad de las sesiones y la protección de las compras.
+- Facilitamos la recuperación de sesiones, los recordatorios y la pantalla de espera.
+- Correcciones y mejoras de estabilidad.
+
+## v1.0.10
+- Mejoramos las compras de créditos para informes con opciones más claras para reintentar si no se cargan las ofertas.
+- Los créditos pendientes se recuperan y se comprueban de nuevo al abrir la app.
+- Actualizamos los enlaces a los Términos de servicio en las pantallas de compra.
+- Añadimos español, francés, alemán y polaco a la app, los cuestionarios, el catálogo de razas y los planes de entrenamiento.
+- Puedes abrir un informe de IA desbloqueado en otro idioma sin gastar otro crédito.
+- Mejoramos la conservación del idioma elegido y la recuperación cuando no se puede cargar un informe o una comparación.

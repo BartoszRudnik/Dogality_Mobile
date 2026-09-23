@@ -44,6 +44,20 @@ void main() {
         );
       }
     });
+
+    test('$languageCode changelog keeps every release in order', () {
+      final english = File('assets/changelog/CHANGELOG.md').readAsStringSync();
+      final localized = File(
+        'assets/changelog/CHANGELOG_$languageCode.md',
+      ).readAsStringSync();
+      final versionPattern = RegExp(r'^## v\d+\.\d+\.\d+$', multiLine: true);
+
+      expect(
+        versionPattern.allMatches(localized).map((match) => match.group(0)),
+        versionPattern.allMatches(english).map((match) => match.group(0)),
+      );
+      expect(localized, isNot(english));
+    });
   }
 }
 

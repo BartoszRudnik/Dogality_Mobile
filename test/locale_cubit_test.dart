@@ -54,7 +54,22 @@ void main() {
         ..selectLocale(AppLocale.french)
         ..updateEnabledLocales({AppLocale.english, AppLocale.polish});
 
-      expect(cubit.state.selectedLocale, AppLocale.english);
+      expect(cubit.state.selectedLocale, AppLocale.french);
+      expect(cubit.state.effectiveSelectedLocale, AppLocale.english);
+      expect(cubit.state.enabledLocales, {AppLocale.english, AppLocale.polish});
+
+      cubit.updateEnabledLocales(AppLocale.values);
+      expect(cubit.state.selectedLocale, AppLocale.french);
+      expect(cubit.state.effectiveSelectedLocale, AppLocale.french);
+      await cubit.close();
+    },
+  );
+
+  test(
+    'English remains available when a remote locale list omits it',
+    () async {
+      final cubit = LocaleCubit()..updateEnabledLocales({AppLocale.polish});
+
       expect(cubit.state.enabledLocales, {AppLocale.english, AppLocale.polish});
       await cubit.close();
     },
