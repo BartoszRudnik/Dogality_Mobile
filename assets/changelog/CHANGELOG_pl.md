@@ -1,0 +1,66 @@
+# Co nowego
+
+## v1.0.0
+- Pierwsze wydanie Dogality!
+- Poznaj ponad 85 ras psów.
+
+## v1.0.1
+- Dodaliśmy **Moje psy**: twórz i edytuj profile ze zdjęciem, imieniem i rasą.
+- Dodaliśmy **plany treningowe** z codziennymi sesjami i instrukcjami krok po kroku.
+- Plany są dobierane do rasy i cech psa.
+- Ulepszyliśmy łączenie kont: po zalogowaniu zachowasz psy, kredyty i odblokowane raporty utworzone podczas korzystania z aplikacji bez konta.
+- Poprawki błędów i wydajności.
+
+## v1.0.2
+- Dodaliśmy **Quiz rodzinny**: utwórz wspólną sesję lub dołącz do niej za pomocą kodu.
+- Ulepszyliśmy przebieg sesji i zapraszanie uczestników.
+- Poprawki błędów i wydajności.
+
+## v1.0.3
+- Poprawki wydajności i stabilności.
+- Krótsze oczekiwanie i płynniejsza nawigacja.
+
+## v1.0.4
+- Poprawki wydajności i stabilności.
+- Szybsza reakcja najważniejszych ekranów.
+
+## v1.0.5
+- Dodaliśmy zakładkę **Adopcja**, w której poznasz psy szukające domu.
+- Ulepszyliśmy wyszukiwanie ogłoszeń dzięki rekomendacjom i filtrom ras.
+- Większa stabilność, dopracowany wygląd i lepsza wydajność.
+
+## v1.0.6
+- Dodaliśmy nowe języki do strony aplikacji w App Store.
+
+## v1.0.7
+- Pod najlepszym wynikiem quizu dodaliśmy podgląd planu decyzyjnego.
+- Raporty o rasach uwzględniają teraz odpowiedzi z quizu i Twój styl życia.
+- Ulepszyliśmy historię, aby łatwiej było wrócić do odblokowanych raportów.
+- Prosimy o ocenę w App Store po bardziej znaczących momentach korzystania z aplikacji.
+- Rozbudowaliśmy **Moje psy** o edycję profili, zdjęcia, mieszańce i profile psów, których wybór dopiero rozważasz.
+- Dodaliśmy spersonalizowane siedmiodniowe rutyny, więcej planów i trafniejsze rekomendacje dla każdego psa, również mieszańca.
+- Ulepszyliśmy śledzenie postępów, serie treningów, usuwanie z możliwością cofnięcia i wybór kolejnego planu.
+- Uprościliśmy subskrypcję Premium w Moich psach: aktualne ceny ze sklepu, przywracanie zakupów i wygodniejsze ponawianie prób.
+- Poprawiliśmy dostępność i obsługę na mniejszych ekranach podczas dodawania psa i treningu.
+
+## v1.0.8
+- Jeden odblokowany raport AI dla danej rasy możesz teraz otworzyć zarówno z wyników quizu, jak i ze szczegółów rasy.
+- Wzmocniliśmy ochronę prywatności i zakupów: raport jest dostępny tylko na koncie, które go odblokowało.
+- Ulepszyliśmy usuwanie konta, uprawnienia do zdjęć i uruchamianie bez internetu.
+- Poprawki błędów i stabilności.
+
+## v1.0.9
+- Przebudowaliśmy **Quiz rodzinny**: prostsze opisanie domu, możliwość wznowienia i lepsze opcje dla osoby prowadzącej sesję.
+- Wspólne wyniki pokazują najtrafniejsze rasy, ważne kompromisy i pytania, które warto omówić razem.
+- Dodaliśmy **rodzinny dodatek do planu decyzyjnego** z najważniejszymi zastrzeżeniami, podziałem obowiązków i kolejnymi krokami.
+- Ulepszyliśmy prywatność, bezpieczeństwo sesji i ochronę zakupów.
+- Łatwiej wrócić do sesji, wysłać przypomnienie i zrozumieć ekran oczekiwania.
+- Poprawki błędów i stabilności.
+
+## v1.0.10
+- Zakup kredytów na raporty jest bardziej niezawodny, a przy problemach z wczytaniem ofert łatwiej ponowić próbę.
+- Oczekujące kredyty są przywracane i ponownie sprawdzane po otwarciu aplikacji.
+- Zaktualizowaliśmy odnośniki do Regulaminu na ekranach zakupu.
+- Dodaliśmy hiszpański, francuski, niemiecki i polski w aplikacji, quizach, katalogu ras i planach treningowych.
+- Odblokowany raport AI otworzysz w innym języku bez wydawania kolejnego kredytu.
+- Ulepszyliśmy zapamiętywanie wybranego języka oraz obsługę problemów z wczytaniem raportu lub porównania.

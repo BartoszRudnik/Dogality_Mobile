@@ -8,13 +8,18 @@ class ChangelogPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final changelogFile = languageCode == 'en'
+        ? 'CHANGELOG.md'
+        : 'CHANGELOG_$languageCode.md';
+
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.changelogTitle),
         elevation: 0,
       ),
       body: FutureBuilder<String>(
-        future: rootBundle.loadString('assets/changelog/CHANGELOG.md'),
+        future: rootBundle.loadString('assets/changelog/$changelogFile'),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());

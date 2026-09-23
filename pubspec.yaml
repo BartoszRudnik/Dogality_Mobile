@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: "none"
 
-version: 1.0.10+1
+version: 1.0.10+2
 
 environment:
   sdk: ^3.10.1
@@ -85,7 +85,7 @@ flutter:
     - assets/i18n/breeds/
     - assets/i18n/quiz/
     - assets/i18n/training/
-    - assets/changelog/CHANGELOG.md
+    - assets/changelog/
     - assets/images/app_icon.png
     - assets/images/splash_screen.png
     - assets/fonts/Roboto-Regular.ttf

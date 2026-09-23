@@ -39,7 +39,9 @@ class DogalityApp extends StatelessWidget {
           create: (context) => sl<ThemeCubit>(),
         ),
         BlocProvider<LocaleCubit>(
-          create: (context) => sl<LocaleCubit>(),
+          create: (context) =>
+              sl<LocaleCubit>()
+                ..updateEnabledLocales(sl<UpdateService>().enabledAppLocales),
         ),
         BlocProvider<AuthCubit>(
           create: (context) => sl<AuthCubit>(),
@@ -160,7 +162,7 @@ class DogalityAppContent extends HookWidget {
                 title: 'Dogality',
                 navigatorKey: appNavigatorKey,
                 debugShowCheckedModeBanner: false,
-                locale: localeState.selectedLocale?.locale,
+                locale: localeState.effectiveSelectedLocale?.locale,
                 supportedLocales: supportedAppLocales,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 localeResolutionCallback: (deviceLocale, supportedLocales) {
