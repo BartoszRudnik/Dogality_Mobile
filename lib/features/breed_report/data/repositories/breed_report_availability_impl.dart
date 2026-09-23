@@ -30,7 +30,7 @@ class BreedReportAvailabilityRepositoryImpl
         return Success(report);
       }
 
-      return const Failure(ServerFailure('Report not found'));
+      return const Failure(ReportNotFoundFailure());
     } on FirebaseFunctionsException catch (e) {
       if (e.code == 'resource-exhausted') {
         return const Failure(

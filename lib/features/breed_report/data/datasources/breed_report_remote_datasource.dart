@@ -114,12 +114,7 @@ class BreedReportRemoteDatasource implements BreedReportDatasource {
             errorCode: error.code,
           )
           .ignore();
-      if (error.code == 'permission-denied' || error.code == 'not-found') {
-        return null;
-      }
       rethrow;
-    } on Exception catch (_) {
-      return null;
     }
   }
 

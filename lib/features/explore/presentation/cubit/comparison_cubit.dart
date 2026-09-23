@@ -163,7 +163,9 @@ class ComparisonCubit extends Cubit<ComparisonState> {
       if (report != null) {
         emit(ComparisonAvailable(report: report));
       }
-    } on Exception catch (_) {}
+    } on Exception catch (error) {
+      emit(ComparisonFailure(message: error.toString()));
+    }
   }
 
   Future<void> logReportCtaTapped({
