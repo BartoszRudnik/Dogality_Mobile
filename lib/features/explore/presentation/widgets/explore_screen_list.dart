@@ -482,7 +482,7 @@ class _PersonalBreedSection extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         SizedBox(
-          height: 172,
+          height: 196,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -535,7 +535,7 @@ class _PersonalBreedCard extends StatelessWidget {
     final accent = item.accent ?? AppColors.primary;
 
     return SizedBox(
-      width: 148,
+      width: 172,
       child: Material(
         color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
         borderRadius: BorderRadius.circular(14),
@@ -563,7 +563,7 @@ class _PersonalBreedCard extends StatelessWidget {
                   children: [
                     Text(
                       item.breed.name,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelLarge?.copyWith(
                         fontWeight: FontWeight.w700,
