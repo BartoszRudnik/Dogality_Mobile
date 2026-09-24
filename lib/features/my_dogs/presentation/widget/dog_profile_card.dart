@@ -27,9 +27,13 @@ class DogProfileCard extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final languageCode = Localizations.localeOf(context).languageCode;
 
     final breedFuture = useFuture(
-      useMemoized(() => sl<BreedsRepository>().getBreedById(dog.breedId)),
+      useMemoized(
+        () => sl<BreedsRepository>().getBreedById(dog.breedId),
+        [dog.breedId, languageCode],
+      ),
     );
 
     if (breedFuture.connectionState == ConnectionState.waiting) {
@@ -92,7 +96,14 @@ class DogProfileCard extends HookWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      _subtitle(context, dog),
+                      _subtitle(
+                        context,
+                        dog,
+                        breedFuture.data?.name ??
+                            (dog.breedId == 'mixed_unknown'
+                                ? context.l10n.breedPickerMixed
+                                : dog.breedName),
+                      ),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontSize: 14,
                       ),
@@ -155,19 +166,19 @@ class DogProfileCard extends HookWidget {
     );
   }
 
-  String _subtitle(BuildContext context, DogProfile dog) {
+  String _subtitle(BuildContext context, DogProfile dog, String breedName) {
     if (dog.isConsidering) {
-      return context.l10n.myDogsConsideringBreed(dog.breedName);
+      return context.l10n.myDogsConsideringBreed(breedName);
     }
 
     final age = dog.ageInYears;
 
-    if (age != null) return context.l10n.trainingBreedAge(dog.breedName, age);
+    if (age != null) return context.l10n.trainingBreedAge(breedName, age);
     if (dog.approximateAge != null) {
-      return '${dog.breedName} · ${_approximateAgeLabel(context, dog.approximateAge!)}';
+      return '$breedName · ${_approximateAgeLabel(context, dog.approximateAge!)}';
     }
 
-    return dog.breedName;
+    return breedName;
   }
 
   String _approximateAgeLabel(BuildContext context, String age) =>
@@ -190,7 +201,9 @@ class DogProfileCard extends HookWidget {
 
   Breed _genericBreedForMixedDog(BuildContext context, DogProfile dog) => Breed(
     id: dog.breedId,
-    name: dog.breedName,
+    name: dog.breedId == 'mixed_unknown'
+        ? context.l10n.breedPickerMixed
+        : dog.breedName,
     apiBreedKey: '',
     description: context.l10n.myDogsMixedBreedProfileDescription(dog.name),
     tags: const [],

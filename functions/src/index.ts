@@ -3127,6 +3127,8 @@ type FamilyQuizConflict = {
   title: string;
   description: string;
   severity: FamilyQuizConflictSeverity;
+  // Distinct household choices only, never participant IDs or raw answers.
+  valueCodes?: string[];
 };
 
 type FamilyQuizBreedMatch = {
@@ -3718,6 +3720,7 @@ function buildFamilyConflictMetadata(
     title: metadata.title,
     description: `${metadata.description} ${familyQuizConflictDiscussionPrompt(questionKey)}`,
     severity: metadata.severity,
+    valueCodes: [...new Set(values)].sort(),
   };
 }
 

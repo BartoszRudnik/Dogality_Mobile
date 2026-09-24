@@ -16,7 +16,9 @@ class QuizSessionDetailsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
     return BlocProvider<QuizSessionDetailsCubit>(
+      key: ValueKey('quiz-details-$sessionId-$languageCode'),
       create: (context) =>
           sl<QuizSessionDetailsCubit>()..loadSession(sessionId).ignore(),
       child: Scaffold(

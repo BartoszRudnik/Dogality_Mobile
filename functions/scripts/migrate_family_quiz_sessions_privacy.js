@@ -55,8 +55,8 @@ function firebaseCliAccessToken() {
   ]);
 }
 
-function createFirestoreClient(projectId) {
-  const getAccessToken = firebaseCliAccessToken();
+function createFirestoreClient(projectId, tokenProvider = firebaseCliAccessToken()) {
+  const getAccessToken = tokenProvider;
   const firestoreDocumentPath =
     `projects/${projectId}/databases/(default)/documents`;
   const firestoreApiUrl =
@@ -287,6 +287,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  createFirestoreClient,
   familySessionEntry,
   migrationOperation,
   participantPrivacyEntry,

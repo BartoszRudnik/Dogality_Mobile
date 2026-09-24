@@ -6,6 +6,7 @@ import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final isTopMatch = rank == 1;
@@ -35,7 +37,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
     final breedFuture = useFuture(
       useMemoized(
         () => sl<BreedsRepository>().getBreedById(match.breedId),
-        [match.breedId],
+        [match.breedId, languageCode],
       ),
     );
 
@@ -128,7 +130,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '$rank. ${match.breedName}',
+                    '$rank. ${breed.name}',
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: titleColor,
@@ -139,7 +141,10 @@ class FamilyQuizBreedResultCard extends HookWidget {
                     Text(
                       match.warnings.isNotEmpty
                           ? context.l10n.familyQuizTradeOff(
-                              match.warnings.first,
+                              localizeMatchExplanation(
+                                context,
+                                match.warnings.first,
+                              ),
                             )
                           : context.l10n.familyQuizAlternativeDescription,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -163,7 +168,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          reason,
+                          localizeMatchExplanation(context, reason),
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: tagText,
                             fontWeight: FontWeight.w500,
@@ -195,7 +200,7 @@ class FamilyQuizBreedResultCard extends HookWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    warning,
+                                    localizeMatchExplanation(context, warning),
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: isDark
                                           ? Colors.orange[200]
