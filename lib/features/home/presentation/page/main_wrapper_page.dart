@@ -6,8 +6,8 @@ import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.d
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
+import 'package:dogality/features/home/presentation/widgets/dogality_bottom_navigation.dart';
 import 'package:dogality/features/my_dogs/presentation/page/my_dogs_page.dart';
-import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
@@ -72,13 +72,6 @@ class MainWrapperPage extends HookWidget {
       [],
     );
 
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    final navBgColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
-    final indicatorColor = AppColors.primary.withValues(alpha: 0.2);
-    const selectedIconColor = AppColors.secondary;
-
     return PopScope(
       canPop: currentIndex.value == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -90,46 +83,9 @@ class MainWrapperPage extends HookWidget {
           index: currentIndex.value,
           children: pages,
         ),
-        bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: DogalityBottomNavigation(
           selectedIndex: currentIndex.value,
           onDestinationSelected: onItemTapped,
-          backgroundColor: navBgColor,
-          indicatorColor: indicatorColor,
-          elevation: 0,
-          shadowColor: Colors.transparent,
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.pets_outlined),
-              selectedIcon: const Icon(Icons.pets, color: selectedIconColor),
-              label: context.l10n.navQuiz,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.explore_outlined),
-              selectedIcon: const Icon(Icons.explore, color: selectedIconColor),
-              label: context.l10n.navExplore,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.favorite_border),
-              selectedIcon: const Icon(
-                Icons.favorite,
-                color: selectedIconColor,
-              ),
-              label: context.l10n.navAdopt,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.workspace_premium_outlined),
-              selectedIcon: const Icon(
-                Icons.workspace_premium,
-                color: selectedIconColor,
-              ),
-              label: context.l10n.navMyDogs,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person, color: selectedIconColor),
-              label: context.l10n.navProfile,
-            ),
-          ],
         ),
       ),
     );

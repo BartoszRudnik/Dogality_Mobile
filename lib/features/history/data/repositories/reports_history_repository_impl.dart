@@ -57,6 +57,8 @@ class ReportsHistoryRepositoryImpl implements ReportsHistoryRepository {
         id: doc.id,
         breed1: data['breed1'] as String? ?? 'Unknown',
         breed2: data['breed2'] as String? ?? 'Unknown',
+        breed1Id: data['breed1Id'] as String?,
+        breed2Id: data['breed2Id'] as String?,
         unlockedAt:
             (data['unlockedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       );

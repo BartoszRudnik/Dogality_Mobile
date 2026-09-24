@@ -649,11 +649,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ces réponses vous concernent uniquement.';
 
   @override
-  String get familyQuizFindTitle => 'Trouvez votre\\nSoulMutt familial';
+  String get familyQuizFindTitle => 'Trouvez votre\nSoulMutt familial';
 
   @override
   String get familyQuizFindDescription =>
-      'Chaque personne répond au quiz sur son propre appareil.\\nNous trouvons la race qui convient à toute votre famille.';
+      'Chaque personne répond au quiz sur son propre appareil.\nNous trouvons la race qui convient à toute votre famille.';
 
   @override
   String get familyQuizSignInRequired => 'Connexion requise';
@@ -841,7 +841,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get navQuiz => 'Questionnaire';
+  String get navQuiz => 'Quiz';
 
   @override
   String get navExplore => 'Explorer';
@@ -850,7 +850,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navAdopt => 'Adopter';
 
   @override
-  String get navMyDogs => 'Mes chiens';
+  String get navMyDogs => 'Chiens';
 
   @override
   String get navProfile => 'Profil';
@@ -1500,6 +1500,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyQuizConflictsTitle => 'Préférences familiales qui diffèrent';
+
+  @override
+  String familyConflictChoices(Object values) {
+    return 'Votre famille a choisi : $values.';
+  }
+
+  @override
+  String get familyConflictChoicesUnavailable =>
+      'Votre famille a choisi des options différentes.';
+
+  @override
+  String get familyConflictDiscuss =>
+      'Quelle option convient à tout le monde ?';
+
+  @override
+  String get familyConflictDiscussBudget =>
+      'Quel montant mensuel chacun peut-il assumer ?';
+
+  @override
+  String get familyConflictDiscussAllergies =>
+      'Un pelage adapté aux allergies est-il indispensable ?';
+
+  @override
+  String get familyConflictDiscussKids =>
+      'Comment le chien passera-t-il du temps avec les enfants ?';
+
+  @override
+  String get familyConflictDiscussTime =>
+      'Qui s\'occupera du chien lors des journées les plus chargées ?';
+
+  @override
+  String get familyReasonTrainingStyle =>
+      'Correspond bien à votre approche de l\'éducation';
+
+  @override
+  String get familyWarningBarkingTolerance =>
+      'Les aboiements peuvent dépasser votre tolérance';
+
+  @override
+  String get familyWarningGrooming => 'Le toilettage pourrait être exigeant';
+
+  @override
+  String get familyReasonDogRole =>
+      'Correspond bien au rôle souhaité pour le chien';
+
+  @override
+  String get familyWarningGroomingBudget =>
+      'Le toilettage peut peser sur votre budget';
 
   @override
   String get familyQuizNoSharedMatch => 'Pas encore de correspondance commune';

@@ -25,7 +25,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeCubit = context.watch<ThemeCubit>();
+    final themeMode = context.watch<ThemeCubit>().state;
     final localeState = context.watch<LocaleCubit>().state;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -51,28 +51,8 @@ class SettingsScreen extends StatelessWidget {
           SettingsPageSettingsTile(
             icon: isDark ? Icons.dark_mode : Icons.light_mode,
             title: context.l10n.theme,
-            subtitle: _getThemeName(context, themeCubit.state),
-            trailing: DropdownButton<ThemeMode>(
-              value: themeCubit.state,
-              underline: const SizedBox(),
-              items: [
-                DropdownMenuItem(
-                  value: ThemeMode.system,
-                  child: Text(context.l10n.systemDefault),
-                ),
-                DropdownMenuItem(
-                  value: ThemeMode.light,
-                  child: Text(context.l10n.light),
-                ),
-                DropdownMenuItem(
-                  value: ThemeMode.dark,
-                  child: Text(context.l10n.dark),
-                ),
-              ],
-              onChanged: (val) {
-                if (val != null) themeCubit.updateTheme(val);
-              },
-            ),
+            subtitle: _getThemeName(context, themeMode),
+            onTap: () => _showThemePicker(context),
           ),
           SettingsPageSettingsTile(
             icon: Icons.language_rounded,
@@ -177,6 +157,39 @@ class SettingsScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _showThemePicker(BuildContext context) async {
+    final cubit = context.read<ThemeCubit>();
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                sheetContext.l10n.theme,
+                style: Theme.of(sheetContext).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              for (final mode in ThemeMode.values)
+                _LanguageOption(
+                  label: _getThemeName(sheetContext, mode),
+                  isSelected: cubit.state == mode,
+                  onTap: () {
+                    cubit.updateTheme(mode);
+                    Navigator.of(sheetContext).pop();
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _showClearDataDialog(BuildContext context) async {
     final l10n = context.l10n;
     await showDialog<void>(
@@ -255,9 +268,11 @@ class SettingsScreen extends StatelessWidget {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (sheetContext) => BlocProvider.value(
         value: cubit,
-        child: _LanguagePicker(
+        child: LanguagePickerSheet(
           onSelected: (locale) async {
             final previousLocale = cubit.contentLanguageCode;
             if (locale == null) {
@@ -266,12 +281,14 @@ class SettingsScreen extends StatelessWidget {
               cubit.selectLocale(locale);
             }
 
-            await sl<AnalyticsService>().logLanguageChanged(
-              previousLocale: previousLocale,
-              selectedLocale: locale?.languageCode ?? 'system',
-              resolvedLocale: cubit.contentLanguageCode,
-              isSystemDefault: locale == null,
-            );
+            sl<AnalyticsService>()
+                .logLanguageChanged(
+                  previousLocale: previousLocale,
+                  selectedLocale: locale?.languageCode ?? 'system',
+                  resolvedLocale: cubit.contentLanguageCode,
+                  isSystemDefault: locale == null,
+                )
+                .ignore();
             if (sheetContext.mounted) Navigator.of(sheetContext).pop();
           },
         ),
@@ -299,8 +316,8 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-class _LanguagePicker extends StatelessWidget {
-  const _LanguagePicker({required this.onSelected});
+class LanguagePickerSheet extends StatelessWidget {
+  const LanguagePickerSheet({required this.onSelected, super.key});
 
   final ValueChanged<AppLocale?> onSelected;
 
@@ -308,37 +325,42 @@ class _LanguagePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final localeState = context.watch<LocaleCubit>().state;
 
-    return SafeArea(
-      child: Padding(
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.75,
+      ),
+      child: ListView(
+        shrinkWrap: true,
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.selectLanguage,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              context.l10n.languageSelectionHint,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 12),
-            _LanguageOption(
-              label: context.l10n.systemDefault,
-              isSelected: localeState.selectedLocale == null,
-              onTap: () => onSelected(null),
-            ),
-            for (final locale in AppLocale.values)
-              if (localeState.enabledLocales.contains(locale))
-                _LanguageOption(
-                  label: SettingsScreen._languageName(context, locale),
-                  isSelected: localeState.effectiveSelectedLocale == locale,
-                  onTap: () => onSelected(locale),
-                ),
-          ],
-        ),
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.l10n.selectLanguage,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.l10n.languageSelectionHint,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _LanguageOption(
+            label: context.l10n.systemDefault,
+            isSelected: localeState.selectedLocale == null,
+            onTap: () => onSelected(null),
+          ),
+          for (final locale in AppLocale.values)
+            if (localeState.enabledLocales.contains(locale))
+              _LanguageOption(
+                label: SettingsScreen._languageName(context, locale),
+                isSelected: localeState.effectiveSelectedLocale == locale,
+                onTap: () => onSelected(locale),
+              ),
+        ],
       ),
     );
   }

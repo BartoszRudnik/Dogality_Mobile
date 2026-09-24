@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +48,19 @@ class AddDogBottomSheet extends HookWidget {
     final selectedBreedName = useState<String?>(
       prefilledBreedName ?? existingDog?.breedName,
     );
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final localizedBreed = useFuture(
+      useMemoized(
+        () => selectedBreedId.value == null
+            ? Future<Breed?>.value()
+            : sl<BreedsRepository>().getBreedById(selectedBreedId.value!),
+        [selectedBreedId.value, languageCode],
+      ),
+      preserveState: false,
+    );
+    final displayedBreedName = selectedBreedId.value == 'mixed_unknown'
+        ? context.l10n.breedPickerMixed
+        : localizedBreed.data?.name ?? selectedBreedName.value;
     final birthDate = useState<DateTime?>(existingDog?.birthDate);
     final approximateAge = useState<String?>(existingDog?.approximateAge);
     final useExactBirthDate = useState(existingDog?.birthDate != null);
@@ -105,7 +121,7 @@ class AddDogBottomSheet extends HookWidget {
         final didSave = await context.read<DogProfileCubit>().saveDog(
           userId: userId,
           breedId: selectedBreedId.value!,
-          breedName: selectedBreedName.value!,
+          breedName: displayedBreedName!,
           name: nameController.text.trim(),
           birthDate: birthDate.value,
           approximateAge: approximateAge.value,
@@ -214,7 +230,7 @@ class AddDogBottomSheet extends HookWidget {
                     ? AddDogBottomSheetStep1(
                         key: const ValueKey(1),
                         selectedBreedId: selectedBreedId.value,
-                        selectedBreedName: selectedBreedName.value,
+                        selectedBreedName: displayedBreedName,
                         nameController: nameController,
                         formKey: formKey,
                         onBreedSelected: (id, name) {

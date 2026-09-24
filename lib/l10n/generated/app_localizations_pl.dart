@@ -643,11 +643,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Te odpowiedzi dotyczą tylko Ciebie.';
 
   @override
-  String get familyQuizFindTitle => 'Znajdź Waszego\\nrodzinnego SoulMutta';
+  String get familyQuizFindTitle => 'Znajdź Waszego\nrodzinnego SoulMutta';
 
   @override
   String get familyQuizFindDescription =>
-      'Każda osoba odpowiada na quiz na własnym urządzeniu.\\nZnajdziemy rasę, która pasuje do całej Waszej rodziny.';
+      'Każda osoba odpowiada na quiz na własnym urządzeniu.\nZnajdziemy rasę, która pasuje do całej Waszej rodziny.';
 
   @override
   String get familyQuizSignInRequired => 'Wymagane jest logowanie';
@@ -844,7 +844,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get navAdopt => 'Adoptuj';
 
   @override
-  String get navMyDogs => 'Moje psy';
+  String get navMyDogs => 'Psy';
 
   @override
   String get navProfile => 'Profil';
@@ -1489,6 +1489,54 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get familyQuizConflictsTitle => 'Różne preferencje rodziny';
+
+  @override
+  String familyConflictChoices(Object values) {
+    return 'Wasza rodzina wybrała: $values.';
+  }
+
+  @override
+  String get familyConflictChoicesUnavailable =>
+      'Członkowie rodziny wybrali różne opcje.';
+
+  @override
+  String get familyConflictDiscuss =>
+      'Który wariant będzie dobry dla wszystkich?';
+
+  @override
+  String get familyConflictDiscussBudget =>
+      'Jaką miesięczną kwotę każdy może przeznaczyć na psa?';
+
+  @override
+  String get familyConflictDiscussAllergies =>
+      'Czy dla kogoś sierść odpowiednia przy alergii jest konieczna?';
+
+  @override
+  String get familyConflictDiscussKids =>
+      'Jak pies będzie spędzał czas z dziećmi?';
+
+  @override
+  String get familyConflictDiscussTime =>
+      'Kto zajmie się psem w najbardziej zajęte dni?';
+
+  @override
+  String get familyReasonTrainingStyle =>
+      'Dobrze pasuje do Waszego podejścia do treningu';
+
+  @override
+  String get familyWarningBarkingTolerance =>
+      'Może szczekać częściej, niż Wam odpowiada';
+
+  @override
+  String get familyWarningGrooming => 'Pielęgnacja może być wymagająca';
+
+  @override
+  String get familyReasonDogRole =>
+      'Dobrze pasuje do roli, jakiej oczekujecie od psa';
+
+  @override
+  String get familyWarningGroomingBudget =>
+      'Koszt pielęgnacji może obciążyć Wasz budżet';
 
   @override
   String get familyQuizNoSharedMatch => 'Brak wspólnego dopasowania';

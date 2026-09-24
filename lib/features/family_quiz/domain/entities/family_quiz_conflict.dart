@@ -7,12 +7,14 @@ class FamilyQuizConflict extends Equatable {
     required this.title,
     required this.description,
     required this.severity,
+    this.valueCodes = const [],
   });
 
   final String code;
   final String title;
   final String description;
   final FamilyQuizConflictSeverity severity;
+  final List<String> valueCodes;
 
   @override
   List<Object?> get props => [
@@ -20,5 +22,6 @@ class FamilyQuizConflict extends Equatable {
     title,
     description,
     severity,
+    valueCodes,
   ];
 }
