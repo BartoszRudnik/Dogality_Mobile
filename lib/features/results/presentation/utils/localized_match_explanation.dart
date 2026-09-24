@@ -37,6 +37,16 @@ const _explanationCodes = <String, String>{
 };
 
 String localizeMatchExplanation(BuildContext context, String source) {
+  final familyExplanation = switch (source) {
+    'Training style aligns well' => context.l10n.familyReasonTrainingStyle,
+    'Barking tolerance mismatch' => context.l10n.familyWarningBarkingTolerance,
+    'Grooming needs may feel high' => context.l10n.familyWarningGrooming,
+    'Strong fit for preferred dog role' => context.l10n.familyReasonDogRole,
+    'Grooming upkeep may stretch budget' =>
+      context.l10n.familyWarningGroomingBudget,
+    _ => null,
+  };
+  if (familyExplanation != null) return familyExplanation;
   final code = _explanationCodes[source];
   return code == null ? source : context.l10n.matchExplanation(code);
 }

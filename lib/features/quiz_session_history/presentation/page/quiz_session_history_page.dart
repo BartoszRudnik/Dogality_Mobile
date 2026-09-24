@@ -13,6 +13,7 @@ class QuizSessionHistoryPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
     useEffect(
       () {
         sl<AnalyticsService>().logQuizHistoryViewed().ignore();
@@ -22,6 +23,7 @@ class QuizSessionHistoryPage extends HookWidget {
     );
 
     return BlocProvider(
+      key: ValueKey('quiz-history-$languageCode'),
       create: (_) => sl<QuizSessionHistoryCubit>(),
       child: QuizSessionHistoryScreen(
         onItemTapped: onItemTapped,

@@ -32,6 +32,8 @@ void main() {
       final intentionalSharedCopy = {
         'appName',
         'version',
+        // "Quiz" is the established short navigation label in these locales.
+        if (languageCode != 'pl') 'navQuiz',
         if (languageCode == 'de') 'resultsMatch',
       };
       for (final key in templateKeys.difference(intentionalSharedCopy)) {

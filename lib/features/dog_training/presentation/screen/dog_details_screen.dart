@@ -19,6 +19,7 @@ import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_m
 import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
 import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,13 @@ class DogDetailsScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final localizedBreed = useFuture(
+      useMemoized(
+        () => sl<BreedsRepository>().getBreedById(breed.id),
+        [breed.id, languageCode],
+      ),
+    );
     return BlocSelector<DogProfileCubit, DogProfileState, DogProfile?>(
       selector: (state) => switch (state) {
         DogProfileLoaded(:final dogs) ||
@@ -57,7 +65,7 @@ class DogDetailsScreen extends HookWidget {
 
         return _DogDetailsContent(
           dog: dog,
-          breed: breed,
+          breed: localizedBreed.data ?? breed,
         );
       },
     );
@@ -215,7 +223,7 @@ class _DogDetailsContent extends HookWidget {
                       Text(
                         dog.isConsidering
                             ? context.l10n.trainingConsideringBreed(
-                                dog.breedName,
+                                breed.name,
                               )
                             : context.l10n.trainingAboutDog(dog.name),
                         style: theme.textTheme.titleLarge,

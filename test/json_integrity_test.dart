@@ -166,6 +166,23 @@ void main() {
     }
   });
 
+  test('ARB messages do not show literal newline escape sequences', () async {
+    for (final locale in const ['en', 'es', 'fr', 'de', 'pl']) {
+      final catalog = Map<String, dynamic>.from(
+        jsonDecode(await File('lib/l10n/app_$locale.arb').readAsString())
+            as Map,
+      );
+      for (final entry in catalog.entries) {
+        if (entry.key.startsWith('@') || entry.value is! String) continue;
+        expect(
+          (entry.value as String).contains(r'\n'),
+          isFalse,
+          reason: '$locale:${entry.key} contains a literal backslash-n',
+        );
+      }
+    }
+  });
+
   test(
     'localized quiz catalogs cover every question and answer value',
     () async {

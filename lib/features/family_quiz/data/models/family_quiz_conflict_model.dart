@@ -7,6 +7,7 @@ class FamilyQuizConflictModel extends FamilyQuizConflict {
     required super.title,
     required super.description,
     required super.severity,
+    super.valueCodes,
   });
 
   factory FamilyQuizConflictModel.fromMap(Map<String, dynamic> map) {
@@ -15,6 +16,9 @@ class FamilyQuizConflictModel extends FamilyQuizConflict {
       title: map['title'] as String? ?? '',
       description: map['description'] as String? ?? '',
       severity: _severityFromString(map['severity'] as String?),
+      valueCodes: (map['valueCodes'] as List<dynamic>? ?? const [])
+          .whereType<String>()
+          .toList(growable: false),
     );
   }
 
@@ -24,6 +28,7 @@ class FamilyQuizConflictModel extends FamilyQuizConflict {
       'title': title,
       'description': description,
       'severity': _severityToString(severity),
+      'valueCodes': valueCodes,
     };
   }
 

@@ -1066,13 +1066,13 @@ abstract class AppLocalizations {
   /// No description provided for @familyQuizFinding.
   ///
   /// In en, this message translates to:
-  /// **'Finding your family\\nSoulMutt…'**
+  /// **'Finding your family\nSoulMutt…'**
   String get familyQuizFinding;
 
   /// No description provided for @familyQuizWaiting.
   ///
   /// In en, this message translates to:
-  /// **'Great job!\\nWaiting for others…'**
+  /// **'Great job!\nWaiting for others…'**
   String get familyQuizWaiting;
 
   /// No description provided for @familyQuizEveryoneDone.
@@ -1192,13 +1192,13 @@ abstract class AppLocalizations {
   /// No description provided for @familyQuizFindTitle.
   ///
   /// In en, this message translates to:
-  /// **'Find Your Family\\nSoulMutt'**
+  /// **'Find Your Family\nSoulMutt'**
   String get familyQuizFindTitle;
 
   /// No description provided for @familyQuizFindDescription.
   ///
   /// In en, this message translates to:
-  /// **'Everyone answers the quiz on their own device.\\nWe find the breed that fits your whole family.'**
+  /// **'Everyone answers the quiz on their own device.\nWe find the breed that fits your whole family.'**
   String get familyQuizFindDescription;
 
   /// No description provided for @familyQuizSignInRequired.
@@ -2601,6 +2601,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Family preferences that differ'**
   String get familyQuizConflictsTitle;
+
+  /// No description provided for @familyConflictChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family chose: {values}.'**
+  String familyConflictChoices(Object values);
+
+  /// No description provided for @familyConflictChoicesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family chose different options.'**
+  String get familyConflictChoicesUnavailable;
+
+  /// No description provided for @familyConflictDiscuss.
+  ///
+  /// In en, this message translates to:
+  /// **'Which option can everyone support?'**
+  String get familyConflictDiscuss;
+
+  /// No description provided for @familyConflictDiscussBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'What monthly amount can everyone commit to?'**
+  String get familyConflictDiscussBudget;
+
+  /// No description provided for @familyConflictDiscussAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Is an allergy-safe coat essential for anyone?'**
+  String get familyConflictDiscussAllergies;
+
+  /// No description provided for @familyConflictDiscussKids.
+  ///
+  /// In en, this message translates to:
+  /// **'How will the dog spend time with the children?'**
+  String get familyConflictDiscussKids;
+
+  /// No description provided for @familyConflictDiscussTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can care for the dog on your busiest days?'**
+  String get familyConflictDiscussTime;
+
+  /// No description provided for @familyReasonTrainingStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training style aligns well'**
+  String get familyReasonTrainingStyle;
+
+  /// No description provided for @familyWarningBarkingTolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Barking tolerance mismatch'**
+  String get familyWarningBarkingTolerance;
+
+  /// No description provided for @familyWarningGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Grooming needs may feel high'**
+  String get familyWarningGrooming;
+
+  /// No description provided for @familyReasonDogRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong fit for preferred dog role'**
+  String get familyReasonDogRole;
+
+  /// No description provided for @familyWarningGroomingBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Grooming upkeep may stretch budget'**
+  String get familyWarningGroomingBudget;
 
   /// No description provided for @familyQuizNoSharedMatch.
   ///
