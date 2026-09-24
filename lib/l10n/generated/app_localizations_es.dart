@@ -1668,7 +1668,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get historyUndo => 'Deshacer';
 
   @override
-  String get exploreTitle => 'Explora Dogopedia';
+  String get exploreTitle => 'Dogopedia';
 
   @override
   String get exploreCompare => 'Comparar';
@@ -2231,7 +2231,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get familyQuizContinue => 'Continuar tu Family Quiz';
+  String get familyQuizContinue => 'Continuar el cuestionario familiar';
 
   @override
   String familyQuizPastSessionSummary(int count, Object date) {
@@ -2519,7 +2519,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Invita a las personas de tu hogar a responder por separado y encontrad una coincidencia común.';
 
   @override
-  String get historyFamilyQuizAction => 'Iniciar un Family Quiz';
+  String get historyFamilyQuizAction => 'Empezar el cuestionario familiar';
 
   @override
   String get paywallTermsConnector => ' y ';
@@ -2605,11 +2605,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La prueba de personalidad con IA que encuentra el perro que encaja con tu estilo de vida, hábitos y hogar.';
 
   @override
-  String get homeFindMatch => 'Encuentra mi coincidencia — 2 min';
+  String get homeFindMatch => 'Encuentra mi perro · 2 min';
 
   @override
-  String get homeFamilyQuiz =>
-      '¿Hacéis el cuestionario juntos? Prueba Family Quiz';
+  String get homeFamilyQuiz => '¿Decidís en familia? Haced el cuestionario';
 
   @override
   String get reportLoadingConnecting =>
@@ -2778,7 +2777,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String shareFamilyQuizInvite(Object sessionCode, Object inviteLink) {
-    return 'Únete a nuestro Family Quiz de Dogality para encontrar el perro ideal para la familia. Usa el código $sessionCode o abre: $inviteLink';
+    return 'Únete a nuestro cuestionario familiar de Dogality para encontrar el perro ideal. Usa el código $sessionCode o abre: $inviteLink';
   }
 
   @override

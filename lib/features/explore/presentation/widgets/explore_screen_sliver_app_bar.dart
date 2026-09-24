@@ -26,6 +26,10 @@ class ExploreScreenSliverAppBar extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final compactActions =
+        screenWidth < 380 || (screenWidth < 440 && textScale > 1.15);
     final searchController = useTextEditingController(text: searchQuery);
 
     useEffect(
@@ -64,13 +68,20 @@ class ExploreScreenSliverAppBar extends HookWidget {
       elevation: 0,
       flexibleSpace: FlexibleSpaceBar(
         centerTitle: false,
-        titlePadding: const EdgeInsets.only(left: 16, bottom: 72),
+        expandedTitleScale: 1,
+        titlePadding: EdgeInsets.only(
+          left: 16,
+          right: compactActions ? 72 : 190,
+          bottom: 72,
+        ),
         title: Text(
           context.l10n.exploreTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: theme.textTheme.headlineMedium?.copyWith(
             color: textColor,
             fontWeight: FontWeight.bold,
-            fontSize: 24,
+            fontSize: compactActions ? 22 : 24,
           ),
         ),
       ),
@@ -78,32 +89,49 @@ class ExploreScreenSliverAppBar extends HookWidget {
         Padding(
           padding: const EdgeInsets.only(right: 16),
           child: Center(
-            child: TextButton.icon(
-              onPressed: () =>
-                  context.read<ExploreCubit>().toggleSelectionMode(),
-              icon: Icon(
-                isSelectionMode ? Icons.close : Icons.compare_arrows,
-                size: 20,
-                color: isSelectionMode ? cancelColor : actionColor,
-              ),
-              label: Text(
-                isSelectionMode
-                    ? context.l10n.exploreCancelComparison(count)
-                    : context.l10n.exploreCompare,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: isSelectionMode ? cancelColor : actionColor,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              style: TextButton.styleFrom(
-                backgroundColor: isSelectionMode
-                    ? cancelColor.withValues(alpha: 0.1)
-                    : actionColor.withValues(alpha: 0.1),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-              ),
-            ),
+            child: compactActions
+                ? IconButton.filledTonal(
+                    tooltip: isSelectionMode
+                        ? context.l10n.exploreCancelComparison(count)
+                        : context.l10n.exploreCompare,
+                    onPressed: () =>
+                        context.read<ExploreCubit>().toggleSelectionMode(),
+                    icon: Icon(
+                      isSelectionMode ? Icons.close : Icons.compare_arrows,
+                      color: isSelectionMode ? cancelColor : actionColor,
+                    ),
+                    style: IconButton.styleFrom(
+                      backgroundColor: isSelectionMode
+                          ? cancelColor.withValues(alpha: 0.1)
+                          : actionColor.withValues(alpha: 0.1),
+                    ),
+                  )
+                : TextButton.icon(
+                    onPressed: () =>
+                        context.read<ExploreCubit>().toggleSelectionMode(),
+                    icon: Icon(
+                      isSelectionMode ? Icons.close : Icons.compare_arrows,
+                      size: 20,
+                      color: isSelectionMode ? cancelColor : actionColor,
+                    ),
+                    label: Text(
+                      isSelectionMode
+                          ? context.l10n.exploreCancelComparison(count)
+                          : context.l10n.exploreCompare,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: isSelectionMode ? cancelColor : actionColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      backgroundColor: isSelectionMode
+                          ? cancelColor.withValues(alpha: 0.1)
+                          : actionColor.withValues(alpha: 0.1),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                  ),
           ),
         ),
       ],
