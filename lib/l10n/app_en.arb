@@ -871,6 +871,7 @@
   "authInvalidEmail": "Enter a valid email address.",
   "authSignInCancelled": "Sign in was cancelled.",
   "imageUnavailable": "Image unavailable",
+  "shareBreedImageFailed": "Could not prepare the breed photo to share. Please try again.",
   "myDogsMixedBreedProfileDescription": "A general training profile for {dogName}.",
   "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}},
   "familyQuizParticipantRemoved": "The host removed you from this family session.",

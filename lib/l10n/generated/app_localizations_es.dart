@@ -2733,6 +2733,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageUnavailable => 'Imagen no disponible';
 
   @override
+  String get shareBreedImageFailed =>
+      'No se pudo preparar la foto de la raza para compartir. Inténtalo de nuevo.';
+
+  @override
   String myDogsMixedBreedProfileDescription(Object dogName) {
     return 'Un perfil de entrenamiento general para $dogName.';
   }

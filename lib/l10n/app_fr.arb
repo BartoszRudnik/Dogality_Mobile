@@ -871,6 +871,7 @@
   "authInvalidEmail": "Saisissez une adresse e-mail valide.",
   "authSignInCancelled": "La connexion a été annulée.",
   "imageUnavailable": "Image indisponible",
+  "shareBreedImageFailed": "Impossible de préparer la photo de la race pour le partage. Réessayez.",
   "myDogsMixedBreedProfileDescription": "Un profil de dressage général pour {dogName}.",
   "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}},
   "familyQuizParticipantRemoved": "La personne hôte vous a retiré de cette session familiale.",
