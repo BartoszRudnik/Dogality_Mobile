@@ -130,9 +130,10 @@ class QuizScreen extends HookWidget {
                         quizQuestionsLength: localizedQuestions.length,
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
+                        padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
                         child: Text(
                           l10n.quizProgressHint,
+                          textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
                                 color: Colors.grey[600],

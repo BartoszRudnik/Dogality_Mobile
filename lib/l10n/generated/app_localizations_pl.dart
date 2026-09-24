@@ -158,7 +158,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get quizProgressHint =>
-      'Odpowiedz teraz szybko — możesz zmienić odpowiedzi lub wrócić później.';
+      'Wybierz odpowiedź — później możesz ją zmienić lub wrócić do quizu.';
 
   @override
   String get quizLeaveTitle => 'Opuścić quiz?';
@@ -1664,7 +1664,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get historyUndo => 'Cofnij';
 
   @override
-  String get exploreTitle => 'Odkrywaj Dogopedię';
+  String get exploreTitle => 'Dogopedia';
 
   @override
   String get exploreCompare => 'Porównaj';
@@ -2226,7 +2226,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get familyQuizContinue => 'Kontynuuj Family Quiz';
+  String get familyQuizContinue => 'Kontynuuj quiz rodzinny';
 
   @override
   String familyQuizPastSessionSummary(int count, Object date) {

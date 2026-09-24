@@ -32,6 +32,8 @@ void main() {
       final intentionalSharedCopy = {
         'appName',
         'version',
+        // Dogopedia is the product's proper name on the Explore screen.
+        'exploreTitle',
         // "Quiz" is the established short navigation label in these locales.
         if (languageCode != 'pl') 'navQuiz',
         if (languageCode == 'de') 'resultsMatch',
