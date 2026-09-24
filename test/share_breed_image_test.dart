@@ -1,169 +1,95 @@
-import 'dart:async';
-import 'dart:ui' as ui;
+import 'dart:io';
 
-import 'package:dogality/core/services/share_image_loader.dart';
-import 'package:dogality/features/quiz/domain/entities/breed.dart';
-import 'package:dogality/features/quiz/domain/entities/breed_specs.dart';
-import 'package:dogality/features/sharing/presentation/widgets/social_share_card.dart';
-import 'package:dogality/l10n/generated/app_localizations.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:dogality/core/services/breed_share_photo.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as image;
 
 void main() {
-  testWidgets('share image loader resolves the photo before rendering', (
-    tester,
-  ) async {
-    final photo = await _solidPhoto();
-    addTearDown(photo.dispose);
-    final imageCompleter = _ManualImageStreamCompleter();
+  late Directory testDirectory;
+  late Directory shareDirectory;
 
-    late BuildContext context;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
-          builder: (value) {
-            context = value;
-            return const SizedBox();
-          },
-        ),
-      ),
-    );
-
-    final loadedFuture = loadShareImage(
-      _ManualImageProvider(imageCompleter),
-      context,
-    );
-    var completed = false;
-    unawaited(loadedFuture.then((_) => completed = true));
-    await tester.pump();
-    expect(completed, isFalse);
-
-    imageCompleter.emit(photo);
-    await tester.pump();
-    final loaded = await loadedFuture;
-    expect(completed, isTrue);
-    expect(loaded.width, 8);
-    expect(loaded.height, 8);
-    expect(identical(loaded, photo), isFalse);
-    loaded.dispose();
+  setUp(() async {
+    testDirectory = await Directory.systemTemp.createTemp('dogality-share-');
+    shareDirectory = await Directory(
+      '${testDirectory.path}/exports',
+    ).create();
   });
 
-  testWidgets('share image loader fails rather than capturing a placeholder', (
-    tester,
-  ) async {
-    late BuildContext context;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
-          builder: (value) {
-            context = value;
-            return const SizedBox();
-          },
-        ),
-      ),
-    );
-
-    final failed = expectLater(
-      loadShareImage(
-        _ManualImageProvider(_ManualImageStreamCompleter()),
-        context,
-        timeout: const Duration(milliseconds: 10),
-      ),
-      throwsA(isA<TimeoutException>()),
-    );
-    await tester.pump(const Duration(milliseconds: 11));
-    await failed;
+  tearDown(() async {
+    await testDirectory.delete(recursive: true);
   });
 
-  for (final language in ['en', 'es', 'fr', 'de', 'pl']) {
-    testWidgets('share card fits $language and uses the resolved photo', (
-      tester,
-    ) async {
-      final photo = await _solidPhoto();
-      addTearDown(photo.dispose);
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: Locale(language),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: const TextScaler.linear(1.3)),
-              child: Scaffold(
-                body: Center(
-                  child: SocialShareCard(
-                    breed: _breed,
-                    matchPercentage: 92,
-                    photo: photo,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
+  test('exports the actual cached JPEG under a unique share path', () async {
+    final original = image.Image(width: 8, height: 8);
+    image.fill(original, color: image.ColorRgb8(255, 0, 0));
+    final jpeg = image.encodeJpg(original, quality: 95);
+    final source = await File(
+      '${testDirectory.path}/cached-photo',
+    ).writeAsBytes(jpeg);
+    final requestedUrls = <String>[];
 
-      expect(tester.widget<RawImage>(find.byType(RawImage)).image, same(photo));
-      expect(tester.takeException(), isNull);
-    });
-  }
+    Future<File> load(String url) async {
+      requestedUrls.add(url);
+      return source;
+    }
+
+    final first = await prepareBreedSharePhoto(
+      imageUrl: 'https://example.com/dog.jpg',
+      destinationDirectory: shareDirectory,
+      loadPhoto: load,
+    );
+    final second = await prepareBreedSharePhoto(
+      imageUrl: 'https://example.com/dog.jpg',
+      destinationDirectory: shareDirectory,
+      loadPhoto: load,
+    );
+
+    expect(requestedUrls, [
+      'https://example.com/dog.jpg',
+      'https://example.com/dog.jpg',
+    ]);
+    expect(first.file.path, isNot(second.file.path));
+    expect(first.file.path, endsWith('.jpg'));
+    expect(first.mimeType, 'image/jpeg');
+    expect(await first.file.readAsBytes(), jpeg);
+    final sharedImage = image.decodeJpg(await first.file.readAsBytes());
+    expect(sharedImage, isNotNull);
+    final pixel = sharedImage!.getPixel(4, 4);
+    expect(pixel.r, greaterThan(pixel.g + 180));
+  });
+
+  test('keeps PNG photos as PNG', () async {
+    final original = image.Image(width: 4, height: 4);
+    image.fill(original, color: image.ColorRgb8(0, 0, 255));
+    final png = image.encodePng(original);
+    final source = await File(
+      '${testDirectory.path}/cached-photo',
+    ).writeAsBytes(png);
+
+    final shared = await prepareBreedSharePhoto(
+      imageUrl: 'https://example.com/dog.png',
+      destinationDirectory: shareDirectory,
+      loadPhoto: (_) async => source,
+    );
+
+    expect(shared.file.path, endsWith('.png'));
+    expect(shared.mimeType, 'image/png');
+    expect(await shared.file.readAsBytes(), png);
+  });
+
+  test('rejects a non-image cache response', () async {
+    final source = await File(
+      '${testDirectory.path}/cached-photo',
+    ).writeAsString('404 Not Found');
+
+    await expectLater(
+      prepareBreedSharePhoto(
+        imageUrl: 'https://example.com/dog.jpg',
+        destinationDirectory: shareDirectory,
+        loadPhoto: (_) async => source,
+      ),
+      throwsA(isA<FormatException>()),
+    );
+    expect(shareDirectory.listSync(), isEmpty);
+  });
 }
-
-class _ManualImageProvider extends ImageProvider<_ManualImageProvider> {
-  _ManualImageProvider(this.completer);
-
-  final _ManualImageStreamCompleter completer;
-
-  @override
-  Future<_ManualImageProvider> obtainKey(ImageConfiguration configuration) =>
-      SynchronousFuture(this);
-
-  @override
-  ImageStreamCompleter loadImage(
-    _ManualImageProvider key,
-    ImageDecoderCallback decode,
-  ) => completer;
-}
-
-class _ManualImageStreamCompleter extends ImageStreamCompleter {
-  void emit(ui.Image image) => setImage(ImageInfo(image: image.clone()));
-}
-
-Future<ui.Image> _solidPhoto() async {
-  final recorder = ui.PictureRecorder();
-  Canvas(recorder).drawRect(
-    const Rect.fromLTWH(0, 0, 8, 8),
-    Paint()..color = const Color(0xFFFF0000),
-  );
-  final picture = recorder.endRecording();
-  try {
-    return await picture.toImage(8, 8);
-  } finally {
-    picture.dispose();
-  }
-}
-
-const _breed = Breed(
-  id: 'test-breed',
-  name: 'Afghanischer Windhund',
-  apiBreedKey: 'test',
-  specs: BreedSpecs(
-    energyLevel: 3,
-    size: 3,
-    trainability: 3,
-    barkingLevel: 3,
-    groomingNeeds: 3,
-    coldTolerance: 3,
-    heatTolerance: 3,
-    kidsFriendly: 3,
-    independenceLevel: 3,
-    protectiveness: 3,
-  ),
-  description: '',
-  tags: [],
-  imageUrlEndpoint: 'https://example.com/dog.png',
-);
