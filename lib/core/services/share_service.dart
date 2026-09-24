@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dogality/core/services/analytics_service.dart';
+import 'package:dogality/core/services/share_image_loader.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/sharing/presentation/widgets/social_share_card.dart';
 import 'package:dogality/l10n/l10n.dart';
@@ -55,14 +57,25 @@ class ShareService {
       final deepLink = 'https://dogality-2c71d.web.app/breed/${breed.id}';
       final shareText = context.l10n.shareBreedResultText(deepLink);
 
-      final imageBytes = await _screenshotController.captureFromWidget(
-        SocialShareCard(breed: breed, matchPercentage: matchPercentage),
-        delay: const Duration(
-          milliseconds: 500,
-        ),
-        pixelRatio: 3,
-        context: context,
+      final photo = await loadShareImage(
+        CachedNetworkImageProvider(breed.imageUrlEndpoint),
+        context,
       );
+      late final List<int> imageBytes;
+      try {
+        if (!context.mounted) return;
+        imageBytes = await _screenshotController.captureFromWidget(
+          SocialShareCard(
+            breed: breed,
+            matchPercentage: matchPercentage,
+            photo: photo,
+          ),
+          pixelRatio: 3,
+          context: context,
+        );
+      } finally {
+        photo.dispose();
+      }
 
       final directory = await getTemporaryDirectory();
       final imagePath = await File(
@@ -76,6 +89,14 @@ class ShareService {
           text: shareText,
         ),
       );
-    } on Exception catch (_) {}
+    } on Object catch (error, stackTrace) {
+      debugPrint('Could not share breed image: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (context.mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(content: Text(context.l10n.shareBreedImageFailed)),
+        );
+      }
+    }
   }
 }
