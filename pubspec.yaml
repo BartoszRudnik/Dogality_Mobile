@@ -38,7 +38,7 @@ dependencies:
   firebase_auth: ^6.4.0
   cloud_firestore: ^6.3.0
   share_plus: ^13.1.0
-  screenshot: ^3.0.0
+  flutter_cache_manager: ^3.4.2
   flutter_animate: ^4.5.2
   palette_generator: ^0.3.3+7
   http: ^1.6.0
@@ -71,6 +71,7 @@ dev_dependencies:
   very_good_analysis: ^10.2.0
   flutter_launcher_icons: ^0.14.4
   mocktail: ^1.0.5
+  image: ^4.9.1
 
 flutter:
   generate: true
