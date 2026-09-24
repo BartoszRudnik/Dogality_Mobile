@@ -13,13 +13,16 @@ class HistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
     return MultiBlocProvider(
       providers: [
         BlocProvider<BreedsHistoryCubit>(
+          key: ValueKey('saved-breeds-$languageCode'),
           create: (context) => sl<BreedsHistoryCubit>(),
         ),
         BlocProvider<ReportsHistoryCubit>(
-          create: (context) => sl<ReportsHistoryCubit>()..loadReports().ignore(),
+          create: (context) =>
+              sl<ReportsHistoryCubit>()..loadReports().ignore(),
         ),
         BlocProvider<ComparisonCubit>(
           create: (context) => sl<ComparisonCubit>(),

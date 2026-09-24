@@ -6,9 +6,10 @@ import 'package:dogality/features/history/domain/entities/unlocked_report_item.d
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:intl/intl.dart';
 
-class SingleReportCard extends StatelessWidget {
+class SingleReportCard extends HookWidget {
   const SingleReportCard({
     required this.item,
     super.key,
@@ -18,6 +19,15 @@ class SingleReportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final breedSnapshot = useFuture(
+      useMemoized(
+        () => sl<BreedsRepository>().getBreedById(item.breedId),
+        [item.breedId, languageCode],
+      ),
+    );
+    final breed = breedSnapshot.data;
+
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 2,
@@ -29,33 +39,24 @@ class SingleReportCard extends StatelessWidget {
           horizontal: 16,
           vertical: 8,
         ),
-        leading: FutureBuilder(
-          future: sl<BreedsRepository>().getBreedById(item.breedId),
-          builder: (context, asyncSnapshot) {
-            if (!asyncSnapshot.hasData) {
-              return Container(
+        leading: breed == null
+            ? Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: Colors.blue.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(Icons.pets, color: Colors.blue),
-              );
-            } else {
-              final imageUrl = asyncSnapshot.data!.imageUrlEndpoint;
-
-              return DogImage(
+              )
+            : DogImage(
                 borderRadius: BorderRadius.circular(8),
-                imageUrl: imageUrl,
+                imageUrl: breed.imageUrlEndpoint,
                 width: 70,
                 height: 70,
-                heroTag: 'myDogalityReports$imageUrl',
-              );
-            }
-          },
-        ),
+                heroTag: 'myDogalityReports${breed.imageUrlEndpoint}',
+              ),
         title: Text(
-          item.breedName,
+          breed?.name ?? item.breedName,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(

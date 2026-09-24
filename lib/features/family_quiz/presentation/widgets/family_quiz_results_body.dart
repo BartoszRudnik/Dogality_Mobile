@@ -1,9 +1,13 @@
+import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_breed_match.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_breed_result_tile.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_conflict_tile.dart';
+import 'package:dogality/features/quiz/domain/entities/breed.dart';
+import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
+import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +26,24 @@ class FamilyQuizResultsBody extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final breeds = useFuture(
+      useMemoized(() => sl<BreedsRepository>().getBreeds(), [languageCode]),
+      preserveState: false,
+    );
+    final questions = useFuture(
+      useMemoized(() => loadLocalizedQuizQuestions(languageCode), [
+        languageCode,
+      ]),
+      preserveState: false,
+    );
+    final breedNames = {
+      for (final breed in breeds.data ?? const <Breed>[]) breed.id: breed.name,
+    };
+    final questionsById = {
+      for (final question in questions.data ?? const <Map<String, dynamic>>[])
+        question['id'] as String: question,
+    };
     final conflictCount = result.conflicts.length;
     final visibleMatches = result.matches.take(5).toList(growable: false);
 
@@ -42,6 +64,11 @@ class FamilyQuizResultsBody extends HookWidget {
       },
       [result.sessionId, conflictCount, visibleMatches.length],
     );
+
+    if (breeds.connectionState != ConnectionState.done ||
+        questions.connectionState != ConnectionState.done) {
+      return const Center(child: CircularProgressIndicator());
+    }
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
@@ -65,7 +92,9 @@ class FamilyQuizResultsBody extends HookWidget {
             onViewDecisionPlan != null) ...[
           const SizedBox(height: 16),
           _FamilyDecisionPlanCard(
-            breedName: result.topMatch!.breedName,
+            breedName:
+                breedNames[result.topMatch!.breedId] ??
+                result.topMatch!.breedName,
             matchPercentage: result.topMatch!.matchPercentage,
             participantCount: result.participantCount,
             onTap: () {
@@ -88,7 +117,12 @@ class FamilyQuizResultsBody extends HookWidget {
         ] else
           const SizedBox(height: 16),
         if (result.topMatch != null) ...[
-          _TopMatchExplanation(match: result.topMatch!),
+          _TopMatchExplanation(
+            match: result.topMatch!,
+            breedName:
+                breedNames[result.topMatch!.breedId] ??
+                result.topMatch!.breedName,
+          ),
           const SizedBox(height: 16),
         ],
         if (visibleMatches.length > 1) ...[
@@ -152,6 +186,7 @@ class FamilyQuizResultsBody extends HookWidget {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: FamilyQuizConflictTile(
                     conflict: conflict,
+                    question: questionsById[conflict.code],
                   ),
                 ),
               ),
@@ -196,13 +231,17 @@ class _NoFamilyMatchCard extends StatelessWidget {
 }
 
 class _TopMatchExplanation extends StatelessWidget {
-  const _TopMatchExplanation({required this.match});
+  const _TopMatchExplanation({required this.match, required this.breedName});
 
   final FamilyQuizBreedMatch match;
+  final String breedName;
 
   @override
   Widget build(BuildContext context) {
-    final reasons = match.strengths.take(3).join(' · ');
+    final reasons = match.strengths
+        .take(3)
+        .map((reason) => localizeMatchExplanation(context, reason))
+        .join(' · ');
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -221,10 +260,10 @@ class _TopMatchExplanation extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             reasons.isEmpty
-                ? context.l10n.familyQuizStrongestNoReasons(match.breedName)
+                ? context.l10n.familyQuizStrongestNoReasons(breedName)
                 : context.l10n.familyQuizStrongestWithReasons(
                     reasons,
-                    match.breedName,
+                    breedName,
                   ),
             style: Theme.of(
               context,

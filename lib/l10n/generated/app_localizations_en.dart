@@ -561,10 +561,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyQuizLeaveSaved => 'Leave — we’ll save your session';
 
   @override
-  String get familyQuizFinding => 'Finding your family\\nSoulMutt…';
+  String get familyQuizFinding => 'Finding your family\nSoulMutt…';
 
   @override
-  String get familyQuizWaiting => 'Great job!\\nWaiting for others…';
+  String get familyQuizWaiting => 'Great job!\nWaiting for others…';
 
   @override
   String get familyQuizEveryoneDone =>
@@ -637,11 +637,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'These answers are just yours.';
 
   @override
-  String get familyQuizFindTitle => 'Find Your Family\\nSoulMutt';
+  String get familyQuizFindTitle => 'Find Your Family\nSoulMutt';
 
   @override
   String get familyQuizFindDescription =>
-      'Everyone answers the quiz on their own device.\\nWe find the breed that fits your whole family.';
+      'Everyone answers the quiz on their own device.\nWe find the breed that fits your whole family.';
 
   @override
   String get familyQuizSignInRequired => 'Sign in required';
@@ -1478,6 +1478,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyQuizConflictsTitle => 'Family preferences that differ';
+
+  @override
+  String familyConflictChoices(Object values) {
+    return 'Your family chose: $values.';
+  }
+
+  @override
+  String get familyConflictChoicesUnavailable =>
+      'Your family chose different options.';
+
+  @override
+  String get familyConflictDiscuss => 'Which option can everyone support?';
+
+  @override
+  String get familyConflictDiscussBudget =>
+      'What monthly amount can everyone commit to?';
+
+  @override
+  String get familyConflictDiscussAllergies =>
+      'Is an allergy-safe coat essential for anyone?';
+
+  @override
+  String get familyConflictDiscussKids =>
+      'How will the dog spend time with the children?';
+
+  @override
+  String get familyConflictDiscussTime =>
+      'Who can care for the dog on your busiest days?';
+
+  @override
+  String get familyReasonTrainingStyle => 'Training style aligns well';
+
+  @override
+  String get familyWarningBarkingTolerance => 'Barking tolerance mismatch';
+
+  @override
+  String get familyWarningGrooming => 'Grooming needs may feel high';
+
+  @override
+  String get familyReasonDogRole => 'Strong fit for preferred dog role';
+
+  @override
+  String get familyWarningGroomingBudget =>
+      'Grooming upkeep may stretch budget';
 
   @override
   String get familyQuizNoSharedMatch => 'No shared match yet';
