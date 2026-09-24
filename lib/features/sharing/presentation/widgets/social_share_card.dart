@@ -1,4 +1,6 @@
-import 'package:dogality/core/presentation/widgets/dog_image.dart';
+import 'dart:ui' as ui;
+
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -7,17 +9,19 @@ class SocialShareCard extends StatelessWidget {
   const SocialShareCard({
     required this.breed,
     required this.matchPercentage,
+    required this.photo,
     super.key,
   });
 
   final Breed breed;
   final int matchPercentage;
+  final ui.Image photo;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 400,
-      height: 500,
+      height: 600,
       color: const Color(0xFF011627),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -26,8 +30,10 @@ class SocialShareCard extends StatelessWidget {
             Positioned.fill(
               child: Opacity(
                 opacity: 0.6,
-                child: DogImage(
-                  imageUrl: breed.imageUrlEndpoint,
+                child: RawImage(
+                  image: photo,
+                  fit: BoxFit.cover,
+                  filterQuality: FilterQuality.high,
                 ),
               ),
             ),
@@ -69,8 +75,10 @@ class SocialShareCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text(
+                  AutoSizeText(
                     context.l10n.shareFoundSoulMutt,
+                    maxLines: 2,
+                    minFontSize: 24,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 32,
@@ -79,8 +87,10 @@ class SocialShareCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text(
+                  AutoSizeText(
                     breed.name,
+                    maxLines: 2,
+                    minFontSize: 24,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 40,
@@ -104,12 +114,16 @@ class SocialShareCard extends StatelessWidget {
                     children: [
                       const Icon(Icons.pets, color: Colors.white, size: 20),
                       const SizedBox(width: 8),
-                      Text(
-                        context.l10n.shareDogalityApp,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
+                      Flexible(
+                        child: Text(
+                          context.l10n.shareDogalityApp,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ],

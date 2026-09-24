@@ -871,6 +871,7 @@
   "authInvalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
   "authSignInCancelled": "Die Anmeldung wurde abgebrochen.",
   "imageUnavailable": "Bild nicht verfügbar",
+  "shareBreedImageFailed": "Das Rassefoto konnte nicht zum Teilen vorbereitet werden. Bitte versuche es erneut.",
   "myDogsMixedBreedProfileDescription": "Ein allgemeines Trainingsprofil für {dogName}.",
   "@myDogsMixedBreedProfileDescription": {"placeholders": {"dogName": {}}},
   "familyQuizParticipantRemoved": "Die Host-Person hat dich aus dieser Familiensitzung entfernt.",
