@@ -1675,7 +1675,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get historyUndo => 'Annuler';
 
   @override
-  String get exploreTitle => 'Explorer Dogopedia';
+  String get exploreTitle => 'Dogopedia';
 
   @override
   String get exploreCompare => 'Comparer';
@@ -2238,7 +2238,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get familyQuizContinue => 'Continuer votre Family Quiz';
+  String get familyQuizContinue => 'Continuer votre quiz familial';
 
   @override
   String familyQuizPastSessionSummary(int count, Object date) {

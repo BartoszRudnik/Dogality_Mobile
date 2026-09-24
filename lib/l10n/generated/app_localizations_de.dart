@@ -869,7 +869,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Speichere personalisiertes Training, tägliche Routinen und Meilensteine für jeden Hund, um den du dich kümmerst.';
 
   @override
-  String get myDogsSignIn => 'Melde dich an, um deinen Hund hinzuzufügen';
+  String get myDogsSignIn => 'Anmelden und Hund hinzufügen';
 
   @override
   String get myDogsFirstDogFree =>
@@ -1671,7 +1671,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get historyUndo => 'Rückgängig';
 
   @override
-  String get exploreTitle => 'Dogopedia entdecken';
+  String get exploreTitle => 'Dogopedia';
 
   @override
   String get exploreCompare => 'Vergleichen';
@@ -1732,7 +1732,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exploreQuickKids => 'Gut mit Kindern';
 
   @override
-  String get exploreQuickQuiet => 'Ruhiger';
+  String get exploreQuickQuiet => 'Ruhig';
 
   @override
   String get exploreQuickLowGrooming => 'Wenig Pflege';
@@ -2235,7 +2235,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get familyQuizContinue => 'Dein Family Quiz fortsetzen';
+  String get familyQuizContinue => 'Familienquiz fortsetzen';
 
   @override
   String familyQuizPastSessionSummary(int count, Object date) {

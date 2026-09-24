@@ -27,37 +27,55 @@ class MyDogsPage extends StatelessWidget {
               title: Text(context.l10n.myDogsTitle),
               centerTitle: true,
             ),
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('🐾', style: TextStyle(fontSize: 56)),
-                    const SizedBox(height: 16),
-                    Text(
-                      context.l10n.myDogsGuestTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      context.l10n.myDogsGuestDescription,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              const LoginPage(analyticsSource: 'my_dogs'),
+            body: SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('🐾', style: TextStyle(fontSize: 56)),
+                      const SizedBox(height: 16),
+                      Text(
+                        context.l10n.myDogsGuestTitle,
+                        style: Theme.of(context).textTheme.titleLarge,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        context.l10n.myDogsGuestDescription,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  const LoginPage(analyticsSource: 'my_dogs'),
+                            ),
+                          ),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(56),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 14,
+                            ),
+                          ),
+                          child: Text(
+                            context.l10n.myDogsSignIn,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ),
-                      child: Text(context.l10n.myDogsSignIn),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(context.l10n.myDogsFirstDogFree),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(
+                        context.l10n.myDogsFirstDogFree,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
