@@ -4681,6 +4681,12 @@ abstract class AppLocalizations {
   /// **'Image unavailable'**
   String get imageUnavailable;
 
+  /// No description provided for @shareBreedImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare the breed photo to share. Please try again.'**
+  String get shareBreedImageFailed;
+
   /// No description provided for @myDogsMixedBreedProfileDescription.
   ///
   /// In en, this message translates to:
