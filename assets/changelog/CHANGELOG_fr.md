@@ -64,3 +64,7 @@
 - Ajout de l'espagnol, du français, de l'allemand et du polonais dans l'application, les quiz, le catalogue des races et les programmes d'éducation.
 - Vous pouvez ouvrir un rapport d'IA déjà débloqué dans une autre langue sans dépenser un nouveau crédit.
 - Meilleure conservation de la langue choisie et meilleure récupération lorsqu'un rapport ou une comparaison ne se charge pas.
+
+## v1.0.11
+- L'ajout et la modification des profils de chiens, ainsi que l'enregistrement des séances d'éducation terminées, sont plus fiables.
+- La vérification des achats a été améliorée pour l'ajout de chiens supplémentaires et l'accès aux entraînements Premium.
