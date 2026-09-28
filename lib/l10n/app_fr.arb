@@ -103,6 +103,8 @@
   "paywallCompletingPurchase": "Finalisation de votre achat",
   "resultsTitle": "Vos SoulMutts",
   "resultsNoMatches": "Aucune correspondance n’est disponible pour le moment.",
+  "resultsScoreExplanation": "Les scores comparent vos réponses aux caractéristiques des races. Ce ne sont ni des probabilités ni des garanties.",
+  "resultsTiedScoreExplanation": "Plusieurs races ont ce score ; leur ordre tient compte d'autres critères d'adéquation.",
   "resultsMatch": "{percentage} % de compatibilité",
   "@resultsMatch": {"placeholders": {"percentage": {"type": "int"}}},
   "resultsNextForTopMatch": "LA SUITE POUR VOTRE MEILLEUR MATCH",

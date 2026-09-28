@@ -329,6 +329,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsNoMatches => 'No matches available yet.';
 
   @override
+  String get resultsScoreExplanation =>
+      'Scores compare your answers with breed traits. They are not probabilities or guarantees.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Several breeds share this score; their order uses additional fit signals.';
+
+  @override
   String resultsMatch(int percentage) {
     return '$percentage% Match';
   }

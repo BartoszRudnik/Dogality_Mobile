@@ -103,6 +103,8 @@
   "paywallCompletingPurchase": "Dein Kauf wird abgeschlossen",
   "resultsTitle": "Deine SoulMutts",
   "resultsNoMatches": "Noch keine Treffer verfügbar.",
+  "resultsScoreExplanation": "Die Werte vergleichen deine Antworten mit Rasseeigenschaften. Sie sind weder Wahrscheinlichkeiten noch Garantien.",
+  "resultsTiedScoreExplanation": "Mehrere Rassen haben diesen Wert; ihre Reihenfolge berücksichtigt weitere passende Merkmale.",
   "resultsMatch": "{percentage}% Übereinstimmung",
   "@resultsMatch": {"placeholders": {"percentage": {"type": "int"}}},
   "resultsNextForTopMatch": "ALS NÄCHSTES FÜR DEINEN TOP-MATCH",

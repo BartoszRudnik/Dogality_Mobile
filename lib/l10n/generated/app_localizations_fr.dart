@@ -338,6 +338,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune correspondance n’est disponible pour le moment.';
 
   @override
+  String get resultsScoreExplanation =>
+      'Les scores comparent vos réponses aux caractéristiques des races. Ce ne sont ni des probabilités ni des garanties.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Plusieurs races ont ce score ; leur ordre tient compte d\'autres critères d\'adéquation.';
+
+  @override
   String resultsMatch(int percentage) {
     return '$percentage % de compatibilité';
   }

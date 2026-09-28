@@ -338,6 +338,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resultsNoMatches => 'Aún no hay coincidencias disponibles.';
 
   @override
+  String get resultsScoreExplanation =>
+      'Las puntuaciones comparan tus respuestas con los rasgos de cada raza. No son probabilidades ni garantías.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Varias razas comparten esta puntuación; el orden tiene en cuenta otros aspectos del ajuste.';
+
+  @override
   String resultsMatch(int percentage) {
     return '$percentage% de coincidencia';
   }
