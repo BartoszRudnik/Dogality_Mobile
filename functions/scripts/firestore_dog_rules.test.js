@@ -9,6 +9,7 @@ const {
 } = require("@firebase/rules-unit-testing");
 const {
   doc,
+  deleteDoc,
   getDoc,
   serverTimestamp,
   setDoc,
@@ -75,6 +76,26 @@ test("a client cannot convert Considering or forge training progress", async () 
     completedSessionIds: ["forged-session"],
   }));
   await assertFails(updateDoc(doc(owner, dogPath), {name: "Changed directly"}));
+});
+
+test("a client cannot grant Premium or forge profile request bookkeeping", async () => {
+  const owner = environment.authenticatedContext("owner-a").firestore();
+  await assertFails(setDoc(doc(owner, "users/owner-a/premium_status/my_dogs"), {
+    isActive: true,
+  }));
+  await assertFails(setDoc(doc(owner, "users/owner-a/dog_profile_requests/request-123456"), {
+    dogId: "dog-123456",
+  }));
+  await assertFails(setDoc(doc(owner, "users/owner-a/dog_profile_control/write_lock"), {
+    version: 1,
+  }));
+});
+
+test("an owner can delete their dog but another user cannot", async () => {
+  const owner = environment.authenticatedContext("owner-a").firestore();
+  const outsider = environment.authenticatedContext("owner-b").firestore();
+  await assertFails(deleteDoc(doc(outsider, dogPath)));
+  await assertSucceeds(deleteDoc(doc(owner, dogPath)));
 });
 
 test("owner may update only the expected profile photo metadata", async () => {
