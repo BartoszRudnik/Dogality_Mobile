@@ -155,6 +155,14 @@ test("training callable rejects forged sessions and paid plan without Premium", 
       dogId: firstDogId,
       sessionId: free.sessions[0],
       planCategory: free.category,
+    }),
+    "invalid-argument"
+  );
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: free.sessions[0],
+      planCategory: free.category,
       planId: "another_plan",
     }),
     "invalid-argument"
