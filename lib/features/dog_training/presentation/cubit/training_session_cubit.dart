@@ -23,6 +23,7 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
   final Future<SessionCompletionResult> Function(
     String sessionId,
     String planCategory,
+    String planId,
   )
   onComplete;
 
@@ -46,7 +47,7 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
     }
   }
 
-  Future<void> finish(String planCategory) async {
+  Future<void> finish(String planCategory, String planId) async {
     emit(
       state.copyWith(
         isCompleting: true,
@@ -57,6 +58,7 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
       final completionResult = await onComplete(
         state.session.id,
         planCategory,
+        planId,
       );
 
       emit(

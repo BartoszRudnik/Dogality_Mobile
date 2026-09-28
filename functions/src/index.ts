@@ -24,6 +24,11 @@ import {
 } from "./family_quiz_progress";
 import {familyQuizMutableStatus} from "./family_quiz_lifecycle";
 import {
+  parseSaveDogRequest,
+  saveDogProfile as saveDogProfileForUser,
+} from "./dog_profile_service";
+import {approvedTrainingSession, hasConfirmedDogPremium} from "./training_catalog";
+import {
   defaultContentLocale,
   firstAvailableMarkdown,
   localizedCacheId,
@@ -97,11 +102,22 @@ function dogLevelForXp(xp: number): number {
   return 5;
 }
 
+export const saveMyDogProfile = onCall(
+  {enforceAppCheck: true},
+  async (request) => {
+    const userId = request.auth?.uid;
+    if (!userId) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    return saveDogProfileForUser(db, userId, parseSaveDogRequest(request.data));
+  },
+);
+
 export const completeDogTrainingSession = onCall(
   {enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
-    const {dogId, sessionId, planCategory} = request.data ?? {};
+    const {dogId, sessionId, planCategory, planId} = request.data ?? {};
 
     if (!userId) {
       throw new HttpsError("unauthenticated", "User must be logged in.");
@@ -113,14 +129,19 @@ export const completeDogTrainingSession = onCall(
       dogId.length === 0 ||
       dogId.length > 128 ||
       sessionId.length === 0 ||
-      sessionId.length > 128
+      sessionId.length > 128 ||
+      (planId !== undefined &&
+        (typeof planId !== "string" || planId.length === 0 || planId.length > 128))
     ) {
       throw new HttpsError("invalid-argument", "Invalid training session.");
     }
 
-    const scoreKey = trainingScoreKey(planCategory);
-    if (!scoreKey) {
-      throw new HttpsError("invalid-argument", "Unknown training category.");
+    // Older clients send only category. The approved catalog still determines
+    // the actual plan, session membership, category, and Premium requirement.
+    const approved = approvedTrainingSession(sessionId, planCategory, planId);
+    const scoreKey = approved && trainingScoreKey(approved.category);
+    if (!approved || !scoreKey) {
+      throw new HttpsError("invalid-argument", "Unknown training session or plan.");
     }
 
     const dogRef = db.collection("users").doc(userId).collection("dogs").doc(dogId);
@@ -134,6 +155,9 @@ export const completeDogTrainingSession = onCall(
       const dog = dogSnapshot.data();
       if (!dog) {
         throw new HttpsError("data-loss", "Dog profile data is unavailable.");
+      }
+      if (dog.userId !== userId || dog.isConsidering === true) {
+        throw new HttpsError("permission-denied", "Training is unavailable for this profile.");
       }
       const completedSessionIds = Array.isArray(dog.completedSessionIds) ?
         dog.completedSessionIds.filter((id): id is string => typeof id === "string") :
@@ -150,6 +174,19 @@ export const completeDogTrainingSession = onCall(
           scoreKey: null,
           newScore: null,
         };
+      }
+
+      if (!approved.isFree) {
+        const premiumRef = db.collection("users").doc(userId)
+          .collection("premium_status").doc("my_dogs");
+        const premium = await transaction.get(premiumRef);
+        if (!hasConfirmedDogPremium(premium.data(), Date.now())) {
+          throw new HttpsError(
+            "permission-denied",
+            "An active Premium subscription is required for this session.",
+            {reason: "premium_required"}
+          );
+        }
       }
 
       const today = utcDayKey(new Date());

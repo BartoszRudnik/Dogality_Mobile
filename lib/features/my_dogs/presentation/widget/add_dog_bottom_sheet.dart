@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dogality/core/di/injection_container.dart';
@@ -6,6 +7,8 @@ import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
+import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -14,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:uuid/uuid.dart';
 
 class AddDogBottomSheet extends HookWidget {
   const AddDogBottomSheet({
@@ -40,6 +44,10 @@ class AddDogBottomSheet extends HookWidget {
       text: existingDog?.name ?? '',
     );
     final formKey = useMemoized(GlobalKey<FormState>.new);
+    // Reuse this ID on a retry if the Function committed but its response was
+    // lost while the sheet stayed open.
+    final saveRequestId = useState(const Uuid().v4());
+    final lastSaveFingerprint = useRef<String?>(null);
 
     final step = useState(1);
     final selectedBreedId = useState<String?>(
@@ -77,6 +85,7 @@ class AddDogBottomSheet extends HookWidget {
     );
     final homeEnvironment = useState<String?>(existingDog?.homeEnvironment);
     final saveError = useState<String?>(null);
+    final requiresPremium = useState(false);
 
     Future<void> pickPhoto(ImageSource source) async {
       final picker = ImagePicker();
@@ -115,10 +124,31 @@ class AddDogBottomSheet extends HookWidget {
         return;
       }
 
+      final fingerprint = jsonEncode([
+        existingDog?.id,
+        selectedBreedId.value,
+        displayedBreedName,
+        nameController.text.trim(),
+        birthDate.value?.millisecondsSinceEpoch,
+        approximateAge.value,
+        trainingFocus.value,
+        isConsidering.value,
+        ownerExperience.value,
+        dailyTrainingMinutes.value,
+        homeEnvironment.value,
+      ]);
+      if (lastSaveFingerprint.value != null &&
+          lastSaveFingerprint.value != fingerprint) {
+        saveRequestId.value = const Uuid().v4();
+      }
+      lastSaveFingerprint.value = fingerprint;
+
       isSaving.value = true;
       saveError.value = null;
+      requiresPremium.value = false;
       try {
         final didSave = await context.read<DogProfileCubit>().saveDog(
+          requestId: saveRequestId.value,
           userId: userId,
           breedId: selectedBreedId.value!,
           breedName: displayedBreedName!,
@@ -137,7 +167,20 @@ class AddDogBottomSheet extends HookWidget {
           navigator.pop();
         }
         if (!didSave && context.mounted) {
-          saveError.value = context.l10n.addDogSaveFailed;
+          final state = context.read<DogProfileCubit>().state;
+          requiresPremium.value =
+              state is DogProfileError && state.requiresPremium;
+          if (requiresPremium.value) {
+            final hasLocalPremium = context
+                .read<PremiumCubit>()
+                .state
+                .hasAccess;
+            saveError.value = hasLocalPremium
+                ? context.l10n.paywallPurchaseConfirming
+                : context.l10n.myDogsAdditionalProfileDescription;
+          } else {
+            saveError.value = context.l10n.addDogSaveFailed;
+          }
         }
       } on Exception catch (_) {
         if (context.mounted) {
@@ -259,6 +302,25 @@ class AddDogBottomSheet extends HookWidget {
                         dailyTrainingMinutes: dailyTrainingMinutes.value,
                         homeEnvironment: homeEnvironment.value,
                         saveError: saveError.value,
+                        requiresPremium:
+                            requiresPremium.value &&
+                            !context.read<PremiumCubit>().state.hasAccess,
+                        onUnlockPremium: () async {
+                          final confirmingMessage =
+                              context.l10n.paywallPurchaseConfirming;
+                          final result = await Navigator.of(context).push<bool>(
+                            MaterialPageRoute<bool>(
+                              builder: (_) => const PremiumPaywallPage(
+                                source: 'add_another_dog',
+                              ),
+                            ),
+                          );
+                          if (result == true && context.mounted) {
+                            await context.read<PremiumCubit>().load();
+                            saveError.value = confirmingMessage;
+                            requiresPremium.value = false;
+                          }
+                        },
                         onPickPhoto: () async {
                           final source =
                               await showModalBottomSheet<ImageSource>(
