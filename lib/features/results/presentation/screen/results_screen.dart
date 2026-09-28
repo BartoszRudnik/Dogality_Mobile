@@ -7,6 +7,7 @@ import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/results/presentation/page/report_preview_page.dart';
 import 'package:dogality/features/results/presentation/widgets/breed_result_card.dart';
+import 'package:dogality/features/results/presentation/widgets/match_score_explanation.dart';
 import 'package:dogality/features/results/presentation/widgets/report_preview_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
@@ -92,6 +93,11 @@ class ResultsScreen extends StatelessWidget {
                       duration: 400.ms,
                       curve: Curves.easeOutQuad,
                     ),
+                const SizedBox(height: 12),
+                MatchScoreExplanation(
+                  hasTopScoreTie:
+                      secondMatch?.matchPercentage == topMatch.matchPercentage,
+                ),
                 const SizedBox(height: 10),
                 const _TopMatchPlanConnector(),
                 const SizedBox(height: 10),

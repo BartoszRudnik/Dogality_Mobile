@@ -334,6 +334,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get resultsNoMatches => 'Nie ma jeszcze dostępnych dopasowań.';
 
   @override
+  String get resultsScoreExplanation =>
+      'Wyniki porównują Twoje odpowiedzi z cechami ras. Nie są prawdopodobieństwem ani gwarancją.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Kilka ras ma ten sam wynik; kolejność uwzględnia dodatkowe cechy dopasowania.';
+
+  @override
   String resultsMatch(int percentage) {
     return '$percentage% dopasowania';
   }

@@ -686,6 +686,18 @@ abstract class AppLocalizations {
   /// **'No matches available yet.'**
   String get resultsNoMatches;
 
+  /// No description provided for @resultsScoreExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores compare your answers with breed traits. They are not probabilities or guarantees.'**
+  String get resultsScoreExplanation;
+
+  /// No description provided for @resultsTiedScoreExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Several breeds share this score; their order uses additional fit signals.'**
+  String get resultsTiedScoreExplanation;
+
   /// No description provided for @resultsMatch.
   ///
   /// In en, this message translates to:

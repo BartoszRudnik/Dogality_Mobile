@@ -9,6 +9,7 @@ class FamilyQuizResult extends Equatable {
     required this.matches,
     required this.conflicts,
     required this.generatedAt,
+    this.scoringVersion = 1,
   });
 
   final String sessionId;
@@ -16,6 +17,7 @@ class FamilyQuizResult extends Equatable {
   final List<FamilyQuizBreedMatch> matches;
   final List<FamilyQuizConflict> conflicts;
   final DateTime generatedAt;
+  final int scoringVersion;
 
   FamilyQuizBreedMatch? get topMatch => matches.isEmpty ? null : matches.first;
 
@@ -30,5 +32,6 @@ class FamilyQuizResult extends Equatable {
     matches,
     conflicts,
     generatedAt,
+    scoringVersion,
   ];
 }

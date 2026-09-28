@@ -76,6 +76,7 @@ class FamilyQuizSessionModel extends FamilyQuizSession {
               matches: result!.matches,
               conflicts: result!.conflicts,
               generatedAt: result!.generatedAt,
+              scoringVersion: result!.scoringVersion,
             ).toMap(),
     };
   }
