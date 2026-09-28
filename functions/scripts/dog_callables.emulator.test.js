@@ -1,0 +1,144 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const admin = require("firebase-admin");
+const {initializeApp: initializeClientApp, deleteApp} = require("firebase/app");
+const {getAuth, connectAuthEmulator, signInAnonymously} = require("firebase/auth");
+
+const projectId = "demo-dogality-dog-callables";
+admin.initializeApp({projectId});
+const db = admin.firestore();
+const client = initializeClientApp({projectId, apiKey: "demo-key", appId: "demo-app"});
+const auth = getAuth(client);
+
+const authHost = process.env.FIREBASE_AUTH_EMULATOR_HOST || "127.0.0.1:9099";
+const functionsHost = process.env.FIREBASE_FUNCTIONS_EMULATOR_HOST || "127.0.0.1:5001";
+connectAuthEmulator(auth, `http://${authHost}`, {disableWarnings: true});
+
+let uid;
+let firstDogId;
+
+test.before(async () => {
+  const credential = await signInAnonymously(auth);
+  uid = credential.user.uid;
+  await db.collection("users").doc(uid).set({createdAt: admin.firestore.Timestamp.now()});
+});
+
+test.after(async () => {
+  await deleteApp(client);
+  await admin.app().delete();
+});
+
+function profile(isConsidering = false) {
+  return {
+    breedId: "breed-1", breedName: "Breed", name: "Luna",
+    breedImageEndpointUrl: "", birthDateMs: null, approximateAge: null,
+    matchPercent: null, quizSessionId: null, trainingFocus: "recall",
+    isConsidering, ownerExperience: "some", dailyTrainingMinutes: 10,
+    homeEnvironment: "apartment",
+  };
+}
+
+async function expectCode(action, code) {
+  await assert.rejects(action, (error) => error.code === code);
+}
+
+async function call(name, data) {
+  const idToken = await auth.currentUser.getIdToken();
+  // The Functions emulator decodes, but does not verify, this test-only App
+  // Check token. Production verifies genuine App Check tokens separately.
+  const appCheck = [
+    Buffer.from(JSON.stringify({alg: "none", typ: "JWT"})).toString("base64url"),
+    Buffer.from(JSON.stringify({sub: "demo-app"})).toString("base64url"),
+    "signature",
+  ].join(".");
+  const response = await fetch(
+    `http://${functionsHost}/${projectId}/us-central1/${name}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
+        "X-Firebase-AppCheck": appCheck,
+      },
+      body: JSON.stringify({data}),
+    }
+  );
+  const body = await response.json();
+  if (!response.ok) {
+    const error = new Error(body.error?.message || `HTTP ${response.status}`);
+    error.code = String(body.error?.status || "UNKNOWN").toLowerCase()
+      .replaceAll("_", "-");
+    throw error;
+  }
+  return body.result;
+}
+
+test("callable saves first dog and replays the same request", async () => {
+  const payload = {requestId: "callable_first_123", profile: profile()};
+  const first = await call("saveMyDogProfile", payload);
+  const retry = await call("saveMyDogProfile", payload);
+  firstDogId = first.dogId;
+  assert.equal(firstDogId, retry.dogId);
+  assert.equal(retry.replayed, true);
+});
+
+test("callable rejects second dog, allows considering, blocks conversion", async () => {
+  await expectCode(
+    () => call("saveMyDogProfile", {requestId: "callable_second_123", profile: profile()}),
+    "failed-precondition"
+  );
+  const considering = await call("saveMyDogProfile", {
+    requestId: "callable_considering_123",
+    profile: profile(true),
+  });
+  await expectCode(
+    () => call("saveMyDogProfile", {
+      requestId: "callable_conversion_123",
+      dogId: considering.dogId,
+      profile: profile(),
+    }),
+    "failed-precondition"
+  );
+});
+
+test("training callable rejects forged sessions and paid plan without Premium", async () => {
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId, sessionId: "forged_123", planCategory: "recall",
+    }),
+    "invalid-argument"
+  );
+  const catalog = require("../lib/data/training_catalog.json");
+  const paid = catalog.plans.find((plan) => !plan.isFree);
+  assert.ok(paid);
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: paid.sessions[0],
+      planCategory: paid.category,
+      planId: paid.id,
+    }),
+    "permission-denied"
+  );
+});
+
+test("Premium allows paid training, and retry earns no further XP", async () => {
+  const catalog = require("../lib/data/training_catalog.json");
+  const paid = catalog.plans.find((plan) => !plan.isFree);
+  await db.collection("users").doc(uid).collection("premium_status")
+    .doc("my_dogs").set({
+      isActive: true,
+      expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + 60_000),
+    });
+  const payload = {
+    dogId: firstDogId,
+    sessionId: paid.sessions[0],
+    planCategory: paid.category,
+    planId: paid.id,
+  };
+  const first = await call("completeDogTrainingSession", payload);
+  const retry = await call("completeDogTrainingSession", payload);
+  assert.ok(first.xpGained > 0);
+  assert.equal(retry.xpGained, 0);
+  assert.equal(retry.newXp, first.newXp);
+});
