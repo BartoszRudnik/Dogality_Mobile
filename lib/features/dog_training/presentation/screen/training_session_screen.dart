@@ -12,6 +12,7 @@ class TrainingSessionScreen extends StatelessWidget {
     required this.title,
     required this.session,
     required this.planCategory,
+    required this.planId,
     required this.dog,
     this.isPreview = false,
     super.key,
@@ -20,6 +21,7 @@ class TrainingSessionScreen extends StatelessWidget {
   final String title;
   final TrainingSession session;
   final String planCategory;
+  final String planId;
   final DogProfile dog;
   final bool isPreview;
 
@@ -130,7 +132,7 @@ class TrainingSessionScreen extends StatelessWidget {
                                 } else if (state.isLastStep) {
                                   await context
                                       .read<TrainingSessionCubit>()
-                                      .finish(planCategory);
+                                      .finish(planCategory, planId);
                                 } else {
                                   await context
                                       .read<TrainingSessionCubit>()

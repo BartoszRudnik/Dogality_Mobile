@@ -440,6 +440,7 @@ class _DogDetailsContent extends HookWidget {
           session: todaysSession ?? plan.sessions.first,
           dogProfile: dog,
           planCategory: plan.category,
+          planId: plan.id,
           isPreview: dog.isConsidering,
         ),
         settings: const RouteSettings(name: 'TrainingSessionPage'),
