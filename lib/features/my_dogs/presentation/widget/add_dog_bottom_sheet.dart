@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/my_dogs/data/datasource/dog_save_request_store.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
@@ -17,7 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:uuid/uuid.dart';
 
 class AddDogBottomSheet extends HookWidget {
   const AddDogBottomSheet({
@@ -44,10 +44,7 @@ class AddDogBottomSheet extends HookWidget {
       text: existingDog?.name ?? '',
     );
     final formKey = useMemoized(GlobalKey<FormState>.new);
-    // Reuse this ID on a retry if the Function committed but its response was
-    // lost while the sheet stayed open.
-    final saveRequestId = useState(const Uuid().v4());
-    final lastSaveFingerprint = useRef<String?>(null);
+    const saveRequestStore = DogSaveRequestStore();
 
     final step = useState(1);
     final selectedBreedId = useState<String?>(
@@ -118,6 +115,7 @@ class AddDogBottomSheet extends HookWidget {
     Future<void> save() async {
       final navigator = Navigator.of(context);
       final userId = context.read<AuthCubit>().state.user.id;
+      final dogProfileCubit = context.read<DogProfileCubit>();
 
       if (trainingFocus.value == null) {
         saveError.value = context.l10n.addDogFocusRequired;
@@ -137,18 +135,17 @@ class AddDogBottomSheet extends HookWidget {
         dailyTrainingMinutes.value,
         homeEnvironment.value,
       ]);
-      if (lastSaveFingerprint.value != null &&
-          lastSaveFingerprint.value != fingerprint) {
-        saveRequestId.value = const Uuid().v4();
-      }
-      lastSaveFingerprint.value = fingerprint;
-
       isSaving.value = true;
       saveError.value = null;
       requiresPremium.value = false;
       try {
-        final didSave = await context.read<DogProfileCubit>().saveDog(
-          requestId: saveRequestId.value,
+        final requestId = await saveRequestStore.requestIdFor(
+          userId: userId,
+          dogId: existingDog?.id,
+          fingerprint: fingerprint,
+        );
+        final didSave = await dogProfileCubit.saveDog(
+          requestId: requestId,
           userId: userId,
           breedId: selectedBreedId.value!,
           breedName: displayedBreedName!,
@@ -163,8 +160,18 @@ class AddDogBottomSheet extends HookWidget {
           homeEnvironment: homeEnvironment.value,
           existingDog: existingDog,
         );
-        if (didSave && context.mounted) {
-          navigator.pop();
+        if (didSave) {
+          try {
+            await saveRequestStore.clear(
+              userId: userId,
+              dogId: existingDog?.id,
+              requestId: requestId,
+            );
+          } on Exception catch (_) {
+            // The profile is saved; a stale retry key is safer than reopening
+            // the sheet and suggesting that the operation failed.
+          }
+          if (context.mounted) navigator.pop();
         }
         if (!didSave && context.mounted) {
           final state = context.read<DogProfileCubit>().state;
