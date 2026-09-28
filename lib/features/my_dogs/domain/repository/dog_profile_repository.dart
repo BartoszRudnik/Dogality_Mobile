@@ -7,7 +7,10 @@ import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 
 abstract class DogProfileRepository {
   Stream<List<DogProfile>> watchDogProfiles(String userId);
-  Future<Result<DogProfile, AppFailure>> saveDogProfile(DogProfile profile);
+  Future<Result<DogProfile, AppFailure>> saveDogProfile(
+    DogProfile profile, {
+    required String requestId,
+  });
   Future<Result<void, AppFailure>> deleteDogProfile(
     String userId,
     String dogId,
@@ -22,6 +25,7 @@ abstract class DogProfileRepository {
     String sessionId,
     String userId,
     String planCategory,
+    String planId,
   );
   Stream<DogProfile> watchDog(String dogId, String userId);
 }

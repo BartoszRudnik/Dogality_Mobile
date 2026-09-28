@@ -14,6 +14,7 @@ abstract class DogRemoteDataSource {
     required String dogId,
     required String sessionId,
     required String planCategory,
+    required String planId,
   });
 
   Stream<DogProfile> watchDog({
@@ -25,7 +26,10 @@ abstract class DogRemoteDataSource {
     required String userId,
   });
 
-  Future<DogProfile> saveDogProfile(DogProfile profile);
+  Future<DogProfile> saveDogProfile(
+    DogProfile profile, {
+    required String requestId,
+  });
 
   Future<void> deleteDogProfile({
     required String userId,
@@ -71,6 +75,7 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
     required String dogId,
     required String sessionId,
     required String planCategory,
+    required String planId,
   }) async {
     final response = await _functions
         .httpsCallable('completeDogTrainingSession')
@@ -78,6 +83,7 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
           'dogId': dogId,
           'sessionId': sessionId,
           'planCategory': planCategory,
+          'planId': planId,
         });
     final data = response.data;
     final newXp = (data['newXp'] as num).toInt();
@@ -116,41 +122,37 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
   }
 
   @override
-  Future<DogProfile> saveDogProfile(DogProfile profile) async {
-    final model = DogProfileModel(
-      id: profile.id,
-      userId: profile.userId,
-      breedId: profile.breedId,
-      breedName: profile.breedName,
-      name: profile.name,
-      photoUrl: profile.photoUrl,
-      birthDate: profile.birthDate,
-      approximateAge: profile.approximateAge,
-      matchPercent: profile.matchPercent,
-      quizSessionId: profile.quizSessionId,
-      createdAt: profile.createdAt,
-      breedImageEndpointUrl: profile.breedImageEndpointUrl,
-      completedSessionIds: profile.completedSessionIds,
-      currentStreak: profile.currentStreak,
-      longestStreak: profile.longestStreak,
-      lastSessionDate: profile.lastSessionDate,
-      xp: profile.xp,
-      behaviorScores: profile.behaviorScores,
-      trainingFocus: profile.trainingFocus,
-      isConsidering: profile.isConsidering,
-      ownerExperience: profile.ownerExperience,
-      dailyTrainingMinutes: profile.dailyTrainingMinutes,
-      homeEnvironment: profile.homeEnvironment,
-    );
-
-    final docRef = profile.id.isEmpty
-        ? _dogsCollection(profile.userId).doc()
-        : _dogDoc(userId: profile.userId, dogId: profile.id);
-
-    await docRef.set(model.toFirestore(), SetOptions(merge: true));
+  Future<DogProfile> saveDogProfile(
+    DogProfile profile, {
+    required String requestId,
+  }) async {
+    final response = await _functions
+        .httpsCallable('saveMyDogProfile')
+        .call<Map<String, dynamic>>({
+          'requestId': requestId,
+          if (profile.id.isNotEmpty) 'dogId': profile.id,
+          'profile': {
+            'breedId': profile.breedId,
+            'breedName': profile.breedName,
+            'name': profile.name,
+            'breedImageEndpointUrl': profile.breedImageEndpointUrl,
+            'birthDateMs': profile.birthDate?.millisecondsSinceEpoch,
+            'approximateAge': profile.approximateAge,
+            'matchPercent': profile.matchPercent,
+            'quizSessionId': profile.quizSessionId,
+            'trainingFocus': profile.trainingFocus,
+            'isConsidering': profile.isConsidering,
+            'ownerExperience': profile.ownerExperience,
+            'dailyTrainingMinutes': profile.dailyTrainingMinutes,
+            'homeEnvironment': profile.homeEnvironment,
+          },
+        });
+    final data = response.data;
+    final dogId = data['dogId'] as String;
+    final createdAtMs = (data['createdAtMs'] as num).toInt();
 
     return DogProfileModel(
-      id: docRef.id,
+      id: dogId,
       userId: profile.userId,
       breedId: profile.breedId,
       breedName: profile.breedName,
@@ -160,7 +162,7 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
       approximateAge: profile.approximateAge,
       matchPercent: profile.matchPercent,
       quizSessionId: profile.quizSessionId,
-      createdAt: profile.createdAt,
+      createdAt: DateTime.fromMillisecondsSinceEpoch(createdAtMs),
       breedImageEndpointUrl: profile.breedImageEndpointUrl,
       completedSessionIds: profile.completedSessionIds,
       currentStreak: profile.currentStreak,

@@ -50,10 +50,12 @@ class DogProfileSaving extends DogProfileState {
 class DogProfileError extends DogProfileState {
   const DogProfileError({
     required this.message,
+    this.requiresPremium = false,
   });
 
   final String message;
+  final bool requiresPremium;
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message, requiresPremium];
 }
