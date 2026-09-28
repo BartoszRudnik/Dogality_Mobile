@@ -14,7 +14,8 @@
     "test:firestore-rules": "firebase emulators:exec --config ../firebase.json --project demo-dogality-family-quiz-rules --only firestore \"node --test scripts/firestore_family_quiz_rules.test.js\"",
     "test:dog-catalog": "npm run build && node --test scripts/training_catalog.test.js",
     "test:dog-service": "npm run build && firebase emulators:exec --config ../firebase.dog-emulator.json --project demo-dogality-dog-access --only firestore \"node --test scripts/dog_profile_service.emulator.test.js\"",
-    "test:dog-callables": "npm run build && firebase emulators:exec --config ../firebase.dog-emulator.json --project demo-dogality-dog-callables --only auth,firestore,functions \"node --test scripts/dog_callables.emulator.test.js\""
+    "test:dog-callables": "npm run build && firebase emulators:exec --config ../firebase.dog-emulator.json --project demo-dogality-dog-callables --only auth,firestore,functions \"node --test scripts/dog_callables.emulator.test.js\"",
+    "test:dog-rules": "firebase emulators:exec --config ../firebase.dog-emulator.json --project demo-dogality-dog-rules --only firestore \"node --test scripts/firestore_dog_rules.test.js\""
   },
   "engines": {
     "node": "24"
