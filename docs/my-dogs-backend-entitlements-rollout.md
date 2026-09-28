@@ -18,10 +18,12 @@ Firestore rule tightening. The first two are compatible with existing builds.
 4. Only after old builds are no longer expected to add dogs (or a compatible
    mandatory update is in place), harden `firestore.rules` for `dogs/{dogId}`:
    deny client create; limit client update to `photoUrl`, `photoPath`, and
-   `updatedAt`; keep owner read/delete. Add emulator rules tests that a client
-   cannot create another dog, toggle `isConsidering`, or alter progress, but
-   can update its own photo. Deploy rules separately, then verify those cases
-   against production with test accounts.
+   `updatedAt`; keep owner read/delete. In the same gated stage, require
+   `planId` in `completeDogTrainingSession` so the server verifies the session
+   against the named plan. Add emulator tests that a client cannot create
+   another dog, toggle `isConsidering`, alter progress, or complete a session
+   without the correct plan, but can update its own photo. Deploy the strict
+   Function before the rules, then verify both with production test accounts.
 
 Do not deploy the tightened rules during step 1: old installed builds still use
 direct Firestore profile writes, so that would abruptly break adding dogs.

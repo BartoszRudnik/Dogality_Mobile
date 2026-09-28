@@ -130,14 +130,15 @@ export const completeDogTrainingSession = onCall(
       dogId.length > 128 ||
       sessionId.length === 0 ||
       sessionId.length > 128 ||
-      (planId !== undefined &&
-        (typeof planId !== "string" || planId.length === 0 || planId.length > 128))
+      typeof planId !== "string" ||
+      planId.length === 0 ||
+      planId.length > 128
     ) {
       throw new HttpsError("invalid-argument", "Invalid training session.");
     }
 
-    // Older clients send only category. The approved catalog still determines
-    // the actual plan, session membership, category, and Premium requirement.
+    // After the compatible app rollout, every completion must name its plan.
+    // The catalog, not client claims, determines membership and paid access.
     const approved = approvedTrainingSession(sessionId, planCategory, planId);
     const scoreKey = approved && trainingScoreKey(approved.category);
     if (!approved || !scoreKey) {

@@ -28,11 +28,11 @@ for (const plan of catalog.plans) {
 export function approvedTrainingSession(
   sessionId: string,
   planCategory: string,
-  planId?: string
+  planId: string
 ): ApprovedTrainingSession | null {
   const session = sessions.get(sessionId);
   if (!session || session.category !== planCategory) return null;
-  if (planId !== undefined && session.planId !== planId) return null;
+  if (session.planId !== planId) return null;
   return session;
 }
 

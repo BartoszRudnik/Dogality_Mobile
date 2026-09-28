@@ -37,8 +37,9 @@ test("backend approves exactly the sessions in the shipped app catalog", () => {
 });
 
 test("forged IDs and mismatched plans or categories cannot earn progress", () => {
-  assert.equal(approvedTrainingSession("not_a_real_session", "recall"), null);
-  assert.equal(approvedTrainingSession("recall_001", "leash"), null);
+  assert.equal(approvedTrainingSession("not_a_real_session", "recall", "recall_basic"), null);
+  assert.equal(approvedTrainingSession("recall_001", "leash", "recall_basic"), null);
+  assert.equal(approvedTrainingSession("recall_001", "recall"), null);
   assert.equal(approvedTrainingSession("recall_001", "recall", "focus_basic"), null);
   assert.deepEqual(approvedTrainingSession("recall_001", "recall", "recall_basic"), {
     planId: "recall_basic",
@@ -46,7 +47,7 @@ test("forged IDs and mismatched plans or categories cannot earn progress", () =>
     isFree: true,
     sessionId: "recall_001",
   });
-  assert.equal(approvedTrainingSession("greetings_001", "behavior")?.isFree, false);
+  assert.equal(approvedTrainingSession("greetings_001", "behavior", "calm_greetings")?.isFree, false);
 });
 
 test("only a webhook-confirmed and unexpired Premium status grants access", () => {
