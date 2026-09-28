@@ -135,13 +135,43 @@ test("confirmed Premium allows a second dog and Considering conversion", async (
 });
 
 test("training callable rejects forged sessions and paid plan without Premium", async () => {
+  const catalog = require("../lib/data/training_catalog.json");
+  const free = catalog.plans.find((plan) => plan.isFree);
+  assert.ok(free);
   await expectCode(
     () => call("completeDogTrainingSession", {
       dogId: firstDogId, sessionId: "forged_123", planCategory: "recall",
     }),
     "invalid-argument"
   );
-  const catalog = require("../lib/data/training_catalog.json");
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId, sessionId: free.sessions[0],
+    }),
+    "invalid-argument"
+  );
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: free.sessions[0],
+      planCategory: free.category,
+      planId: "another_plan",
+    }),
+    "invalid-argument"
+  );
+  const trainingConsidering = await call("saveMyDogProfile", {
+    requestId: "callable_training_considering_123",
+    profile: profile(true),
+  });
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: trainingConsidering.dogId,
+      sessionId: free.sessions[0],
+      planCategory: free.category,
+      planId: free.id,
+    }),
+    "permission-denied"
+  );
   const paid = catalog.plans.find((plan) => !plan.isFree);
   assert.ok(paid);
   await expectCode(
@@ -174,4 +204,24 @@ test("Premium allows paid training, and retry earns no further XP", async () => 
   assert.ok(first.xpGained > 0);
   assert.equal(retry.xpGained, 0);
   assert.equal(retry.newXp, first.newXp);
+});
+
+test("simultaneous completion requests award XP only once", async () => {
+  const catalog = require("../lib/data/training_catalog.json");
+  const free = catalog.plans.find((plan) => plan.isFree);
+  const payload = {
+    dogId: firstDogId,
+    sessionId: free.sessions[1],
+    planCategory: free.category,
+    planId: free.id,
+  };
+  const results = await Promise.all([
+    call("completeDogTrainingSession", payload),
+    call("completeDogTrainingSession", payload),
+  ]);
+  assert.equal(results.filter((result) => result.xpGained > 0).length, 1);
+  assert.equal(results.filter((result) => result.xpGained === 0).length, 1);
+  const dog = await db.collection("users").doc(uid).collection("dogs")
+    .doc(firstDogId).get();
+  assert.equal(dog.data().completedSessionIds.filter((id) => id === payload.sessionId).length, 1);
 });
