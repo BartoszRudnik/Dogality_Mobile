@@ -64,3 +64,7 @@
 - Spanisch, Französisch, Deutsch und Polnisch sind jetzt in der App, den Quizzen, dem Rassenkatalog und den Trainingsplänen verfügbar.
 - Bereits freigeschaltete KI-Berichte kannst du in einer anderen Sprache öffnen, ohne weiteres Guthaben zu verbrauchen.
 - Die Sprachauswahl bleibt zuverlässiger erhalten; Probleme beim Laden von Berichten oder Vergleichen lassen sich leichter beheben.
+
+## v1.0.11
+- Hundeprofile lassen sich zuverlässiger hinzufügen und bearbeiten; abgeschlossene Trainingseinheiten werden zuverlässiger gespeichert.
+- Käufe werden beim Hinzufügen weiterer Hunde und beim Start von Premium-Training zuverlässiger geprüft.
