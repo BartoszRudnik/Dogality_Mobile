@@ -16,6 +16,7 @@ connectAuthEmulator(auth, `http://${authHost}`, {disableWarnings: true});
 
 let uid;
 let firstDogId;
+let consideringDogId;
 
 test.before(async () => {
   const credential = await signInAnonymously(auth);
@@ -91,10 +92,42 @@ test("callable rejects second dog, allows considering, blocks conversion", async
     requestId: "callable_considering_123",
     profile: profile(true),
   });
+  consideringDogId = considering.dogId;
   await expectCode(
     () => call("saveMyDogProfile", {
       requestId: "callable_conversion_123",
       dogId: considering.dogId,
+      profile: profile(),
+    }),
+    "failed-precondition"
+  );
+});
+
+test("confirmed Premium allows a second dog and Considering conversion", async () => {
+  const premiumRef = db.collection("users").doc(uid).collection("premium_status")
+    .doc("my_dogs");
+  await premiumRef.set({
+    isActive: true,
+    expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + 60_000),
+  });
+  const second = await call("saveMyDogProfile", {
+    requestId: "callable_second_123",
+    profile: profile(),
+  });
+  assert.ok(second.dogId);
+  const converted = await call("saveMyDogProfile", {
+    requestId: "callable_conversion_123",
+    dogId: consideringDogId,
+    profile: profile(),
+  });
+  assert.equal(converted.dogId, consideringDogId);
+  await premiumRef.set({
+    isActive: true,
+    expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() - 60_000),
+  });
+  await expectCode(
+    () => call("saveMyDogProfile", {
+      requestId: "callable_third_123",
       profile: profile(),
     }),
     "failed-precondition"
