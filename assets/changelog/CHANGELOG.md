@@ -64,3 +64,7 @@
 - Added Spanish, French, German and Polish across the app, quizzes, breed catalog and training plans.
 - Unlocked AI reports can be opened in another language without spending another credit.
 - Improved language persistence and recovery when a report or comparison cannot be loaded.
+
+## v1.0.11
+- Improved reliability when adding and editing dog profiles and recording completed training sessions.
+- Improved purchase checks when adding more dogs or starting premium training.
