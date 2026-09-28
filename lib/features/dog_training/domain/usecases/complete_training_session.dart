@@ -13,12 +13,14 @@ class CompleteTrainingSession {
     required String sessionId,
     required String userId,
     required String planCategory,
+    required String planId,
   }) {
     return repository.completeSession(
       dogId,
       sessionId,
       userId,
       planCategory,
+      planId,
     );
   }
 }

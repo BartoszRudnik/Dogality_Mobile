@@ -452,12 +452,13 @@ Future<void> initInjectionContainer() async {
       (session, dogProfile) => TrainingSessionCubit(
         analyticsService: sl(),
         session: session,
-        onComplete: (sessionId, planCategory) async {
+        onComplete: (sessionId, planCategory, planId) async {
           final result = await sl<CompleteTrainingSession>().call(
             dogId: dogProfile.id,
             sessionId: sessionId,
             userId: dogProfile.userId,
             planCategory: planCategory,
+            planId: planId,
           );
 
           return result;
