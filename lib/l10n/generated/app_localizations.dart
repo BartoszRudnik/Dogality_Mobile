@@ -2515,11 +2515,65 @@ abstract class AppLocalizations {
   /// **'{days}-day routine preview'**
   String trainingRoutinePreview(int days);
 
+  /// No description provided for @trainingRoutineLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day routine'**
+  String trainingRoutineLength(int days);
+
   /// No description provided for @trainingSessionsCompleted.
   ///
   /// In en, this message translates to:
   /// **'{completed}/{total} sessions completed'**
   String trainingSessionsCompleted(int completed, int total);
+
+  /// No description provided for @trainingPlanFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine complete — you can repeat a session anytime'**
+  String get trainingPlanFinished;
+
+  /// No description provided for @trainingUnlockRoutineDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all {days} days of this routine and the full training library'**
+  String trainingUnlockRoutineDays(int days);
+
+  /// No description provided for @trainingNextGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Next goal: {title}'**
+  String trainingNextGoal(Object title);
+
+  /// No description provided for @trainingExploreRoutineDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore this breed’s {days}-day routine'**
+  String trainingExploreRoutineDays(int days);
+
+  /// No description provided for @trainingYourPlanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {days}-day plan'**
+  String trainingYourPlanDays(int days);
+
+  /// No description provided for @trainingDogPlanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName}’s {days}-day plan: {focus}'**
+  String trainingDogPlanDays(Object dogName, int days, Object focus);
+
+  /// No description provided for @trainingFreePlanCompletedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName} completed a free {days}-day routine! 🎉'**
+  String trainingFreePlanCompletedDays(Object dogName, int days);
+
+  /// No description provided for @trainingUnlockForDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Next for {dogName}'**
+  String trainingUnlockForDog(Object dogName);
 
   /// No description provided for @familyQuizParticipantWaitingStatus.
   ///
@@ -4115,7 +4169,7 @@ abstract class AppLocalizations {
   /// No description provided for @myDogsSetFirstFocus.
   ///
   /// In en, this message translates to:
-  /// **'Set your first 7-day training focus'**
+  /// **'Choose your first training focus'**
   String get myDogsSetFirstFocus;
 
   /// No description provided for @myDogsTodayFocus.

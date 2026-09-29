@@ -132,7 +132,7 @@ class _DogDetailsContent extends HookWidget {
           final todaysPlan = loaded.todaysPlan;
           final nextSession = loaded.nextSession;
           final nextPremiumPlan = loaded.plans.firstWhereOrNull(
-            (plan) => !plan.isFree,
+            (plan) => !plan.isFree && !loaded.isPlanCompleted(plan),
           );
           final hasPremiumAccess = context.select<PremiumCubit, bool>(
             (cubit) => cubit.state.hasAccess,
@@ -235,16 +235,23 @@ class _DogDetailsContent extends HookWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        loaded.trainingFocus == null
+                        todaysPlan == null
+                            ? context.l10n.myDogsTrainingPlan
+                            : loaded.trainingFocus == null
                             ? dog.isConsidering
-                                  ? context.l10n.trainingExploreSevenDayRoutine
-                                  : context.l10n.trainingYourSevenDayPlan
+                                  ? context.l10n.trainingExploreRoutineDays(
+                                      todaysPlan.sessions.length,
+                                    )
+                                  : context.l10n.trainingYourPlanDays(
+                                      todaysPlan.sessions.length,
+                                    )
                             : dog.isConsidering
                             ? context.l10n.trainingExploreFocus(
                                 _focusLabel(context, loaded.trainingFocus!),
                               )
-                            : context.l10n.trainingDogSevenDayPlan(
+                            : context.l10n.trainingDogPlanDays(
                                 dog.name,
+                                todaysPlan.sessions.length,
                                 _focusLabel(context, loaded.trainingFocus!),
                               ),
                         style: theme.textTheme.titleLarge,
@@ -256,6 +263,7 @@ class _DogDetailsContent extends HookWidget {
                           plan: todaysPlan,
                           sessionTitle: nextSession?.title,
                           day: nextSession?.day,
+                          completedDays: loaded.completedDaysInActivePlan,
                           isCompleted: loaded.activePlanCompleted,
                           onTap: () => _openPlanSession(
                             context: context,
@@ -279,6 +287,10 @@ class _DogDetailsContent extends HookWidget {
                                   source: 'training_plan',
                                   dogName: dog.name,
                                   nextPlanTitle: todaysPlan.title,
+                                  nextSessionTitle:
+                                      nextSession?.title ??
+                                      todaysPlan.sessions.first.title,
+                                  planDays: todaysPlan.sessions.length,
                                 ),
                               ),
                             );
@@ -298,8 +310,7 @@ class _DogDetailsContent extends HookWidget {
                       else
                         const DogDetailsEmptyTrainingState(),
 
-                      if (loaded.activePlanCompleted &&
-                          todaysPlan?.isFree == true &&
+                      if (loaded.completedFreePlan != null &&
                           !hasPremiumAccess &&
                           nextPremiumPlan != null) ...[
                         const SizedBox(height: 12),
@@ -310,8 +321,9 @@ class _DogDetailsContent extends HookWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  context.l10n.trainingFreePlanCompleted(
+                                  context.l10n.trainingFreePlanCompletedDays(
                                     dog.name,
+                                    loaded.completedFreePlan!.sessions.length,
                                   ),
                                   style: theme.textTheme.titleMedium,
                                 ),
@@ -319,6 +331,12 @@ class _DogDetailsContent extends HookWidget {
                                 Text(
                                   context.l10n.trainingKeepMomentum(
                                     nextPremiumPlan.title,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  context.l10n.trainingUnlockRoutineDays(
+                                    nextPremiumPlan.sessions.length,
                                   ),
                                 ),
                                 const SizedBox(height: 12),
@@ -336,6 +354,12 @@ class _DogDetailsContent extends HookWidget {
                                           source: 'free_plan_completed',
                                           dogName: dog.name,
                                           nextPlanTitle: nextPremiumPlan.title,
+                                          nextSessionTitle: nextPremiumPlan
+                                              .sessions
+                                              .first
+                                              .title,
+                                          planDays:
+                                              nextPremiumPlan.sessions.length,
                                         ),
                                       ),
                                     );
@@ -392,6 +416,8 @@ class _DogDetailsContent extends HookWidget {
                                     source: 'training_plan',
                                     dogName: dog.name,
                                     nextPlanTitle: plan.title,
+                                    nextSessionTitle: plan.sessions.first.title,
+                                    planDays: plan.sessions.length,
                                   ),
                                 ),
                               );
