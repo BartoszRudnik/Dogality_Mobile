@@ -242,6 +242,7 @@ void main() {
     expect(plans, isNotEmpty, reason: 'Training plan list is empty.');
 
     final ids = <String>{};
+    final sessionIds = <String>{};
     for (final item in plans) {
       final plan = item as Map<String, dynamic>;
       final id = plan['id'] as String;
@@ -253,35 +254,24 @@ void main() {
       expect(plan['sessions'], isA<List<dynamic>>());
 
       final sessions = plan['sessions'] as List<dynamic>;
-      expect(sessions, isNotEmpty, reason: '$id has no training sessions.');
+      expect(sessions, hasLength(7), reason: '$id must be a real 7-day plan.');
 
-      for (final session in sessions) {
+      for (var index = 0; index < sessions.length; index++) {
+        final session = sessions[index];
         final value = session as Map<String, dynamic>;
         expect(value['id'], isA<String>());
-        expect(value['day'], isA<int>());
+        final sessionId = value['id'] as String;
+        expect(
+          sessionIds.add(sessionId),
+          isTrue,
+          reason: 'Duplicate training session ID: $sessionId',
+        );
+        expect(value['day'], index + 1, reason: '$id day order');
         expect(value['title'], isA<String>());
         expect(value['tip'], isA<String>());
         expect(value['steps'], isA<List<dynamic>>());
         expect(value['steps'], isNotEmpty);
       }
-    }
-
-    for (final planId in const [
-      'leash_pulling_basic',
-      'recall_basic',
-      'focus_basic',
-      'quiet_home_basics',
-      'confidence_basics',
-    ]) {
-      final plan = plans.cast<Map<String, dynamic>>().firstWhere(
-        (plan) => plan['id'] == planId,
-      );
-      final days = (plan['sessions'] as List<dynamic>)
-          .cast<Map<String, dynamic>>()
-          .map((session) => session['day'] as int)
-          .toList();
-
-      expect(days, List<int>.generate(7, (index) => index + 1));
     }
   });
 

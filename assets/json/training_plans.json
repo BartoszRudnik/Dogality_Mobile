@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "plans": [
         {
             "id": "leash_pulling_basic",
@@ -415,6 +415,50 @@
                         "If they break — close door, reset, try again.",
                         "Repeat 8 times until the sit at the door becomes automatic."
                     ]
+                },
+                {
+                    "id": "greetings_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Ask a familiar person to approach slowly; reward four paws on the floor before contact.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "greetings_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Repeat greetings with a brief pause before the person pets your dog; step back if they jump.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "greetings_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice at a different doorway with the same calm helper and an easy distance.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "greetings_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Rehearse one real greeting on leash; invite contact only while paws stay down.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -479,6 +523,50 @@
                         "Repeat until neutral.",
                         "Finally, put on coat, pick up keys, step outside for 30 seconds, return.",
                         "Treat generously when you return — for being calm, not for the reunion itself."
+                    ]
+                },
+                {
+                    "id": "separation_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Touch the door handle and return before any distress; reward relaxed behavior.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "separation_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Try a very brief absence only if your dog stays relaxed; do not increase time after stress.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "separation_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Repeat the easiest calm departure in another room; keep the door open if needed.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "separation_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Practice a normal leaving cue followed by a comfortable, brief return; seek qualified help for panic.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -545,6 +633,50 @@
                         "If they cannot stop — reduce the intensity of the trigger.",
                         "8 successful 'quiet' responses = session done."
                     ]
+                },
+                {
+                    "id": "barking_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Notice a low-intensity trigger; reward a pause in barking without moving closer.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "barking_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Ask for quiet once, then reward a slightly longer calm pause; avoid repeating the cue.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "barking_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice near a different window or door with more distance from the trigger.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "barking_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: During a normal household sound, reward the first quiet moment; reduce exposure if your dog cannot settle.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -609,6 +741,50 @@
                         "If your dog leaves, calmly reset and start again.",
                         "Practice while you read, work, or drink coffee.",
                         "Finish after 3 successful calm minutes."
+                    ]
+                },
+                {
+                    "id": "mat_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Sit beside the mat with a quiet distraction; reward your dog for choosing to stay on it.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "mat_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Space rewards a little farther apart while your dog remains comfortable on the mat.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "mat_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Move the same mat to another quiet room and reward the first relaxed lie-down.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "mat_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Use the mat during a short real household task; invite breaks when your dog chooses to leave.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -675,6 +851,50 @@
                         "Release them through only when they stay calm.",
                         "Repeat 10 times at different doors."
                     ]
+                },
+                {
+                    "id": "impulse_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Place a treat on an open palm; close your hand if your dog lunges and reward a pause.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "impulse_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Wait briefly before lowering the food bowl; release your dog before frustration builds.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "impulse_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice a short pause at a different safe doorway while your dog is on leash.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "impulse_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Use one everyday choice, such as a toy or doorway, to reward a voluntary pause.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -739,6 +959,50 @@
                         "Repeat until your dog reliably backs off from the floor item.",
                         "Add the cue 'leave it' once the pattern is clear.",
                         "Practice 12 successful reps."
+                    ]
+                },
+                {
+                    "id": "leaveit_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Place a low-value item on the floor under your foot; reward turning away from your other hand.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "leaveit_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Leave the covered item visible a little longer; reward your dog for checking in with you.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "leaveit_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice with a different safe object indoors; keep your foot ready to block access.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "leaveit_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: On a quiet walk, cue leave it for a harmless object at a distance, then move away together.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -805,6 +1069,50 @@
                         "Reward the best calm exits heavily.",
                         "Practice with front door, yard gate, and crate if possible."
                     ]
+                },
+                {
+                    "id": "door_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Have a helper move quietly behind the door; reward a pause before opening it.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "door_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Open the door slightly wider while your leashed dog waits; release before patience runs out.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "door_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice at another safe doorway, keeping the leash loose and the exit controlled.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "door_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Before a normal walk, ask for one calm pause and release your dog through the door.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -870,6 +1178,50 @@
                         "If your dog gets stuck, go back to easier object trades.",
                         "Practice 8 successful drops."
                     ]
+                },
+                {
+                    "id": "dropit_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Offer a second low-value toy while your dog holds the first; reward the release and return the original.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "dropit_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Say drop once during calm play, then offer a trade; wait without pulling the toy.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "dropit_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Try a different safe toy in another room, starting with an easy trade.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "dropit_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: In a normal play session, ask for one drop, reward generously, then resume the game.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -934,6 +1286,50 @@
                         "Avoid crowded or noisy places for now.",
                         "Leave while your dog still feels comfortable.",
                         "Celebrate calm bravery, not forced exposure."
+                    ]
+                },
+                {
+                    "id": "confidence_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Offer a new safe surface near a familiar area; reward any voluntary look or approach.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "confidence_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Let your dog explore one object at their own pace, with an easy route away.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "confidence_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Visit another quiet spot for a short sniffing walk; turn back at the first stress signals.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "confidence_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Let your dog choose one safe new path during a normal walk and celebrate curiosity.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -1001,6 +1397,50 @@
                         "Keep the leash loose and your voice neutral.",
                         "End after 6 calm passes."
                     ]
+                },
+                {
+                    "id": "passing_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Ask a helper to walk past at a comfortable distance; reward your dog for turning back to you.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "passing_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Repeat a few easy passes, rewarding before your dog fixates; increase distance if needed.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "passing_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Try a wider path in a different quiet place; make an arc around the passerby.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "passing_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: On a regular walk, choose one easy pass and reward recovery after the person is gone.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -1065,6 +1505,50 @@
                         "If your dog leaves early, calmly reset and make it easier.",
                         "Add a release word when finished.",
                         "End after 5 strong holds."
+                    ]
+                },
+                {
+                    "id": "place_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Send your dog to the place while you take one small step away; reward returning there.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "place_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Ask for a slightly longer comfortable stay, then release before your dog leaves on their own.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "place_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Move the same bed to another quiet room and reward going there on cue.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "place_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Use the place cue before a short household task; release and reward calm waiting.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -1131,6 +1615,50 @@
                         "Repeat 4 to 6 times, keeping every rep easy and quiet.",
                         "Finish before your dog shows stress. Success today means they stayed settled."
                     ]
+                },
+                {
+                    "id": "crate_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Offer a chew in the open crate or bed while you move one step away; never lock a distressed dog in.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "crate_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Try a slightly longer calm stay with the door open; stop before whining or escape attempts.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "crate_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Repeat the same easy routine in another quiet room; let your dog choose the resting spot.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "crate_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Before a normal short errand, rehearse only the calm departure routine; arrange care if alone time causes panic.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -1195,6 +1723,50 @@
                         "If your dog becomes restless, stand up, create space, and reset before trying again.",
                         "Keep the leash loose and your own energy calm.",
                         "Finish after 3 successful calm minutes in the real location."
+                    ]
+                },
+                {
+                    "id": "publicsettle_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Place the mat near a quiet entrance; reward relaxed observation of one passerby from a distance.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "publicsettle_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Stay for a few comfortable moments, rewarding calm and leaving before restlessness builds.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "publicsettle_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Try the mat at another low-traffic spot, farther from people than you think necessary.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "publicsettle_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: During a short real stop, reward your dog for resting on the mat and leave while they are still comfortable.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -1262,6 +1834,50 @@
                         "If the pass was messy, increase distance on the next rep instead of repeating the same mistake.",
                         "End after 5 calm pass-and-recover reps."
                     ]
+                },
+                {
+                    "id": "triggerleash_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Let your dog notice a mild trigger from afar, then reward walking with slack leash beside you.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "triggerleash_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Repeat a few short approaches only while the leash stays loose; turn away before pulling begins.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "triggerleash_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice on a wider path in a different quiet area; make space with a gentle arc.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "triggerleash_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: On your usual walk, choose one easy trigger and reward both a loose pass and recovery afterwards.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -1314,6 +1930,50 @@
                         "When they pause, sit, or lie down, calmly place another treat between their paws.",
                         "Keep the room boring and the rewards slow.",
                         "End after one minute of relaxed time on the mat."
+                    ]
+                },
+                {
+                    "id": "puppyfoundation_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Say your puppy’s name once near a mild distraction; reward the glance back to you.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "puppyfoundation_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Invite your puppy to follow for a few extra steps indoors, rewarding often and never pulling.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "puppyfoundation_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Repeat a short settle exercise in another safe room after a sniffing break.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "puppyfoundation_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: In a normal day, reward one voluntary check-in, one follow and one calm rest.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -1368,6 +2028,50 @@
                         "Keep the other toys out of sight until another day.",
                         "Notice which toy keeps your dog engaged longest."
                     ]
+                },
+                {
+                    "id": "enrichment_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Hide a few treats under an open towel; let your dog sniff them out without help.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "enrichment_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Offer two safe containers with food in one; let your dog choose and investigate at their pace.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "enrichment_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Repeat the food search in another safe room, removing anything your dog might swallow.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "enrichment_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Use a short sniffing game before a normal rest period; supervise all toys and containers.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -1420,6 +2124,50 @@
                         "If excitement rises, ask the person to step back out and make the next repetition easier.",
                         "Keep the visitor calm and the greeting brief.",
                         "Finish after 3 successful doorway greetings."
+                    ]
+                },
+                {
+                    "id": "fourpaws_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Approach with a familiar helper; reward paws on the floor before anyone reaches to pet.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "fourpaws_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Repeat calm greetings with a short pause; step away without scolding if your dog jumps.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "fourpaws_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice at another doorway with the same helper, starting farther away.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "fourpaws_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: During one real visitor greeting, use a leash or barrier and reward four paws before contact.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]
@@ -1474,6 +2222,50 @@
                         "Offer calm praise after safely exiting the car.",
                         "If your dog shows distress or motion sickness, stop progressing and speak with a vet."
                     ]
+                },
+                {
+                    "id": "carride_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Sit in the parked car with the engine off; let your dog choose a short calm pause.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "carride_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: If your dog is relaxed, start the parked engine briefly; stop immediately if distress appears.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "carride_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Try another very short, safely restrained ride only if earlier steps were comfortable.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "carride_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: Use a short everyday drive to a pleasant place; ask a vet about repeated nausea or severe distress.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -1527,6 +2319,50 @@
                         "Keep the session shorter than you think is necessary.",
                         "End with an easy success and put the tool away."
                     ]
+                },
+                {
+                    "id": "care_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: Ask for a voluntary chin rest, touch one shoulder briefly, then release and reward.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "care_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Show a care tool, reward calm interest and put it away; do not restrain your dog.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "care_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Practice the same brief touch in another quiet room, respecting a break in the chin rest.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "care_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: During a normal brushing moment, offer one voluntary touch, reward and stop before discomfort.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
+                    ]
                 }
             ]
         },
@@ -1579,6 +2415,50 @@
                         "If your dog gets up, calmly guide them back by restarting the routine rather than scolding.",
                         "Aim for three calm minutes before ending the session.",
                         "Use the routine after the next walk to make it familiar."
+                    ]
+                },
+                {
+                    "id": "postwalk_004",
+                    "day": 4,
+                    "title": "Gentle Distraction",
+                    "tip": "Add only one easy distraction; make success likely.",
+                    "steps": [
+                        "Begin with two easy repetitions of the skill from yesterday.",
+                        "Try this small new challenge: After a short walk, guide your dog to a quiet resting place and reward choosing to lie down.",
+                        "Reward a calm attempt; if your dog struggles, return to the easier version."
+                    ]
+                },
+                {
+                    "id": "postwalk_005",
+                    "day": 5,
+                    "title": "Build Reliability",
+                    "tip": "Increase one challenge at a time, only while your dog stays comfortable.",
+                    "steps": [
+                        "Warm up with the easiest successful version of this skill.",
+                        "Work on this next step in a few short repetitions: Repeat the landing routine, adding a little quiet time only while your dog stays comfortable.",
+                        "Pause while your dog is still engaged; repeat the easier step if needed."
+                    ]
+                },
+                {
+                    "id": "postwalk_006",
+                    "day": 6,
+                    "title": "New Setting",
+                    "tip": "Make the new place easier than yesterday’s practice.",
+                    "steps": [
+                        "Start with an easy repetition in the new place.",
+                        "Practice the skill in this setting: Use the same routine after a walk on a different route; keep the resting spot familiar.",
+                        "Give your dog more space or a break if the setting is too difficult."
+                    ]
+                },
+                {
+                    "id": "postwalk_007",
+                    "day": 7,
+                    "title": "Everyday Check",
+                    "tip": "Notice progress, not perfection; stop after a good attempt.",
+                    "steps": [
+                        "Choose a normal moment when your dog can still listen.",
+                        "Put the skill to work: After your usual walk, offer water and a quiet choice of rest or a safe supervised chew.",
+                        "Celebrate one small improvement and end before either of you gets frustrated."
                     ]
                 }
             ]

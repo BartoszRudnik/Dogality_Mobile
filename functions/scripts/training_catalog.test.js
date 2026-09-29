@@ -36,6 +36,26 @@ test("backend approves exactly the sessions in the shipped app catalog", () => {
   );
 });
 
+test("every shipped plan has seven unique backend-approved sessions", () => {
+  const allSessionIds = new Set();
+  for (const plan of appCatalog.plans) {
+    assert.equal(plan.sessions.length, 7, plan.id);
+    assert.deepEqual(
+      plan.sessions.map((session) => session.day),
+      [1, 2, 3, 4, 5, 6, 7],
+      plan.id,
+    );
+    for (const session of plan.sessions) {
+      assert.equal(allSessionIds.has(session.id), false, session.id);
+      allSessionIds.add(session.id);
+      assert.equal(
+        approvedTrainingSession(session.id, plan.category, plan.id)?.sessionId,
+        session.id,
+      );
+    }
+  }
+});
+
 test("forged IDs and mismatched plans or categories cannot earn progress", () => {
   assert.equal(approvedTrainingSession("not_a_real_session", "recall"), null);
   assert.equal(approvedTrainingSession("recall_001", "leash"), null);
