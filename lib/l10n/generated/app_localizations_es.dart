@@ -230,7 +230,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallPlanBenefitChecklist =>
-      'Lista de preparación para el primer año';
+      'Lista práctica para los primeros 30 días';
 
   @override
   String get paywallStarterPack => '🐾 Pack inicial';
@@ -313,7 +313,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallFullPlanPreview =>
-      'Desbloquea el plan completo: entrenamiento, salud y costes adaptados, además de la lista para tu primer año.';
+      'Desbloquea el plan completo: motivos de afinidad, principal compromiso, preguntas antes de adoptar y lista para los primeros 30 días, además de pautas para planificar salud y gastos.';
 
   @override
   String get paywallComparisonPreviewDescription =>
@@ -384,7 +384,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String resultsPlanDescription(Object breedName) {
-    return 'Creado específicamente para tu coincidencia nº 1, $breedName. Descubre por qué encaja y desbloquea orientación sobre entrenamiento, salud y costes del primer año.';
+    return 'Creado para tu mejor coincidencia, $breedName. Descubre por qué podría encajar y desbloquea preguntas antes de adoptar, una lista para los primeros 30 días y pautas para planificar salud y gastos.';
   }
 
   @override
@@ -765,19 +765,81 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportPreviewWorthConsidering => 'Conviene tener en cuenta';
 
   @override
+  String get reportSampleLabel => 'MUESTRA GRATUITA';
+
+  @override
+  String reportSampleCatalogRating(Object breedName, Object trait, int score) {
+    return 'Catálogo Dogality — $breedName · $trait: $score/5';
+  }
+
+  @override
+  String get reportSampleTraitActivity => 'energía';
+
+  @override
+  String get reportSampleTraitGrooming => 'cuidado del pelaje';
+
+  @override
+  String get reportSampleTraitNoise => 'tendencia a ladrar';
+
+  @override
+  String get reportSampleTraitGeneral => 'tamaño';
+
+  @override
+  String get reportSampleQuestionTitle => 'Una pregunta antes de adoptar';
+
+  @override
+  String get reportSampleQuestionActivity =>
+      'En un día laboral normal, ¿cuándo tendrás tiempo para ejercicio, estimulación y descanso?';
+
+  @override
+  String get reportSampleQuestionGrooming =>
+      '¿Podrás mantener el cuidado regular del pelo y has comprobado la disponibilidad de peluquerías caninas?';
+
+  @override
+  String get reportSampleQuestionNoise =>
+      '¿Tu hogar y tus vecinos estarán cómodos si el perro vocaliza más de lo esperado?';
+
+  @override
+  String get reportSampleQuestionGeneral =>
+      '¿Qué cuidados diarios asumirás tú y quién podrá ayudarte cuando cambie tu rutina?';
+
+  @override
+  String get reportSampleFirstWeekTitle =>
+      'Una acción útil para la primera semana';
+
+  @override
+  String get reportSampleFirstWeekActivity =>
+      'Antes de traerlo a casa, planifica momentos realistas de actividad y descanso para un día laboral normal.';
+
+  @override
+  String get reportSampleFirstWeekGrooming =>
+      'Consulta la disponibilidad de una peluquería canina e inicia en casa una rutina suave de manejo con premios.';
+
+  @override
+  String get reportSampleFirstWeekNoise =>
+      'Prepara un lugar tranquilo de descanso y premia los momentos de calma antes de situaciones más animadas.';
+
+  @override
+  String get reportSampleFirstWeekGeneral =>
+      'Reserva una primera visita veterinaria y prepara una rutina previsible de comida, sueño y salidas.';
+
+  @override
+  String get reportSampleCaveat =>
+      'Es un punto de partida basado en tu cuestionario y nuestro catálogo, no una garantía sobre un perro concreto.';
+
+  @override
   String get reportPreviewUnlockFullPlan => 'Desbloquea tu plan completo';
 
   @override
   String get reportPreviewHealth =>
-      'Prioridades de salud y preguntas para tu veterinario';
+      'Historial de salud y preguntas para el veterinario';
 
   @override
-  String get reportPreviewTraining =>
-      'Guía de entrenamiento para las primeras semanas en casa';
+  String get reportPreviewTraining => 'Prioridades prácticas de educación';
 
   @override
   String get reportPreviewCosts =>
-      'Costes mensuales y una lista de control del primer año';
+      'Preguntas para planificar gastos y una lista para los primeros 30 días';
 
   @override
   String get reportPreviewCreditExplanation =>
@@ -790,7 +852,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportPreviewFullPlanDescription(int percentage) {
-    return 'Desbloquea orientación sobre entrenamiento, salud y costes del primer año adaptada a tu afinidad del $percentage%.';
+    return 'Desbloquea preguntas antes de adoptar, una lista para los primeros 30 días, prioridades de educación y pautas prudentes sobre salud y gastos para tu afinidad del $percentage%.';
   }
 
   @override
@@ -1633,7 +1695,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get breedReportAiDescription =>
-      'Genera un informe detallado con IA sobre esta raza: consejos de entrenamiento, riesgos de salud, costes mensuales y más.';
+      'Crea un plan con preguntas antes de adoptar, prioridades de educación, una lista para los primeros 30 días y pautas para planificar salud y gastos. Sin estimaciones de precios ni enfermedades no verificadas.';
 
   @override
   String get breedReportGenerate => 'Generar informe';
@@ -1646,7 +1708,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String breedReportReadyDescription(Object breedName) {
-    return 'Tu informe con IA para $breedName está listo. Consulta consejos de entrenamiento, información de salud y costes.';
+    return 'Tu plan para $breedName está listo. Consulta la lista para los primeros 30 días, las prioridades de educación y las preguntas para prepararte.';
   }
 
   @override
@@ -2473,7 +2535,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String historyPlanPreviewDescription(Object breedName) {
-    return 'Descubre por qué $breedName encaja con tu cuestionario y desbloquea orientación personalizada sobre entrenamiento, salud y costes del primer año.';
+    return 'Descubre por qué $breedName podría encajar con tu cuestionario y desbloquea preguntas antes de adoptar, una lista para los primeros 30 días y pautas para planificar salud y gastos.';
   }
 
   @override
@@ -2623,7 +2685,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Preparando orientación de entrenamiento…';
 
   @override
-  String get reportLoadingCosts => 'Estimando costes mensuales…';
+  String get reportLoadingCosts =>
+      'Preparando preguntas para planificar gastos…';
 
   @override
   String get reportLoadingInsights => 'Creando recomendaciones personalizadas…';

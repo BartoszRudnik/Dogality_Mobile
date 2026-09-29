@@ -1,12 +1,17 @@
+import 'dart:math' as math;
+
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
+import 'package:dogality/features/results/presentation/widgets/report_free_sample_card.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
-class ReportPreviewPage extends StatelessWidget {
+class ReportPreviewPage extends StatefulWidget {
   const ReportPreviewPage({
     required this.match,
     required this.userAnswers,
@@ -17,7 +22,55 @@ class ReportPreviewPage extends StatelessWidget {
   final Map<String, Object> userAnswers;
 
   @override
+  State<ReportPreviewPage> createState() => _ReportPreviewPageState();
+}
+
+class _ReportPreviewPageState extends State<ReportPreviewPage> {
+  final GlobalKey _sampleKey = GlobalKey();
+  final ScrollController _scrollController = ScrollController();
+  bool _sampleViewLogged = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_scheduleSampleVisibilityCheck);
+    _scheduleSampleVisibilityCheck();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scheduleSampleVisibilityCheck() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _sampleViewLogged) return;
+      final sampleContext = _sampleKey.currentContext;
+      final sampleBox = sampleContext?.findRenderObject();
+      if (sampleBox is! RenderBox || !sampleBox.hasSize) return;
+      final top = sampleBox.localToGlobal(Offset.zero).dy;
+      final bottom = top + sampleBox.size.height;
+      final screenHeight = MediaQuery.sizeOf(context).height;
+      final visibleHeight = math.max(
+        0,
+        math.min(bottom, screenHeight) - math.max(top, 0),
+      );
+      if (visibleHeight < math.min(sampleBox.size.height * 0.5, 120)) return;
+      _sampleViewLogged = true;
+      sl<AnalyticsService>()
+          .logReportSampleViewed(
+            breedId: widget.match.breed.id,
+            matchPercentage: widget.match.matchPercentage,
+          )
+          .ignore();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final match = widget.match;
+    final userAnswers = widget.userAnswers;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final reasons = match.matchReasons.take(3).toList();
@@ -37,6 +90,7 @@ class ReportPreviewPage extends StatelessWidget {
         elevation: 0,
       ),
       body: ListView(
+        controller: _scrollController,
         padding: const EdgeInsets.all(16),
         children: [
           Container(
@@ -117,6 +171,12 @@ class ReportPreviewPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          ReportFreeSampleCard(
+            key: _sampleKey,
+            match: match,
+            userAnswers: userAnswers,
+          ),
+          const SizedBox(height: 20),
           Text(
             context.l10n.reportPreviewUnlockFullPlan,
             style: theme.textTheme.titleLarge?.copyWith(
