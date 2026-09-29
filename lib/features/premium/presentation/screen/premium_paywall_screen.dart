@@ -19,12 +19,16 @@ class PremiumPaywallScreen extends HookWidget {
     this.source = 'my_dogs',
     this.dogName,
     this.nextPlanTitle,
+    this.nextSessionTitle,
+    this.planDays,
     super.key,
   });
 
   final String source;
   final String? dogName;
   final String? nextPlanTitle;
+  final String? nextSessionTitle;
+  final int? planDays;
 
   static const String _monthlyProductId =
       'com.rudnik.dogality.subscription.premium.monthly';
@@ -187,7 +191,7 @@ class PremiumPaywallScreen extends HookWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          nextPlanTitle == null
+                          dogName == null || nextPlanTitle == null
                               ? context.l10n.premiumDescription
                               : context.l10n.premiumDescriptionWithDog(
                                   dogName!,
@@ -197,6 +201,47 @@ class PremiumPaywallScreen extends HookWidget {
                             color: Colors.white60,
                           ),
                         ),
+                        if (dogName != null &&
+                            nextPlanTitle != null &&
+                            nextSessionTitle != null &&
+                            planDays != null) ...[
+                          const SizedBox(height: 16),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: AppColors.primary),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  context.l10n.trainingUnlockForDog(dogName!),
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  context.l10n.trainingUnlockRoutineDays(
+                                    planDays!,
+                                  ),
+                                  style: const TextStyle(color: Colors.white70),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  context.l10n.trainingNextGoal(
+                                    nextSessionTitle!,
+                                  ),
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 16),
                         BenefitRow(text: context.l10n.premiumBenefitProfiles),
                         BenefitRow(text: context.l10n.premiumBenefitPlans),
