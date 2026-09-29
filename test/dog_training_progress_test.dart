@@ -148,4 +148,42 @@ void main() {
       expect(finished.nextSession, isNull);
     },
   );
+
+  test(
+    'a newly expanded Premium plan resumes legacy progress through day seven',
+    () async {
+      final catalog =
+          jsonDecode(
+                await File('assets/json/training_plans.json').readAsString(),
+              )
+              as Map<String, dynamic>;
+      final source = (catalog['plans'] as List<dynamic>)
+          .cast<Map<String, dynamic>>()
+          .firstWhere((plan) => plan['id'] == 'separation_anxiety_intro');
+      final plan = TrainingPlanModel.fromJson(source);
+
+      final resumed = DogTrainingLoaded(
+        plans: [plan],
+        completedSessionIds: const [
+          'separation_001',
+          'separation_002',
+          'separation_003',
+        ],
+      );
+      expect(plan.sessions.length, 7);
+      expect(resumed.nextSession?.id, 'separation_004');
+      expect(resumed.completedDaysInActivePlan, 3);
+
+      final finished = DogTrainingLoaded(
+        plans: [plan],
+        completedSessionIds: List.generate(
+          7,
+          (day) => 'separation_00${day + 1}',
+        ),
+      );
+      expect(finished.isPlanCompleted(plan), isTrue);
+      expect(finished.activePlanCompleted, isTrue);
+      expect(finished.nextSession, isNull);
+    },
+  );
 }

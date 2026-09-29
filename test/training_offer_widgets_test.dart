@@ -93,7 +93,7 @@ void main() {
     expect(lockedTaps, 1);
   });
 
-  testWidgets('short Premium module is honestly labelled three days', (
+  testWidgets('newly expanded Premium module previews seven days', (
     tester,
   ) async {
     final plan = plans['separation_anxiety_intro']!;
@@ -109,11 +109,11 @@ void main() {
       ),
     );
 
-    expect(find.text('3-day routine preview'), findsOneWidget);
+    expect(find.text('7-day routine preview'), findsOneWidget);
     expect(find.text('Next goal: Short Departures'), findsOneWidget);
   });
 
-  testWidgets('unlocked short module keeps an honest duration and progress', (
+  testWidgets('unlocked expanded module preserves legacy progress', (
     tester,
   ) async {
     final plan = plans['separation_anxiety_intro']!;
@@ -128,8 +128,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text('3-day routine'), findsOneWidget);
-    expect(find.text('1/3 sessions completed'), findsOneWidget);
+    expect(find.text('7-day routine'), findsOneWidget);
+    expect(find.text('1/7 sessions completed'), findsOneWidget);
 
     await tester.pumpWidget(
       _app(
@@ -142,7 +142,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('1/3 sessions completed'), findsOneWidget);
+    expect(find.text('1/7 sessions completed'), findsOneWidget);
   });
 
   for (final locale in const ['de', 'es', 'fr', 'pl']) {

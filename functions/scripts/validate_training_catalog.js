@@ -36,11 +36,9 @@ function validateTrainingCatalog() {
     new Set(Object.keys(legacyPremiumPrefixes)),
     "Premium plan IDs must stay stable",
   );
-  assert.deepEqual(
-    new Set(plans.filter((plan) => !plan.isFree && plan.sessions.length === 7)
-      .map((plan) => plan.id)),
-    new Set(["calm_greetings", "barking_control", "polite_passing"]),
-    "flagship Premium paths must contain all seven days",
+  assert.ok(
+    plans.filter((plan) => !plan.isFree).every((plan) => plan.sessions.length === 7),
+    "every Premium path must contain all seven days",
   );
 
   for (const plan of plans) {
@@ -48,7 +46,10 @@ function validateTrainingCatalog() {
     assert.ok(!planIds.has(plan.id), `duplicate plan ID: ${plan.id}`);
     planIds.add(plan.id);
     const sessions = plan.sessions;
-    assert.ok([3, 7].includes(sessions.length), `${plan.id}: only honest 3- or 7-day paths`);
+    assert.ok(
+      plan.isFree ? [3, 7].includes(sessions.length) : sessions.length === 7,
+      `${plan.id}: Premium must have seven days; free paths may have three or seven`,
+    );
     assert.deepEqual(
       sessions.map((session) => session.day),
       Array.from({length: sessions.length}, (_, index) => index + 1),
