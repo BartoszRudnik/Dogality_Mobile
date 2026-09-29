@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "plans": [
         {
             "id": "leash_pulling_basic",
@@ -415,6 +415,58 @@
                         "If they break — close door, reset, try again.",
                         "Repeat 8 times until the sit at the door becomes automatic."
                     ]
+                },
+                {
+                    "id": "greetings_004",
+                    "day": 4,
+                    "title": "A Familiar Helper",
+                    "tip": "Rehearse with someone your dog knows before inviting a new guest.",
+                    "steps": [
+                        "Ask a familiar helper to approach slowly while your dog is on a loose leash.",
+                        "Reward four paws on the floor before the helper gets close.",
+                        "If your dog jumps, the helper calmly steps back without speaking.",
+                        "Invite the helper closer only when your dog settles again.",
+                        "Finish after five calm approaches; keep greetings brief."
+                    ]
+                },
+                {
+                    "id": "greetings_005",
+                    "day": 5,
+                    "title": "Different Entrances",
+                    "tip": "Change one thing at a time so the skill transfers beyond one doorway.",
+                    "steps": [
+                        "Practice yesterday's greeting at a different door or room entrance.",
+                        "Start with the helper farther away than yesterday.",
+                        "Reward your dog for staying grounded as the helper approaches.",
+                        "If excitement rises, ask the helper to pause and give your dog more space.",
+                        "Complete five relaxed greetings at the new entrance."
+                    ]
+                },
+                {
+                    "id": "greetings_006",
+                    "day": 6,
+                    "title": "A Real Visitor",
+                    "tip": "Management is part of success: use a leash or gate if needed.",
+                    "steps": [
+                        "Tell one visitor your greeting rule before they arrive.",
+                        "Keep your dog behind a gate or on a loose leash as the visitor enters.",
+                        "Reward calm feet and let the visitor offer a brief greeting only then.",
+                        "If your dog jumps, pause the greeting and reset at an easier distance.",
+                        "End with one successful, calm interaction rather than many excited ones."
+                    ]
+                },
+                {
+                    "id": "greetings_007",
+                    "day": 7,
+                    "title": "Your Greeting Routine",
+                    "tip": "Keep a simple routine everyone in the home can repeat.",
+                    "steps": [
+                        "Set up one realistic arrival with a familiar visitor.",
+                        "Prepare a leash or gate and treats before the door opens.",
+                        "Reward calm feet, invite a short hello, then guide your dog to settle.",
+                        "If a jump happens, reset without scolding and try a shorter greeting.",
+                        "Note one improvement from day one and decide what to practise next week."
+                    ]
                 }
             ]
         },
@@ -544,6 +596,58 @@
                         "Gradually ask for more silence before rewarding.",
                         "If they cannot stop — reduce the intensity of the trigger.",
                         "8 successful 'quiet' responses = session done."
+                    ]
+                },
+                {
+                    "id": "barking_004",
+                    "day": 4,
+                    "title": "Reward the Pause",
+                    "tip": "Work below your dog's excitement threshold; do not provoke prolonged barking.",
+                    "steps": [
+                        "Choose a mild version of a familiar barking trigger.",
+                        "The moment your dog pauses or looks back at you, mark and reward.",
+                        "Wait one extra quiet second before the next reward if your dog stays relaxed.",
+                        "If barking escalates, increase distance or stop the trigger.",
+                        "Collect eight short, comfortable quiet pauses."
+                    ]
+                },
+                {
+                    "id": "barking_005",
+                    "day": 5,
+                    "title": "Move Away Together",
+                    "tip": "A calm exit is a useful skill when the trigger is too intense.",
+                    "steps": [
+                        "Start where your dog can notice a trigger without sustained barking.",
+                        "Say your dog's name once and turn away together.",
+                        "Reward when they follow you to a quieter spot.",
+                        "Allow a short sniff or rest before trying again.",
+                        "Practice five calm exits; never pull your dog toward the trigger."
+                    ]
+                },
+                {
+                    "id": "barking_006",
+                    "day": 6,
+                    "title": "The Door Routine",
+                    "tip": "A predictable alternative is easier than asking for silence alone.",
+                    "steps": [
+                        "Ask a helper to make a soft knock while your dog is away from the door.",
+                        "Mark the first pause and guide your dog toward a mat or safe spot.",
+                        "Reward staying there while the helper waits outside.",
+                        "If your dog cannot settle, soften the knock or add more distance.",
+                        "Complete five easy door-to-mat repetitions."
+                    ]
+                },
+                {
+                    "id": "barking_007",
+                    "day": 7,
+                    "title": "A Quieter Everyday Moment",
+                    "tip": "Track recovery, not total silence; barking can be normal communication.",
+                    "steps": [
+                        "Choose one ordinary time when your dog's usual trigger may occur.",
+                        "Keep treats and an easy route to a calmer space ready.",
+                        "Reward a pause, a check-in, or moving with you away from the trigger.",
+                        "If your dog remains distressed, end the exercise and reduce the challenge next time.",
+                        "Compare how quickly your dog recovered with day one."
                     ]
                 }
             ]
@@ -1000,6 +1104,58 @@
                         "If they tense up, arc away and create space.",
                         "Keep the leash loose and your voice neutral.",
                         "End after 6 calm passes."
+                    ]
+                },
+                {
+                    "id": "passing_004",
+                    "day": 4,
+                    "title": "Choose a Wide Arc",
+                    "tip": "Passing at a distance is progress, not avoidance.",
+                    "steps": [
+                        "Notice a mild trigger early, before your dog becomes tense.",
+                        "Guide your dog along a wide arc that leaves plenty of space.",
+                        "Reward a glance back at you while you keep moving.",
+                        "If the leash tightens, widen the arc instead of pulling forward.",
+                        "Complete five calm arcs."
+                    ]
+                },
+                {
+                    "id": "passing_005",
+                    "day": 5,
+                    "title": "Pass a Different Trigger",
+                    "tip": "Change the type of distraction, but keep the distance easy.",
+                    "steps": [
+                        "Choose a different mild distraction from the one used yesterday.",
+                        "Begin far enough away for your dog to take treats and look at you.",
+                        "Mark a calm look, then reward a check-in as you walk past.",
+                        "Increase the distance immediately if your dog freezes or lunges.",
+                        "End after four relaxed passes."
+                    ]
+                },
+                {
+                    "id": "passing_006",
+                    "day": 6,
+                    "title": "Recover After the Pass",
+                    "tip": "Returning to a relaxed walk is part of the skill.",
+                    "steps": [
+                        "Make one easy pass using the distance that worked yesterday.",
+                        "Walk away and offer a short sniff break.",
+                        "Reward your dog for reconnecting and returning to a loose leash.",
+                        "If recovery takes time, make the next pass easier or finish for today.",
+                        "Practice three pass-and-recover cycles."
+                    ]
+                },
+                {
+                    "id": "passing_007",
+                    "day": 7,
+                    "title": "Your Everyday Route",
+                    "tip": "Choose a route where your dog can succeed, not the busiest route available.",
+                    "steps": [
+                        "Take a short familiar walk with room to change direction.",
+                        "Mark calm noticing, reward check-ins, and use wide arcs when needed.",
+                        "After each pass, allow a few steps of relaxed recovery.",
+                        "If a trigger is too close, turn away early and try an easier route.",
+                        "Notice one improvement from day one and keep practising at that level."
                     ]
                 }
             ]
