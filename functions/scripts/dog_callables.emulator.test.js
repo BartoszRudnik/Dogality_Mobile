@@ -153,6 +153,15 @@ test("training callable rejects forged sessions and paid plan without Premium", 
     }),
     "permission-denied"
   );
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: "greetings_004",
+      planCategory: "behavior",
+      planId: "calm_greetings",
+    }),
+    "permission-denied"
+  );
 });
 
 test("Premium allows paid training, and retry earns no further XP", async () => {
@@ -174,4 +183,27 @@ test("Premium allows paid training, and retry earns no further XP", async () => 
   assert.ok(first.xpGained > 0);
   assert.equal(retry.xpGained, 0);
   assert.equal(retry.newXp, first.newXp);
+});
+
+test("new Premium days cannot skip earlier sessions", async () => {
+  await db.collection("users").doc(uid).collection("premium_status")
+    .doc("my_dogs").set({
+      isActive: true,
+      expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + 60_000),
+    });
+  const payload = (sessionId) => ({
+    dogId: firstDogId,
+    sessionId,
+    planCategory: "behavior",
+    planId: "calm_greetings",
+  });
+  await expectCode(
+    () => call("completeDogTrainingSession", payload("greetings_004")),
+    "failed-precondition"
+  );
+  for (const sessionId of ["greetings_001", "greetings_002", "greetings_003"]) {
+    await call("completeDogTrainingSession", payload(sessionId));
+  }
+  const fourth = await call("completeDogTrainingSession", payload("greetings_004"));
+  assert.ok(fourth.xpGained > 0);
 });
