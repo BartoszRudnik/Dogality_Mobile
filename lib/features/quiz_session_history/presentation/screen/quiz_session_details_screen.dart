@@ -298,6 +298,7 @@ class _HistoryDecisionPlanCard extends StatelessWidget {
       sl<AnalyticsService>().logReportPreviewViewed(
         breedId: match.breed.id,
         matchPercentage: match.percentage,
+        source: 'quiz_history',
       ),
     );
     Navigator.of(context).push<void>(

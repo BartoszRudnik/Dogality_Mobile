@@ -47,26 +47,41 @@ class PremiumCubit extends Cubit<PremiumState> {
     }
   }
 
-  Future<void> purchase(Package package) async {
-    emit(state.copyWith(isLoading: true));
+  Future<PurchaseResult?> purchase(Package package) async {
+    emit(state.copyWith(isLoading: true, clearError: true));
 
     try {
-      await _purchasePremium(package);
-      final status = await _getPremiumStatus();
+      final result = await _purchasePremium(package);
+      try {
+        final status = await _getPremiumStatus();
 
+        emit(
+          state.copyWith(isLoading: false, status: status, clearError: true),
+        );
+      } on Exception catch (error) {
+        emit(state.copyWith(isLoading: false, errorMessage: error.toString()));
+      }
+      return result;
+    } on PurchasesErrorCode catch (e) {
+      final isCancelled = e == PurchasesErrorCode.purchaseCancelledError;
       emit(
         state.copyWith(
           isLoading: false,
-          status: status,
+          errorMessage: isCancelled ? null : e.name,
+          purchaseErrorCode: isCancelled ? null : e.name,
+          clearError: isCancelled,
         ),
       );
+      return null;
     } on Exception catch (e) {
       emit(
         state.copyWith(
           isLoading: false,
           errorMessage: e.toString(),
+          purchaseErrorCode: 'store_purchase_failed',
         ),
       );
+      return null;
     }
   }
 

@@ -498,6 +498,7 @@ function logAiUsage({
   locale,
   response,
   sourceLocale,
+  contentType,
   cacheHit = false,
   userCreditConsumed = false,
 }: {
@@ -505,6 +506,7 @@ function logAiUsage({
   locale: SupportedContentLocale;
   response: {usageMetadata?: unknown};
   sourceLocale?: SupportedContentLocale;
+  contentType?: "breed report" | "breed comparison" | "family decision addendum";
   cacheHit?: boolean;
   userCreditConsumed?: boolean;
 }): void {
@@ -512,22 +514,32 @@ function logAiUsage({
     promptTokenCount?: number;
     candidatesTokenCount?: number;
     totalTokenCount?: number;
+    thoughtsTokenCount?: number;
   } | undefined;
   const inputTokens = usage?.promptTokenCount ?? 0;
   const outputTokens = usage?.candidatesTokenCount ?? 0;
+  const thinkingTokens = usage?.thoughtsTokenCount ?? 0;
   const estimatedCostUsd =
     (inputTokens / 1000000) * AI_INPUT_COST_PER_MILLION_USD +
-    (outputTokens / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+    ((outputTokens + thinkingTokens) / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+  const reportType = operation === "translation" ?
+    contentType === "breed comparison" ? "comparison" :
+      contentType === "family decision addendum" ? "family_addendum" : "breed" :
+    operation === "breed_report" ? "breed" :
+      operation === "family_addendum" ? "family_addendum" : "comparison";
 
   // Never log report text or user answers. These dimensions are enough to
   // watch the cost impact of each newly requested language.
   logger.info("AI content generated", {
+    metricEvent: "ai_usage",
     operation,
+    reportType,
     locale,
     sourceLocale: sourceLocale || locale,
     inputTokens,
     outputTokens,
-    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens,
+    thinkingTokens,
+    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens + thinkingTokens,
     estimatedCostUsd: Number(estimatedCostUsd.toFixed(6)),
     cacheHit,
     userCreditConsumed,
@@ -605,6 +617,7 @@ ${markdown}`);
     operation: "translation",
     locale: targetLocale,
     sourceLocale,
+    contentType,
     response: result.response,
   });
   return translated;
@@ -1731,6 +1744,8 @@ Provide exactly five creative name suggestions as a bullet list. Start directly 
       });
 
       logger.info("Breed report unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "breed",
         breedId,
         locale,
         charged: reservation.charged,
@@ -2383,6 +2398,13 @@ Keep every section practical and concise. Start directly with the first heading.
 
       const currentEntitlement = await callerEntitlementRef.get();
       if (purchase.hasUnlimited) source = "unlimited";
+      logger.info("Family addendum unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "family_addendum",
+        locale,
+        charged: !purchase.hasUnlimited,
+        source,
+      });
       return {
         status: "success",
         addendum: currentEntitlement.data(),
@@ -2924,11 +2946,13 @@ export const compareBreeds = onCall(
         }),
       });
 
-      logger.info(
-        reservation.creditReserved ?
-          `Consumed 1 credit for comparison: ${docId}` :
-          `Unlimited user ${userId} accessed comparison: ${docId}`
-      );
+      logger.info("Comparison report unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "comparison",
+        locale,
+        charged: reservation.creditReserved,
+        source: markdown == generatedMarkdown ? "gemini" : "cache",
+      });
 
       return {
         markdown,
