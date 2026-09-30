@@ -5,6 +5,7 @@ class PremiumState {
     required this.isLoading,
     required this.status,
     this.errorMessage,
+    this.purchaseErrorCode,
   });
 
   factory PremiumState.initial() {
@@ -19,6 +20,7 @@ class PremiumState {
   final bool isLoading;
   final PremiumStatus status;
   final String? errorMessage;
+  final String? purchaseErrorCode;
 
   bool get hasAccess => status.isActive;
 
@@ -26,11 +28,16 @@ class PremiumState {
     bool? isLoading,
     PremiumStatus? status,
     String? errorMessage,
+    String? purchaseErrorCode,
+    bool clearError = false,
   }) {
     return PremiumState(
       isLoading: isLoading ?? this.isLoading,
       status: status ?? this.status,
-      errorMessage: errorMessage,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
+      purchaseErrorCode: clearError
+          ? null
+          : purchaseErrorCode ?? this.purchaseErrorCode,
     );
   }
 }

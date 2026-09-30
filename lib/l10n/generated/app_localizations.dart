@@ -3632,6 +3632,12 @@ abstract class AppLocalizations {
   /// **'My Dogs Premium unlocked! 🎉'**
   String get premiumUnlocked;
 
+  /// No description provided for @premiumPurchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase confirmed. Premium access is syncing. Try Restore purchases if it does not appear soon.'**
+  String get premiumPurchasePending;
+
   /// No description provided for @premiumTitle.
   ///
   /// In en, this message translates to:
