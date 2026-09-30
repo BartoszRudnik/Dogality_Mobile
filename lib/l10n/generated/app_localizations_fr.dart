@@ -2096,6 +2096,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get premiumUnlocked => 'My Dogs Premium est débloqué ! 🎉';
 
   @override
+  String get premiumPurchasePending =>
+      'Achat confirmé. L\'accès Premium est en cours de synchronisation. S\'il n\'apparaît pas bientôt, restaurez vos achats.';
+
+  @override
   String get premiumTitle => 'Débloquer My Dogs Premium';
 
   @override

@@ -661,6 +661,7 @@
   "adoptionHealth": "Zdrowie",
   "adoptionContactShelter": "Skontaktuj się ze schroniskiem",
   "premiumUnlocked": "My Dogs Premium odblokowane! 🎉",
+  "premiumPurchasePending": "Zakup potwierdzony. Dostęp Premium jest synchronizowany. Jeśli nie pojawi się wkrótce, przywróć zakupy.",
   "premiumTitle": "Odblokuj My Dogs Premium",
   "premiumTitleWithDog": "Odblokuj kolejny krok dla {dogName}",
   "@premiumTitleWithDog": {"placeholders": {"dogName": {}}},

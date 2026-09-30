@@ -30,6 +30,8 @@ void main() {
       previousCredits: 2,
       analyticsSource: 'quiz_results',
       purchasedAt: DateTime.utc(2026, 8, 27, 10),
+      reportType: 'comparison',
+      transactionId: 'store-transaction-1',
     );
     await firstStorage.savePendingCreditPurchase(purchase);
 
@@ -41,6 +43,8 @@ void main() {
     expect(restored!.packageId, purchase.packageId);
     expect(restored.previousCredits, 2);
     expect(restored.analyticsSource, 'quiz_results');
+    expect(restored.reportType, 'comparison');
+    expect(restored.transactionId, 'store-transaction-1');
     expect(
       restartedStorage.pendingCreditPurchaseForUser('user_b'),
       isNull,
@@ -71,5 +75,18 @@ void main() {
       restartedStorage.pendingCreditPurchaseForUser('user_a'),
       isNull,
     );
+  });
+
+  test('legacy pending purchases remain readable', () {
+    final purchase = PendingCreditPurchase.fromJson({
+      'userId': 'user_a',
+      'packageId': 'com.rudnik.dogality.starter',
+      'previousCredits': 0,
+      'analyticsSource': 'comparison_report',
+      'purchasedAt': '2026-08-27T10:00:00.000Z',
+    });
+
+    expect(purchase.reportType, 'comparison');
+    expect(purchase.transactionId, isNull);
   });
 }

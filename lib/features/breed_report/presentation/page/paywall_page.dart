@@ -70,6 +70,11 @@ class PaywallPage extends HookWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final isComparison = comparisonPreview != null;
+    final reportType = isComparison
+        ? AnalyticsService.reportTypeComparison
+        : analyticsSource == 'family_quiz_addendum'
+        ? AnalyticsService.reportTypeFamilyAddendum
+        : AnalyticsService.reportTypeBreed;
 
     Future<void> fetchOfferings() async {
       isLoadingOfferings.value = true;
@@ -131,17 +136,19 @@ class PaywallPage extends HookWidget {
         return false;
       }
 
+      try {
+        await sl<AnalyticsService>().logCreditGranted(
+          packageId: purchase.packageId,
+          source: purchase.analyticsSource,
+          reportType: purchase.reportType,
+          transactionId: purchase.transactionId,
+        );
+      } on Exception catch (_) {}
+
       await sl<StorageService>().clearPendingCreditPurchase(
         userId: purchase.userId,
       );
       pendingPurchase.value = null;
-
-      unawaited(
-        sl<AnalyticsService>().logCreditGranted(
-          packageId: purchase.packageId,
-          source: purchase.analyticsSource,
-        ),
-      );
 
       if (!context.mounted) return false;
 
@@ -173,10 +180,13 @@ class PaywallPage extends HookWidget {
           sl<AnalyticsService>().logPurchaseStarted(
             source: analyticsSource,
             packageId: pkg.storeProduct.identifier,
+            reportType: reportType,
           ),
         );
 
-        await Purchases.purchase(PurchaseParams.package(pkg));
+        final purchaseResult = await Purchases.purchase(
+          PurchaseParams.package(pkg),
+        );
         purchaseProgress.value = _PurchaseProgress.checkingCredits;
 
         final completedPurchase = PendingCreditPurchase(
@@ -185,6 +195,8 @@ class PaywallPage extends HookWidget {
           previousCredits: credits,
           analyticsSource: analyticsSource,
           purchasedAt: DateTime.now().toUtc(),
+          reportType: reportType,
+          transactionId: purchaseResult.storeTransaction.transactionIdentifier,
         );
         pendingPurchase.value = completedPurchase;
 
@@ -203,14 +215,17 @@ class PaywallPage extends HookWidget {
           }
         }
 
-        unawaited(
-          sl<AnalyticsService>().logPurchaseCompleted(
+        try {
+          await sl<AnalyticsService>().logPurchaseCompleted(
             productId: pkg.storeProduct.identifier,
             price: pkg.storeProduct.price,
             currency: pkg.storeProduct.currencyCode,
             source: analyticsSource,
-          ),
-        );
+            transactionId:
+                purchaseResult.storeTransaction.transactionIdentifier,
+            reportType: reportType,
+          );
+        } on Exception catch (_) {}
 
         try {
           await confirmCredits(purchase: completedPurchase);
@@ -225,15 +240,15 @@ class PaywallPage extends HookWidget {
           }
         }
       } on PurchasesErrorCode catch (e) {
-        unawaited(
-          sl<AnalyticsService>().logPurchaseFailed(
-            packageId: pkg.storeProduct.identifier,
-            errorCode: e.name,
-            source: analyticsSource,
-          ),
-        );
-
         if (e != PurchasesErrorCode.purchaseCancelledError) {
+          unawaited(
+            sl<AnalyticsService>().logPurchaseFailed(
+              packageId: pkg.storeProduct.identifier,
+              errorCode: e.name,
+              source: analyticsSource,
+              reportType: reportType,
+            ),
+          );
           scaffoldMessenger.showSnackBar(
             SnackBar(
               content: Text(l10n.paywallPurchaseFailed),
@@ -248,6 +263,7 @@ class PaywallPage extends HookWidget {
             packageId: pkg.storeProduct.identifier,
             errorCode: e.runtimeType.toString(),
             source: analyticsSource,
+            reportType: reportType,
           ),
         );
 
@@ -306,7 +322,7 @@ class PaywallPage extends HookWidget {
         fetchOfferings().ignore();
         restorePendingPurchase().ignore();
         sl<AnalyticsService>()
-            .logPaywallViewed(source: analyticsSource)
+            .logPaywallViewed(source: analyticsSource, reportType: reportType)
             .ignore();
         return null;
       },
@@ -339,6 +355,7 @@ class PaywallPage extends HookWidget {
           .logPackageSelected(
             source: analyticsSource,
             packageId: package.storeProduct.identifier,
+            reportType: reportType,
           )
           .ignore();
     }
