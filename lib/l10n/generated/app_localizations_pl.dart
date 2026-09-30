@@ -2728,7 +2728,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get shareBreedImageFailed =>
-      'Nie udało się przygotować zdjęcia rasy do udostępnienia. Spróbuj ponownie.';
+      'Nie udało się przygotować plakatu rasy do udostępnienia. Spróbuj ponownie.';
+
+  @override
+  String get sharePosterBreedSpotlight => 'Poznaj tę rasę';
+
+  @override
+  String get sharePosterFindYourMatch => 'Znajdź swojego SoulMutta';
+
+  @override
+  String sharePosterBreedText(Object breedName, Object link) {
+    return 'Poznaj rasę $breedName w Dogality. Jaki pies pasuje do Ciebie? $link 🐾 #Dogality';
+  }
 
   @override
   String myDogsMixedBreedProfileDescription(Object dogName) {

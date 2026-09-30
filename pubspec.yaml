@@ -94,6 +94,13 @@ flutter:
     - assets/fonts/Roboto-Italic.ttf
     - assets/fonts/NotoEmoji-Regular.ttf
 
+  fonts:
+    - family: SharePosterRoboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
 flutter_launcher_icons:
   ios: true
   android: true
