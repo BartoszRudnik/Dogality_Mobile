@@ -4690,8 +4690,26 @@ abstract class AppLocalizations {
   /// No description provided for @shareBreedImageFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not prepare the breed photo to share. Please try again.'**
+  /// **'Could not prepare the breed poster to share. Please try again.'**
   String get shareBreedImageFailed;
+
+  /// No description provided for @sharePosterBreedSpotlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed spotlight'**
+  String get sharePosterBreedSpotlight;
+
+  /// No description provided for @sharePosterFindYourMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your SoulMutt'**
+  String get sharePosterFindYourMatch;
+
+  /// No description provided for @sharePosterBreedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the {breedName} on Dogality. Which dog fits your life? {link} 🐾 #Dogality'**
+  String sharePosterBreedText(Object breedName, Object link);
 
   /// No description provided for @myDogsMixedBreedProfileDescription.
   ///
