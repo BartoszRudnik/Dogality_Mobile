@@ -10,6 +10,7 @@ class DogImage extends StatelessWidget {
     super.key,
     this.width,
     this.height,
+    this.cacheWidth,
     this.fit = BoxFit.cover,
     this.borderRadius,
     this.useHero = true,
@@ -19,6 +20,7 @@ class DogImage extends StatelessWidget {
   final String imageUrl;
   final double? width;
   final double? height;
+  final double? cacheWidth;
   final BoxFit fit;
   final BorderRadius? borderRadius;
   final bool useHero;
@@ -34,11 +36,19 @@ class DogImage extends StatelessWidget {
     final iconColor = isDark
         ? AppColors.textDarkSecondary
         : AppColors.textLightSecondary;
+    final targetWidth = cacheWidth;
+    final decodedWidth =
+        targetWidth != null && targetWidth.isFinite && targetWidth > 0
+        ? (targetWidth * MediaQuery.devicePixelRatioOf(context)).ceil()
+        : null;
 
     Widget imageWidget = CachedNetworkImage(
-      filterQuality: FilterQuality.high,
+      filterQuality: cacheWidth == null
+          ? FilterQuality.high
+          : FilterQuality.medium,
       cacheKey: imageUrl,
       imageUrl: imageUrl,
+      memCacheWidth: decodedWidth,
       width: width,
       height: height,
       fit: fit,
