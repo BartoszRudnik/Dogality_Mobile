@@ -54,16 +54,17 @@ class ExploreScreenList extends StatelessWidget {
         int matchPercentage = 0,
         String source = 'explore_catalog',
       }) async {
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => BreedDetailsPage(
-              breed: breed,
-              matchPercentage: matchPercentage,
-              analyticsSource: source,
-            ),
-            settings: const RouteSettings(name: 'BreedDetailsPage'),
+        final route = MaterialPageRoute<void>(
+          builder: (_) => BreedDetailsPage(
+            breed: breed,
+            matchPercentage: matchPercentage,
+            analyticsSource: source,
           ),
+          settings: const RouteSettings(name: 'BreedDetailsPage'),
         );
+        await Navigator.of(context).push(route);
+        await route.completed;
+        if (cubit.isClosed) return;
         cubit.recordRecentlyViewedBreed(breed.id).ignore();
         cubit.refreshPersonalLibrary().ignore();
       }
