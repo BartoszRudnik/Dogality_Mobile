@@ -120,6 +120,11 @@ class DogProfileCubit extends Cubit<DogProfileState> {
 
     switch (result) {
       case Success(value: final dogProfile):
+        if (existingDog == null && !isConsidering) {
+          try {
+            await _analyticsService.logDogAdded(dogId: dogProfile.id);
+          } on Exception catch (_) {}
+        }
         if (photo != null) {
           final uploadResult = await _uploadDogPhoto(
             userId,

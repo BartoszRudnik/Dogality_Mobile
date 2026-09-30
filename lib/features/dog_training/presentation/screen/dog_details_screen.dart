@@ -441,6 +441,7 @@ class _DogDetailsContent extends HookWidget {
           dogProfile: dog,
           planCategory: plan.category,
           planId: plan.id,
+          isFree: plan.isFree,
           isPreview: dog.isConsidering,
         ),
         settings: const RouteSettings(name: 'TrainingSessionPage'),

@@ -1,7 +1,62 @@
+import 'package:dogality/core/services/storage_service.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
 class AnalyticsService {
-  final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
+  AnalyticsService({
+    required StorageService storageService,
+    required String Function() contentLanguageCode,
+    FirebaseAnalytics? analytics,
+  }) : _storageService = storageService,
+       _contentLanguageCode = contentLanguageCode,
+       _analytics = analytics ?? FirebaseAnalytics.instance;
+
+  static const reportTypeBreed = 'breed';
+  static const reportTypeComparison = 'comparison';
+  static const reportTypeFamilyAddendum = 'family_addendum';
+  static const reportTypePremium = 'premium';
+
+  final FirebaseAnalytics _analytics;
+  final StorageService _storageService;
+  final String Function() _contentLanguageCode;
+  final Set<String> _eventsInFlight = {};
+
+  Map<String, Object> _funnelParameters({
+    required String source,
+    String? reportType,
+    Map<String, Object> extra = const {},
+  }) => {
+    'source': source,
+    'locale': _contentLanguageCode(),
+    'report_type': ?reportType,
+    ...extra,
+  };
+
+  Future<void> _logOnce({
+    required String name,
+    required String stableId,
+    required Map<String, Object> parameters,
+    String idParameter = 'transaction_id',
+  }) async {
+    if (stableId.isEmpty) {
+      await _analytics.logEvent(name: name, parameters: parameters);
+      return;
+    }
+    final eventKey = _storageService.analyticsEventKey(name, stableId);
+    if (_eventsInFlight.contains(eventKey) ||
+        _storageService.wasAnalyticsEventRecorded(name, stableId)) {
+      return;
+    }
+    _eventsInFlight.add(eventKey);
+    try {
+      await _analytics.logEvent(
+        name: name,
+        parameters: {...parameters, idParameter: eventKey.split(':').last},
+      );
+      await _storageService.markAnalyticsEventRecorded(name, stableId);
+    } finally {
+      _eventsInFlight.remove(eventKey);
+    }
+  }
 
   Future<void> setAppLanguage(String languageCode) =>
       _analytics.setUserProperty(
@@ -156,20 +211,27 @@ class AnalyticsService {
   Future<void> logResultsViewed({
     required String breedId,
     required int matchPercentage,
+    String source = 'solo_quiz',
   }) async {
     await _analytics.logEvent(
       name: 'results_viewed',
-      parameters: {
-        'breed_id': breedId,
-        'match_percentage': matchPercentage,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        extra: {
+          'breed_id': breedId,
+          'match_percentage': matchPercentage,
+        },
+      ),
     );
   }
 
-  Future<void> logQuizCompleted({required String resultBreed}) async {
+  Future<void> logQuizCompleted({required String breedId}) async {
     await _analytics.logEvent(
       name: 'quiz_completed',
-      parameters: {'result_breed': resultBreed},
+      parameters: _funnelParameters(
+        source: 'solo_quiz',
+        extra: {'breed_id': breedId},
+      ),
     );
   }
 
@@ -364,49 +426,62 @@ class AnalyticsService {
   }
 
   Future<void> logQuizStarted() async {
-    await _analytics.logEvent(name: 'quiz_started');
-  }
-
-  Future<void> logQuestionAnswered({
-    required String questionId,
-    required String answer,
-  }) async {
     await _analytics.logEvent(
-      name: 'question_answered',
-      parameters: {'question_id': questionId, 'answer': answer},
+      name: 'quiz_started',
+      parameters: _funnelParameters(source: 'solo_quiz'),
     );
   }
 
-  Future<void> logPaywallViewed({required String source}) async {
+  Future<void> logQuestionAnswered({required String questionId}) async {
+    await _analytics.logEvent(
+      name: 'question_answered',
+      parameters: _funnelParameters(
+        source: 'solo_quiz',
+        extra: {'question_id': questionId},
+      ),
+    );
+  }
+
+  Future<void> logPaywallViewed({
+    required String source,
+    String reportType = reportTypeBreed,
+  }) async {
     await _analytics.logEvent(
       name: 'paywall_viewed',
-      parameters: {'source': source},
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportType,
+      ),
     );
   }
 
   Future<void> logPackageSelected({
     required String source,
     required String packageId,
+    String reportType = reportTypeBreed,
   }) async {
     await _analytics.logEvent(
       name: 'package_selected',
-      parameters: {
-        'source': source,
-        'package_id': packageId,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportType,
+        extra: {'product_id': packageId},
+      ),
     );
   }
 
   Future<void> logPurchaseStarted({
     required String source,
     required String packageId,
+    String reportType = reportTypeBreed,
   }) async {
     await _analytics.logEvent(
       name: 'purchase_started',
-      parameters: {
-        'source': source,
-        'package_id': packageId,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportType,
+        extra: {'product_id': packageId},
+      ),
     );
   }
 
@@ -415,15 +490,21 @@ class AnalyticsService {
     required double price,
     required String currency,
     required String source,
+    required String transactionId,
+    String reportType = reportTypeBreed,
   }) async {
-    await _analytics.logEvent(
+    await _logOnce(
       name: 'purchase_completed',
-      parameters: {
-        'product_id': productId,
-        'price': price,
-        'currency': currency,
-        'source': source,
-      },
+      stableId: transactionId,
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportType,
+        extra: {
+          'product_id': productId,
+          'price': price,
+          'currency': currency,
+        },
+      ),
     );
   }
 
@@ -431,27 +512,40 @@ class AnalyticsService {
     required String packageId,
     required String errorCode,
     required String source,
+    String reportType = reportTypeBreed,
   }) async {
     await _analytics.logEvent(
       name: 'purchase_failed',
-      parameters: {
-        'package_id': packageId,
-        'error_code': errorCode,
-        'source': source,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportType,
+        extra: {
+          'product_id': packageId,
+          'error_code': errorCode,
+        },
+      ),
     );
   }
 
   Future<void> logCreditGranted({
     required String packageId,
     required String source,
+    String? transactionId,
+    String reportType = reportTypeBreed,
   }) async {
-    await _analytics.logEvent(
+    final parameters = _funnelParameters(
+      source: source,
+      reportType: reportType,
+      extra: {'product_id': packageId},
+    );
+    if (transactionId == null) {
+      await _analytics.logEvent(name: 'credit_granted', parameters: parameters);
+      return;
+    }
+    await _logOnce(
       name: 'credit_granted',
-      parameters: {
-        'package_id': packageId,
-        'source': source,
-      },
+      stableId: transactionId,
+      parameters: parameters,
     );
   }
 
@@ -529,10 +623,11 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'report_viewed',
-      parameters: {
-        'breed_id': breedId,
-        'source': source,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypeBreed,
+        extra: {'breed_id': breedId},
+      ),
     );
   }
 
@@ -628,24 +723,32 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'comparison_report_viewed',
-      parameters: {
-        'breed_a': breedA,
-        'breed_b': breedB,
-        'source': source,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypeComparison,
+        extra: {
+          'breed_a': breedA,
+          'breed_b': breedB,
+        },
+      ),
     );
   }
 
   Future<void> logReportPreviewViewed({
     required String breedId,
     required int matchPercentage,
+    String source = 'quiz_results',
   }) async {
     await _analytics.logEvent(
       name: 'report_preview_viewed',
-      parameters: {
-        'breed_id': breedId,
-        'match_percentage': matchPercentage,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypeBreed,
+        extra: {
+          'breed_id': breedId,
+          'match_percentage': matchPercentage,
+        },
+      ),
     );
   }
 
@@ -679,6 +782,71 @@ class AnalyticsService {
     );
   }
 
+  Future<void> logDogAdded({required String dogId}) => _logOnce(
+    name: 'dog_added',
+    stableId: dogId,
+    idParameter: 'event_id',
+    parameters: _funnelParameters(source: 'my_dogs'),
+  );
+
+  Future<void> logFirstFreeSessionCompleted({
+    required String dogId,
+    required String planId,
+    required String sessionId,
+  }) => _logOnce(
+    name: 'first_free_session_completed',
+    stableId: dogId,
+    idParameter: 'event_id',
+    parameters: _funnelParameters(
+      source: 'my_dogs',
+      extra: {'plan_id': planId, 'session_id': sessionId},
+    ),
+  );
+
+  Future<void> logPremiumSessionCompleted({
+    required String dogId,
+    required String planId,
+    required String sessionId,
+  }) => _logOnce(
+    name: 'premium_session_completed',
+    stableId: '$dogId:$sessionId',
+    idParameter: 'event_id',
+    parameters: _funnelParameters(
+      source: 'my_dogs',
+      reportType: reportTypePremium,
+      extra: {'plan_id': planId, 'session_id': sessionId},
+    ),
+  );
+
+  Future<void> logPremiumPaywallViewed({required String source}) =>
+      _analytics.logEvent(
+        name: 'premium_paywall_viewed',
+        parameters: _funnelParameters(
+          source: source,
+          reportType: reportTypePremium,
+        ),
+      );
+
+  Future<void> logPremiumPurchaseCompleted({
+    required String source,
+    required String productId,
+    required String transactionId,
+    required double price,
+    required String currency,
+  }) => _logOnce(
+    name: 'premium_purchase_completed',
+    stableId: transactionId,
+    parameters: _funnelParameters(
+      source: source,
+      reportType: reportTypePremium,
+      extra: {
+        'product_id': productId,
+        'price': price,
+        'currency': currency,
+      },
+    ),
+  );
+
   Future<void> logDogPhotoUploaded({
     required String dogId,
     required String source,
@@ -699,11 +867,14 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'my_dogs_paywall_viewed',
-      parameters: {
-        'source': source,
-        'dog_id': ?dogId,
-        'plan_id': ?planId,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypePremium,
+        extra: {
+          'dog_id': ?dogId,
+          'plan_id': ?planId,
+        },
+      ),
     );
   }
 
@@ -732,10 +903,11 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'my_dogs_plan_selected',
-      parameters: {
-        'source': source,
-        'package_id': packageId,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypePremium,
+        extra: {'product_id': packageId},
+      ),
     );
   }
 
@@ -746,28 +918,14 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'my_dogs_purchase_started',
-      parameters: {
-        'source': source,
-        'package_id': packageId,
-        'is_authenticated': isAuthenticated.toString(),
-      },
-    );
-  }
-
-  Future<void> logMyDogsPurchaseSuccess({
-    required String source,
-    required String productId,
-    required double price,
-    required String currency,
-  }) async {
-    await _analytics.logEvent(
-      name: 'my_dogs_purchase_success',
-      parameters: {
-        'source': source,
-        'product_id': productId,
-        'price': price,
-        'currency': currency,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypePremium,
+        extra: {
+          'product_id': packageId,
+          'is_authenticated': isAuthenticated ? 1 : 0,
+        },
+      ),
     );
   }
 
@@ -778,11 +936,11 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'my_dogs_purchase_failed',
-      parameters: {
-        'source': source,
-        'package_id': packageId,
-        'error_code': errorCode,
-      },
+      parameters: _funnelParameters(
+        source: source,
+        reportType: reportTypePremium,
+        extra: {'product_id': packageId, 'error_code': errorCode},
+      ),
     );
   }
 
@@ -941,10 +1099,14 @@ class AnalyticsService {
   }) async {
     await _analytics.logEvent(
       name: 'family_plan_unlocked',
-      parameters: {
-        'breed_id': breedId,
-        'participant_count': participantCount,
-      },
+      parameters: _funnelParameters(
+        source: 'family_quiz',
+        reportType: reportTypeFamilyAddendum,
+        extra: {
+          'breed_id': breedId,
+          'participant_count': participantCount,
+        },
+      ),
     );
   }
 
