@@ -68,3 +68,9 @@
 ## v1.0.11
 - L'ajout et la modification des profils de chiens, ainsi que l'enregistrement des séances d'éducation terminées, sont plus fiables.
 - La vérification des achats a été améliorée pour l'ajout de chiens supplémentaires et l'accès aux entraînements Premium.
+
+## v1.0.12
+- Les recommandations du quiz familial tiennent mieux compte de votre logement, de votre tolérance au bruit, du temps consacré au toilettage et du rôle souhaité pour votre chien.
+- Des explications plus claires présentent les scores de compatibilité et les races à égalité.
+- Les races à égalité conservent désormais le même ordre lorsque vous changez la langue de l'application.
+- Votre historique de quiz et les scores enregistrés restent inchangés.
