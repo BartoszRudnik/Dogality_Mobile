@@ -81,3 +81,35 @@ test("equal scores have deterministic ordering without invented score difference
   assert.equal(ordered[0].score, ordered[1].score);
   assert.equal(ordered[0].score, 100);
 });
+
+test("family ties do not change with localized breed names or catalog order", () => {
+  const first = makeBreed("a-first");
+  const second = makeBreed("b-second");
+  const english = scoreBreedsForFamily([
+    {...first, name: "Zulu"},
+    {...second, name: "Alpha"},
+  ], fixture.baseAnswers);
+  const localized = scoreBreedsForFamily([
+    {...second, name: "Zulu"},
+    {...first, name: "Alpha"},
+  ], fixture.baseAnswers);
+
+  assert.deepEqual(
+    english.map(({breedId, score}) => ({breedId, score})),
+    localized.map(({breedId, score}) => ({breedId, score}))
+  );
+});
+
+test("scoring leaves input profiles and catalog records unchanged", () => {
+  const breed = makeBreed("breed");
+  Object.freeze(breed.specs);
+  Object.freeze(breed);
+  const answers = Object.freeze({...fixture.baseAnswers});
+  const catalog = Object.freeze([breed]);
+  const before = JSON.stringify({catalog, answers});
+
+  scoreBreedsForFamily(catalog, answers);
+  scoreBreedsForFamily(catalog, answers);
+
+  assert.equal(JSON.stringify({catalog, answers}), before);
+});
