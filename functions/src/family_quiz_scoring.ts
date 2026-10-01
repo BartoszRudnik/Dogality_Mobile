@@ -176,7 +176,7 @@ export function scoreSingleBreedForFamily(
   penalty += climatePenalty * 1.3;
   if (climatePenalty <= 1) softMatches++;
 
-  if (dogRole === 1) {
+  if (dogRole <= 2) {
     // A companion preference should not reward high protectiveness.
     if (specs.protectiveness <= 2) {
       exactMatches++;
@@ -188,26 +188,18 @@ export function scoreSingleBreedForFamily(
     } else {
       softMatches++;
     }
-  } else {
-    const roleTargetMap: Partial<Record<number, keyof BackendBreedSpecs>> = {
-      2: "trainability",
-      3: "independenceLevel",
-      4: "energyLevel",
-      5: "protectiveness",
-    };
-    const preferredRoleSpec = roleTargetMap[dogRole];
-    if (preferredRoleSpec) {
-      const roleValue = specs[preferredRoleSpec];
-      if (typeof roleValue === "number" && roleValue >= 4) {
-        exactMatches++;
-        bonus += 4.0;
-        addUniqueString(reasons, "Strong fit for preferred dog role");
-      } else if (typeof roleValue === "number" && roleValue >= 3) {
-        softMatches++;
-      } else {
-        penalty += 4.0;
-      }
+  } else if (dogRole >= 4) {
+    if (specs.protectiveness >= 4) {
+      exactMatches++;
+      bonus += 4.0;
+      addUniqueString(reasons, "Strong fit for preferred dog role");
+    } else if (specs.protectiveness >= 3) {
+      softMatches++;
+    } else {
+      penalty += 4.0;
     }
+  } else {
+    softMatches++;
   }
 
   if (budget <= 2 && specs.groomingNeeds >= 4) {
