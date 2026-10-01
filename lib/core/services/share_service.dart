@@ -70,6 +70,9 @@ class ShareService {
           eyebrow: matchPercentage > 0
               ? copy.shareItsAMatch
               : copy.sharePosterBreedSpotlight,
+          headline: matchPercentage > 0
+              ? copy.shareFoundSoulMutt
+              : copy.sharePosterFindYourMatch,
           callToAction: copy.sharePosterFindYourMatch,
           matchLabel: matchPercentage > 0
               ? copy.shareCompatibility(matchPercentage)
