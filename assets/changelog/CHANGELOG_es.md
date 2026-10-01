@@ -74,3 +74,4 @@
 - Añadimos explicaciones más claras de las puntuaciones y de las razas con el mismo grado de afinidad.
 - Las razas con la misma puntuación mantienen ahora el mismo orden al cambiar el idioma de la aplicación.
 - Tu historial de cuestionarios y las puntuaciones guardadas no cambian.
+- Rediseñamos los pósteres de razas para compartir con fotos protagonistas, puntuaciones más claras y la identidad de Dogality.

@@ -74,3 +74,4 @@
 - Neue Erklärungen machen die Punktzahlen und gleich gut passende Rassen verständlicher.
 - Rassen mit gleicher Punktzahl behalten beim Wechsel der App-Sprache dieselbe Reihenfolge.
 - Dein bisheriger Quizverlauf und gespeicherte Punktzahlen bleiben unverändert.
+- Neu gestaltete Rasseposter zum Teilen mit hochwertigem Fotolayout, klaren Matchwerten und Dogality-Branding.
