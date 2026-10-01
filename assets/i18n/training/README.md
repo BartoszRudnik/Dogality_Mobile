@@ -8,3 +8,10 @@ access and recommendation logic.
 Every translated session must contain the same number of non-empty steps as
 its base session. The loader rejects a partial step list and safely uses the
 base copy instead.
+
+The base English catalog is the `en` source. All 15 Premium paths are seven-day
+programmes. Session IDs for days 1–3 are immutable because existing dog
+progress records refer to them. New days use new IDs.
+Run `npm run test:dog-catalog` from `functions/` after editing the catalog;
+the validator checks day order, unique IDs, backend authorization, and all
+four translated asset catalogs.
