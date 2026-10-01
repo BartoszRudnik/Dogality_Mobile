@@ -75,3 +75,9 @@
 - Equally matched breeds now keep the same order when you change the app language.
 - Your existing quiz history and saved match scores remain unchanged.
 - Redesigned shareable breed posters with a premium photo-led layout, clearer match scores and Dogality branding.
+
+## v1.0.13
+- Preview practical ownership guidance before unlocking your report.
+- New reports include breed-fit explanations, the main trade-off, adoption questions and a first-30-days checklist.
+- Clearer guidance for planning training, veterinary care and costs, without unverified prices or health-risk estimates.
+- Improved report unlocking and retries. Previously unlocked reports remain available without another credit.

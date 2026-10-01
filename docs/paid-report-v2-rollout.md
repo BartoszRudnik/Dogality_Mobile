@@ -2,6 +2,9 @@
 
 ## Order
 
+App candidate: `1.0.13+1`, intended App Store version: `1.13`. The public `1.12`
+release and its release notes remain unchanged.
+
 1. Release matchmaking 1.12 (code `1.0.12`) after the physical-device
    TestFlight checklist in `matchmaking-v2-rollout.md` passes. Preparing this
    branch does not publish it or change production rules.

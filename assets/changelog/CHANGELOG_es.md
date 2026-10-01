@@ -75,3 +75,9 @@
 - Las razas con la misma puntuación mantienen ahora el mismo orden al cambiar el idioma de la aplicación.
 - Tu historial de cuestionarios y las puntuaciones guardadas no cambian.
 - Rediseñamos los pósteres de razas para compartir con fotos protagonistas, puntuaciones más claras y la identidad de Dogality.
+
+## v1.0.13
+- Consulta una muestra de consejos prácticos antes de desbloquear tu informe.
+- Los nuevos informes explican la afinidad de la raza y el principal compromiso, e incluyen preguntas antes de adoptar y una lista para los primeros 30 días.
+- Consejos más claros para planificar la educación, la atención veterinaria y los gastos, sin precios ni estimaciones de riesgos de salud no verificados.
+- Mejoramos el desbloqueo de informes y los reintentos. Los informes ya desbloqueados siguen disponibles sin gastar otro crédito.
