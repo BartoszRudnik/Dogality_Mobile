@@ -174,6 +174,24 @@ test("a legacy paid report remains readable through generateBreedReport", async 
   assert.equal((await owner.userRef.get()).data().wallet.report_credits, 0);
 });
 
+test("pre-localization clients can open their paid report without new fields", async () => {
+  const owner = await createUser(0);
+  await owner.userRef.collection("unlocked_reports").doc("maltese").set({
+    breedId: "maltese", reportId: "maltese", markdown: "# Legacy plan",
+  });
+  // The older payload has no locale, contentVersion or new profile fields.
+  const response = await call("generateBreedReport", {
+    breedId: "maltese", breedName: "Maltese",
+  }, owner.token);
+  assert.equal(response.report.markdown, "# Legacy plan");
+  assert.equal(response.report.contentVersion, 1);
+  const fetched = await call("getUnlockedBreedReport", {
+    breedId: "maltese",
+  }, owner.token);
+  assert.equal(fetched.report.markdown, "# Legacy plan");
+  assert.equal((await owner.userRef.get()).data().wallet.report_credits, 0);
+});
+
 test("a report still generating is not exposed through either callable", async () => {
   const owner = await createUser(0);
   await owner.userRef.collection("unlocked_reports").doc("maltese").set({
