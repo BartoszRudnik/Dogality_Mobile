@@ -45,5 +45,26 @@ RevenueCat webhook timing or store purchase fulfillment.
   Never delete purchased documents, reset wallets, or bulk regenerate v1
   content as a rollback step.
 
-Status: prepared and locally verified, **not deployed or merged**. Real-device,
-Sandbox and model smoke checks remain release gates, not assumed successes.
+## Verification record — 2026-10-01
+
+- App Store Connect API confirms `1.12` is `READY_FOR_SALE`. The owner confirmed
+  on a physical iPhone that a previously purchased report opens and a new report
+  purchase grants its credit on the public build, before the v2 backend deploy.
+- Integrated `main` through `7b293a8` (premium share posters); report branch
+  integration commit: `f5962b2`. Flutter analysis is clean; all 125 tests pass.
+- Functions build/lint pass. Structured reports/cost/locales: 14; unit economics:
+  2; Family Quiz: 40; migrations: 10 tests pass.
+- Demo emulator checks pass independently: credit entitlements/refunds/concurrency:
+  7; report callables including legacy payloads: 7; Firestore rules/cache isolation:
+  5. These checks do not contact production Firestore.
+- Five actual Gemini requests (`gemini-3.1-flash-lite`, one per supported locale)
+  using a synthetic Maltese profile passed the production v2 parser and renderer.
+  Each rendered six first-month checklist items; total estimated text cost:
+  USD 0.002377, using the current cost helper. This is a model smoke check, not a
+  production callable, App Check or Sandbox purchase test. No customer answers,
+  wallets or entitlements were read or written for these requests.
+
+The next gate is a repeat of paid-report reads/purchase/credit checks on the
+released 1.12 client **after** the limited Functions deployment. Only then apply
+the report-cache rule and repeat the client checks. Do not deploy PR #41 rules,
+publish a new app version or claim the new client has passed TestFlight here.
