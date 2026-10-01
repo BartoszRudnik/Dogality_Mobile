@@ -74,3 +74,4 @@
 - Des explications plus claires présentent les scores de compatibilité et les races à égalité.
 - Les races à égalité conservent désormais le même ordre lorsque vous changez la langue de l'application.
 - Votre historique de quiz et les scores enregistrés restent inchangés.
+- Des affiches de races à partager repensées avec une mise en page élégante, des scores lisibles et l’identité Dogality.
