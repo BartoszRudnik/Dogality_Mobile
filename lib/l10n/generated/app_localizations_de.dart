@@ -1515,8 +1515,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String trainingRoutineLength(int days) {
+    return '$days-Tage-Routine';
+  }
+
+  @override
   String trainingSessionsCompleted(int completed, int total) {
     return '$completed/$total Sitzungen abgeschlossen';
+  }
+
+  @override
+  String get trainingPlanFinished =>
+      'Routine geschafft – du kannst jede Einheit wiederholen';
+
+  @override
+  String trainingUnlockRoutineDays(int days) {
+    return 'Schalte alle $days Tage dieser Routine und die ganze Trainingsbibliothek frei';
+  }
+
+  @override
+  String trainingNextGoal(Object title) {
+    return 'Nächstes Ziel: $title';
+  }
+
+  @override
+  String trainingExploreRoutineDays(int days) {
+    return 'Entdecke die $days-Tage-Routine dieser Rasse';
+  }
+
+  @override
+  String trainingYourPlanDays(int days) {
+    return 'Dein $days-Tage-Plan';
+  }
+
+  @override
+  String trainingDogPlanDays(Object dogName, int days, Object focus) {
+    return '${dogName}s $days-Tage-Plan: $focus';
+  }
+
+  @override
+  String trainingFreePlanCompletedDays(Object dogName, int days) {
+    return '$dogName hat eine kostenlose $days-Tage-Routine geschafft! 🎉';
+  }
+
+  @override
+  String trainingUnlockForDog(Object dogName) {
+    return 'Als Nächstes für $dogName';
   }
 
   @override
@@ -2467,8 +2511,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entdecke die Trainingsroutine, die diese Rasse brauchen könnte';
 
   @override
-  String get myDogsSetFirstFocus =>
-      'Lege dein erstes 7-Tage-Trainingsziel fest';
+  String get myDogsSetFirstFocus => 'Wähle dein erstes Trainingsziel';
 
   @override
   String myDogsTodayFocus(Object focus) {

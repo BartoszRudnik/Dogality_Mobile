@@ -206,6 +206,14 @@ export const completeDogTrainingSession = onCall(
         }
       }
 
+      if (!approved.prerequisiteIds.every((id) => completedSessionIds.includes(id))) {
+        throw new HttpsError(
+          "failed-precondition",
+          "Finish the previous training days before starting this session.",
+          {reason: "previous_day_required"}
+        );
+      }
+
       const today = utcDayKey(new Date());
       const yesterday = utcDayKey(new Date(Date.now() - 24 * 60 * 60 * 1000));
       const lastSessionDate = typeof dog.lastSessionDate === "string" ? dog.lastSessionDate : null;

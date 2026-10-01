@@ -153,6 +153,15 @@ test("training callable rejects forged sessions and paid plan without Premium", 
     }),
     "permission-denied"
   );
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: "greetings_004",
+      planCategory: "behavior",
+      planId: "calm_greetings",
+    }),
+    "permission-denied"
+  );
 });
 
 test("Premium allows paid training, and retry earns no further XP", async () => {
@@ -174,4 +183,48 @@ test("Premium allows paid training, and retry earns no further XP", async () => 
   assert.ok(first.xpGained > 0);
   assert.equal(retry.xpGained, 0);
   assert.equal(retry.newXp, first.newXp);
+});
+
+test("new Premium days cannot skip earlier sessions", async () => {
+  await db.collection("users").doc(uid).collection("premium_status")
+    .doc("my_dogs").set({
+      isActive: true,
+      expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + 60_000),
+    });
+  const payload = (sessionId) => ({
+    dogId: firstDogId,
+    sessionId,
+    planCategory: "behavior",
+    planId: "calm_greetings",
+  });
+  await expectCode(
+    () => call("completeDogTrainingSession", payload("greetings_004")),
+    "failed-precondition"
+  );
+  for (const sessionId of ["greetings_001", "greetings_002", "greetings_003"]) {
+    await call("completeDogTrainingSession", payload(sessionId));
+  }
+  const fourth = await call("completeDogTrainingSession", payload("greetings_004"));
+  assert.ok(fourth.xpGained > 0);
+});
+
+test("legacy out-of-order completion keeps XP and allows the missing day", async () => {
+  const dogRef = db.collection("users").doc(uid).collection("dogs").doc(firstDogId);
+  const snapshot = (await dogRef.get()).data();
+  const oldIds = [...snapshot.completedSessionIds, "separation_001", "separation_003"];
+  // Emulate a previously saved production document, not a new client write.
+  await dogRef.update({completedSessionIds: oldIds});
+  const payload = (sessionId) => ({
+    dogId: firstDogId, sessionId, planCategory: "anxiety",
+    planId: "separation_anxiety_intro",
+  });
+  const replay = await call("completeDogTrainingSession", payload("separation_003"));
+  assert.equal(replay.xpGained, 0);
+  assert.equal(replay.newXp, snapshot.xp);
+  const missing = await call("completeDogTrainingSession", payload("separation_002"));
+  assert.ok(missing.xpGained > 0);
+  const fourth = await call("completeDogTrainingSession", payload("separation_004"));
+  assert.ok(fourth.xpGained > 0);
+  const saved = (await dogRef.get()).data();
+  for (const id of oldIds) assert.ok(saved.completedSessionIds.includes(id));
 });
