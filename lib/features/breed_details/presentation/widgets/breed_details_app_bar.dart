@@ -85,6 +85,7 @@ class BreedDetailsAppBar extends StatelessWidget {
             DogImage(
               imageUrl: breed.imageUrlEndpoint,
               heroTag: heroTag,
+              cacheWidth: MediaQuery.sizeOf(context).width,
             ),
             DecoratedBox(
               decoration: BoxDecoration(

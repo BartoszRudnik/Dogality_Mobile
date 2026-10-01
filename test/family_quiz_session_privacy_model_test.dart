@@ -52,6 +52,34 @@ void main() {
     );
 
     expect(result.sessionId, 'session-1');
+    expect(result.scoringVersion, 1);
+  });
+
+  test('new family result scoring version round-trips safely', () {
+    final result = FamilyQuizResultModel.fromMap(const {
+      'sessionId': 'session-2',
+      'scoringVersion': 2,
+      'participantCount': 2,
+      'matches': <Object?>[],
+      'conflicts': <Object?>[],
+    });
+
+    expect(result.scoringVersion, 2);
+    expect(FamilyQuizResultModel.fromMap(result.toMap()).scoringVersion, 2);
+  });
+
+  test('legacy family match keeps its saved score under scoring v1', () {
+    final result = FamilyQuizResultModel.fromMap(const {
+      'sessionId': 'older-session',
+      'participantCount': 2,
+      'matches': [
+        {'breedId': 'breed-1', 'breedName': 'Breed', 'score': 94},
+      ],
+      'conflicts': <Object?>[],
+    });
+
+    expect(result.scoringVersion, 1);
+    expect(result.matches.single.matchPercentage, 94);
   });
 
   test('restores only the current participant progress and role', () {

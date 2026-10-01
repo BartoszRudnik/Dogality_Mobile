@@ -6,7 +6,12 @@ import {onCall, onRequest, HttpsError} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {GoogleGenerativeAI} from "@google/generative-ai";
 import breedsData from "./data/breeds_data.json";
-import {familyQuizClimatePenalty} from "./family_quiz_climate";
+import {
+  BackendBreed,
+  FAMILY_SCORING_VERSION,
+  FamilyQuizBreedMatch,
+  scoreBreedsForFamily,
+} from "./family_quiz_scoring";
 import {
   canAccessFamilyAddendum,
   familyAddendumUnlockAction,
@@ -506,6 +511,7 @@ function logAiUsage({
   locale,
   response,
   sourceLocale,
+  contentType,
   cacheHit = false,
   userCreditConsumed = false,
 }: {
@@ -513,6 +519,7 @@ function logAiUsage({
   locale: SupportedContentLocale;
   response: {usageMetadata?: unknown};
   sourceLocale?: SupportedContentLocale;
+  contentType?: "breed report" | "breed comparison" | "family decision addendum";
   cacheHit?: boolean;
   userCreditConsumed?: boolean;
 }): void {
@@ -520,22 +527,32 @@ function logAiUsage({
     promptTokenCount?: number;
     candidatesTokenCount?: number;
     totalTokenCount?: number;
+    thoughtsTokenCount?: number;
   } | undefined;
   const inputTokens = usage?.promptTokenCount ?? 0;
   const outputTokens = usage?.candidatesTokenCount ?? 0;
+  const thinkingTokens = usage?.thoughtsTokenCount ?? 0;
   const estimatedCostUsd =
     (inputTokens / 1000000) * AI_INPUT_COST_PER_MILLION_USD +
-    (outputTokens / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+    ((outputTokens + thinkingTokens) / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+  const reportType = operation === "translation" ?
+    contentType === "breed comparison" ? "comparison" :
+      contentType === "family decision addendum" ? "family_addendum" : "breed" :
+    operation === "breed_report" ? "breed" :
+      operation === "family_addendum" ? "family_addendum" : "comparison";
 
   // Never log report text or user answers. These dimensions are enough to
   // watch the cost impact of each newly requested language.
   logger.info("AI content generated", {
+    metricEvent: "ai_usage",
     operation,
+    reportType,
     locale,
     sourceLocale: sourceLocale || locale,
     inputTokens,
     outputTokens,
-    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens,
+    thinkingTokens,
+    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens + thinkingTokens,
     estimatedCostUsd: Number(estimatedCostUsd.toFixed(6)),
     cacheHit,
     userCreditConsumed,
@@ -613,6 +630,7 @@ ${markdown}`);
     operation: "translation",
     locale: targetLocale,
     sourceLocale,
+    contentType,
     response: result.response,
   });
   return translated;
@@ -1739,6 +1757,8 @@ Provide exactly five creative name suggestions as a bullet list. Start directly 
       });
 
       logger.info("Breed report unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "breed",
         breedId,
         locale,
         charged: reservation.charged,
@@ -2391,6 +2411,13 @@ Keep every section practical and concise. Start directly with the first heading.
 
       const currentEntitlement = await callerEntitlementRef.get();
       if (purchase.hasUnlimited) source = "unlimited";
+      logger.info("Family addendum unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "family_addendum",
+        locale,
+        charged: !purchase.hasUnlimited,
+        source,
+      });
       return {
         status: "success",
         addendum: currentEntitlement.data(),
@@ -2932,11 +2959,13 @@ export const compareBreeds = onCall(
         }),
       });
 
-      logger.info(
-        reservation.creditReserved ?
-          `Consumed 1 credit for comparison: ${docId}` :
-          `Unlimited user ${userId} accessed comparison: ${docId}`
-      );
+      logger.info("Comparison report unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "comparison",
+        locale,
+        charged: reservation.creditReserved,
+        source: markdown == generatedMarkdown ? "gemini" : "cache",
+      });
 
       return {
         markdown,
@@ -3176,16 +3205,9 @@ type FamilyQuizConflict = {
   valueCodes?: string[];
 };
 
-type FamilyQuizBreedMatch = {
-  breedId: string;
-  breedName: string;
-  score: number;
-  reasons: string[];
-  warnings: string[];
-};
-
 type FamilyQuizResult = {
   sessionId: string;
+  scoringVersion: number;
   generatedAt: string;
   participantCount: number;
   matches: FamilyQuizBreedMatch[];
@@ -3374,59 +3396,6 @@ type RawBreed = {
   image_url_endpoint?: string;
 };
 
-type BackendBreedSpecs = {
-  energyLevel: number;
-  size: number;
-  trainability: number;
-  barkingLevel: number;
-  groomingNeeds: number;
-  coldTolerance: number;
-  heatTolerance: number;
-  kidsFriendly: number;
-  independenceLevel: number;
-  protectiveness: number;
-  hypoallergenic: boolean;
-};
-
-type BackendBreed = {
-  id: string;
-  name: string;
-  apiBreedKey: string;
-  specs: BackendBreedSpecs;
-  description: string;
-  tags: string[];
-  imageUrlEndpoint: string;
-};
-
-type BackendScoredBreed = {
-  breed: BackendBreed;
-  matchPercentage: number;
-  matchReasons: string[];
-  warnings: string[];
-  exactMatches: number;
-  softMatches: number;
-  penalty: number;
-  perfectCoreMatch: boolean;
-};
-
-type NumericBreedSpecKey =
-  | "energyLevel"
-  | "size"
-  | "trainability"
-  | "barkingLevel"
-  | "groomingNeeds"
-  | "coldTolerance"
-  | "heatTolerance"
-  | "kidsFriendly"
-  | "independenceLevel"
-  | "protectiveness";
-
-const MATCHING_MIN_SCORE = 10;
-const MATCHING_MAX_SCORE = 100;
-const MATCHING_NON_PERFECT_CAP = 95;
-const MATCHING_MAX_RESULTS = 5;
-const MATCHING_SOFT_MATCH_THRESHOLD = 40;
-
 const backendBreeds: BackendBreed[] = (
   Array.isArray(breedsData) ? breedsData : []
 ).map(mapRawBreedToBackendBreed);
@@ -3457,18 +3426,8 @@ function mapRawBreedToBackendBreed(raw: RawBreed): BackendBreed {
   };
 }
 
-function asBool(value: unknown): boolean {
-  return value === true || value === 1;
-}
-
 function asInt(value: unknown, fallback: number): number {
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
-}
-
-function addUniqueString(target: string[], value: string): void {
-  if (!target.includes(value)) {
-    target.push(value);
-  }
 }
 
 function toSerializableValue(value: unknown): string {
@@ -3805,234 +3764,6 @@ function detectFamilyConflicts(
   return conflicts;
 }
 
-function scoreSingleBreedForFamily(
-  breed: BackendBreed,
-  answers: Record<string, unknown>
-): BackendScoredBreed | null {
-  const specs = breed.specs;
-
-  const livingSpace = asInt(answers["living_space"], 3);
-  const activityLevel = asInt(answers["activity_level"], 3);
-  const experience = asInt(answers["experience"], 3);
-  const timeCommitment = asInt(answers["time_commitment"], 3);
-  const hasKids = asBool(answers["kids"]);
-  const climate = asInt(answers["climate"], 3);
-  const noiseTolerance = asInt(answers["barking"], 3);
-  const groomingTime = asInt(answers["grooming"], 3);
-  const trainingPreference = asInt(answers["trainability_preference"], 5);
-  const preferredSize = asInt(answers["dog_size"], 3);
-  const dogRole = asInt(answers["dog_role"], 3);
-  const budget = asInt(answers["budget"], 3);
-  const needsHypoallergenic = asBool(answers["hypoallergenic"]);
-
-  const reasons: string[] = [];
-  const warnings: string[] = [];
-
-  let penalty = 0.0;
-  let bonus = 0.0;
-  let exactMatches = 0;
-  let softMatches = 0;
-
-  if (needsHypoallergenic && !specs.hypoallergenic) {
-    return null;
-  }
-
-  if (hasKids && specs.kidsFriendly <= 2) {
-    return null;
-  }
-
-  const energyDiff = Math.abs(activityLevel - specs.energyLevel);
-  penalty += energyDiff * 3.0;
-  if (energyDiff === 0) {
-    exactMatches++;
-    addUniqueString(reasons, "Perfect energy match");
-  } else if (energyDiff === 1) {
-    softMatches++;
-  } else if (energyDiff >= 2) {
-    addUniqueString(warnings, "Activity level mismatch");
-  }
-
-  if (livingSpace === 1 && specs.energyLevel >= 5) {
-    penalty += 12.0;
-    addUniqueString(warnings, "Needs a lot of daily exercise");
-  }
-
-  const sizeDiff = Math.abs(preferredSize - specs.size);
-  penalty += sizeDiff * 4.0;
-  if (sizeDiff === 0) {
-    exactMatches++;
-    addUniqueString(reasons, "Ideal size");
-  } else if (sizeDiff === 1) {
-    softMatches++;
-  } else if (sizeDiff >= 2) {
-    if (preferredSize <= 2 && specs.size >= 4) {
-      addUniqueString(warnings, "Large breed for apartment living");
-    }
-  }
-
-  const trainabilityDiff = Math.abs(trainingPreference - specs.trainability);
-  penalty += trainabilityDiff * 2.5;
-  if (trainabilityDiff === 0) {
-    exactMatches++;
-    addUniqueString(reasons, "Training style aligns well");
-  } else if (trainabilityDiff === 1) {
-    softMatches++;
-  }
-
-  if (experience <= 2 && specs.trainability <= 2) {
-    penalty += 10.0;
-    addUniqueString(warnings, "Very challenging for first-time owners");
-  }
-
-  const independencePenalty = Math.max(
-    0,
-    timeCommitment - specs.independenceLevel
-  );
-  penalty += independencePenalty * 2.0;
-  if (timeCommitment <= 2 && specs.independenceLevel <= 2) {
-    addUniqueString(warnings, "Separation anxiety risk");
-  }
-
-  const barkingDiff = Math.abs(noiseTolerance - specs.barkingLevel);
-  penalty += barkingDiff * 1.8;
-  if (barkingDiff === 0) {
-    softMatches++;
-  } else if (barkingDiff >= 2) {
-    addUniqueString(warnings, "Barking tolerance mismatch");
-  }
-
-  const groomingDiff = Math.abs(groomingTime - specs.groomingNeeds);
-  penalty += groomingDiff * 1.6;
-  if (groomingDiff === 0) {
-    softMatches++;
-  } else if (groomingDiff >= 2) {
-    addUniqueString(warnings, "Grooming needs may feel high");
-  }
-
-  const climatePenalty = familyQuizClimatePenalty({
-    climate,
-    coldTolerance: specs.coldTolerance,
-    heatTolerance: specs.heatTolerance,
-  });
-  penalty += climatePenalty * 1.3;
-  if (climatePenalty <= 1) {
-    softMatches++;
-  }
-
-  const roleTargetMap: Partial<Record<number, NumericBreedSpecKey>> = {
-    1: "protectiveness",
-    2: "trainability",
-    3: "independenceLevel",
-    4: "energyLevel",
-    5: "kidsFriendly",
-  };
-
-  const preferredRoleSpec = roleTargetMap[dogRole];
-  if (preferredRoleSpec) {
-    const roleValue = specs[preferredRoleSpec];
-    if (roleValue >= 4) {
-      exactMatches++;
-      bonus += 4.0;
-      addUniqueString(reasons, "Strong fit for preferred dog role");
-    } else if (roleValue >= 3) {
-      softMatches++;
-    } else {
-      penalty += 4.0;
-    }
-  }
-
-  if (budget <= 2 && specs.groomingNeeds >= 4) {
-    penalty += 6.0;
-    addUniqueString(warnings, "Grooming upkeep may stretch budget");
-  }
-
-  let rawScore = MATCHING_MAX_SCORE - penalty + bonus;
-
-  if (exactMatches >= 4) {
-    rawScore += 4;
-  }
-
-  const perfectCoreMatch = exactMatches >= 5 && warnings.length === 0;
-  if (!perfectCoreMatch) {
-    rawScore = Math.min(rawScore, MATCHING_NON_PERFECT_CAP);
-  }
-
-  const matchPercentage = Math.max(
-    MATCHING_MIN_SCORE,
-    Math.min(MATCHING_MAX_SCORE, Math.round(rawScore))
-  );
-
-  return {
-    breed,
-    matchPercentage,
-    matchReasons: reasons,
-    warnings,
-    exactMatches,
-    softMatches,
-    penalty,
-    perfectCoreMatch,
-  };
-}
-
-function compareBackendScoredBreeds(
-  a: BackendScoredBreed,
-  b: BackendScoredBreed
-): number {
-  const byScore = b.matchPercentage - a.matchPercentage;
-  if (byScore !== 0) {
-    return byScore;
-  }
-
-  const byExactMatches = b.exactMatches - a.exactMatches;
-  if (byExactMatches !== 0) {
-    return byExactMatches;
-  }
-
-  const bySoftMatches = b.softMatches - a.softMatches;
-  if (bySoftMatches !== 0) {
-    return bySoftMatches;
-  }
-
-  const byPenalty = a.penalty - b.penalty;
-  if (byPenalty !== 0) {
-    return byPenalty;
-  }
-
-  return a.breed.name.localeCompare(b.breed.name);
-}
-
-function scoreBreedsForFamily(
-  aggregateProfile: Record<string, unknown>
-): FamilyQuizBreedMatch[] {
-  const scored: BackendScoredBreed[] = [];
-
-  for (const breed of backendBreeds) {
-    const result = scoreSingleBreedForFamily(breed, aggregateProfile);
-    if (result) {
-      scored.push(result);
-    }
-  }
-
-  scored.sort(compareBackendScoredBreeds);
-
-  const strongMatches = scored
-    .filter((item) => item.matchPercentage >= MATCHING_SOFT_MATCH_THRESHOLD)
-    .slice(0, MATCHING_MAX_RESULTS);
-
-  const source =
-    strongMatches.length > 0 ?
-      strongMatches :
-      scored.slice(0, MATCHING_MAX_RESULTS);
-
-  return source.map((item) => ({
-    breedId: item.breed.id,
-    breedName: item.breed.name,
-    score: item.matchPercentage,
-    reasons: item.matchReasons,
-    warnings: item.warnings,
-  }));
-}
-
 function buildFamilyQuizResult(
   sessionId: string,
   participants: FamilyQuizPrivateParticipant[],
@@ -4067,13 +3798,14 @@ function buildFamilyQuizResult(
   }));
 
   const aggregateProfile = aggregateFamilyAnswers(normalizedAnswers);
-  const matches = scoreBreedsForFamily(aggregateProfile);
+  const matches = scoreBreedsForFamily(backendBreeds, aggregateProfile);
   const conflicts = detectFamilyConflicts(preferenceAnswers).sort(
     (a, b) => conflictPriority(a) - conflictPriority(b)
   );
 
   return {
     sessionId,
+    scoringVersion: FAMILY_SCORING_VERSION,
     generatedAt,
     participantCount: participants.length,
     matches,
