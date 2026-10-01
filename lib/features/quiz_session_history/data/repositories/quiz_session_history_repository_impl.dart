@@ -71,6 +71,7 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
             return QuizSession(
               id: sessionRow.id,
               completedAt: sessionRow.completedAt,
+              scoringVersion: sessionRow.scoringVersion,
               matches: matches,
               userAnswers: _decodeAnswers(sessionRow.userAnswersJson),
             );
@@ -123,6 +124,7 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
     return QuizSession(
       id: sessionRow.id,
       completedAt: sessionRow.completedAt,
+      scoringVersion: sessionRow.scoringVersion,
       matches: matches,
       userAnswers: _decodeAnswers(sessionRow.userAnswersJson),
     );
@@ -138,6 +140,7 @@ class QuizSessionHistoryRepositoryImpl implements QuizSessionHistoryRepository {
               id: session.id,
               completedAt: session.completedAt,
               userAnswersJson: Value(jsonEncode(session.userAnswers)),
+              scoringVersion: Value(session.scoringVersion),
             ),
             mode: InsertMode.replace,
           );

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PendingCreditPurchase {
@@ -9,6 +10,8 @@ class PendingCreditPurchase {
     required this.previousCredits,
     required this.analyticsSource,
     required this.purchasedAt,
+    this.reportType = 'breed',
+    this.transactionId,
   });
 
   factory PendingCreditPurchase.fromJson(Map<String, dynamic> json) {
@@ -17,6 +20,8 @@ class PendingCreditPurchase {
     final previousCredits = json['previousCredits'];
     final analyticsSource = json['analyticsSource'];
     final purchasedAt = json['purchasedAt'];
+    final reportType = json['reportType'];
+    final transactionId = json['transactionId'];
 
     if (userId is! String ||
         userId.isEmpty ||
@@ -41,6 +46,14 @@ class PendingCreditPurchase {
       previousCredits: previousCredits.toInt(),
       analyticsSource: analyticsSource,
       purchasedAt: parsedPurchaseDate,
+      reportType: reportType is String && reportType.isNotEmpty
+          ? reportType
+          : analyticsSource.contains('comparison')
+          ? 'comparison'
+          : 'breed',
+      transactionId: transactionId is String && transactionId.isNotEmpty
+          ? transactionId
+          : null,
     );
   }
 
@@ -49,6 +62,8 @@ class PendingCreditPurchase {
   final int previousCredits;
   final String analyticsSource;
   final DateTime purchasedAt;
+  final String reportType;
+  final String? transactionId;
 
   Map<String, Object> toJson() => {
     'userId': userId,
@@ -56,6 +71,8 @@ class PendingCreditPurchase {
     'previousCredits': previousCredits,
     'analyticsSource': analyticsSource,
     'purchasedAt': purchasedAt.toIso8601String(),
+    'reportType': reportType,
+    'transactionId': ?transactionId,
   };
 }
 
@@ -64,6 +81,7 @@ class StorageService {
   static const String _keyRecentlyViewedBreedIds = 'recently_viewed_breed_ids';
   static const String _keyPendingCreditPurchasePrefix =
       'pending_credit_purchase_';
+  static const String _keyRecordedAnalyticsEvents = 'recorded_analytics_events';
   static const int _recentlyViewedBreedsLimit = 6;
   late SharedPreferences _prefs;
 
@@ -122,6 +140,28 @@ class StorageService {
 
     await _prefs.remove(_pendingCreditPurchaseKey(userId));
   }
+
+  bool wasAnalyticsEventRecorded(String eventName, String stableId) {
+    final key = analyticsEventKey(eventName, stableId);
+    return _prefs.getStringList(_keyRecordedAnalyticsEvents)?.contains(key) ??
+        false;
+  }
+
+  Future<void> markAnalyticsEventRecorded(
+    String eventName,
+    String stableId,
+  ) async {
+    final key = analyticsEventKey(eventName, stableId);
+    final recorded = _prefs.getStringList(_keyRecordedAnalyticsEvents) ?? [];
+    if (recorded.contains(key)) return;
+    await _prefs.setStringList(
+      _keyRecordedAnalyticsEvents,
+      [...recorded, key],
+    );
+  }
+
+  String analyticsEventKey(String eventName, String stableId) =>
+      '$eventName:${sha256.convert(utf8.encode(stableId))}';
 
   String _pendingCreditPurchaseKey(String userId) =>
       '$_keyPendingCreditPurchasePrefix$userId';

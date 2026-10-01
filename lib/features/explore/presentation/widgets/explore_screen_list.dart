@@ -54,17 +54,18 @@ class ExploreScreenList extends StatelessWidget {
         int matchPercentage = 0,
         String source = 'explore_catalog',
       }) async {
-        cubit.recordRecentlyViewedBreed(breed.id).ignore();
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => BreedDetailsPage(
-              breed: breed,
-              matchPercentage: matchPercentage,
-              analyticsSource: source,
-            ),
-            settings: const RouteSettings(name: 'BreedDetailsPage'),
+        final route = MaterialPageRoute<void>(
+          builder: (_) => BreedDetailsPage(
+            breed: breed,
+            matchPercentage: matchPercentage,
+            analyticsSource: source,
           ),
+          settings: const RouteSettings(name: 'BreedDetailsPage'),
         );
+        await Navigator.of(context).push(route);
+        await route.completed;
+        if (cubit.isClosed) return;
+        cubit.recordRecentlyViewedBreed(breed.id).ignore();
         cubit.refreshPersonalLibrary().ignore();
       }
 
@@ -162,6 +163,7 @@ class ExploreScreenList extends StatelessWidget {
                                 imageUrl: breed.imageUrlEndpoint,
                                 width: 88,
                                 height: 88,
+                                cacheWidth: 88,
                                 useHero: false,
                               ),
                             ),
@@ -553,6 +555,7 @@ class _PersonalBreedCard extends StatelessWidget {
                   imageUrl: item.breed.imageUrlEndpoint,
                   width: double.infinity,
                   height: double.infinity,
+                  cacheWidth: 172,
                   useHero: false,
                 ),
               ),

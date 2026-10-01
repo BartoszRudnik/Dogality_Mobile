@@ -38,6 +38,7 @@ class PremiumPaywallScreen extends HookWidget {
     final monthlyPackage = useState<Package?>(null);
     final yearlyPackage = useState<Package?>(null);
     final selectedPackage = useState<Package?>(null);
+    final isPurchasing = useState(false);
 
     final theme = Theme.of(context);
 
@@ -78,26 +79,68 @@ class PremiumPaywallScreen extends HookWidget {
     Future<void> onPurchaseTap() async {
       final pkg = selectedPackage.value;
 
-      if (pkg == null) {
+      if (pkg == null || isPurchasing.value) {
         return;
       }
 
+      isPurchasing.value = true;
       final cubit = context.read<PremiumCubit>();
 
-      await sl<AnalyticsService>().logMyDogsPurchaseStarted(
-        source: source,
-        packageId: pkg.storeProduct.identifier,
-        isAuthenticated:
-            context.read<AuthCubit>().state.status == AuthStatus.authenticated,
-      );
+      try {
+        await sl<AnalyticsService>().logMyDogsPurchaseStarted(
+          source: source,
+          packageId: pkg.storeProduct.identifier,
+          isAuthenticated:
+              context.read<AuthCubit>().state.status ==
+              AuthStatus.authenticated,
+        );
+      } on Exception catch (_) {}
 
-      await cubit.purchase(pkg);
+      final result = await cubit.purchase(pkg);
+      if (result != null) {
+        try {
+          await sl<AnalyticsService>().logPremiumPurchaseCompleted(
+            source: source,
+            productId: pkg.storeProduct.identifier,
+            transactionId: result.storeTransaction.transactionIdentifier,
+            price: pkg.storeProduct.price,
+            currency: pkg.storeProduct.currencyCode,
+          );
+        } on Exception catch (_) {}
+      } else if (cubit.state.purchaseErrorCode case final errorCode?) {
+        try {
+          await sl<AnalyticsService>().logMyDogsPurchaseFailed(
+            source: source,
+            packageId: pkg.storeProduct.identifier,
+            errorCode: errorCode,
+          );
+        } on Exception catch (_) {}
+      }
+
+      if (!context.mounted) return;
+      isPurchasing.value = false;
+      if (result != null && cubit.state.hasAccess) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.premiumUnlocked),
+            behavior: SnackBarBehavior.fixed,
+          ),
+        );
+        Navigator.of(context).pop(true);
+      } else if (result != null && cubit.state.errorMessage == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.premiumPurchasePending),
+            behavior: SnackBarBehavior.fixed,
+          ),
+        );
+      }
     }
 
     useEffect(
       () {
         fetchOfferings().ignore();
-        sl<AnalyticsService>().logPaywallViewed(source: source).ignore();
+        sl<AnalyticsService>().logPremiumPaywallViewed(source: source).ignore();
         return null;
       },
       [],
@@ -107,38 +150,15 @@ class PremiumPaywallScreen extends HookWidget {
         monthlyPackage.value != null || yearlyPackage.value != null;
 
     return BlocConsumer<PremiumCubit, PremiumState>(
-      listener: (context, state) async {
+      listenWhen: (previous, current) =>
+          previous.errorMessage != current.errorMessage &&
+          current.errorMessage != null,
+      listener: (context, state) {
         final scaffoldMessenger = ScaffoldMessenger.of(context);
-
-        if (state.hasAccess && selectedPackage.value != null) {
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(context.l10n.premiumUnlocked),
-              behavior: SnackBarBehavior.fixed,
-            ),
-          );
-
-          final navigator = Navigator.of(context);
-
-          await sl<AnalyticsService>().logMyDogsPurchaseSuccess(
-            source: source,
-            productId: selectedPackage.value!.storeProduct.identifier,
-            price: selectedPackage.value!.storeProduct.price,
-            currency: selectedPackage.value!.storeProduct.currencyCode,
-          );
-
-          navigator.pop(true);
-        }
 
         if (state.errorMessage != null &&
             state.errorMessage!.isNotEmpty &&
             selectedPackage.value != null) {
-          await sl<AnalyticsService>().logMyDogsPurchaseFailed(
-            source: 'Premium Paywall',
-            packageId: selectedPackage.value!.storeProduct.identifier,
-            errorCode: state.errorMessage ?? 'Unknown Error',
-          );
-
           scaffoldMessenger.showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
@@ -149,7 +169,8 @@ class PremiumPaywallScreen extends HookWidget {
         }
       },
       builder: (context, state) {
-        final isBusy = isLoadingPackages.value || state.isLoading;
+        final isBusy =
+            isLoadingPackages.value || state.isLoading || isPurchasing.value;
 
         return Scaffold(
           backgroundColor: Colors.black,

@@ -686,6 +686,18 @@ abstract class AppLocalizations {
   /// **'No matches available yet.'**
   String get resultsNoMatches;
 
+  /// No description provided for @resultsScoreExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores compare your answers with breed traits. They are not probabilities or guarantees.'**
+  String get resultsScoreExplanation;
+
+  /// No description provided for @resultsTiedScoreExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Several breeds share this score; their order uses additional fit signals.'**
+  String get resultsTiedScoreExplanation;
+
   /// No description provided for @resultsMatch.
   ///
   /// In en, this message translates to:
@@ -3734,6 +3746,12 @@ abstract class AppLocalizations {
   /// **'My Dogs Premium unlocked! 🎉'**
   String get premiumUnlocked;
 
+  /// No description provided for @premiumPurchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase confirmed. Premium access is syncing. Try Restore purchases if it does not appear soon.'**
+  String get premiumPurchasePending;
+
   /// No description provided for @premiumTitle.
   ///
   /// In en, this message translates to:
@@ -4786,8 +4804,26 @@ abstract class AppLocalizations {
   /// No description provided for @shareBreedImageFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not prepare the breed photo to share. Please try again.'**
+  /// **'Could not prepare the breed poster to share. Please try again.'**
   String get shareBreedImageFailed;
+
+  /// No description provided for @sharePosterBreedSpotlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed spotlight'**
+  String get sharePosterBreedSpotlight;
+
+  /// No description provided for @sharePosterFindYourMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your SoulMutt'**
+  String get sharePosterFindYourMatch;
+
+  /// No description provided for @sharePosterBreedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the {breedName} on Dogality. Which dog fits your life? {link} 🐾 #Dogality'**
+  String sharePosterBreedText(Object breedName, Object link);
 
   /// No description provided for @myDogsMixedBreedProfileDescription.
   ///

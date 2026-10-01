@@ -68,3 +68,9 @@
 ## v1.0.11
 - Improved reliability when adding and editing dog profiles and recording completed training sessions.
 - Improved purchase checks when adding more dogs or starting premium training.
+
+## v1.0.12
+- Improved Family Quiz matching for your home, noise tolerance, grooming time and the role you want your dog to have.
+- Added clearer explanations of match scores and equally matched breeds.
+- Equally matched breeds now keep the same order when you change the app language.
+- Your existing quiz history and saved match scores remain unchanged.

@@ -68,3 +68,9 @@
 ## v1.0.11
 - Dodawanie i edytowanie profili psów oraz zapisywanie ukończonych treningów działa niezawodniej.
 - Ulepszyliśmy sprawdzanie uprawnień przy dodawaniu kolejnych psów i rozpoczynaniu treningów Premium.
+
+## v1.0.12
+- Ulepszyliśmy dopasowania w quizie rodzinnym, uwzględniając warunki mieszkaniowe, tolerancję hałasu, czas na pielęgnację i oczekiwaną rolę psa.
+- Dodaliśmy jaśniejsze wyjaśnienia punktacji dopasowania oraz wyników z taką samą liczbą punktów.
+- Rasy z taką samą punktacją zachowują teraz kolejność po zmianie języka aplikacji.
+- Dotychczasowa historia quizów i zapisane wyniki pozostają bez zmian.

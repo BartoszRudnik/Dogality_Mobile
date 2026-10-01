@@ -67,13 +67,15 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
         ),
       );
 
-      try {
-        await _analyticsService.logTrainingSessionCompleted(
-          sessionId: state.session.id,
-          title: state.session.title,
-          day: state.session.day,
-        );
-      } on Exception catch (_) {}
+      if (completionResult.xpGained > 0) {
+        try {
+          await _analyticsService.logTrainingSessionCompleted(
+            sessionId: state.session.id,
+            title: state.session.title,
+            day: state.session.day,
+          );
+        } on Exception catch (_) {}
+      }
 
       emit(
         state.copyWith(

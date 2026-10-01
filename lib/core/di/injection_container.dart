@@ -134,7 +134,12 @@ Future<void> initInjectionContainer() async {
       InternetConnection.createInstance,
     )
     ..registerLazySingleton<ReviewService>(ReviewService.new)
-    ..registerLazySingleton<AnalyticsService>(AnalyticsService.new)
+    ..registerLazySingleton<AnalyticsService>(
+      () => AnalyticsService(
+        storageService: sl(),
+        contentLanguageCode: () => sl<LocaleCubit>().contentLanguageCode,
+      ),
+    )
     ..registerLazySingleton<PurchaseService>(PurchaseService.new)
     ..registerLazySingleton<AppSessionSyncService>(
       () => AppSessionSyncService(
