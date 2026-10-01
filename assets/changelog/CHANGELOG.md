@@ -74,3 +74,4 @@
 - Added clearer explanations of match scores and equally matched breeds.
 - Equally matched breeds now keep the same order when you change the app language.
 - Your existing quiz history and saved match scores remain unchanged.
+- Redesigned shareable breed posters with a premium photo-led layout, clearer match scores and Dogality branding.

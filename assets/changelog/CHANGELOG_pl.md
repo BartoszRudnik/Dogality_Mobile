@@ -74,3 +74,4 @@
 - Dodaliśmy jaśniejsze wyjaśnienia punktacji dopasowania oraz wyników z taką samą liczbą punktów.
 - Rasy z taką samą punktacją zachowują teraz kolejność po zmianie języka aplikacji.
 - Dotychczasowa historia quizów i zapisane wyniki pozostają bez zmian.
+- Odświeżyliśmy plakaty ras do udostępniania: elegancki układ ze zdjęciem, czytelny wynik dopasowania i branding Dogality.
