@@ -21,7 +21,6 @@ class QuizCubit extends HydratedCubit<QuizState> {
 
     await analyticsService.logQuestionAnswered(
       questionId: questionId,
-      answer: answer.toString(),
     );
 
     final updatedAnswers = Map<String, Object>.from(state.userAnswers);

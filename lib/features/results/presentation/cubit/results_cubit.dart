@@ -4,6 +4,7 @@ import 'package:dogality/features/quiz_session_history/domain/entities/quiz_matc
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_session.dart';
 import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
+import 'package:dogality/features/results/domain/services/matching_engine.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -80,13 +81,14 @@ class ResultsCubit extends Cubit<ResultsState> {
       } else {
         _analyticsService
             .logQuizCompleted(
-              resultBreed: results.first.breed.apiBreedKey,
+              breedId: results.first.breed.id,
             )
             .ignore();
 
         final session = QuizSession(
           id: const Uuid().v4(),
           completedAt: DateTime.now(),
+          scoringVersion: MatchingEngine.scoringVersion,
           userAnswers: Map<String, Object>.unmodifiable(userAnswers),
           matches: results
               .asMap()

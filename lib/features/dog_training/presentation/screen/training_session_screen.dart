@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/training_session_cubit.dart';
 import 'package:dogality/features/dog_training/presentation/screen/session_completion_sheet.dart';
@@ -13,6 +15,7 @@ class TrainingSessionScreen extends StatelessWidget {
     required this.session,
     required this.planCategory,
     required this.planId,
+    required this.isFree,
     required this.dog,
     this.isPreview = false,
     super.key,
@@ -22,6 +25,7 @@ class TrainingSessionScreen extends StatelessWidget {
   final TrainingSession session;
   final String planCategory;
   final String planId;
+  final bool isFree;
   final DogProfile dog;
   final bool isPreview;
 
@@ -49,6 +53,26 @@ class TrainingSessionScreen extends StatelessWidget {
         }
         final completion = state.lastCompletion;
         if (completion == null) return;
+
+        if (completion.xpGained > 0) {
+          try {
+            if (isFree && dog.completedSessionIds.isEmpty) {
+              await sl<AnalyticsService>().logFirstFreeSessionCompleted(
+                dogId: dog.id,
+                planId: planId,
+                sessionId: session.id,
+              );
+            } else if (!isFree) {
+              await sl<AnalyticsService>().logPremiumSessionCompleted(
+                dogId: dog.id,
+                planId: planId,
+                sessionId: session.id,
+              );
+            }
+          } on Exception catch (_) {}
+        }
+
+        if (!context.mounted) return;
 
         await showModalBottomSheet<void>(
           context: context,
