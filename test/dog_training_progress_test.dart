@@ -121,6 +121,30 @@ void main() {
   });
 
   test(
+    'legacy out-of-order and duplicate progress fills gaps without reset',
+    () async {
+      final state = await update([
+        'leash_001',
+        'leash_003',
+        'leash_003',
+        'retired_session',
+      ]);
+      expect(state.todaysPlan?.id, 'leash_pulling_basic');
+      expect(state.nextSession?.id, 'leash_002');
+      expect(state.completedDaysInActivePlan, 2);
+
+      final continued = await update([
+        'leash_001',
+        'leash_002',
+        'leash_003',
+        'retired_session',
+      ]);
+      expect(continued.nextSession?.id, 'leash_004');
+      expect(continued.completedDaysInActivePlan, 3);
+    },
+  );
+
+  test(
     'completed free success precedes the Premium offer and preserves IDs',
     () async {
       final freeIds = List.generate(7, (day) => 'leash_00${day + 1}');

@@ -207,3 +207,24 @@ test("new Premium days cannot skip earlier sessions", async () => {
   const fourth = await call("completeDogTrainingSession", payload("greetings_004"));
   assert.ok(fourth.xpGained > 0);
 });
+
+test("legacy out-of-order completion keeps XP and allows the missing day", async () => {
+  const dogRef = db.collection("users").doc(uid).collection("dogs").doc(firstDogId);
+  const snapshot = (await dogRef.get()).data();
+  const oldIds = [...snapshot.completedSessionIds, "separation_001", "separation_003"];
+  // Emulate a previously saved production document, not a new client write.
+  await dogRef.update({completedSessionIds: oldIds});
+  const payload = (sessionId) => ({
+    dogId: firstDogId, sessionId, planCategory: "anxiety",
+    planId: "separation_anxiety_intro",
+  });
+  const replay = await call("completeDogTrainingSession", payload("separation_003"));
+  assert.equal(replay.xpGained, 0);
+  assert.equal(replay.newXp, snapshot.xp);
+  const missing = await call("completeDogTrainingSession", payload("separation_002"));
+  assert.ok(missing.xpGained > 0);
+  const fourth = await call("completeDogTrainingSession", payload("separation_004"));
+  assert.ok(fourth.xpGained > 0);
+  const saved = (await dogRef.get()).data();
+  for (const id of oldIds) assert.ok(saved.completedSessionIds.includes(id));
+});
