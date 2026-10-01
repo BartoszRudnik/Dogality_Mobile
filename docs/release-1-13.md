@@ -35,9 +35,10 @@ when the candidate advances to release; do not edit the live 1.12 metadata.
   Firestore rules (5). None use production data or bypass production App Check.
 - Actual synthetic-profile Gemini generation passed for all five languages;
   five requests cost an estimated USD 0.002377 using the repo's cost helper.
-- iOS generated settings resolve `FLUTTER_BUILD_NAME=1.0.13`, build number 1.
-  Local release compilation is a separate check, not a device or signed archive
-  test. Xcode Cloud will assign its own unique build number.
+- `flutter build ios --release --no-codesign` passed for the physical-device
+  target. The built `Runner.app/Info.plist` confirms version `1.0.13`, build 1.
+  This is local release compilation, not a device test or signed archive upload.
+  Xcode Cloud will assign its own unique build number.
 
 ## Deployment/merge gate
 
