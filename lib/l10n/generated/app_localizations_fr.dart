@@ -338,6 +338,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune correspondance n’est disponible pour le moment.';
 
   @override
+  String get resultsScoreExplanation =>
+      'Les scores comparent vos réponses aux caractéristiques des races. Ce ne sont ni des probabilités ni des garanties.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Plusieurs races ont ce score ; leur ordre tient compte d\'autres critères d\'adéquation.';
+
+  @override
   String resultsMatch(int percentage) {
     return '$percentage % de compatibilité';
   }
@@ -2140,6 +2148,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get premiumUnlocked => 'My Dogs Premium est débloqué ! 🎉';
 
   @override
+  String get premiumPurchasePending =>
+      'Achat confirmé. L\'accès Premium est en cours de synchronisation. S\'il n\'apparaît pas bientôt, restaurez vos achats.';
+
+  @override
   String get premiumTitle => 'Débloquer My Dogs Premium';
 
   @override
@@ -2791,7 +2803,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareBreedImageFailed =>
-      'Impossible de préparer la photo de la race pour le partage. Réessayez.';
+      'Impossible de préparer l’affiche de la race pour le partage. Réessayez.';
+
+  @override
+  String get sharePosterBreedSpotlight => 'Race à découvrir';
+
+  @override
+  String get sharePosterFindYourMatch => 'Trouvez votre SoulMutt';
+
+  @override
+  String sharePosterBreedText(Object breedName, Object link) {
+    return 'Découvrez le $breedName sur Dogality. Quel chien vous correspond ? $link 🐾 #Dogality';
+  }
 
   @override
   String myDogsMixedBreedProfileDescription(Object dogName) {

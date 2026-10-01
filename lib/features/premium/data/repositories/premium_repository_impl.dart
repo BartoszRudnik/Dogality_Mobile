@@ -24,14 +24,15 @@ class PremiumRepositoryImpl implements PremiumRepository {
 
     return PremiumStatusModel.active(
       productId: entitlement.productIdentifier,
-      expiresAt: entitlement.expirationDate != null ? DateTime.tryParse(entitlement.expirationDate!) : null,
+      expiresAt: entitlement.expirationDate != null
+          ? DateTime.tryParse(entitlement.expirationDate!)
+          : null,
     );
   }
 
   @override
-  Future<void> purchase(Package package) async {
-    await remoteDataSource.purchasePackage(package);
-  }
+  Future<PurchaseResult> purchase(Package package) =>
+      remoteDataSource.purchasePackage(package);
 
   @override
   Future<void> restore() async {

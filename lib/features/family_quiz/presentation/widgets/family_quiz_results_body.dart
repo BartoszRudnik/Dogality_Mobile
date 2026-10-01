@@ -8,6 +8,7 @@ import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_c
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
+import 'package:dogality/features/results/presentation/widgets/match_score_explanation.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -87,6 +88,15 @@ class FamilyQuizResultsBody extends HookWidget {
           ),
           textAlign: TextAlign.center,
         ),
+        if (visibleMatches.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          MatchScoreExplanation(
+            hasTopScoreTie:
+                visibleMatches.length > 1 &&
+                visibleMatches[0].matchPercentage ==
+                    visibleMatches[1].matchPercentage,
+          ),
+        ],
         if (result.participantCount > 1 &&
             result.topMatch != null &&
             onViewDecisionPlan != null) ...[
