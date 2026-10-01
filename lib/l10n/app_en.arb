@@ -103,6 +103,8 @@
   "paywallCompletingPurchase": "Completing your purchase",
   "resultsTitle": "Your SoulMutts",
   "resultsNoMatches": "No matches available yet.",
+  "resultsScoreExplanation": "Scores compare your answers with breed traits. They are not probabilities or guarantees.",
+  "resultsTiedScoreExplanation": "Several breeds share this score; their order uses additional fit signals.",
   "resultsMatch": "{percentage}% Match",
   "@resultsMatch": {"placeholders": {"percentage": {"type": "int"}}},
   "resultsNextForTopMatch": "NEXT FOR YOUR #1 MATCH",

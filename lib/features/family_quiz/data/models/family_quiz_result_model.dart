@@ -10,6 +10,7 @@ class FamilyQuizResultModel extends FamilyQuizResult {
     required super.matches,
     required super.conflicts,
     required super.generatedAt,
+    super.scoringVersion,
   });
 
   factory FamilyQuizResultModel.fromMap(
@@ -18,6 +19,10 @@ class FamilyQuizResultModel extends FamilyQuizResult {
   }) {
     final storedSessionId = map['sessionId'] ?? map['session_id'];
     return FamilyQuizResultModel(
+      scoringVersion: switch (map['scoringVersion'] ?? map['scoring_version']) {
+        final int version when version >= 1 => version,
+        _ => 1,
+      },
       sessionId: storedSessionId is String && storedSessionId.trim().isNotEmpty
           ? storedSessionId
           : fallbackSessionId,
@@ -58,6 +63,7 @@ class FamilyQuizResultModel extends FamilyQuizResult {
   Map<String, dynamic> toMap() {
     return {
       'sessionId': sessionId,
+      'scoringVersion': scoringVersion,
       'participantCount': participantCount,
       'matches': matches
           .map(
