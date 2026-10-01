@@ -4,6 +4,8 @@
 
 App candidate: `1.0.13+1`, intended App Store version: `1.13`. The public `1.12`
 release and its release notes remain unchanged.
+The owner requested bundling #44 and #45 in that one app version. #44 is
+integrated on this branch; it does not require an intermediate app release.
 
 1. Release matchmaking 1.12 (code `1.0.12`) after the physical-device
    TestFlight checklist in `matchmaking-v2-rollout.md` passes. Preparing this
@@ -71,3 +73,19 @@ The next gate is a repeat of paid-report reads/purchase/credit checks on the
 released 1.12 client **after** the limited Functions deployment. Only then apply
 the report-cache rule and repeat the client checks. Do not deploy PR #41 rules,
 publish a new app version or claim the new client has passed TestFlight here.
+
+### Limited production deployment
+
+- Deployed only `generateBreedReport` and `getUnlockedBreedReport` from source
+  commit `f5962b2`; both are `ACTIVE` on Node.js 24 in `us-central1`, source hash
+  `50ca3c1403c3da0507e2c65bcf32ab99093bbeda`.
+- Compared all 23 Functions before/after: only those two hashes changed; no
+  functions were added or removed. Training, Family Quiz and webhook revisions
+  are unchanged.
+- Firestore rules release remains dated `2026-08-13T10:46:34.798769Z`;
+  no rules were deployed. Requests without auth/App Check were rejected (401).
+- Cloud Logging returned zero report-function ERROR entries since the deploy
+  at the immediate check. This short observation window is not proof of a
+  successful authenticated purchase or webhook reconciliation.
+- The owner chose to do the post-deploy device check later. Stop before rule
+  deployment and PR merge until they confirm it. PR #41 is not part of 1.13.

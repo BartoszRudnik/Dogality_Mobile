@@ -2,11 +2,15 @@
 
 ## Dependencies
 
-Release order is #39 / 1.12, then #45, then #44, and finally #41.
-This branch is prepared independently against release 1.12. Once #45 is
-merged, integrate that revision and rerun Flutter/Functions tests before
-deploying or merging #44. Do not deploy this branch's whole Functions bundle:
-it does not yet contain the report-v2 changes from #45.
+The owner requested one app release for #45 and #44 on 2026-10-01, after public
+1.12 acceptance. Both are integrated on `feat/paid-report-v2`, targeting
+`1.0.13+1` / App Store `1.13`. No app release is required between #45 and #44;
+their backend compatibility checks remain separate. #41 is still deferred.
+
+The two report Functions were deployed first. Wait for the owner's released
+1.12 post-deploy report check before any further production deployment or
+merging the combined app PR. Never deploy the entire Functions bundle: select
+only the reviewed function at each stage.
 
 ## Compatibility contract
 
@@ -27,7 +31,8 @@ it does not yet contain the report-v2 changes from #45.
 
 ## Release checks
 
-1. After #45, integrate main and repeat all tests. Deploy only the reviewed
+1. Repeat all tests on the combined #45/#44 revision. After the report-v2
+   compatibility gate, deploy only the reviewed
    `completeDogTrainingSession` Function with the expanded approved catalogue.
 2. On released 1.11/1.12 test accounts, complete a free session and a paid
    session, retry it, and resume an out-of-order history. Verify XP, streak and
@@ -37,7 +42,7 @@ it does not yet contain the report-v2 changes from #45.
 4. Test a new dog's free success without an automatic paywall interruption;
    then check the dog/goal-specific offer, Sandbox purchase and restore, and
    backend Premium confirmation. Check expired Premium and Considering.
-5. Merge/release the app only after device checks. Leave strict rules paused
+5. Roll out the combined 1.13 app only after device checks. Leave strict rules paused
    until compatible clients are public and old-build usage is acceptable.
 
 Rollback the affected function/app rollout without deleting new completed
@@ -45,6 +50,7 @@ session IDs or resetting XP. An old client ignores IDs absent from its own
 catalogue; a later compatible client can show them again. Existing and newly
 earned progress must remain intact.
 
-Status: prepared and locally tested, **not deployed or merged**. Real-device
-and Sandbox checks are still pending; emulator App Check is not production
-attestation. No change to the 1.12 What's New text is appropriate for this PR.
+Status: combined with #45 on the release-candidate branch, **not merged to
+main**. The training Function and report-cache rules have not been deployed.
+Real-device and Sandbox training checks are still pending; emulator App Check
+is not production attestation. The public 1.12 release notes are unchanged.
