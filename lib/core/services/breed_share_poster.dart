@@ -1,7 +1,23 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+Future<void>? _posterFonts;
+
+Future<void> _ensurePosterFonts() => _posterFonts ??= _loadPosterFonts();
+
+Future<void> _loadPosterFonts() async {
+  try {
+    await (FontLoader('SharePosterRoboto')
+          ..addFont(rootBundle.load('assets/fonts/Roboto-Regular.ttf'))
+          ..addFont(rootBundle.load('assets/fonts/Roboto-Bold.ttf')))
+        .load();
+  } on Object {
+    _posterFonts = null;
+    rethrow;
+  }
+}
 
 /// Produces a 4:5 social poster without mounting an off-screen widget.
 /// Widget screenshots depended on a render tree and could export a blank image.
@@ -9,78 +25,96 @@ Future<Uint8List> renderBreedSharePoster({
   required Uint8List photoBytes,
   required String breedName,
   required String eyebrow,
+  required String headline,
   required String callToAction,
   String? matchLabel,
 }) async {
   const width = 1080.0;
   const height = 1350.0;
   const navy = Color(0xFF061C2C);
-  const mint = Color(0xFF2CC5BB);
-  final codec = await ui.instantiateImageCodec(photoBytes);
-  final frame = await codec.getNextFrame();
-  final photo = frame.image;
+  const gold = Color(0xFFFFDD58);
+  const contentLeft = 116.0;
+  const contentWidth = 848.0;
+  await _ensurePosterFonts();
+  final codec = await ui.instantiateImageCodec(
+    photoBytes,
+    targetWidth: width.toInt(),
+    allowUpscaling: false,
+  );
+  ui.Image? photo;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
 
   try {
+    photo = (await codec.getNextFrame()).image;
     canvas.drawRect(
       const Rect.fromLTWH(0, 0, width, height),
       Paint()..color = navy,
     );
     paintImage(
       canvas: canvas,
-      rect: const Rect.fromLTWH(0, 0, width, 1110),
+      rect: const Rect.fromLTWH(48, 0, width - 96, 1150),
       image: photo,
       fit: BoxFit.cover,
       filterQuality: FilterQuality.high,
     );
-    canvas.drawRect(
-      const Rect.fromLTWH(0, 0, width, height),
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: [0, 0.34, 0.57, 0.82, 1],
-          colors: [
-            Color(0x88061927),
-            Color(0x00061927),
-            Color(0x44061927),
-            Color(0xF0061927),
-            navy,
-          ],
-        ).createShader(const Rect.fromLTWH(0, 0, width, height)),
-    );
-
-    _drawPaw(canvas, const Offset(82, 93), mint);
-    _drawText(
-      canvas,
-      'Dogality',
-      const Offset(153, 58),
-      maxWidth: 600,
-      fontSize: 54,
-      weight: FontWeight.w800,
-      color: Colors.white,
-    );
+    canvas
+      ..drawRect(
+        const Rect.fromLTWH(0, 0, width, height),
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0, 0.22, 0.6, 0.84, 1],
+            colors: [
+              Color(0x22061C2C),
+              Color(0x33061C2C),
+              Color(0x99061C2C),
+              navy,
+              navy,
+            ],
+          ).createShader(const Rect.fromLTWH(0, 0, width, height)),
+      )
+      ..drawRect(
+        const Rect.fromLTWH(0, 0, width, height),
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0x66061C2C), Color(0x00061C2C)],
+          ).createShader(const Rect.fromLTWH(0, 0, width, height)),
+      );
 
     _drawPill(
       canvas,
       eyebrow,
-      const Rect.fromLTWH(72, 821, 640, 80),
-      fill: mint,
+      const Rect.fromLTWH(contentLeft, 298, contentWidth, 84),
+      fill: Colors.white,
       color: navy,
-      fontSize: 34,
+      fontSize: 32,
+    );
+
+    _drawText(
+      canvas,
+      headline,
+      const Offset(contentLeft, 436),
+      maxWidth: contentWidth,
+      maxHeight: 220,
+      fontSize: 76,
+      minFontSize: 54,
+      maxLines: 3,
+      weight: FontWeight.w400,
+      color: Colors.white,
     );
 
     _drawText(
       canvas,
       breedName,
-      const Offset(72, 922),
-      maxWidth: 936,
-      maxHeight: 220,
-      fontSize: 91,
-      minFontSize: 52,
-      maxLines: 2,
-      weight: FontWeight.w800,
+      const Offset(contentLeft, 690),
+      maxWidth: contentWidth,
+      maxHeight: 282,
+      fontSize: 132,
+      minFontSize: 58,
+      maxLines: 3,
+      weight: FontWeight.w700,
       color: Colors.white,
     );
 
@@ -88,31 +122,42 @@ Future<Uint8List> renderBreedSharePoster({
       _drawText(
         canvas,
         matchLabel,
-        const Offset(76, 1122),
-        maxWidth: 926,
-        maxHeight: 48,
-        fontSize: 37,
-        minFontSize: 28,
+        const Offset(contentLeft, 1000),
+        maxWidth: contentWidth,
+        maxHeight: 62,
+        fontSize: 48,
+        minFontSize: 30,
         weight: FontWeight.w700,
-        color: mint,
+        color: gold,
       );
     }
 
-    final ctaRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(72, 1200, 936, 94),
-      const Radius.circular(28),
+    canvas.drawLine(
+      const Offset(contentLeft, 1136),
+      const Offset(contentLeft + contentWidth, 1136),
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.22)
+        ..strokeWidth = 2,
     );
-    canvas.drawRRect(ctaRect, Paint()..color = mint);
+    _drawPaw(canvas, const Offset(contentLeft, 1200), Colors.white);
+    _drawText(
+      canvas,
+      'Dogality',
+      const Offset(198, 1188),
+      maxWidth: 766,
+      fontSize: 48,
+      weight: FontWeight.w700,
+      color: Colors.white,
+    );
     _drawText(
       canvas,
       callToAction,
-      const Offset(108, 1221),
-      maxWidth: 822,
-      maxHeight: 54,
-      fontSize: 40,
-      minFontSize: 29,
-      weight: FontWeight.w700,
-      color: navy,
+      const Offset(198, 1250),
+      maxWidth: 766,
+      maxHeight: 44,
+      fontSize: 30,
+      weight: FontWeight.w400,
+      color: Colors.white.withValues(alpha: 0.72),
     );
 
     final picture = recorder.endRecording();
@@ -121,7 +166,10 @@ Future<Uint8List> renderBreedSharePoster({
       try {
         final encoded = await poster.toByteData(format: ui.ImageByteFormat.png);
         if (encoded == null) throw StateError('Poster PNG encoding failed');
-        return encoded.buffer.asUint8List();
+        return encoded.buffer.asUint8List(
+          encoded.offsetInBytes,
+          encoded.lengthInBytes,
+        );
       } finally {
         poster.dispose();
       }
@@ -129,29 +177,35 @@ Future<Uint8List> renderBreedSharePoster({
       picture.dispose();
     }
   } finally {
-    photo.dispose();
+    if (recorder.isRecording) recorder.endRecording().dispose();
+    photo?.dispose();
     codec.dispose();
   }
 }
 
 void _drawPaw(Canvas canvas, Offset origin, Color color) {
   final paint = Paint()..color = color;
-  canvas.drawOval(
-    Rect.fromCenter(
-      center: origin + const Offset(26, 41),
-      width: 58,
-      height: 42,
-    ),
-    paint,
-  );
+  canvas
+    ..save()
+    ..translate(origin.dx, origin.dy);
+  final pad = Path()
+    ..moveTo(20, 24)
+    ..cubicTo(14, 35, 3, 39, 3, 50)
+    ..cubicTo(3, 64, 20, 59, 30, 57)
+    ..cubicTo(40, 59, 57, 64, 57, 50)
+    ..cubicTo(57, 39, 46, 35, 40, 24)
+    ..cubicTo(35, 16, 25, 16, 20, 24)
+    ..close();
+  canvas.drawPath(pad, paint);
   for (final toe in <Offset>[
-    const Offset(1, 10),
-    const Offset(21, -4),
-    const Offset(44, 0),
-    const Offset(60, 17),
+    const Offset(5, 16),
+    const Offset(21, 2),
+    const Offset(39, 2),
+    const Offset(55, 16),
   ]) {
-    canvas.drawCircle(origin + toe, 9, paint);
+    canvas.drawOval(Rect.fromCenter(center: toe, width: 14, height: 17), paint);
   }
+  canvas.restore();
 }
 
 void _drawPill(
@@ -162,21 +216,39 @@ void _drawPill(
   required Color color,
   required double fontSize,
 }) {
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(bounds, const Radius.circular(24)),
-    Paint()..color = fill,
-  );
-  _drawText(
-    canvas,
-    text,
-    Offset(bounds.left + 26, bounds.top + 18),
-    maxWidth: bounds.width - 52,
+  final painter = _fitText(
+    text.toUpperCase(),
+    maxWidth: bounds.width - 64,
     maxHeight: bounds.height - 28,
     fontSize: fontSize,
     minFontSize: 25,
-    weight: FontWeight.w800,
+    weight: FontWeight.w700,
     color: color,
+    letterSpacing: 2,
   );
+  try {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          bounds.left,
+          bounds.top,
+          painter.width + 64,
+          bounds.height,
+        ),
+        const Radius.circular(22),
+      ),
+      Paint()..color = fill,
+    );
+    painter.paint(
+      canvas,
+      Offset(
+        bounds.left + 32,
+        bounds.top + (bounds.height - painter.height) / 2,
+      ),
+    );
+  } finally {
+    painter.dispose();
+  }
 }
 
 void _drawText(
@@ -191,10 +263,37 @@ void _drawText(
   double maxHeight = double.infinity,
   int maxLines = 1,
 }) {
-  late TextPainter painter;
+  final painter = _fitText(
+    text,
+    maxWidth: maxWidth,
+    fontSize: fontSize,
+    weight: weight,
+    color: color,
+    minFontSize: minFontSize,
+    maxHeight: maxHeight,
+    maxLines: maxLines,
+  );
+  try {
+    painter.paint(canvas, origin);
+  } finally {
+    painter.dispose();
+  }
+}
+
+TextPainter _fitText(
+  String text, {
+  required double maxWidth,
+  required double fontSize,
+  required FontWeight weight,
+  required Color color,
+  double minFontSize = 24,
+  double maxHeight = double.infinity,
+  int maxLines = 1,
+  double letterSpacing = 0,
+}) {
   var size = fontSize;
   while (true) {
-    painter = TextPainter(
+    final painter = TextPainter(
       text: TextSpan(
         text: text,
         style: TextStyle(
@@ -202,21 +301,20 @@ void _drawText(
           fontFamily: 'SharePosterRoboto',
           fontSize: size,
           fontWeight: weight,
-          height: 1.08,
+          height: 1.04,
+          letterSpacing: letterSpacing,
         ),
       ),
       textDirection: TextDirection.ltr,
       maxLines: maxLines,
-      ellipsis: '…',
     )..layout(maxWidth: maxWidth);
-    if ((!painter.didExceedMaxLines && painter.height <= maxHeight) ||
-        size <= minFontSize) {
-      break;
+    if (!painter.didExceedMaxLines && painter.height <= maxHeight) {
+      return painter;
     }
     painter.dispose();
+    if (size <= minFontSize) {
+      throw FormatException('Share poster text does not fit: $text');
+    }
     size -= 2;
   }
-  painter
-    ..paint(canvas, origin)
-    ..dispose();
 }
