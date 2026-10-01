@@ -81,3 +81,5 @@
 - Los nuevos informes explican la afinidad de la raza y el principal compromiso, e incluyen preguntas antes de adoptar y una lista para los primeros 30 días.
 - Consejos más claros para planificar la educación, la atención veterinaria y los gastos, sin precios ni estimaciones de riesgos de salud no verificados.
 - Mejoramos el desbloqueo de informes y los reintentos. Los informes ya desbloqueados siguen disponibles sin gastar otro crédito.
+- Ampliamos los 15 planes de entrenamiento Premium a siete sesiones progresivas, conservando las sesiones completadas y tu progreso.
+- Consulta la sesión de hoy, tu avance en el plan y una vista previa de Premium adaptada a tu perro y al próximo objetivo.

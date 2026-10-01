@@ -81,3 +81,5 @@
 - New reports include breed-fit explanations, the main trade-off, adoption questions and a first-30-days checklist.
 - Clearer guidance for planning training, veterinary care and costs, without unverified prices or health-risk estimates.
 - Improved report unlocking and retries. Previously unlocked reports remain available without another credit.
+- Expanded all 15 Premium training paths to seven progressive sessions, preserving your completed sessions and earned progress.
+- See today's training session, plan progress and a Premium preview tailored to your dog and next goal.

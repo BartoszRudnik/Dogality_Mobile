@@ -1,0 +1,61 @@
+# Release candidate 1.13
+
+Code version: `1.0.13+1`. Intended App Store version: `1.13`.
+
+## Bundle
+
+- #45: useful free ownership-plan sample; structured report v2 with catalogue
+  evidence, adoption questions, first-month actions and cautious cost/health
+  planning. Existing user/breed entitlements are retained without another credit.
+- #44: fifteen Premium paths expanded to seven progressive sessions, clear
+  next-session/progress UI and a dog/next-goal-specific Premium offer. All 95
+  pre-existing session IDs are preserved; no progress or XP migration is needed.
+- Both changes are integrated on `feat/paid-report-v2`, carried by PR #45. Do not
+  merge #44 separately into main as another release; its commits are included in
+  this candidate. No publication or App Store review submission has been made.
+- #41 is intentionally excluded: strict My Dogs rules require a public compatible
+  client and acceptable older-build usage. Do not deploy them with this bundle.
+
+All five changelogs end with the same six v1.0.13 release-note points, translated
+for EN/ES/FR/DE/PL. Public 1.12 release notes remain unchanged. The new App Store
+version and its What's New metadata should be prepared from this exact section
+when the candidate advances to release; do not edit the live 1.12 metadata.
+
+## Validation — 2026-10-01
+
+- `flutter gen-l10n`, `flutter analyze`: successful; 138 Flutter tests pass on
+  the combined branch, including language layouts, report compatibility,
+  training start/resume/finish and sharing regressions.
+- Functions build/lint pass. Unit suites: report v2/cost/locales (14), training
+  catalogue (6), unit economics (2), Family Quiz (40), migrations (10).
+- Catalogue validator: 25 plans, 155 sessions, 15 seven-session Premium plans;
+  complete translated session content and preserved historical IDs.
+- Emulator suites: report entitlement/refund/concurrency (7), report callables
+  including old payloads (7), dog service (6), dog callables (7),
+  Firestore rules (5). None use production data or bypass production App Check.
+- Actual synthetic-profile Gemini generation passed for all five languages;
+  five requests cost an estimated USD 0.002377 using the repo's cost helper.
+- iOS generated settings resolve `FLUTTER_BUILD_NAME=1.0.13`, build number 1.
+  Local release compilation is a separate check, not a device or signed archive
+  test. Xcode Cloud will assign its own unique build number.
+
+## Deployment/merge gate
+
+1. Public 1.12 confirmed via App Store API; owner confirmed existing report and
+   new purchase/credit checks before deployment.
+2. Only `generateBreedReport` and `getUnlockedBreedReport` were deployed from
+   `f5962b2`. Both are ACTIVE; other function hashes and Firestore rules unchanged.
+3. **Current stop:** owner will repeat the report checks on public 1.12 later.
+   No rule deployment, training deployment or merge to main until confirmation.
+4. Then deploy only the report-cache rule change, preserving current My Dogs
+   rules; repeat old-client report access checks. Deploy only
+   `completeDogTrainingSession` from the reviewed combined revision, then verify
+   released-client free/Premium session completion, replay and old progress.
+5. Advance the combined PR and TestFlight candidate. Test day four/day seven,
+   free first success, expired Premium, Considering, Sandbox purchase/restore,
+   webhook reconciliation, report retries and language changes on a device.
+6. Submit one 1.13 app release only after those checks. Keep #41 deferred until
+   its independent old-build compatibility gate is satisfied.
+
+Do not reset XP, rewrite old reports, change wallets or bulk-generate translations
+as part of this rollout. Shared caches save compute; they do not grant access.
