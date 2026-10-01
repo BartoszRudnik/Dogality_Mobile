@@ -68,3 +68,9 @@
 ## v1.0.11
 - Mejoramos la fiabilidad al añadir y editar perfiles de perros y al guardar las sesiones de entrenamiento completadas.
 - Mejoramos la comprobación de las compras al añadir más perros o iniciar entrenamientos Premium.
+
+## v1.0.12
+- Mejoramos las recomendaciones del cuestionario familiar según tu hogar, tu tolerancia al ruido, el tiempo disponible para el cuidado del pelo y el papel que quieres que tenga tu perro.
+- Añadimos explicaciones más claras de las puntuaciones y de las razas con el mismo grado de afinidad.
+- Las razas con la misma puntuación mantienen ahora el mismo orden al cambiar el idioma de la aplicación.
+- Tu historial de cuestionarios y las puntuaciones guardadas no cambian.

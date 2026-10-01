@@ -68,3 +68,9 @@
 ## v1.0.11
 - Hundeprofile lassen sich zuverlässiger hinzufügen und bearbeiten; abgeschlossene Trainingseinheiten werden zuverlässiger gespeichert.
 - Käufe werden beim Hinzufügen weiterer Hunde und beim Start von Premium-Training zuverlässiger geprüft.
+
+## v1.0.12
+- Die Empfehlungen im Familienquiz berücksichtigen dein Zuhause, deine Geräuschtoleranz, deine Zeit für die Fellpflege und die gewünschte Rolle deines Hundes jetzt besser.
+- Neue Erklärungen machen die Punktzahlen und gleich gut passende Rassen verständlicher.
+- Rassen mit gleicher Punktzahl behalten beim Wechsel der App-Sprache dieselbe Reihenfolge.
+- Dein bisheriger Quizverlauf und gespeicherte Punktzahlen bleiben unverändert.
