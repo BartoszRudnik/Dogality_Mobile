@@ -113,3 +113,39 @@ test("scoring leaves input profiles and catalog records unchanged", () => {
 
   assert.equal(JSON.stringify({catalog, answers}), before);
 });
+
+test("balanced family role does not reward independence or guarding", () => {
+  const answers = {...fixture.baseAnswers, dog_role: 3};
+  const neutral = scoreSingleBreedForFamily(makeBreed("neutral"), answers);
+  const independent = scoreSingleBreedForFamily(
+    makeBreed("independent", {independence_level: 5}), answers
+  );
+  const guardian = scoreSingleBreedForFamily(
+    makeBreed("guardian", {protectiveness: 5}), answers
+  );
+
+  for (const scored of [independent, guardian]) {
+    assert.equal(scored.matchPercentage, neutral.matchPercentage);
+    assert.equal(scored.exactMatches, neutral.exactMatches);
+    assert.equal(scored.softMatches, neutral.softMatches);
+    assert.equal(scored.penalty, neutral.penalty);
+    assert.deepEqual(scored.matchReasons, neutral.matchReasons);
+  }
+});
+
+test("aggregated role values retain companion and guardian meaning", () => {
+  for (const [role, preferredProtectiveness, otherProtectiveness] of [
+    [2, 1, 5],
+    [4, 5, 1],
+  ]) {
+    const answers = {...fixture.baseAnswers, dog_role: role};
+    const preferred = scoreSingleBreedForFamily(
+      makeBreed("preferred", {protectiveness: preferredProtectiveness}), answers
+    );
+    const other = scoreSingleBreedForFamily(
+      makeBreed("other", {protectiveness: otherProtectiveness}), answers
+    );
+
+    assert.ok(preferred.matchPercentage > other.matchPercentage);
+  }
+});
