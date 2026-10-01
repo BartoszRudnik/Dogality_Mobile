@@ -81,7 +81,7 @@ class ResultsCubit extends Cubit<ResultsState> {
       } else {
         _analyticsService
             .logQuizCompleted(
-              resultBreed: results.first.breed.apiBreedKey,
+              breedId: results.first.breed.id,
             )
             .ignore();
 

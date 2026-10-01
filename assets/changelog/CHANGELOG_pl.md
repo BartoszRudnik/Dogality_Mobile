@@ -64,3 +64,7 @@
 - Dodaliśmy hiszpański, francuski, niemiecki i polski w aplikacji, quizach, katalogu ras i planach treningowych.
 - Odblokowany raport AI otworzysz w innym języku bez wydawania kolejnego kredytu.
 - Ulepszyliśmy zapamiętywanie wybranego języka oraz obsługę problemów z wczytaniem raportu lub porównania.
+
+## v1.0.11
+- Dodawanie i edytowanie profili psów oraz zapisywanie ukończonych treningów działa niezawodniej.
+- Ulepszyliśmy sprawdzanie uprawnień przy dodawaniu kolejnych psów i rozpoczynaniu treningów Premium.

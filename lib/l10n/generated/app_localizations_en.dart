@@ -2075,6 +2075,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumUnlocked => 'My Dogs Premium unlocked! 🎉';
 
   @override
+  String get premiumPurchasePending =>
+      'Purchase confirmed. Premium access is syncing. Try Restore purchases if it does not appear soon.';
+
+  @override
   String get premiumTitle => 'Unlock My Dogs Premium';
 
   @override
@@ -2710,7 +2714,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareBreedImageFailed =>
-      'Could not prepare the breed photo to share. Please try again.';
+      'Could not prepare the breed poster to share. Please try again.';
+
+  @override
+  String get sharePosterBreedSpotlight => 'Breed spotlight';
+
+  @override
+  String get sharePosterFindYourMatch => 'Find your SoulMutt';
+
+  @override
+  String sharePosterBreedText(Object breedName, Object link) {
+    return 'Meet the $breedName on Dogality. Which dog fits your life? $link 🐾 #Dogality';
+  }
 
   @override
   String myDogsMixedBreedProfileDescription(Object dogName) {

@@ -20,6 +20,8 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
     required this.dailyTrainingMinutes,
     required this.homeEnvironment,
     required this.saveError,
+    required this.requiresPremium,
+    required this.onUnlockPremium,
     required this.onPickPhoto,
     required this.onPickDate,
     required this.onUseExactBirthDate,
@@ -49,6 +51,8 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
   final int? dailyTrainingMinutes;
   final String? homeEnvironment;
   final String? saveError;
+  final bool requiresPremium;
+  final VoidCallback onUnlockPremium;
   final VoidCallback onPickPhoto;
   final VoidCallback onPickDate;
   final VoidCallback onUseExactBirthDate;
@@ -266,6 +270,11 @@ class AddDogBottomSheetStep2 extends StatelessWidget {
           const SizedBox(height: 20),
           if (saveError != null && !focusError) ...[
             Text(saveError!, style: const TextStyle(color: AppColors.error)),
+            if (requiresPremium)
+              TextButton(
+                onPressed: onUnlockPremium,
+                child: Text(l10n.myDogsAddPremium),
+              ),
             const SizedBox(height: 12),
           ],
           Row(

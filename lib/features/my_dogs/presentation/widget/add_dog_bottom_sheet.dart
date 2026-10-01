@@ -1,11 +1,15 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:dogality/features/my_dogs/data/datasource/dog_save_request_store.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step1.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/add_dog_bottom_sheet_step2.dart';
+import 'package:dogality/features/premium/presentation/cubit/premium_cubit.dart';
+import 'package:dogality/features/premium/presentation/page/premium_paywall_page.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz/domain/repositories/breeds_repository.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -40,6 +44,7 @@ class AddDogBottomSheet extends HookWidget {
       text: existingDog?.name ?? '',
     );
     final formKey = useMemoized(GlobalKey<FormState>.new);
+    const saveRequestStore = DogSaveRequestStore();
 
     final step = useState(1);
     final selectedBreedId = useState<String?>(
@@ -77,6 +82,7 @@ class AddDogBottomSheet extends HookWidget {
     );
     final homeEnvironment = useState<String?>(existingDog?.homeEnvironment);
     final saveError = useState<String?>(null);
+    final requiresPremium = useState(false);
 
     Future<void> pickPhoto(ImageSource source) async {
       final picker = ImagePicker();
@@ -109,16 +115,37 @@ class AddDogBottomSheet extends HookWidget {
     Future<void> save() async {
       final navigator = Navigator.of(context);
       final userId = context.read<AuthCubit>().state.user.id;
+      final dogProfileCubit = context.read<DogProfileCubit>();
 
       if (trainingFocus.value == null) {
         saveError.value = context.l10n.addDogFocusRequired;
         return;
       }
 
+      final fingerprint = jsonEncode([
+        existingDog?.id,
+        selectedBreedId.value,
+        displayedBreedName,
+        nameController.text.trim(),
+        birthDate.value?.millisecondsSinceEpoch,
+        approximateAge.value,
+        trainingFocus.value,
+        isConsidering.value,
+        ownerExperience.value,
+        dailyTrainingMinutes.value,
+        homeEnvironment.value,
+      ]);
       isSaving.value = true;
       saveError.value = null;
+      requiresPremium.value = false;
       try {
-        final didSave = await context.read<DogProfileCubit>().saveDog(
+        final requestId = await saveRequestStore.requestIdFor(
+          userId: userId,
+          dogId: existingDog?.id,
+          fingerprint: fingerprint,
+        );
+        final didSave = await dogProfileCubit.saveDog(
+          requestId: requestId,
           userId: userId,
           breedId: selectedBreedId.value!,
           breedName: displayedBreedName!,
@@ -133,11 +160,34 @@ class AddDogBottomSheet extends HookWidget {
           homeEnvironment: homeEnvironment.value,
           existingDog: existingDog,
         );
-        if (didSave && context.mounted) {
-          navigator.pop();
+        if (didSave) {
+          try {
+            await saveRequestStore.clear(
+              userId: userId,
+              dogId: existingDog?.id,
+              requestId: requestId,
+            );
+          } on Exception catch (_) {
+            // The profile is saved; a stale retry key is safer than reopening
+            // the sheet and suggesting that the operation failed.
+          }
+          if (context.mounted) navigator.pop();
         }
         if (!didSave && context.mounted) {
-          saveError.value = context.l10n.addDogSaveFailed;
+          final state = context.read<DogProfileCubit>().state;
+          requiresPremium.value =
+              state is DogProfileError && state.requiresPremium;
+          if (requiresPremium.value) {
+            final hasLocalPremium = context
+                .read<PremiumCubit>()
+                .state
+                .hasAccess;
+            saveError.value = hasLocalPremium
+                ? context.l10n.paywallPurchaseConfirming
+                : context.l10n.myDogsAdditionalProfileDescription;
+          } else {
+            saveError.value = context.l10n.addDogSaveFailed;
+          }
         }
       } on Exception catch (_) {
         if (context.mounted) {
@@ -259,6 +309,25 @@ class AddDogBottomSheet extends HookWidget {
                         dailyTrainingMinutes: dailyTrainingMinutes.value,
                         homeEnvironment: homeEnvironment.value,
                         saveError: saveError.value,
+                        requiresPremium:
+                            requiresPremium.value &&
+                            !context.read<PremiumCubit>().state.hasAccess,
+                        onUnlockPremium: () async {
+                          final confirmingMessage =
+                              context.l10n.paywallPurchaseConfirming;
+                          final result = await Navigator.of(context).push<bool>(
+                            MaterialPageRoute<bool>(
+                              builder: (_) => const PremiumPaywallPage(
+                                source: 'add_another_dog',
+                              ),
+                            ),
+                          );
+                          if (result == true && context.mounted) {
+                            await context.read<PremiumCubit>().load();
+                            saveError.value = confirmingMessage;
+                            requiresPremium.value = false;
+                          }
+                        },
                         onPickPhoto: () async {
                           final source =
                               await showModalBottomSheet<ImageSource>(

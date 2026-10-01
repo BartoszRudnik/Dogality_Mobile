@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cloud_functions/cloud_functions.dart' hide Result;
 import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/dog_training/domain/entities/session_completion_result.dart';
@@ -20,12 +21,14 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
     String sessionId,
     String userId,
     String planCategory,
+    String planId,
   ) {
     return _dogRemoteDataSource.completeSession(
       userId: userId,
       dogId: dogId,
       sessionId: sessionId,
       planCategory: planCategory,
+      planId: planId,
     );
   }
 
@@ -49,11 +52,23 @@ class DogProfileRepositoryImpl implements DogProfileRepository {
 
   @override
   Future<Result<DogProfile, AppFailure>> saveDogProfile(
-    DogProfile profile,
-  ) async {
+    DogProfile profile, {
+    required String requestId,
+  }) async {
     try {
-      final savedProfile = await _dogRemoteDataSource.saveDogProfile(profile);
+      final savedProfile = await _dogRemoteDataSource.saveDogProfile(
+        profile,
+        requestId: requestId,
+      );
       return Success(savedProfile);
+    } on FirebaseFunctionsException catch (e) {
+      final details = e.details;
+      if (e.code == 'failed-precondition' &&
+          details is Map &&
+          details['reason'] == 'premium_required') {
+        return const Failure(QuotaFailure());
+      }
+      return Failure(ServerFailure(e.message ?? e.code));
     } on Exception catch (e) {
       return Failure(ServerFailure(e.toString()));
     }
