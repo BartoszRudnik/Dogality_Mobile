@@ -2758,10 +2758,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get shareItsAMatch => 'C EST UN MATCH !';
+  String get shareItsAMatch => 'C’EST UN MATCH !';
 
   @override
-  String get shareFoundSoulMutt => 'J ai trouvé mon\nSoulMutt.';
+  String get shareFoundSoulMutt => 'J’ai trouvé mon\nSoulMutt.';
 
   @override
   String shareCompatibility(int percentage) {
