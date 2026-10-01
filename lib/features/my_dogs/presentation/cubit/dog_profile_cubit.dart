@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:dogality/core/errors/failures.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/utils/result.dart';
 import 'package:dogality/features/my_dogs/domain/entities/behavior_scores.dart';
@@ -60,6 +61,7 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   }
 
   Future<bool> saveDog({
+    required String requestId,
     required String userId,
     required String breedId,
     required String breedName,
@@ -114,10 +116,15 @@ class DogProfileCubit extends Cubit<DogProfileState> {
       homeEnvironment: homeEnvironment,
     );
 
-    final result = await _saveDogProfile(profile);
+    final result = await _saveDogProfile(profile, requestId: requestId);
 
     switch (result) {
       case Success(value: final dogProfile):
+        if (existingDog == null && !isConsidering) {
+          try {
+            await _analyticsService.logDogAdded(dogId: dogProfile.id);
+          } on Exception catch (_) {}
+        }
         if (photo != null) {
           final uploadResult = await _uploadDogPhoto(
             userId,
@@ -142,6 +149,7 @@ class DogProfileCubit extends Cubit<DogProfileState> {
         emit(
           DogProfileError(
             message: failure.message,
+            requiresPremium: failure is QuotaFailure,
           ),
         );
         return false;

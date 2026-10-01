@@ -4,7 +4,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 abstract class PremiumRemoteDataSource {
   Future<CustomerInfo> getCustomerInfo();
   Future<Offerings> getOfferings();
-  Future<void> purchasePackage(Package package);
+  Future<PurchaseResult> purchasePackage(Package package);
   Future<void> restorePurchases();
 }
 
@@ -26,9 +26,8 @@ class PremiumRemoteDataSourceImpl implements PremiumRemoteDataSource {
   }
 
   @override
-  Future<void> purchasePackage(Package package) async {
-    await purchaseService.purchasePackage(package);
-  }
+  Future<PurchaseResult> purchasePackage(Package package) =>
+      purchaseService.purchasePackage(package);
 
   @override
   Future<void> restorePurchases() async {

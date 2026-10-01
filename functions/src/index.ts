@@ -29,6 +29,11 @@ import {
 } from "./family_quiz_progress";
 import {familyQuizMutableStatus} from "./family_quiz_lifecycle";
 import {
+  parseSaveDogRequest,
+  saveDogProfile as saveDogProfileForUser,
+} from "./dog_profile_service";
+import {approvedTrainingSession, hasConfirmedDogPremium} from "./training_catalog";
+import {
   defaultContentLocale,
   firstAvailableMarkdown,
   localizedCacheId,
@@ -102,11 +107,22 @@ function dogLevelForXp(xp: number): number {
   return 5;
 }
 
+export const saveMyDogProfile = onCall(
+  {enforceAppCheck: true},
+  async (request) => {
+    const userId = request.auth?.uid;
+    if (!userId) {
+      throw new HttpsError("unauthenticated", "User must be logged in.");
+    }
+    return saveDogProfileForUser(db, userId, parseSaveDogRequest(request.data));
+  },
+);
+
 export const completeDogTrainingSession = onCall(
   {enforceAppCheck: true},
   async (request) => {
     const userId = request.auth?.uid;
-    const {dogId, sessionId, planCategory} = request.data ?? {};
+    const {dogId, sessionId, planCategory, planId} = request.data ?? {};
 
     if (!userId) {
       throw new HttpsError("unauthenticated", "User must be logged in.");
@@ -118,14 +134,19 @@ export const completeDogTrainingSession = onCall(
       dogId.length === 0 ||
       dogId.length > 128 ||
       sessionId.length === 0 ||
-      sessionId.length > 128
+      sessionId.length > 128 ||
+      (planId !== undefined &&
+        (typeof planId !== "string" || planId.length === 0 || planId.length > 128))
     ) {
       throw new HttpsError("invalid-argument", "Invalid training session.");
     }
 
-    const scoreKey = trainingScoreKey(planCategory);
-    if (!scoreKey) {
-      throw new HttpsError("invalid-argument", "Unknown training category.");
+    // Older clients send only category. The approved catalog still determines
+    // the actual plan, session membership, category, and Premium requirement.
+    const approved = approvedTrainingSession(sessionId, planCategory, planId);
+    const scoreKey = approved && trainingScoreKey(approved.category);
+    if (!approved || !scoreKey) {
+      throw new HttpsError("invalid-argument", "Unknown training session or plan.");
     }
 
     const dogRef = db.collection("users").doc(userId).collection("dogs").doc(dogId);
@@ -139,6 +160,9 @@ export const completeDogTrainingSession = onCall(
       const dog = dogSnapshot.data();
       if (!dog) {
         throw new HttpsError("data-loss", "Dog profile data is unavailable.");
+      }
+      if (dog.userId !== userId || dog.isConsidering === true) {
+        throw new HttpsError("permission-denied", "Training is unavailable for this profile.");
       }
       const completedSessionIds = Array.isArray(dog.completedSessionIds) ?
         dog.completedSessionIds.filter((id): id is string => typeof id === "string") :
@@ -155,6 +179,19 @@ export const completeDogTrainingSession = onCall(
           scoreKey: null,
           newScore: null,
         };
+      }
+
+      if (!approved.isFree) {
+        const premiumRef = db.collection("users").doc(userId)
+          .collection("premium_status").doc("my_dogs");
+        const premium = await transaction.get(premiumRef);
+        if (!hasConfirmedDogPremium(premium.data(), Date.now())) {
+          throw new HttpsError(
+            "permission-denied",
+            "An active Premium subscription is required for this session.",
+            {reason: "premium_required"}
+          );
+        }
       }
 
       const today = utcDayKey(new Date());
@@ -466,6 +503,7 @@ function logAiUsage({
   locale,
   response,
   sourceLocale,
+  contentType,
   cacheHit = false,
   userCreditConsumed = false,
 }: {
@@ -473,6 +511,7 @@ function logAiUsage({
   locale: SupportedContentLocale;
   response: {usageMetadata?: unknown};
   sourceLocale?: SupportedContentLocale;
+  contentType?: "breed report" | "breed comparison" | "family decision addendum";
   cacheHit?: boolean;
   userCreditConsumed?: boolean;
 }): void {
@@ -480,22 +519,32 @@ function logAiUsage({
     promptTokenCount?: number;
     candidatesTokenCount?: number;
     totalTokenCount?: number;
+    thoughtsTokenCount?: number;
   } | undefined;
   const inputTokens = usage?.promptTokenCount ?? 0;
   const outputTokens = usage?.candidatesTokenCount ?? 0;
+  const thinkingTokens = usage?.thoughtsTokenCount ?? 0;
   const estimatedCostUsd =
     (inputTokens / 1000000) * AI_INPUT_COST_PER_MILLION_USD +
-    (outputTokens / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+    ((outputTokens + thinkingTokens) / 1000000) * AI_OUTPUT_COST_PER_MILLION_USD;
+  const reportType = operation === "translation" ?
+    contentType === "breed comparison" ? "comparison" :
+      contentType === "family decision addendum" ? "family_addendum" : "breed" :
+    operation === "breed_report" ? "breed" :
+      operation === "family_addendum" ? "family_addendum" : "comparison";
 
   // Never log report text or user answers. These dimensions are enough to
   // watch the cost impact of each newly requested language.
   logger.info("AI content generated", {
+    metricEvent: "ai_usage",
     operation,
+    reportType,
     locale,
     sourceLocale: sourceLocale || locale,
     inputTokens,
     outputTokens,
-    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens,
+    thinkingTokens,
+    totalTokens: usage?.totalTokenCount ?? inputTokens + outputTokens + thinkingTokens,
     estimatedCostUsd: Number(estimatedCostUsd.toFixed(6)),
     cacheHit,
     userCreditConsumed,
@@ -573,6 +622,7 @@ ${markdown}`);
     operation: "translation",
     locale: targetLocale,
     sourceLocale,
+    contentType,
     response: result.response,
   });
   return translated;
@@ -1699,6 +1749,8 @@ Provide exactly five creative name suggestions as a bullet list. Start directly 
       });
 
       logger.info("Breed report unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "breed",
         breedId,
         locale,
         charged: reservation.charged,
@@ -2351,6 +2403,13 @@ Keep every section practical and concise. Start directly with the first heading.
 
       const currentEntitlement = await callerEntitlementRef.get();
       if (purchase.hasUnlimited) source = "unlimited";
+      logger.info("Family addendum unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "family_addendum",
+        locale,
+        charged: !purchase.hasUnlimited,
+        source,
+      });
       return {
         status: "success",
         addendum: currentEntitlement.data(),
@@ -2892,11 +2951,13 @@ export const compareBreeds = onCall(
         }),
       });
 
-      logger.info(
-        reservation.creditReserved ?
-          `Consumed 1 credit for comparison: ${docId}` :
-          `Unlimited user ${userId} accessed comparison: ${docId}`
-      );
+      logger.info("Comparison report unlocked", {
+        metricEvent: "report_unlock",
+        reportType: "comparison",
+        locale,
+        charged: reservation.creditReserved,
+        source: markdown == generatedMarkdown ? "gemini" : "cache",
+      });
 
       return {
         markdown,

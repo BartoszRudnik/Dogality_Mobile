@@ -64,3 +64,7 @@
 - Añadimos español, francés, alemán y polaco a la app, los cuestionarios, el catálogo de razas y los planes de entrenamiento.
 - Puedes abrir un informe de IA desbloqueado en otro idioma sin gastar otro crédito.
 - Mejoramos la conservación del idioma elegido y la recuperación cuando no se puede cargar un informe o una comparación.
+
+## v1.0.11
+- Mejoramos la fiabilidad al añadir y editar perfiles de perros y al guardar las sesiones de entrenamiento completadas.
+- Mejoramos la comprobación de las compras al añadir más perros o iniciar entrenamientos Premium.

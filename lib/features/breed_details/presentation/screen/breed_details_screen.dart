@@ -1,4 +1,6 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/utils/after_route_transition.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/affiliate_section.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/breed_details_app_bar.dart';
@@ -47,36 +49,53 @@ class BreedDetailsScreen extends HookWidget {
       [breed.id, analyticsSource, matchPercentage],
     );
 
-    final paletteFuture = useMemoized(
-      () async {
-        return PaletteGenerator.fromImageProvider(
-          NetworkImage(breed.imageUrlEndpoint),
-          maximumColorCount: 20,
+    final dominantColor = useState<Color?>(null);
+    final routeAnimation = ModalRoute.of(context)?.animation;
+    useEffect(
+      () {
+        var disposed = false;
+
+        Future<void> loadPalette() async {
+          try {
+            final palette = await PaletteGenerator.fromImageProvider(
+              ResizeImage(
+                CachedNetworkImageProvider(breed.imageUrlEndpoint),
+                width: 48,
+              ),
+              maximumColorCount: 8,
+            );
+            if (!disposed) {
+              dominantColor.value =
+                  palette.dominantColor?.color ??
+                  palette.vibrantColor?.color ??
+                  palette.mutedColor?.color;
+            }
+          } on Object catch (_) {}
+        }
+
+        final cancel = runAfterRouteTransition(
+          routeAnimation,
+          () => loadPalette().ignore(),
         );
+
+        return () {
+          disposed = true;
+          cancel();
+        };
       },
-      [breed.imageUrlEndpoint],
+      [breed.imageUrlEndpoint, routeAnimation],
     );
 
-    final paletteSnapshot = useFuture(paletteFuture);
-
-    Color? dominantColor;
-    if (paletteSnapshot.hasData) {
-      dominantColor =
-          paletteSnapshot.data?.dominantColor?.color ??
-          paletteSnapshot.data?.vibrantColor?.color ??
-          paletteSnapshot.data?.mutedColor?.color;
-    }
-
     var backgroundColor = theme.scaffoldBackgroundColor;
-    if (dominantColor != null) {
+    if (dominantColor.value case final color?) {
       if (isDark) {
         backgroundColor = Color.alphaBlend(
-          dominantColor.withValues(alpha: 0.15),
+          color.withValues(alpha: 0.15),
           const Color(0xFF121212),
         );
       } else {
         backgroundColor = Color.alphaBlend(
-          dominantColor.withValues(alpha: 0.1),
+          color.withValues(alpha: 0.1),
           Colors.white,
         );
       }
@@ -89,7 +108,7 @@ class BreedDetailsScreen extends HookWidget {
           BreedDetailsAppBar(
             breed: breed,
             matchPercentage: matchPercentage,
-            dominantColor: dominantColor,
+            dominantColor: dominantColor.value,
             heroTag: heroTag,
           ),
           SliverToBoxAdapter(
