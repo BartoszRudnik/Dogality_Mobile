@@ -103,6 +103,8 @@
   "paywallCompletingPurchase": "Completando tu compra",
   "resultsTitle": "Tus SoulMutts",
   "resultsNoMatches": "Aún no hay coincidencias disponibles.",
+  "resultsScoreExplanation": "Las puntuaciones comparan tus respuestas con los rasgos de cada raza. No son probabilidades ni garantías.",
+  "resultsTiedScoreExplanation": "Varias razas comparten esta puntuación; el orden tiene en cuenta otros aspectos del ajuste.",
   "resultsMatch": "{percentage}% de coincidencia",
   "@resultsMatch": {"placeholders": {"percentage": {"type": "int"}}},
   "resultsNextForTopMatch": "LO SIGUIENTE PARA TU COINCIDENCIA Nº 1",

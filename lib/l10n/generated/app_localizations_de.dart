@@ -335,6 +335,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsNoMatches => 'Noch keine Treffer verfügbar.';
 
   @override
+  String get resultsScoreExplanation =>
+      'Die Werte vergleichen deine Antworten mit Rasseeigenschaften. Sie sind weder Wahrscheinlichkeiten noch Garantien.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Mehrere Rassen haben diesen Wert; ihre Reihenfolge berücksichtigt weitere passende Merkmale.';
+
+  @override
   String resultsMatch(int percentage) {
     return '$percentage% Übereinstimmung';
   }
