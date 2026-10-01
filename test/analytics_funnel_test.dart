@@ -74,6 +74,34 @@ void main() {
   );
 
   test(
+    'free sample joins the existing localized breed-report funnel',
+    () async {
+      locale = 'pl';
+      await service.logReportSampleViewed(
+        breedId: 'norwich_terrier',
+        matchPercentage: 92,
+      );
+      await service.logReportSampleCtaTapped(breedId: 'norwich_terrier');
+
+      expect(parametersFor('report_sample_viewed'), {
+        'source': 'quiz_results_preview',
+        'locale': 'pl',
+        'report_type': 'breed',
+        'breed_id': 'norwich_terrier',
+        'match_percentage': 92,
+        'sample_version': 2,
+      });
+      expect(parametersFor('report_sample_cta_tapped'), {
+        'source': 'quiz_results_preview',
+        'locale': 'pl',
+        'report_type': 'breed',
+        'breed_id': 'norwich_terrier',
+        'sample_version': 2,
+      });
+    },
+  );
+
+  test(
     'store purchase and confirmed credit are distinct and deduplicated',
     () async {
       Future<void> recordPurchase() => service.logPurchaseCompleted(
