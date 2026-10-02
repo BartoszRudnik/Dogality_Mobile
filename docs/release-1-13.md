@@ -46,12 +46,15 @@ when the candidate advances to release; do not edit the live 1.12 metadata.
    new purchase/credit checks before deployment.
 2. Only `generateBreedReport` and `getUnlockedBreedReport` were deployed from
    `f5962b2`. Both are ACTIVE; other function hashes and Firestore rules unchanged.
-3. **Current stop:** owner will repeat the report checks on public 1.12 later.
-   No rule deployment, training deployment or merge to main until confirmation.
-4. Then deploy only the report-cache rule change, preserving current My Dogs
-   rules; repeat old-client report access checks. Deploy only
-   `completeDogTrainingSession` from the reviewed combined revision, then verify
-   released-client free/Premium session completion, replay and old progress.
+3. On 2026-10-02 the owner confirmed both public 1.12 post-Functions scenarios:
+   existing purchased report opens and a different breed consumes one credit.
+4. Report-cache rules deployed after verifying that production matched main
+   exactly and the diff changed only shared cache access. My Dogs rules are
+   unchanged; the live ruleset matches the candidate. Deployed only
+   `completeDogTrainingSession` from the reviewed combined revision `4bacb88`;
+   API confirms ACTIVE and only this function hash changed. **Current stop:**
+   repeat old-client report access after the rule update, and verify released
+   1.12 free/Premium session completion, replay and old progress before main merge.
 5. Advance the combined PR and TestFlight candidate. Test day four/day seven,
    free first success, expired Premium, Considering, Sandbox purchase/restore,
    webhook reconciliation, report retries and language changes on a device.
@@ -60,3 +63,8 @@ when the candidate advances to release; do not edit the live 1.12 metadata.
 
 Do not reset XP, rewrite old reports, change wallets or bulk-generate translations
 as part of this rollout. Shared caches save compute; they do not grant access.
+
+Deployment evidence and exact rules/function hashes are recorded in
+`paid-report-v2-rollout.md` and `training-seven-day-rollout.md`. On 2026-10-02,
+rule compilation plus five emulator isolation tests and seven dog callable tests
+passed again. No #41 deployment, new app submission or merge has taken place.

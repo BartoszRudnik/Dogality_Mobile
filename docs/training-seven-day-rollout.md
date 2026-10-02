@@ -7,10 +7,11 @@ The owner requested one app release for #45 and #44 on 2026-10-01, after public
 `1.0.13+1` / App Store `1.13`. No app release is required between #45 and #44;
 their backend compatibility checks remain separate. #41 is still deferred.
 
-The two report Functions were deployed first. Wait for the owner's released
-1.12 post-deploy report check before any further production deployment or
-merging the combined app PR. Never deploy the entire Functions bundle: select
-only the reviewed function at each stage.
+The two report Functions were deployed first. The owner confirmed the released
+1.12 post-Functions report check on 2026-10-02. Report-cache rules subsequently
+deployed with no My Dogs changes. Never deploy the entire Functions bundle:
+select only the reviewed function at each stage. The post-training older-client
+smoke check remains a main-merge gate.
 
 ## Compatibility contract
 
@@ -51,6 +52,25 @@ catalogue; a later compatible client can show them again. Existing and newly
 earned progress must remain intact.
 
 Status: combined with #45 on the release-candidate branch, **not merged to
-main**. The training Function and report-cache rules have not been deployed.
-Real-device and Sandbox training checks are still pending; emulator App Check
-is not production attestation. The public 1.12 release notes are unchanged.
+main**. The report Functions, report-cache rules and training Function are
+deployed. Real-device and Sandbox training checks are still pending; emulator
+App Check is not production attestation. The public 1.12 release notes are
+unchanged.
+
+## Limited deployment — 2026-10-02
+
+- Repeated Functions build/lint, six catalogue tests and the full catalogue
+  validator. Repeated dog callable emulator tests: seven pass, including old
+  category-only payloads, duplicate XP prevention and legacy out-of-order progress.
+- Deployed only `completeDogTrainingSession` from source commit `4bacb88`.
+  API confirms ACTIVE, Node.js 24, `us-central1`, source hash
+  `c8af5a6d2a3853d483129555ce5de604682d63f6`.
+- Compared all 23 Functions before/after: only this function hash changed;
+  no functions added/removed. Report, Family Quiz, profile and webhook revisions
+  remain unchanged. No dog progress, XP or Premium status migration was run.
+- An unauthenticated request is rejected (401). The immediate report/training
+  log check found zero ERROR entries; this is a short observation, not proof of
+  authenticated training or store purchase success.
+- Remaining merge gate: owner verifies purchased-report access after the cache
+  rule change, free/Premium session completion, replay and old progress on public
+  1.12. Keep the combined PR draft until confirmation; do not deploy #41 rules.
