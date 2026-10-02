@@ -13,7 +13,7 @@ enum DogiMood {
   String get assetPath =>
       'assets/mascot/static/${switch (this) {
         DogiMood.thinking => 'curious',
-        DogiMood.matchFound => 'happy',
+        DogiMood.matchFound => 'celebrate',
         _ => name,
       }}.png';
 

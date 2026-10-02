@@ -3,6 +3,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/features/quiz/presentation/page/quiz_page.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
@@ -47,10 +49,11 @@ class HomePage extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            const Icon(
-                              Icons.pets,
-                              color: AppColors.primary,
-                              size: 32,
+                            const Dogi(
+                              mood: DogiMood.idle,
+                              screen: 'home',
+                              contextName: 'welcome',
+                              size: 64,
                             ),
                             const SizedBox(width: 12),
                             Flexible(

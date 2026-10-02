@@ -81,7 +81,13 @@ class MainWrapperPage extends HookWidget {
       child: Scaffold(
         body: IndexedStack(
           index: currentIndex.value,
-          children: pages,
+          children: List.generate(
+            pages.length,
+            (index) => TickerMode(
+              enabled: index == currentIndex.value,
+              child: pages[index],
+            ),
+          ),
         ),
         bottomNavigationBar: DogalityBottomNavigation(
           selectedIndex: currentIndex.value,

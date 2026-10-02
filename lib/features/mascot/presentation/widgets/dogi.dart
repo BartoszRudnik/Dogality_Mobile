@@ -4,6 +4,7 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/mascot/domain/dogi_mood.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 /// Silent, decorative mascot. All meaningful messages live in ordinary text.
 /// No timers, image fetches or animation completion can block a product action.
@@ -31,6 +32,9 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
     duration: const Duration(milliseconds: 900),
   );
   bool _reduceMotion = false;
+  bool _active = true;
+  bool _visibilityCheckScheduled = false;
+  ScrollPosition? _scrollPosition;
   final Set<String> _seen = {};
 
   @override
@@ -39,21 +43,46 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
     _reduceMotion =
         MediaQuery.disableAnimationsOf(context) ||
         MediaQuery.accessibleNavigationOf(context);
+    _active =
+        TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.of(context)?.isCurrent ?? true);
+    final scrollPosition = Scrollable.maybeOf(context)?.position;
+    if (_scrollPosition != scrollPosition) {
+      _scrollPosition?.removeListener(_scheduleImpression);
+      _scrollPosition = scrollPosition;
+      _scrollPosition?.addListener(_scheduleImpression);
+    }
     _configureMotion();
-    _recordImpression();
+    _scheduleImpression();
   }
 
   @override
   void didUpdateWidget(Dogi oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.mood != widget.mood) _configureMotion();
-    _recordImpression();
+    _scheduleImpression();
   }
 
   AnalyticsService? get _analytics =>
       sl.isRegistered<AnalyticsService>() ? sl<AnalyticsService>() : null;
 
   void _recordImpression() {
+    if (!_active || !mounted) return;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final bounds = box.localToGlobal(Offset.zero) & box.size;
+    var visibleArea = Offset.zero & MediaQuery.sizeOf(context);
+    final RenderObject? viewport = RenderAbstractViewport.maybeOf(box);
+    if (viewport is RenderBox && viewport.hasSize) {
+      visibleArea = visibleArea.intersect(
+        viewport.localToGlobal(Offset.zero) & viewport.size,
+      );
+    }
+    final visible = bounds.intersect(visibleArea);
+    if (visible.isEmpty ||
+        visible.width * visible.height < bounds.width * bounds.height * 0.5) {
+      return;
+    }
     final identity =
         '${widget.screen}:${widget.contextName}:${widget.mood.name}';
     if (!_seen.add(identity)) return;
@@ -64,13 +93,30 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
           contextName: widget.contextName,
         )
         .ignore();
+    if (widget.contextName == 'premium_discovery') {
+      _analytics
+          ?.logMascotJourney(
+            event: 'premium_mascot_prompt_seen',
+            source: widget.screen,
+          )
+          .ignore();
+    }
+  }
+
+  void _scheduleImpression() {
+    if (_visibilityCheckScheduled || !mounted) return;
+    _visibilityCheckScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _visibilityCheckScheduled = false;
+      if (mounted) _recordImpression();
+    });
   }
 
   void _configureMotion() {
     _motion
       ..stop()
       ..value = 0;
-    if (_reduceMotion || widget.mood == DogiMood.sleeping) return;
+    if (!_active || _reduceMotion || widget.mood == DogiMood.sleeping) return;
     if (widget.mood == DogiMood.searching || widget.mood == DogiMood.thinking) {
       _motion.repeat(reverse: true);
     } else {
@@ -80,6 +126,7 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
+    _scrollPosition?.removeListener(_scheduleImpression);
     _motion.dispose();
     super.dispose();
   }
@@ -92,7 +139,8 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
     return ExcludeSemantics(
       child: GestureDetector(
         onTap: () {
-          if (!_reduceMotion &&
+          if (_active &&
+              !_reduceMotion &&
               widget.mood != DogiMood.searching &&
               widget.mood != DogiMood.thinking) {
             _motion.forward(from: 0);
