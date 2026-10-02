@@ -45,6 +45,43 @@ void main() {
   }
 
   test(
+    'mascot events contain bounded product states, not profile answers',
+    () async {
+      await service.logMascotImpression(
+        screen: 'results',
+        state: 'matchFound',
+        contextName: 'match_reveal',
+      );
+      await service.logMascotInteraction(
+        screen: 'results',
+        interactionType: 'tap',
+      );
+      await service.logMascotJourney(
+        event: 'profile_completion_changed',
+        source: 'solo_quiz',
+        answeredCount: 4,
+        totalQuestions: 13,
+      );
+      expect(parametersFor('mascot_impression'), {
+        'screen': 'results',
+        'state': 'matchFound',
+        'context': 'match_reveal',
+        'locale': 'en',
+      });
+      expect(parametersFor('mascot_interaction'), {
+        'screen': 'results',
+        'interaction_type': 'tap',
+      });
+      expect(parametersFor('profile_completion_changed'), {
+        'source': 'solo_quiz',
+        'locale': 'en',
+        'answered_count': 4,
+        'total_questions': 13,
+      });
+    },
+  );
+
+  test(
     'report funnel uses stable dimensions and never logs a quiz answer',
     () async {
       await service.logQuizStarted();

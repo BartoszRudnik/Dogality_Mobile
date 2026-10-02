@@ -64,6 +64,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('sleeping remains static after a decorative tap', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Dogi(
+            mood: DogiMood.sleeping,
+            screen: 'test',
+            contextName: 'empty',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Dogi));
+    await tester.pump(const Duration(milliseconds: 450));
+    final transform = tester.widget<Transform>(
+      find
+          .descendant(of: find.byType(Dogi), matching: find.byType(Transform))
+          .first,
+    );
+    expect(transform.transform.getTranslation().y, 0);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final locale in ['en', 'es', 'fr', 'de', 'pl']) {
     for (final width in [320.0, 430.0]) {
       for (final brightness in Brightness.values) {
