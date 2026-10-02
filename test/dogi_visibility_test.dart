@@ -74,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Premium impression waits until mascot is actually visible', (
+  testWidgets('mascot impression waits until mascot is actually visible', (
     tester,
   ) async {
     final scroll = ScrollController();
@@ -101,18 +101,20 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 1));
     verifyNever(
-      () => analytics.logMascotJourney(
-        event: 'premium_mascot_prompt_seen',
-        source: 'test',
+      () => analytics.logMascotImpression(
+        screen: 'test',
+        state: 'happy',
+        contextName: 'premium_discovery',
       ),
     );
     scroll.jumpTo(800);
     await tester.pump();
     await tester.pump();
     verify(
-      () => analytics.logMascotJourney(
-        event: 'premium_mascot_prompt_seen',
-        source: 'test',
+      () => analytics.logMascotImpression(
+        screen: 'test',
+        state: 'happy',
+        contextName: 'premium_discovery',
       ),
     ).called(1);
     scroll.jumpTo(0);
@@ -120,9 +122,10 @@ void main() {
     scroll.jumpTo(800);
     await tester.pump();
     verifyNever(
-      () => analytics.logMascotJourney(
-        event: 'premium_mascot_prompt_seen',
-        source: 'test',
+      () => analytics.logMascotImpression(
+        screen: 'test',
+        state: 'happy',
+        contextName: 'premium_discovery',
       ),
     );
   });

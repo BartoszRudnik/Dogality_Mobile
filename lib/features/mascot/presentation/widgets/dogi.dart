@@ -93,14 +93,6 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
           contextName: widget.contextName,
         )
         .ignore();
-    if (widget.contextName == 'premium_discovery') {
-      _analytics
-          ?.logMascotJourney(
-            event: 'premium_mascot_prompt_seen',
-            source: widget.screen,
-          )
-          .ignore();
-    }
   }
 
   void _scheduleImpression() {

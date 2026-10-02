@@ -22,7 +22,12 @@ class QuizScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final swiperController = useState(CardSwiperController()).value;
+    final swiperController = useMemoized(CardSwiperController.new);
+    useEffect(
+      () =>
+          () => swiperController.dispose().ignore(),
+      [swiperController],
+    );
     final canLeaveQuiz = useState(false);
     final currentQuestionIndex = context.select<QuizCubit, int>(
       (cubit) => cubit.state.currentIndex,
@@ -196,17 +201,24 @@ class QuizScreen extends HookWidget {
                                       .toList(),
                               onAnswerSelected: (value) async {
                                 final quizCubit = context.read<QuizCubit>();
-
-                                await HapticFeedback.lightImpact();
+                                if (quizCubit.isClosed ||
+                                    quizCubit.state.isCompleted ||
+                                    quizCubit.state.currentIndex != index) {
+                                  return;
+                                }
+                                HapticFeedback.lightImpact().ignore();
 
                                 await quizCubit.selectAnswer(
                                   questionId: question['id'] as String,
                                   answer: value,
                                 );
 
-                                swiperController.swipe(
-                                  CardSwiperDirection.right,
-                                );
+                                if (context.mounted &&
+                                    index < localizedQuestions.length - 1) {
+                                  swiperController.swipe(
+                                    CardSwiperDirection.right,
+                                  );
+                                }
                               },
                             );
                           },
@@ -220,8 +232,10 @@ class QuizScreen extends HookWidget {
                       if (state.currentIndex > 0)
                         TextButton.icon(
                           onPressed: () {
-                            swiperController.undo();
                             context.read<QuizCubit>().goBack();
+                            swiperController.moveTo(
+                              context.read<QuizCubit>().state.currentIndex,
+                            );
                           },
                           icon: const Icon(Icons.undo_rounded, size: 18),
                           label: Text(l10n.quizPreviousQuestion),

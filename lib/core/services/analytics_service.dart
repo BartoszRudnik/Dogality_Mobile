@@ -15,6 +15,22 @@ class AnalyticsService {
   static const reportTypeFamilyAddendum = 'family_addendum';
   static const reportTypePremium = 'premium';
 
+  Future<void> logPremiumMascotOfferViewed({required String planId}) =>
+      _logPremiumMascotOffer('premium_mascot_prompt_seen', planId);
+
+  Future<void> logPremiumMascotOfferTapped({required String planId}) =>
+      _logPremiumMascotOffer('premium_mascot_prompt_clicked', planId);
+
+  Future<void> _logPremiumMascotOffer(String event, String planId) =>
+      _analytics.logEvent(
+        name: event,
+        parameters: _funnelParameters(
+          source: 'free_plan_completed',
+          reportType: reportTypePremium,
+          extra: {'screen': 'dog_details', 'plan_id': planId},
+        ),
+      );
+
   final FirebaseAnalytics _analytics;
   final StorageService _storageService;
   final String Function() _contentLanguageCode;

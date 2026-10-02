@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @dogiProfileProgress.
   ///
   /// In en, this message translates to:
-  /// **'{answered} of {total} questions answered · profile completeness, not match certainty'**
+  /// **'{answered} of {total} questions answered'**
   String dogiProfileProgress(int answered, int total);
 
   /// No description provided for @dogiSearching.
@@ -175,6 +175,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose two breeds. I\'ll help you understand their differences — neither one is a better dog.'**
   String get dogiCompare;
+
+  /// No description provided for @dogiCompareChooseSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'One breed selected. Choose another to explore their differences.'**
+  String get dogiCompareChooseSecond;
+
+  /// No description provided for @dogiCompareReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pair is ready. Tap Compare to explore their differences.'**
+  String get dogiCompareReady;
 
   /// No description provided for @dogiPremium.
   ///

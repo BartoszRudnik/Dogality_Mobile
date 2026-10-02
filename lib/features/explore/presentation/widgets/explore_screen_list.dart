@@ -2,9 +2,9 @@ import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/explore/presentation/utils/explore_filter_localization.dart';
+import 'package:dogality/features/explore/presentation/widgets/dogi_comparison_guide.dart';
 import 'package:dogality/features/mascot/domain/dogi_mood.dart';
 import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
-import 'package:dogality/features/mascot/presentation/widgets/dogi_message.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -97,15 +97,12 @@ class ExploreScreenList extends StatelessWidget {
 
       return SliverMainAxisGroup(
         slivers: [
-          if (loadedState.isSelectionMode && loadedState.selectedIds.isEmpty)
+          if (loadedState.isSelectionMode)
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: DogiMessage(
-                  mood: DogiMood.curious,
-                  screen: 'explore',
-                  contextName: 'comparison_empty',
-                  message: context.l10n.dogiCompare,
+                child: DogiComparisonGuide(
+                  selectedCount: loadedState.selectedIds.length,
                 ),
               ),
             ),
