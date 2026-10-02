@@ -20,7 +20,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String dogiProfileProgress(int answered, int total) {
-    return 'Odpowiedzi na $answered z $total pytań · kompletność profilu, nie pewność dopasowania';
+    return 'Odpowiedzi na $answered z $total pytań';
   }
 
   @override
@@ -50,6 +50,14 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get dogiCompare =>
       'Wybierz dwie rasy. Pomogę Ci zrozumieć różnice — żaden pies nie jest lepszy od drugiego.';
+
+  @override
+  String get dogiCompareChooseSecond =>
+      'Jedna rasa wybrana. Wybierz drugą, żeby poznać różnice.';
+
+  @override
+  String get dogiCompareReady =>
+      'Para jest gotowa. Kliknij Porównaj, żeby poznać różnice.';
 
   @override
   String get dogiPremium =>

@@ -82,6 +82,23 @@ void main() {
   );
 
   test(
+    'Premium mascot exposure and tap share the same offer dimensions',
+    () async {
+      await service.logPremiumMascotOfferViewed(planId: 'recall');
+      await service.logPremiumMascotOfferTapped(planId: 'recall');
+      final seen = parametersFor('premium_mascot_prompt_seen');
+      expect(seen, parametersFor('premium_mascot_prompt_clicked'));
+      expect(seen, {
+        'source': 'free_plan_completed',
+        'screen': 'dog_details',
+        'locale': 'en',
+        'report_type': 'premium',
+        'plan_id': 'recall',
+      });
+    },
+  );
+
+  test(
     'report funnel uses stable dimensions and never logs a quiz answer',
     () async {
       await service.logQuizStarted();
