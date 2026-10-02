@@ -99,5 +99,7 @@ publish a new app version or claim the new client has passed TestFlight here.
   Ruleset `c1e2b6e7-2eb0-4ea1-b99c-e01e736afbf8`, released
   `2026-10-02T14:57:03.641251Z`. Rule compilation and five emulator isolation
   tests passed again. No entitlement/wallet document was migrated or rewritten.
-- Repeat public 1.12 report access after the cache rule change as part of the
-  remaining older-client smoke gate before merging. PR #41 is not part of 1.13.
+- On 2026-10-02 the owner confirmed purchased reports still open on public 1.12
+  after the cache rule change. Together with the earlier one-credit unlock check,
+  this clears the report merge gate. New-client TestFlight/Sandbox acceptance
+  remains required before App Store submission. PR #41 is not part of 1.13.
