@@ -51,11 +51,11 @@ session IDs or resetting XP. An old client ignores IDs absent from its own
 catalogue; a later compatible client can show them again. Existing and newly
 earned progress must remain intact.
 
-Status: combined with #45 on the release-candidate branch, **not merged to
-main**. The report Functions, report-cache rules and training Function are
-deployed. Real-device and Sandbox training checks are still pending; emulator
-App Check is not production attestation. The public 1.12 release notes are
-unchanged.
+Status: combined with #45 and cleared for main merge/TestFlight after the owner
+confirmed the public 1.12 compatibility checks below. The report Functions,
+report-cache rules and training Function are deployed. New-client device and
+Sandbox acceptance is still pending; emulator App Check is not production
+attestation. The public 1.12 release notes are unchanged.
 
 ## Limited deployment — 2026-10-02
 
@@ -71,6 +71,8 @@ unchanged.
 - An unauthenticated request is rejected (401). The immediate report/training
   log check found zero ERROR entries; this is a short observation, not proof of
   authenticated training or store purchase success.
-- Remaining merge gate: owner verifies purchased-report access after the cache
-  rule change, free/Premium session completion, replay and old progress on public
-  1.12. Keep the combined PR draft until confirmation; do not deploy #41 rules.
+- On 2026-10-02 the owner confirmed public 1.12 purchased-report access after
+  the cache rule update, free/Premium session completion and replay without
+  duplicate XP. The older-client merge gate is cleared. Legacy out-of-order
+  progress is verified by automated tests and remains a TestFlight device check.
+  Do not deploy #41 rules or submit 1.13 before new-client acceptance.

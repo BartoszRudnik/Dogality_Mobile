@@ -52,9 +52,11 @@ when the candidate advances to release; do not edit the live 1.12 metadata.
    exactly and the diff changed only shared cache access. My Dogs rules are
    unchanged; the live ruleset matches the candidate. Deployed only
    `completeDogTrainingSession` from the reviewed combined revision `4bacb88`;
-   API confirms ACTIVE and only this function hash changed. **Current stop:**
-   repeat old-client report access after the rule update, and verify released
-   1.12 free/Premium session completion, replay and old progress before main merge.
+   API confirms ACTIVE and only this function hash changed. On 2026-10-02 the
+   owner confirmed on public 1.12 that purchased reports still open, both free
+   and Premium sessions complete, and replay does not award XP again. This
+   clears the older-client merge gate. Legacy out-of-order progress is covered
+   by automated tests; its device check remains part of TestFlight acceptance.
 5. Advance the combined PR and TestFlight candidate. Test day four/day seven,
    free first success, expired Premium, Considering, Sandbox purchase/restore,
    webhook reconciliation, report retries and language changes on a device.
@@ -67,4 +69,7 @@ as part of this rollout. Shared caches save compute; they do not grant access.
 Deployment evidence and exact rules/function hashes are recorded in
 `paid-report-v2-rollout.md` and `training-seven-day-rollout.md`. On 2026-10-02,
 rule compilation plus five emulator isolation tests and seven dog callable tests
-passed again. No #41 deployment, new app submission or merge has taken place.
+passed again. Pre-merge analysis and all 138 Flutter tests, Functions build/lint
+and report/catalogue/Family Quiz/migration suites passed again on 2026-10-02.
+The candidate is cleared for main merge and TestFlight, not App Store submission.
+No #41 deployment or new app submission has taken place.
