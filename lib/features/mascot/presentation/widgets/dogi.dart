@@ -141,6 +141,7 @@ class _DogiState extends State<Dogi> with SingleTickerProviderStateMixin {
         onTap: () {
           if (_active &&
               !_reduceMotion &&
+              widget.mood != DogiMood.sleeping &&
               widget.mood != DogiMood.searching &&
               widget.mood != DogiMood.thinking) {
             _motion.forward(from: 0);
