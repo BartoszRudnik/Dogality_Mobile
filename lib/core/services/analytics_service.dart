@@ -154,6 +154,43 @@ class AnalyticsService {
     await _analytics.logEvent(name: 'onboarding_started');
   }
 
+  Future<void> logMascotImpression({
+    required String screen,
+    required String state,
+    required String contextName,
+  }) => _analytics.logEvent(
+    name: 'mascot_impression',
+    parameters: {
+      'screen': screen,
+      'state': state,
+      'context': contextName,
+      'locale': _contentLanguageCode(),
+    },
+  );
+
+  Future<void> logMascotInteraction({
+    required String screen,
+    required String interactionType,
+  }) => _analytics.logEvent(
+    name: 'mascot_interaction',
+    parameters: {'screen': screen, 'interaction_type': interactionType},
+  );
+
+  Future<void> logMascotJourney({
+    required String event,
+    required String source,
+    int? answeredCount,
+    int? totalQuestions,
+  }) => _analytics.logEvent(
+    name: event,
+    parameters: {
+      'source': source,
+      'locale': _contentLanguageCode(),
+      'answered_count': ?answeredCount,
+      'total_questions': ?totalQuestions,
+    },
+  );
+
   Future<void> logOnboardingStepViewed({required String stepId}) async {
     await _analytics.logEvent(
       name: 'onboarding_step_viewed',

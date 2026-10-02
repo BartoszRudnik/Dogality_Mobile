@@ -9,6 +9,61 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get dogiHello => 'Cześć, jestem Dogi.';
+
+  @override
+  String get dogiWelcome =>
+      'Opowiedz mi o swoim życiu. Pomogę Ci zrozumieć, które psy mogą do niego pasować.';
+
+  @override
+  String get dogiGettingToKnowYou => 'Poznaję Cię';
+
+  @override
+  String dogiProfileProgress(int answered, int total) {
+    return 'Odpowiedzi na $answered z $total pytań · kompletność profilu, nie pewność dopasowania';
+  }
+
+  @override
+  String get dogiSearching => 'Szukam psów pasujących do Twojego stylu życia…';
+
+  @override
+  String get dogiSearchingDetail => 'Porównuję Twoje odpowiedzi z cechami ras.';
+
+  @override
+  String get dogiMatchFound =>
+      'Znalazłem dopasowanie, któremu warto się przyjrzeć.';
+
+  @override
+  String get dogiMatchPositive => 'Macie kilka rzeczy wspólnych.';
+
+  @override
+  String get dogiMatchCautious =>
+      'Warto przyjrzeć się pewnym różnicom w stylu życia.';
+
+  @override
+  String get dogiSeeWhy => 'Zobacz, dlaczego pasujecie';
+
+  @override
+  String get dogiExplanation =>
+      'Sprawdźmy, co pasuje, a co może wymagać kompromisu. To tendencje rasy, nie gwarancja dotycząca konkretnego psa.';
+
+  @override
+  String get dogiCompare =>
+      'Wybierz dwie rasy. Pomogę Ci zrozumieć różnice — żaden pies nie jest lepszy od drugiego.';
+
+  @override
+  String get dogiPremium =>
+      'Pierwszy sukces treningowy jest bezpłatny. Premium pomaga kontynuować z kolejnymi celami i siedmiodniowymi planami.';
+
+  @override
+  String get dogiRecovery =>
+      'Spróbujmy ponownie. Twoje odpowiedzi nadal tu są.';
+
+  @override
+  String get dogiQuestionHint =>
+      'Każda odpowiedź pomaga lepiej Cię poznać. Później możesz ją zmienić.';
+
+  @override
   String get appName => 'Dogality';
 
   @override
