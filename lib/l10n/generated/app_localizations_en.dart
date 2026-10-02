@@ -9,6 +9,68 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get dogiHello => 'Hi, I\'m Dogi.';
+
+  @override
+  String get dogiWelcome =>
+      'Tell me about your life. I\'ll help you understand which dogs could fit it.';
+
+  @override
+  String get dogiGettingToKnowYou => 'Getting to know you';
+
+  @override
+  String dogiProfileProgress(int answered, int total) {
+    return '$answered of $total questions answered';
+  }
+
+  @override
+  String get dogiSearching => 'Finding dogs that fit your lifestyle…';
+
+  @override
+  String get dogiSearchingDetail =>
+      'Comparing your answers with breed characteristics.';
+
+  @override
+  String get dogiMatchFound => 'I found a match worth exploring.';
+
+  @override
+  String get dogiMatchPositive => 'You have several things in common.';
+
+  @override
+  String get dogiMatchCautious =>
+      'Some lifestyle differences are worth considering.';
+
+  @override
+  String get dogiSeeWhy => 'See why you match';
+
+  @override
+  String get dogiExplanation =>
+      'Let\'s look at what fits — and what may need a compromise. These are breed tendencies, not a guarantee about an individual dog.';
+
+  @override
+  String get dogiCompare =>
+      'Choose two breeds. I\'ll help you understand their differences — neither one is a better dog.';
+
+  @override
+  String get dogiCompareChooseSecond =>
+      'One breed selected. Choose another to explore their differences.';
+
+  @override
+  String get dogiCompareReady =>
+      'Your pair is ready. Tap Compare to explore their differences.';
+
+  @override
+  String get dogiPremium =>
+      'Your first training success is free. Premium helps you continue with more goals and seven-day routines.';
+
+  @override
+  String get dogiRecovery => 'Let\'s try again. Your answers are still here.';
+
+  @override
+  String get dogiQuestionHint =>
+      'Each answer helps build a clearer picture. You can change it later.';
+
+  @override
   String get appName => 'Dogality';
 
   @override

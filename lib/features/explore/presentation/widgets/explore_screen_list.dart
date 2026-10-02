@@ -2,6 +2,9 @@ import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
 import 'package:dogality/features/explore/presentation/utils/explore_filter_localization.dart';
+import 'package:dogality/features/explore/presentation/widgets/dogi_comparison_guide.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/quiz_session_history/domain/entities/quiz_match.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
@@ -94,6 +97,15 @@ class ExploreScreenList extends StatelessWidget {
 
       return SliverMainAxisGroup(
         slivers: [
+          if (loadedState.isSelectionMode)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: DogiComparisonGuide(
+                  selectedCount: loadedState.selectedIds.length,
+                ),
+              ),
+            ),
           if (shouldShowPersonalSections &&
               (loadedState.latestQuizMatches.isNotEmpty ||
                   savedBreeds.isNotEmpty ||
@@ -633,10 +645,11 @@ class _ExploreEmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.search_off_rounded,
-              size: 56,
-              color: detailColor,
+            const Dogi(
+              mood: DogiMood.curious,
+              screen: 'explore',
+              contextName: 'explore_empty',
+              size: 120,
             ),
             const SizedBox(height: 16),
             Text(
@@ -699,10 +712,11 @@ class _ExploreLoadError extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.cloud_off_rounded,
-              size: 56,
-              color: detailColor,
+            const Dogi(
+              mood: DogiMood.confused,
+              screen: 'explore',
+              contextName: 'recoverable_error',
+              size: 120,
             ),
             const SizedBox(height: 16),
             Text(

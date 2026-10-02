@@ -45,6 +45,60 @@ void main() {
   }
 
   test(
+    'mascot events contain bounded product states, not profile answers',
+    () async {
+      await service.logMascotImpression(
+        screen: 'results',
+        state: 'matchFound',
+        contextName: 'match_reveal',
+      );
+      await service.logMascotInteraction(
+        screen: 'results',
+        interactionType: 'tap',
+      );
+      await service.logMascotJourney(
+        event: 'profile_completion_changed',
+        source: 'solo_quiz',
+        answeredCount: 4,
+        totalQuestions: 13,
+      );
+      expect(parametersFor('mascot_impression'), {
+        'screen': 'results',
+        'state': 'matchFound',
+        'context': 'match_reveal',
+        'locale': 'en',
+      });
+      expect(parametersFor('mascot_interaction'), {
+        'screen': 'results',
+        'interaction_type': 'tap',
+      });
+      expect(parametersFor('profile_completion_changed'), {
+        'source': 'solo_quiz',
+        'locale': 'en',
+        'answered_count': 4,
+        'total_questions': 13,
+      });
+    },
+  );
+
+  test(
+    'Premium mascot exposure and tap share the same offer dimensions',
+    () async {
+      await service.logPremiumMascotOfferViewed(planId: 'recall');
+      await service.logPremiumMascotOfferTapped(planId: 'recall');
+      final seen = parametersFor('premium_mascot_prompt_seen');
+      expect(seen, parametersFor('premium_mascot_prompt_clicked'));
+      expect(seen, {
+        'source': 'free_plan_completed',
+        'screen': 'dog_details',
+        'locale': 'en',
+        'report_type': 'premium',
+        'plan_id': 'recall',
+      });
+    },
+  );
+
+  test(
     'report funnel uses stable dimensions and never logs a quiz answer',
     () async {
       await service.logQuizStarted();

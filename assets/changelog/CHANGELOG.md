@@ -83,3 +83,5 @@
 - Improved report unlocking and retries. Previously unlocked reports remain available without another credit.
 - Expanded all 15 Premium training paths to seven progressive sessions, preserving your completed sessions and earned progress.
 - See today's training session, plan progress and a Premium preview tailored to your dog and next goal.
+- Meet Dogi, your friendly guide through the quiz, match explanations and your next training goal.
+- Improved quiz readability, scrolling and resume navigation, with steadier guidance when comparing breeds.

@@ -1,8 +1,14 @@
 import 'dart:async';
 
+import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi_match_explanation.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi_message.dart';
+import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/results/presentation/page/report_preview_page.dart';
@@ -12,11 +18,14 @@ import 'package:dogality/features/results/presentation/widgets/report_preview_ca
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResultsScreen extends StatelessWidget {
-  const ResultsScreen({super.key});
+  const ResultsScreen({this.userAnswers = const {}, super.key});
+
+  final Map<String, Object> userAnswers;
 
   static const _topMatchComparisonThreshold = 7;
 
@@ -42,6 +51,9 @@ class ResultsScreen extends StatelessWidget {
         listener: (context, state) {
           if (state is ResultsLoaded && state.matches.isNotEmpty) {
             final topMatch = state.matches.first;
+            if (topMatch.matchPercentage >= 90) {
+              HapticFeedback.lightImpact().ignore();
+            }
             context
                 .read<ResultsCubit>()
                 .logResultsViewed(
@@ -53,16 +65,31 @@ class ResultsScreen extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is ResultsLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return ScanningRadarPage(
+              preferences: [
+                if (userAnswers['living_space'] == 1)
+                  context.l10n.exploreQuickApartment,
+                if (userAnswers['activity_level'] == 5)
+                  context.l10n.exploreTraitHighEnergy,
+                if (userAnswers['grooming'] == 1)
+                  context.l10n.exploreQuickLowGrooming,
+              ],
+            );
           } else if (state is ResultsError) {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(
-                  localizedErrorMessage(context, state.message),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: AppColors.error,
+                child: SingleChildScrollView(
+                  child: DogiMessage(
+                    mood: DogiMood.confused,
+                    screen: 'results',
+                    contextName: 'recoverable_error',
+                    message: localizedErrorMessage(context, state.message),
+                    actionLabel: context.l10n.tryAgain,
+                    onTap: () => context
+                        .read<ResultsCubit>()
+                        .calculateResults(userAnswers)
+                        .ignore(),
                   ),
                 ),
               ),
@@ -93,6 +120,35 @@ class ResultsScreen extends StatelessWidget {
                       duration: 400.ms,
                       curve: Curves.easeOutQuad,
                     ),
+                const SizedBox(height: 12),
+                DogiMessage(
+                  mood: DogiMood.forMatch(topMatch.matchPercentage),
+                  screen: 'results',
+                  contextName: 'match_reveal',
+                  message: topMatch.matchPercentage >= 90
+                      ? context.l10n.dogiMatchFound
+                      : topMatch.matchPercentage >= 75
+                      ? context.l10n.dogiMatchPositive
+                      : context.l10n.dogiMatchCautious,
+                  actionLabel: context.l10n.dogiSeeWhy,
+                  onTap: () {
+                    sl<AnalyticsService>()
+                        .logMascotJourney(
+                          event: 'match_explanation_opened',
+                          source: 'solo_results',
+                        )
+                        .ignore();
+                    showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      showDragHandle: true,
+                      routeSettings: const RouteSettings(
+                        name: 'MatchExplanation',
+                      ),
+                      builder: (_) => DogiMatchExplanation(match: topMatch),
+                    ).ignore();
+                  },
+                ),
                 const SizedBox(height: 12),
                 MatchScoreExplanation(
                   hasTopScoreTie:

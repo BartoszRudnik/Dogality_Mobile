@@ -87,6 +87,7 @@ flutter:
     - assets/i18n/quiz/
     - assets/i18n/training/
     - assets/changelog/
+    - assets/mascot/static/
     - assets/images/app_icon.png
     - assets/images/splash_screen.png
     - assets/fonts/Roboto-Regular.ttf

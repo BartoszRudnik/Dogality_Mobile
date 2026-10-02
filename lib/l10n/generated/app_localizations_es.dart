@@ -9,6 +9,71 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get dogiHello => 'Hola, soy Dogi.';
+
+  @override
+  String get dogiWelcome =>
+      'Cuéntame cómo es tu vida. Te ayudaré a entender qué perros podrían encajar contigo.';
+
+  @override
+  String get dogiGettingToKnowYou => 'Conociéndote';
+
+  @override
+  String dogiProfileProgress(int answered, int total) {
+    return '$answered de $total preguntas respondidas';
+  }
+
+  @override
+  String get dogiSearching =>
+      'Buscando perros que encajen con tu estilo de vida…';
+
+  @override
+  String get dogiSearchingDetail =>
+      'Comparando tus respuestas con las características de las razas.';
+
+  @override
+  String get dogiMatchFound =>
+      'He encontrado una opción que vale la pena conocer.';
+
+  @override
+  String get dogiMatchPositive => 'Tenéis varias cosas en común.';
+
+  @override
+  String get dogiMatchCautious =>
+      'Conviene tener en cuenta algunas diferencias de estilo de vida.';
+
+  @override
+  String get dogiSeeWhy => 'Ver por qué encajáis';
+
+  @override
+  String get dogiExplanation =>
+      'Veamos qué encaja y qué puede requerir un compromiso. Son tendencias de la raza, no una garantía sobre cada perro.';
+
+  @override
+  String get dogiCompare =>
+      'Elige dos razas. Te ayudaré a entender sus diferencias: ningún perro es mejor que otro.';
+
+  @override
+  String get dogiCompareChooseSecond =>
+      'Ya has elegido una raza. Elige otra para descubrir sus diferencias.';
+
+  @override
+  String get dogiCompareReady =>
+      'Ya tienes tu pareja. Pulsa Comparar para descubrir sus diferencias.';
+
+  @override
+  String get dogiPremium =>
+      'Tu primer logro de entrenamiento es gratis. Premium te ayuda a seguir con más objetivos y rutinas de siete días.';
+
+  @override
+  String get dogiRecovery =>
+      'Intentémoslo de nuevo. Tus respuestas siguen aquí.';
+
+  @override
+  String get dogiQuestionHint =>
+      'Cada respuesta ayuda a conocerte mejor. Puedes cambiarla después.';
+
+  @override
   String get appName => 'Dogality';
 
   @override

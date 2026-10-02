@@ -15,6 +15,22 @@ class AnalyticsService {
   static const reportTypeFamilyAddendum = 'family_addendum';
   static const reportTypePremium = 'premium';
 
+  Future<void> logPremiumMascotOfferViewed({required String planId}) =>
+      _logPremiumMascotOffer('premium_mascot_prompt_seen', planId);
+
+  Future<void> logPremiumMascotOfferTapped({required String planId}) =>
+      _logPremiumMascotOffer('premium_mascot_prompt_clicked', planId);
+
+  Future<void> _logPremiumMascotOffer(String event, String planId) =>
+      _analytics.logEvent(
+        name: event,
+        parameters: _funnelParameters(
+          source: 'free_plan_completed',
+          reportType: reportTypePremium,
+          extra: {'screen': 'dog_details', 'plan_id': planId},
+        ),
+      );
+
   final FirebaseAnalytics _analytics;
   final StorageService _storageService;
   final String Function() _contentLanguageCode;
@@ -153,6 +169,43 @@ class AnalyticsService {
   Future<void> logOnboardingStarted() async {
     await _analytics.logEvent(name: 'onboarding_started');
   }
+
+  Future<void> logMascotImpression({
+    required String screen,
+    required String state,
+    required String contextName,
+  }) => _analytics.logEvent(
+    name: 'mascot_impression',
+    parameters: {
+      'screen': screen,
+      'state': state,
+      'context': contextName,
+      'locale': _contentLanguageCode(),
+    },
+  );
+
+  Future<void> logMascotInteraction({
+    required String screen,
+    required String interactionType,
+  }) => _analytics.logEvent(
+    name: 'mascot_interaction',
+    parameters: {'screen': screen, 'interaction_type': interactionType},
+  );
+
+  Future<void> logMascotJourney({
+    required String event,
+    required String source,
+    int? answeredCount,
+    int? totalQuestions,
+  }) => _analytics.logEvent(
+    name: event,
+    parameters: {
+      'source': source,
+      'locale': _contentLanguageCode(),
+      'answered_count': ?answeredCount,
+      'total_questions': ?totalQuestions,
+    },
+  );
 
   Future<void> logOnboardingStepViewed({required String stepId}) async {
     await _analytics.logEvent(

@@ -110,7 +110,9 @@ void main() {
     },
   );
 
-  testWidgets('Polish quiz hint aligns with the progress bar', (tester) async {
+  testWidgets('Polish quiz profile completeness aligns with progress', (
+    tester,
+  ) async {
     _setPhoneSize(tester, 402, 874);
     final localeCubit = LocaleCubit()..selectLocale(AppLocale.polish);
     final quizCubit = QuizCubit(
@@ -131,7 +133,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final hint = tester.getRect(find.textContaining('Wybierz odpowiedź'));
+    final hint = tester.getRect(find.textContaining('Odpowiedzi na 0 z 13'));
     expect(hint.left, greaterThanOrEqualTo(24));
     expect(hint.right, lessThanOrEqualTo(402 - 24));
     expect(tester.takeException(), isNull);

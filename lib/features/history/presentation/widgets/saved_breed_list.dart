@@ -1,6 +1,8 @@
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_dog_card.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -17,11 +19,9 @@ class SavedBreedsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
-    final emptyIconColor = isDark ? Colors.grey[800] : Colors.grey[300];
-    final emptyTitleColor = isDark ? Colors.grey[400] : Colors.grey[600];
-    final emptySubtitleColor = isDark ? Colors.grey[600] : Colors.grey[400];
+    final emptyTitleColor = theme.colorScheme.onSurface;
+    final emptySubtitleColor = theme.colorScheme.onSurfaceVariant;
 
     return BlocBuilder<BreedsHistoryCubit, BreedsHistoryState>(
       builder: (context, state) {
@@ -31,38 +31,43 @@ class SavedBreedsList extends StatelessWidget {
 
         if (state is BreedsHistoryEmpty) {
           return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.favorite_border,
-                  size: 64,
-                  color: emptyIconColor,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  context.l10n.historyNoFavorites,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: emptyTitleColor,
-                    fontWeight: FontWeight.w500,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Dogi(
+                    mood: DogiMood.sleeping,
+                    screen: 'saved_breeds',
+                    contextName: 'favorites_empty',
+                    size: 140,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  context.l10n.historyNoFavoritesDescription,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: emptySubtitleColor,
+                  const SizedBox(height: 16),
+                  Text(
+                    context.l10n.historyNoFavorites,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: emptyTitleColor,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  onPressed: () {
-                    onItemTapped(1);
-                  },
-                  icon: const Icon(Icons.pets),
-                  label: Text(context.l10n.historyExploreBreeds),
-                ),
-              ],
+                  const SizedBox(height: 8),
+                  Text(
+                    context.l10n.historyNoFavoritesDescription,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: emptySubtitleColor,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton.icon(
+                    onPressed: () {
+                      onItemTapped(1);
+                    },
+                    icon: const Icon(Icons.pets),
+                    label: Text(context.l10n.historyExploreBreeds),
+                  ),
+                ],
+              ),
             ),
           );
         }

@@ -104,6 +104,108 @@ abstract class AppLocalizations {
     Locale('pl'),
   ];
 
+  /// No description provided for @dogiHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I\'m Dogi.'**
+  String get dogiHello;
+
+  /// No description provided for @dogiWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about your life. I\'ll help you understand which dogs could fit it.'**
+  String get dogiWelcome;
+
+  /// No description provided for @dogiGettingToKnowYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting to know you'**
+  String get dogiGettingToKnowYou;
+
+  /// No description provided for @dogiProfileProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} questions answered'**
+  String dogiProfileProgress(int answered, int total);
+
+  /// No description provided for @dogiSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding dogs that fit your lifestyle…'**
+  String get dogiSearching;
+
+  /// No description provided for @dogiSearchingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing your answers with breed characteristics.'**
+  String get dogiSearchingDetail;
+
+  /// No description provided for @dogiMatchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'I found a match worth exploring.'**
+  String get dogiMatchFound;
+
+  /// No description provided for @dogiMatchPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'You have several things in common.'**
+  String get dogiMatchPositive;
+
+  /// No description provided for @dogiMatchCautious.
+  ///
+  /// In en, this message translates to:
+  /// **'Some lifestyle differences are worth considering.'**
+  String get dogiMatchCautious;
+
+  /// No description provided for @dogiSeeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'See why you match'**
+  String get dogiSeeWhy;
+
+  /// No description provided for @dogiExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s look at what fits — and what may need a compromise. These are breed tendencies, not a guarantee about an individual dog.'**
+  String get dogiExplanation;
+
+  /// No description provided for @dogiCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two breeds. I\'ll help you understand their differences — neither one is a better dog.'**
+  String get dogiCompare;
+
+  /// No description provided for @dogiCompareChooseSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'One breed selected. Choose another to explore their differences.'**
+  String get dogiCompareChooseSecond;
+
+  /// No description provided for @dogiCompareReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pair is ready. Tap Compare to explore their differences.'**
+  String get dogiCompareReady;
+
+  /// No description provided for @dogiPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first training success is free. Premium helps you continue with more goals and seven-day routines.'**
+  String get dogiPremium;
+
+  /// No description provided for @dogiRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s try again. Your answers are still here.'**
+  String get dogiRecovery;
+
+  /// No description provided for @dogiQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each answer helps build a clearer picture. You can change it later.'**
+  String get dogiQuestionHint;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:

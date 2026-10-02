@@ -1,3 +1,5 @@
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -17,12 +19,17 @@ class MyDogsEmptyView extends StatelessWidget {
     final textTheme = theme.textTheme;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 40),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('🐾', style: TextStyle(fontSize: 56)),
+            const Dogi(
+              mood: DogiMood.idle,
+              screen: 'my_dogs',
+              contextName: 'dogs_empty',
+              size: 140,
+            ),
             const SizedBox(height: 16),
             Text(
               context.l10n.myDogsEmptyTitle,

@@ -45,48 +45,41 @@ class QuestionCard extends StatelessWidget {
             ),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 48,
-            height: 4,
-            margin: const EdgeInsets.only(bottom: 24),
-            decoration: BoxDecoration(
-              color: handleBarColor,
-              borderRadius: BorderRadius.circular(2),
+      child: SingleChildScrollView(
+        key: ValueKey('question-content-$title'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 48,
+              height: 4,
+              margin: const EdgeInsets.only(bottom: 24),
+              decoration: BoxDecoration(
+                color: handleBarColor,
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-              color: titleColor,
-              height: 1.3,
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: titleColor,
+                height: 1.3,
+              ),
             ),
-          ),
-          const Spacer(),
-          Expanded(
-            flex: 18,
-            child: ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: options.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 16),
-              itemBuilder: (context, index) {
-                final option = options[index];
-
-                return OptionButton(
-                  option: option,
-                  onTap: () => onAnswerSelected(option.value),
-                );
-              },
-            ),
-          ),
-          const Spacer(),
-        ],
+            const SizedBox(height: 24),
+            for (final option in options) ...[
+              OptionButton(
+                key: ValueKey('quiz-option-${option.value}'),
+                option: option,
+                onTap: () => onAnswerSelected(option.value),
+              ),
+              if (option != options.last) const SizedBox(height: 16),
+            ],
+          ],
+        ),
       ),
     );
   }
