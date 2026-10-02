@@ -14,7 +14,7 @@ class ResultsPage extends StatelessWidget {
     return BlocProvider<ResultsCubit>(
       create: (context) =>
           sl<ResultsCubit>()..calculateResults(userAnswers).ignore(),
-      child: const ResultsScreen(),
+      child: ResultsScreen(userAnswers: userAnswers),
     );
   }
 }

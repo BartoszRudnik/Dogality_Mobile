@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/presentation/widgets/visible_once.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
@@ -12,6 +13,8 @@ import 'package:dogality/features/dog_training/presentation/widget/dog_details_h
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
 import 'package:dogality/features/dog_training/presentation/widget/training_plan_card.dart';
 import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi_message.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
@@ -314,6 +317,13 @@ class _DogDetailsContent extends HookWidget {
                           !hasPremiumAccess &&
                           nextPremiumPlan != null) ...[
                         const SizedBox(height: 12),
+                        DogiMessage(
+                          mood: DogiMood.happy,
+                          screen: 'dog_details',
+                          contextName: 'premium_discovery',
+                          message: context.l10n.dogiPremium,
+                        ),
+                        const SizedBox(height: 12),
                         Card(
                           child: Padding(
                             padding: const EdgeInsets.all(16),
@@ -340,32 +350,49 @@ class _DogDetailsContent extends HookWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 12),
-                                FilledButton(
-                                  onPressed: () async {
-                                    await sl<AnalyticsService>()
-                                        .logMyDogsLockedPlanTapped(
-                                          dogId: dog.id,
-                                          planId: nextPremiumPlan.id,
-                                        );
-                                    if (!context.mounted) return;
-                                    await Navigator.of(context).push<bool>(
-                                      MaterialPageRoute<bool>(
-                                        builder: (_) => PremiumPaywallPage(
-                                          source: 'free_plan_completed',
-                                          dogName: dog.name,
-                                          nextPlanTitle: nextPremiumPlan.title,
-                                          nextSessionTitle: nextPremiumPlan
-                                              .sessions
-                                              .first
-                                              .title,
-                                          planDays:
-                                              nextPremiumPlan.sessions.length,
+                                VisibleOnce(
+                                  key: ValueKey(
+                                    'premium-offer-${dog.id}-${nextPremiumPlan.id}',
+                                  ),
+                                  onVisible: () => sl<AnalyticsService>()
+                                      .logPremiumMascotOfferViewed(
+                                        planId: nextPremiumPlan.id,
+                                      )
+                                      .ignore(),
+                                  child: FilledButton(
+                                    onPressed: () async {
+                                      sl<AnalyticsService>()
+                                          .logPremiumMascotOfferTapped(
+                                            planId: nextPremiumPlan.id,
+                                          )
+                                          .ignore();
+                                      sl<AnalyticsService>()
+                                          .logMyDogsLockedPlanTapped(
+                                            dogId: dog.id,
+                                            planId: nextPremiumPlan.id,
+                                          )
+                                          .ignore();
+                                      if (!context.mounted) return;
+                                      await Navigator.of(context).push<bool>(
+                                        MaterialPageRoute<bool>(
+                                          builder: (_) => PremiumPaywallPage(
+                                            source: 'free_plan_completed',
+                                            dogName: dog.name,
+                                            nextPlanTitle:
+                                                nextPremiumPlan.title,
+                                            nextSessionTitle: nextPremiumPlan
+                                                .sessions
+                                                .first
+                                                .title,
+                                            planDays:
+                                                nextPremiumPlan.sessions.length,
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                                  child: Text(
-                                    context.l10n.trainingUnlockNextPlan,
+                                      );
+                                    },
+                                    child: Text(
+                                      context.l10n.trainingUnlockNextPlan,
+                                    ),
                                   ),
                                 ),
                               ],

@@ -1,6 +1,8 @@
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/screen/my_dogs_screen.dart';
 import 'package:dogality/l10n/l10n.dart';
@@ -34,7 +36,12 @@ class MyDogsPage extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text('🐾', style: TextStyle(fontSize: 56)),
+                      const Dogi(
+                        mood: DogiMood.idle,
+                        screen: 'my_dogs_guest',
+                        contextName: 'dogs_empty',
+                        size: 120,
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         context.l10n.myDogsGuestTitle,

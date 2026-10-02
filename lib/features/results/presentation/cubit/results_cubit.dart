@@ -67,10 +67,24 @@ class ResultsCubit extends Cubit<ResultsState> {
   }
 
   Future<void> calculateResults(Map<String, Object> userAnswers) async {
+    if (state is ResultsLoading) return;
     emit(ResultsLoading());
+    _analyticsService
+        .logMascotJourney(
+          event: 'match_generation_started',
+          source: 'solo_quiz',
+        )
+        .ignore();
 
     try {
       final results = await _calculateMatchUseCase(userAnswers: userAnswers);
+      if (isClosed) return;
+      _analyticsService
+          .logMascotJourney(
+            event: 'match_generation_completed',
+            source: 'solo_quiz',
+          )
+          .ignore();
 
       if (results.isEmpty) {
         emit(
@@ -121,6 +135,7 @@ class ResultsCubit extends Cubit<ResultsState> {
         await _reviewService.recordPositiveAction();
       }
     } on Exception catch (e) {
+      if (isClosed) return;
       emit(ResultsError('Something went wrong: $e'));
     }
   }
