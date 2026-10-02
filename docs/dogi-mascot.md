@@ -1,8 +1,8 @@
 # Dogi: implementation and acceptance
 
 Branch: `feat/dogi-match-companion`, based on the merged 1.13 candidate.
-No version bump, production deployment, purchase-contract change or main merge
-is part of this feature implementation.
+The feature retains version 1.0.13 for the combined App Store 1.13 candidate.
+No production deployment or purchase-contract change is part of this feature.
 
 ## Scope and artwork
 
@@ -26,7 +26,7 @@ uses the curious pose and match-found uses the celebration pose. See
 | Match result | One small Dogi message below TOP 1 photo | No negative judgement of a breed; photo remains primary |
 | Match explanation | Free, scrollable evidence sheet | Reasons/warnings from existing engine, no AI request or charge |
 | Favorites empty | SavedBreedsList | Existing Explore CTA remains available |
-| Comparison empty | Explore's empty comparison selection | Neutral guidance; no invented winner |
+| Comparison selection | Stable instructions for zero, one and two selected breeds | Neutral guidance; no invented winner or moving breed cards |
 | General empty | My Dogs and report history | No account/premium access changes |
 | Recoverable error | Explore retry and results retry | Clear text/action; no jokes around payment/account errors |
 | Premium discovery | Existing post-free-plan offer | Not shown to Premium users; never interrupts free training |
@@ -47,6 +47,10 @@ image decode sizes avoid loading all seven full-size assets simultaneously.
 Quiz completion no longer sleeps for two seconds. Analytics cannot block answer
 progress. Legacy persisted analyzing/completed checkpoints resume safely with
 their answers, rather than getting stuck in a decorative loading screen.
+The full question and its options scroll together. The previous-question action
+also works immediately after restoring a quiz, without relying on swipe history.
+Production placements derive mood from their feature state. `DogiCubit` is an
+optional reusable controller API, not a central controller of the live journey.
 
 ## Measurement and privacy
 
@@ -57,7 +61,10 @@ their answers, rather than getting stuck in a decorative loading screen.
 - `match_generation_started/completed`: real calculation lifecycle, solo source.
 - `match_explanation_opened`: free explanation action, distinct from report CTA.
 - `profile_completion_changed`: answer count and question total, never values.
-- `premium_mascot_prompt_seen/clicked`: existing completed-free-plan placement.
+- `premium_mascot_prompt_seen/clicked`: existing completed-free-plan placement,
+  with common source `free_plan_completed`, screen and plan ID. Exposure requires
+  at least half the actual offer CTA to be visible; the artwork alone does not
+  count. Analytics do not delay navigation to the offer.
 
 Keep existing quiz, save, comparison, report and purchase funnels. Compare
 completion, results engagement and the post-free-plan Premium funnel against
@@ -74,11 +81,15 @@ and marketing expansion should be separate measured rollout decisions.
 - Hidden-tab and below-fold impression suppression; first visibility and dedup.
 - Localized free evidence sheet, real warning/reason text and reachable close.
 - Real matching lifecycle, retry, concurrent-call suppression and safe disposal.
+- All thirteen answers selected at 320×568/1.6× text in all five languages;
+  returning to a previous question and restoring a quiz checkpoint.
+- Comparison cards and scroll position stay stable through zero/one/two picks.
 - Full Flutter tests, analysis and iOS simulator compilation.
 
 Verified on 2026-10-02:
 
-- All 180 Flutter tests pass; `flutter analyze` reports no issues.
+- All 193 Flutter tests pass after the audit fixes; `flutter analyze` reports no
+  issues. This includes full-quiz reachability and comparison-position tests.
 - iOS simulator debug build passes (iPhone 18 Pro, iOS 27.0).
 - Installed/launched the app and visually reviewed the Home screen: Dogi is a
   compact brand companion, the real dog photo and primary CTA remain prominent.

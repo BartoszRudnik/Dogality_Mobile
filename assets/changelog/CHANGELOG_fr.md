@@ -83,3 +83,5 @@
 - Le déblocage des rapports et les nouvelles tentatives sont plus fiables. Les rapports déjà débloqués restent accessibles sans utiliser un autre crédit.
 - Les 15 parcours d’éducation Premium comprennent désormais sept séances progressives, sans perdre vos séances terminées ni votre progression.
 - Retrouvez la séance du jour, l’avancement du parcours et un aperçu Premium adapté à votre chien et au prochain objectif.
+- Découvrez Dogi, votre compagnon pour le quiz, les explications de compatibilité et votre prochain objectif d’éducation.
+- Une meilleure lisibilité, un défilement plus pratique et une navigation améliorée à la reprise du quiz, avec des repères stables pour comparer les races.
