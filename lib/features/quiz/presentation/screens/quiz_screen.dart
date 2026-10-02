@@ -1,5 +1,7 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
 import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/features/quiz/presentation/cubit/quiz_cubit.dart';
 import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:dogality/features/quiz/presentation/widgets/question_card.dart';
@@ -131,13 +133,40 @@ class QuizScreen extends HookWidget {
                       ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-                        child: Text(
-                          l10n.quizProgressHint,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: Colors.grey[600],
+                        child: Row(
+                          children: [
+                            if (const [
+                              0,
+                              4,
+                              9,
+                            ].contains(state.currentIndex)) ...[
+                              Dogi(
+                                mood: state.currentIndex == 9
+                                    ? DogiMood.thinking
+                                    : DogiMood.curious,
+                                screen: 'solo_quiz',
+                                contextName: 'profile',
+                                size: 48,
                               ),
+                              const SizedBox(width: 8),
+                            ],
+                            Expanded(
+                              child: Text(
+                                l10n.dogiProfileProgress(
+                                  localizedQuestions
+                                      .where(
+                                        (question) =>
+                                            state.userAnswers.containsKey(
+                                              question['id'],
+                                            ),
+                                      )
+                                      .length,
+                                  localizedQuestions.length,
+                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       Expanded(

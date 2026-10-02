@@ -12,6 +12,8 @@ import 'package:dogality/features/dog_training/presentation/widget/dog_details_h
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
 import 'package:dogality/features/dog_training/presentation/widget/training_plan_card.dart';
 import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi_message.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
@@ -314,6 +316,13 @@ class _DogDetailsContent extends HookWidget {
                           !hasPremiumAccess &&
                           nextPremiumPlan != null) ...[
                         const SizedBox(height: 12),
+                        DogiMessage(
+                          mood: DogiMood.happy,
+                          screen: 'dog_details',
+                          contextName: 'premium_discovery',
+                          message: context.l10n.dogiPremium,
+                        ),
+                        const SizedBox(height: 12),
                         Card(
                           child: Padding(
                             padding: const EdgeInsets.all(16),
@@ -342,6 +351,13 @@ class _DogDetailsContent extends HookWidget {
                                 const SizedBox(height: 12),
                                 FilledButton(
                                   onPressed: () async {
+                                    sl<AnalyticsService>()
+                                        .logMascotJourney(
+                                          event:
+                                              'premium_mascot_prompt_clicked',
+                                          source: 'free_plan_completed',
+                                        )
+                                        .ignore();
                                     await sl<AnalyticsService>()
                                         .logMyDogsLockedPlanTapped(
                                           dogId: dog.id,

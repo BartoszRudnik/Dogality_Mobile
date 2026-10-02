@@ -4,6 +4,8 @@ import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi_message.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/presentation/utils/localized_match_explanation.dart';
 import 'package:dogality/features/results/presentation/widgets/report_free_sample_card.dart';
@@ -93,6 +95,13 @@ class _ReportPreviewPageState extends State<ReportPreviewPage> {
         controller: _scrollController,
         padding: const EdgeInsets.all(16),
         children: [
+          DogiMessage(
+            mood: DogiMood.curious,
+            screen: 'report_preview',
+            contextName: 'match_explanation',
+            message: context.l10n.dogiExplanation,
+          ),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
