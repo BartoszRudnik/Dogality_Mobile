@@ -83,3 +83,5 @@
 - Ulepszyliśmy odblokowywanie raportów i ponawianie prób. Wcześniej odblokowane raporty pozostają dostępne bez kolejnego kredytu.
 - Rozszerzyliśmy wszystkie 15 ścieżek treningowych Premium do siedmiu stopniowo rozwijanych sesji, zachowując ukończone treningi i zdobyty postęp.
 - Zobacz dzisiejszy trening, postęp w planie i podgląd Premium dopasowany do Twojego psa oraz kolejnego celu.
+- Poznaj Dogi — przyjaznego przewodnika po quizie, wyjaśnieniach dopasowania i kolejnym celu treningowym.
+- Poprawiliśmy czytelność, przewijanie i powrót do pytań po wznowieniu quizu oraz stabilność wskazówek podczas porównywania ras.

@@ -83,3 +83,5 @@
 - Mejoramos el desbloqueo de informes y los reintentos. Los informes ya desbloqueados siguen disponibles sin gastar otro crédito.
 - Ampliamos los 15 planes de entrenamiento Premium a siete sesiones progresivas, conservando las sesiones completadas y tu progreso.
 - Consulta la sesión de hoy, tu avance en el plan y una vista previa de Premium adaptada a tu perro y al próximo objetivo.
+- Conoce a Dogi, tu guía en el cuestionario, las explicaciones de afinidad y tu próximo objetivo de entrenamiento.
+- Mejoramos la lectura, el desplazamiento y la navegación al retomar el cuestionario, con indicaciones más estables al comparar razas.

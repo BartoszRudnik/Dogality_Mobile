@@ -83,3 +83,5 @@
 - Verbesserte Freischaltung von Berichten und erneute Versuche. Bereits freigeschaltete Berichte bleiben ohne weiteren Credit verfügbar.
 - Alle 15 Premium-Trainingspläne umfassen jetzt sieben aufeinander aufbauende Einheiten. Abgeschlossene Einheiten und dein Fortschritt bleiben erhalten.
 - Sieh die heutige Trainingseinheit, deinen Planfortschritt und eine Premium-Vorschau passend zu deinem Hund und dem nächsten Ziel.
+- Lerne Dogi kennen: deinen Begleiter durch das Quiz, die Match-Erklärungen und dein nächstes Trainingsziel.
+- Bessere Lesbarkeit, leichteres Scrollen und verbesserte Navigation beim Fortsetzen des Quiz sowie stabile Hinweise beim Rassevergleich.
