@@ -224,7 +224,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallPlanBenefitGuidance => 'Training, health and cost guidance';
 
   @override
-  String get paywallPlanBenefitChecklist => 'First-year ownership checklist';
+  String get paywallPlanBenefitChecklist => 'Practical first-30-days checklist';
 
   @override
   String get paywallStarterPack => '🐾 Starter Pack';
@@ -304,7 +304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallFullPlanPreview =>
-      'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.';
+      'Unlock the full plan: your match reasons, key trade-off, adoption questions and first-30-days checklist, plus health and cost planning prompts.';
 
   @override
   String get paywallComparisonPreviewDescription =>
@@ -383,7 +383,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String resultsPlanDescription(Object breedName) {
-    return 'Built specifically around your #1 match, $breedName. Preview why it fits, then unlock training, health and first-year cost guidance.';
+    return 'Built around your #1 match, $breedName. Preview why it may fit, then unlock adoption questions, a first-30-days checklist and practical health and cost planning.';
   }
 
   @override
@@ -761,19 +761,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportPreviewWorthConsidering => 'Worth considering';
 
   @override
+  String get reportSampleLabel => 'FREE DECISION SAMPLE';
+
+  @override
+  String reportSampleCatalogRating(Object breedName, Object trait, int score) {
+    return 'Dogality catalogue — $breedName · $trait: $score/5';
+  }
+
+  @override
+  String get reportSampleTraitActivity => 'energy';
+
+  @override
+  String get reportSampleTraitGrooming => 'grooming needs';
+
+  @override
+  String get reportSampleTraitNoise => 'barking level';
+
+  @override
+  String get reportSampleTraitGeneral => 'size';
+
+  @override
+  String get reportSampleQuestionTitle => 'One question before adoption';
+
+  @override
+  String get reportSampleQuestionActivity =>
+      'On an ordinary workday, when will you make time for exercise, enrichment and rest?';
+
+  @override
+  String get reportSampleQuestionGrooming =>
+      'Can you keep up with regular coat care, and have you checked local grooming availability?';
+
+  @override
+  String get reportSampleQuestionNoise =>
+      'Will your home and neighbours be comfortable if your dog is more vocal than expected?';
+
+  @override
+  String get reportSampleQuestionGeneral =>
+      'Which daily care tasks will be yours, and who can help when your routine changes?';
+
+  @override
+  String get reportSampleFirstWeekTitle => 'A first-week action you can use';
+
+  @override
+  String get reportSampleFirstWeekActivity =>
+      'Before bringing your dog home, plan realistic activity and quiet-rest windows for a normal weekday.';
+
+  @override
+  String get reportSampleFirstWeekGrooming =>
+      'Ask a local groomer about availability and start a gentle, reward-based handling routine at home.';
+
+  @override
+  String get reportSampleFirstWeekNoise =>
+      'Choose a quiet resting spot and reward calm check-ins before introducing busier situations.';
+
+  @override
+  String get reportSampleFirstWeekGeneral =>
+      'Book an introductory vet visit and prepare a predictable food, sleep and toilet routine.';
+
+  @override
+  String get reportSampleCaveat =>
+      'This is a starting point from your quiz and our breed catalogue, not a guarantee about an individual dog.';
+
+  @override
   String get reportPreviewUnlockFullPlan => 'Unlock your full plan';
 
   @override
-  String get reportPreviewHealth =>
-      'Health priorities and questions for your vet';
+  String get reportPreviewHealth => 'Health records and questions for a vet';
 
   @override
-  String get reportPreviewTraining =>
-      'Training guidance for the first weeks at home';
+  String get reportPreviewTraining => 'Practical training priorities';
 
   @override
   String get reportPreviewCosts =>
-      'Monthly costs and a first-year ownership checklist';
+      'Cost-planning questions and a first-30-days checklist';
 
   @override
   String get reportPreviewCreditExplanation =>
@@ -786,7 +846,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reportPreviewFullPlanDescription(int percentage) {
-    return 'Unlock training, health, and first-year cost guidance tailored to your $percentage% match.';
+    return 'Unlock adoption questions, a first-30-days checklist, training priorities and cautious health and cost guidance for your $percentage% match.';
   }
 
   @override
@@ -1431,8 +1491,52 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String trainingRoutineLength(int days) {
+    return '$days-day routine';
+  }
+
+  @override
   String trainingSessionsCompleted(int completed, int total) {
     return '$completed/$total sessions completed';
+  }
+
+  @override
+  String get trainingPlanFinished =>
+      'Routine complete — you can repeat a session anytime';
+
+  @override
+  String trainingUnlockRoutineDays(int days) {
+    return 'Unlock all $days days of this routine and the full training library';
+  }
+
+  @override
+  String trainingNextGoal(Object title) {
+    return 'Next goal: $title';
+  }
+
+  @override
+  String trainingExploreRoutineDays(int days) {
+    return 'Explore this breed’s $days-day routine';
+  }
+
+  @override
+  String trainingYourPlanDays(int days) {
+    return 'Your $days-day plan';
+  }
+
+  @override
+  String trainingDogPlanDays(Object dogName, int days, Object focus) {
+    return '$dogName’s $days-day plan: $focus';
+  }
+
+  @override
+  String trainingFreePlanCompletedDays(Object dogName, int days) {
+    return '$dogName completed a free $days-day routine! 🎉';
+  }
+
+  @override
+  String trainingUnlockForDog(Object dogName) {
+    return 'Next for $dogName';
   }
 
   @override
@@ -1620,7 +1724,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get breedReportAiDescription =>
-      'Generate a detailed AI report about this breed: training tips, health risks, monthly costs and more.';
+      'Create a decision plan with adoption questions, training priorities, a first-30-days checklist and health and cost planning prompts. No unverified price or disease estimates.';
 
   @override
   String get breedReportGenerate => 'Generate report';
@@ -1633,7 +1737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String breedReportReadyDescription(Object breedName) {
-    return 'Your AI report for $breedName is ready. View training tips, health insights and costs.';
+    return 'Your plan for $breedName is ready. Review your first-30-days checklist, training priorities and planning questions.';
   }
 
   @override
@@ -2376,7 +2480,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Explore the training routine this breed needs';
 
   @override
-  String get myDogsSetFirstFocus => 'Set your first 7-day training focus';
+  String get myDogsSetFirstFocus => 'Choose your first training focus';
 
   @override
   String myDogsTodayFocus(Object focus) {
@@ -2461,7 +2565,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String historyPlanPreviewDescription(Object breedName) {
-    return 'Review why $breedName fits your quiz, then unlock tailored training, health and first-year cost guidance.';
+    return 'Review why $breedName may fit your quiz, then unlock adoption questions, a first-30-days checklist and health and cost planning prompts.';
   }
 
   @override
@@ -2605,7 +2709,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLoadingTraining => 'Preparing training guidance…';
 
   @override
-  String get reportLoadingCosts => 'Estimating monthly costs…';
+  String get reportLoadingCosts => 'Preparing cost-planning questions…';
 
   @override
   String get reportLoadingInsights => 'Creating personalised insights…';

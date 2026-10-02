@@ -75,3 +75,11 @@
 - Rasy z taką samą punktacją zachowują teraz kolejność po zmianie języka aplikacji.
 - Dotychczasowa historia quizów i zapisane wyniki pozostają bez zmian.
 - Odświeżyliśmy plakaty ras do udostępniania: elegancki układ ze zdjęciem, czytelny wynik dopasowania i branding Dogality.
+
+## v1.0.13
+- Zobacz praktyczny fragment planu opieki przed odblokowaniem raportu.
+- Nowe raporty zawierają wyjaśnienie dopasowania rasy, najważniejszy kompromis, pytania przed adopcją i checklistę pierwszych 30 dni.
+- Jaśniejsze wskazówki dotyczące treningu, opieki weterynaryjnej i kosztów, bez niezweryfikowanych cen ani szacunków ryzyka zdrowotnego.
+- Ulepszyliśmy odblokowywanie raportów i ponawianie prób. Wcześniej odblokowane raporty pozostają dostępne bez kolejnego kredytu.
+- Rozszerzyliśmy wszystkie 15 ścieżek treningowych Premium do siedmiu stopniowo rozwijanych sesji, zachowując ukończone treningi i zdobyty postęp.
+- Zobacz dzisiejszy trening, postęp w planie i podgląd Premium dopasowany do Twojego psa oraz kolejnego celu.

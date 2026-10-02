@@ -53,6 +53,14 @@ test.beforeEach(async () => {
       ),
       {markdown: "private family plan"},
     );
+    await setDoc(doc(firestore, "breed_reports/maltese__v2"), {
+      contentVersion: 2,
+      markdown: "shared cached report",
+    });
+    await setDoc(doc(firestore, "users/member-a/unlocked_reports/maltese"), {
+      contentVersion: 2,
+      markdown: "member-a report",
+    });
   });
 });
 
@@ -103,4 +111,14 @@ test("clients cannot mint Family Addendum entitlements", async () => {
       {markdown: "forged"},
     ),
   );
+});
+
+test("shared breed-report cache never grants a paid report", async () => {
+  const owner = environment.authenticatedContext("member-a").firestore();
+  const outsider = environment.authenticatedContext("member-b").firestore();
+
+  await assertFails(getDoc(doc(owner, "breed_reports/maltese__v2")));
+  await assertFails(getDoc(doc(outsider, "breed_reports/maltese__v2")));
+  await assertSucceeds(getDoc(doc(owner, "users/member-a/unlocked_reports/maltese")));
+  await assertFails(getDoc(doc(outsider, "users/member-a/unlocked_reports/maltese")));
 });

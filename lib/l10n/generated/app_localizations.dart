@@ -509,7 +509,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallPlanBenefitChecklist.
   ///
   /// In en, this message translates to:
-  /// **'First-year ownership checklist'**
+  /// **'Practical first-30-days checklist'**
   String get paywallPlanBenefitChecklist;
 
   /// No description provided for @paywallStarterPack.
@@ -641,7 +641,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallFullPlanPreview.
   ///
   /// In en, this message translates to:
-  /// **'Unlock the full plan: tailored training, health and cost guidance, plus your first-year checklist.'**
+  /// **'Unlock the full plan: your match reasons, key trade-off, adoption questions and first-30-days checklist, plus health and cost planning prompts.'**
   String get paywallFullPlanPreview;
 
   /// No description provided for @paywallComparisonPreviewDescription.
@@ -772,7 +772,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultsPlanDescription.
   ///
   /// In en, this message translates to:
-  /// **'Built specifically around your #1 match, {breedName}. Preview why it fits, then unlock training, health and first-year cost guidance.'**
+  /// **'Built around your #1 match, {breedName}. Preview why it may fit, then unlock adoption questions, a first-30-days checklist and practical health and cost planning.'**
   String resultsPlanDescription(Object breedName);
 
   /// No description provided for @resultsSeePlan.
@@ -1411,6 +1411,108 @@ abstract class AppLocalizations {
   /// **'Worth considering'**
   String get reportPreviewWorthConsidering;
 
+  /// No description provided for @reportSampleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FREE DECISION SAMPLE'**
+  String get reportSampleLabel;
+
+  /// No description provided for @reportSampleCatalogRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Dogality catalogue — {breedName} · {trait}: {score}/5'**
+  String reportSampleCatalogRating(Object breedName, Object trait, int score);
+
+  /// No description provided for @reportSampleTraitActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'energy'**
+  String get reportSampleTraitActivity;
+
+  /// No description provided for @reportSampleTraitGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'grooming needs'**
+  String get reportSampleTraitGrooming;
+
+  /// No description provided for @reportSampleTraitNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'barking level'**
+  String get reportSampleTraitNoise;
+
+  /// No description provided for @reportSampleTraitGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'size'**
+  String get reportSampleTraitGeneral;
+
+  /// No description provided for @reportSampleQuestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One question before adoption'**
+  String get reportSampleQuestionTitle;
+
+  /// No description provided for @reportSampleQuestionActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'On an ordinary workday, when will you make time for exercise, enrichment and rest?'**
+  String get reportSampleQuestionActivity;
+
+  /// No description provided for @reportSampleQuestionGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you keep up with regular coat care, and have you checked local grooming availability?'**
+  String get reportSampleQuestionGrooming;
+
+  /// No description provided for @reportSampleQuestionNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Will your home and neighbours be comfortable if your dog is more vocal than expected?'**
+  String get reportSampleQuestionNoise;
+
+  /// No description provided for @reportSampleQuestionGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Which daily care tasks will be yours, and who can help when your routine changes?'**
+  String get reportSampleQuestionGeneral;
+
+  /// No description provided for @reportSampleFirstWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A first-week action you can use'**
+  String get reportSampleFirstWeekTitle;
+
+  /// No description provided for @reportSampleFirstWeekActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Before bringing your dog home, plan realistic activity and quiet-rest windows for a normal weekday.'**
+  String get reportSampleFirstWeekActivity;
+
+  /// No description provided for @reportSampleFirstWeekGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a local groomer about availability and start a gentle, reward-based handling routine at home.'**
+  String get reportSampleFirstWeekGrooming;
+
+  /// No description provided for @reportSampleFirstWeekNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a quiet resting spot and reward calm check-ins before introducing busier situations.'**
+  String get reportSampleFirstWeekNoise;
+
+  /// No description provided for @reportSampleFirstWeekGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an introductory vet visit and prepare a predictable food, sleep and toilet routine.'**
+  String get reportSampleFirstWeekGeneral;
+
+  /// No description provided for @reportSampleCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a starting point from your quiz and our breed catalogue, not a guarantee about an individual dog.'**
+  String get reportSampleCaveat;
+
   /// No description provided for @reportPreviewUnlockFullPlan.
   ///
   /// In en, this message translates to:
@@ -1420,19 +1522,19 @@ abstract class AppLocalizations {
   /// No description provided for @reportPreviewHealth.
   ///
   /// In en, this message translates to:
-  /// **'Health priorities and questions for your vet'**
+  /// **'Health records and questions for a vet'**
   String get reportPreviewHealth;
 
   /// No description provided for @reportPreviewTraining.
   ///
   /// In en, this message translates to:
-  /// **'Training guidance for the first weeks at home'**
+  /// **'Practical training priorities'**
   String get reportPreviewTraining;
 
   /// No description provided for @reportPreviewCosts.
   ///
   /// In en, this message translates to:
-  /// **'Monthly costs and a first-year ownership checklist'**
+  /// **'Cost-planning questions and a first-30-days checklist'**
   String get reportPreviewCosts;
 
   /// No description provided for @reportPreviewCreditExplanation.
@@ -1450,7 +1552,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportPreviewFullPlanDescription.
   ///
   /// In en, this message translates to:
-  /// **'Unlock training, health, and first-year cost guidance tailored to your {percentage}% match.'**
+  /// **'Unlock adoption questions, a first-30-days checklist, training priorities and cautious health and cost guidance for your {percentage}% match.'**
   String reportPreviewFullPlanDescription(int percentage);
 
   /// No description provided for @reportPreviewUnlockOptions.
@@ -2527,11 +2629,65 @@ abstract class AppLocalizations {
   /// **'{days}-day routine preview'**
   String trainingRoutinePreview(int days);
 
+  /// No description provided for @trainingRoutineLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day routine'**
+  String trainingRoutineLength(int days);
+
   /// No description provided for @trainingSessionsCompleted.
   ///
   /// In en, this message translates to:
   /// **'{completed}/{total} sessions completed'**
   String trainingSessionsCompleted(int completed, int total);
+
+  /// No description provided for @trainingPlanFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine complete — you can repeat a session anytime'**
+  String get trainingPlanFinished;
+
+  /// No description provided for @trainingUnlockRoutineDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all {days} days of this routine and the full training library'**
+  String trainingUnlockRoutineDays(int days);
+
+  /// No description provided for @trainingNextGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Next goal: {title}'**
+  String trainingNextGoal(Object title);
+
+  /// No description provided for @trainingExploreRoutineDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore this breed’s {days}-day routine'**
+  String trainingExploreRoutineDays(int days);
+
+  /// No description provided for @trainingYourPlanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {days}-day plan'**
+  String trainingYourPlanDays(int days);
+
+  /// No description provided for @trainingDogPlanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName}’s {days}-day plan: {focus}'**
+  String trainingDogPlanDays(Object dogName, int days, Object focus);
+
+  /// No description provided for @trainingFreePlanCompletedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{dogName} completed a free {days}-day routine! 🎉'**
+  String trainingFreePlanCompletedDays(Object dogName, int days);
+
+  /// No description provided for @trainingUnlockForDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Next for {dogName}'**
+  String trainingUnlockForDog(Object dogName);
 
   /// No description provided for @familyQuizParticipantWaitingStatus.
   ///
@@ -2813,7 +2969,7 @@ abstract class AppLocalizations {
   /// No description provided for @breedReportAiDescription.
   ///
   /// In en, this message translates to:
-  /// **'Generate a detailed AI report about this breed: training tips, health risks, monthly costs and more.'**
+  /// **'Create a decision plan with adoption questions, training priorities, a first-30-days checklist and health and cost planning prompts. No unverified price or disease estimates.'**
   String get breedReportAiDescription;
 
   /// No description provided for @breedReportGenerate.
@@ -2837,7 +2993,7 @@ abstract class AppLocalizations {
   /// No description provided for @breedReportReadyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Your AI report for {breedName} is ready. View training tips, health insights and costs.'**
+  /// **'Your plan for {breedName} is ready. Review your first-30-days checklist, training priorities and planning questions.'**
   String breedReportReadyDescription(Object breedName);
 
   /// No description provided for @breedReportViewFull.
@@ -4133,7 +4289,7 @@ abstract class AppLocalizations {
   /// No description provided for @myDogsSetFirstFocus.
   ///
   /// In en, this message translates to:
-  /// **'Set your first 7-day training focus'**
+  /// **'Choose your first training focus'**
   String get myDogsSetFirstFocus;
 
   /// No description provided for @myDogsTodayFocus.
@@ -4271,7 +4427,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyPlanPreviewDescription.
   ///
   /// In en, this message translates to:
-  /// **'Review why {breedName} fits your quiz, then unlock tailored training, health and first-year cost guidance.'**
+  /// **'Review why {breedName} may fit your quiz, then unlock adoption questions, a first-30-days checklist and health and cost planning prompts.'**
   String historyPlanPreviewDescription(Object breedName);
 
   /// No description provided for @historyPlanOlderDescription.
@@ -4516,7 +4672,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportLoadingCosts.
   ///
   /// In en, this message translates to:
-  /// **'Estimating monthly costs…'**
+  /// **'Preparing cost-planning questions…'**
   String get reportLoadingCosts;
 
   /// No description provided for @reportLoadingInsights.
