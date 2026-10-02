@@ -75,3 +75,11 @@
 - Rassen mit gleicher Punktzahl behalten beim Wechsel der App-Sprache dieselbe Reihenfolge.
 - Dein bisheriger Quizverlauf und gespeicherte Punktzahlen bleiben unverändert.
 - Neu gestaltete Rasseposter zum Teilen mit hochwertigem Fotolayout, klaren Matchwerten und Dogality-Branding.
+
+## v1.0.13
+- Sieh dir praktische Hinweise zur Hundehaltung an, bevor du deinen Bericht freischaltest.
+- Neue Berichte erklären die Eignung der Rasse und den wichtigsten Kompromiss und bieten Fragen vor der Adoption sowie eine Checkliste für die ersten 30 Tage.
+- Klarere Hinweise zur Planung von Training, tierärztlicher Versorgung und Kosten, ohne unbelegte Preise oder Schätzungen von Gesundheitsrisiken.
+- Verbesserte Freischaltung von Berichten und erneute Versuche. Bereits freigeschaltete Berichte bleiben ohne weiteren Credit verfügbar.
+- Alle 15 Premium-Trainingspläne umfassen jetzt sieben aufeinander aufbauende Einheiten. Abgeschlossene Einheiten und dein Fortschritt bleiben erhalten.
+- Sieh die heutige Trainingseinheit, deinen Planfortschritt und eine Premium-Vorschau passend zu deinem Hund und dem nächsten Ziel.

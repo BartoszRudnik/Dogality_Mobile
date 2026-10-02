@@ -229,7 +229,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Training, Gesundheit und Kosten im Überblick';
 
   @override
-  String get paywallPlanBenefitChecklist => 'Checkliste für das erste Jahr';
+  String get paywallPlanBenefitChecklist =>
+      'Praktische Checkliste für die ersten 30 Tage';
 
   @override
   String get paywallStarterPack => '🐾 Starterpaket';
@@ -310,7 +311,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallFullPlanPreview =>
-      'Schalte den vollständigen Plan frei: individuelles Training, Gesundheits- und Kostenhinweise sowie deine Checkliste fürs erste Jahr.';
+      'Schalte den vollständigen Plan frei: Gründe für den Match, wichtigste Abwägung, Fragen vor der Adoption und eine Checkliste für die ersten 30 Tage sowie Hinweise zur Gesundheits- und Kostenplanung.';
 
   @override
   String get paywallComparisonPreviewDescription =>
@@ -390,7 +391,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String resultsPlanDescription(Object breedName) {
-    return 'Speziell für deinen Top-Match $breedName erstellt. Sieh, warum er passt, und schalte Training, Gesundheits- und Kostenhinweise fürs erste Jahr frei.';
+    return 'Für deinen Top-Match $breedName erstellt. Sieh, warum diese Rasse passen könnte, und schalte Fragen vor der Adoption, eine Checkliste für die ersten 30 Tage und Hinweise zur Gesundheits- und Kostenplanung frei.';
   }
 
   @override
@@ -773,20 +774,82 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportPreviewWorthConsidering => 'Wichtig zu bedenken';
 
   @override
+  String get reportSampleLabel => 'KOSTENLOSE ENTSCHEIDUNGSHILFE';
+
+  @override
+  String reportSampleCatalogRating(Object breedName, Object trait, int score) {
+    return 'Dogality-Katalog — $breedName · $trait: $score/5';
+  }
+
+  @override
+  String get reportSampleTraitActivity => 'Energie';
+
+  @override
+  String get reportSampleTraitGrooming => 'Pflegebedarf';
+
+  @override
+  String get reportSampleTraitNoise => 'Bellfreude';
+
+  @override
+  String get reportSampleTraitGeneral => 'Größe';
+
+  @override
+  String get reportSampleQuestionTitle => 'Eine Frage vor der Adoption';
+
+  @override
+  String get reportSampleQuestionActivity =>
+      'Wann hast du an einem normalen Arbeitstag Zeit für Bewegung, Beschäftigung und Ruhe?';
+
+  @override
+  String get reportSampleQuestionGrooming =>
+      'Kannst du die regelmäßige Fellpflege leisten und hast du die Verfügbarkeit von Hundesalons geprüft?';
+
+  @override
+  String get reportSampleQuestionNoise =>
+      'Kommen dein Zuhause und deine Nachbarn damit zurecht, falls der Hund mehr bellt als erwartet?';
+
+  @override
+  String get reportSampleQuestionGeneral =>
+      'Welche täglichen Aufgaben übernimmst du und wer kann helfen, wenn sich dein Alltag ändert?';
+
+  @override
+  String get reportSampleFirstWeekTitle =>
+      'Ein konkreter Schritt für die erste Woche';
+
+  @override
+  String get reportSampleFirstWeekActivity =>
+      'Plane vor dem Einzug realistische Zeiten für Aktivität und ruhige Erholung an einem normalen Arbeitstag.';
+
+  @override
+  String get reportSampleFirstWeekGrooming =>
+      'Erkundige dich bei einem Hundesalon und beginne zu Hause behutsam mit belohnungsbasiertem Berührungstraining.';
+
+  @override
+  String get reportSampleFirstWeekNoise =>
+      'Richte einen ruhigen Ruheplatz ein und belohne entspannte Momente vor aufregenderen Situationen.';
+
+  @override
+  String get reportSampleFirstWeekGeneral =>
+      'Vereinbare einen ersten Tierarzttermin und bereite feste Abläufe für Futter, Schlaf und Lösen vor.';
+
+  @override
+  String get reportSampleCaveat =>
+      'Dies ist ein Ausgangspunkt aus deinem Quiz und unserem Rassenkatalog, keine Garantie für einen einzelnen Hund.';
+
+  @override
   String get reportPreviewUnlockFullPlan =>
       'Schalte deinen vollständigen Plan frei';
 
   @override
   String get reportPreviewHealth =>
-      'Gesundheitsprioritäten und Fragen für deine Tierarztpraxis';
+      'Gesundheitsunterlagen und Fragen für die Tierarztpraxis';
 
   @override
-  String get reportPreviewTraining =>
-      'Trainingsleitfaden für die ersten Wochen zu Hause';
+  String get reportPreviewTraining => 'Praktische Trainingsschwerpunkte';
 
   @override
   String get reportPreviewCosts =>
-      'Monatliche Kosten und Checkliste für das erste Jahr';
+      'Fragen zur Kostenplanung und Checkliste für die ersten 30 Tage';
 
   @override
   String get reportPreviewCreditExplanation =>
@@ -799,7 +862,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String reportPreviewFullPlanDescription(int percentage) {
-    return 'Schalte Trainings-, Gesundheits- und Kostenhinweise für das erste Jahr frei, abgestimmt auf deinen $percentage%-Match.';
+    return 'Schalte Fragen vor der Adoption, eine Checkliste für die ersten 30 Tage, Trainingsschwerpunkte und vorsichtige Gesundheits- und Kostenhinweise für deinen $percentage%-Match frei.';
   }
 
   @override
@@ -1452,8 +1515,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String trainingRoutineLength(int days) {
+    return '$days-Tage-Routine';
+  }
+
+  @override
   String trainingSessionsCompleted(int completed, int total) {
     return '$completed/$total Sitzungen abgeschlossen';
+  }
+
+  @override
+  String get trainingPlanFinished =>
+      'Routine geschafft – du kannst jede Einheit wiederholen';
+
+  @override
+  String trainingUnlockRoutineDays(int days) {
+    return 'Schalte alle $days Tage dieser Routine und die ganze Trainingsbibliothek frei';
+  }
+
+  @override
+  String trainingNextGoal(Object title) {
+    return 'Nächstes Ziel: $title';
+  }
+
+  @override
+  String trainingExploreRoutineDays(int days) {
+    return 'Entdecke die $days-Tage-Routine dieser Rasse';
+  }
+
+  @override
+  String trainingYourPlanDays(int days) {
+    return 'Dein $days-Tage-Plan';
+  }
+
+  @override
+  String trainingDogPlanDays(Object dogName, int days, Object focus) {
+    return '${dogName}s $days-Tage-Plan: $focus';
+  }
+
+  @override
+  String trainingFreePlanCompletedDays(Object dogName, int days) {
+    return '$dogName hat eine kostenlose $days-Tage-Routine geschafft! 🎉';
+  }
+
+  @override
+  String trainingUnlockForDog(Object dogName) {
+    return 'Als Nächstes für $dogName';
   }
 
   @override
@@ -1643,7 +1750,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get breedReportAiDescription =>
-      'Erstelle einen ausführlichen KI-Bericht zu dieser Rasse: Trainingstipps, Gesundheitsrisiken, monatliche Kosten und mehr.';
+      'Erstelle einen Entscheidungsplan mit Fragen vor der Adoption, Trainingsschwerpunkten, einer Checkliste für die ersten 30 Tage und Hinweisen zur Gesundheits- und Kostenplanung. Ohne unbestätigte Preis- oder Krankheitsprognosen.';
 
   @override
   String get breedReportGenerate => 'Bericht erstellen';
@@ -1656,7 +1763,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String breedReportReadyDescription(Object breedName) {
-    return 'Dein KI-Bericht für $breedName ist bereit. Sieh dir Trainingstipps, Gesundheitshinweise und Kosten an.';
+    return 'Dein Plan für $breedName ist bereit. Sieh dir die Checkliste für die ersten 30 Tage, Trainingsschwerpunkte und Fragen zur Vorbereitung an.';
   }
 
   @override
@@ -2404,8 +2511,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entdecke die Trainingsroutine, die diese Rasse brauchen könnte';
 
   @override
-  String get myDogsSetFirstFocus =>
-      'Lege dein erstes 7-Tage-Trainingsziel fest';
+  String get myDogsSetFirstFocus => 'Wähle dein erstes Trainingsziel';
 
   @override
   String myDogsTodayFocus(Object focus) {
@@ -2490,7 +2596,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String historyPlanPreviewDescription(Object breedName) {
-    return 'Sieh, warum $breedName zu deinem Quiz passt, und schalte individuelle Hinweise zu Training, Gesundheit und Kosten im ersten Jahr frei.';
+    return 'Sieh, warum $breedName zu deinem Quiz passen könnte, und schalte Fragen vor der Adoption, eine Checkliste für die ersten 30 Tage und Hinweise zur Gesundheits- und Kostenplanung frei.';
   }
 
   @override
@@ -2640,7 +2746,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Trainingsempfehlungen werden vorbereitet…';
 
   @override
-  String get reportLoadingCosts => 'Monatliche Kosten werden geschätzt…';
+  String get reportLoadingCosts =>
+      'Fragen zur Kostenplanung werden vorbereitet…';
 
   @override
   String get reportLoadingInsights => 'Individuelle Hinweise werden erstellt…';

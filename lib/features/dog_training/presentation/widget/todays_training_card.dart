@@ -9,6 +9,7 @@ class TodaysTrainingCard extends StatelessWidget {
     required this.onTap,
     required this.onLockedTap,
     required this.hasPremiumAccess,
+    required this.completedDays,
     this.isPreview = false,
     this.sessionTitle,
     this.day,
@@ -20,6 +21,7 @@ class TodaysTrainingCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onLockedTap;
   final bool hasPremiumAccess;
+  final int completedDays;
   final bool isPreview;
   final String? sessionTitle;
   final int? day;
@@ -40,10 +42,15 @@ class TodaysTrainingCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${plan.emoji} ${plan.title}'),
+            Text(
+              '${plan.emoji} ${plan.title}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             Text(
-              sessionTitle == null
+              isCompleted
+                  ? context.l10n.trainingPlanFinished
+                  : sessionTitle == null
                   ? context.l10n.trainingPlanMeta(
                       plan.durationMinutes,
                       plan.difficulty,
@@ -54,22 +61,51 @@ class TodaysTrainingCard extends StatelessWidget {
                       sessionTitle ?? '',
                     ),
             ),
+            const SizedBox(height: 10),
+            LinearProgressIndicator(
+              value: plan.sessions.isEmpty
+                  ? 0
+                  : completedDays / plan.sessions.length,
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(99),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.l10n.trainingSessionsCompleted(
+                completedDays,
+                plan.sessions.length,
+              ),
+            ),
+            if (isLocked) ...[
+              const SizedBox(height: 10),
+              Text(
+                context.l10n.trainingUnlockRoutineDays(plan.sessions.length),
+              ),
+            ],
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: isLocked ? onLockedTap : onTap,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 8,
-                children: [
-                  Text(
-                    isPreview
-                        ? context.l10n.trainingPreviewRoutine
-                        : isCompleted
-                        ? context.l10n.trainingRepeatSession
-                        : context.l10n.trainingStartToday,
-                  ),
-                  if (isLocked) const Icon(Icons.lock_outline),
-                ],
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: isLocked ? onLockedTap : onTap,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 8,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        isLocked
+                            ? context.l10n.trainingUnlockNextPlan
+                            : isPreview
+                            ? context.l10n.trainingPreviewRoutine
+                            : isCompleted
+                            ? context.l10n.trainingRepeatSession
+                            : context.l10n.trainingStartToday,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    if (isLocked) const Icon(Icons.lock_outline),
+                  ],
+                ),
               ),
             ),
           ],

@@ -301,6 +301,11 @@ class GenerateReportCard extends StatelessWidget {
                                   source: paywallSource,
                                 )
                                 .ignore();
+                            if (paywallSource == 'quiz_results_preview') {
+                              sl<AnalyticsService>()
+                                  .logReportSampleCtaTapped(breedId: breed.id)
+                                  .ignore();
+                            }
                             if (state is! BreedReportAvailable) {
                               sl<AnalyticsService>()
                                   .logPersonalizeReportTapped(
