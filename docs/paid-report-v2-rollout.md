@@ -87,5 +87,17 @@ publish a new app version or claim the new client has passed TestFlight here.
 - Cloud Logging returned zero report-function ERROR entries since the deploy
   at the immediate check. This short observation window is not proof of a
   successful authenticated purchase or webhook reconciliation.
-- The owner chose to do the post-deploy device check later. Stop before rule
-  deployment and PR merge until they confirm it. PR #41 is not part of 1.13.
+- On 2026-10-02 the owner confirmed the public 1.12 post-Functions check:
+  previously purchased report opens; another breed report consumes exactly one
+  credit. This cleared the report-function deployment gate.
+- Compared the live ruleset to `origin/main`: identical before the rule deploy.
+  The candidate changes only `breed_reports` direct client access; own report,
+  My Dogs and Family Quiz rules remain identical.
+- Deployed `firestore:rules` only. API confirms the production content matches
+  the candidate (SHA-256
+  `a9aec364ae6cb85baf1125e928bc3a5598614922d76c2503b7e370cc0a37f98e`).
+  Ruleset `c1e2b6e7-2eb0-4ea1-b99c-e01e736afbf8`, released
+  `2026-10-02T14:57:03.641251Z`. Rule compilation and five emulator isolation
+  tests passed again. No entitlement/wallet document was migrated or rewritten.
+- Repeat public 1.12 report access after the cache rule change as part of the
+  remaining older-client smoke gate before merging. PR #41 is not part of 1.13.
