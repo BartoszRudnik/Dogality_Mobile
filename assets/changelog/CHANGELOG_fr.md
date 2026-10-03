@@ -78,10 +78,10 @@
 
 ## v1.0.13
 - Découvrez un aperçu de conseils pratiques avant de débloquer votre rapport.
-- Les nouveaux rapports expliquent la compatibilité de la race et le principal compromis, avec des questions avant l’adoption et une liste pour les 30 premiers jours.
+- Les nouveaux rapports plus détaillés incluent la compatibilité, des vérifications pratiques, une routine quotidienne, des questions avant l’adoption et des listes pour le premier mois et la première année.
 - Des conseils plus clairs pour prévoir l’éducation, les soins vétérinaires et les dépenses, sans prix ni estimations de risques de santé non vérifiés.
 - Le déblocage des rapports et les nouvelles tentatives sont plus fiables. Les rapports déjà débloqués restent accessibles sans utiliser un autre crédit.
 - Les 15 parcours d’éducation Premium comprennent désormais sept séances progressives, sans perdre vos séances terminées ni votre progression.
 - Retrouvez la séance du jour, l’avancement du parcours et un aperçu Premium adapté à votre chien et au prochain objectif.
 - Découvrez Dogi, votre compagnon pour le quiz, les explications de compatibilité et votre prochain objectif d’éducation.
-- Une meilleure lisibilité, un défilement plus pratique et une navigation améliorée à la reprise du quiz, avec des repères stables pour comparer les races.
+- Une meilleure lisibilité et reprise du quiz, des indicateurs pendant le calcul des résultats et l’enregistrement des séances, et une suppression fiable des profils avec Annuler.
