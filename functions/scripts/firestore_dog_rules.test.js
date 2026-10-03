@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const assert = require("node:assert/strict");
 
 const {
   assertFails,
@@ -9,8 +10,12 @@ const {
 } = require("@firebase/rules-unit-testing");
 const {
   doc,
+  collection,
   deleteDoc,
   getDoc,
+  getDocs,
+  query,
+  orderBy,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -45,6 +50,7 @@ test.beforeEach(async () => {
       isConsidering: true,
       xp: 0,
       completedSessionIds: [],
+      createdAt: new Date("2026-01-01T00:00:00Z"),
     });
   });
 });
@@ -54,6 +60,17 @@ test("only the owner reads a dog profile", async () => {
   const outsider = environment.authenticatedContext("owner-b").firestore();
   await assertSucceeds(getDoc(doc(owner, dogPath)));
   await assertFails(getDoc(doc(outsider, dogPath)));
+  await assertFails(getDoc(doc(environment.unauthenticatedContext().firestore(), dogPath)));
+});
+
+test("the 1.13 history/list query remains readable only by the owner", async () => {
+  const owner = environment.authenticatedContext("owner-a").firestore();
+  const outsider = environment.authenticatedContext("owner-b").firestore();
+  const result = await assertSucceeds(getDocs(query(
+    collection(owner, "users/owner-a/dogs"), orderBy("createdAt", "desc"),
+  )));
+  assert.equal(result.size, 1);
+  await assertFails(getDocs(collection(outsider, "users/owner-a/dogs")));
 });
 
 test("a client cannot create a dog, even with zero XP", async () => {
@@ -113,4 +130,9 @@ test("owner may update only the expected profile photo metadata", async () => {
     photoPath: "users/someone-else/dogs/dog-123456/profile.jpg",
     updatedAt: serverTimestamp(),
   }));
+  await assertFails(updateDoc(doc(owner, dogPath), {...photo, xp: 999}));
+  await assertFails(updateDoc(doc(owner, dogPath), {...photo, userId: "owner-b"}));
+  await assertFails(updateDoc(doc(owner, dogPath), {...photo, photoUrl: 123}));
+  await assertFails(updateDoc(doc(owner, dogPath), {...photo, photoUrl: "x".repeat(2049)}));
+  await assertFails(updateDoc(doc(owner, dogPath), {...photo, updatedAt: new Date(0)}));
 });
