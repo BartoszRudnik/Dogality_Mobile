@@ -16,9 +16,12 @@ the fixes below.
   first step. Errors permit retry, and late responses after leaving are safe.
 - Matching paints Dogi during the results-route entrance, including the actual
   visible frame after Cupertino's offstage measurement. Cached calculations
-  cannot skip the handoff. There is no artificial two-second timer; Reduce
-  Motion starts work after first visible paint. Leaving cancels the deferred
-  start. The UI still uses the existing matching engine, not an AI quiz claim.
+  cannot skip the handoff. Following additional device feedback, the results
+  flow now keeps feedback visible for at least two seconds while calculation
+  runs concurrently; slower work remains visible until completion. Reduce
+  Motion starts work after first visible paint. Leaving cancels the timer and
+  deferred start. The UI still uses the existing matching engine, not an AI quiz
+  claim.
 - Profile deletion has its own five-second clock, independent of persistent
   action SnackBars. Undo cancels it. The dog menu shows deletion progress and
   the details route closes only after successful deletion, not an optimistic
@@ -100,3 +103,17 @@ checks above. Do not wait for CI completion to hand off the merge.
 No Firestore rules, #41 rollout or App Store Review submission was authorized
 or performed. Device checks of the new build and the changed report/credit
 boundary remain required before a separate release submission.
+
+## Follow-up device feedback — minimum matching visibility
+
+The owner subsequently confirmed the other reported fixes work and requested
+a two-second minimum for the quiz-results loader, which still appeared as a
+brief flash on a fast calculation. The follow-up runs the visibility clock
+alongside matching, retains the loader for longer calculations, applies the
+same minimum on retry, and cancels the clock when the results flow is closed.
+Reduce Motion still disables motion but keeps the readable presentation time.
+No Functions, scoring, credit or ownership changes are part of this follow-up.
+`flutter analyze` is clean and all 216 Flutter tests pass, including fast
+success, slow calculation, retry, Reduce Motion, and closing during the hold.
+The adjusted duration needs a final visual check on the next client build;
+the previous confirmations do not validate this newly changed presentation.

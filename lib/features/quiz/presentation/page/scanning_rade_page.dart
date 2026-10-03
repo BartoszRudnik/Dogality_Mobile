@@ -3,7 +3,7 @@ import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
-/// Shows real work only. Its duration never controls matching or navigation.
+/// Matching feedback; its minimum visibility is controlled by the results flow.
 class ScanningRadarPage extends StatelessWidget {
   const ScanningRadarPage({
     super.key,
