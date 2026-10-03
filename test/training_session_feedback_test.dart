@@ -7,6 +7,7 @@ import 'package:dogality/features/dog_training/presentation/cubit/training_sessi
 import 'package:dogality/features/dog_training/presentation/screen/training_session_screen.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_level.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
+import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -146,9 +147,13 @@ void main() {
         await tester.pump();
         expect(find.text(strings.trainingSavingProgress), findsOneWidget);
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        final savingButton = tester.widget<ElevatedButton>(
+          find.byType(ElevatedButton),
+        );
+        expect(savingButton.onPressed, isNull);
         expect(
-          tester.widget<ElevatedButton>(find.byType(ElevatedButton)).onPressed,
-          isNull,
+          savingButton.style!.backgroundColor!.resolve({WidgetState.disabled}),
+          AppColors.primary,
         );
         expect(tester.takeException(), isNull);
         pending.completeError(Exception('offline'));
