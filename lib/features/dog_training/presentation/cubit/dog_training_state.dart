@@ -26,12 +26,35 @@ class DogTrainingLoaded extends DogTrainingState {
   final List<String> completedSessionIds;
   final String? trainingFocus;
 
-  TrainingPlan? get todaysPlan {
+  int completedIn(TrainingPlan plan) => plan.sessions
+      .where((session) => completedSessionIds.contains(session.id))
+      .length;
+
+  bool isPlanCompleted(TrainingPlan plan) =>
+      plan.sessions.isNotEmpty && completedIn(plan) == plan.sessions.length;
+
+  TrainingPlan? get completedFreePlan {
     for (final plan in plans) {
-      final hasIncompleteSession = plan.sessions.any(
-        (session) => !completedSessionIds.contains(session.id),
-      );
-      if (hasIncompleteSession) return plan;
+      if (plan.isFree && isPlanCompleted(plan)) return plan;
+    }
+    return null;
+  }
+
+  TrainingPlan? get todaysPlan {
+    // Keep an in-progress plan ahead of new recommendations, including when
+    // the user reopens the app after completing several days.
+    for (final plan in plans) {
+      final completed = completedIn(plan);
+      if (completed > 0 && completed < plan.sessions.length) return plan;
+    }
+
+    // A new dog always gets a complete free success before the paid path.
+    for (final plan in plans) {
+      if (plan.isFree && !isPlanCompleted(plan)) return plan;
+    }
+
+    for (final plan in plans) {
+      if (!isPlanCompleted(plan)) return plan;
     }
 
     return plans.isEmpty ? null : plans.first;
@@ -43,14 +66,11 @@ class DogTrainingLoaded extends DogTrainingState {
     for (final session in plan.sessions) {
       if (!completedSessionIds.contains(session.id)) return session;
     }
-    return plan.sessions.first;
+    return null;
   }
 
   int get completedDaysInActivePlan =>
-      todaysPlan?.sessions
-          .where((session) => completedSessionIds.contains(session.id))
-          .length ??
-      0;
+      todaysPlan == null ? 0 : completedIn(todaysPlan!);
 
   bool get activePlanCompleted =>
       todaysPlan != null &&

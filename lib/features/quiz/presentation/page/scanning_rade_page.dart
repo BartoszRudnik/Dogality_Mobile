@@ -1,168 +1,66 @@
-import 'dart:async';
-
-import 'package:dogality/features/theme/presentation/constants/app_colors.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 
-class ScanningRadarPage extends HookWidget {
-  const ScanningRadarPage({super.key, this.messages});
+/// Matching feedback; its minimum visibility is controlled by the results flow.
+class ScanningRadarPage extends StatelessWidget {
+  const ScanningRadarPage({
+    super.key,
+    this.messages,
+    this.preferences = const [],
+  });
 
   final List<String>? messages;
+  final List<String> preferences;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final defaultMessages = [
-      l10n.quizMatchingHome,
-      l10n.quizCheckingActivity,
-      l10n.quizFactoringExperience,
-      l10n.quizHighlightingTradeoffs,
-    ];
-
-    final statusTexts = messages ?? defaultMessages;
-    final textIndex = useState(0);
-
-    useInterval(const Duration(milliseconds: 650), () {
-      textIndex.value = (textIndex.value + 1) % statusTexts.length;
-    });
-
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-      body: Center(
+  Widget build(BuildContext context) => Scaffold(
+    body: Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              width: 300,
-              height: 300,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  for (int i = 0; i < 3; i++)
-                    Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.primary.withValues(
-                                alpha: 0.5,
-                              ),
-                              width: 2,
-                            ),
-                          ),
-                        )
-                        .animate(
-                          onPlay: (controller) => controller.repeat(),
-                        )
-                        .scale(
-                          begin: const Offset(1, 1),
-                          end: const Offset(
-                            4,
-                            4,
-                          ),
-                          duration: 2000.ms,
-                          delay: (600 * i).ms,
-                          curve: Curves.easeOut,
-                        )
-                        .fadeOut(
-                          duration: 2000.ms,
-                          delay: (600 * i).ms,
-                          curve: Curves.easeOut,
-                        ),
-                  Container(
-                        width: 80,
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(
-                                alpha: 0.4,
-                              ),
-                              blurRadius: 20,
-                              spreadRadius: 5,
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.pets,
-                          color: Colors.white,
-                          size: 40,
-                        ),
-                      )
-                      .animate(
-                        onPlay: (controller) =>
-                            controller.repeat(reverse: true),
-                      )
-                      .scale(
-                        begin: const Offset(1, 1),
-                        end: const Offset(
-                          1.15,
-                          1.15,
-                        ),
-                        duration: 600.ms,
-                        curve: Curves.easeInOut,
-                      ),
-                ],
-              ),
+            const Dogi(
+              mood: DogiMood.searching,
+              screen: 'matching',
+              contextName: 'match_generation',
+              size: 220,
             ),
-            const SizedBox(height: 40),
-            Text(
-              l10n.quizBuildingRecommendation,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                color: isDark ? AppColors.textDarkPrimary : AppColors.secondary,
-                fontWeight: FontWeight.w700,
+            const SizedBox(height: 24),
+            if (preferences.isNotEmpty) ...[
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: preferences
+                    .take(3)
+                    .map(
+                      (label) => Chip(label: Text(label)),
+                    )
+                    .toList(),
               ),
+              const SizedBox(height: 16),
+            ],
+            Text(
+              context.l10n.dogiSearching,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 12),
-            SizedBox(
-              height: 40,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                transitionBuilder: (child, animation) {
-                  return FadeTransition(
-                    opacity: animation,
-                    child: SlideTransition(
-                      position: Tween<Offset>(
-                        begin: const Offset(0, 0.5),
-                        end: Offset.zero,
-                      ).animate(animation),
-                      child: child,
-                    ),
-                  );
-                },
-                child: Text(
-                  statusTexts[textIndex.value],
-                  key: ValueKey<int>(
-                    textIndex.value,
-                  ),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: isDark ? Colors.grey[300] : Colors.grey[700],
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
+            Text(
+              messages?.isNotEmpty == true
+                  ? messages!.first
+                  : context.l10n.dogiSearchingDetail,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
+            const SizedBox(height: 24),
+            const SizedBox(width: 96, child: LinearProgressIndicator()),
           ],
         ),
       ),
-    );
-  }
-}
-
-void useInterval(Duration duration, VoidCallback callback) {
-  final savedCallback = useRef(callback)..value = callback;
-
-  useEffect(() {
-    final timer = Timer.periodic(duration, (_) => savedCallback.value());
-    return timer.cancel;
-  }, [duration]);
+    ),
+  );
 }

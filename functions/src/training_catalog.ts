@@ -5,13 +5,14 @@ export type ApprovedTrainingSession = {
   category: string;
   isFree: boolean;
   sessionId: string;
+  prerequisiteIds: string[];
 };
 
 export const TRAINING_CATALOG_VERSION = catalog.version;
 
 const sessions = new Map<string, ApprovedTrainingSession>();
 for (const plan of catalog.plans) {
-  for (const sessionId of plan.sessions) {
+  for (const [index, sessionId] of plan.sessions.entries()) {
     if (sessions.has(sessionId)) {
       throw new Error(`Duplicate training session ID: ${sessionId}`);
     }
@@ -20,6 +21,7 @@ for (const plan of catalog.plans) {
       category: plan.category,
       isFree: plan.isFree,
       sessionId,
+      prerequisiteIds: plan.sessions.slice(0, index),
     });
   }
 }

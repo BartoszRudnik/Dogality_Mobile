@@ -1,3 +1,5 @@
+import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/training_session_cubit.dart';
 import 'package:dogality/features/dog_training/presentation/screen/session_completion_sheet.dart';
@@ -13,6 +15,7 @@ class TrainingSessionScreen extends StatelessWidget {
     required this.session,
     required this.planCategory,
     required this.planId,
+    required this.isFree,
     required this.dog,
     this.isPreview = false,
     super.key,
@@ -22,6 +25,7 @@ class TrainingSessionScreen extends StatelessWidget {
   final TrainingSession session;
   final String planCategory;
   final String planId;
+  final bool isFree;
   final DogProfile dog;
   final bool isPreview;
 
@@ -40,7 +44,7 @@ class TrainingSessionScreen extends StatelessWidget {
         if (state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text(context.l10n.trainingSaveFailed),
               backgroundColor: AppColors.error,
             ),
           );
@@ -49,6 +53,30 @@ class TrainingSessionScreen extends StatelessWidget {
         }
         final completion = state.lastCompletion;
         if (completion == null) return;
+
+        if (completion.xpGained > 0) {
+          try {
+            if (isFree && dog.completedSessionIds.isEmpty) {
+              sl<AnalyticsService>()
+                  .logFirstFreeSessionCompleted(
+                    dogId: dog.id,
+                    planId: planId,
+                    sessionId: session.id,
+                  )
+                  .ignore();
+            } else if (!isFree) {
+              sl<AnalyticsService>()
+                  .logPremiumSessionCompleted(
+                    dogId: dog.id,
+                    planId: planId,
+                    sessionId: session.id,
+                  )
+                  .ignore();
+            }
+          } on Exception catch (_) {}
+        }
+
+        if (!context.mounted) return;
 
         await showModalBottomSheet<void>(
           context: context,
@@ -124,7 +152,7 @@ class TrainingSessionScreen extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: state.isCompleting
+                        onPressed: state.isCompleting || state.isCompleted
                             ? null
                             : () async {
                                 if (state.isLastStep && isPreview) {
@@ -142,6 +170,8 @@ class TrainingSessionScreen extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
+                          disabledBackgroundColor: AppColors.primary,
+                          disabledForegroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 32,
                             vertical: 16,
@@ -150,18 +180,42 @@ class TrainingSessionScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(30),
                           ),
                         ),
-                        child: Text(
-                          state.isLastStep
-                              ? isPreview
-                                    ? l10n.trainingFinishPreview
-                                    : l10n.trainingCompleteSession
-                              : l10n.trainingNextStep,
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
+                        child: state.isCompleting
+                            ? Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Flexible(
+                                    child: Text(
+                                      l10n.trainingSavingProgress,
+                                      textAlign: TextAlign.center,
+                                      style: textTheme.bodyMedium?.copyWith(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Text(
+                                state.isLastStep
+                                    ? isPreview
+                                          ? l10n.trainingFinishPreview
+                                          : l10n.trainingCompleteSession
+                                    : l10n.trainingNextStep,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
                       ),
                     ),
                   ],

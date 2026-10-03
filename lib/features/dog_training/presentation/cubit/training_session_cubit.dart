@@ -28,14 +28,15 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
   onComplete;
 
   Future<void> nextStep() async {
+    if (isClosed || state.isCompleting || state.isCompleted) return;
     if (state.currentStepIndex == 0) {
-      try {
-        await _analyticsService.logTrainingSessionStarted(
-          sessionId: state.session.id,
-          title: state.session.title,
-          day: state.session.day,
-        );
-      } on Exception catch (_) {}
+      _analyticsService
+          .logTrainingSessionStarted(
+            sessionId: state.session.id,
+            title: state.session.title,
+            day: state.session.day,
+          )
+          .ignore();
     }
 
     if (!state.isLastStep) {
@@ -48,9 +49,11 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
   }
 
   Future<void> finish(String planCategory, String planId) async {
+    if (isClosed || state.isCompleting || state.isCompleted) return;
     emit(
       state.copyWith(
         isCompleting: true,
+        clearError: true,
       ),
     );
 
@@ -60,28 +63,27 @@ class TrainingSessionCubit extends Cubit<TrainingSessionState> {
         planCategory,
         planId,
       );
+      if (isClosed) return;
 
-      emit(
-        state.copyWith(
-          lastCompletion: completionResult,
-        ),
-      );
-
-      try {
-        await _analyticsService.logTrainingSessionCompleted(
-          sessionId: state.session.id,
-          title: state.session.title,
-          day: state.session.day,
-        );
-      } on Exception catch (_) {}
+      if (completionResult.xpGained > 0) {
+        _analyticsService
+            .logTrainingSessionCompleted(
+              sessionId: state.session.id,
+              title: state.session.title,
+              day: state.session.day,
+            )
+            .ignore();
+      }
 
       emit(
         state.copyWith(
           isCompleting: false,
           isCompleted: true,
+          lastCompletion: completionResult,
         ),
       );
     } on Exception catch (_) {
+      if (isClosed) return;
       emit(
         state.copyWith(
           isCompleting: false,

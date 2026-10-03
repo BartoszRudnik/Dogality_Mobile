@@ -119,8 +119,9 @@ service cloud.firestore {
     // ─────────────────────────────────────────────
 
     match /breed_reports/{breedId} {
-      allow read: if isSignedIn();
-      allow write: if false;
+      // Shared generation cache is not an entitlement. Clients receive a
+      // report only through their own unlocked_reports document or callable.
+      allow read, write: if false;
     }
 
     // ─────────────────────────────────────────────

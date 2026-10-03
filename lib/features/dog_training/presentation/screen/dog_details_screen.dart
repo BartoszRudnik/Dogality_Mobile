@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/presentation/widgets/visible_once.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_plan.dart';
@@ -12,6 +13,8 @@ import 'package:dogality/features/dog_training/presentation/widget/dog_details_h
 import 'package:dogality/features/dog_training/presentation/widget/todays_training_card.dart';
 import 'package:dogality/features/dog_training/presentation/widget/training_plan_card.dart';
 import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
+import 'package:dogality/features/mascot/domain/dogi_mood.dart';
+import 'package:dogality/features/mascot/presentation/widgets/dogi_message.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
 import 'package:dogality/features/my_dogs/presentation/cubit/dog_profile_cubit.dart';
 import 'package:dogality/features/my_dogs/presentation/widget/dog_profile_card_avatar.dart';
@@ -39,6 +42,7 @@ class DogDetailsScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final languageCode = Localizations.localeOf(context).languageCode;
+    final lastKnownDog = useRef<DogProfile?>(null);
     final localizedBreed = useFuture(
       useMemoized(
         () => sl<BreedsRepository>().getBreedById(breed.id),
@@ -46,13 +50,18 @@ class DogDetailsScreen extends HookWidget {
       ),
     );
     return BlocSelector<DogProfileCubit, DogProfileState, DogProfile?>(
-      selector: (state) => switch (state) {
-        DogProfileLoaded(:final dogs) ||
-        DogProfileSaving(:final dogs) ||
-        DogProfileDeleting(:final dogs) => dogs.firstWhereOrNull(
-          (dog) => dog.id == dogId,
-        ),
-        _ => null,
+      selector: (state) {
+        final dog = switch (state) {
+          DogProfileLoaded(:final dogs) ||
+          DogProfileSaving(:final dogs) ||
+          DogProfileDeleting(:final dogs) => dogs.firstWhereOrNull(
+            (dog) => dog.id == dogId,
+          ),
+          DogProfileError() => lastKnownDog.value,
+          _ => null,
+        };
+        if (dog != null) lastKnownDog.value = dog;
+        return dog;
       },
       builder: (context, dog) {
         if (dog == null) {
@@ -132,7 +141,7 @@ class _DogDetailsContent extends HookWidget {
           final todaysPlan = loaded.todaysPlan;
           final nextSession = loaded.nextSession;
           final nextPremiumPlan = loaded.plans.firstWhereOrNull(
-            (plan) => !plan.isFree,
+            (plan) => !plan.isFree && !loaded.isPlanCompleted(plan),
           );
           final hasPremiumAccess = context.select<PremiumCubit, bool>(
             (cubit) => cubit.state.hasAccess,
@@ -158,22 +167,15 @@ class _DogDetailsContent extends HookWidget {
                 centerTitle: true,
                 elevation: 0,
                 actions: [
-                  BlocListener<DogProfileCubit, DogProfileState>(
-                    listener: (context, state) {
-                      if (state is DogProfileDeleting) {
-                        Navigator.of(context).pop();
-                      }
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.3),
-                        shape: BoxShape.circle,
-                      ),
-                      child: DogProfileCardMenu(
-                        dog: dog,
-                        iconColor: Colors.white,
-                      ),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      shape: BoxShape.circle,
+                    ),
+                    child: DogProfileCardMenu(
+                      dog: dog,
+                      iconColor: Colors.white,
                     ),
                   ),
                 ],
@@ -235,16 +237,23 @@ class _DogDetailsContent extends HookWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        loaded.trainingFocus == null
+                        todaysPlan == null
+                            ? context.l10n.myDogsTrainingPlan
+                            : loaded.trainingFocus == null
                             ? dog.isConsidering
-                                  ? context.l10n.trainingExploreSevenDayRoutine
-                                  : context.l10n.trainingYourSevenDayPlan
+                                  ? context.l10n.trainingExploreRoutineDays(
+                                      todaysPlan.sessions.length,
+                                    )
+                                  : context.l10n.trainingYourPlanDays(
+                                      todaysPlan.sessions.length,
+                                    )
                             : dog.isConsidering
                             ? context.l10n.trainingExploreFocus(
                                 _focusLabel(context, loaded.trainingFocus!),
                               )
-                            : context.l10n.trainingDogSevenDayPlan(
+                            : context.l10n.trainingDogPlanDays(
                                 dog.name,
+                                todaysPlan.sessions.length,
                                 _focusLabel(context, loaded.trainingFocus!),
                               ),
                         style: theme.textTheme.titleLarge,
@@ -256,6 +265,7 @@ class _DogDetailsContent extends HookWidget {
                           plan: todaysPlan,
                           sessionTitle: nextSession?.title,
                           day: nextSession?.day,
+                          completedDays: loaded.completedDaysInActivePlan,
                           isCompleted: loaded.activePlanCompleted,
                           onTap: () => _openPlanSession(
                             context: context,
@@ -279,6 +289,10 @@ class _DogDetailsContent extends HookWidget {
                                   source: 'training_plan',
                                   dogName: dog.name,
                                   nextPlanTitle: todaysPlan.title,
+                                  nextSessionTitle:
+                                      nextSession?.title ??
+                                      todaysPlan.sessions.first.title,
+                                  planDays: todaysPlan.sessions.length,
                                 ),
                               ),
                             );
@@ -298,10 +312,16 @@ class _DogDetailsContent extends HookWidget {
                       else
                         const DogDetailsEmptyTrainingState(),
 
-                      if (loaded.activePlanCompleted &&
-                          todaysPlan?.isFree == true &&
+                      if (loaded.completedFreePlan != null &&
                           !hasPremiumAccess &&
                           nextPremiumPlan != null) ...[
+                        const SizedBox(height: 12),
+                        DogiMessage(
+                          mood: DogiMood.happy,
+                          screen: 'dog_details',
+                          contextName: 'premium_discovery',
+                          message: context.l10n.dogiPremium,
+                        ),
                         const SizedBox(height: 12),
                         Card(
                           child: Padding(
@@ -310,8 +330,9 @@ class _DogDetailsContent extends HookWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  context.l10n.trainingFreePlanCompleted(
+                                  context.l10n.trainingFreePlanCompletedDays(
                                     dog.name,
+                                    loaded.completedFreePlan!.sessions.length,
                                   ),
                                   style: theme.textTheme.titleMedium,
                                 ),
@@ -321,27 +342,56 @@ class _DogDetailsContent extends HookWidget {
                                     nextPremiumPlan.title,
                                   ),
                                 ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  context.l10n.trainingUnlockRoutineDays(
+                                    nextPremiumPlan.sessions.length,
+                                  ),
+                                ),
                                 const SizedBox(height: 12),
-                                FilledButton(
-                                  onPressed: () async {
-                                    await sl<AnalyticsService>()
-                                        .logMyDogsLockedPlanTapped(
-                                          dogId: dog.id,
-                                          planId: nextPremiumPlan.id,
-                                        );
-                                    if (!context.mounted) return;
-                                    await Navigator.of(context).push<bool>(
-                                      MaterialPageRoute<bool>(
-                                        builder: (_) => PremiumPaywallPage(
-                                          source: 'free_plan_completed',
-                                          dogName: dog.name,
-                                          nextPlanTitle: nextPremiumPlan.title,
+                                VisibleOnce(
+                                  key: ValueKey(
+                                    'premium-offer-${dog.id}-${nextPremiumPlan.id}',
+                                  ),
+                                  onVisible: () => sl<AnalyticsService>()
+                                      .logPremiumMascotOfferViewed(
+                                        planId: nextPremiumPlan.id,
+                                      )
+                                      .ignore(),
+                                  child: FilledButton(
+                                    onPressed: () async {
+                                      sl<AnalyticsService>()
+                                          .logPremiumMascotOfferTapped(
+                                            planId: nextPremiumPlan.id,
+                                          )
+                                          .ignore();
+                                      sl<AnalyticsService>()
+                                          .logMyDogsLockedPlanTapped(
+                                            dogId: dog.id,
+                                            planId: nextPremiumPlan.id,
+                                          )
+                                          .ignore();
+                                      if (!context.mounted) return;
+                                      await Navigator.of(context).push<bool>(
+                                        MaterialPageRoute<bool>(
+                                          builder: (_) => PremiumPaywallPage(
+                                            source: 'free_plan_completed',
+                                            dogName: dog.name,
+                                            nextPlanTitle:
+                                                nextPremiumPlan.title,
+                                            nextSessionTitle: nextPremiumPlan
+                                                .sessions
+                                                .first
+                                                .title,
+                                            planDays:
+                                                nextPremiumPlan.sessions.length,
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                                  child: Text(
-                                    context.l10n.trainingUnlockNextPlan,
+                                      );
+                                    },
+                                    child: Text(
+                                      context.l10n.trainingUnlockNextPlan,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -392,6 +442,8 @@ class _DogDetailsContent extends HookWidget {
                                     source: 'training_plan',
                                     dogName: dog.name,
                                     nextPlanTitle: plan.title,
+                                    nextSessionTitle: plan.sessions.first.title,
+                                    planDays: plan.sessions.length,
                                   ),
                                 ),
                               );
@@ -441,6 +493,7 @@ class _DogDetailsContent extends HookWidget {
           dogProfile: dog,
           planCategory: plan.category,
           planId: plan.id,
+          isFree: plan.isFree,
           isPreview: dog.isConsidering,
         ),
         settings: const RouteSettings(name: 'TrainingSessionPage'),

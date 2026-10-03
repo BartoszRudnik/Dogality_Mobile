@@ -29,15 +29,17 @@ class QuizHeader extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                context.l10n.quizQuestionProgress(
-                  currentIndex + 1,
-                  quizQuestionsLength,
-                ),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: textColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  context.l10n.quizQuestionProgress(
+                    currentIndex + 1,
+                    quizQuestionsLength,
+                  ),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: textColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               const Icon(

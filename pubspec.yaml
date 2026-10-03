@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: "none"
 
-version: 1.0.11+1
+version: 1.0.13+1
 
 environment:
   sdk: ^3.10.1
@@ -87,12 +87,20 @@ flutter:
     - assets/i18n/quiz/
     - assets/i18n/training/
     - assets/changelog/
+    - assets/mascot/static/
     - assets/images/app_icon.png
     - assets/images/splash_screen.png
     - assets/fonts/Roboto-Regular.ttf
     - assets/fonts/Roboto-Bold.ttf
     - assets/fonts/Roboto-Italic.ttf
     - assets/fonts/NotoEmoji-Regular.ttf
+
+  fonts:
+    - family: SharePosterRoboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
 
 flutter_launcher_icons:
   ios: true

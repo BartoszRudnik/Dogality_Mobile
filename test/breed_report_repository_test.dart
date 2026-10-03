@@ -53,6 +53,49 @@ void main() {
         'Cached report',
       );
       expect(datasource.generationCalls, 0);
+      expect((result as Success<BreedReport, Object>).value.contentVersion, 1);
+    },
+  );
+
+  test('reads a structured v2 report without losing its version', () async {
+    final datasource = _FakeBreedReportDatasource(
+      cachedReport: {
+        'contentVersion': 2,
+        'markdown': '## Why this may fit you',
+        'sections': {
+          'whyFits': ['A catalogue-backed reason'],
+        },
+      },
+    );
+    final repository = BreedReportRepositoryImpl(
+      breedReportDatasource: datasource,
+    );
+
+    final result = await repository.getCachedBreedReport('maltese');
+    expect(result, isA<Success<BreedReport, Object>>());
+    final report = (result as Success<BreedReport, Object>).value;
+    expect(report.contentVersion, 2);
+    expect(report.markdownContent, '## Why this may fit you');
+    expect(datasource.generationCalls, 0);
+  });
+
+  test(
+    'reads v3 markdown without regenerating or losing its version',
+    () async {
+      final datasource = _FakeBreedReportDatasource(
+        cachedReport: {
+          'contentVersion': 3,
+          'markdown': '## A realistic daily routine\nDetailed owned guidance.',
+        },
+      );
+      final repository = BreedReportRepositoryImpl(
+        breedReportDatasource: datasource,
+      );
+      final result = await repository.getCachedBreedReport('maltese');
+      final report = (result as Success<BreedReport, Object>).value;
+      expect(report.contentVersion, 3);
+      expect(report.markdownContent, contains('Detailed owned guidance.'));
+      expect(datasource.generationCalls, 0);
     },
   );
 
