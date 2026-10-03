@@ -21,7 +21,8 @@ class ResultsPage extends StatelessWidget {
 }
 
 /// Paint Dogi during route entrance before starting even a cached calculation.
-/// No artificial timer: reduced-motion routes start after their first frame.
+/// Keep feedback readable for at least two seconds without delaying the work.
+/// Reduced-motion routes start work after their first visible frame.
 class _MatchingEntrance extends StatefulWidget {
   const _MatchingEntrance({required this.userAnswers});
 
@@ -32,6 +33,7 @@ class _MatchingEntrance extends StatefulWidget {
 }
 
 class _MatchingEntranceState extends State<_MatchingEntrance> {
+  static const _minimumLoadingDuration = Duration(seconds: 2);
   VoidCallback? _cancelEntrance;
   bool _scheduled = false;
   bool _started = false;
@@ -71,7 +73,13 @@ class _MatchingEntranceState extends State<_MatchingEntrance> {
     if (!mounted || _started) return;
     _started = true;
     _cancelEntrance?.call();
-    context.read<ResultsCubit>().calculateResults(widget.userAnswers).ignore();
+    context
+        .read<ResultsCubit>()
+        .calculateResults(
+          widget.userAnswers,
+          minimumLoadingDuration: _minimumLoadingDuration,
+        )
+        .ignore();
   }
 
   @override
@@ -81,6 +89,8 @@ class _MatchingEntranceState extends State<_MatchingEntrance> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      ResultsScreen(userAnswers: widget.userAnswers);
+  Widget build(BuildContext context) => ResultsScreen(
+    userAnswers: widget.userAnswers,
+    minimumLoadingDuration: _minimumLoadingDuration,
+  );
 }

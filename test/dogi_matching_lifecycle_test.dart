@@ -64,7 +64,7 @@ void main() {
   const answers = {'living_space': 1};
 
   test(
-    'matching animation reflects real pending work, not a fake timer',
+    'matching starts real work immediately and prevents duplicate calculation',
     () async {
       final pending = Completer<List<MatchResult>>();
       when(
@@ -91,6 +91,65 @@ void main() {
       ).called(1);
       verify(() => history.saveSession(any())).called(1);
       await cubit.close();
+    },
+  );
+
+  testWidgets(
+    'fast successful results wait for the minimum presentation time',
+    (
+      tester,
+    ) async {
+      when(
+        () => calculate(userAnswers: answers),
+      ).thenAnswer((_) async => results);
+      final cubit = createCubit();
+      final operation = cubit.calculateResults(
+        answers,
+        minimumLoadingDuration: const Duration(seconds: 2),
+      );
+      await tester.pump();
+      expect(cubit.state, isA<ResultsLoading>());
+      verify(() => calculate(userAnswers: answers)).called(1);
+      // Real completion and history are not delayed by the presentation hold.
+      verify(() => history.saveSession(any())).called(1);
+      verify(
+        () => analytics.logMascotJourney(
+          event: 'match_generation_completed',
+          source: 'solo_quiz',
+        ),
+      ).called(1);
+      verifyNever(review.recordPositiveAction);
+      await tester.pump(const Duration(milliseconds: 1999));
+      expect(cubit.state, isA<ResultsLoading>());
+      await tester.pump(const Duration(milliseconds: 1));
+      await operation;
+      expect(cubit.state, isA<ResultsLoaded>());
+      verify(review.recordPositiveAction).called(1);
+      await cubit.close();
+    },
+  );
+
+  testWidgets(
+    'closing during the minimum hold cancels it without late reveal',
+    (
+      tester,
+    ) async {
+      when(
+        () => calculate(userAnswers: answers),
+      ).thenAnswer((_) async => results);
+      final cubit = createCubit();
+      final operation = cubit.calculateResults(
+        answers,
+        minimumLoadingDuration: const Duration(seconds: 2),
+      );
+      await tester.pump();
+      expect(cubit.state, isA<ResultsLoading>());
+      await cubit.close();
+      // Completes without having to advance the two-second clock.
+      await operation;
+      verifyNever(review.recordPositiveAction);
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.takeException(), isNull);
     },
   );
 
