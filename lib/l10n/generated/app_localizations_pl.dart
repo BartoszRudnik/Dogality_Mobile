@@ -2979,4 +2979,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get mailFeedbackSubject => 'Opinia — aplikacja Dogality';
+
+  @override
+  String get trainingSavingProgress => 'Zapisuję Twój postęp…';
+
+  @override
+  String get trainingSaveFailed =>
+      'Nie udało się zapisać postępu. Spróbuj ponownie.';
+
+  @override
+  String get myDogsDeleteFailed =>
+      'Nie udało się usunąć profilu. Spróbuj ponownie.';
 }

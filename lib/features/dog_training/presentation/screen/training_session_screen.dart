@@ -44,7 +44,7 @@ class TrainingSessionScreen extends StatelessWidget {
         if (state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text(context.l10n.trainingSaveFailed),
               backgroundColor: AppColors.error,
             ),
           );
@@ -57,17 +57,21 @@ class TrainingSessionScreen extends StatelessWidget {
         if (completion.xpGained > 0) {
           try {
             if (isFree && dog.completedSessionIds.isEmpty) {
-              await sl<AnalyticsService>().logFirstFreeSessionCompleted(
-                dogId: dog.id,
-                planId: planId,
-                sessionId: session.id,
-              );
+              sl<AnalyticsService>()
+                  .logFirstFreeSessionCompleted(
+                    dogId: dog.id,
+                    planId: planId,
+                    sessionId: session.id,
+                  )
+                  .ignore();
             } else if (!isFree) {
-              await sl<AnalyticsService>().logPremiumSessionCompleted(
-                dogId: dog.id,
-                planId: planId,
-                sessionId: session.id,
-              );
+              sl<AnalyticsService>()
+                  .logPremiumSessionCompleted(
+                    dogId: dog.id,
+                    planId: planId,
+                    sessionId: session.id,
+                  )
+                  .ignore();
             }
           } on Exception catch (_) {}
         }
@@ -148,7 +152,7 @@ class TrainingSessionScreen extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: state.isCompleting
+                        onPressed: state.isCompleting || state.isCompleted
                             ? null
                             : () async {
                                 if (state.isLastStep && isPreview) {
@@ -174,18 +178,42 @@ class TrainingSessionScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(30),
                           ),
                         ),
-                        child: Text(
-                          state.isLastStep
-                              ? isPreview
-                                    ? l10n.trainingFinishPreview
-                                    : l10n.trainingCompleteSession
-                              : l10n.trainingNextStep,
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
+                        child: state.isCompleting
+                            ? Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Flexible(
+                                    child: Text(
+                                      l10n.trainingSavingProgress,
+                                      textAlign: TextAlign.center,
+                                      style: textTheme.bodyMedium?.copyWith(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Text(
+                                state.isLastStep
+                                    ? isPreview
+                                          ? l10n.trainingFinishPreview
+                                          : l10n.trainingCompleteSession
+                                    : l10n.trainingNextStep,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
                       ),
                     ),
                   ],

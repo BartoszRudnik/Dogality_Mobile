@@ -949,5 +949,8 @@
   "@shareBreedResultText": {"placeholders": {"link": {}}},
   "adoptionContactSubject": "Demande concernant {dogName} — Dogality",
   "@adoptionContactSubject": {"placeholders": {"dogName": {}}},
-  "mailFeedbackSubject": "Retour — application Dogality"
+  "mailFeedbackSubject": "Retour — application Dogality",
+  "trainingSavingProgress": "Enregistrement du progrès…",
+  "trainingSaveFailed": "Impossible d’enregistrer votre progression. Réessayez.",
+  "myDogsDeleteFailed": "Impossible de supprimer ce profil. Réessayez."
 }
