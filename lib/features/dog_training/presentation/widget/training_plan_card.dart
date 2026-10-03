@@ -70,15 +70,31 @@ class TrainingPlanCard extends StatelessWidget {
                   Text(plan.title),
                   const SizedBox(height: 8),
                   Text(
-                    isPreview
+                    (isLocked && completed == 0) || isPreview
                         ? context.l10n.trainingRoutinePreview(
                             plan.sessions.length,
                           )
-                        : context.l10n.trainingSessionsCompleted(
-                            completed,
+                        : context.l10n.trainingRoutineLength(
                             plan.sessions.length,
                           ),
                   ),
+                  if (completed > 0 || (!isLocked && !isPreview)) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      context.l10n.trainingSessionsCompleted(
+                        completed,
+                        plan.sessions.length,
+                      ),
+                    ),
+                  ],
+                  if (isLocked && plan.sessions.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      context.l10n.trainingNextGoal(plan.sessions.first.title),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ],
               ),
             ),

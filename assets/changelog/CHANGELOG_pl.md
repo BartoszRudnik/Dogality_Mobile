@@ -68,3 +68,20 @@
 ## v1.0.11
 - Dodawanie i edytowanie profili psów oraz zapisywanie ukończonych treningów działa niezawodniej.
 - Ulepszyliśmy sprawdzanie uprawnień przy dodawaniu kolejnych psów i rozpoczynaniu treningów Premium.
+
+## v1.0.12
+- Ulepszyliśmy dopasowania w quizie rodzinnym, uwzględniając warunki mieszkaniowe, tolerancję hałasu, czas na pielęgnację i oczekiwaną rolę psa.
+- Dodaliśmy jaśniejsze wyjaśnienia punktacji dopasowania oraz wyników z taką samą liczbą punktów.
+- Rasy z taką samą punktacją zachowują teraz kolejność po zmianie języka aplikacji.
+- Dotychczasowa historia quizów i zapisane wyniki pozostają bez zmian.
+- Odświeżyliśmy plakaty ras do udostępniania: elegancki układ ze zdjęciem, czytelny wynik dopasowania i branding Dogality.
+
+## v1.0.13
+- Zobacz praktyczny fragment planu opieki przed odblokowaniem raportu.
+- Nowe, bardziej szczegółowe raporty zawierają wyjaśnienie dopasowania rasy, praktyczne warunki decyzji, codzienną rutynę, pytania przed adopcją oraz checklisty pierwszego miesiąca i roku.
+- Jaśniejsze wskazówki dotyczące treningu, opieki weterynaryjnej i kosztów, bez niezweryfikowanych cen ani szacunków ryzyka zdrowotnego.
+- Ulepszyliśmy odblokowywanie raportów i ponawianie prób. Wcześniej odblokowane raporty pozostają dostępne bez kolejnego kredytu.
+- Rozszerzyliśmy wszystkie 15 ścieżek treningowych Premium do siedmiu stopniowo rozwijanych sesji, zachowując ukończone treningi i zdobyty postęp.
+- Zobacz dzisiejszy trening, postęp w planie i podgląd Premium dopasowany do Twojego psa oraz kolejnego celu.
+- Poznaj Dogi — przyjaznego przewodnika po quizie, wyjaśnieniach dopasowania i kolejnym celu treningowym.
+- Poprawiliśmy czytelność i wznawianie quizu, dodaliśmy widoczny feedback podczas dopasowywania i zapisu treningu oraz naprawiliśmy usuwanie profilu psa z opcją Cofnij.

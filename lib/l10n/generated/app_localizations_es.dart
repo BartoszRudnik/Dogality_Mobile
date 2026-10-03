@@ -9,6 +9,71 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get dogiHello => 'Hola, soy Dogi.';
+
+  @override
+  String get dogiWelcome =>
+      'Cuéntame cómo es tu vida. Te ayudaré a entender qué perros podrían encajar contigo.';
+
+  @override
+  String get dogiGettingToKnowYou => 'Conociéndote';
+
+  @override
+  String dogiProfileProgress(int answered, int total) {
+    return '$answered de $total preguntas respondidas';
+  }
+
+  @override
+  String get dogiSearching =>
+      'Buscando perros que encajen con tu estilo de vida…';
+
+  @override
+  String get dogiSearchingDetail =>
+      'Comparando tus respuestas con las características de las razas.';
+
+  @override
+  String get dogiMatchFound =>
+      'He encontrado una opción que vale la pena conocer.';
+
+  @override
+  String get dogiMatchPositive => 'Tenéis varias cosas en común.';
+
+  @override
+  String get dogiMatchCautious =>
+      'Conviene tener en cuenta algunas diferencias de estilo de vida.';
+
+  @override
+  String get dogiSeeWhy => 'Ver por qué encajáis';
+
+  @override
+  String get dogiExplanation =>
+      'Veamos qué encaja y qué puede requerir un compromiso. Son tendencias de la raza, no una garantía sobre cada perro.';
+
+  @override
+  String get dogiCompare =>
+      'Elige dos razas. Te ayudaré a entender sus diferencias: ningún perro es mejor que otro.';
+
+  @override
+  String get dogiCompareChooseSecond =>
+      'Ya has elegido una raza. Elige otra para descubrir sus diferencias.';
+
+  @override
+  String get dogiCompareReady =>
+      'Ya tienes tu pareja. Pulsa Comparar para descubrir sus diferencias.';
+
+  @override
+  String get dogiPremium =>
+      'Tu primer logro de entrenamiento es gratis. Premium te ayuda a seguir con más objetivos y rutinas de siete días.';
+
+  @override
+  String get dogiRecovery =>
+      'Intentémoslo de nuevo. Tus respuestas siguen aquí.';
+
+  @override
+  String get dogiQuestionHint =>
+      'Cada respuesta ayuda a conocerte mejor. Puedes cambiarla después.';
+
+  @override
   String get appName => 'Dogality';
 
   @override
@@ -230,7 +295,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallPlanBenefitChecklist =>
-      'Lista de preparación para el primer año';
+      'Lista práctica para los primeros 30 días';
 
   @override
   String get paywallStarterPack => '🐾 Pack inicial';
@@ -313,7 +378,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallFullPlanPreview =>
-      'Desbloquea el plan completo: entrenamiento, salud y costes adaptados, además de la lista para tu primer año.';
+      'Desbloquea el plan completo: motivos de afinidad, principal compromiso, preguntas antes de adoptar y lista para los primeros 30 días, además de pautas para planificar salud y gastos.';
 
   @override
   String get paywallComparisonPreviewDescription =>
@@ -336,6 +401,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resultsNoMatches => 'Aún no hay coincidencias disponibles.';
+
+  @override
+  String get resultsScoreExplanation =>
+      'Las puntuaciones comparan tus respuestas con los rasgos de cada raza. No son probabilidades ni garantías.';
+
+  @override
+  String get resultsTiedScoreExplanation =>
+      'Varias razas comparten esta puntuación; el orden tiene en cuenta otros aspectos del ajuste.';
 
   @override
   String resultsMatch(int percentage) {
@@ -384,7 +457,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String resultsPlanDescription(Object breedName) {
-    return 'Creado específicamente para tu coincidencia nº 1, $breedName. Descubre por qué encaja y desbloquea orientación sobre entrenamiento, salud y costes del primer año.';
+    return 'Creado para tu mejor coincidencia, $breedName. Descubre por qué podría encajar y desbloquea preguntas antes de adoptar, una lista para los primeros 30 días y pautas para planificar salud y gastos.';
   }
 
   @override
@@ -765,19 +838,81 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportPreviewWorthConsidering => 'Conviene tener en cuenta';
 
   @override
+  String get reportSampleLabel => 'MUESTRA GRATUITA';
+
+  @override
+  String reportSampleCatalogRating(Object breedName, Object trait, int score) {
+    return 'Catálogo Dogality — $breedName · $trait: $score/5';
+  }
+
+  @override
+  String get reportSampleTraitActivity => 'energía';
+
+  @override
+  String get reportSampleTraitGrooming => 'cuidado del pelaje';
+
+  @override
+  String get reportSampleTraitNoise => 'tendencia a ladrar';
+
+  @override
+  String get reportSampleTraitGeneral => 'tamaño';
+
+  @override
+  String get reportSampleQuestionTitle => 'Una pregunta antes de adoptar';
+
+  @override
+  String get reportSampleQuestionActivity =>
+      'En un día laboral normal, ¿cuándo tendrás tiempo para ejercicio, estimulación y descanso?';
+
+  @override
+  String get reportSampleQuestionGrooming =>
+      '¿Podrás mantener el cuidado regular del pelo y has comprobado la disponibilidad de peluquerías caninas?';
+
+  @override
+  String get reportSampleQuestionNoise =>
+      '¿Tu hogar y tus vecinos estarán cómodos si el perro vocaliza más de lo esperado?';
+
+  @override
+  String get reportSampleQuestionGeneral =>
+      '¿Qué cuidados diarios asumirás tú y quién podrá ayudarte cuando cambie tu rutina?';
+
+  @override
+  String get reportSampleFirstWeekTitle =>
+      'Una acción útil para la primera semana';
+
+  @override
+  String get reportSampleFirstWeekActivity =>
+      'Antes de traerlo a casa, planifica momentos realistas de actividad y descanso para un día laboral normal.';
+
+  @override
+  String get reportSampleFirstWeekGrooming =>
+      'Consulta la disponibilidad de una peluquería canina e inicia en casa una rutina suave de manejo con premios.';
+
+  @override
+  String get reportSampleFirstWeekNoise =>
+      'Prepara un lugar tranquilo de descanso y premia los momentos de calma antes de situaciones más animadas.';
+
+  @override
+  String get reportSampleFirstWeekGeneral =>
+      'Reserva una primera visita veterinaria y prepara una rutina previsible de comida, sueño y salidas.';
+
+  @override
+  String get reportSampleCaveat =>
+      'Es un punto de partida basado en tu cuestionario y nuestro catálogo, no una garantía sobre un perro concreto.';
+
+  @override
   String get reportPreviewUnlockFullPlan => 'Desbloquea tu plan completo';
 
   @override
   String get reportPreviewHealth =>
-      'Prioridades de salud y preguntas para tu veterinario';
+      'Historial de salud y preguntas para el veterinario';
 
   @override
-  String get reportPreviewTraining =>
-      'Guía de entrenamiento para las primeras semanas en casa';
+  String get reportPreviewTraining => 'Prioridades prácticas de educación';
 
   @override
   String get reportPreviewCosts =>
-      'Costes mensuales y una lista de control del primer año';
+      'Preguntas para planificar gastos y una lista para los primeros 30 días';
 
   @override
   String get reportPreviewCreditExplanation =>
@@ -790,7 +925,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportPreviewFullPlanDescription(int percentage) {
-    return 'Desbloquea orientación sobre entrenamiento, salud y costes del primer año adaptada a tu afinidad del $percentage%.';
+    return 'Desbloquea preguntas antes de adoptar, una lista para los primeros 30 días, prioridades de educación y pautas prudentes sobre salud y gastos para tu afinidad del $percentage%.';
   }
 
   @override
@@ -1441,8 +1576,52 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String trainingRoutineLength(int days) {
+    return 'Rutina de $days días';
+  }
+
+  @override
   String trainingSessionsCompleted(int completed, int total) {
     return '$completed/$total sesiones completadas';
+  }
+
+  @override
+  String get trainingPlanFinished =>
+      'Rutina terminada: puedes repetir cualquier sesión';
+
+  @override
+  String trainingUnlockRoutineDays(int days) {
+    return 'Desbloquea los $days días de esta rutina y toda la biblioteca de entrenamiento';
+  }
+
+  @override
+  String trainingNextGoal(Object title) {
+    return 'Siguiente objetivo: $title';
+  }
+
+  @override
+  String trainingExploreRoutineDays(int days) {
+    return 'Explora la rutina de $days días de esta raza';
+  }
+
+  @override
+  String trainingYourPlanDays(int days) {
+    return 'Tu plan de $days días';
+  }
+
+  @override
+  String trainingDogPlanDays(Object dogName, int days, Object focus) {
+    return 'Plan de $days días de $dogName: $focus';
+  }
+
+  @override
+  String trainingFreePlanCompletedDays(Object dogName, int days) {
+    return '¡$dogName terminó una rutina gratuita de $days días! 🎉';
+  }
+
+  @override
+  String trainingUnlockForDog(Object dogName) {
+    return 'Lo siguiente para $dogName';
   }
 
   @override
@@ -1633,7 +1812,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get breedReportAiDescription =>
-      'Genera un informe detallado con IA sobre esta raza: consejos de entrenamiento, riesgos de salud, costes mensuales y más.';
+      'Crea un plan con preguntas antes de adoptar, prioridades de educación, una lista para los primeros 30 días y pautas para planificar salud y gastos. Sin estimaciones de precios ni enfermedades no verificadas.';
 
   @override
   String get breedReportGenerate => 'Generar informe';
@@ -1646,7 +1825,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String breedReportReadyDescription(Object breedName) {
-    return 'Tu informe con IA para $breedName está listo. Consulta consejos de entrenamiento, información de salud y costes.';
+    return 'Tu plan para $breedName está listo. Consulta la lista para los primeros 30 días, las prioridades de educación y las preguntas para prepararte.';
   }
 
   @override
@@ -2088,6 +2267,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get premiumUnlocked => '¡My Dogs Premium desbloqueado! 🎉';
 
   @override
+  String get premiumPurchasePending =>
+      'Compra confirmada. El acceso Premium se está sincronizando. Si no aparece pronto, usa Restaurar compras.';
+
+  @override
   String get premiumTitle => 'Desbloquea My Dogs Premium';
 
   @override
@@ -2387,8 +2570,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Explora la rutina de entrenamiento que puede necesitar esta raza';
 
   @override
-  String get myDogsSetFirstFocus =>
-      'Elige tu primer objetivo de entrenamiento de 7 días';
+  String get myDogsSetFirstFocus => 'Elige tu primer objetivo de entrenamiento';
 
   @override
   String myDogsTodayFocus(Object focus) {
@@ -2473,7 +2655,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String historyPlanPreviewDescription(Object breedName) {
-    return 'Descubre por qué $breedName encaja con tu cuestionario y desbloquea orientación personalizada sobre entrenamiento, salud y costes del primer año.';
+    return 'Descubre por qué $breedName podría encajar con tu cuestionario y desbloquea preguntas antes de adoptar, una lista para los primeros 30 días y pautas para planificar salud y gastos.';
   }
 
   @override
@@ -2623,7 +2805,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Preparando orientación de entrenamiento…';
 
   @override
-  String get reportLoadingCosts => 'Estimando costes mensuales…';
+  String get reportLoadingCosts =>
+      'Preparando preguntas para planificar gastos…';
 
   @override
   String get reportLoadingInsights => 'Creando recomendaciones personalizadas…';
@@ -2734,7 +2917,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareBreedImageFailed =>
-      'No se pudo preparar la foto de la raza para compartir. Inténtalo de nuevo.';
+      'No se pudo preparar el póster de la raza para compartir. Inténtalo de nuevo.';
+
+  @override
+  String get sharePosterBreedSpotlight => 'Raza destacada';
+
+  @override
+  String get sharePosterFindYourMatch => 'Encuentra a tu SoulMutt';
+
+  @override
+  String sharePosterBreedText(Object breedName, Object link) {
+    return 'Descubre al $breedName en Dogality. ¿Qué perro encaja contigo? $link 🐾 #Dogality';
+  }
 
   @override
   String myDogsMixedBreedProfileDescription(Object dogName) {
@@ -2796,4 +2990,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mailFeedbackSubject => 'Comentarios — app Dogality';
+
+  @override
+  String get trainingSavingProgress => 'Guardando tu progreso…';
+
+  @override
+  String get trainingSaveFailed =>
+      'No hemos podido guardar tu progreso. Inténtalo de nuevo.';
+
+  @override
+  String get myDogsDeleteFailed =>
+      'No hemos podido eliminar este perfil. Inténtalo de nuevo.';
 }

@@ -68,3 +68,20 @@
 ## v1.0.11
 - Mejoramos la fiabilidad al añadir y editar perfiles de perros y al guardar las sesiones de entrenamiento completadas.
 - Mejoramos la comprobación de las compras al añadir más perros o iniciar entrenamientos Premium.
+
+## v1.0.12
+- Mejoramos las recomendaciones del cuestionario familiar según tu hogar, tu tolerancia al ruido, el tiempo disponible para el cuidado del pelo y el papel que quieres que tenga tu perro.
+- Añadimos explicaciones más claras de las puntuaciones y de las razas con el mismo grado de afinidad.
+- Las razas con la misma puntuación mantienen ahora el mismo orden al cambiar el idioma de la aplicación.
+- Tu historial de cuestionarios y las puntuaciones guardadas no cambian.
+- Rediseñamos los pósteres de razas para compartir con fotos protagonistas, puntuaciones más claras y la identidad de Dogality.
+
+## v1.0.13
+- Consulta una muestra de consejos prácticos antes de desbloquear tu informe.
+- Los nuevos informes más detallados incluyen explicaciones de afinidad, comprobaciones prácticas, una rutina diaria, preguntas antes de adoptar y listas para el primer mes y año.
+- Consejos más claros para planificar la educación, la atención veterinaria y los gastos, sin precios ni estimaciones de riesgos de salud no verificados.
+- Mejoramos el desbloqueo de informes y los reintentos. Los informes ya desbloqueados siguen disponibles sin gastar otro crédito.
+- Ampliamos los 15 planes de entrenamiento Premium a siete sesiones progresivas, conservando las sesiones completadas y tu progreso.
+- Consulta la sesión de hoy, tu avance en el plan y una vista previa de Premium adaptada a tu perro y al próximo objetivo.
+- Conoce a Dogi, tu guía en el cuestionario, las explicaciones de afinidad y tu próximo objetivo de entrenamiento.
+- Mejoramos la lectura y la reanudación del cuestionario, mostramos el progreso al calcular resultados y guardar entrenamientos, y corregimos la eliminación de perfiles con Deshacer.

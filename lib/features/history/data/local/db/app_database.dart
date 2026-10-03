@@ -18,6 +18,7 @@ class QuizSessions extends Table {
   TextColumn get id => text()();
   DateTimeColumn get completedAt => dateTime()();
   TextColumn get userAnswersJson => text().nullable()();
+  IntColumn get scoringVersion => integer().withDefault(const Constant(1))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -43,7 +44,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -52,6 +53,9 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(quizSessions, quizSessions.userAnswersJson);
         await m.addColumn(quizMatches, quizMatches.matchReasonsJson);
         await m.addColumn(quizMatches, quizMatches.warningsJson);
+      }
+      if (from < 3) {
+        await m.addColumn(quizSessions, quizSessions.scoringVersion);
       }
     },
   );

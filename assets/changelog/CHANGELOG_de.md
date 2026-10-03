@@ -68,3 +68,20 @@
 ## v1.0.11
 - Hundeprofile lassen sich zuverlässiger hinzufügen und bearbeiten; abgeschlossene Trainingseinheiten werden zuverlässiger gespeichert.
 - Käufe werden beim Hinzufügen weiterer Hunde und beim Start von Premium-Training zuverlässiger geprüft.
+
+## v1.0.12
+- Die Empfehlungen im Familienquiz berücksichtigen dein Zuhause, deine Geräuschtoleranz, deine Zeit für die Fellpflege und die gewünschte Rolle deines Hundes jetzt besser.
+- Neue Erklärungen machen die Punktzahlen und gleich gut passende Rassen verständlicher.
+- Rassen mit gleicher Punktzahl behalten beim Wechsel der App-Sprache dieselbe Reihenfolge.
+- Dein bisheriger Quizverlauf und gespeicherte Punktzahlen bleiben unverändert.
+- Neu gestaltete Rasseposter zum Teilen mit hochwertigem Fotolayout, klaren Matchwerten und Dogality-Branding.
+
+## v1.0.13
+- Sieh dir praktische Hinweise zur Hundehaltung an, bevor du deinen Bericht freischaltest.
+- Neue, ausführlichere Berichte enthalten Erklärungen zur Eignung, praktische Entscheidungshilfen, einen Tagesablauf, Fragen vor der Adoption und Checklisten für den ersten Monat und das erste Jahr.
+- Klarere Hinweise zur Planung von Training, tierärztlicher Versorgung und Kosten, ohne unbelegte Preise oder Schätzungen von Gesundheitsrisiken.
+- Verbesserte Freischaltung von Berichten und erneute Versuche. Bereits freigeschaltete Berichte bleiben ohne weiteren Credit verfügbar.
+- Alle 15 Premium-Trainingspläne umfassen jetzt sieben aufeinander aufbauende Einheiten. Abgeschlossene Einheiten und dein Fortschritt bleiben erhalten.
+- Sieh die heutige Trainingseinheit, deinen Planfortschritt und eine Premium-Vorschau passend zu deinem Hund und dem nächsten Ziel.
+- Lerne Dogi kennen: deinen Begleiter durch das Quiz, die Match-Erklärungen und dein nächstes Trainingsziel.
+- Bessere Lesbarkeit und Wiederaufnahme des Quiz, sichtbare Ladeanzeigen beim Berechnen der Ergebnisse und Speichern des Trainings sowie zuverlässiges Löschen von Profilen mit Rückgängig-Option.

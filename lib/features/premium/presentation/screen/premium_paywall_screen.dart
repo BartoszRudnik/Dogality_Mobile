@@ -19,12 +19,16 @@ class PremiumPaywallScreen extends HookWidget {
     this.source = 'my_dogs',
     this.dogName,
     this.nextPlanTitle,
+    this.nextSessionTitle,
+    this.planDays,
     super.key,
   });
 
   final String source;
   final String? dogName;
   final String? nextPlanTitle;
+  final String? nextSessionTitle;
+  final int? planDays;
 
   static const String _monthlyProductId =
       'com.rudnik.dogality.subscription.premium.monthly';
@@ -38,6 +42,7 @@ class PremiumPaywallScreen extends HookWidget {
     final monthlyPackage = useState<Package?>(null);
     final yearlyPackage = useState<Package?>(null);
     final selectedPackage = useState<Package?>(null);
+    final isPurchasing = useState(false);
 
     final theme = Theme.of(context);
 
@@ -78,26 +83,68 @@ class PremiumPaywallScreen extends HookWidget {
     Future<void> onPurchaseTap() async {
       final pkg = selectedPackage.value;
 
-      if (pkg == null) {
+      if (pkg == null || isPurchasing.value) {
         return;
       }
 
+      isPurchasing.value = true;
       final cubit = context.read<PremiumCubit>();
 
-      await sl<AnalyticsService>().logMyDogsPurchaseStarted(
-        source: source,
-        packageId: pkg.storeProduct.identifier,
-        isAuthenticated:
-            context.read<AuthCubit>().state.status == AuthStatus.authenticated,
-      );
+      try {
+        await sl<AnalyticsService>().logMyDogsPurchaseStarted(
+          source: source,
+          packageId: pkg.storeProduct.identifier,
+          isAuthenticated:
+              context.read<AuthCubit>().state.status ==
+              AuthStatus.authenticated,
+        );
+      } on Exception catch (_) {}
 
-      await cubit.purchase(pkg);
+      final result = await cubit.purchase(pkg);
+      if (result != null) {
+        try {
+          await sl<AnalyticsService>().logPremiumPurchaseCompleted(
+            source: source,
+            productId: pkg.storeProduct.identifier,
+            transactionId: result.storeTransaction.transactionIdentifier,
+            price: pkg.storeProduct.price,
+            currency: pkg.storeProduct.currencyCode,
+          );
+        } on Exception catch (_) {}
+      } else if (cubit.state.purchaseErrorCode case final errorCode?) {
+        try {
+          await sl<AnalyticsService>().logMyDogsPurchaseFailed(
+            source: source,
+            packageId: pkg.storeProduct.identifier,
+            errorCode: errorCode,
+          );
+        } on Exception catch (_) {}
+      }
+
+      if (!context.mounted) return;
+      isPurchasing.value = false;
+      if (result != null && cubit.state.hasAccess) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.premiumUnlocked),
+            behavior: SnackBarBehavior.fixed,
+          ),
+        );
+        Navigator.of(context).pop(true);
+      } else if (result != null && cubit.state.errorMessage == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.premiumPurchasePending),
+            behavior: SnackBarBehavior.fixed,
+          ),
+        );
+      }
     }
 
     useEffect(
       () {
         fetchOfferings().ignore();
-        sl<AnalyticsService>().logPaywallViewed(source: source).ignore();
+        sl<AnalyticsService>().logPremiumPaywallViewed(source: source).ignore();
         return null;
       },
       [],
@@ -107,38 +154,15 @@ class PremiumPaywallScreen extends HookWidget {
         monthlyPackage.value != null || yearlyPackage.value != null;
 
     return BlocConsumer<PremiumCubit, PremiumState>(
-      listener: (context, state) async {
+      listenWhen: (previous, current) =>
+          previous.errorMessage != current.errorMessage &&
+          current.errorMessage != null,
+      listener: (context, state) {
         final scaffoldMessenger = ScaffoldMessenger.of(context);
-
-        if (state.hasAccess && selectedPackage.value != null) {
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(context.l10n.premiumUnlocked),
-              behavior: SnackBarBehavior.fixed,
-            ),
-          );
-
-          final navigator = Navigator.of(context);
-
-          await sl<AnalyticsService>().logMyDogsPurchaseSuccess(
-            source: source,
-            productId: selectedPackage.value!.storeProduct.identifier,
-            price: selectedPackage.value!.storeProduct.price,
-            currency: selectedPackage.value!.storeProduct.currencyCode,
-          );
-
-          navigator.pop(true);
-        }
 
         if (state.errorMessage != null &&
             state.errorMessage!.isNotEmpty &&
             selectedPackage.value != null) {
-          await sl<AnalyticsService>().logMyDogsPurchaseFailed(
-            source: 'Premium Paywall',
-            packageId: selectedPackage.value!.storeProduct.identifier,
-            errorCode: state.errorMessage ?? 'Unknown Error',
-          );
-
           scaffoldMessenger.showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
@@ -149,7 +173,8 @@ class PremiumPaywallScreen extends HookWidget {
         }
       },
       builder: (context, state) {
-        final isBusy = isLoadingPackages.value || state.isLoading;
+        final isBusy =
+            isLoadingPackages.value || state.isLoading || isPurchasing.value;
 
         return Scaffold(
           backgroundColor: Colors.black,
@@ -187,7 +212,7 @@ class PremiumPaywallScreen extends HookWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          nextPlanTitle == null
+                          dogName == null || nextPlanTitle == null
                               ? context.l10n.premiumDescription
                               : context.l10n.premiumDescriptionWithDog(
                                   dogName!,
@@ -197,6 +222,47 @@ class PremiumPaywallScreen extends HookWidget {
                             color: Colors.white60,
                           ),
                         ),
+                        if (dogName != null &&
+                            nextPlanTitle != null &&
+                            nextSessionTitle != null &&
+                            planDays != null) ...[
+                          const SizedBox(height: 16),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: AppColors.primary),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  context.l10n.trainingUnlockForDog(dogName!),
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  context.l10n.trainingUnlockRoutineDays(
+                                    planDays!,
+                                  ),
+                                  style: const TextStyle(color: Colors.white70),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  context.l10n.trainingNextGoal(
+                                    nextSessionTitle!,
+                                  ),
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 16),
                         BenefitRow(text: context.l10n.premiumBenefitProfiles),
                         BenefitRow(text: context.l10n.premiumBenefitPlans),

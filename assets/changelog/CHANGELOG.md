@@ -68,3 +68,20 @@
 ## v1.0.11
 - Improved reliability when adding and editing dog profiles and recording completed training sessions.
 - Improved purchase checks when adding more dogs or starting premium training.
+
+## v1.0.12
+- Improved Family Quiz matching for your home, noise tolerance, grooming time and the role you want your dog to have.
+- Added clearer explanations of match scores and equally matched breeds.
+- Equally matched breeds now keep the same order when you change the app language.
+- Your existing quiz history and saved match scores remain unchanged.
+- Redesigned shareable breed posters with a premium photo-led layout, clearer match scores and Dogality branding.
+
+## v1.0.13
+- Preview practical ownership guidance before unlocking your report.
+- New, more detailed reports include breed-fit explanations, practical decision checks, a daily routine, adoption questions and checklists for the first month and year.
+- Clearer guidance for planning training, veterinary care and costs, without unverified prices or health-risk estimates.
+- Improved report unlocking and retries. Previously unlocked reports remain available without another credit.
+- Expanded all 15 Premium training paths to seven progressive sessions, preserving your completed sessions and earned progress.
+- See today's training session, plan progress and a Premium preview tailored to your dog and next goal.
+- Meet Dogi, your friendly guide through the quiz, match explanations and your next training goal.
+- Improved quiz readability and resume navigation, visible loading feedback during matching and training saves, and reliable dog-profile removal with Undo.

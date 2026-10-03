@@ -40,6 +40,8 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   final AnalyticsService _analyticsService;
 
   StreamSubscription<List<DogProfile>>? _subscription;
+  List<DogProfile>? _latestDogs;
+  bool _deleteInFlight = false;
 
   Future<void> watchProfiles(String userId) async {
     emit(DogProfileLoading());
@@ -47,16 +49,17 @@ class DogProfileCubit extends Cubit<DogProfileState> {
     await _subscription?.cancel();
 
     _subscription = _watchDogProfiles(userId).listen(
-      (dogs) => emit(
-        DogProfileLoaded(
-          dogs: dogs,
-        ),
-      ),
-      onError: (Object e, _) => emit(
-        DogProfileError(
-          message: e.toString(),
-        ),
-      ),
+      (dogs) {
+        _latestDogs = dogs;
+        // Firestore publishes an optimistic local deletion before the server
+        // acknowledges it. Keep the route/profile until deleteDog succeeds.
+        if (!isClosed && !_deleteInFlight) emit(DogProfileLoaded(dogs: dogs));
+      },
+      onError: (Object e, _) {
+        if (!isClosed && !_deleteInFlight) {
+          emit(DogProfileError(message: e.toString()));
+        }
+      },
     );
   }
 
@@ -120,6 +123,11 @@ class DogProfileCubit extends Cubit<DogProfileState> {
 
     switch (result) {
       case Success(value: final dogProfile):
+        if (existingDog == null && !isConsidering) {
+          try {
+            await _analyticsService.logDogAdded(dogId: dogProfile.id);
+          } on Exception catch (_) {}
+        }
         if (photo != null) {
           final uploadResult = await _uploadDogPhoto(
             userId,
@@ -152,7 +160,9 @@ class DogProfileCubit extends Cubit<DogProfileState> {
   }
 
   Future<bool> deleteDog(String userId, String dogId) async {
+    if (isClosed || _deleteInFlight) return false;
     final currentDogs = _dogsFromState();
+    _deleteInFlight = true;
 
     emit(
       DogProfileDeleting(
@@ -161,18 +171,36 @@ class DogProfileCubit extends Cubit<DogProfileState> {
       ),
     );
 
-    final result = await _deleteDogProfile(userId, dogId);
+    Result<void, AppFailure> result;
+    try {
+      result = await _deleteDogProfile(userId, dogId);
+    } on Exception {
+      result = const Failure(ServerFailure('Could not delete the profile.'));
+    }
+    _deleteInFlight = false;
+    if (isClosed) return result is Success<void, AppFailure>;
 
     switch (result) {
       case Success(value: _):
-        return true;
-      case Failure(error: final failure):
         emit(
-          DogProfileError(
-            message: failure.message,
+          DogProfileLoaded(
+            dogs: (_latestDogs ?? currentDogs)
+                .where((dog) => dog.id != dogId)
+                .toList(),
           ),
         );
-
+        return true;
+      case Failure():
+        final latest = _latestDogs ?? currentDogs;
+        emit(
+          DogProfileLoaded(
+            dogs: [
+              ...latest,
+              if (!latest.any((dog) => dog.id == dogId))
+                ...currentDogs.where((dog) => dog.id == dogId),
+            ],
+          ),
+        );
         return false;
     }
   }

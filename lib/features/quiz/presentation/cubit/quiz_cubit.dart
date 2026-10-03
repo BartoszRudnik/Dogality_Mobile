@@ -14,18 +14,30 @@ class QuizCubit extends HydratedCubit<QuizState> {
   Future<void> selectAnswer({
     required String questionId,
     required Object answer,
-  }) async {
+  }) {
+    if (state.status == QuizStatus.completed || isClosed) {
+      return Future<void>.value();
+    }
     if (state.currentIndex == 0) {
-      await analyticsService.logQuizStarted();
+      analyticsService.logQuizStarted().ignore();
     }
 
-    await analyticsService.logQuestionAnswered(
-      questionId: questionId,
-      answer: answer.toString(),
-    );
+    analyticsService
+        .logQuestionAnswered(
+          questionId: questionId,
+        )
+        .ignore();
 
     final updatedAnswers = Map<String, Object>.from(state.userAnswers);
     updatedAnswers[questionId] = answer;
+    analyticsService
+        .logMascotJourney(
+          event: 'profile_completion_changed',
+          source: 'solo_quiz',
+          answeredCount: updatedAnswers.length,
+          totalQuestions: totalQuestions,
+        )
+        .ignore();
 
     final isLastQuestion = state.currentIndex >= totalQuestions - 1;
 
@@ -33,13 +45,9 @@ class QuizCubit extends HydratedCubit<QuizState> {
       emit(
         state.copyWith(
           userAnswers: updatedAnswers,
-          status: QuizStatus.analyzing,
+          status: QuizStatus.completed,
         ),
       );
-
-      await Future<void>.delayed(const Duration(seconds: 2));
-
-      emit(state.copyWith(status: QuizStatus.completed));
     } else {
       emit(
         state.copyWith(
@@ -49,6 +57,7 @@ class QuizCubit extends HydratedCubit<QuizState> {
         ),
       );
     }
+    return Future<void>.value();
   }
 
   void goBack() {
@@ -86,7 +95,12 @@ class QuizCubit extends HydratedCubit<QuizState> {
   @override
   QuizState? fromJson(Map<String, dynamic> json) {
     try {
-      return QuizState.fromMap(json);
+      final restored = QuizState.fromMap(json);
+      // Older clients persisted a decorative analyzing delay. Resume at the
+      // last question instead of leaving that checkpoint on a loading screen.
+      return restored.isAnalyzing || restored.isCompleted
+          ? restored.copyWith(status: QuizStatus.inProgress)
+          : restored;
     } on Exception catch (_) {
       return const QuizState();
     }

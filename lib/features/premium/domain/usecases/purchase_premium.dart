@@ -8,7 +8,7 @@ class PurchasePremium {
 
   final PremiumRepository repository;
 
-  Future<void> call(Package package) {
+  Future<PurchaseResult> call(Package package) {
     return repository.purchase(package);
   }
 }

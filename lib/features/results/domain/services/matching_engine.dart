@@ -2,6 +2,7 @@ import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/features/results/domain/entities/match_result.dart';
 
 class MatchingEngine {
+  static const int scoringVersion = 2;
   static const double _minScore = 10;
   static const double _maxScore = 100;
   static const double _nonPerfectCap = 95;
@@ -305,7 +306,9 @@ class MatchingEngine {
       final byPercentage = b.matchPercentage.compareTo(a.matchPercentage);
       if (byPercentage != 0) return byPercentage;
 
-      final byPerfectCore = b.perfectCoreMatch.toString().compareTo(a.perfectCoreMatch.toString());
+      final byPerfectCore = b.perfectCoreMatch.toString().compareTo(
+        a.perfectCoreMatch.toString(),
+      );
       if (byPerfectCore != 0) return byPerfectCore;
 
       final byExactMatches = b.exactMatches.compareTo(a.exactMatches);
@@ -317,7 +320,8 @@ class MatchingEngine {
       final byPenalty = a.penalty.compareTo(b.penalty);
       if (byPenalty != 0) return byPenalty;
 
-      return a.breed.name.compareTo(b.breed.name);
+      // Ranking must not change when localized breed names change.
+      return a.breed.id.compareTo(b.breed.id);
     });
 
     final strongMatches = scored

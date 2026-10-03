@@ -68,3 +68,20 @@
 ## v1.0.11
 - L'ajout et la modification des profils de chiens, ainsi que l'enregistrement des séances d'éducation terminées, sont plus fiables.
 - La vérification des achats a été améliorée pour l'ajout de chiens supplémentaires et l'accès aux entraînements Premium.
+
+## v1.0.12
+- Les recommandations du quiz familial tiennent mieux compte de votre logement, de votre tolérance au bruit, du temps consacré au toilettage et du rôle souhaité pour votre chien.
+- Des explications plus claires présentent les scores de compatibilité et les races à égalité.
+- Les races à égalité conservent désormais le même ordre lorsque vous changez la langue de l'application.
+- Votre historique de quiz et les scores enregistrés restent inchangés.
+- Des affiches de races à partager repensées avec une mise en page élégante, des scores lisibles et l’identité Dogality.
+
+## v1.0.13
+- Découvrez un aperçu de conseils pratiques avant de débloquer votre rapport.
+- Les nouveaux rapports plus détaillés incluent la compatibilité, des vérifications pratiques, une routine quotidienne, des questions avant l’adoption et des listes pour le premier mois et la première année.
+- Des conseils plus clairs pour prévoir l’éducation, les soins vétérinaires et les dépenses, sans prix ni estimations de risques de santé non vérifiés.
+- Le déblocage des rapports et les nouvelles tentatives sont plus fiables. Les rapports déjà débloqués restent accessibles sans utiliser un autre crédit.
+- Les 15 parcours d’éducation Premium comprennent désormais sept séances progressives, sans perdre vos séances terminées ni votre progression.
+- Retrouvez la séance du jour, l’avancement du parcours et un aperçu Premium adapté à votre chien et au prochain objectif.
+- Découvrez Dogi, votre compagnon pour le quiz, les explications de compatibilité et votre prochain objectif d’éducation.
+- Une meilleure lisibilité et reprise du quiz, des indicateurs pendant le calcul des résultats et l’enregistrement des séances, et une suppression fiable des profils avec Annuler.

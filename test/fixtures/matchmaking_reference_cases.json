@@ -1,0 +1,135 @@
+{
+  "baseAnswers": {
+    "living_space": 3,
+    "activity_level": 3,
+    "experience": 3,
+    "time_commitment": 3,
+    "kids": false,
+    "climate": 3,
+    "barking": 3,
+    "grooming": 3,
+    "trainability_preference": 3,
+    "dog_size": 3,
+    "dog_role": 3,
+    "budget": 3,
+    "hypoallergenic": false
+  },
+  "baseSpecs": {
+    "energy_level": 3,
+    "size": 3,
+    "trainability": 3,
+    "barking_level": 3,
+    "grooming_needs": 3,
+    "cold_tolerance": 3,
+    "heat_tolerance": 3,
+    "kids_friendly": 3,
+    "independence_level": 3,
+    "protectiveness": 3,
+    "hypoallergenic": false
+  },
+  "cases": [
+    {
+      "id": "apartment",
+      "engines": ["solo", "family"],
+      "answers": {"living_space": 1, "dog_size": 2, "activity_level": 2},
+      "preferred": {"energy_level": 2, "size": 2},
+      "lessSuitable": {"energy_level": 5, "size": 5}
+    },
+    {
+      "id": "children",
+      "engines": ["solo", "family"],
+      "answers": {"kids": true},
+      "preferred": {"kids_friendly": 5},
+      "lessSuitable": {"kids_friendly": 1},
+      "excluded": true
+    },
+    {
+      "id": "allergy_filter",
+      "engines": ["solo", "family"],
+      "answers": {"hypoallergenic": true},
+      "preferred": {"hypoallergenic": true},
+      "lessSuitable": {"hypoallergenic": false},
+      "excluded": true
+    },
+    {
+      "id": "hot_climate",
+      "engines": ["solo", "family"],
+      "answers": {"climate": 1},
+      "preferred": {"cold_tolerance": 2, "heat_tolerance": 5},
+      "lessSuitable": {"cold_tolerance": 5, "heat_tolerance": 2}
+    },
+    {
+      "id": "temperate_climate",
+      "engines": ["solo", "family"],
+      "answers": {"climate": 3},
+      "preferred": {"cold_tolerance": 3, "heat_tolerance": 3},
+      "lessSuitable": {"cold_tolerance": 1, "heat_tolerance": 1},
+      "soloTie": true
+    },
+    {
+      "id": "cold_climate",
+      "engines": ["solo", "family"],
+      "answers": {"climate": 5},
+      "preferred": {"cold_tolerance": 5, "heat_tolerance": 2},
+      "lessSuitable": {"cold_tolerance": 2, "heat_tolerance": 5}
+    },
+    {
+      "id": "time_alone",
+      "engines": ["solo", "family"],
+      "answers": {"time_commitment": 5},
+      "preferred": {"independence_level": 5},
+      "lessSuitable": {"independence_level": 1}
+    },
+    {
+      "id": "quiet_household",
+      "engines": ["solo", "family"],
+      "answers": {"barking": 1},
+      "preferred": {"barking_level": 1},
+      "lessSuitable": {"barking_level": 5}
+    },
+    {
+      "id": "noise_tolerant_household",
+      "engines": ["family"],
+      "answers": {"barking": 5},
+      "preferred": {"barking_level": 3},
+      "lessSuitable": {"barking_level": 5},
+      "notWorse": true
+    },
+    {
+      "id": "low_grooming_time",
+      "engines": ["solo", "family"],
+      "answers": {"grooming": 1},
+      "preferred": {"grooming_needs": 1},
+      "lessSuitable": {"grooming_needs": 5}
+    },
+    {
+      "id": "ample_grooming_time",
+      "engines": ["family"],
+      "answers": {"grooming": 5},
+      "preferred": {"grooming_needs": 3},
+      "lessSuitable": {"grooming_needs": 5},
+      "notWorse": true
+    },
+    {
+      "id": "first_time_owner",
+      "engines": ["solo", "family"],
+      "answers": {"experience": 1},
+      "preferred": {"trainability": 5},
+      "lessSuitable": {"trainability": 1}
+    },
+    {
+      "id": "guardian_role",
+      "engines": ["solo", "family"],
+      "answers": {"dog_role": 5},
+      "preferred": {"protectiveness": 5, "kids_friendly": 3},
+      "lessSuitable": {"protectiveness": 1, "kids_friendly": 5}
+    },
+    {
+      "id": "companion_role",
+      "engines": ["solo", "family"],
+      "answers": {"dog_role": 1},
+      "preferred": {"protectiveness": 1},
+      "lessSuitable": {"protectiveness": 5}
+    }
+  ]
+}

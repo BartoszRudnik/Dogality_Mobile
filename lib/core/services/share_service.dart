@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/breed_share_photo.dart';
+import 'package:dogality/core/services/breed_share_poster.dart';
 import 'package:dogality/features/quiz/domain/entities/breed.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -50,24 +53,47 @@ class ShareService {
     try {
       final deepLink = 'https://dogality-2c71d.web.app/breed/${breed.id}';
       final copy = context.l10n;
-      final shareText = [
-        copy.shareBreedResultText(deepLink),
-        if (matchPercentage > 0) copy.shareCompatibility(matchPercentage),
-      ].join('\n');
+      final shareText = matchPercentage > 0
+          ? '${copy.shareBreedResultText(deepLink)}\n${copy.shareCompatibility(matchPercentage)}'
+          : copy.sharePosterBreedText(breed.name, deepLink);
 
+      final directory = await getTemporaryDirectory();
       final photo = await prepareBreedSharePhoto(
         imageUrl: breed.imageUrlEndpoint,
-        destinationDirectory: await getTemporaryDirectory(),
+        destinationDirectory: directory,
       );
+      late final List<int> posterBytes;
+      try {
+        posterBytes = await renderBreedSharePoster(
+          photoBytes: await photo.file.readAsBytes(),
+          breedName: breed.name,
+          eyebrow: matchPercentage > 0
+              ? copy.shareItsAMatch
+              : copy.sharePosterBreedSpotlight,
+          headline: matchPercentage > 0
+              ? copy.shareFoundSoulMutt
+              : copy.sharePosterFindYourMatch,
+          callToAction: copy.sharePosterFindYourMatch,
+          matchLabel: matchPercentage > 0
+              ? copy.shareCompatibility(matchPercentage)
+              : null,
+        );
+      } finally {
+        await photo.file.delete();
+      }
+      final poster = File(
+        '${directory.path}/dogality_poster_${DateTime.now().microsecondsSinceEpoch}.png',
+      );
+      await poster.writeAsBytes(posterBytes, flush: true);
 
       await SharePlus.instance.share(
         ShareParams(
-          files: [XFile(photo.file.path, mimeType: photo.mimeType)],
+          files: [XFile(poster.path, mimeType: 'image/png')],
           text: shareText,
         ),
       );
     } on Object catch (error, stackTrace) {
-      debugPrint('Could not share breed image: $error');
+      debugPrint('Could not share breed poster: $error');
       debugPrintStack(stackTrace: stackTrace);
       if (context.mounted) {
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
