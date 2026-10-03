@@ -42,6 +42,7 @@ class DogDetailsScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final languageCode = Localizations.localeOf(context).languageCode;
+    final lastKnownDog = useRef<DogProfile?>(null);
     final localizedBreed = useFuture(
       useMemoized(
         () => sl<BreedsRepository>().getBreedById(breed.id),
@@ -49,13 +50,18 @@ class DogDetailsScreen extends HookWidget {
       ),
     );
     return BlocSelector<DogProfileCubit, DogProfileState, DogProfile?>(
-      selector: (state) => switch (state) {
-        DogProfileLoaded(:final dogs) ||
-        DogProfileSaving(:final dogs) ||
-        DogProfileDeleting(:final dogs) => dogs.firstWhereOrNull(
-          (dog) => dog.id == dogId,
-        ),
-        _ => null,
+      selector: (state) {
+        final dog = switch (state) {
+          DogProfileLoaded(:final dogs) ||
+          DogProfileSaving(:final dogs) ||
+          DogProfileDeleting(:final dogs) => dogs.firstWhereOrNull(
+            (dog) => dog.id == dogId,
+          ),
+          DogProfileError() => lastKnownDog.value,
+          _ => null,
+        };
+        if (dog != null) lastKnownDog.value = dog;
+        return dog;
       },
       builder: (context, dog) {
         if (dog == null) {
@@ -161,22 +167,15 @@ class _DogDetailsContent extends HookWidget {
                 centerTitle: true,
                 elevation: 0,
                 actions: [
-                  BlocListener<DogProfileCubit, DogProfileState>(
-                    listener: (context, state) {
-                      if (state is DogProfileDeleting) {
-                        Navigator.of(context).pop();
-                      }
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.3),
-                        shape: BoxShape.circle,
-                      ),
-                      child: DogProfileCardMenu(
-                        dog: dog,
-                        iconColor: Colors.white,
-                      ),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      shape: BoxShape.circle,
+                    ),
+                    child: DogProfileCardMenu(
+                      dog: dog,
+                      iconColor: Colors.white,
                     ),
                   ),
                 ],
