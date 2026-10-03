@@ -1,5 +1,8 @@
 # Release candidate 1.13
 
+For the follow-up fixes reported on device build 105, report-v3 compatibility,
+and the updated release gate, see [1.13 smoke-test fixes](release-1-13-smoke-fixes.md).
+
 Code version: `1.0.13+1`. Intended App Store version: `1.13`.
 
 ## Bundle

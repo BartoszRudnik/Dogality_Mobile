@@ -64,7 +64,7 @@ class ResultsScreen extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is ResultsLoading) {
+          if (state is ResultsInitial || state is ResultsLoading) {
             return ScanningRadarPage(
               preferences: [
                 if (userAnswers['living_space'] == 1)

@@ -78,10 +78,10 @@
 
 ## v1.0.13
 - Preview practical ownership guidance before unlocking your report.
-- New reports include breed-fit explanations, the main trade-off, adoption questions and a first-30-days checklist.
+- New, more detailed reports include breed-fit explanations, practical decision checks, a daily routine, adoption questions and checklists for the first month and year.
 - Clearer guidance for planning training, veterinary care and costs, without unverified prices or health-risk estimates.
 - Improved report unlocking and retries. Previously unlocked reports remain available without another credit.
 - Expanded all 15 Premium training paths to seven progressive sessions, preserving your completed sessions and earned progress.
 - See today's training session, plan progress and a Premium preview tailored to your dog and next goal.
 - Meet Dogi, your friendly guide through the quiz, match explanations and your next training goal.
-- Improved quiz readability, scrolling and resume navigation, with steadier guidance when comparing breeds.
+- Improved quiz readability and resume navigation, visible loading feedback during matching and training saves, and reliable dog-profile removal with Undo.

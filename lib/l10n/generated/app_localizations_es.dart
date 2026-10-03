@@ -2990,4 +2990,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mailFeedbackSubject => 'Comentarios — app Dogality';
+
+  @override
+  String get trainingSavingProgress => 'Guardando tu progreso…';
+
+  @override
+  String get trainingSaveFailed =>
+      'No hemos podido guardar tu progreso. Inténtalo de nuevo.';
+
+  @override
+  String get myDogsDeleteFailed =>
+      'No hemos podido eliminar este perfil. Inténtalo de nuevo.';
 }

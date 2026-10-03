@@ -78,10 +78,10 @@
 
 ## v1.0.13
 - Zobacz praktyczny fragment planu opieki przed odblokowaniem raportu.
-- Nowe raporty zawierają wyjaśnienie dopasowania rasy, najważniejszy kompromis, pytania przed adopcją i checklistę pierwszych 30 dni.
+- Nowe, bardziej szczegółowe raporty zawierają wyjaśnienie dopasowania rasy, praktyczne warunki decyzji, codzienną rutynę, pytania przed adopcją oraz checklisty pierwszego miesiąca i roku.
 - Jaśniejsze wskazówki dotyczące treningu, opieki weterynaryjnej i kosztów, bez niezweryfikowanych cen ani szacunków ryzyka zdrowotnego.
 - Ulepszyliśmy odblokowywanie raportów i ponawianie prób. Wcześniej odblokowane raporty pozostają dostępne bez kolejnego kredytu.
 - Rozszerzyliśmy wszystkie 15 ścieżek treningowych Premium do siedmiu stopniowo rozwijanych sesji, zachowując ukończone treningi i zdobyty postęp.
 - Zobacz dzisiejszy trening, postęp w planie i podgląd Premium dopasowany do Twojego psa oraz kolejnego celu.
 - Poznaj Dogi — przyjaznego przewodnika po quizie, wyjaśnieniach dopasowania i kolejnym celu treningowym.
-- Poprawiliśmy czytelność, przewijanie i powrót do pytań po wznowieniu quizu oraz stabilność wskazówek podczas porównywania ras.
+- Poprawiliśmy czytelność i wznawianie quizu, dodaliśmy widoczny feedback podczas dopasowywania i zapisu treningu oraz naprawiliśmy usuwanie profilu psa z opcją Cofnij.
