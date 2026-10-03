@@ -81,5 +81,22 @@ the fixes below.
    repeat the changed report/credit boundary after deployment. Submit to review
    only after these checks, as a separate approved release step.
 
-There has been no production deployment, App Store submission or stricter-rules
-rollout as part of this local implementation.
+## Authorized deployment — 2026-10-03
+
+The owner approved deployment of the two report Functions and merging PR #52.
+`getUnlockedBreedReport` was deployed and verified first, followed by
+`generateBreedReport`; both CLI deployments completed successfully. The final
+production inventory in `dogality-2c71d` confirms both Functions are ACTIVE with
+source hash `d4a0f01d1aefe5647f1a93534efe3790994df765`. Only those two Functions
+changed; the other twenty-one Functions are unchanged. The deployed report
+implementation is included in commit `7382d40` (functional change `cdd60a9`).
+
+Draft App Store version 1.13 What's New was synchronized and read back against
+the five changelogs across all ten configured locale records. Public 1.12 was
+not edited. Build 105 remains the previous candidate and does not contain these
+fixes; the new main merge must produce a newer build for the device acceptance
+checks above. Do not wait for CI completion to hand off the merge.
+
+No Firestore rules, #41 rollout or App Store Review submission was authorized
+or performed. Device checks of the new build and the changed report/credit
+boundary remain required before a separate release submission.
