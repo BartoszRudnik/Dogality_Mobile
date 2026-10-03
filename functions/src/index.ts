@@ -4,7 +4,7 @@ import * as logger from "firebase-functions/logger";
 import {defineSecret} from "firebase-functions/params";
 import {onCall, onRequest, HttpsError} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
-import {GoogleGenerativeAI} from "@google/generative-ai";
+import {GoogleGenerativeAI, Schema} from "@google/generative-ai";
 import breedsData from "./data/breeds_data.json";
 import {
   BackendBreed,
@@ -35,14 +35,20 @@ import {
 import {approvedTrainingSession, hasConfirmedDogPremium} from "./training_catalog";
 import {geminiTextUsageCost} from "./ai_usage_cost";
 import {
-  BREED_REPORT_CONTENT_VERSION,
   buildBreedReportV2Sections,
-  breedReportV2Prompt,
-  parseBreedReportV2,
-  renderBreedReportV2,
   reportContentVersion,
   verifiedBreedReportFacts,
+  versionedBreedReportCacheId,
 } from "./breed_report_v2";
+import {
+  BREED_REPORT_CONTENT_VERSION,
+  BREED_REPORT_MAX_OUTPUT_TOKENS,
+  BREED_REPORT_TRANSLATION_MAX_OUTPUT_TOKENS,
+  BREED_REPORT_RESPONSE_SCHEMA,
+  breedReportV3Prompt,
+  parseBreedReportV3,
+  renderBreedReportV3,
+} from "./breed_report_v3";
 import {finishReservedBreedReport, reserveBreedReportCredit} from
   "./breed_report_entitlement";
 import {
@@ -483,7 +489,8 @@ export const deleteUserAccount = onCall(
 );
 
 
-function getGeminiModel(apiKey: string, maxOutputTokens = 3000, json = false) {
+function getGeminiModel(apiKey: string, maxOutputTokens = 3000, json = false,
+  responseSchema?: Schema) {
   const genAI = new GoogleGenerativeAI(apiKey);
   return genAI.getGenerativeModel({
     model: "gemini-3.1-flash-lite",
@@ -491,6 +498,7 @@ function getGeminiModel(apiKey: string, maxOutputTokens = 3000, json = false) {
       temperature: 0.7,
       maxOutputTokens,
       ...(json ? {responseMimeType: "application/json"} : {}),
+      ...(responseSchema ? {responseSchema} : {}),
     },
   });
 }
@@ -1296,8 +1304,7 @@ function breedReportCacheReference({
   const collection = isPersonalized ?
     "personalized_breed_reports" :
     "breed_reports";
-  const versionedId = contentVersion === BREED_REPORT_CONTENT_VERSION ?
-    `${reportId}__v${BREED_REPORT_CONTENT_VERSION}` : reportId;
+  const versionedId = versionedBreedReportCacheId(reportId, contentVersion);
   return db.collection(collection).doc(localizedCacheId(versionedId, locale));
 }
 
@@ -1446,7 +1453,8 @@ async function ensureUnlockedBreedReportLocale({
       apiKey,
       contentType: "breed report",
       contentVersion: reportContentVersion(unlocked),
-      maxOutputTokens: 3000,
+      maxOutputTokens: reportContentVersion(unlocked) >= 3 ?
+        BREED_REPORT_TRANSLATION_MAX_OUTPUT_TOKENS : 3000,
     });
     const saved = await db.runTransaction(async (tx) => {
       const [currentUnlockSnap, currentCacheSnap] = await Promise.all([
@@ -1719,12 +1727,13 @@ export const generateBreedReport = onCall(
 
         if (!markdown) {
           logger.info("Breed report locale cache miss", {breedId, locale});
-          const model = getGeminiModel(geminiApiKey.value(), 2800, true);
-          const result = await model.generateContent(breedReportV2Prompt({
+          const model = getGeminiModel(geminiApiKey.value(), BREED_REPORT_MAX_OUTPUT_TOKENS,
+            true, BREED_REPORT_RESPONSE_SCHEMA);
+          const result = await model.generateContent(breedReportV3Prompt({
             facts,
             profileSummary: profile ? reportProfileSummary(profile, false) : undefined,
             language: languageName(locale),
-          })).catch((error) => {
+          }), {timeout: 45000}).catch((error) => {
             logger.error("Breed report generation failed", {breedId, locale, error});
             throw new HttpsError("internal", "AI generation failed.", {
               reason: "BREED_REPORT_GENERATION_FAILED",
@@ -1739,20 +1748,20 @@ export const generateBreedReport = onCall(
           });
           let sections;
           try {
-            const generated = parseBreedReportV2(result.response.text());
-            sections = buildBreedReportV2Sections({
+            const generated = parseBreedReportV3(result.response.text());
+            sections = {...generated, ...buildBreedReportV2Sections({
               generated,
               facts,
               profileAnswers: profile?.answers,
               locale,
-            });
+            })};
           } catch (error) {
             logger.error("Invalid breed report structure", {breedId, locale, error});
             throw new HttpsError("internal", "AI report format failed.", {
               reason: "BREED_REPORT_INVALID_FORMAT",
             });
           }
-          markdown = renderBreedReportV2({sections, locale});
+          markdown = renderBreedReportV3({sections, locale});
           reportData = {
             ...reportData,
             reportId,
