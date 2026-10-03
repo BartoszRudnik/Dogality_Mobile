@@ -7,7 +7,11 @@ class BreedReport {
   factory BreedReport.fromJson(Map<String, dynamic> json) {
     return BreedReport(
       markdownContent: json['markdown'] as String? ?? '',
-      contentVersion: json['contentVersion'] == 2 ? 2 : 1,
+      contentVersion: switch (json['contentVersion']) {
+        2 => 2,
+        3 => 3,
+        _ => 1,
+      },
     );
   }
 

@@ -329,13 +329,13 @@ function checklist(items: string[]): string {
   return items.map((item) => `- [ ] ${item}`).join("\n");
 }
 
-export function renderBreedReportV2({
+export function breedReportV2Blocks({
   sections,
   locale,
 }: {
   sections: BreedReportV2Sections;
   locale: SupportedContentLocale;
-}): string {
+}): string[] {
   const t = labels[locale];
   return [
     `## ${t.why}\n${bullets(sections.whyFits)}`,
@@ -347,10 +347,22 @@ export function renderBreedReportV2({
     `## ${t.costs}\n${t.costNote}`,
     `## ${t.health}\n${t.healthNote}`,
     `*${t.sourceNote}*`,
-  ].join("\n\n");
+  ];
+}
+
+export function renderBreedReportV2(args: {
+  sections: BreedReportV2Sections;
+  locale: SupportedContentLocale;
+}): string {
+  return breedReportV2Blocks(args).join("\n\n");
 }
 
 export function reportContentVersion(data: Record<string, unknown> | undefined): number {
-  return data?.contentVersion === BREED_REPORT_CONTENT_VERSION ?
-    BREED_REPORT_CONTENT_VERSION : 1;
+  return data?.contentVersion === 2 || data?.contentVersion === 3 ?
+    data.contentVersion : 1;
+}
+
+export function versionedBreedReportCacheId(reportId: string, contentVersion: number): string {
+  return contentVersion === 2 || contentVersion === 3 ?
+    `${reportId}__v${contentVersion}` : reportId;
 }

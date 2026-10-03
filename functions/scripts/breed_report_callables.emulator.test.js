@@ -59,9 +59,9 @@ async function call(name, data, token) {
   return body.result;
 }
 
-test("shared v2 cache saves AI cost but never grants another user access", async () => {
-  await db.collection("breed_reports").doc("maltese__v2").set({
-    contentVersion: 2,
+test("shared v3 cache saves AI cost but never grants another user access", async () => {
+  await db.collection("breed_reports").doc("maltese__v3").set({
+    contentVersion: 3,
     markdown: "## Verified cached report",
     markdownByLocale: {en: "## Verified cached report"},
   });
@@ -71,12 +71,12 @@ test("shared v2 cache saves AI cost but never grants another user access", async
 
   const unlocked = await call("generateBreedReport", request, owner.token);
   assert.equal(unlocked.source, "cache");
-  assert.equal(unlocked.report.contentVersion, 2);
+  assert.equal(unlocked.report.contentVersion, 3);
   assert.equal((await owner.userRef.get()).data().wallet.report_credits, 0);
   for (const locale of ["es", "fr", "de", "pl"]) {
     assert.equal(
       (await db.collection("breed_reports")
-        .doc(`maltese__v2__${locale}`).get()).exists,
+        .doc(`maltese__v3__${locale}`).get()).exists,
       false,
       `purchase should not eagerly create ${locale} content`,
     );
@@ -96,8 +96,8 @@ test("shared v2 cache saves AI cost but never grants another user access", async
   assert.equal(replay.source, "unlocked_cache");
   assert.equal((await owner.userRef.get()).data().wallet.report_credits, 0);
 
-  await db.collection("breed_reports").doc("maltese__v2__es").set({
-    contentVersion: 2,
+  await db.collection("breed_reports").doc("maltese__v3__es").set({
+    contentVersion: 3,
     markdownByLocale: {es: "## Informe existente"},
   });
   const spanish = await call("getUnlockedBreedReport", {
@@ -120,8 +120,8 @@ test("localized insight wording does not fragment the structured profile cache",
     .update(JSON.stringify(identity)).digest("hex").slice(0, 24);
   const reportId = `maltese_profile_v1_${hash}`;
   await db.collection("personalized_breed_reports")
-    .doc(`${reportId}__v2`).set({
-      contentVersion: 2,
+    .doc(`${reportId}__v3`).set({
+      contentVersion: 3,
       markdown: "## Shared structured report",
       markdownByLocale: {en: "## Shared structured report"},
     });
@@ -171,6 +171,24 @@ test("a legacy paid report remains readable through generateBreedReport", async 
   }, owner.token);
   assert.equal(response.report.contentVersion, 1);
   assert.equal(response.report.markdown, "# My original report");
+  assert.equal((await owner.userRef.get()).data().wallet.report_credits, 0);
+});
+
+test("owned v2 stays intact and uses its v2 locale cache without a new charge", async () => {
+  const owner = await createUser(0);
+  await owner.userRef.collection("unlocked_reports").doc("maltese").set({
+    breedId: "maltese", reportId: "maltese", contentVersion: 2,
+    markdown: "## My original v2 plan", markdownByLocale: {en: "## My original v2 plan"},
+  });
+  await db.collection("breed_reports").doc("maltese__v2__pl").set({
+    contentVersion: 2, markdownByLocale: {pl: "## Mój istniejący plan"},
+  });
+  const opened = await call("generateBreedReport", {breedId: "maltese", locale: "en"}, owner.token);
+  assert.equal(opened.report.contentVersion, 2);
+  assert.equal(opened.report.markdown, "## My original v2 plan");
+  const translated = await call("getUnlockedBreedReport", {breedId: "maltese", locale: "pl"}, owner.token);
+  assert.equal(translated.report.contentVersion, 2);
+  assert.equal(translated.report.markdown, "## Mój istniejący plan");
   assert.equal((await owner.userRef.get()).data().wallet.report_credits, 0);
 });
 
