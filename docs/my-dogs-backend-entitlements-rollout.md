@@ -115,3 +115,30 @@ The rest of the Flutter suite covers resume/progress and deletion/Undo behavior.
 Do not run a whole-project deployment or force a minimum app version as part
 of this PR preparation. The branch is technically testable independently of
 the decision to activate the stricter production contract.
+
+## Activation approval — 2026-10-04
+
+The owner approved the final transition for **iOS only** after public 1.13.
+Production Remote Config template **7** sets `min_version_ios` to **1.0.11**
+for all iOS clients; Android and other parameters remain unchanged. Compatible
+1.0.11+ clients already use profile callables and include training `planId`.
+This supersedes the draft gate above, not its warning about failed/offline
+Remote Config fetches: incompatible clients that bypass the update check can
+still receive permission/validation errors after activation.
+
+Fresh predeployment checks passed: `flutter analyze`, **219 Flutter tests**,
+**30 My Dogs hardening tests**, and **5 Family Quiz rules tests**. An isolated
+production QA account also passed **16 assertions** covering callable profile
+save/edit, free/Premium training, replay/concurrency, quota enforcement,
+Considering conversion, photo metadata, and owner deletion. The temporary
+account and all its Firestore documents were removed. The test used an existing
+registered App Check debug provider and a short-lived server entitlement fixture;
+it does not establish physical-device attestation, actual photo uploads, or
+StoreKit purchase/restore behavior.
+
+The active rules, all 23 Function configurations, Remote Config, and the previous
+training Function source were exported before deployment. Activate only
+`completeDogTrainingSession`, verify it with isolated production QA while retaining
+the previous rules, then deploy Firestore rules separately and repeat QA. Record
+deployment/readback evidence on PR #41. No report Function, Storage rules,
+Android threshold, App Store submission, or new app version belongs to this step.
