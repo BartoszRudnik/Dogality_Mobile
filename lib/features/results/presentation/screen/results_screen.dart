@@ -23,9 +23,14 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResultsScreen extends StatelessWidget {
-  const ResultsScreen({this.userAnswers = const {}, super.key});
+  const ResultsScreen({
+    this.userAnswers = const {},
+    this.minimumLoadingDuration = Duration.zero,
+    super.key,
+  });
 
   final Map<String, Object> userAnswers;
+  final Duration minimumLoadingDuration;
 
   static const _topMatchComparisonThreshold = 7;
 
@@ -88,7 +93,10 @@ class ResultsScreen extends StatelessWidget {
                     actionLabel: context.l10n.tryAgain,
                     onTap: () => context
                         .read<ResultsCubit>()
-                        .calculateResults(userAnswers)
+                        .calculateResults(
+                          userAnswers,
+                          minimumLoadingDuration: minimumLoadingDuration,
+                        )
                         .ignore(),
                   ),
                 ),

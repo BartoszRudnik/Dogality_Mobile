@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/quiz/presentation/page/scanning_rade_page.dart';
 import 'package:dogality/features/quiz_session_history/domain/repositories/quiz_session_history_repository.dart';
+import 'package:dogality/features/results/domain/entities/match_result.dart';
 import 'package:dogality/features/results/domain/usecases/calculate_match_usecase.dart';
 import 'package:dogality/features/results/presentation/cubit/results_cubit.dart';
 import 'package:dogality/features/results/presentation/page/results_page.dart';
@@ -86,20 +89,29 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump();
     verify(() => calculate(userAnswers: answers)).called(1);
-    expect(find.byType(ScanningRadarPage), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
-  testWidgets('reduced motion starts after first paint with no timed wait', (
-    tester,
-  ) async {
-    await open(tester, reduceMotion: true);
     expect(find.byType(ScanningRadarPage), findsOneWidget);
-    verify(() => calculate(userAnswers: answers)).called(1);
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1999));
+    expect(find.byType(ScanningRadarPage), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1));
     expect(find.byType(ScanningRadarPage), findsNothing);
-    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'reduced motion starts work immediately and keeps readable feedback',
+    (
+      tester,
+    ) async {
+      await open(tester, reduceMotion: true);
+      expect(find.byType(ScanningRadarPage), findsOneWidget);
+      verify(() => calculate(userAnswers: answers)).called(1);
+      await tester.pump(const Duration(milliseconds: 1999));
+      expect(find.byType(ScanningRadarPage), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(find.byType(ScanningRadarPage), findsNothing);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets(
     'leaving during entrance does not start an abandoned calculation',
     (tester) async {
@@ -107,6 +119,59 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
       verifyNever(() => calculate(userAnswers: answers));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('slow matching adds no extra delay after calculation finishes', (
+    tester,
+  ) async {
+    final pending = Completer<List<MatchResult>>();
+    when(
+      () => calculate(userAnswers: answers),
+    ).thenAnswer((_) => pending.future);
+    await open(tester, reduceMotion: true);
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.byType(ScanningRadarPage), findsOneWidget);
+    pending.complete([]);
+    await tester.pump();
+    expect(find.byType(ScanningRadarPage), findsNothing);
+    verify(() => calculate(userAnswers: answers)).called(1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('retry also shows feedback for at least two seconds', (
+    tester,
+  ) async {
+    await open(tester, reduceMotion: true);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byType(ScanningRadarPage), findsNothing);
+    final strings = AppLocalizations.of(
+      tester.element(find.byType(ResultsPage)),
+    );
+    await tester.tap(find.text(strings.tryAgain));
+    await tester.pump();
+    expect(find.byType(ScanningRadarPage), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1999));
+    expect(find.byType(ScanningRadarPage), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1));
+    expect(find.byType(ScanningRadarPage), findsNothing);
+    verify(() => calculate(userAnswers: answers)).called(2);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'leaving during the minimum hold cancels the presentation timer',
+    (
+      tester,
+    ) async {
+      await open(tester, reduceMotion: true);
+      expect(find.byType(ScanningRadarPage), findsOneWidget);
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.byType(ResultsPage), findsNothing);
+      verify(() => calculate(userAnswers: answers)).called(1);
       expect(tester.takeException(), isNull);
     },
   );
