@@ -55,8 +55,9 @@ test("existing completed session IDs remain valid while new days require Premium
 });
 
 test("forged IDs and mismatched plans or categories cannot earn progress", () => {
-  assert.equal(approvedTrainingSession("not_a_real_session", "recall"), null);
-  assert.equal(approvedTrainingSession("recall_001", "leash"), null);
+  assert.equal(approvedTrainingSession("not_a_real_session", "recall", "recall_basic"), null);
+  assert.equal(approvedTrainingSession("recall_001", "leash", "recall_basic"), null);
+  assert.equal(approvedTrainingSession("recall_001", "recall"), null);
   assert.equal(approvedTrainingSession("recall_001", "recall", "focus_basic"), null);
   assert.deepEqual(approvedTrainingSession("recall_001", "recall", "recall_basic"), {
     planId: "recall_basic",
@@ -65,7 +66,7 @@ test("forged IDs and mismatched plans or categories cannot earn progress", () =>
     sessionId: "recall_001",
     prerequisiteIds: [],
   });
-  assert.equal(approvedTrainingSession("greetings_001", "behavior")?.isFree, false);
+  assert.equal(approvedTrainingSession("greetings_001", "behavior", "calm_greetings")?.isFree, false);
 });
 
 test("new Premium days require the earlier session IDs in their plan", () => {
