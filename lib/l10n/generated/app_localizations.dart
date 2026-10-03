@@ -5070,6 +5070,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Feedback — Dogality app'**
   String get mailFeedbackSubject;
+
+  /// No description provided for @trainingSavingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your progress…'**
+  String get trainingSavingProgress;
+
+  /// No description provided for @trainingSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t save your progress. Please try again.'**
+  String get trainingSaveFailed;
+
+  /// No description provided for @myDogsDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t delete this profile. Please try again.'**
+  String get myDogsDeleteFailed;
 }
 
 class _AppLocalizationsDelegate
