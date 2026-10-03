@@ -3,6 +3,10 @@ const assert = require("node:assert/strict");
 const admin = require("firebase-admin");
 const {initializeApp: initializeClientApp, deleteApp} = require("firebase/app");
 const {getAuth, connectAuthEmulator, signInAnonymously} = require("firebase/auth");
+const {
+  getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc,
+  updateDoc, deleteDoc, serverTimestamp,
+} = require("firebase/firestore");
 
 const projectId = "demo-dogality-dog-callables";
 admin.initializeApp({projectId});
@@ -43,8 +47,8 @@ async function expectCode(action, code) {
   await assert.rejects(action, (error) => error.code === code);
 }
 
-async function call(name, data) {
-  const idToken = await auth.currentUser.getIdToken();
+async function call(name, data, clientAuth = auth) {
+  const idToken = await clientAuth.currentUser.getIdToken();
   // The Functions emulator decodes, but does not verify, this test-only App
   // Check token. Production verifies genuine App Check tokens separately.
   const appCheck = [
@@ -135,13 +139,51 @@ test("confirmed Premium allows a second dog and Considering conversion", async (
 });
 
 test("training callable rejects forged sessions and paid plan without Premium", async () => {
+  const catalog = require("../lib/data/training_catalog.json");
+  const free = catalog.plans.find((plan) => plan.isFree);
+  assert.ok(free);
   await expectCode(
     () => call("completeDogTrainingSession", {
       dogId: firstDogId, sessionId: "forged_123", planCategory: "recall",
     }),
     "invalid-argument"
   );
-  const catalog = require("../lib/data/training_catalog.json");
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId, sessionId: free.sessions[0],
+    }),
+    "invalid-argument"
+  );
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: free.sessions[0],
+      planCategory: free.category,
+    }),
+    "invalid-argument"
+  );
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: firstDogId,
+      sessionId: free.sessions[0],
+      planCategory: free.category,
+      planId: "another_plan",
+    }),
+    "invalid-argument"
+  );
+  const trainingConsidering = await call("saveMyDogProfile", {
+    requestId: "callable_training_considering_123",
+    profile: profile(true),
+  });
+  await expectCode(
+    () => call("completeDogTrainingSession", {
+      dogId: trainingConsidering.dogId,
+      sessionId: free.sessions[0],
+      planCategory: free.category,
+      planId: free.id,
+    }),
+    "permission-denied"
+  );
   const paid = catalog.plans.find((plan) => !plan.isFree);
   assert.ok(paid);
   await expectCode(
@@ -183,6 +225,30 @@ test("Premium allows paid training, and retry earns no further XP", async () => 
   assert.ok(first.xpGained > 0);
   assert.equal(retry.xpGained, 0);
   assert.equal(retry.newXp, first.newXp);
+});
+
+test("simultaneous completion requests award XP only once", async () => {
+  const catalog = require("../lib/data/training_catalog.json");
+  const free = catalog.plans.find((plan) => plan.isFree);
+  await call("completeDogTrainingSession", {
+    dogId: firstDogId, sessionId: free.sessions[0],
+    planCategory: free.category, planId: free.id,
+  });
+  const payload = {
+    dogId: firstDogId,
+    sessionId: free.sessions[1],
+    planCategory: free.category,
+    planId: free.id,
+  };
+  const results = await Promise.all([
+    call("completeDogTrainingSession", payload),
+    call("completeDogTrainingSession", payload),
+  ]);
+  assert.equal(results.filter((result) => result.xpGained > 0).length, 1);
+  assert.equal(results.filter((result) => result.xpGained === 0).length, 1);
+  const dog = await db.collection("users").doc(uid).collection("dogs")
+    .doc(firstDogId).get();
+  assert.equal(dog.data().completedSessionIds.filter((id) => id === payload.sessionId).length, 1);
 });
 
 test("new Premium days cannot skip earlier sessions", async () => {
@@ -227,4 +293,80 @@ test("legacy out-of-order completion keeps XP and allows the missing day", async
   assert.ok(fourth.xpGained > 0);
   const saved = (await dogRef.get()).data();
   for (const id of oldIds) assert.ok(saved.completedSessionIds.includes(id));
+});
+
+test("1.13 contract: save, edit, photo, training, retry and delete under strict rules", async () => {
+  const app = initializeClientApp(
+    {projectId, apiKey: "demo-key", appId: "demo-app"}, "compatible-113",
+  );
+  const clientAuth = getAuth(app);
+  connectAuthEmulator(clientAuth, `http://${authHost}`, {disableWarnings: true});
+  const firestore = getFirestore(app);
+  const [host, port] = process.env.FIRESTORE_EMULATOR_HOST.split(":");
+  connectFirestoreEmulator(firestore, host, Number(port));
+  try {
+    const credential = await signInAnonymously(clientAuth);
+    const owner = credential.user.uid;
+    await db.collection("users").doc(owner).set({createdAt: admin.firestore.Timestamp.now()});
+    const payload = {
+      requestId: "compatible_113_first",
+      // Mixed / unknown breed and approximate age use the same shipped contract.
+      profile: {...profile(), breedId: "mixed_breed", approximateAge: "adult"},
+    };
+    const saved = await call("saveMyDogProfile", payload, clientAuth);
+    const replay = await call("saveMyDogProfile", payload, clientAuth);
+    assert.equal(saved.dogId, replay.dogId);
+    assert.equal(replay.replayed, true);
+    const dog = doc(firestore, `users/${owner}/dogs/${saved.dogId}`);
+    assert.equal((await getDoc(dog)).data().approximateAge, "adult");
+
+    // The legacy direct-write flow is intentionally incompatible with #41.
+    await expectCode(() => setDoc(doc(firestore, `users/${owner}/dogs/legacy-dog`), {
+      ...profile(), userId: owner, completedSessionIds: [], xp: 0,
+    }), "permission-denied");
+    await expectCode(() => updateDoc(dog, {name: "Direct edit"}), "permission-denied");
+    await expectCode(() => updateDoc(dog, {xp: 9999}), "permission-denied");
+
+    const photo = {
+      photoUrl: "https://example.test/dog.jpg",
+      photoPath: `users/${owner}/dogs/${saved.dogId}/profile.jpg`,
+      updatedAt: serverTimestamp(),
+    };
+    await updateDoc(dog, photo);
+    const free = require("../lib/data/training_catalog.json").plans.find((plan) => plan.isFree);
+    const completion = {
+      dogId: saved.dogId, sessionId: free.sessions[0],
+      planCategory: free.category, planId: free.id,
+    };
+    const progress = await call("completeDogTrainingSession", completion, clientAuth);
+    assert.ok(progress.xpGained > 0);
+    const retry = await call("completeDogTrainingSession", completion, clientAuth);
+    assert.equal(retry.xpGained, 0);
+    assert.equal(retry.newXp, progress.newXp);
+
+    // Check that editing through Admin SDK preserves already-earned progress/photo.
+    await call("saveMyDogProfile", {
+      requestId: "compatible_113_edit", dogId: saved.dogId,
+      profile: {...payload.profile, name: "Luna II"},
+    }, clientAuth);
+    const edited = (await getDoc(dog)).data();
+    assert.equal(edited.name, "Luna II");
+    assert.equal(edited.photoUrl, photo.photoUrl);
+    assert.equal(edited.xp, progress.newXp);
+    assert.deepEqual(edited.completedSessionIds, [completion.sessionId]);
+
+    await deleteDoc(dog);
+    assert.equal((await getDoc(dog)).exists(), false);
+  } finally {
+    await deleteApp(app);
+  }
+});
+
+test("old completion without planId is rejected without altering saved progress", async () => {
+  const dogRef = db.collection("users").doc(uid).collection("dogs").doc(firstDogId);
+  const before = (await dogRef.get()).data();
+  await expectCode(() => call("completeDogTrainingSession", {
+    dogId: firstDogId, sessionId: "recall_001", planCategory: "recall",
+  }), "invalid-argument");
+  assert.deepEqual((await dogRef.get()).data(), before);
 });

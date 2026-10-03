@@ -108,6 +108,19 @@ test("two concurrent requests cannot both claim the free dog slot", async () => 
   assert.equal(docs.size, 1);
 });
 
+test("two concurrent retries with one request ID create only one dog", async () => {
+  const uid = await user();
+  const payload = request("same_request_parallel_123");
+  const results = await Promise.all([
+    saveDogProfile(db, uid, payload),
+    saveDogProfile(db, uid, payload),
+  ]);
+  assert.equal(results[0].dogId, results[1].dogId);
+  assert.equal(results.filter((result) => result.replayed).length, 1);
+  const dogs = await db.collection("users").doc(uid).collection("dogs").get();
+  assert.equal(dogs.size, 1);
+});
+
 test("editing an owned profile preserves backend progress without Premium", async () => {
   const uid = await user();
   const first = await saveDogProfile(db, uid, request("edit_first_1234"));
