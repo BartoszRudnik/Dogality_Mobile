@@ -98,6 +98,8 @@ class AddDogBottomSheetStep1 extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             SegmentedButton<bool>(
+              expandedInsets: EdgeInsets.zero,
+              showSelectedIcon: false,
               style: ButtonStyle(
                 foregroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.selected)

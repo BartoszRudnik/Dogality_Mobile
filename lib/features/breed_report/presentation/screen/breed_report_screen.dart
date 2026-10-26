@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/core/services/review_service.dart';
@@ -39,56 +40,58 @@ class _BreedReportScreenState extends State<BreedReportScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            expandedHeight: 250,
-            pinned: true,
-            iconTheme: const IconThemeData(color: Colors.white),
-            backgroundColor: AppColors.secondary,
-            flexibleSpace: FlexibleSpaceBar(
-              title: Text(
-                widget.breed.name,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  shadows: [
-                    const Shadow(color: Colors.black54, blurRadius: 8),
+      body: DogalityContent(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              expandedHeight: 250,
+              pinned: true,
+              iconTheme: const IconThemeData(color: Colors.white),
+              backgroundColor: AppColors.secondary,
+              flexibleSpace: FlexibleSpaceBar(
+                title: Text(
+                  widget.breed.name,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    shadows: [
+                      const Shadow(color: Colors.black54, blurRadius: 8),
+                    ],
+                  ),
+                ),
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    DogImage(imageUrl: widget.breed.imageUrlEndpoint),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Colors.transparent, Colors.black87],
+                          stops: [0.6, 1.0],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
-              background: Stack(
-                fit: StackFit.expand,
-                children: [
-                  DogImage(imageUrl: widget.breed.imageUrlEndpoint),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Colors.transparent, Colors.black87],
-                        stops: [0.6, 1.0],
-                      ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.all(16),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    DogalityMarkdownViewer(
+                      content: widget.report.markdownContent,
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 40),
+                  ],
+                ),
               ),
             ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  DogalityMarkdownViewer(
-                    content: widget.report.markdownContent,
-                  ),
-                  const SizedBox(height: 40),
-                ],
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
       floatingActionButton: PDFExportButton(
         markdownContent: widget.report.markdownContent,

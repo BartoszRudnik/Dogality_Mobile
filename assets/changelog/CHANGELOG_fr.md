@@ -85,3 +85,9 @@
 - Retrouvez la séance du jour, l’avancement du parcours et un aperçu Premium adapté à votre chien et au prochain objectif.
 - Découvrez Dogi, votre compagnon pour le quiz, les explications de compatibilité et votre prochain objectif d’éducation.
 - Une meilleure lisibilité et reprise du quiz, des indicateurs pendant le calcul des résultats et l’enregistrement des séances, et une suppression fiable des profils avec Annuler.
+
+## v1.0.14
+- Ajout de la prise en charge de l’**iPhone Duo** sur l’écran extérieur et sur l’écran déplié, en mode portrait ou paysage.
+- La navigation et la présentation s’adaptent à l’espace disponible pour parcourir plus facilement les races et les profils de chiens sur un grand écran.
+- Les questionnaires, comparaisons, rapports, formulaires et séances d’entraînement conservent leur état lorsque vous pliez, dépliez ou faites pivoter l’appareil.
+- Amélioration de la lisibilité avec du texte agrandi et de l’utilisation dans les fenêtres basses et larges.

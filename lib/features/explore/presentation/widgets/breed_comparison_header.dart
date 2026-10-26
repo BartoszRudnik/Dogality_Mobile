@@ -25,11 +25,15 @@ class BreedComparisonHeader extends StatelessWidget {
       ),
       child: Column(
         children: [
-          DogImage(
-            borderRadius: BorderRadius.circular(16),
-            imageUrl: breed.imageUrlEndpoint,
-            height: 120,
-            width: 120,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 120),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: DogImage(
+                borderRadius: BorderRadius.circular(16),
+                imageUrl: breed.imageUrlEndpoint,
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           Text(

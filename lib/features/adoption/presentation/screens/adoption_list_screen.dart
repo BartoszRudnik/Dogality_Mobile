@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/features/adoption/domain/entities/adoption_filter.dart';
 import 'package:dogality/features/adoption/presentation/cubit/adoption_filter_cubit.dart';
 import 'package:dogality/features/adoption/presentation/cubit/adoption_list_cubit.dart';
@@ -81,11 +82,10 @@ class AdoptionListScreen extends StatelessWidget {
                     child: RefreshIndicator(
                       onRefresh: () =>
                           context.read<AdoptionListCubit>().refresh(),
-                      child: ListView.separated(
-                        padding: const EdgeInsets.all(16),
+                      child: AdaptiveCardList(
+                        key: const PageStorageKey('adoption-offers'),
                         itemCount:
                             state.offers.length + (state.isLoadingMore ? 1 : 0),
-                        separatorBuilder: (_, _) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           if (index == state.offers.length) {
                             return const Center(

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/storage_service.dart';
 import 'package:dogality/features/breed_report/presentation/widget/benefit_row.dart';
@@ -362,205 +363,208 @@ class PaywallPage extends HookWidget {
 
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0.3,
-              child: Image.network(
-                'https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=800&q=80',
-                fit: BoxFit.cover,
+      body: DogalityContent(
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Opacity(
+                opacity: 0.3,
+                child: Image.network(
+                  'https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=800&q=80',
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.close, color: Colors.white),
-                    onPressed: () => Navigator.of(context).pop(false),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    isComparison
-                        ? l10n.paywallUnlockComparison
-                        : l10n.paywallUnlockPlan,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+            SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.close, color: Colors.white),
+                      onPressed: () => Navigator.of(context).pop(false),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    isComparison
-                        ? l10n.paywallComparisonOneCredit
-                        : l10n.paywallOneTimeCredits,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.white60,
-                    ),
-                  ),
-                  if (reportPreview != null) ...[
-                    const SizedBox(height: 20),
-                    _ReportPreviewCard(preview: reportPreview!),
-                  ],
-                  if (comparisonPreview != null) ...[
-                    const SizedBox(height: 20),
-                    _ComparisonPreviewCard(preview: comparisonPreview!),
-                  ],
-                  const SizedBox(height: 24),
-                  BenefitRow(
-                    text: isComparison
-                        ? l10n.paywallComparisonBenefitVerdict
-                        : l10n.paywallPlanBenefitFit,
-                  ),
-                  BenefitRow(
-                    text: isComparison
-                        ? l10n.paywallComparisonBenefitNeeds
-                        : l10n.paywallPlanBenefitGuidance,
-                  ),
-                  BenefitRow(
-                    text: isComparison
-                        ? l10n.paywallComparisonBenefitTradeoffs
-                        : l10n.paywallPlanBenefitChecklist,
-                  ),
-                  const SizedBox(height: 28),
-                  if (isLoading.value)
-                    _PurchaseProgressCard(
-                      progress: purchaseProgress.value,
-                      preparesComparison: isComparison,
-                    )
-                  else if (pendingPurchase.value != null)
-                    PendingCreditConfirmationCard(onRecheck: recheckCredits)
-                  else if (isLoadingOfferings.value)
-                    const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
+                    const SizedBox(height: 16),
+                    Text(
+                      isComparison
+                          ? l10n.paywallUnlockComparison
+                          : l10n.paywallUnlockPlan,
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
                       ),
-                    )
-                  else if (hasOfferingsError.value)
-                    OfferingsErrorCard(onRetry: fetchOfferings)
-                  else if (packagesReady) ...[
-                    if (starterPackage.value != null)
-                      PackageCard(
-                        title: l10n.paywallStarterPack,
-                        subtitle: l10n.paywallStarterSubtitle,
-                        priceString:
-                            starterPackage.value!.storeProduct.priceString,
-                        unitPriceString: l10n.paywallPerReport(
-                          starterUnitPrice!,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      isComparison
+                          ? l10n.paywallComparisonOneCredit
+                          : l10n.paywallOneTimeCredits,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white60,
+                      ),
+                    ),
+                    if (reportPreview != null) ...[
+                      const SizedBox(height: 20),
+                      _ReportPreviewCard(preview: reportPreview!),
+                    ],
+                    if (comparisonPreview != null) ...[
+                      const SizedBox(height: 20),
+                      _ComparisonPreviewCard(preview: comparisonPreview!),
+                    ],
+                    const SizedBox(height: 24),
+                    BenefitRow(
+                      text: isComparison
+                          ? l10n.paywallComparisonBenefitVerdict
+                          : l10n.paywallPlanBenefitFit,
+                    ),
+                    BenefitRow(
+                      text: isComparison
+                          ? l10n.paywallComparisonBenefitNeeds
+                          : l10n.paywallPlanBenefitGuidance,
+                    ),
+                    BenefitRow(
+                      text: isComparison
+                          ? l10n.paywallComparisonBenefitTradeoffs
+                          : l10n.paywallPlanBenefitChecklist,
+                    ),
+                    const SizedBox(height: 28),
+                    if (isLoading.value)
+                      _PurchaseProgressCard(
+                        progress: purchaseProgress.value,
+                        preparesComparison: isComparison,
+                      )
+                    else if (pendingPurchase.value != null)
+                      PendingCreditConfirmationCard(onRecheck: recheckCredits)
+                    else if (isLoadingOfferings.value)
+                      const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
                         ),
-                        isSelected:
-                            selectedPackage.value == starterPackage.value,
-                        onTap: () => selectPackage(starterPackage.value!),
+                      )
+                    else if (hasOfferingsError.value)
+                      OfferingsErrorCard(onRetry: fetchOfferings)
+                    else if (packagesReady) ...[
+                      if (starterPackage.value != null)
+                        PackageCard(
+                          title: l10n.paywallStarterPack,
+                          subtitle: l10n.paywallStarterSubtitle,
+                          priceString:
+                              starterPackage.value!.storeProduct.priceString,
+                          unitPriceString: l10n.paywallPerReport(
+                            starterUnitPrice!,
+                          ),
+                          isSelected:
+                              selectedPackage.value == starterPackage.value,
+                          onTap: () => selectPackage(starterPackage.value!),
+                        ),
+                      const SizedBox(height: 12),
+                      if (decisionPackage.value != null)
+                        PackageCard(
+                          title: l10n.paywallDecisionPack,
+                          subtitle: l10n.paywallDecisionSubtitle,
+                          priceString:
+                              decisionPackage.value!.storeProduct.priceString,
+                          unitPriceString: l10n.paywallPerReport(
+                            decisionUnitPrice!,
+                          ),
+                          savingsText: decisionSavings,
+                          isSelected:
+                              selectedPackage.value == decisionPackage.value,
+                          badge: l10n.paywallBestValue,
+                          onTap: () => selectPackage(decisionPackage.value!),
+                        ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: selectedPackage.value == null
+                              ? null
+                              : purchase,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            disabledBackgroundColor: AppColors.primary
+                                .withValues(
+                                  alpha: 0.4,
+                                ),
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            selectedPackage.value != null
+                                ? l10n.paywallBuyFor(
+                                    selectedPackage
+                                        .value!
+                                        .storeProduct
+                                        .priceString,
+                                  )
+                                : l10n.paywallSelectPack,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
                       ),
+                    ],
+                    const SizedBox(height: 16),
+                    Center(
+                      child: Text(
+                        l10n.paywallCreditsNeverExpire,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: Colors.white38,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                     const SizedBox(height: 12),
-                    if (decisionPackage.value != null)
-                      PackageCard(
-                        title: l10n.paywallDecisionPack,
-                        subtitle: l10n.paywallDecisionSubtitle,
-                        priceString:
-                            decisionPackage.value!.storeProduct.priceString,
-                        unitPriceString: l10n.paywallPerReport(
-                          decisionUnitPrice!,
-                        ),
-                        savingsText: decisionSavings,
-                        isSelected:
-                            selectedPackage.value == decisionPackage.value,
-                        badge: l10n.paywallBestValue,
-                        onTap: () => selectPackage(decisionPackage.value!),
-                      ),
-                    const SizedBox(height: 20),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: selectedPackage.value == null
-                            ? null
-                            : purchase,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          disabledBackgroundColor: AppColors.primary.withValues(
-                            alpha: 0.4,
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Text(
-                          selectedPackage.value != null
-                              ? l10n.paywallBuyFor(
-                                  selectedPackage
-                                      .value!
-                                      .storeProduct
-                                      .priceString,
-                                )
-                              : l10n.paywallSelectPack,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                    Center(
+                      child: RichText(
+                        textAlign: TextAlign.center,
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: l10n.termsOfService,
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () async {
+                                  await _launchUrl(
+                                    'https://bartoszrudnik.github.io/dogality/terms_of_service',
+                                    context,
+                                  );
+                                },
+                            ),
+                            TextSpan(text: l10n.paywallTermsConnector),
+                            TextSpan(
+                              text: l10n.privacyPolicy,
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () async {
+                                  await _launchUrl(
+                                    'https://bartoszrudnik.github.io/dogality/privacy_policy',
+                                    context,
+                                  );
+                                },
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ],
-                  const SizedBox(height: 16),
-                  Center(
-                    child: Text(
-                      l10n.paywallCreditsNeverExpire,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.white38,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Center(
-                    child: RichText(
-                      textAlign: TextAlign.center,
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: l10n.termsOfService,
-                            style: const TextStyle(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () async {
-                                await _launchUrl(
-                                  'https://bartoszrudnik.github.io/dogality/terms_of_service',
-                                  context,
-                                );
-                              },
-                          ),
-                          TextSpan(text: l10n.paywallTermsConnector),
-                          TextSpan(
-                            text: l10n.privacyPolicy,
-                            style: const TextStyle(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () async {
-                                await _launchUrl(
-                                  'https://bartoszrudnik.github.io/dogality/privacy_policy',
-                                  context,
-                                );
-                              },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

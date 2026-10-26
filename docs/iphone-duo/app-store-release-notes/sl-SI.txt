@@ -1,0 +1,5 @@
+Dogality je pripravljen za iPhone Duo!
+• Aplikacijo uporabljajte na zunanjem in razprtem zaslonu, pokončno ali ležeče.
+• Raziskujte pasme psov v postavitvi, ki se prilagaja razpoložljivemu prostoru.
+• Nadaljujte kviz, branje poročila in načrtovanje skrbi za psa, ko se velikost zaslona spremeni.
+• Izboljšali smo berljivost pri večjem besedilu.

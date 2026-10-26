@@ -11,6 +11,7 @@ class BreedDetailsAppBar extends StatelessWidget {
     required this.breed,
     required this.matchPercentage,
     this.dominantColor,
+    this.expandedHeight = 350,
     this.heroTag,
     super.key,
   });
@@ -18,6 +19,7 @@ class BreedDetailsAppBar extends StatelessWidget {
   final Breed breed;
   final int matchPercentage;
   final Color? dominantColor;
+  final double expandedHeight;
   final String? heroTag;
 
   @override
@@ -25,7 +27,7 @@ class BreedDetailsAppBar extends StatelessWidget {
     final theme = Theme.of(context);
 
     return SliverAppBar(
-      expandedHeight: 350,
+      expandedHeight: expandedHeight,
       pinned: true,
       backgroundColor: AppColors.secondary,
       leading: IconButton(
@@ -85,6 +87,9 @@ class BreedDetailsAppBar extends StatelessWidget {
             DogImage(
               imageUrl: breed.imageUrlEndpoint,
               heroTag: heroTag,
+              fit: MediaQuery.sizeOf(context).width >= 600
+                  ? BoxFit.contain
+                  : BoxFit.cover,
               cacheWidth: MediaQuery.sizeOf(context).width,
             ),
             DecoratedBox(

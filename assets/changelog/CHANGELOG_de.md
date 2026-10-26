@@ -85,3 +85,9 @@
 - Sieh die heutige Trainingseinheit, deinen Planfortschritt und eine Premium-Vorschau passend zu deinem Hund und dem nächsten Ziel.
 - Lerne Dogi kennen: deinen Begleiter durch das Quiz, die Match-Erklärungen und dein nächstes Trainingsziel.
 - Bessere Lesbarkeit und Wiederaufnahme des Quiz, sichtbare Ladeanzeigen beim Berechnen der Ergebnisse und Speichern des Trainings sowie zuverlässiges Löschen von Profilen mit Rückgängig-Option.
+
+## v1.0.14
+- Neu: Unterstützung für **iPhone Duo** auf dem äußeren und dem aufgeklappten Display, im Hoch- und Querformat.
+- Navigation und Bildschirmaufbau passen sich dem verfügbaren Platz an. So lassen sich Rassen und Hundeprofile auf dem größeren Display leichter entdecken.
+- Quiz, Vergleiche, Berichte, Formulare und Trainingseinheiten behalten ihren Stand beim Zu- und Aufklappen oder Drehen des Geräts.
+- Verbesserte Lesbarkeit bei größerer Schrift und einfachere Bedienung in niedrigen und breiten Fenstern.

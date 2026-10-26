@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/widgets/family_quiz_lobby_footer.dart';
@@ -19,7 +20,9 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
       builder: (context, state) {
         if (state is! FamilyQuizSessionLobby) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: DogalityContent(
+              child: Center(child: CircularProgressIndicator()),
+            ),
           );
         }
 
@@ -42,221 +45,239 @@ class FamilyQuizLobbyScreen extends StatelessWidget {
             isSoloHost: isSoloHost,
             canStartQuiz: state.canStartQuiz,
           ),
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 220),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SizedBox(height: 16),
-                        FamilyQuizSessionCodeCard(code: session.code),
-                        if (isHost) ...[
-                          const SizedBox(height: 12),
-                          OutlinedButton.icon(
-                            onPressed: () async {
-                              await sl<ShareService>().shareFamilyQuizInvite(
-                                context: context,
-                                sessionCode: session.code,
-                              );
-                            },
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.primary,
-                              side: const BorderSide(color: AppColors.primary),
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                            icon: const Icon(Icons.share_rounded),
-                            label: Text(
-                              context.l10n.familyQuizInviteFamily,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          OutlinedButton.icon(
-                            onPressed: isUpdatingJoining
-                                ? null
-                                : () => session.joiningClosed
-                                      ? context
-                                            .read<FamilyQuizSessionCubit>()
-                                            .reopenJoining()
-                                      : context
-                                            .read<FamilyQuizSessionCubit>()
-                                            .closeJoining(),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: session.joiningClosed
-                                  ? AppColors.primary
-                                  : Colors.black87,
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                            icon: isUpdatingJoining
-                                ? const SizedBox(
-                                    width: 18,
-                                    height: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Icon(
-                                    session.joiningClosed
-                                        ? Icons.lock_open_rounded
-                                        : Icons.lock_outline_rounded,
-                                  ),
-                            label: Text(
-                              isUpdatingJoining
-                                  ? (session.joiningClosed
-                                        ? context
-                                              .l10n
-                                              .familyQuizReopeningJoining
-                                        : context.l10n.familyQuizClosingJoining)
-                                  : (session.joiningClosed
-                                        ? context.l10n.familyQuizReopenJoining
-                                        : context.l10n.familyQuizCloseJoining),
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 12,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isExpiringSoon
-                                ? const Color(0xFFFFE0B2)
-                                : AppColors.primary.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: isExpiringSoon
-                                  ? const Color(0xFFFFCC80)
-                                  : AppColors.primary.withValues(alpha: 0.18),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.schedule_rounded,
-                                size: 18,
-                                color: isExpiringSoon
-                                    ? const Color(0xFF8A5A00)
-                                    : AppColors.primary,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  expiryMessage,
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: isExpiringSoon
-                                            ? const Color(0xFF8A5A00)
-                                            : AppColors.primary,
-                                      ),
+          body: DogalityContent(
+            child: SafeArea(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 220),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const SizedBox(height: 16),
+                          FamilyQuizSessionCodeCard(code: session.code),
+                          if (isHost) ...[
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: () async {
+                                await sl<ShareService>().shareFamilyQuizInvite(
+                                  context: context,
+                                  sessionCode: session.code,
+                                );
+                              },
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.primary,
+                                side: const BorderSide(
+                                  color: AppColors.primary,
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 16,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        _FamilyQuizResultTimingCard(
-                          isHost: isHost,
-                          joiningClosed: session.joiningClosed,
-                          participantCount: session.participants.length,
-                        ),
-                        if (isSoloHost) ...[
+                              icon: const Icon(Icons.share_rounded),
+                              label: Text(
+                                context.l10n.familyQuizInviteFamily,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            OutlinedButton.icon(
+                              onPressed: isUpdatingJoining
+                                  ? null
+                                  : () => session.joiningClosed
+                                        ? context
+                                              .read<FamilyQuizSessionCubit>()
+                                              .reopenJoining()
+                                        : context
+                                              .read<FamilyQuizSessionCubit>()
+                                              .closeJoining(),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: session.joiningClosed
+                                    ? AppColors.primary
+                                    : Colors.black87,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                              ),
+                              icon: isUpdatingJoining
+                                  ? const SizedBox(
+                                      width: 18,
+                                      height: 18,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : Icon(
+                                      session.joiningClosed
+                                          ? Icons.lock_open_rounded
+                                          : Icons.lock_outline_rounded,
+                                    ),
+                              label: Text(
+                                isUpdatingJoining
+                                    ? (session.joiningClosed
+                                          ? context
+                                                .l10n
+                                                .familyQuizReopeningJoining
+                                          : context
+                                                .l10n
+                                                .familyQuizClosingJoining)
+                                    : (session.joiningClosed
+                                          ? context.l10n.familyQuizReopenJoining
+                                          : context
+                                                .l10n
+                                                .familyQuizCloseJoining),
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: 12),
-                          FamilyQuizSoloHostWarningBanner(
-                            sessionCode: session.code,
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isExpiringSoon
+                                  ? const Color(0xFFFFE0B2)
+                                  : AppColors.primary.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: isExpiringSoon
+                                    ? const Color(0xFFFFCC80)
+                                    : AppColors.primary.withValues(alpha: 0.18),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.schedule_rounded,
+                                  size: 18,
+                                  color: isExpiringSoon
+                                      ? const Color(0xFF8A5A00)
+                                      : AppColors.primary,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    expiryMessage,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          color: isExpiringSoon
+                                              ? const Color(0xFF8A5A00)
+                                              : AppColors.primary,
+                                        ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          _FamilyQuizResultTimingCard(
+                            isHost: isHost,
+                            joiningClosed: session.joiningClosed,
+                            participantCount: session.participants.length,
+                          ),
+                          if (isSoloHost) ...[
+                            const SizedBox(height: 12),
+                            FamilyQuizSoloHostWarningBanner(
+                              sessionCode: session.code,
+                            ),
+                          ],
+                          const SizedBox(height: 24),
+                          Text(
+                            context.l10n.familyQuizParticipantsCount(
+                              session.participants.length,
+                            ),
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey[600],
+                                ),
+                          ),
+                          const SizedBox(height: 12),
+                          ListView.separated(
+                            itemCount: session.participants.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 12),
+                            itemBuilder: (context, index) {
+                              final participant = session.participants[index];
+                              return FamilyQuizParticipantTile(
+                                participant: participant,
+                                isMe: participant.id == state.participantId,
+                                onRemove:
+                                    isHost &&
+                                        participant.id != state.participantId
+                                    ? () async {
+                                        final shouldRemove = await showDialog<bool>(
+                                          context: context,
+                                          builder: (dialogContext) => AlertDialog(
+                                            title: Text(
+                                              context.l10n
+                                                  .familyQuizRemoveParticipantTitle(
+                                                    participant.displayName,
+                                                  ),
+                                            ),
+                                            content: Text(
+                                              context
+                                                  .l10n
+                                                  .familyQuizRemoveParticipantDescription,
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.of(
+                                                  dialogContext,
+                                                ).pop(false),
+                                                child: Text(
+                                                  context.l10n.cancel,
+                                                ),
+                                              ),
+                                              FilledButton(
+                                                onPressed: () => Navigator.of(
+                                                  dialogContext,
+                                                ).pop(true),
+                                                child: Text(
+                                                  context.l10n.myDogsRemove,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                        if (shouldRemove == true &&
+                                            context.mounted) {
+                                          await context
+                                              .read<FamilyQuizSessionCubit>()
+                                              .removeParticipant(
+                                                participant.id,
+                                              );
+                                        }
+                                      }
+                                    : null,
+                              );
+                            },
                           ),
                         ],
-                        const SizedBox(height: 24),
-                        Text(
-                          context.l10n.familyQuizParticipantsCount(
-                            session.participants.length,
-                          ),
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Colors.grey[600],
-                              ),
-                        ),
-                        const SizedBox(height: 12),
-                        ListView.separated(
-                          itemCount: session.participants.length,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: 12),
-                          itemBuilder: (context, index) {
-                            final participant = session.participants[index];
-                            return FamilyQuizParticipantTile(
-                              participant: participant,
-                              isMe: participant.id == state.participantId,
-                              onRemove:
-                                  isHost &&
-                                      participant.id != state.participantId
-                                  ? () async {
-                                      final shouldRemove = await showDialog<bool>(
-                                        context: context,
-                                        builder: (dialogContext) => AlertDialog(
-                                          title: Text(
-                                            context.l10n
-                                                .familyQuizRemoveParticipantTitle(
-                                                  participant.displayName,
-                                                ),
-                                          ),
-                                          content: Text(
-                                            context
-                                                .l10n
-                                                .familyQuizRemoveParticipantDescription,
-                                          ),
-                                          actions: [
-                                            TextButton(
-                                              onPressed: () => Navigator.of(
-                                                dialogContext,
-                                              ).pop(false),
-                                              child: Text(context.l10n.cancel),
-                                            ),
-                                            FilledButton(
-                                              onPressed: () => Navigator.of(
-                                                dialogContext,
-                                              ).pop(true),
-                                              child: Text(
-                                                context.l10n.myDogsRemove,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                      if (shouldRemove == true &&
-                                          context.mounted) {
-                                        await context
-                                            .read<FamilyQuizSessionCubit>()
-                                            .removeParticipant(participant.id);
-                                      }
-                                    }
-                                  : null,
-                            );
-                          },
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
         );
