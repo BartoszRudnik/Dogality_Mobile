@@ -105,119 +105,123 @@ class BreedDetailsScreen extends HookWidget {
 
     return Scaffold(
       backgroundColor: backgroundColor,
-      body: LayoutBuilder(
-        builder: (context, viewport) {
-          final wide = viewport.maxWidth >= DogalityLayout.detailsBreakpoint;
-          return CustomScrollView(
-            slivers: [
-              BreedDetailsAppBar(
-                breed: breed,
-                matchPercentage: matchPercentage,
-                dominantColor: dominantColor.value,
-                heroTag: heroTag,
-                expandedHeight: wide ? kToolbarHeight : 350,
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: LayoutBuilder(
-                    builder: (context, area) {
-                      final summaryWidth = wide
-                          ? (area.maxWidth - 24) * 0.38
-                          : area.maxWidth;
-                      final contentWidth = wide
-                          ? area.maxWidth - summaryWidth - 24
-                          : area.maxWidth;
-                      return Wrap(
-                        spacing: 24,
-                        runSpacing: 32,
-                        children: [
-                          SizedBox(
-                            width: summaryWidth,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (wide) ...[
-                                  AspectRatio(
-                                    aspectRatio: 4 / 3,
-                                    child: DogImage(
-                                      imageUrl: breed.imageUrlEndpoint,
-                                      fit: BoxFit.contain,
-                                      useHero: false,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
-                                ],
-                                HeaderSection(
-                                  breed: breed,
-                                  matchPercentage: matchPercentage,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width: contentWidth,
-                            child: DogalityContent(
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: LayoutBuilder(
+          builder: (context, viewport) {
+            final wide = viewport.maxWidth >= DogalityLayout.detailsBreakpoint;
+            return CustomScrollView(
+              slivers: [
+                BreedDetailsAppBar(
+                  breed: breed,
+                  matchPercentage: matchPercentage,
+                  dominantColor: dominantColor.value,
+                  heroTag: heroTag,
+                  expandedHeight: wide ? kToolbarHeight : 350,
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: LayoutBuilder(
+                      builder: (context, area) {
+                        final summaryWidth = wide
+                            ? (area.maxWidth - 24) * 0.38
+                            : area.maxWidth;
+                        final contentWidth = wide
+                            ? area.maxWidth - summaryWidth - 24
+                            : area.maxWidth;
+                        return Wrap(
+                          spacing: 24,
+                          runSpacing: 32,
+                          children: [
+                            SizedBox(
+                              width: summaryWidth,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  StatsSection(breed: breed),
-                                  const SizedBox(height: 32),
-                                  Text(
-                                    context.l10n.breedDetailsPersonalityNeeds,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.headlineSmall,
-                                  ),
-                                  const SizedBox(height: 16),
-                                  TagsWrap(breed: breed),
-                                  const SizedBox(height: 16),
-                                  GenerateReportCard(
+                                  if (wide) ...[
+                                    AspectRatio(
+                                      aspectRatio: 4 / 3,
+                                      child: DogImage(
+                                        imageUrl: breed.imageUrlEndpoint,
+                                        fit: BoxFit.contain,
+                                        useHero: false,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 24),
+                                  ],
+                                  HeaderSection(
                                     breed: breed,
-                                    paywallSource: analyticsSource,
+                                    matchPercentage: matchPercentage,
                                   ),
-                                  const SizedBox(height: 16),
-                                  Text(
-                                    context
-                                        .l10n
-                                        .breedDetailsEssentialStarterPack,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.headlineSmall,
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    context.l10n
-                                        .breedDetailsStarterPackDescription(
-                                          breed.name,
-                                        ),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                          color:
-                                              Theme.of(context).brightness ==
-                                                  Brightness.dark
-                                              ? AppColors.textDarkSecondary
-                                              : AppColors.textLightSecondary,
-                                        ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  AffiliateSection(breed: breed),
-                                  const SizedBox(height: 50),
                                 ],
                               ),
                             ),
-                          ),
-                        ],
-                      );
-                    },
+                            SizedBox(
+                              width: contentWidth,
+                              child: DogalityContent(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    StatsSection(breed: breed),
+                                    const SizedBox(height: 32),
+                                    Text(
+                                      context.l10n.breedDetailsPersonalityNeeds,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.headlineSmall,
+                                    ),
+                                    const SizedBox(height: 16),
+                                    TagsWrap(breed: breed),
+                                    const SizedBox(height: 16),
+                                    GenerateReportCard(
+                                      breed: breed,
+                                      paywallSource: analyticsSource,
+                                    ),
+                                    const SizedBox(height: 16),
+                                    Text(
+                                      context
+                                          .l10n
+                                          .breedDetailsEssentialStarterPack,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.headlineSmall,
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      context.l10n
+                                          .breedDetailsStarterPackDescription(
+                                            breed.name,
+                                          ),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color:
+                                                Theme.of(context).brightness ==
+                                                    Brightness.dark
+                                                ? AppColors.textDarkSecondary
+                                                : AppColors.textLightSecondary,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 16),
+                                    AffiliateSection(breed: breed),
+                                    const SizedBox(height: 50),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
       floatingActionButton: BreedDetailsFAB(
         breed: breed,

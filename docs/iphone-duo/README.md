@@ -53,7 +53,7 @@ Każdy krok sprawdza rzeczywiste wymiary okna i błędy Fluttera. `verify_screen
 
 ## Granice weryfikacji
 
-242 testy Fluttera przeszły; analiza, formatowanie i składnia skryptów są poprawne. Sprawdzono pięć języków, oba motywy, tekst 100%/200%, granice nawigacji i małą wysokość. Testy zmiany rozmiaru kontrolują zachowanie odpowiedzi, formularza, wyszukiwania, przewinięcia, porównania i raportu oraz pojedyncze wykonanie zapisu treningu.
+243 testy Fluttera przeszły; analiza, formatowanie i składnia skryptów są poprawne. Sprawdzono pięć języków, oba motywy, tekst 100%/200%, granice nawigacji i małą wysokość. Testy zmiany rozmiaru kontrolują zachowanie odpowiedzi, formularza, wyszukiwania, przewinięcia, porównania i raportu oraz pojedyncze wykonanie zapisu treningu.
 
 Na symulatorze z danymi demonstracyjnymi sprawdzono składanie, rozkładanie, obrót i interakcje po częściowym otwarciu. Tryb dowolnej zmiany rozmiaru Device Hub odrzucił inicjalizację (CoreDeviceError 24001, warunek orientacji); małe okna sprawdzono testami widgetów. Fizyczne Duo, produkcyjne zakupy oraz podpisany build dystrybucyjny 1.14 pozostają do sprawdzenia po Cloud.
 
