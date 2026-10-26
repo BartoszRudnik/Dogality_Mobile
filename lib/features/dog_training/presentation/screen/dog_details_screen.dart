@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/presentation/widgets/visible_once.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/cubit/auth_cubit.dart';
@@ -66,8 +67,10 @@ class DogDetailsScreen extends HookWidget {
       builder: (context, dog) {
         if (dog == null) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
+            body: DogalityContent(
+              child: Center(
+                child: CircularProgressIndicator(),
+              ),
             ),
           );
         }
@@ -117,314 +120,162 @@ class _DogDetailsContent extends HookWidget {
     );
 
     return Scaffold(
-      body: BlocBuilder<DogTrainingCubit, DogTrainingState>(
-        builder: (context, state) {
-          if (state is DogTrainingLoading || state is DogTrainingInitial) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          }
+      body: DogalityContent(
+        child: BlocBuilder<DogTrainingCubit, DogTrainingState>(
+          builder: (context, state) {
+            if (state is DogTrainingLoading || state is DogTrainingInitial) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
 
-          if (state is DogTrainingError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  localizedErrorMessage(context, state.message),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
-          }
-
-          final loaded = state as DogTrainingLoaded;
-          final todaysPlan = loaded.todaysPlan;
-          final nextSession = loaded.nextSession;
-          final nextPremiumPlan = loaded.plans.firstWhereOrNull(
-            (plan) => !plan.isFree && !loaded.isPlanCompleted(plan),
-          );
-          final hasPremiumAccess = context.select<PremiumCubit, bool>(
-            (cubit) => cubit.state.hasAccess,
-          );
-
-          return CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                expandedHeight: 350,
-                pinned: true,
-                backgroundColor: AppColors.secondary,
-                leading: IconButton(
-                  icon: CircleAvatar(
-                    backgroundColor: Colors.black.withValues(alpha: 0.3),
-                    child: const Icon(
-                      Icons.arrow_back_ios_new,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-                centerTitle: true,
-                elevation: 0,
-                actions: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.3),
-                      shape: BoxShape.circle,
-                    ),
-                    child: DogProfileCardMenu(
-                      dog: dog,
-                      iconColor: Colors.white,
-                    ),
-                  ),
-                ],
-                flexibleSpace: FlexibleSpaceBar(
-                  centerTitle: true,
-                  title: Text(
-                    dog.name,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                      shadows: [
-                        Shadow(
-                          color: Colors.black.withValues(alpha: 0.5),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                  ),
-                  background: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      DogProfileCardAvatar(dog: dog),
-                      const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.transparent,
-                              Colors.black87,
-                            ],
-                            stops: [0.6, 1.0],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
+            if (state is DogTrainingError) {
+              return Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        dog.isConsidering
-                            ? context.l10n.trainingConsideringBreed(
-                                breed.name,
-                              )
-                            : context.l10n.trainingAboutDog(dog.name),
-                        style: theme.textTheme.titleLarge,
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    localizedErrorMessage(context, state.message),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              );
+            }
+
+            final loaded = state as DogTrainingLoaded;
+            final todaysPlan = loaded.todaysPlan;
+            final nextSession = loaded.nextSession;
+            final nextPremiumPlan = loaded.plans.firstWhereOrNull(
+              (plan) => !plan.isFree && !loaded.isPlanCompleted(plan),
+            );
+            final hasPremiumAccess = context.select<PremiumCubit, bool>(
+              (cubit) => cubit.state.hasAccess,
+            );
+
+            return CustomScrollView(
+              slivers: [
+                SliverAppBar(
+                  expandedHeight: 350,
+                  pinned: true,
+                  backgroundColor: AppColors.secondary,
+                  leading: IconButton(
+                    icon: CircleAvatar(
+                      backgroundColor: Colors.black.withValues(alpha: 0.3),
+                      child: const Icon(
+                        Icons.arrow_back_ios_new,
+                        color: Colors.white,
+                        size: 20,
                       ),
-                      const SizedBox(height: 12),
-                      DogDetailsHeroSection(
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                  centerTitle: true,
+                  elevation: 0,
+                  actions: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.3),
+                        shape: BoxShape.circle,
+                      ),
+                      child: DogProfileCardMenu(
                         dog: dog,
-                        breed: breed,
+                        iconColor: Colors.white,
                       ),
-                      const SizedBox(height: 24),
-                      Text(
-                        todaysPlan == null
-                            ? context.l10n.myDogsTrainingPlan
-                            : loaded.trainingFocus == null
-                            ? dog.isConsidering
-                                  ? context.l10n.trainingExploreRoutineDays(
-                                      todaysPlan.sessions.length,
-                                    )
-                                  : context.l10n.trainingYourPlanDays(
-                                      todaysPlan.sessions.length,
-                                    )
-                            : dog.isConsidering
-                            ? context.l10n.trainingExploreFocus(
-                                _focusLabel(context, loaded.trainingFocus!),
-                              )
-                            : context.l10n.trainingDogPlanDays(
-                                dog.name,
-                                todaysPlan.sessions.length,
-                                _focusLabel(context, loaded.trainingFocus!),
-                              ),
-                        style: theme.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      if (todaysPlan != null)
-                        TodaysTrainingCard(
-                          hasPremiumAccess: hasPremiumAccess,
-                          plan: todaysPlan,
-                          sessionTitle: nextSession?.title,
-                          day: nextSession?.day,
-                          completedDays: loaded.completedDaysInActivePlan,
-                          isCompleted: loaded.activePlanCompleted,
-                          onTap: () => _openPlanSession(
-                            context: context,
-                            dog: dog,
-                            breed: breed,
-                            plan: todaysPlan,
-                            completedSessionIds: loaded.completedSessionIds,
+                    ),
+                  ],
+                  flexibleSpace: FlexibleSpaceBar(
+                    centerTitle: true,
+                    title: Text(
+                      dog.name,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        shadows: [
+                          Shadow(
+                            color: Colors.black.withValues(alpha: 0.5),
+                            blurRadius: 10,
                           ),
-                          onLockedTap: () async {
-                            final navigator = Navigator.of(context);
-
-                            await sl<AnalyticsService>()
-                                .logMyDogsLockedPlanTapped(
-                                  dogId: dog.id,
-                                  planId: todaysPlan.id,
-                                );
-
-                            final result = await navigator.push<bool>(
-                              MaterialPageRoute<bool>(
-                                builder: (context) => PremiumPaywallPage(
-                                  source: 'training_plan',
-                                  dogName: dog.name,
-                                  nextPlanTitle: todaysPlan.title,
-                                  nextSessionTitle:
-                                      nextSession?.title ??
-                                      todaysPlan.sessions.first.title,
-                                  planDays: todaysPlan.sessions.length,
-                                ),
-                              ),
-                            );
-
-                            if (result == true && context.mounted) {
-                              await _openPlanSession(
-                                context: context,
-                                dog: dog,
-                                breed: breed,
-                                plan: todaysPlan,
-                                completedSessionIds: loaded.completedSessionIds,
-                              );
-                            }
-                          },
-                          isPreview: dog.isConsidering,
-                        )
-                      else
-                        const DogDetailsEmptyTrainingState(),
-
-                      if (loaded.completedFreePlan != null &&
-                          !hasPremiumAccess &&
-                          nextPremiumPlan != null) ...[
-                        const SizedBox(height: 12),
-                        DogiMessage(
-                          mood: DogiMood.happy,
-                          screen: 'dog_details',
-                          contextName: 'premium_discovery',
-                          message: context.l10n.dogiPremium,
-                        ),
-                        const SizedBox(height: 12),
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.l10n.trainingFreePlanCompletedDays(
-                                    dog.name,
-                                    loaded.completedFreePlan!.sessions.length,
-                                  ),
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  context.l10n.trainingKeepMomentum(
-                                    nextPremiumPlan.title,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  context.l10n.trainingUnlockRoutineDays(
-                                    nextPremiumPlan.sessions.length,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                VisibleOnce(
-                                  key: ValueKey(
-                                    'premium-offer-${dog.id}-${nextPremiumPlan.id}',
-                                  ),
-                                  onVisible: () => sl<AnalyticsService>()
-                                      .logPremiumMascotOfferViewed(
-                                        planId: nextPremiumPlan.id,
-                                      )
-                                      .ignore(),
-                                  child: FilledButton(
-                                    onPressed: () async {
-                                      sl<AnalyticsService>()
-                                          .logPremiumMascotOfferTapped(
-                                            planId: nextPremiumPlan.id,
-                                          )
-                                          .ignore();
-                                      sl<AnalyticsService>()
-                                          .logMyDogsLockedPlanTapped(
-                                            dogId: dog.id,
-                                            planId: nextPremiumPlan.id,
-                                          )
-                                          .ignore();
-                                      if (!context.mounted) return;
-                                      await Navigator.of(context).push<bool>(
-                                        MaterialPageRoute<bool>(
-                                          builder: (_) => PremiumPaywallPage(
-                                            source: 'free_plan_completed',
-                                            dogName: dog.name,
-                                            nextPlanTitle:
-                                                nextPremiumPlan.title,
-                                            nextSessionTitle: nextPremiumPlan
-                                                .sessions
-                                                .first
-                                                .title,
-                                            planDays:
-                                                nextPremiumPlan.sessions.length,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                    child: Text(
-                                      context.l10n.trainingUnlockNextPlan,
-                                    ),
-                                  ),
-                                ),
+                        ],
+                      ),
+                    ),
+                    background: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        DogProfileCardAvatar(dog: dog),
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.black87,
                               ],
+                              stops: [0.6, 1.0],
                             ),
                           ),
                         ),
                       ],
-
-                      const SizedBox(height: 24),
-
-                      DogDetailsBadgesSection(dog: dog),
-                      const SizedBox(height: 24),
-                      Text(
-                        dog.isConsidering
-                            ? context.l10n.trainingRoutinesToPreview
-                            : hasPremiumAccess
-                            ? context.l10n.trainingMorePlans
-                            : context.l10n.trainingMorePlansToExplore,
-                        style: theme.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      ...loaded.plans.map(
-                        (plan) => Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: TrainingPlanCard(
+                    ),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          dog.isConsidering
+                              ? context.l10n.trainingConsideringBreed(
+                                  breed.name,
+                                )
+                              : context.l10n.trainingAboutDog(dog.name),
+                          style: theme.textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 12),
+                        DogDetailsHeroSection(
+                          dog: dog,
+                          breed: breed,
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          todaysPlan == null
+                              ? context.l10n.myDogsTrainingPlan
+                              : loaded.trainingFocus == null
+                              ? dog.isConsidering
+                                    ? context.l10n.trainingExploreRoutineDays(
+                                        todaysPlan.sessions.length,
+                                      )
+                                    : context.l10n.trainingYourPlanDays(
+                                        todaysPlan.sessions.length,
+                                      )
+                              : dog.isConsidering
+                              ? context.l10n.trainingExploreFocus(
+                                  _focusLabel(context, loaded.trainingFocus!),
+                                )
+                              : context.l10n.trainingDogPlanDays(
+                                  dog.name,
+                                  todaysPlan.sessions.length,
+                                  _focusLabel(context, loaded.trainingFocus!),
+                                ),
+                          style: theme.textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 12),
+                        if (todaysPlan != null)
+                          TodaysTrainingCard(
                             hasPremiumAccess: hasPremiumAccess,
-                            plan: plan,
-                            completedSessionIds: loaded.completedSessionIds,
+                            plan: todaysPlan,
+                            sessionTitle: nextSession?.title,
+                            day: nextSession?.day,
+                            completedDays: loaded.completedDaysInActivePlan,
+                            isCompleted: loaded.activePlanCompleted,
                             onTap: () => _openPlanSession(
                               context: context,
                               dog: dog,
                               breed: breed,
-                              plan: plan,
+                              plan: todaysPlan,
                               completedSessionIds: loaded.completedSessionIds,
                             ),
                             onLockedTap: () async {
@@ -433,7 +284,7 @@ class _DogDetailsContent extends HookWidget {
                               await sl<AnalyticsService>()
                                   .logMyDogsLockedPlanTapped(
                                     dogId: dog.id,
-                                    planId: plan.id,
+                                    planId: todaysPlan.id,
                                   );
 
                               final result = await navigator.push<bool>(
@@ -441,9 +292,11 @@ class _DogDetailsContent extends HookWidget {
                                   builder: (context) => PremiumPaywallPage(
                                     source: 'training_plan',
                                     dogName: dog.name,
-                                    nextPlanTitle: plan.title,
-                                    nextSessionTitle: plan.sessions.first.title,
-                                    planDays: plan.sessions.length,
+                                    nextPlanTitle: todaysPlan.title,
+                                    nextSessionTitle:
+                                        nextSession?.title ??
+                                        todaysPlan.sessions.first.title,
+                                    planDays: todaysPlan.sessions.length,
                                   ),
                                 ),
                               );
@@ -453,23 +306,178 @@ class _DogDetailsContent extends HookWidget {
                                   context: context,
                                   dog: dog,
                                   breed: breed,
-                                  plan: plan,
+                                  plan: todaysPlan,
                                   completedSessionIds:
                                       loaded.completedSessionIds,
                                 );
                               }
                             },
                             isPreview: dog.isConsidering,
+                          )
+                        else
+                          const DogDetailsEmptyTrainingState(),
+
+                        if (loaded.completedFreePlan != null &&
+                            !hasPremiumAccess &&
+                            nextPremiumPlan != null) ...[
+                          const SizedBox(height: 12),
+                          DogiMessage(
+                            mood: DogiMood.happy,
+                            screen: 'dog_details',
+                            contextName: 'premium_discovery',
+                            message: context.l10n.dogiPremium,
+                          ),
+                          const SizedBox(height: 12),
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    context.l10n.trainingFreePlanCompletedDays(
+                                      dog.name,
+                                      loaded.completedFreePlan!.sessions.length,
+                                    ),
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    context.l10n.trainingKeepMomentum(
+                                      nextPremiumPlan.title,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    context.l10n.trainingUnlockRoutineDays(
+                                      nextPremiumPlan.sessions.length,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  VisibleOnce(
+                                    key: ValueKey(
+                                      'premium-offer-${dog.id}-${nextPremiumPlan.id}',
+                                    ),
+                                    onVisible: () => sl<AnalyticsService>()
+                                        .logPremiumMascotOfferViewed(
+                                          planId: nextPremiumPlan.id,
+                                        )
+                                        .ignore(),
+                                    child: FilledButton(
+                                      onPressed: () async {
+                                        sl<AnalyticsService>()
+                                            .logPremiumMascotOfferTapped(
+                                              planId: nextPremiumPlan.id,
+                                            )
+                                            .ignore();
+                                        sl<AnalyticsService>()
+                                            .logMyDogsLockedPlanTapped(
+                                              dogId: dog.id,
+                                              planId: nextPremiumPlan.id,
+                                            )
+                                            .ignore();
+                                        if (!context.mounted) return;
+                                        await Navigator.of(context).push<bool>(
+                                          MaterialPageRoute<bool>(
+                                            builder: (_) => PremiumPaywallPage(
+                                              source: 'free_plan_completed',
+                                              dogName: dog.name,
+                                              nextPlanTitle:
+                                                  nextPremiumPlan.title,
+                                              nextSessionTitle: nextPremiumPlan
+                                                  .sessions
+                                                  .first
+                                                  .title,
+                                              planDays: nextPremiumPlan
+                                                  .sessions
+                                                  .length,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      child: Text(
+                                        context.l10n.trainingUnlockNextPlan,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+
+                        const SizedBox(height: 24),
+
+                        DogDetailsBadgesSection(dog: dog),
+                        const SizedBox(height: 24),
+                        Text(
+                          dog.isConsidering
+                              ? context.l10n.trainingRoutinesToPreview
+                              : hasPremiumAccess
+                              ? context.l10n.trainingMorePlans
+                              : context.l10n.trainingMorePlansToExplore,
+                          style: theme.textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 12),
+                        ...loaded.plans.map(
+                          (plan) => Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: TrainingPlanCard(
+                              hasPremiumAccess: hasPremiumAccess,
+                              plan: plan,
+                              completedSessionIds: loaded.completedSessionIds,
+                              onTap: () => _openPlanSession(
+                                context: context,
+                                dog: dog,
+                                breed: breed,
+                                plan: plan,
+                                completedSessionIds: loaded.completedSessionIds,
+                              ),
+                              onLockedTap: () async {
+                                final navigator = Navigator.of(context);
+
+                                await sl<AnalyticsService>()
+                                    .logMyDogsLockedPlanTapped(
+                                      dogId: dog.id,
+                                      planId: plan.id,
+                                    );
+
+                                final result = await navigator.push<bool>(
+                                  MaterialPageRoute<bool>(
+                                    builder: (context) => PremiumPaywallPage(
+                                      source: 'training_plan',
+                                      dogName: dog.name,
+                                      nextPlanTitle: plan.title,
+                                      nextSessionTitle:
+                                          plan.sessions.first.title,
+                                      planDays: plan.sessions.length,
+                                    ),
+                                  ),
+                                );
+
+                                if (result == true && context.mounted) {
+                                  await _openPlanSession(
+                                    context: context,
+                                    dog: dog,
+                                    breed: breed,
+                                    plan: plan,
+                                    completedSessionIds:
+                                        loaded.completedSessionIds,
+                                  );
+                                }
+                              },
+                              isPreview: dog.isConsidering,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

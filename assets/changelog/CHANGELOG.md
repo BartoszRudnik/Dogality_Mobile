@@ -85,3 +85,9 @@
 - See today's training session, plan progress and a Premium preview tailored to your dog and next goal.
 - Meet Dogi, your friendly guide through the quiz, match explanations and your next training goal.
 - Improved quiz readability and resume navigation, visible loading feedback during matching and training saves, and reliable dog-profile removal with Undo.
+
+## v1.0.14
+- Added **iPhone Duo** support for the outer and unfolded displays, in portrait and landscape.
+- Navigation and screen layouts adapt to the space available, making breed discovery and dog profiles easier to browse on a larger display.
+- Quizzes, comparisons, reports, forms and training sessions retain their state as you fold, unfold or rotate the device.
+- Improved readability with larger text and usability in short and wide windows.

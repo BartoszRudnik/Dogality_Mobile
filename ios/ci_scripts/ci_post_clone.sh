@@ -2,6 +2,13 @@
 
 set -e
 
+autoload -Uz is-at-least
+DOGALITY_IOS_SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
+if ! is-at-least 27.1 "$DOGALITY_IOS_SDK_VERSION"; then
+  print -u2 "Dogality requires the iOS 27.1 SDK or later for iPhone Duo. Select Xcode 27.1 or later in the workflow."
+  exit 1
+fi
+
 git clone https://github.com/flutter/flutter.git --depth 1 -b stable $HOME/flutter
 
 export PATH="$PATH:$HOME/flutter/bin"
@@ -22,6 +29,8 @@ pod install
 cd ..
 
 flutter build ipa --release \
+  --build-name=1.14 \
+  --build-number="${CI_BUILD_NUMBER:?Missing Xcode Cloud build number}" \
   --obfuscate \
   --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info
 

@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_decision_plan_preview_page.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
@@ -24,17 +25,19 @@ class FamilyQuizResultsScreen extends StatelessWidget {
               title: Text(context.l10n.familyQuizResultsTitle),
               centerTitle: true,
             ),
-            body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.l10n.familyQuizAnalyzing,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
+            body: DogalityContent(
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 16),
+                    Text(
+                      context.l10n.familyQuizAnalyzing,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
               ),
             ),
           );
@@ -75,22 +78,24 @@ class FamilyQuizResultsScreen extends StatelessWidget {
               child: Text(context.l10n.familyQuizStartNew),
             ),
           ),
-          body: FamilyQuizResultsBody(
-            result: result,
-            onViewDecisionPlan: result.participantCount > 1
-                ? () async {
-                    await Navigator.of(context).push<void>(
-                      MaterialPageRoute<void>(
-                        builder: (_) => FamilyDecisionPlanPreviewPage(
-                          result: result,
+          body: DogalityContent(
+            child: FamilyQuizResultsBody(
+              result: result,
+              onViewDecisionPlan: result.participantCount > 1
+                  ? () async {
+                      await Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => FamilyDecisionPlanPreviewPage(
+                            result: result,
+                          ),
+                          settings: const RouteSettings(
+                            name: 'FamilyDecisionPlanPreviewPage',
+                          ),
                         ),
-                        settings: const RouteSettings(
-                          name: 'FamilyDecisionPlanPreviewPage',
-                        ),
-                      ),
-                    );
-                  }
-                : null,
+                      );
+                    }
+                  : null,
+            ),
           ),
         );
       },

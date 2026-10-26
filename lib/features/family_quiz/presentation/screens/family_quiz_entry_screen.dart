@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/auth/presentation/pages/login_page.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
@@ -65,13 +66,15 @@ class FamilyQuizEntryScreen extends HookWidget {
         elevation: 0,
         title: Text(context.l10n.familyQuizTitle),
       ),
-      body: BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
-        builder: (context, state) {
-          if (state is FamilyQuizSessionLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return const _EntryBody();
-        },
+      body: DogalityContent(
+        child: BlocBuilder<FamilyQuizSessionCubit, FamilyQuizSessionState>(
+          builder: (context, state) {
+            if (state is FamilyQuizSessionLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            return const _EntryBody();
+          },
+        ),
       ),
       bottomNavigationBar: const _EntryActionsBar(),
     );

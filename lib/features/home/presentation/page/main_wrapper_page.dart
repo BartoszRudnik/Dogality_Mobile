@@ -6,7 +6,7 @@ import 'package:dogality/features/deep_link/presentation/cubit/deep_link_cubit.d
 import 'package:dogality/features/explore/presentation/page/explore_page.dart';
 import 'package:dogality/features/history/presentation/page/history_page.dart';
 import 'package:dogality/features/home/presentation/page/home_page.dart';
-import 'package:dogality/features/home/presentation/widgets/dogality_bottom_navigation.dart';
+import 'package:dogality/features/home/presentation/widgets/adaptive_navigation_scaffold.dart';
 import 'package:dogality/features/my_dogs/presentation/page/my_dogs_page.dart';
 import 'package:dogality/l10n/l10n.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -78,7 +78,9 @@ class MainWrapperPage extends HookWidget {
         if (didPop) return;
         currentIndex.value = 0;
       },
-      child: Scaffold(
+      child: AdaptiveNavigationScaffold(
+        selectedIndex: currentIndex.value,
+        onDestinationSelected: onItemTapped,
         body: IndexedStack(
           index: currentIndex.value,
           children: List.generate(
@@ -88,10 +90,6 @@ class MainWrapperPage extends HookWidget {
               child: pages[index],
             ),
           ),
-        ),
-        bottomNavigationBar: DogalityBottomNavigation(
-          selectedIndex: currentIndex.value,
-          onDestinationSelected: onItemTapped,
         ),
       ),
     );

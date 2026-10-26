@@ -210,6 +210,7 @@ class AddDogBottomSheet extends HookWidget {
 
     return ConstrainedBox(
       constraints: BoxConstraints(
+        maxWidth: 720,
         maxHeight: MediaQuery.sizeOf(context).height * 0.9,
       ),
       child: Container(
@@ -243,8 +244,10 @@ class AddDogBottomSheet extends HookWidget {
                   horizontal: 20,
                   vertical: 8,
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 16,
+                  runSpacing: 8,
                   children: [
                     Text(
                       existingDog == null

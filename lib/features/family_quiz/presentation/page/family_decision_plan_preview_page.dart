@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_result.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_decision_addendum_page.dart';
@@ -38,7 +39,9 @@ class FamilyDecisionPlanPreviewPage extends HookWidget {
 
     if (topMatch == null) {
       return Scaffold(
-        body: Center(child: Text(context.l10n.familyPlanNoMatch)),
+        body: DogalityContent(
+          child: Center(child: Text(context.l10n.familyPlanNoMatch)),
+        ),
       );
     }
 
@@ -47,14 +50,20 @@ class FamilyDecisionPlanPreviewPage extends HookWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: DogalityContent(
+              child: Center(child: CircularProgressIndicator()),
+            ),
           );
         }
 
         final breed = snapshot.data;
         if (breed == null) {
           return Scaffold(
-            body: Center(child: Text(context.l10n.familyPlanBreedUnavailable)),
+            body: DogalityContent(
+              child: Center(
+                child: Text(context.l10n.familyPlanBreedUnavailable),
+              ),
+            ),
           );
         }
 
@@ -89,140 +98,142 @@ class _FamilyDecisionPlanContent extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.35),
+      body: DogalityContent(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.familyPlanMatch(topMatch.matchPercentage),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    context.l10n.familyPlanBreedCouldWork(breed.name),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: isDark
+                          ? AppColors.textDarkPrimary
+                          : AppColors.secondary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    context.l10n.familyPlanBuiltFrom(result.participantCount),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: isDark
+                          ? AppColors.textDarkSecondary
+                          : AppColors.textLightSecondary,
+                      height: 1.45,
+                    ),
+                  ),
+                  if (topMatch.strengths.isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    Text(
+                      context.l10n.familyPlanWhyWorks,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ...topMatch.strengths
+                        .take(3)
+                        .map(
+                          (reason) => _FamilyPreviewPoint(
+                            icon: Icons.check_circle_outline_rounded,
+                            color: AppColors.success,
+                            text: reason,
+                          ),
+                        ),
+                  ],
+                  if (result.conflicts.isNotEmpty ||
+                      topMatch.warnings.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      context.l10n.familyPlanDiscuss,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ...topMatch.warnings
+                        .take(2)
+                        .map(
+                          (warning) => _FamilyPreviewPoint(
+                            icon: Icons.info_outline_rounded,
+                            color: Colors.orange,
+                            text: warning,
+                          ),
+                        ),
+                    ...result.conflicts
+                        .take(2)
+                        .map(
+                          (conflict) => _FamilyPreviewPoint(
+                            icon: Icons.groups_outlined,
+                            color: Colors.orange,
+                            text: conflict.description,
+                          ),
+                        ),
+                  ],
+                ],
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.familyPlanMatch(topMatch.matchPercentage),
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  context.l10n.familyPlanBreedCouldWork(breed.name),
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: isDark
-                        ? AppColors.textDarkPrimary
-                        : AppColors.secondary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  context.l10n.familyPlanBuiltFrom(result.participantCount),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: isDark
-                        ? AppColors.textDarkSecondary
-                        : AppColors.textLightSecondary,
-                    height: 1.45,
-                  ),
-                ),
-                if (topMatch.strengths.isNotEmpty) ...[
-                  const SizedBox(height: 20),
-                  Text(
-                    context.l10n.familyPlanWhyWorks,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  ...topMatch.strengths
-                      .take(3)
-                      .map(
-                        (reason) => _FamilyPreviewPoint(
-                          icon: Icons.check_circle_outline_rounded,
-                          color: AppColors.success,
-                          text: reason,
-                        ),
-                      ),
-                ],
-                if (result.conflicts.isNotEmpty ||
-                    topMatch.warnings.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  Text(
-                    context.l10n.familyPlanDiscuss,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  ...topMatch.warnings
-                      .take(2)
-                      .map(
-                        (warning) => _FamilyPreviewPoint(
-                          icon: Icons.info_outline_rounded,
-                          color: Colors.orange,
-                          text: warning,
-                        ),
-                      ),
-                  ...result.conflicts
-                      .take(2)
-                      .map(
-                        (conflict) => _FamilyPreviewPoint(
-                          icon: Icons.groups_outlined,
-                          color: Colors.orange,
-                          text: conflict.description,
-                        ),
-                      ),
-                ],
-              ],
+            const SizedBox(height: 16),
+            Text(
+              context.l10n.familyPlanUnlockTitle,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            context.l10n.familyPlanUnlockTitle,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
+            const SizedBox(height: 12),
+            _FamilyPreviewPoint(
+              icon: Icons.balance_rounded,
+              color: AppColors.primary,
+              text: context.l10n.familyPlanBenefitDealBreakers,
             ),
-          ),
-          const SizedBox(height: 12),
-          _FamilyPreviewPoint(
-            icon: Icons.balance_rounded,
-            color: AppColors.primary,
-            text: context.l10n.familyPlanBenefitDealBreakers,
-          ),
-          _FamilyPreviewPoint(
-            icon: Icons.home_outlined,
-            color: AppColors.primary,
-            text: context.l10n.familyPlanBenefitRoutine,
-          ),
-          _FamilyPreviewPoint(
-            icon: Icons.account_balance_wallet_outlined,
-            color: AppColors.primary,
-            text: context.l10n.familyPlanBenefitChecklist,
-          ),
-          const SizedBox(height: 4),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12),
+            _FamilyPreviewPoint(
+              icon: Icons.home_outlined,
+              color: AppColors.primary,
+              text: context.l10n.familyPlanBenefitRoutine,
             ),
-            child: Text(context.l10n.familyPlanFreeMatches),
-          ),
-          const SizedBox(height: 16),
-          _FamilyAddendumCta(
-            breed: breed,
-            sessionId: result.sessionId,
-            result: result,
-          ),
-          const SizedBox(height: 24),
-        ],
+            _FamilyPreviewPoint(
+              icon: Icons.account_balance_wallet_outlined,
+              color: AppColors.primary,
+              text: context.l10n.familyPlanBenefitChecklist,
+            ),
+            const SizedBox(height: 4),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(context.l10n.familyPlanFreeMatches),
+            ),
+            const SizedBox(height: 16),
+            _FamilyAddendumCta(
+              breed: breed,
+              sessionId: result.sessionId,
+              result: result,
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }

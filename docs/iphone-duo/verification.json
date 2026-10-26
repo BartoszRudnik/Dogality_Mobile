@@ -1,0 +1,200 @@
+{
+  "verifiedAt": "2026-10-26T15:19:42.909955+00:00",
+  "status": "implementation_tests_and_app_store_draft_prepared_awaiting_cloud_build_after_merge",
+  "sourceSha256": "4b907939084c8d042c029c0fb4e51e4826887874f717fc4d6b34606be442d96d",
+  "scope": "iPhone Duo adaptation; 25 App Store localizations authorized; no production backend changes; owner submits and publishes",
+  "automated": {
+    "flutterAnalyze": "PASS - No issues found",
+    "flutterTests": {
+      "status": "PASS",
+      "count": 242,
+      "finalRerun": "PASS - 242 after version and in-app changelog changes"
+    },
+    "changedDartFormatting": "PASS - 41 files, no changes",
+    "shellSyntax": "PASS - zsh CI and bash release script",
+    "gitDiffCheck": "PASS",
+    "pythonHelperSyntax": "PASS"
+  },
+  "uiCoverage": {
+    "languages": [
+      "pl",
+      "en",
+      "de",
+      "es",
+      "fr"
+    ],
+    "brightness": [
+      "light",
+      "dark"
+    ],
+    "textScale": [
+      1,
+      2
+    ],
+    "widths": [
+      320,
+      390,
+      599,
+      600,
+      669,
+      840,
+      951
+    ],
+    "shortWindowHeights": [
+      320,
+      390
+    ],
+    "statePreservation": [
+      "navigation subtree lifetime and form input",
+      "quiz answers and question index",
+      "comparison selection, search and scroll",
+      "report state and review request count",
+      "breed details report availability checked only once",
+      "training step and one in-flight save",
+      "open dog form and keyboard insets"
+    ]
+  },
+  "simulator": {
+    "device": "iPhone Duo",
+    "uuid": "BE488CE1-D666-4E39-90C8-27278450BF3E",
+    "runtime": "iOS 27.1 (24A94232)",
+    "evidenceType": "debug capture entrypoint with production screen widgets and local fixtures; no Firebase or RevenueCat",
+    "screenshotsCaptured": 30,
+    "nativeOrientationsObserved": [
+      [
+        1398,
+        2034
+      ],
+      [
+        2034,
+        1398
+      ],
+      [
+        2007,
+        2853
+      ],
+      [
+        2853,
+        2007
+      ]
+    ],
+    "manualQuizContinuity": "Answered question 1; question 2 and one answer persisted through close/open/rotation; could answer question 2 after selecting Partially Open; question 3 showed two answers.",
+    "flutterCaptureErrors": [],
+    "arbitraryResizeMode": "Not completed: Device Hub rejected initialization (CoreDeviceError 24001, orientation precondition), including a retry after selecting Device > Orientation > Portrait. Fold/unfold and rotation are verified; arbitrary dimensions are covered by widget tests."
+  },
+  "assets": {
+    "count": 30,
+    "perLanguage": 6,
+    "format": "PNG RGB, no alpha channel",
+    "dimensions": [
+      [
+        1398,
+        2034
+      ],
+      [
+        2007,
+        2853
+      ],
+      [
+        2853,
+        2007
+      ]
+    ],
+    "visualReview": "All five final contact sheets inspected; full breed names, complete wide-screen photo, readable single-dog card, no error/loading overlays in delivered captures."
+  },
+  "archive": {
+    "CFBundleIdentifier": "com.rudnik.dogality",
+    "CFBundleShortVersionString": "1.0.13",
+    "CFBundleVersion": "2026.10.26",
+    "MinimumOSVersion": "15.6",
+    "DTSDKName": "iphoneos27.1",
+    "DTXcodeBuild": "27A9275",
+    "UIDeviceFamily": [
+      1
+    ],
+    "UISupportedInterfaceOrientations": [
+      "UIInterfaceOrientationPortrait",
+      "UIInterfaceOrientationLandscapeLeft",
+      "UIInterfaceOrientationLandscapeRight"
+    ],
+    "codeSignatureValid": true,
+    "signingAuthorities": [
+      "Apple Development: BARTOSZ PAWEL RUDNIK (L56KAMH4DJ)",
+      "Apple Worldwide Developer Relations Certification Authority",
+      "Apple Root CA"
+    ],
+    "distributionExportAvailable": false,
+    "captureEntrypointSentinelAbsent": true,
+    "sourceSha256": "d43238848fee44225652dfe5392e97fdb62b5549a431fd6f59438ae869998d36",
+    "aotNewerThanDartSources": true,
+    "runnerNewerThanAppDelegate": true,
+    "gitBase": "48491e8de2301afb50ed6b5bd9d9fb231c5b42fc",
+    "archivePath": "/Users/bartoszrudnik/Documents/GitHub/Dogality/build/ios/archive/Runner.xcarchive",
+    "physicalDuoVerified": false,
+    "appStoreStateVerified": false,
+    "exportLimitation": "Local App Store profile does not include the available distribution certificate; Xcode reports No Accounts.",
+    "evidenceScope": "Historical development archive built before the 1.14 version bump; final release is built and signed by Xcode Cloud after merge."
+  },
+  "remainingReleaseChecks": [
+    "Merge implementation to main, then verify successful Xcode Cloud archive/signing and TestFlight processing for version 1.14.",
+    "Verify final Cloud archive SDK >=27.1, minimum iOS 15.6, iPhone device family and three orientations.",
+    "Physical Duo/TestFlight acceptance, purchase/restore and existing paid report access were not exercised by local fixture QA.",
+    "Select the new Cloud build in the prepared draft; owner submits for review and publishes.",
+    "Confirm the Duo badge on the public page after publication."
+  ],
+  "releaseVersion": {
+    "source": "1.0.14+1",
+    "inAppChangelog": "v1.0.14",
+    "appStoreAndCloud": "1.14",
+    "cloudBuildNumber": "CI_BUILD_NUMBER"
+  },
+  "appStoreConnect": {
+    "version": "1.14",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "selectedBuild": null,
+    "localizedReleaseNotes": 25,
+    "uniqueImages": 30,
+    "placements": 150,
+    "reviewNotesVerified": true,
+    "draftRetained": true,
+    "evidence": "app-store-connect-verification.json"
+  },
+  "xcodeCloud": {
+    "workflowId": "D4DB993F-7969-41D8-9CDF-D511E4AA395E",
+    "name": "Upload to Testflight",
+    "enabled": true,
+    "branchStartCondition": {
+      "source": {
+        "isAllMatch": false,
+        "patterns": [
+          {
+            "pattern": "main",
+            "isPrefix": false
+          }
+        ]
+      },
+      "filesAndFoldersRule": null,
+      "autoCancel": true
+    },
+    "containerFilePath": "ios/Runner.xcworkspace",
+    "actions": [
+      {
+        "name": "Archive - iOS",
+        "actionType": "ARCHIVE",
+        "destination": null,
+        "buildDistributionAudience": "APP_STORE_ELIGIBLE",
+        "testConfiguration": null,
+        "scheme": "Runner",
+        "platform": "IOS",
+        "isRequiredToPass": true
+      }
+    ],
+    "xcode": {
+      "id": "31ce63a2-a54f-3e25-b883-dc13290abb7f",
+      "name": "Latest Release",
+      "buildVersion": "27A9275"
+    },
+    "buildTriggeredByThisTask": false,
+    "buildExpectedAfter": "merge to main"
+  }
+}
