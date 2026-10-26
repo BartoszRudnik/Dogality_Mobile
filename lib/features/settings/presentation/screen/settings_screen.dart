@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/core/services/mail_launcher_service.dart';
 import 'package:dogality/features/history/presentation/cubit/breeds_history_cubit.dart';
@@ -42,106 +43,108 @@ class SettingsScreen extends StatelessWidget {
         elevation: 0,
         backgroundColor: Colors.transparent,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          SettingsPageSectionHeader(title: context.l10n.account),
-          const ProfileSection(),
-          SettingsPageSectionHeader(title: context.l10n.appearance),
-          SettingsPageSettingsTile(
-            icon: isDark ? Icons.dark_mode : Icons.light_mode,
-            title: context.l10n.theme,
-            subtitle: _getThemeName(context, themeMode),
-            onTap: () => _showThemePicker(context),
-          ),
-          SettingsPageSettingsTile(
-            icon: Icons.language_rounded,
-            title: context.l10n.language,
-            subtitle: _localeName(
-              context,
-              localeState.effectiveSelectedLocale,
-              isSystemDefault: localeState.selectedLocale == null,
+      body: DogalityContent(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            SettingsPageSectionHeader(title: context.l10n.account),
+            const ProfileSection(),
+            SettingsPageSectionHeader(title: context.l10n.appearance),
+            SettingsPageSettingsTile(
+              icon: isDark ? Icons.dark_mode : Icons.light_mode,
+              title: context.l10n.theme,
+              subtitle: _getThemeName(context, themeMode),
+              onTap: () => _showThemePicker(context),
             ),
-            onTap: () => _showLanguagePicker(context),
-          ),
-          const SizedBox(height: 24),
-          SettingsPageSectionHeader(title: context.l10n.dataAndStorage),
-          SettingsPageSettingsTile(
-            icon: Icons.delete_outline,
-            title: context.l10n.clearSearchHistory,
-            subtitle: context.l10n.clearSearchHistorySubtitle,
-            iconColor: AppColors.error,
-            onTap: () => _showClearDataDialog(context),
-          ),
-          SettingsPageSettingsTile(
-            icon: Icons.refresh,
-            title: context.l10n.resetQuiz,
-            subtitle: context.l10n.resetQuizSubtitle,
-            onTap: () {
-              context.read<QuizCubit>().resetQuiz();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    context.l10n.quizResetSuccessful,
-                    style: const TextStyle(color: AppColors.textDarkPrimary),
+            SettingsPageSettingsTile(
+              icon: Icons.language_rounded,
+              title: context.l10n.language,
+              subtitle: _localeName(
+                context,
+                localeState.effectiveSelectedLocale,
+                isSystemDefault: localeState.selectedLocale == null,
+              ),
+              onTap: () => _showLanguagePicker(context),
+            ),
+            const SizedBox(height: 24),
+            SettingsPageSectionHeader(title: context.l10n.dataAndStorage),
+            SettingsPageSettingsTile(
+              icon: Icons.delete_outline,
+              title: context.l10n.clearSearchHistory,
+              subtitle: context.l10n.clearSearchHistorySubtitle,
+              iconColor: AppColors.error,
+              onTap: () => _showClearDataDialog(context),
+            ),
+            SettingsPageSettingsTile(
+              icon: Icons.refresh,
+              title: context.l10n.resetQuiz,
+              subtitle: context.l10n.resetQuizSubtitle,
+              onTap: () {
+                context.read<QuizCubit>().resetQuiz();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      context.l10n.quizResetSuccessful,
+                      style: const TextStyle(color: AppColors.textDarkPrimary),
+                    ),
+                    behavior: SnackBarBehavior.fixed,
+                    backgroundColor: AppColors.secondary,
                   ),
-                  behavior: SnackBarBehavior.fixed,
-                  backgroundColor: AppColors.secondary,
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+            SettingsPageSectionHeader(title: context.l10n.support),
+            const SizedBox(height: 8),
+            SettingsPageSettingsTile(
+              icon: Icons.mail_outline,
+              title: context.l10n.contactUs,
+              subtitle: context.l10n.contactUsSubtitle,
+              onTap: () => sl<MailLauncherService>().sendFeedback(context),
+            ),
+            SettingsPageSettingsTile(
+              icon: Icons.feed_outlined,
+              title: context.l10n.changelog,
+              subtitle: context.l10n.changelogSubtitle,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => const ChangelogPage(),
+                  settings: const RouteSettings(name: 'ChangelogPage'),
                 ),
-              );
-            },
-          ),
-          const SizedBox(height: 24),
-          SettingsPageSectionHeader(title: context.l10n.support),
-          const SizedBox(height: 8),
-          SettingsPageSettingsTile(
-            icon: Icons.mail_outline,
-            title: context.l10n.contactUs,
-            subtitle: context.l10n.contactUsSubtitle,
-            onTap: () => sl<MailLauncherService>().sendFeedback(context),
-          ),
-          SettingsPageSettingsTile(
-            icon: Icons.feed_outlined,
-            title: context.l10n.changelog,
-            subtitle: context.l10n.changelogSubtitle,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) => const ChangelogPage(),
-                settings: const RouteSettings(name: 'ChangelogPage'),
               ),
             ),
-          ),
-          const SizedBox(height: 24),
-          SettingsPageSectionHeader(title: context.l10n.about),
-          SettingsPageSettingsTile(
-            icon: Icons.privacy_tip_outlined,
-            title: context.l10n.privacyPolicy,
-            onTap: () => _launchUrl(
-              'https://bartoszrudnik.github.io/dogality/privacy_policy',
-              context,
+            const SizedBox(height: 24),
+            SettingsPageSectionHeader(title: context.l10n.about),
+            SettingsPageSettingsTile(
+              icon: Icons.privacy_tip_outlined,
+              title: context.l10n.privacyPolicy,
+              onTap: () => _launchUrl(
+                'https://bartoszrudnik.github.io/dogality/privacy_policy',
+                context,
+              ),
             ),
-          ),
-          SettingsPageSettingsTile(
-            icon: Icons.description_outlined,
-            title: context.l10n.termsOfService,
-            onTap: () => _launchUrl(
-              'https://bartoszrudnik.github.io/dogality/terms_of_service',
-              context,
+            SettingsPageSettingsTile(
+              icon: Icons.description_outlined,
+              title: context.l10n.termsOfService,
+              onTap: () => _launchUrl(
+                'https://bartoszrudnik.github.io/dogality/terms_of_service',
+                context,
+              ),
             ),
-          ),
-          FutureBuilder<PackageInfo>(
-            future: _packageInfo,
-            builder: (context, snapshot) => SettingsPageSettingsTile(
-              icon: Icons.info_outline,
-              title: context.l10n.version,
-              subtitle: snapshot.hasData
-                  ? '${snapshot.data!.version} (${snapshot.data!.buildNumber})'
-                  : null,
-              trailing: const SizedBox.shrink(),
+            FutureBuilder<PackageInfo>(
+              future: _packageInfo,
+              builder: (context, snapshot) => SettingsPageSettingsTile(
+                icon: Icons.info_outline,
+                title: context.l10n.version,
+                subtitle: snapshot.hasData
+                    ? '${snapshot.data!.version} (${snapshot.data!.buildNumber})'
+                    : null,
+                trailing: const SizedBox.shrink(),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

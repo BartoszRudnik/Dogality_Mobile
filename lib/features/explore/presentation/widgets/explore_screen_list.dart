@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/presentation/widgets/dog_image.dart';
 import 'package:dogality/features/breed_details/presentation/page/breed_details_page.dart';
 import 'package:dogality/features/explore/presentation/cubit/explore_cubit.dart';
@@ -120,153 +121,146 @@ class ExploreScreenList extends StatelessWidget {
             ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final breed = loadedState.filteredBreeds[index];
-                  final isSelected = loadedState.selectedIds.contains(breed.id);
-                  final isSelectionMode = loadedState.isSelectionMode;
-                  final isSaved = loadedState.savedBreedIds.contains(breed.id);
-                  final hasUnlockedReport = loadedState.unlockedReportBreedIds
-                      .contains(breed.id);
+            sliver: AdaptiveSliverCards(
+              itemBuilder: (context, index) {
+                final breed = loadedState.filteredBreeds[index];
+                final isSelected = loadedState.selectedIds.contains(breed.id);
+                final isSelectionMode = loadedState.isSelectionMode;
+                final isSaved = loadedState.savedBreedIds.contains(breed.id);
+                final hasUnlockedReport = loadedState.unlockedReportBreedIds
+                    .contains(breed.id);
 
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: GestureDetector(
-                      onTap: () async {
-                        if (isSelectionMode) {
-                          context.read<ExploreCubit>().toggleBreedSelection(
-                            breed.id,
-                          );
-                        } else {
-                          await openBreed(breed);
-                        }
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        decoration: BoxDecoration(
-                          color: isSelected ? selectedBgColor : cardBaseColor,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: isSelected
-                                ? selectedBorderColor
-                                : borderColor,
-                            width: isSelected ? 2 : 1,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            if (isSelectionMode)
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16),
-                                child: Icon(
-                                  isSelected
-                                      ? Icons.check_circle
-                                      : Icons.radio_button_unchecked,
-                                  color: isSelected
-                                      ? AppColors.primary
-                                      : Colors.grey[400],
-                                ),
-                              ),
-                            Padding(
-                              padding: const EdgeInsets.all(4),
-                              child: DogImage(
-                                borderRadius: BorderRadius.circular(8),
-                                imageUrl: breed.imageUrlEndpoint,
-                                width: 88,
-                                height: 88,
-                                cacheWidth: 88,
-                                useHero: false,
-                              ),
-                            ),
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  12,
-                                  10,
-                                  8,
-                                  10,
-                                ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            breed.name,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: theme.textTheme.titleMedium
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 16,
-                                                ),
-                                          ),
-                                        ),
-                                        if (isSaved)
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 6,
-                                            ),
-                                            child: Tooltip(
-                                              message: context
-                                                  .l10n
-                                                  .exploreSavedBreed,
-                                              child: const Icon(
-                                                Icons.favorite,
-                                                size: 16,
-                                                color: AppColors.error,
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Wrap(
-                                      spacing: 6,
-                                      runSpacing: 6,
-                                      children: _cardTraits(context, breed)
-                                          .map(
-                                            (trait) => _BreedTraitChip(
-                                              label: trait,
-                                            ),
-                                          )
-                                          .toList(),
-                                    ),
-                                    if (hasUnlockedReport) ...[
-                                      const SizedBox(height: 7),
-                                      const _ReportUnlockedBadge(),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                            ),
-                            if (!isSelectionMode)
-                              Padding(
-                                padding: const EdgeInsets.only(right: 12),
-                                child: Icon(
-                                  Icons.chevron_right,
-                                  color: isDark
-                                      ? Colors.grey[600]
-                                      : Colors.grey[300],
-                                ),
-                              ),
-                          ],
+                return Padding(
+                  padding: EdgeInsets.zero,
+                  child: GestureDetector(
+                    onTap: () async {
+                      if (isSelectionMode) {
+                        context.read<ExploreCubit>().toggleBreedSelection(
+                          breed.id,
+                        );
+                      } else {
+                        await openBreed(breed);
+                      }
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      decoration: BoxDecoration(
+                        color: isSelected ? selectedBgColor : cardBaseColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: isSelected ? selectedBorderColor : borderColor,
+                          width: isSelected ? 2 : 1,
                         ),
                       ),
+                      child: Row(
+                        children: [
+                          if (isSelectionMode)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 16),
+                              child: Icon(
+                                isSelected
+                                    ? Icons.check_circle
+                                    : Icons.radio_button_unchecked,
+                                color: isSelected
+                                    ? AppColors.primary
+                                    : Colors.grey[400],
+                              ),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: DogImage(
+                              borderRadius: BorderRadius.circular(8),
+                              imageUrl: breed.imageUrlEndpoint,
+                              width: 88,
+                              height: 88,
+                              cacheWidth: 88,
+                              useHero: false,
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                12,
+                                10,
+                                8,
+                                10,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          breed.name,
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                              ),
+                                        ),
+                                      ),
+                                      if (isSaved)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 6,
+                                          ),
+                                          child: Tooltip(
+                                            message:
+                                                context.l10n.exploreSavedBreed,
+                                            child: const Icon(
+                                              Icons.favorite,
+                                              size: 16,
+                                              color: AppColors.error,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 6,
+                                    children: _cardTraits(context, breed)
+                                        .map(
+                                          (trait) => _BreedTraitChip(
+                                            label: trait,
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                                  if (hasUnlockedReport) ...[
+                                    const SizedBox(height: 7),
+                                    const _ReportUnlockedBadge(),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                          if (!isSelectionMode)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 12),
+                              child: Icon(
+                                Icons.chevron_right,
+                                color: isDark
+                                    ? Colors.grey[600]
+                                    : Colors.grey[300],
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  );
-                },
-                childCount: loadedState.filteredBreeds.length,
-              ),
+                  ),
+                );
+              },
+              itemCount: loadedState.filteredBreeds.length,
             ),
           ),
         ],
       );
     }
-    return const SizedBox.shrink();
+    return const SliverToBoxAdapter();
   }
 
   List<String> _cardTraits(BuildContext context, Breed breed) {
@@ -346,12 +340,14 @@ class _ReportUnlockedBadge extends StatelessWidget {
             color: AppColors.success,
           ),
           const SizedBox(width: 4),
-          Text(
-            context.l10n.exploreReportUnlocked,
-            style: const TextStyle(
-              color: AppColors.success,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              context.l10n.exploreReportUnlocked,
+              style: const TextStyle(
+                color: AppColors.success,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],

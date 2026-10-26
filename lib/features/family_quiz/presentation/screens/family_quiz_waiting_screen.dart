@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/share_service.dart';
 import 'package:dogality/features/family_quiz/domain/entities/family_quiz_enums.dart';
 import 'package:dogality/features/family_quiz/presentation/cubit/family_quiz_session_cubit.dart';
@@ -37,7 +38,9 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
 
         if (session == null) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: DogalityContent(
+              child: Center(child: CircularProgressIndicator()),
+            ),
           );
         }
 
@@ -209,149 +212,154 @@ class FamilyQuizWaitingScreen extends StatelessWidget {
               ],
             ),
           ),
-          body: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 16),
-                  Center(
-                    child: isAnalyzing
-                        ? const Icon(
-                                Icons.auto_awesome_rounded,
-                                size: 64,
-                                color: AppColors.primary,
-                              )
-                              .animate(onPlay: (c) => c.repeat())
-                              .shimmer(
-                                duration: 1200.ms,
-                                color: AppColors.primary.withValues(alpha: 0.6),
-                              )
-                        : const Icon(
-                                Icons.hourglass_bottom_rounded,
-                                size: 64,
-                                color: AppColors.primary,
-                              )
-                              .animate(onPlay: (c) => c.repeat())
-                              .rotate(
-                                duration: 2000.ms,
-                                curve: Curves.easeInOut,
-                              ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    isAnalyzing
-                        ? context.l10n.familyQuizFinding
-                        : context.l10n.familyQuizWaiting,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      height: 1.3,
+          body: DogalityContent(
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 16),
+                    Center(
+                      child: isAnalyzing
+                          ? const Icon(
+                                  Icons.auto_awesome_rounded,
+                                  size: 64,
+                                  color: AppColors.primary,
+                                )
+                                .animate(onPlay: (c) => c.repeat())
+                                .shimmer(
+                                  duration: 1200.ms,
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                )
+                          : const Icon(
+                                  Icons.hourglass_bottom_rounded,
+                                  size: 64,
+                                  color: AppColors.primary,
+                                )
+                                .animate(onPlay: (c) => c.repeat())
+                                .rotate(
+                                  duration: 2000.ms,
+                                  curve: Curves.easeInOut,
+                                ),
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    isAnalyzing
-                        ? context.l10n.familyQuizEveryoneDone
-                        : context.l10n.familyQuizProgress(
-                            completedCount,
-                            session.participants.length,
-                            remainingCount,
+                    const SizedBox(height: 20),
+                    Text(
+                      isAnalyzing
+                          ? context.l10n.familyQuizFinding
+                          : context.l10n.familyQuizWaiting,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            height: 1.3,
                           ),
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey[500],
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                  if (!isAnalyzing) ...[
                     const SizedBox(height: 8),
                     Text(
-                      isHost
-                          ? (session.joiningClosed
-                                ? context.l10n.familyQuizHostWaitingClosed
-                                : context.l10n.familyQuizHostWaitingOpen)
-                          : context.l10n.familyQuizParticipantWaiting,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey[600],
-                        height: 1.35,
+                      isAnalyzing
+                          ? context.l10n.familyQuizEveryoneDone
+                          : context.l10n.familyQuizProgress(
+                              completedCount,
+                              session.participants.length,
+                              remainingCount,
+                            ),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.grey[500],
                       ),
                       textAlign: TextAlign.center,
                     ),
-                  ],
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isExpiringSoon
-                          ? const Color(0xFFFFF3E0)
-                          : AppColors.primary.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
+                    if (!isAnalyzing) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        isHost
+                            ? (session.joiningClosed
+                                  ? context.l10n.familyQuizHostWaitingClosed
+                                  : context.l10n.familyQuizHostWaitingOpen)
+                            : context.l10n.familyQuizParticipantWaiting,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Colors.grey[600],
+                          height: 1.35,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
                         color: isExpiringSoon
-                            ? const Color(0xFFFFCC80)
-                            : AppColors.primary.withValues(alpha: 0.18),
+                            ? const Color(0xFFFFF3E0)
+                            : AppColors.primary.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: isExpiringSoon
+                              ? const Color(0xFFFFCC80)
+                              : AppColors.primary.withValues(alpha: 0.18),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.schedule_rounded,
+                            size: 18,
+                            color: isExpiringSoon
+                                ? const Color(0xFF8A5A00)
+                                : AppColors.primary,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              expiryMessage,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: isExpiringSoon
+                                        ? const Color(0xFF8A5A00)
+                                        : AppColors.primary,
+                                  ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.schedule_rounded,
-                          size: 18,
-                          color: isExpiringSoon
-                              ? const Color(0xFF8A5A00)
-                              : AppColors.primary,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            expiryMessage,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: isExpiringSoon
-                                      ? const Color(0xFF8A5A00)
-                                      : AppColors.primary,
-                                ),
-                          ),
-                        ),
-                      ],
+                    const SizedBox(height: 32),
+                    Text(
+                      context.l10n.familyQuizParticipants,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Colors.grey[600],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 32),
-                  Text(
-                    context.l10n.familyQuizParticipants,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey[600],
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: ListView.separated(
+                        itemCount: session.participants.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 12),
+                        itemBuilder: (context, index) {
+                          final participant = session.participants[index];
+                          return FamilyQuizParticipantTile(
+                            participant: participant,
+                            isMe: participant.id == participantId,
+                            onRemove:
+                                isHost &&
+                                    participant.id != participantId &&
+                                    !isAnalyzing
+                                ? () => context
+                                      .read<FamilyQuizSessionCubit>()
+                                      .removeParticipant(participant.id)
+                                : null,
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: ListView.separated(
-                      itemCount: session.participants.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 12),
-                      itemBuilder: (context, index) {
-                        final participant = session.participants[index];
-                        return FamilyQuizParticipantTile(
-                          participant: participant,
-                          isMe: participant.id == participantId,
-                          onRemove:
-                              isHost &&
-                                  participant.id != participantId &&
-                                  !isAnalyzing
-                              ? () => context
-                                    .read<FamilyQuizSessionCubit>()
-                                    .removeParticipant(participant.id)
-                              : null,
-                        );
-                      },
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

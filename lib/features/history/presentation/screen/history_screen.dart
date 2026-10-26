@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/features/history/presentation/widgets/my_reports_list.dart';
 import 'package:dogality/features/history/presentation/widgets/saved_breed_list.dart';
 import 'package:dogality/features/quiz_session_history/presentation/page/quiz_session_history_page.dart';
@@ -65,16 +66,18 @@ class HistoryScreen extends HookWidget {
             ],
           ),
         ),
-        body: TabBarView(
-          children: [
-            QuizSessionHistoryPage(
-              onItemTapped: onItemTapped,
-            ),
-            SavedBreedsList(
-              onItemTapped: onItemTapped,
-            ),
-            const MyReportsList(),
-          ],
+        body: DogalityContent(
+          child: TabBarView(
+            children: [
+              QuizSessionHistoryPage(
+                onItemTapped: onItemTapped,
+              ),
+              SavedBreedsList(
+                onItemTapped: onItemTapped,
+              ),
+              const MyReportsList(),
+            ],
+          ),
         ),
       ),
     );

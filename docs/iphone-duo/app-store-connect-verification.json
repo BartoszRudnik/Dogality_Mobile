@@ -1,0 +1,737 @@
+{
+  "verifiedAt": "2026-10-26T15:18:43.889035+00:00",
+  "appId": "6767219611",
+  "versionId": "9f77b786-8f50-4928-ac81-26038824e507",
+  "version": "1.14",
+  "state": "PREPARE_FOR_SUBMISSION",
+  "selectedBuild": null,
+  "submissionCreated": false,
+  "images": {
+    "pl/01-home-outer.png": {
+      "id": "88c00019-35b9-839b-8013-32a9af09b866",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "d03af7ac7ffd905d334fe1b2ddaf64f5dcfdfbe2b2da024218293df9a6c86633"
+    },
+    "pl/02-quiz-outer.png": {
+      "id": "4a400019-35b9-839b-801b-59ff38765720",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "ca217b5da8d974b21d3365c4285c1c0f9aa9968403039686a4956c8f74888cc0"
+    },
+    "pl/03-explore-inner.png": {
+      "id": "54400019-35b9-839b-8002-b2b3bd4ee855",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "3f8ee7ebb7d537f53a08399a91846f4c0951f3a08d949874777f2b3a60d28cb4"
+    },
+    "pl/04-details-inner.png": {
+      "id": "df400019-35b9-839b-800a-259f0df74d42",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "d579ac511bc70af8b41217bf32e240ddfca1f75904620f3c939bfd9b6c3bd84e"
+    },
+    "pl/05-comparison-inner.png": {
+      "id": "65c00019-35b9-839b-8028-290d15ef06eb",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "ebb62000ba1e57611af373e7f3af18ebc81ca867feb32d1ae431523164d41e7c"
+    },
+    "pl/06-my-dogs-inner.png": {
+      "id": "0dc00019-35b9-839b-8012-39cb00835e60",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "3608af1ec320aecad23a2d103899427f4b2160eeade3959c1c5817963e950622"
+    },
+    "en/01-home-outer.png": {
+      "id": "57800019-35b9-839b-8021-b985570de7c8",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "296bf041e40eebb2f29d444ac14ee5ee1f8cdb93db05b3591f3f7b955ef1105b"
+    },
+    "en/02-quiz-outer.png": {
+      "id": "02400019-35b9-839b-800e-f422c6561c19",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "5fec4fa2ab339a250c1b03f1889b2e5b43dd271b030ddd74a4c7cd71ab9d0eb9"
+    },
+    "en/03-explore-inner.png": {
+      "id": "e1400019-35b9-839b-8030-73d2d5708975",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "126ba7e034962d55dc87808c2908dd71a148786995f93d1e889822e4a29a4fbb"
+    },
+    "en/04-details-inner.png": {
+      "id": "f7c00019-35b9-839b-802a-9fa9285b8918",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "4517b6e59bd8cb5aaa5b49984ab2d67b100cb0fb150644c36c60c42072c54726"
+    },
+    "en/05-comparison-inner.png": {
+      "id": "2e400019-35b9-839b-8019-7157e336d918",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "a29a585d3af5cf7d0345e5f420bbbf19faf0f0d26e906eec6e68f39558043b80"
+    },
+    "en/06-my-dogs-inner.png": {
+      "id": "e2400019-35b9-839b-803d-9b7c08cb811b",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "d46d929401d38192941d187b26a97dad6d80382aa7e705ad9368669d60f0515a"
+    },
+    "de/01-home-outer.png": {
+      "id": "9bc00019-35b9-839b-8039-24c0b9b201fc",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "2de4e835f1471f1e49d4d76b0f41b2197b01b2bc0895eb1db3117f6c20245a9c"
+    },
+    "de/02-quiz-outer.png": {
+      "id": "e0000019-35b9-839b-8014-5870d570e8a7",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "c93c6fd51b0979e64afaee8c921d550301e6e65522b2a56250280f304bc4a44d"
+    },
+    "de/03-explore-inner.png": {
+      "id": "a5400019-35b9-839b-803e-165572c1685a",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "584e2240f7956b5963ed9ee6278c85eef392cbeef813da51e5004f448e9b7b04"
+    },
+    "de/04-details-inner.png": {
+      "id": "2cc00019-35b9-839b-8011-86e57f9af995",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "a754bf1df4ba7338b5e7c55e727d28968d7c53a6ba0f3d8c892599a7e6286aa0"
+    },
+    "de/05-comparison-inner.png": {
+      "id": "fa800019-35b9-839b-803f-6dfa28b08672",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "2595d7d98a2b1b099592badac1afad10d7c6c365fe3f3750a6d7d338b9b8a97d"
+    },
+    "de/06-my-dogs-inner.png": {
+      "id": "73400019-35b9-839b-8028-5e082bf7f05c",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "a70a69ccea6dbd4ee9858e8fd6018923ce926e67b40d08c81608abdac397502e"
+    },
+    "es/01-home-outer.png": {
+      "id": "05800019-35b9-839b-803d-4ac7d1158026",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "792f2cd6eb5f5764d1a82b78201b35a84049468250695929ebef7d6099fe4f1d"
+    },
+    "es/02-quiz-outer.png": {
+      "id": "41800019-35b9-839b-8006-574ce08fa704",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "29d7f613494542fba95e5adb22bb25672ffaf00a07fb7172fff6b2de668e8ee5"
+    },
+    "es/03-explore-inner.png": {
+      "id": "94000019-35b9-839b-803f-908628e1d43c",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "bd5ff05d9147d584af86bc06edeaa2d398969e63d2d8049bf6915161a1eb35d7"
+    },
+    "es/04-details-inner.png": {
+      "id": "1ac00019-35b9-839b-8025-711f5716823a",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "7101cf55e98b4ea85d5cba453ade138fb8e6cc9a312de29cf39aec804a979b29"
+    },
+    "es/05-comparison-inner.png": {
+      "id": "04000019-35b9-839b-8014-6db59064b030",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "2b6da2583f59a67c4f7a90da58c0e11eeb40ac8f2ae1722744721e5713abb0ed"
+    },
+    "es/06-my-dogs-inner.png": {
+      "id": "6e800019-35b9-839b-802e-fbd40b58ab58",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "b408970e218c5fa44eeaa1cbc7581a657c6d9d8330b1adb9b5ff50a6c5c61c32"
+    },
+    "fr/01-home-outer.png": {
+      "id": "15c00019-35b9-839b-8029-df7ce905dbe6",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "0afc95f7a09364cb26652e1750bad3520859ce587321050371c3360a529352cb"
+    },
+    "fr/02-quiz-outer.png": {
+      "id": "b1c00019-35b9-839b-8024-d84dd5fc65fb",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "205e7ab6-a23a-4ee2-b327-0a99ec2a2520",
+      "dimensions": {
+        "width": 1398,
+        "height": 2034
+      },
+      "sha256": "74d5114cf4583a1a40006cdc86d9b69e866018e7671fa337d9533e2dedc5b364"
+    },
+    "fr/03-explore-inner.png": {
+      "id": "df000019-35b9-839b-8006-f472c7e9f239",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "8b87582f4e34daa443dec11f5c8935aad34ec445fc39146251efb154efce41ec"
+    },
+    "fr/04-details-inner.png": {
+      "id": "f4000019-35b9-839b-8015-5cec5cfbd37f",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "5d458eef-8339-4a1f-a484-83d53834cfec",
+      "dimensions": {
+        "width": 2007,
+        "height": 2853
+      },
+      "sha256": "398139e0506c4ca76bc80435d37f9da530c0488e3d38bb0dd0b3e701b63e1131"
+    },
+    "fr/05-comparison-inner.png": {
+      "id": "58400019-35b9-839b-8025-969b8082325a",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "52eec93caf2708115ed7f70d53e6f764905aea8df6e2a4522f43a4a08b06472d"
+    },
+    "fr/06-my-dogs-inner.png": {
+      "id": "04400019-35b9-839b-803c-c9085af25295",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "specId": "b83915b8-5b87-4e63-bba5-ab3a0c439862",
+      "dimensions": {
+        "width": 2853,
+        "height": 2007
+      },
+      "sha256": "a14b58696663c427eb99aa461228ee469fa734eb67a5e61bc761cda63f35f879"
+    }
+  },
+  "localizations": {
+    "sl-SI": {
+      "id": "ca01b172-3f90-476b-a7d2-bc8b40998c46",
+      "whatsNewSha256": "4c62474e24d5966ac52739cfd4acaf6650dd58dc94971e0888ddae022418258a",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "50000019-35b9-839b-8f1f-6a13c5318b74",
+        "6dc00019-35b9-839b-8f37-aa06c5055a40",
+        "7e800019-35b9-839b-8f3a-99e99ff6b8ed",
+        "b2400019-35b9-839b-8f22-44d89c1aef26",
+        "06000019-35b9-839b-8f00-0759ee63ab06",
+        "36400019-35b9-839b-8f12-d18ef1de9b21"
+      ]
+    },
+    "es-ES": {
+      "id": "9a8aabb6-fb9e-4f37-acfc-79a7f9ab23f0",
+      "whatsNewSha256": "6e0bcf9f71c4a908da32b44323eec7fe7b03aa174a0cb6cc3c549d0fc20ebea9",
+      "screenshotLanguage": "es",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "6e000019-35b9-839b-8f19-274cacf860b5",
+        "0a400019-35b9-839b-8f38-9697dfc3bd3e",
+        "67800019-35b9-839b-8f07-d72abd5dd18c",
+        "b3800019-35b9-839b-8f0f-fe7c8130cb0c",
+        "03400019-35b9-839b-8f02-07a2651a73aa",
+        "53000019-35b9-839b-8f31-01bc64fa1332"
+      ]
+    },
+    "tr": {
+      "id": "ba11f326-792c-4ca1-bcab-cb44841e313e",
+      "whatsNewSha256": "2598c3aa5c4d63083203897f67a21c4a3c79c0c8d4f27f27c848701071b17d9f",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "e5800019-35b9-839b-8f22-7f60c59edc2f",
+        "7b000019-35b9-839b-8f35-821ce0d23cae",
+        "08c00019-35b9-839b-8f0c-ca9a909859d4",
+        "c5800019-35b9-839b-8f16-4b0aa26ba894",
+        "16c00019-35b9-839b-8f3f-b01ad4f29e8f",
+        "83400019-35b9-839b-8f3f-6357635eb168"
+      ]
+    },
+    "da": {
+      "id": "d384d82a-477b-4c3b-a0ae-905f30f45ba0",
+      "whatsNewSha256": "c56d3abaddcfbc988d9dc8e85506958b2140016f89f99f20644992bbaaee31b6",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "cb400019-35b9-839b-8f1b-1815123e3330",
+        "c2400019-35b9-839b-8f0a-76df3862cadc",
+        "1ec00019-35b9-839b-8f0e-c801bd27b4bc",
+        "6f000019-35b9-839b-8f1f-86b04fbc9a91",
+        "22c00019-35b9-839b-8f33-f730fdc66715",
+        "17400019-35b9-839b-8f0c-ad60a7324242"
+      ]
+    },
+    "cs": {
+      "id": "b4e9706f-0c56-43f3-8eac-57989ec04100",
+      "whatsNewSha256": "41ba8df5733a256a696b6f4694ebbb2e0c9969736a501762183cc72567e72273",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "17800019-35b9-839b-8f38-dda9d1884972",
+        "c2400019-35b9-839b-8f1a-8a9ddc4405a7",
+        "1d400019-35b9-839b-8f1d-16724fd721ea",
+        "16400019-35b9-839b-8f14-2a63e184919f",
+        "08800019-35b9-839b-8f0b-f1d7d6b4dbda",
+        "6ac00019-35b9-839b-8f21-2bbd4272e44c"
+      ]
+    },
+    "hr": {
+      "id": "fe66c118-5b53-41f0-b2c9-82c1ca386fac",
+      "whatsNewSha256": "af4f6d6be36c4a0e357a6902406b0b6bd210758715cdbf04825445024856579b",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "e1000019-35b9-839b-8f3d-f682b362574e",
+        "18000019-35b9-839b-8f1b-2353b8e768d1",
+        "9b800019-35b9-839b-8f00-18413b760ac0",
+        "fd800019-35b9-839b-8f13-c39cd3445796",
+        "f1c00019-35b9-839b-8f34-cc5b5797ce56",
+        "c0000019-35b9-839b-8f11-7ebed19a8094"
+      ]
+    },
+    "sk": {
+      "id": "9d5fe2cd-13eb-4eb7-981c-e11a79265816",
+      "whatsNewSha256": "bf6e020c8bea675b390ea318490d9dcafe36e208ffeb47aa4c94a4b1fae6d78c",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "40800019-35b9-839b-8f2c-cdf18b59a639",
+        "61c00019-35b9-839b-8f19-5ef35d4b1e2b",
+        "9bc00019-35b9-839b-8f0f-faed8190d530",
+        "c9400019-35b9-839b-8f32-a4c8633c5a85",
+        "67000019-35b9-839b-8f19-721173dcd385",
+        "0f400019-35b9-839b-8f24-20daef4401ba"
+      ]
+    },
+    "it": {
+      "id": "17228fac-8ac9-4ec3-8d62-c00978ee1c52",
+      "whatsNewSha256": "e007912acb0a823c3e0133bfe72eb26922f05ef76e7f9a7f33aca0a3c37061dc",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "83c00019-35b9-839b-8f26-e9e690152e3f",
+        "04000019-35b9-839b-8f33-698cdeeaabcc",
+        "9d800019-35b9-839b-8f02-a0ccb06bd1d8",
+        "aa000019-35b9-839b-8f22-7e545ea1872f",
+        "63000019-35b9-839b-8f03-6ea40c8c314d",
+        "83800019-35b9-839b-8f22-3319ac7c44c0"
+      ]
+    },
+    "pl": {
+      "id": "0d5db977-45b4-4f96-a173-c7429e3b4dbc",
+      "whatsNewSha256": "e9225840d22878136e35bddb32d2786b8758be28aa7017318c1d17cf8c28ff03",
+      "screenshotLanguage": "pl",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "0c400019-35b9-839b-8f3b-a2b001fc70a6",
+        "cb800019-35b9-839b-8f3c-cfe7380e69fa",
+        "d7800019-35b9-839b-8f37-487f93b0b3e4",
+        "19c00019-35b9-839b-8f2a-386baa83b065",
+        "ed800019-35b9-839b-8f37-c5a3ef92741a",
+        "a4c00019-35b9-839b-8f10-16c5f0ede92d"
+      ]
+    },
+    "en-AU": {
+      "id": "7698325f-71b1-40dd-86f3-963f0b8cdbc2",
+      "whatsNewSha256": "abeadc23feb2efec5a677aabca6b7d5aebbf5f1d916e27e76893ad288aa75471",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "aac00019-35b9-839b-8f23-4f01e1207e8c",
+        "0a400019-35b9-839b-8f25-0d46540a35e8",
+        "a9000019-35b9-839b-8f20-961dee61ba7e",
+        "c6400019-35b9-839b-8f2f-fbb82e547ef8",
+        "6c800019-35b9-839b-8f27-0a19bc7c696b",
+        "df000019-35b9-839b-8f3c-6a2ec58cc8b9"
+      ]
+    },
+    "sv": {
+      "id": "b48f2cc4-4693-45f6-b7cb-bca3b8c1ae5a",
+      "whatsNewSha256": "8b11bbbc213d42e82b38129b7f62c2af336d094b226083089de637e02be3f4c2",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "b3800019-35b9-839b-8f06-08eed0313395",
+        "71c00019-35b9-839b-8f13-7c6498ce1db2",
+        "b1000019-35b9-839b-8f12-c2c8ea3b3d6e",
+        "4ac00019-35b9-839b-8f1b-730f157bb3de",
+        "bf000019-35b9-839b-8f0c-98db02ecb12f",
+        "00800019-35b9-839b-8f21-eb24810031aa"
+      ]
+    },
+    "fr-CA": {
+      "id": "0f6a22e2-0e2c-498e-ad3d-920eb6a54fc8",
+      "whatsNewSha256": "d8e6ef633532bb1593ca0fdd7bb61623d7719122decc0d3e9c63320f4171e4f1",
+      "screenshotLanguage": "fr",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "7b400019-35b9-839b-8f30-17229c19d6f5",
+        "bd800019-35b9-839b-8f2b-35fdc3605b0b",
+        "9ac00019-35b9-839b-8f1b-7459e16e250f",
+        "b3c00019-35b9-839b-8f1d-da75602bb627",
+        "71800019-35b9-839b-8f0f-fa9375a3867a",
+        "66800019-35b9-839b-8f3f-bcf7dd2ff5de"
+      ]
+    },
+    "pt-BR": {
+      "id": "2d59ccc9-645f-4be4-8235-973ba4976c2e",
+      "whatsNewSha256": "06aa949cbc0e0e3b3dab7e47fd278bf94dee5e1088cd6cdfea35b74074df1f9c",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "10800019-35b9-839b-8f1d-2e8e888f3a6f",
+        "c0c00019-35b9-839b-8f03-d49664a2ef54",
+        "76400019-35b9-839b-8f2a-d818884ee2f8",
+        "91800019-35b9-839b-8f21-2f2294e1a68a",
+        "07800019-35b9-839b-8f08-1ca8a67cd078",
+        "74800019-35b9-839b-8f3e-2365ca9a45e7"
+      ]
+    },
+    "hu": {
+      "id": "b6e4d005-2e96-4246-88a8-7789342d7374",
+      "whatsNewSha256": "72d17677c57bfdc37ab4d2fb362b696759fbba7468abd6d5189c5c4d65e6a332",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "b8400019-35b9-839b-8f33-90d23c715708",
+        "a7800019-35b9-839b-8f14-100efe640f8b",
+        "43c00019-35b9-839b-8f3c-05ec81dfc4eb",
+        "60000019-35b9-839b-8f1f-a92ae46dfb4f",
+        "cc800019-35b9-839b-8f3f-b15ab45b99ea",
+        "3e400019-35b9-839b-8f33-123b489030c5"
+      ]
+    },
+    "nl-NL": {
+      "id": "a6e68629-ba90-4f7b-99c0-d4466fe35c79",
+      "whatsNewSha256": "da4753d6bb344e938fe86d59ff6c7e348fca58fa9d4921d7b1d86dc0973ee5a5",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "a5800019-35b9-839b-8f1f-cf936781be6b",
+        "1f000019-35b9-839b-8f19-2f0919b54db0",
+        "eac00019-35b9-839b-8f1b-b5583cbeb766",
+        "14c00019-35b9-839b-8f0d-d8a864700203",
+        "0f400019-35b9-839b-8f36-8f418b8f31cf",
+        "c3000019-35b9-839b-8f1e-6847d7eb224e"
+      ]
+    },
+    "fi": {
+      "id": "ea0af562-da94-4e99-b3aa-25f5364483c4",
+      "whatsNewSha256": "fb1f87fb2b664a780c6c440cbb344d060c635b4a4f916696b04a6eb55a788f03",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "6e800019-35b9-839b-8f01-631479b699db",
+        "b1800019-35b9-839b-8f1f-d1c9a9196991",
+        "19400019-35b9-839b-8f3e-379053b1e6f7",
+        "77000019-35b9-839b-8f37-b75a6a75c8fd",
+        "ea400019-35b9-839b-8f13-c21ac0fb1149",
+        "05800019-35b9-839b-8f38-9d7ac27f0d50"
+      ]
+    },
+    "ro": {
+      "id": "d4e34c61-0193-4798-8a1f-e7b731079fd9",
+      "whatsNewSha256": "d64a5418a7e85d972c59c5d3101b696dcc5fd319010a53a5e0636cc1bff637a3",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "73400019-35b9-839b-8f18-69089abc1dcb",
+        "ca000019-35b9-839b-8f0e-bb9bc0b8cbe9",
+        "72c00019-35b9-839b-8f3c-0f0ac4522efc",
+        "e2c00019-35b9-839b-8f25-7ee865159d4b",
+        "69400019-35b9-839b-8f15-2987c56c7878",
+        "f6400019-35b9-839b-8f3c-846b3d07514b"
+      ]
+    },
+    "en-GB": {
+      "id": "75b7e92d-b3ab-4576-b42f-b98f6da5bafb",
+      "whatsNewSha256": "abeadc23feb2efec5a677aabca6b7d5aebbf5f1d916e27e76893ad288aa75471",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "2ec00019-35b9-839b-8f18-b751bb5ff3ed",
+        "79800019-35b9-839b-8f2b-50d12c5cd38a",
+        "e1400019-35b9-839b-8f12-d61ceb6a3932",
+        "eac00019-35b9-839b-8f14-d8ce0bf624e3",
+        "82c00019-35b9-839b-8f26-79d951ef77ad",
+        "bb000019-35b9-839b-8f17-3e00885ebd5f"
+      ]
+    },
+    "en-CA": {
+      "id": "aa537481-433d-4e4a-93a6-e34663805076",
+      "whatsNewSha256": "abeadc23feb2efec5a677aabca6b7d5aebbf5f1d916e27e76893ad288aa75471",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "e8000019-35b9-839b-8f0a-12ced9583aa5",
+        "76800019-35b9-839b-8f0d-323b2eab3382",
+        "13c00019-35b9-839b-8f38-fb256fdb6aab",
+        "56400019-35b9-839b-8f3d-57aef3f6841c",
+        "6c800019-35b9-839b-8f33-5fe30b70876e",
+        "11c00019-35b9-839b-8f1c-6f284aa2205b"
+      ]
+    },
+    "en-US": {
+      "id": "4a9c8f50-ea26-424a-a6dd-9bca0894e132",
+      "whatsNewSha256": "abeadc23feb2efec5a677aabca6b7d5aebbf5f1d916e27e76893ad288aa75471",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "23800019-35b9-839b-8f12-1946c5b222eb",
+        "4ec00019-35b9-839b-8f32-c37e610472a3",
+        "34800019-35b9-839b-8f39-3004d58c2c39",
+        "1b000019-35b9-839b-8f0f-9b0b6fdc20c3",
+        "8ac00019-35b9-839b-8f24-0e9669035362",
+        "c7c00019-35b9-839b-8f05-7bc8b008165e"
+      ]
+    },
+    "fr-FR": {
+      "id": "74885a54-87b5-4ad8-8506-7078361bcb27",
+      "whatsNewSha256": "d8e6ef633532bb1593ca0fdd7bb61623d7719122decc0d3e9c63320f4171e4f1",
+      "screenshotLanguage": "fr",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "32c00019-35b9-839b-8f29-092e09f7a97b",
+        "e5c00019-35b9-839b-8f1e-d91ab0f1a51d",
+        "0a000019-35b9-839b-8f2c-124c32f6d203",
+        "7c000019-35b9-839b-8f1e-a9cedff9932c",
+        "5c400019-35b9-839b-8f19-3c67de07ef21",
+        "31000019-35b9-839b-8f24-bfd50ffbcf3b"
+      ]
+    },
+    "pt-PT": {
+      "id": "a88b3a69-d858-402d-81f3-38d2ba85c249",
+      "whatsNewSha256": "948362f216db7803c7983a315a8d630e2d8cde617e60be1ab60de659b239e17e",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "da800019-35b9-839b-8f2e-034d46157968",
+        "31c00019-35b9-839b-8f0e-6d86ca637c21",
+        "9c400019-35b9-839b-8f37-283e3bf64545",
+        "23800019-35b9-839b-8f06-fb047aa595be",
+        "dd000019-35b9-839b-8f3a-f1604d9c7038",
+        "acc00019-35b9-839b-8f17-9513619e1392"
+      ]
+    },
+    "de-DE": {
+      "id": "b1252be5-9869-4ec7-8f8c-ef73e2f118ad",
+      "whatsNewSha256": "631b68e2883ce58ed6bba61a34a2b373a673025eeb2cb5dc2b6a73e4b47a86ad",
+      "screenshotLanguage": "de",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "5ac00019-35b9-839b-8f08-b25c8bc9cdd2",
+        "6f400019-35b9-839b-8f09-d84290ef129b",
+        "ea000019-35b9-839b-8f13-6c8b8eeb4663",
+        "99400019-35b9-839b-8f2a-da4d1a89bff7",
+        "f3800019-35b9-839b-8f24-1c06e100481e",
+        "93c00019-35b9-839b-8f2a-d2de114459c9"
+      ]
+    },
+    "no": {
+      "id": "92c52a1c-b44b-4a50-943c-a5c1520a6d07",
+      "whatsNewSha256": "88dc3ea59482afb63f508bb47240c7352c288d291d55022c6ccc5830a45a6152",
+      "screenshotLanguage": "en",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "ec400019-35b9-839b-8f2b-e71cbbc4e4b4",
+        "6c800019-35b9-839b-8f1d-51de9d28982d",
+        "fe000019-35b9-839b-8f2a-51258da55155",
+        "79000019-35b9-839b-8f00-ec9daa255adc",
+        "c9400019-35b9-839b-8f2f-fcc7a3f8807c",
+        "b4c00019-35b9-839b-8f0e-85e7d6f35b1f"
+      ]
+    },
+    "es-MX": {
+      "id": "5cbb962d-0366-4f32-84ba-59864fded639",
+      "whatsNewSha256": "6e0bcf9f71c4a908da32b44323eec7fe7b03aa174a0cb6cc3c549d0fc20ebea9",
+      "screenshotLanguage": "es",
+      "placementCount": 6,
+      "placementState": "ACTIVE",
+      "placementIds": [
+        "93000019-35b9-839b-8f17-4ba4f00e851f",
+        "0a000019-35b9-839b-8f02-a5456fe9baea",
+        "b6c00019-35b9-839b-8f20-384841d2a424",
+        "e0400019-35b9-839b-8f2f-abfadcd363be",
+        "fcc00019-35b9-839b-8f32-5d1960cae64f",
+        "bc800019-35b9-839b-8f14-569978577446"
+      ]
+    }
+  },
+  "reviewNotes": {
+    "id": "5b3318c8-5ca0-432c-b0e8-6ff1501f276f",
+    "sha256": "d543f9bb3cfe63d05c83cb732a21123c3386b7cf2266643c0765cfe85671e159"
+  },
+  "xcodeCloud": {
+    "workflowId": "D4DB993F-7969-41D8-9CDF-D511E4AA395E",
+    "name": "Upload to Testflight",
+    "enabled": true,
+    "branchStartCondition": {
+      "source": {
+        "isAllMatch": false,
+        "patterns": [
+          {
+            "pattern": "main",
+            "isPrefix": false
+          }
+        ]
+      },
+      "filesAndFoldersRule": null,
+      "autoCancel": true
+    },
+    "containerFilePath": "ios/Runner.xcworkspace",
+    "actions": [
+      {
+        "name": "Archive - iOS",
+        "actionType": "ARCHIVE",
+        "destination": null,
+        "buildDistributionAudience": "APP_STORE_ELIGIBLE",
+        "testConfiguration": null,
+        "scheme": "Runner",
+        "platform": "IOS",
+        "isRequiredToPass": true
+      }
+    ],
+    "xcode": {
+      "id": "31ce63a2-a54f-3e25-b883-dc13290abb7f",
+      "name": "Latest Release",
+      "buildVersion": "27A9275"
+    },
+    "buildTriggeredByThisTask": false,
+    "buildExpectedAfter": "merge to main"
+  },
+  "summary": {
+    "localizedReleaseNotes": 25,
+    "uniqueImages": 30,
+    "placements": 150,
+    "reviewNotesVerified": true,
+    "draftRetained": true
+  }
+}

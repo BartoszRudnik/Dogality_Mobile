@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/explore/presentation/page/breed_comparison_page.dart';
 import 'package:dogality/features/family_quiz/presentation/page/family_quiz_page.dart';
@@ -50,200 +51,233 @@ class ResultsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: BlocConsumer<ResultsCubit, ResultsState>(
-        listenWhen: (previous, current) =>
-            previous is! ResultsLoaded && current is ResultsLoaded,
-        listener: (context, state) {
-          if (state is ResultsLoaded && state.matches.isNotEmpty) {
-            final topMatch = state.matches.first;
-            if (topMatch.matchPercentage >= 90) {
-              HapticFeedback.lightImpact().ignore();
+      body: DogalityContent(
+        child: BlocConsumer<ResultsCubit, ResultsState>(
+          listenWhen: (previous, current) =>
+              previous is! ResultsLoaded && current is ResultsLoaded,
+          listener: (context, state) {
+            if (state is ResultsLoaded && state.matches.isNotEmpty) {
+              final topMatch = state.matches.first;
+              if (topMatch.matchPercentage >= 90) {
+                HapticFeedback.lightImpact().ignore();
+              }
+              context
+                  .read<ResultsCubit>()
+                  .logResultsViewed(
+                    breedId: topMatch.breed.id,
+                    matchPercentage: topMatch.matchPercentage,
+                  )
+                  .ignore();
             }
-            context
-                .read<ResultsCubit>()
-                .logResultsViewed(
-                  breedId: topMatch.breed.id,
-                  matchPercentage: topMatch.matchPercentage,
-                )
-                .ignore();
-          }
-        },
-        builder: (context, state) {
-          if (state is ResultsInitial || state is ResultsLoading) {
-            return ScanningRadarPage(
-              preferences: [
-                if (userAnswers['living_space'] == 1)
-                  context.l10n.exploreQuickApartment,
-                if (userAnswers['activity_level'] == 5)
-                  context.l10n.exploreTraitHighEnergy,
-                if (userAnswers['grooming'] == 1)
-                  context.l10n.exploreQuickLowGrooming,
-              ],
-            );
-          } else if (state is ResultsError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: SingleChildScrollView(
-                  child: DogiMessage(
-                    mood: DogiMood.confused,
-                    screen: 'results',
-                    contextName: 'recoverable_error',
-                    message: localizedErrorMessage(context, state.message),
-                    actionLabel: context.l10n.tryAgain,
-                    onTap: () => context
-                        .read<ResultsCubit>()
-                        .calculateResults(
-                          userAnswers,
-                          minimumLoadingDuration: minimumLoadingDuration,
-                        )
-                        .ignore(),
+          },
+          builder: (context, state) {
+            if (state is ResultsInitial || state is ResultsLoading) {
+              return ScanningRadarPage(
+                preferences: [
+                  if (userAnswers['living_space'] == 1)
+                    context.l10n.exploreQuickApartment,
+                  if (userAnswers['activity_level'] == 5)
+                    context.l10n.exploreTraitHighEnergy,
+                  if (userAnswers['grooming'] == 1)
+                    context.l10n.exploreQuickLowGrooming,
+                ],
+              );
+            } else if (state is ResultsError) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: SingleChildScrollView(
+                    child: DogiMessage(
+                      mood: DogiMood.confused,
+                      screen: 'results',
+                      contextName: 'recoverable_error',
+                      message: localizedErrorMessage(context, state.message),
+                      actionLabel: context.l10n.tryAgain,
+                      onTap: () => context
+                          .read<ResultsCubit>()
+                          .calculateResults(
+                            userAnswers,
+                            minimumLoadingDuration: minimumLoadingDuration,
+                          )
+                          .ignore(),
+                    ),
                   ),
                 ),
-              ),
-            );
-          } else if (state is ResultsLoaded) {
-            if (state.matches.isEmpty) {
-              return Center(child: Text(context.l10n.resultsNoMatches));
-            }
+              );
+            } else if (state is ResultsLoaded) {
+              if (state.matches.isEmpty) {
+                return Center(child: Text(context.l10n.resultsNoMatches));
+              }
 
-            final topMatch = state.matches.first;
-            final secondMatch = state.matches.length > 1
-                ? state.matches[1]
-                : null;
-            final shouldPromoteTopMatchComparison =
-                secondMatch != null &&
-                topMatch.matchPercentage - secondMatch.matchPercentage <=
-                    _topMatchComparisonThreshold;
+              final topMatch = state.matches.first;
+              final secondMatch = state.matches.length > 1
+                  ? state.matches[1]
+                  : null;
+              final shouldPromoteTopMatchComparison =
+                  secondMatch != null &&
+                  topMatch.matchPercentage - secondMatch.matchPercentage <=
+                      _topMatchComparisonThreshold;
 
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                BreedResultCard(match: topMatch, rank: 1)
-                    .animate()
-                    .fadeIn(duration: 400.ms)
-                    .slideX(
-                      begin: 0.2,
-                      end: 0,
-                      duration: 400.ms,
-                      curve: Curves.easeOutQuad,
-                    ),
-                const SizedBox(height: 12),
-                DogiMessage(
-                  mood: DogiMood.forMatch(topMatch.matchPercentage),
-                  screen: 'results',
-                  contextName: 'match_reveal',
-                  message: topMatch.matchPercentage >= 90
-                      ? context.l10n.dogiMatchFound
-                      : topMatch.matchPercentage >= 75
-                      ? context.l10n.dogiMatchPositive
-                      : context.l10n.dogiMatchCautious,
-                  actionLabel: context.l10n.dogiSeeWhy,
-                  onTap: () {
-                    sl<AnalyticsService>()
-                        .logMascotJourney(
-                          event: 'match_explanation_opened',
-                          source: 'solo_results',
-                        )
-                        .ignore();
-                    showModalBottomSheet<void>(
-                      context: context,
-                      isScrollControlled: true,
-                      showDragHandle: true,
-                      routeSettings: const RouteSettings(
-                        name: 'MatchExplanation',
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  BreedResultCard(match: topMatch, rank: 1)
+                      .animate()
+                      .fadeIn(duration: 400.ms)
+                      .slideX(
+                        begin: 0.2,
+                        end: 0,
+                        duration: 400.ms,
+                        curve: Curves.easeOutQuad,
                       ),
-                      builder: (_) => DogiMatchExplanation(match: topMatch),
-                    ).ignore();
-                  },
-                ),
-                const SizedBox(height: 12),
-                MatchScoreExplanation(
-                  hasTopScoreTie:
-                      secondMatch?.matchPercentage == topMatch.matchPercentage,
-                ),
-                const SizedBox(height: 10),
-                const _TopMatchPlanConnector(),
-                const SizedBox(height: 10),
-                ReportPreviewCard(
-                      match: topMatch,
-                      onTap: () {
-                        unawaited(
-                          context.read<ResultsCubit>().logReportPreviewViewed(
-                            breedId: topMatch.breed.id,
-                            matchPercentage: topMatch.matchPercentage,
-                          ),
-                        );
-
-                        Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) => ReportPreviewPage(
-                              match: topMatch,
-                              userAnswers: state.userAnswers,
-                            ),
-                            settings: const RouteSettings(
-                              name: 'ReportPreviewPage',
-                            ),
-                          ),
-                        );
-                      },
-                    )
-                    .animate()
-                    .fadeIn(duration: 400.ms, delay: 50.ms)
-                    .slideX(
-                      begin: 0.2,
-                      end: 0,
-                      duration: 400.ms,
-                      curve: Curves.easeOutQuad,
-                    ),
-                if (shouldPromoteTopMatchComparison) ...[
-                  const SizedBox(height: 16),
-                  _TopMatchesComparisonCard(
-                        topMatch: topMatch,
-                        secondMatch: secondMatch,
+                  const SizedBox(height: 12),
+                  DogiMessage(
+                    mood: DogiMood.forMatch(topMatch.matchPercentage),
+                    screen: 'results',
+                    contextName: 'match_reveal',
+                    message: topMatch.matchPercentage >= 90
+                        ? context.l10n.dogiMatchFound
+                        : topMatch.matchPercentage >= 75
+                        ? context.l10n.dogiMatchPositive
+                        : context.l10n.dogiMatchCautious,
+                    actionLabel: context.l10n.dogiSeeWhy,
+                    onTap: () {
+                      sl<AnalyticsService>()
+                          .logMascotJourney(
+                            event: 'match_explanation_opened',
+                            source: 'solo_results',
+                          )
+                          .ignore();
+                      showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        showDragHandle: true,
+                        routeSettings: const RouteSettings(
+                          name: 'MatchExplanation',
+                        ),
+                        builder: (_) => DogiMatchExplanation(match: topMatch),
+                      ).ignore();
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  MatchScoreExplanation(
+                    hasTopScoreTie:
+                        secondMatch?.matchPercentage ==
+                        topMatch.matchPercentage,
+                  ),
+                  const SizedBox(height: 10),
+                  const _TopMatchPlanConnector(),
+                  const SizedBox(height: 10),
+                  ReportPreviewCard(
+                        match: topMatch,
                         onTap: () {
                           unawaited(
-                            context
-                                .read<ResultsCubit>()
-                                .logTopMatchesComparisonTapped(
-                                  breedA: topMatch.breed.name,
-                                  breedB: secondMatch.breed.name,
-                                ),
+                            context.read<ResultsCubit>().logReportPreviewViewed(
+                              breedId: topMatch.breed.id,
+                              matchPercentage: topMatch.matchPercentage,
+                            ),
                           );
+
                           Navigator.of(context).push<void>(
                             MaterialPageRoute<void>(
-                              builder: (_) => BreedComparisonPage(
-                                breedA: topMatch.breed,
-                                breedB: secondMatch.breed,
-                                analyticsSource: 'comparison_quiz_results',
+                              builder: (_) => ReportPreviewPage(
+                                match: topMatch,
+                                userAnswers: state.userAnswers,
                               ),
                               settings: const RouteSettings(
-                                name: 'TopMatchesComparisonPage',
+                                name: 'ReportPreviewPage',
                               ),
                             ),
                           );
                         },
                       )
                       .animate()
-                      .fadeIn(duration: 400.ms, delay: 75.ms)
+                      .fadeIn(duration: 400.ms, delay: 50.ms)
                       .slideX(
                         begin: 0.2,
                         end: 0,
                         duration: 400.ms,
                         curve: Curves.easeOutQuad,
                       ),
-                ],
-                for (var index = 1; index < state.matches.length; index++) ...[
-                  const SizedBox(height: 16),
-                  BreedResultCard(
-                        match: state.matches[index],
-                        rank: index + 1,
+                  if (shouldPromoteTopMatchComparison) ...[
+                    const SizedBox(height: 16),
+                    _TopMatchesComparisonCard(
+                          topMatch: topMatch,
+                          secondMatch: secondMatch,
+                          onTap: () {
+                            unawaited(
+                              context
+                                  .read<ResultsCubit>()
+                                  .logTopMatchesComparisonTapped(
+                                    breedA: topMatch.breed.name,
+                                    breedB: secondMatch.breed.name,
+                                  ),
+                            );
+                            Navigator.of(context).push<void>(
+                              MaterialPageRoute<void>(
+                                builder: (_) => BreedComparisonPage(
+                                  breedA: topMatch.breed,
+                                  breedB: secondMatch.breed,
+                                  analyticsSource: 'comparison_quiz_results',
+                                ),
+                                settings: const RouteSettings(
+                                  name: 'TopMatchesComparisonPage',
+                                ),
+                              ),
+                            );
+                          },
+                        )
+                        .animate()
+                        .fadeIn(duration: 400.ms, delay: 75.ms)
+                        .slideX(
+                          begin: 0.2,
+                          end: 0,
+                          duration: 400.ms,
+                          curve: Curves.easeOutQuad,
+                        ),
+                  ],
+                  for (
+                    var index = 1;
+                    index < state.matches.length;
+                    index++
+                  ) ...[
+                    const SizedBox(height: 16),
+                    BreedResultCard(
+                          match: state.matches[index],
+                          rank: index + 1,
+                        )
+                        .animate()
+                        .fadeIn(
+                          duration: 400.ms,
+                          delay: (50 * (index + 1)).ms,
+                        )
+                        .slideX(
+                          begin: 0.2,
+                          end: 0,
+                          duration: 400.ms,
+                          curve: Curves.easeOutQuad,
+                        ),
+                  ],
+                  const SizedBox(height: 24),
+                  _FamilyQuizPromotionCard(
+                        onTap: () {
+                          unawaited(
+                            context
+                                .read<ResultsCubit>()
+                                .logFamilyQuizPromotionTapped(),
+                          );
+                          Navigator.of(context).push<void>(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const FamilyQuizPage(),
+                              settings: const RouteSettings(
+                                name: 'FamilyQuizPage',
+                              ),
+                            ),
+                          );
+                        },
                       )
                       .animate()
-                      .fadeIn(
-                        duration: 400.ms,
-                        delay: (50 * (index + 1)).ms,
-                      )
+                      .fadeIn(duration: 400.ms, delay: 100.ms)
                       .slideX(
                         begin: 0.2,
                         end: 0,
@@ -251,37 +285,11 @@ class ResultsScreen extends StatelessWidget {
                         curve: Curves.easeOutQuad,
                       ),
                 ],
-                const SizedBox(height: 24),
-                _FamilyQuizPromotionCard(
-                      onTap: () {
-                        unawaited(
-                          context
-                              .read<ResultsCubit>()
-                              .logFamilyQuizPromotionTapped(),
-                        );
-                        Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const FamilyQuizPage(),
-                            settings: const RouteSettings(
-                              name: 'FamilyQuizPage',
-                            ),
-                          ),
-                        );
-                      },
-                    )
-                    .animate()
-                    .fadeIn(duration: 400.ms, delay: 100.ms)
-                    .slideX(
-                      begin: 0.2,
-                      end: 0,
-                      duration: 400.ms,
-                      curve: Curves.easeOutQuad,
-                    ),
-              ],
-            );
-          }
-          return const SizedBox.shrink();
-        },
+              );
+            }
+            return const SizedBox.shrink();
+          },
+        ),
       ),
     );
   }

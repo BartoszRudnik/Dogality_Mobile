@@ -85,3 +85,9 @@
 - Consulta la sesión de hoy, tu avance en el plan y una vista previa de Premium adaptada a tu perro y al próximo objetivo.
 - Conoce a Dogi, tu guía en el cuestionario, las explicaciones de afinidad y tu próximo objetivo de entrenamiento.
 - Mejoramos la lectura y la reanudación del cuestionario, mostramos el progreso al calcular resultados y guardar entrenamientos, y corregimos la eliminación de perfiles con Deshacer.
+
+## v1.0.14
+- Añadimos compatibilidad con el **iPhone Duo** en la pantalla exterior y en la desplegada, tanto en vertical como en horizontal.
+- La navegación y las pantallas se adaptan al espacio disponible para explorar razas y perfiles de perros con más comodidad en una pantalla grande.
+- Los cuestionarios, las comparaciones, los informes, los formularios y las sesiones de entrenamiento conservan su estado al plegar, desplegar o girar el dispositivo.
+- Mejoramos la legibilidad con texto más grande y el uso de la app en ventanas bajas y anchas.

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_details/presentation/widgets/generate_report_card.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report_personalization.dart';
@@ -91,161 +92,163 @@ class _ReportPreviewPageState extends State<ReportPreviewPage> {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: ListView(
-        controller: _scrollController,
-        padding: const EdgeInsets.all(16),
-        children: [
-          DogiMessage(
-            mood: DogiMood.curious,
-            screen: 'report_preview',
-            contextName: 'match_explanation',
-            message: context.l10n.dogiExplanation,
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.35),
+      body: DogalityContent(
+        child: ListView(
+          controller: _scrollController,
+          padding: const EdgeInsets.all(16),
+          children: [
+            DogiMessage(
+              mood: DogiMood.curious,
+              screen: 'report_preview',
+              contextName: 'match_explanation',
+              message: context.l10n.dogiExplanation,
+            ),
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.reportPreviewYourMatch(match.matchPercentage),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    context.l10n.reportPreviewCouldFit(match.breed.name),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: isDark
+                          ? AppColors.textDarkPrimary
+                          : AppColors.secondary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    context.l10n.reportPreviewSignals,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: isDark
+                          ? AppColors.textDarkSecondary
+                          : AppColors.textLightSecondary,
+                      height: 1.45,
+                    ),
+                  ),
+                  if (reasons.isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    Text(
+                      context.l10n.reportPreviewWhyWorks,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ...reasons.map(
+                      (reason) => _PreviewPoint(
+                        icon: Icons.check_circle_outline_rounded,
+                        color: AppColors.success,
+                        text: localizeMatchExplanation(context, reason),
+                      ),
+                    ),
+                  ],
+                  if (warnings.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      context.l10n.reportPreviewWorthConsidering,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ...warnings.map(
+                      (warning) => _PreviewPoint(
+                        icon: Icons.info_outline_rounded,
+                        color: Colors.orange,
+                        text: localizeMatchExplanation(context, warning),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.reportPreviewYourMatch(match.matchPercentage),
-                  style: theme.textTheme.labelMedium?.copyWith(
+            const SizedBox(height: 16),
+            ReportFreeSampleCard(
+              key: _sampleKey,
+              match: match,
+              userAnswers: userAnswers,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              context.l10n.reportPreviewUnlockFullPlan,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            _PreviewPoint(
+              icon: Icons.health_and_safety_outlined,
+              color: AppColors.primary,
+              text: context.l10n.reportPreviewHealth,
+            ),
+            _PreviewPoint(
+              icon: Icons.school_outlined,
+              color: AppColors.primary,
+              text: context.l10n.reportPreviewTraining,
+            ),
+            _PreviewPoint(
+              icon: Icons.account_balance_wallet_outlined,
+              color: AppColors.primary,
+              text: context.l10n.reportPreviewCosts,
+            ),
+            const SizedBox(height: 4),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.bookmark_border_rounded,
                     color: AppColors.primary,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  context.l10n.reportPreviewCouldFit(match.breed.name),
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: isDark
-                        ? AppColors.textDarkPrimary
-                        : AppColors.secondary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  context.l10n.reportPreviewSignals,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: isDark
-                        ? AppColors.textDarkSecondary
-                        : AppColors.textLightSecondary,
-                    height: 1.45,
-                  ),
-                ),
-                if (reasons.isNotEmpty) ...[
-                  const SizedBox(height: 20),
-                  Text(
-                    context.l10n.reportPreviewWhyWorks,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  ...reasons.map(
-                    (reason) => _PreviewPoint(
-                      icon: Icons.check_circle_outline_rounded,
-                      color: AppColors.success,
-                      text: localizeMatchExplanation(context, reason),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      context.l10n.reportPreviewCreditExplanation,
                     ),
                   ),
                 ],
-                if (warnings.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  Text(
-                    context.l10n.reportPreviewWorthConsidering,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  ...warnings.map(
-                    (warning) => _PreviewPoint(
-                      icon: Icons.info_outline_rounded,
-                      color: Colors.orange,
-                      text: localizeMatchExplanation(context, warning),
-                    ),
-                  ),
-                ],
-              ],
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          ReportFreeSampleCard(
-            key: _sampleKey,
-            match: match,
-            userAnswers: userAnswers,
-          ),
-          const SizedBox(height: 20),
-          Text(
-            context.l10n.reportPreviewUnlockFullPlan,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
+            const SizedBox(height: 16),
+            GenerateReportCard(
+              breed: match.breed,
+              paywallSource: 'quiz_results_preview',
+              reportTitle: context.l10n.reportPreviewFullPlanTitle(
+                match.breed.name,
+              ),
+              reportDescription: context.l10n.reportPreviewFullPlanDescription(
+                match.matchPercentage,
+              ),
+              ctaLabel: context.l10n.reportPreviewUnlockOptions,
+              personalization: personalization,
             ),
-          ),
-          const SizedBox(height: 12),
-          _PreviewPoint(
-            icon: Icons.health_and_safety_outlined,
-            color: AppColors.primary,
-            text: context.l10n.reportPreviewHealth,
-          ),
-          _PreviewPoint(
-            icon: Icons.school_outlined,
-            color: AppColors.primary,
-            text: context.l10n.reportPreviewTraining,
-          ),
-          _PreviewPoint(
-            icon: Icons.account_balance_wallet_outlined,
-            color: AppColors.primary,
-            text: context.l10n.reportPreviewCosts,
-          ),
-          const SizedBox(height: 4),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(
-                  Icons.bookmark_border_rounded,
-                  color: AppColors.primary,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    context.l10n.reportPreviewCreditExplanation,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          GenerateReportCard(
-            breed: match.breed,
-            paywallSource: 'quiz_results_preview',
-            reportTitle: context.l10n.reportPreviewFullPlanTitle(
-              match.breed.name,
-            ),
-            reportDescription: context.l10n.reportPreviewFullPlanDescription(
-              match.matchPercentage,
-            ),
-            ctaLabel: context.l10n.reportPreviewUnlockOptions,
-            personalization: personalization,
-          ),
-          const SizedBox(height: 24),
-        ],
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }

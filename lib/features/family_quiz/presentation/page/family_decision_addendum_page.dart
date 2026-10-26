@@ -1,6 +1,7 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dogality/core/di/injection_container.dart';
 import 'package:dogality/core/presentation/utils/localized_error_message.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/presentation/widgets/dogality_markdown_viewer.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/breed_report/presentation/page/paywall_page.dart';
@@ -133,65 +134,67 @@ class FamilyDecisionAddendumPage extends HookWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: switch (snapshot.connectionState) {
-        ConnectionState.waiting || ConnectionState.active => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const CircularProgressIndicator(),
-              const SizedBox(height: 16),
-              Text(
-                progressMessage.value ?? context.l10n.familyAddendumChecking,
-                style: Theme.of(context).textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-        _ when snapshot.hasData => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _FamilyAddendumHeader(
-              breedName: breed.name,
-              participantCount: result.participantCount,
-            ),
-            const SizedBox(height: 20),
-            DogalityMarkdownViewer(content: snapshot.data!),
-          ],
-        ),
-        _ when _isLocked(snapshot.error) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: _UnlockAddendumCard(
-              breedName: breed.name,
-              isGenerating: isGenerating.value,
-              progressMessage: progressMessage.value,
-              onUnlock: unlock,
-            ),
-          ),
-        ),
-        _ => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
+      body: DogalityContent(
+        child: switch (snapshot.connectionState) {
+          ConnectionState.waiting || ConnectionState.active => Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  context.l10n.familyAddendumLoadFailed,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                  textAlign: TextAlign.center,
-                ),
+                const CircularProgressIndicator(),
                 const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: () => reloadKey.value++,
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: Text(context.l10n.tryAgain),
+                Text(
+                  progressMessage.value ?? context.l10n.familyAddendumChecking,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
           ),
-        ),
-      },
+          _ when snapshot.hasData => ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _FamilyAddendumHeader(
+                breedName: breed.name,
+                participantCount: result.participantCount,
+              ),
+              const SizedBox(height: 20),
+              DogalityMarkdownViewer(content: snapshot.data!),
+            ],
+          ),
+          _ when _isLocked(snapshot.error) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: _UnlockAddendumCard(
+                breedName: breed.name,
+                isGenerating: isGenerating.value,
+                progressMessage: progressMessage.value,
+                onUnlock: unlock,
+              ),
+            ),
+          ),
+          _ => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    context.l10n.familyAddendumLoadFailed,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    onPressed: () => reloadKey.value++,
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(context.l10n.tryAgain),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        },
+      ),
     );
   }
 

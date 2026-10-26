@@ -1,4 +1,5 @@
 import 'package:dogality/core/constants/quiz_questions.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:dogality/features/mascot/domain/dogi_mood.dart';
 import 'package:dogality/features/mascot/presentation/widgets/dogi.dart';
@@ -61,7 +62,9 @@ class QuizScreen extends HookWidget {
       builder: (context, questionsSnapshot) {
         if (!questionsSnapshot.hasData) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: DogalityContent(
+              child: Center(child: CircularProgressIndicator()),
+            ),
           );
         }
         final localizedQuestions = questionsSnapshot.requireData;
@@ -126,124 +129,126 @@ class QuizScreen extends HookWidget {
                   backgroundColor: Colors.transparent,
                   title: Text(l10n.quizTitle),
                 ),
-                body: SafeArea(
-                  child: Column(
-                    children: [
-                      QuizHeader(
-                        progress:
-                            (state.currentIndex + 1) /
-                            localizedQuestions.length,
-                        currentIndex: state.currentIndex,
-                        quizQuestionsLength: localizedQuestions.length,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-                        child: Row(
-                          children: [
-                            if (const [
-                              0,
-                              4,
-                              9,
-                            ].contains(state.currentIndex)) ...[
-                              Dogi(
-                                mood: state.currentIndex == 9
-                                    ? DogiMood.thinking
-                                    : DogiMood.curious,
-                                screen: 'solo_quiz',
-                                contextName: 'profile',
-                                size: 48,
-                              ),
-                              const SizedBox(width: 8),
-                            ],
-                            Expanded(
-                              child: Text(
-                                l10n.dogiProfileProgress(
-                                  localizedQuestions
-                                      .where(
-                                        (question) =>
-                                            state.userAnswers.containsKey(
-                                              question['id'],
-                                            ),
-                                      )
-                                      .length,
-                                  localizedQuestions.length,
+                body: DogalityContent(
+                  child: SafeArea(
+                    child: Column(
+                      children: [
+                        QuizHeader(
+                          progress:
+                              (state.currentIndex + 1) /
+                              localizedQuestions.length,
+                          currentIndex: state.currentIndex,
+                          quizQuestionsLength: localizedQuestions.length,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                          child: Row(
+                            children: [
+                              if (const [
+                                0,
+                                4,
+                                9,
+                              ].contains(state.currentIndex)) ...[
+                                Dogi(
+                                  mood: state.currentIndex == 9
+                                      ? DogiMood.thinking
+                                      : DogiMood.curious,
+                                  screen: 'solo_quiz',
+                                  contextName: 'profile',
+                                  size: 48,
                                 ),
-                                style: Theme.of(context).textTheme.bodySmall,
+                                const SizedBox(width: 8),
+                              ],
+                              Expanded(
+                                child: Text(
+                                  l10n.dogiProfileProgress(
+                                    localizedQuestions
+                                        .where(
+                                          (question) =>
+                                              state.userAnswers.containsKey(
+                                                question['id'],
+                                              ),
+                                        )
+                                        .length,
+                                    localizedQuestions.length,
+                                  ),
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: CardSwiper(
-                          isDisabled: true,
-                          controller: swiperController,
-                          initialIndex: state.currentIndex,
-                          cardsCount: localizedQuestions.length,
-                          padding: const EdgeInsets.all(8),
-                          cardBuilder: (context, index, _, _) {
-                            final question = localizedQuestions[index];
-
-                            return QuestionCard(
-                              title: question['title'] as String,
-                              type: question['type'] as String,
-                              options:
-                                  List<Map<String, dynamic>>.from(
-                                        question['options'] as List<dynamic>,
-                                      )
-                                      .map(
-                                        (option) => QuizOption(
-                                          label: option['label'] as String,
-                                          value: option['value'] as Object,
-                                          icon: option['icon'] as IconData?,
-                                        ),
-                                      )
-                                      .toList(),
-                              onAnswerSelected: (value) async {
-                                final quizCubit = context.read<QuizCubit>();
-                                if (quizCubit.isClosed ||
-                                    quizCubit.state.isCompleted ||
-                                    quizCubit.state.currentIndex != index) {
-                                  return;
-                                }
-                                HapticFeedback.lightImpact().ignore();
-
-                                await quizCubit.selectAnswer(
-                                  questionId: question['id'] as String,
-                                  answer: value,
-                                );
-
-                                if (context.mounted &&
-                                    index < localizedQuestions.length - 1) {
-                                  swiperController.swipe(
-                                    CardSwiperDirection.right,
-                                  );
-                                }
-                              },
-                            );
-                          },
-                          isLoop: false,
-                          allowedSwipeDirection:
-                              const AllowedSwipeDirection.only(
-                                right: true,
-                              ),
-                        ),
-                      ),
-                      if (state.currentIndex > 0)
-                        TextButton.icon(
-                          onPressed: () {
-                            context.read<QuizCubit>().goBack();
-                            swiperController.moveTo(
-                              context.read<QuizCubit>().state.currentIndex,
-                            );
-                          },
-                          icon: const Icon(Icons.undo_rounded, size: 18),
-                          label: Text(l10n.quizPreviousQuestion),
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.primary,
+                            ],
                           ),
                         ),
-                    ],
+                        Expanded(
+                          child: CardSwiper(
+                            isDisabled: true,
+                            controller: swiperController,
+                            initialIndex: state.currentIndex,
+                            cardsCount: localizedQuestions.length,
+                            padding: const EdgeInsets.all(8),
+                            cardBuilder: (context, index, _, _) {
+                              final question = localizedQuestions[index];
+
+                              return QuestionCard(
+                                title: question['title'] as String,
+                                type: question['type'] as String,
+                                options:
+                                    List<Map<String, dynamic>>.from(
+                                          question['options'] as List<dynamic>,
+                                        )
+                                        .map(
+                                          (option) => QuizOption(
+                                            label: option['label'] as String,
+                                            value: option['value'] as Object,
+                                            icon: option['icon'] as IconData?,
+                                          ),
+                                        )
+                                        .toList(),
+                                onAnswerSelected: (value) async {
+                                  final quizCubit = context.read<QuizCubit>();
+                                  if (quizCubit.isClosed ||
+                                      quizCubit.state.isCompleted ||
+                                      quizCubit.state.currentIndex != index) {
+                                    return;
+                                  }
+                                  HapticFeedback.lightImpact().ignore();
+
+                                  await quizCubit.selectAnswer(
+                                    questionId: question['id'] as String,
+                                    answer: value,
+                                  );
+
+                                  if (context.mounted &&
+                                      index < localizedQuestions.length - 1) {
+                                    swiperController.swipe(
+                                      CardSwiperDirection.right,
+                                    );
+                                  }
+                                },
+                              );
+                            },
+                            isLoop: false,
+                            allowedSwipeDirection:
+                                const AllowedSwipeDirection.only(
+                                  right: true,
+                                ),
+                          ),
+                        ),
+                        if (state.currentIndex > 0)
+                          TextButton.icon(
+                            onPressed: () {
+                              context.read<QuizCubit>().goBack();
+                              swiperController.moveTo(
+                                context.read<QuizCubit>().state.currentIndex,
+                              );
+                            },
+                            icon: const Icon(Icons.undo_rounded, size: 18),
+                            label: Text(l10n.quizPreviousQuestion),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),

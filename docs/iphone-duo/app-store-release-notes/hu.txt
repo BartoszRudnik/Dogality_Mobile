@@ -1,0 +1,5 @@
+A Dogality készen áll az iPhone Duóra!
+• Használd az alkalmazást a külső és a kinyitott kijelzőn, álló és fekvő helyzetben is.
+• Fedezd fel a kutyafajtákat a rendelkezésre álló helyhez igazodó elrendezésben.
+• Folytasd a kvízt, a jelentés olvasását és a kutyagondozás tervezését a képernyő méretének változásakor.
+• Javítottuk az olvashatóságot nagyobb szövegméretnél.
