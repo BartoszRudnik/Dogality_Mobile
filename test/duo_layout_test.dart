@@ -44,6 +44,44 @@ void main() {
     },
   );
 
+  testWidgets('navigation keeps content inside horizontal safe margins', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = const FakeViewPadding(left: 44, right: 34);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetPadding);
+    const contentKey = ValueKey('safe-content');
+    Size? reportedSize;
+    for (final width in [840.0, 390.0, 840.0]) {
+      tester.view.physicalSize = Size(width, 390);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AdaptiveNavigationScaffold(
+            selectedIndex: 0,
+            onDestinationSelected: (_) {},
+            body: Builder(
+              builder: (context) {
+                reportedSize = MediaQuery.sizeOf(context);
+                return const SizedBox.expand(key: contentKey);
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final content = tester.getRect(find.byKey(contentKey));
+      expect(content.left, 44);
+      expect(content.right, lessThanOrEqualTo(width - 34));
+      expect(content.width, width - 78 - (width >= 600 ? 96 : 0));
+      expect(reportedSize!.width, content.width);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   for (final language in ['pl', 'en', 'de', 'es', 'fr']) {
     testWidgets(
       'navigation, natural card heights and reading width: $language',

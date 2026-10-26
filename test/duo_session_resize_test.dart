@@ -6,6 +6,7 @@ import 'package:dogality/core/services/pdf_generator_service.dart';
 import 'package:dogality/core/services/review_service.dart';
 import 'package:dogality/features/breed_details/presentation/cubit/breed_details_cubit.dart';
 import 'package:dogality/features/breed_details/presentation/screen/breed_details_screen.dart';
+import 'package:dogality/features/breed_details/presentation/widgets/header_section.dart';
 import 'package:dogality/features/breed_report/domain/entities/breed_report.dart';
 import 'package:dogality/features/breed_report/presentation/cubit/breed_report_cubit.dart';
 import 'package:dogality/features/breed_report/presentation/screen/breed_report_screen.dart';
@@ -182,9 +183,18 @@ void main() {
     // The report action starts below the image, so build it before resizing.
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -450));
     await tester.pump(const Duration(milliseconds: 300));
+    addTearDown(tester.view.resetPadding);
     for (final size in sizes) {
       tester.view.physicalSize = size;
+      final landscape = size.width > size.height;
+      tester.view.padding = landscape
+          ? const FakeViewPadding(left: 44, right: 34)
+          : FakeViewPadding.zero;
       await tester.pump(const Duration(milliseconds: 300));
+      expect(
+        tester.getTopLeft(find.byType(HeaderSection)).dx,
+        greaterThanOrEqualTo((landscape ? 44 : 0) + 24),
+      );
       expect(reports, hasLength(1));
       expect(reports.single.availabilityChecks, 1);
       expect(tester.takeException(), isNull);

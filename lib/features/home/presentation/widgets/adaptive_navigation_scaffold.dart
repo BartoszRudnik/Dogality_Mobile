@@ -37,52 +37,56 @@ class AdaptiveNavigationScaffold extends StatelessWidget {
       return Scaffold(
         // The body always occupies the same element slot. Resizing must not
         // dispose a tab, its Cubits, controllers, or pending operations.
-        body: Row(
-          children: [
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, viewport) => MediaQuery(
-                  data: MediaQuery.of(context).copyWith(
-                    size: Size(viewport.maxWidth, viewport.maxHeight),
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: Row(
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, viewport) => MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                      size: Size(viewport.maxWidth, viewport.maxHeight),
+                    ),
+                    child: body,
                   ),
-                  child: body,
                 ),
               ),
-            ),
-            if (wide)
-              SafeArea(
-                child: SizedBox(
-                  width: 96,
-                  child: NavigationRail(
-                    selectedIndex: selectedIndex,
-                    onDestinationSelected: onDestinationSelected,
-                    scrollable: true,
-                    indicatorColor: AppColors.primary.withValues(alpha: 0.2),
-                    selectedIconTheme: IconThemeData(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-                    labelType: NavigationRailLabelType.selected,
-                    destinations: [
-                      for (var index = 0; index < labels.length; index++)
-                        NavigationRailDestination(
-                          icon: Tooltip(
-                            message: labels[index],
-                            child: Icon(icons[index]),
-                          ),
-                          label: SizedBox(
-                            width: 80,
-                            child: Text(
-                              labels[index],
-                              textAlign: TextAlign.center,
-                              softWrap: true,
+              if (wide)
+                SafeArea(
+                  child: SizedBox(
+                    width: 96,
+                    child: NavigationRail(
+                      selectedIndex: selectedIndex,
+                      onDestinationSelected: onDestinationSelected,
+                      scrollable: true,
+                      indicatorColor: AppColors.primary.withValues(alpha: 0.2),
+                      selectedIconTheme: IconThemeData(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      labelType: NavigationRailLabelType.selected,
+                      destinations: [
+                        for (var index = 0; index < labels.length; index++)
+                          NavigationRailDestination(
+                            icon: Tooltip(
+                              message: labels[index],
+                              child: Icon(icons[index]),
+                            ),
+                            label: SizedBox(
+                              width: 80,
+                              child: Text(
+                                labels[index],
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
         bottomNavigationBar: wide
             ? null

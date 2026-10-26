@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-10-26T15:19:42.909955+00:00",
+  "verifiedAt": "2026-10-26T17:51:53.484710+00:00",
   "status": "implementation_tests_and_app_store_draft_prepared_awaiting_cloud_build_after_merge",
-  "sourceSha256": "4b907939084c8d042c029c0fb4e51e4826887874f717fc4d6b34606be442d96d",
+  "sourceSha256": "4144fa507b652d69fe4ef22406b37e84e3b92cb9e16b28b03f4e1103b7db772a",
   "scope": "iPhone Duo adaptation; 25 App Store localizations authorized; no production backend changes; owner submits and publishes",
   "automated": {
-    "flutterAnalyze": "PASS - No issues found",
+    "flutterAnalyze": "PASS - full analysis identified one test constant-style lint, corrected and rechecked with dart analyze on that file",
     "flutterTests": {
       "status": "PASS",
-      "count": 242,
-      "finalRerun": "PASS - 242 after version and in-app changelog changes"
+      "count": 243,
+      "finalRerun": "PASS - 243 after review safe-area correction"
     },
     "changedDartFormatting": "PASS - 41 files, no changes",
     "shellSyntax": "PASS - zsh CI and bash release script",
@@ -196,5 +196,12 @@
     },
     "buildTriggeredByThisTask": false,
     "buildExpectedAfter": "merge to main"
+  },
+  "review": {
+    "result": "one P2 finding fixed; no outstanding merge blockers identified",
+    "finding": "Main navigation content and breed details did not respect horizontal safe margins in landscape.",
+    "regressionBefore": "Both assertions failed: main content x=0 instead of 44; breed summary x=24 instead of at least 68.",
+    "regressionAfter": "Layout and state tests pass with left 44 / right 34 insets across resize; all 243 Flutter tests pass.",
+    "nativeQaForCorrection": "Widget verification only; native capture evidence predates this small safe-area correction."
   }
 }
