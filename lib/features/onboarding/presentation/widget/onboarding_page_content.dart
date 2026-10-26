@@ -14,7 +14,9 @@ class OnboardingPageContent extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) => SingleChildScrollView(
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        constraints: BoxConstraints(
+          minHeight: constraints.hasBoundedHeight ? constraints.maxHeight : 0,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(

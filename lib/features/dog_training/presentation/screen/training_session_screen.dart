@@ -1,4 +1,5 @@
 import 'package:dogality/core/di/injection_container.dart';
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/core/services/analytics_service.dart';
 import 'package:dogality/features/dog_training/domain/entities/training_session.dart';
 import 'package:dogality/features/dog_training/presentation/cubit/training_session_cubit.dart';
@@ -100,129 +101,133 @@ class TrainingSessionScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(title),
         ),
-        body: BlocBuilder<TrainingSessionCubit, TrainingSessionState>(
-          builder: (context, state) {
-            final progress =
-                (state.currentStepIndex + 1) / state.session.steps.length;
+        body: DogalityContent(
+          child: BlocBuilder<TrainingSessionCubit, TrainingSessionState>(
+            builder: (context, state) {
+              final progress =
+                  (state.currentStepIndex + 1) / state.session.steps.length;
 
-            return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.trainingStepProgress(
-                                state.currentStepIndex + 1,
-                                state.session.steps.length,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            LinearProgressIndicator(value: progress),
-                            const SizedBox(height: 24),
-                            Text(
-                              state.session.title,
-                              style: Theme.of(context).textTheme.headlineSmall,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              state.currentStep,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                            ),
-                            const SizedBox(height: 16),
-                            if (state.session.tip.isNotEmpty)
-                              Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16),
-                                  color: Theme.of(context).cardColor,
+              return SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.trainingStepProgress(
+                                  state.currentStepIndex + 1,
+                                  state.session.steps.length,
                                 ),
-                                child: Text('💡 ${state.session.tip}'),
                               ),
-                          ],
+                              const SizedBox(height: 8),
+                              LinearProgressIndicator(value: progress),
+                              const SizedBox(height: 24),
+                              Text(
+                                state.session.title,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                state.currentStep,
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                              const SizedBox(height: 16),
+                              if (state.session.tip.isNotEmpty)
+                                Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    color: Theme.of(context).cardColor,
+                                  ),
+                                  child: Text('💡 ${state.session.tip}'),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: state.isCompleting || state.isCompleted
-                            ? null
-                            : () async {
-                                if (state.isLastStep && isPreview) {
-                                  Navigator.of(context).pop();
-                                } else if (state.isLastStep) {
-                                  await context
-                                      .read<TrainingSessionCubit>()
-                                      .finish(planCategory, planId);
-                                } else {
-                                  await context
-                                      .read<TrainingSessionCubit>()
-                                      .nextStep();
-                                }
-                              },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
-                          disabledBackgroundColor: AppColors.primary,
-                          disabledForegroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 32,
-                            vertical: 16,
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: state.isCompleting || state.isCompleted
+                              ? null
+                              : () async {
+                                  if (state.isLastStep && isPreview) {
+                                    Navigator.of(context).pop();
+                                  } else if (state.isLastStep) {
+                                    await context
+                                        .read<TrainingSessionCubit>()
+                                        .finish(planCategory, planId);
+                                  } else {
+                                    await context
+                                        .read<TrainingSessionCubit>()
+                                        .nextStep();
+                                  }
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: Colors.white,
+                            disabledBackgroundColor: AppColors.primary,
+                            disabledForegroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 32,
+                              vertical: 16,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                        ),
-                        child: state.isCompleting
-                            ? Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Flexible(
-                                    child: Text(
-                                      l10n.trainingSavingProgress,
-                                      textAlign: TextAlign.center,
-                                      style: textTheme.bodyMedium?.copyWith(
+                          child: state.isCompleting
+                              ? Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
                                         color: Colors.white,
                                       ),
                                     ),
+                                    const SizedBox(width: 12),
+                                    Flexible(
+                                      child: Text(
+                                        l10n.trainingSavingProgress,
+                                        textAlign: TextAlign.center,
+                                        style: textTheme.bodyMedium?.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : Text(
+                                  state.isLastStep
+                                      ? isPreview
+                                            ? l10n.trainingFinishPreview
+                                            : l10n.trainingCompleteSession
+                                      : l10n.trainingNextStep,
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
                                   ),
-                                ],
-                              )
-                            : Text(
-                                state.isLastStep
-                                    ? isPreview
-                                          ? l10n.trainingFinishPreview
-                                          : l10n.trainingCompleteSession
-                                    : l10n.trainingNextStep,
-                                style: textTheme.bodyMedium?.copyWith(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
                                 ),
-                              ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

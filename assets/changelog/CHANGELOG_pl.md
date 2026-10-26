@@ -85,3 +85,9 @@
 - Zobacz dzisiejszy trening, postęp w planie i podgląd Premium dopasowany do Twojego psa oraz kolejnego celu.
 - Poznaj Dogi — przyjaznego przewodnika po quizie, wyjaśnieniach dopasowania i kolejnym celu treningowym.
 - Poprawiliśmy czytelność i wznawianie quizu, dodaliśmy widoczny feedback podczas dopasowywania i zapisu treningu oraz naprawiliśmy usuwanie profilu psa z opcją Cofnij.
+
+## v1.0.14
+- Dodaliśmy obsługę **iPhone Duo** na ekranie zewnętrznym i rozłożonym, w pionie i poziomie.
+- Nawigacja i układy ekranów dopasowują się do dostępnego miejsca; na większym ekranie łatwiej przeglądać katalog ras i profile psów.
+- Quiz, porównania, raporty, formularze i treningi zachowują stan podczas składania, rozkładania i obracania urządzenia.
+- Poprawiliśmy czytelność przy większym tekście oraz wygodę korzystania z aplikacji w niskich i szerokich oknach.

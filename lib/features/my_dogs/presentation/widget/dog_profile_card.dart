@@ -40,129 +40,143 @@ class DogProfileCard extends HookWidget {
       return const DogCardSkeleton();
     }
 
-    return InkWell(
-      onTap: () async {
-        final navigator = Navigator.of(context);
-        final breed = breedFuture.data;
-        final dogProfileCubit = context.read<DogProfileCubit>();
+    return LayoutBuilder(
+      builder: (context, viewport) {
+        final compact = viewport.maxWidth < 360;
+        return InkWell(
+          onTap: () async {
+            final navigator = Navigator.of(context);
+            final breed = breedFuture.data;
+            final dogProfileCubit = context.read<DogProfileCubit>();
 
-        await navigator.push(
-          MaterialPageRoute<void>(
-            builder: (_) => BlocProvider.value(
-              value: dogProfileCubit,
-              child: DogDetailsPage(
-                dogId: dog.id,
-                breed: breed ?? _genericBreedForMixedDog(context, dog),
+            await navigator.push(
+              MaterialPageRoute<void>(
+                builder: (_) => BlocProvider.value(
+                  value: dogProfileCubit,
+                  child: DogDetailsPage(
+                    dogId: dog.id,
+                    breed: breed ?? _genericBreedForMixedDog(context, dog),
+                  ),
+                ),
+                settings: const RouteSettings(name: 'DogDetailsPage'),
               ),
+            );
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.06),
+                  blurRadius: 12,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
-            settings: const RouteSettings(name: 'DogDetailsPage'),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.horizontal(
+                    left: Radius.circular(16),
+                  ),
+                  child: SizedBox(
+                    width: compact ? 64 : 90,
+                    child: DogProfileCardAvatar(
+                      dog: dog,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.all(compact ? 12 : 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          dog.name,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _subtitle(
+                            context,
+                            dog,
+                            breedFuture.data?.name ??
+                                (dog.breedId == 'mixed_unknown'
+                                    ? context.l10n.breedPickerMixed
+                                    : dog.breedName),
+                          ),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                          ),
+                        ),
+                        if (dog.matchPercent != null) ...[
+                          const SizedBox(height: 8),
+                          DogProfileMatchBadge(
+                            percent: dog.matchPercent!,
+                          ),
+                        ],
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.play_circle_outline,
+                                color: AppColors.primary,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  dog.isConsidering
+                                      ? context.l10n.myDogsExploreRoutine
+                                      : dog.trainingFocus == null
+                                      ? context.l10n.myDogsSetFirstFocus
+                                      : context.l10n.myDogsTodayFocus(
+                                          _focusLabel(
+                                            context,
+                                            dog.trainingFocus!,
+                                          ),
+                                        ),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: SizedBox(
+                    width: compact ? 44 : 48,
+                    child: DogProfileCardMenu(
+                      dog: dog,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
-      child: Container(
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 12,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.horizontal(
-                left: Radius.circular(16),
-              ),
-              child: DogProfileCardAvatar(
-                dog: dog,
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      dog.name,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _subtitle(
-                        context,
-                        dog,
-                        breedFuture.data?.name ??
-                            (dog.breedId == 'mixed_unknown'
-                                ? context.l10n.breedPickerMixed
-                                : dog.breedName),
-                      ),
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontSize: 14,
-                      ),
-                    ),
-                    if (dog.matchPercent != null) ...[
-                      const SizedBox(height: 8),
-                      DogProfileMatchBadge(
-                        percent: dog.matchPercent!,
-                      ),
-                    ],
-                    const SizedBox(height: 10),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 7,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.play_circle_outline,
-                            color: AppColors.primary,
-                            size: 18,
-                          ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              dog.isConsidering
-                                  ? context.l10n.myDogsExploreRoutine
-                                  : dog.trainingFocus == null
-                                  ? context.l10n.myDogsSetFirstFocus
-                                  : context.l10n.myDogsTodayFocus(
-                                      _focusLabel(context, dog.trainingFocus!),
-                                    ),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: DogProfileCardMenu(
-                dog: dog,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 

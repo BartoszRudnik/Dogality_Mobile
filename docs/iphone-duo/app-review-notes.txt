@@ -1,0 +1,13 @@
+iPhone Duo adaptation
+
+This update adds adaptive layouts for the outer and inner displays of iPhone Duo, portrait and both landscape orientations, and resizing without resetting the current session. The main navigation becomes a side rail when the available window width reaches 600 points. Breed lists use naturally sized cards; breed details use a wider layout from 840 points. Reading views are capped at 720 points.
+
+Suggested review:
+1. Start the breed-matching quiz. Answer a question, then fold/unfold and rotate the device. The current question and previous answers are retained.
+2. Open Explore, search or filter breeds, and select breeds for comparison. Resize the window and check that the selection remains.
+3. Open a breed and compare two breeds; check both orientations.
+4. With an existing account, open My Dogs or an existing report and resize. An unfinished dog-profile form should retain its input.
+
+This update does not change products, purchase entitlements, report credits, server APIs or stored data. Existing review credentials must be retained in App Store Connect; no new credentials are supplied by this package. Features requiring an account or an existing purchase retain their normal access requirements.
+
+The supplied screenshots were captured on the iPhone Duo simulator using the production screen widgets and controlled local demonstration data (for example, a dog named Milo). No live customer data, generated AI report, fabricated match score or purchase receipt is shown. The capture entrypoint is debug-only, uses no production backend, and is not imported by the shipping main.dart entrypoint.

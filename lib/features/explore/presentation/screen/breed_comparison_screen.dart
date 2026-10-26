@@ -1,3 +1,4 @@
+import 'package:dogality/core/presentation/widgets/adaptive_layout.dart';
 import 'package:dogality/features/explore/presentation/widgets/ai_report_section.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_header.dart';
 import 'package:dogality/features/explore/presentation/widgets/breed_comparison_row.dart';
@@ -36,230 +37,234 @@ class BreedComparisonScreen extends StatelessWidget {
         backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
         actions: [
-          TextButton.icon(
+          IconButton(
+            tooltip: context.l10n.comparisonChangeBreeds,
             onPressed: () => Navigator.of(context).pop(true),
             icon: const Icon(Icons.swap_horiz_rounded),
-            label: Text(context.l10n.comparisonChangeBreeds),
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: BreedComparisonHeader(
-                    breed: breedA,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'VS',
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: isDark ? Colors.grey[700] : Colors.grey[300],
-                      fontSize: 20,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: BreedComparisonHeader(
-                    breed: breedB,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 32),
-            AIReportSection(
-              breedA: breedA,
-              breedB: breedB,
-              analyticsSource: analyticsSource,
-            ),
-            const SizedBox(height: 32),
-            BreedComparisonRow(
-              label: context.l10n.comparisonEnergy,
-              valA: breedA.specs.energyLevel,
-              valB: breedB.specs.energyLevel,
-              icon: Icons.flash_on,
-              descriptorA: _descriptor(
-                context,
-                _ComparisonMetric.energy,
-                breedA.specs.energyLevel,
-                breedB.specs.energyLevel,
-              ),
-              descriptorB: _descriptor(
-                context,
-                _ComparisonMetric.energy,
-                breedB.specs.energyLevel,
-                breedA.specs.energyLevel,
-              ),
-            ),
-            BreedComparisonRow(
-              label: context.l10n.comparisonSize,
-              valA: breedA.specs.size,
-              valB: breedB.specs.size,
-              icon: Icons.height,
-              descriptorA: _descriptor(
-                context,
-                _ComparisonMetric.size,
-                breedA.specs.size,
-                breedB.specs.size,
-              ),
-              descriptorB: _descriptor(
-                context,
-                _ComparisonMetric.size,
-                breedB.specs.size,
-                breedA.specs.size,
-              ),
-            ),
-            BreedComparisonRow(
-              label: context.l10n.comparisonTrainability,
-              valA: breedA.specs.trainability,
-              valB: breedB.specs.trainability,
-              icon: Icons.school,
-              descriptorA: _descriptor(
-                context,
-                _ComparisonMetric.trainability,
-                breedA.specs.trainability,
-                breedB.specs.trainability,
-              ),
-              descriptorB: _descriptor(
-                context,
-                _ComparisonMetric.trainability,
-                breedB.specs.trainability,
-                breedA.specs.trainability,
-              ),
-            ),
-            BreedComparisonRow(
-              label: context.l10n.comparisonKids,
-              valA: breedA.specs.kidsFriendly,
-              valB: breedB.specs.kidsFriendly,
-              icon: Icons.child_care,
-              descriptorA: _descriptor(
-                context,
-                _ComparisonMetric.kids,
-                breedA.specs.kidsFriendly,
-                breedB.specs.kidsFriendly,
-              ),
-              descriptorB: _descriptor(
-                context,
-                _ComparisonMetric.kids,
-                breedB.specs.kidsFriendly,
-                breedA.specs.kidsFriendly,
-              ),
-            ),
-            BreedComparisonRow(
-              label: context.l10n.comparisonBarking,
-              valA: breedA.specs.barkingLevel,
-              valB: breedB.specs.barkingLevel,
-              icon: Icons.volume_up,
-              descriptorA: _descriptor(
-                context,
-                _ComparisonMetric.barking,
-                breedA.specs.barkingLevel,
-                breedB.specs.barkingLevel,
-              ),
-              descriptorB: _descriptor(
-                context,
-                _ComparisonMetric.barking,
-                breedB.specs.barkingLevel,
-                breedA.specs.barkingLevel,
-              ),
-            ),
-            BreedComparisonRow(
-              label: context.l10n.comparisonGrooming,
-              valA: breedA.specs.groomingNeeds,
-              valB: breedB.specs.groomingNeeds,
-              icon: Icons.cut,
-              descriptorA: _descriptor(
-                context,
-                _ComparisonMetric.grooming,
-                breedA.specs.groomingNeeds,
-                breedB.specs.groomingNeeds,
-              ),
-              descriptorB: _descriptor(
-                context,
-                _ComparisonMetric.grooming,
-                breedB.specs.groomingNeeds,
-                breedA.specs.groomingNeeds,
-              ),
-            ),
-            const SizedBox(height: 24),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
+      body: DogalityContent(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Row(
                 children: [
-                  Text(
-                    context.l10n.comparisonWhatDiffersMost,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: BreedComparisonHeader(
+                      breed: breedA,
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  if (biggestDifferences.isEmpty)
-                    Text(
-                      context.l10n.comparisonAlignedDescription,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: isDark
-                            ? AppColors.textDarkSecondary
-                            : AppColors.textLightSecondary,
-                        height: 1.35,
-                      ),
-                    )
-                  else
-                    ...biggestDifferences.map(
-                      (difference) => Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(
-                              Icons.compare_arrows_rounded,
-                              color: AppColors.primary,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: '${difference.label}: ',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text:
-                                          '${breedA.name}: ${difference.breedADescription} (${difference.breedAValue}/5) · ${breedB.name}: ${difference.breedBDescription} (${difference.breedBValue}/5)',
-                                    ),
-                                  ],
-                                ),
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: isDark
-                                      ? AppColors.textDarkSecondary
-                                      : AppColors.textLightSecondary,
-                                  height: 1.35,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      'VS',
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        color: isDark ? Colors.grey[700] : Colors.grey[300],
+                        fontSize: 20,
                       ),
                     ),
+                  ),
+                  Expanded(
+                    child: BreedComparisonHeader(
+                      breed: breedB,
+                    ),
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: 32),
-          ],
+              const SizedBox(height: 32),
+              AIReportSection(
+                breedA: breedA,
+                breedB: breedB,
+                analyticsSource: analyticsSource,
+              ),
+              const SizedBox(height: 32),
+              BreedComparisonRow(
+                label: context.l10n.comparisonEnergy,
+                valA: breedA.specs.energyLevel,
+                valB: breedB.specs.energyLevel,
+                icon: Icons.flash_on,
+                descriptorA: _descriptor(
+                  context,
+                  _ComparisonMetric.energy,
+                  breedA.specs.energyLevel,
+                  breedB.specs.energyLevel,
+                ),
+                descriptorB: _descriptor(
+                  context,
+                  _ComparisonMetric.energy,
+                  breedB.specs.energyLevel,
+                  breedA.specs.energyLevel,
+                ),
+              ),
+              BreedComparisonRow(
+                label: context.l10n.comparisonSize,
+                valA: breedA.specs.size,
+                valB: breedB.specs.size,
+                icon: Icons.height,
+                descriptorA: _descriptor(
+                  context,
+                  _ComparisonMetric.size,
+                  breedA.specs.size,
+                  breedB.specs.size,
+                ),
+                descriptorB: _descriptor(
+                  context,
+                  _ComparisonMetric.size,
+                  breedB.specs.size,
+                  breedA.specs.size,
+                ),
+              ),
+              BreedComparisonRow(
+                label: context.l10n.comparisonTrainability,
+                valA: breedA.specs.trainability,
+                valB: breedB.specs.trainability,
+                icon: Icons.school,
+                descriptorA: _descriptor(
+                  context,
+                  _ComparisonMetric.trainability,
+                  breedA.specs.trainability,
+                  breedB.specs.trainability,
+                ),
+                descriptorB: _descriptor(
+                  context,
+                  _ComparisonMetric.trainability,
+                  breedB.specs.trainability,
+                  breedA.specs.trainability,
+                ),
+              ),
+              BreedComparisonRow(
+                label: context.l10n.comparisonKids,
+                valA: breedA.specs.kidsFriendly,
+                valB: breedB.specs.kidsFriendly,
+                icon: Icons.child_care,
+                descriptorA: _descriptor(
+                  context,
+                  _ComparisonMetric.kids,
+                  breedA.specs.kidsFriendly,
+                  breedB.specs.kidsFriendly,
+                ),
+                descriptorB: _descriptor(
+                  context,
+                  _ComparisonMetric.kids,
+                  breedB.specs.kidsFriendly,
+                  breedA.specs.kidsFriendly,
+                ),
+              ),
+              BreedComparisonRow(
+                label: context.l10n.comparisonBarking,
+                valA: breedA.specs.barkingLevel,
+                valB: breedB.specs.barkingLevel,
+                icon: Icons.volume_up,
+                descriptorA: _descriptor(
+                  context,
+                  _ComparisonMetric.barking,
+                  breedA.specs.barkingLevel,
+                  breedB.specs.barkingLevel,
+                ),
+                descriptorB: _descriptor(
+                  context,
+                  _ComparisonMetric.barking,
+                  breedB.specs.barkingLevel,
+                  breedA.specs.barkingLevel,
+                ),
+              ),
+              BreedComparisonRow(
+                label: context.l10n.comparisonGrooming,
+                valA: breedA.specs.groomingNeeds,
+                valB: breedB.specs.groomingNeeds,
+                icon: Icons.cut,
+                descriptorA: _descriptor(
+                  context,
+                  _ComparisonMetric.grooming,
+                  breedA.specs.groomingNeeds,
+                  breedB.specs.groomingNeeds,
+                ),
+                descriptorB: _descriptor(
+                  context,
+                  _ComparisonMetric.grooming,
+                  breedB.specs.groomingNeeds,
+                  breedA.specs.groomingNeeds,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? AppColors.surfaceDark
+                      : AppColors.surfaceLight,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      context.l10n.comparisonWhatDiffersMost,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    if (biggestDifferences.isEmpty)
+                      Text(
+                        context.l10n.comparisonAlignedDescription,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: isDark
+                              ? AppColors.textDarkSecondary
+                              : AppColors.textLightSecondary,
+                          height: 1.35,
+                        ),
+                      )
+                    else
+                      ...biggestDifferences.map(
+                        (difference) => Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.compare_arrows_rounded,
+                                color: AppColors.primary,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: '${difference.label}: ',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text:
+                                            '${breedA.name}: ${difference.breedADescription} (${difference.breedAValue}/5) · ${breedB.name}: ${difference.breedBDescription} (${difference.breedBValue}/5)',
+                                      ),
+                                    ],
+                                  ),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: isDark
+                                        ? AppColors.textDarkSecondary
+                                        : AppColors.textLightSecondary,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 32),
+            ],
+          ),
         ),
       ),
     );
