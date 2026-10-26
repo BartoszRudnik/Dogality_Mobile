@@ -29,6 +29,25 @@ class SavedBreedsList extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
 
+        if (state is BreedsHistoryError) {
+          return Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(context.l10n.errorGeneric, textAlign: TextAlign.center),
+                  const SizedBox(height: 8),
+                  ElevatedButton(
+                    onPressed: () => context.read<BreedsHistoryCubit>().retry(),
+                    child: Text(context.l10n.tryAgain),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
         if (state is BreedsHistoryEmpty) {
           return Center(
             child: SingleChildScrollView(

@@ -87,6 +87,7 @@
 - Improved quiz readability and resume navigation, visible loading feedback during matching and training saves, and reliable dog-profile removal with Undo.
 
 ## v1.0.14
+- Fixed loading quiz history and saved breeds after updating from earlier versions. Existing history is preserved, with an option to retry if loading fails.
 - Added **iPhone Duo** support for the outer and unfolded displays, in portrait and landscape.
 - Navigation and screen layouts adapt to the space available, making breed discovery and dog profiles easier to browse on a larger display.
 - Quizzes, comparisons, reports, forms and training sessions retain their state as you fold, unfold or rotate the device.
