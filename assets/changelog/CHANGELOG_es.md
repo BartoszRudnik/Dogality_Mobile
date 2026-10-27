@@ -87,6 +87,7 @@
 - Mejoramos la lectura y la reanudación del cuestionario, mostramos el progreso al calcular resultados y guardar entrenamientos, y corregimos la eliminación de perfiles con Deshacer.
 
 ## v1.0.14
+- Corregimos un bloqueo del cuestionario al responder rápidamente o volver atrás durante el cambio de pregunta.
 - Corregimos la carga del historial de cuestionarios y de las razas guardadas tras actualizar desde versiones anteriores. Se conserva el historial y se puede reintentar la carga si se produce un error.
 - Añadimos compatibilidad con el **iPhone Duo** en la pantalla exterior y en la desplegada, tanto en vertical como en horizontal.
 - La navegación y las pantallas se adaptan al espacio disponible para explorar razas y perfiles de perros con más comodidad en una pantalla grande.
