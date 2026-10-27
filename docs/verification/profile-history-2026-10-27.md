@@ -57,7 +57,17 @@ history repositories and catalogue assets. It never opens the owner's database
 or production Firebase data. Probe source and local test output are kept under
 the ignored `build/profile-history-qa/` directory.
 
-Native simulator verification: pending at the time this report was created.
+Native simulator verification: **PASS**, iPhone Duo simulator
+`BE488CE1-D666-4E39-90C8-27278450BF3E`, iOS 27.1, debug build. Both repository
+streams completed concurrently with the expected record counts for original v1
+and v2 fixture databases. All four checks passed: v1 upgrade, v1 reopen, v2 upgrade
+and v2 reopen. The probe used the real Polish breed catalogue, the current
+`AppDatabase` migration and `NativeDatabase.createInBackground` on iOS.
+The local probe screenshot is `build/profile-history-qa/native-probe.png`.
+
+Final source review found no remaining blocking issue in the migration and retry
+changes. This evidence is from synthetic simulator data, rather than the owner's
+installed database or a signed TestFlight update.
 
 Xcode Cloud remains responsible for the distribution build after merge. Updating
 the existing TestFlight installation and opening both history tabs on the owner's
