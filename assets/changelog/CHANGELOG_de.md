@@ -87,6 +87,7 @@
 - Bessere Lesbarkeit und Wiederaufnahme des Quiz, sichtbare Ladeanzeigen beim Berechnen der Ergebnisse und Speichern des Trainings sowie zuverlässiges Löschen von Profilen mit Rückgängig-Option.
 
 ## v1.0.14
+- Das Laden des Quizverlaufs und gespeicherter Rassen nach einem Update von älteren Versionen wurde korrigiert. Der bisherige Verlauf bleibt erhalten. Bei Ladefehlern ist ein erneuter Versuch möglich.
 - Neu: Unterstützung für **iPhone Duo** auf dem äußeren und dem aufgeklappten Display, im Hoch- und Querformat.
 - Navigation und Bildschirmaufbau passen sich dem verfügbaren Platz an. So lassen sich Rassen und Hundeprofile auf dem größeren Display leichter entdecken.
 - Quiz, Vergleiche, Berichte, Formulare und Trainingseinheiten behalten ihren Stand beim Zu- und Aufklappen oder Drehen des Geräts.

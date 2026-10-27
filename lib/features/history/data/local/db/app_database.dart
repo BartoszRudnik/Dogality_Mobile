@@ -44,20 +44,49 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-    onUpgrade: (m, from, to) async {
-      if (from < 2) {
-        await m.addColumn(quizSessions, quizSessions.userAnswersJson);
-        await m.addColumn(quizMatches, quizMatches.matchReasonsJson);
-        await m.addColumn(quizMatches, quizMatches.warningsJson);
+    onUpgrade: (m, from, to) => transaction(() async {
+      // Early releases reused schema numbers for different table shapes.
+      // A failed old migration can also leave some columns already added.
+      // Inspect the actual schema rather than assuming what a version contains.
+      for (final table in allTables) {
+        final columns = await customSelect(
+          'PRAGMA table_info("${table.actualTableName}")',
+        ).get();
+        if (columns.isEmpty) {
+          await m.createTable(table);
+          continue;
+        }
+
+        final names = columns.map((row) => row.read<String>('name')).toSet();
+        final additions = switch (table.actualTableName) {
+          'quiz_sessions' => [
+            quizSessions.userAnswersJson,
+            quizSessions.scoringVersion,
+          ],
+          'quiz_matches' => [
+            quizMatches.matchReasonsJson,
+            quizMatches.warningsJson,
+          ],
+          _ => <GeneratedColumn<Object>>[],
+        };
+        for (final column in additions) {
+          if (!names.contains(column.$name)) {
+            await m.addColumn(table, column);
+          }
+        }
       }
-      if (from < 3) {
-        await m.addColumn(quizSessions, quizSessions.scoringVersion);
-      }
-    },
+
+      // The original quiz_matches schema allowed a missing image. The current
+      // model requires a string, even though history uses the local catalogue.
+      // Keep the rows and their original scores, IDs, answers and timestamps.
+      await customStatement(
+        "UPDATE quiz_matches SET image_url = '' WHERE image_url IS NULL",
+      );
+    }),
   );
 
   Future<int> insertQuizResult(QuizHistoryCompanion entry) {

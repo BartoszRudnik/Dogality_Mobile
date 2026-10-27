@@ -16,3 +16,5 @@ class BreedsHistoryLoaded extends BreedsHistoryState {
 }
 
 class BreedsHistoryEmpty extends BreedsHistoryState {}
+
+class BreedsHistoryError extends BreedsHistoryState {}
