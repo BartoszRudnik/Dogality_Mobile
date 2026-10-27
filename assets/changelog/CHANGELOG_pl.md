@@ -87,6 +87,7 @@
 - Poprawiliśmy czytelność i wznawianie quizu, dodaliśmy widoczny feedback podczas dopasowywania i zapisu treningu oraz naprawiliśmy usuwanie profilu psa z opcją Cofnij.
 
 ## v1.0.14
+- Naprawiliśmy wczytywanie historii quizów i zapisanych ras po aktualizacji ze starszych wersji. Zachowujemy dotychczasową historię i dodaliśmy możliwość ponowienia odczytu w razie błędu.
 - Dodaliśmy obsługę **iPhone Duo** na ekranie zewnętrznym i rozłożonym, w pionie i poziomie.
 - Nawigacja i układy ekranów dopasowują się do dostępnego miejsca; na większym ekranie łatwiej przeglądać katalog ras i profile psów.
 - Quiz, porównania, raporty, formularze i treningi zachowują stan podczas składania, rozkładania i obracania urządzenia.

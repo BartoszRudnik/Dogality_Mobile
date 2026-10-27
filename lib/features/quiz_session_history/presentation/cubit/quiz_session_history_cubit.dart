@@ -16,6 +16,8 @@ class QuizSessionHistoryCubit extends Cubit<QuizSessionHistoryState> {
 
   final QuizSessionHistoryRepository _repository;
   StreamSubscription<List<QuizSession>>? _subscription;
+  bool _isRetrying = false;
+  bool _isClosing = false;
 
   void _watchHistory() {
     _subscription = _repository.watchHistory().listen(
@@ -26,10 +28,24 @@ class QuizSessionHistoryCubit extends Cubit<QuizSessionHistoryState> {
           emit(QuizSessionHistoryLoaded(quizSessions: sessions));
         }
       },
-      onError: (_) {
+      onError: (Object error, StackTrace stackTrace) {
+        addError(error, stackTrace);
         emit(const QuizSessionHistoryError(message: 'Error loading history'));
       },
     );
+  }
+
+  Future<void> retry() async {
+    if (_isRetrying || _isClosing) return;
+    _isRetrying = true;
+    try {
+      await _subscription?.cancel();
+      if (_isClosing || isClosed) return;
+      emit(QuizSessionHistoryLoading());
+      _watchHistory();
+    } finally {
+      _isRetrying = false;
+    }
   }
 
   Future<bool> deleteSession(String sessionId) async {
@@ -61,8 +77,9 @@ class QuizSessionHistoryCubit extends Cubit<QuizSessionHistoryState> {
   }
 
   @override
-  Future<void> close() {
-    _subscription?.cancel().ignore();
+  Future<void> close() async {
+    _isClosing = true;
+    await _subscription?.cancel();
     return super.close();
   }
 }

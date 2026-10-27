@@ -2,6 +2,7 @@ import 'package:dogality/core/presentation/utils/localized_error_message.dart';
 import 'package:dogality/features/quiz_session_history/presentation/cubit/quiz_session_history_cubit.dart';
 import 'package:dogality/features/quiz_session_history/presentation/widgets/quiz_session_history_empty_view.dart';
 import 'package:dogality/features/quiz_session_history/presentation/widgets/quiz_session_history_list_view.dart';
+import 'package:dogality/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,7 +31,24 @@ class QuizSessionHistoryScreen extends StatelessWidget {
 
         if (state is QuizSessionHistoryError) {
           return Center(
-            child: Text(localizedErrorMessage(context, state.message)),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    localizedErrorMessage(context, state.message),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  ElevatedButton(
+                    onPressed: () =>
+                        context.read<QuizSessionHistoryCubit>().retry(),
+                    child: Text(context.l10n.tryAgain),
+                  ),
+                ],
+              ),
+            ),
           );
         }
 
