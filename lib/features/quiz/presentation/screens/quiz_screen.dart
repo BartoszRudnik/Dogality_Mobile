@@ -30,6 +30,7 @@ class QuizScreen extends HookWidget {
       [swiperController],
     );
     final canLeaveQuiz = useState(false);
+    final isTransitioning = useState(false);
     final currentQuestionIndex = context.select<QuizCubit, int>(
       (cubit) => cubit.state.currentIndex,
     );
@@ -179,68 +180,95 @@ class QuizScreen extends HookWidget {
                           ),
                         ),
                         Expanded(
-                          child: CardSwiper(
-                            isDisabled: true,
-                            controller: swiperController,
-                            initialIndex: state.currentIndex,
-                            cardsCount: localizedQuestions.length,
-                            padding: const EdgeInsets.all(8),
-                            cardBuilder: (context, index, _, _) {
-                              final question = localizedQuestions[index];
+                          child: IgnorePointer(
+                            ignoring: isTransitioning.value,
+                            child: CardSwiper(
+                              isDisabled: true,
+                              controller: swiperController,
+                              initialIndex: state.currentIndex,
+                              cardsCount: localizedQuestions.length,
+                              padding: const EdgeInsets.all(8),
+                              cardBuilder: (context, index, _, _) {
+                                final question = localizedQuestions[index];
 
-                              return QuestionCard(
-                                title: question['title'] as String,
-                                type: question['type'] as String,
-                                options:
-                                    List<Map<String, dynamic>>.from(
-                                          question['options'] as List<dynamic>,
-                                        )
-                                        .map(
-                                          (option) => QuizOption(
-                                            label: option['label'] as String,
-                                            value: option['value'] as Object,
-                                            icon: option['icon'] as IconData?,
-                                          ),
-                                        )
-                                        .toList(),
-                                onAnswerSelected: (value) async {
-                                  final quizCubit = context.read<QuizCubit>();
-                                  if (quizCubit.isClosed ||
-                                      quizCubit.state.isCompleted ||
-                                      quizCubit.state.currentIndex != index) {
-                                    return;
-                                  }
-                                  HapticFeedback.lightImpact().ignore();
+                                return QuestionCard(
+                                  title: question['title'] as String,
+                                  type: question['type'] as String,
+                                  options:
+                                      List<Map<String, dynamic>>.from(
+                                            question['options']
+                                                as List<dynamic>,
+                                          )
+                                          .map(
+                                            (option) => QuizOption(
+                                              label: option['label'] as String,
+                                              value: option['value'] as Object,
+                                              icon: option['icon'] as IconData?,
+                                            ),
+                                          )
+                                          .toList(),
+                                  onAnswerSelected: (value) async {
+                                    final quizCubit = context.read<QuizCubit>();
+                                    if (isTransitioning.value ||
+                                        quizCubit.isClosed ||
+                                        quizCubit.state.isCompleted ||
+                                        quizCubit.state.currentIndex != index) {
+                                      return;
+                                    }
+                                    // Set synchronously: queued taps can arrive
+                                    // before IgnorePointer has rebuilt.
+                                    isTransitioning.value = true;
+                                    HapticFeedback.lightImpact().ignore();
 
-                                  await quizCubit.selectAnswer(
-                                    questionId: question['id'] as String,
-                                    answer: value,
-                                  );
-
-                                  if (context.mounted &&
-                                      index < localizedQuestions.length - 1) {
-                                    swiperController.swipe(
-                                      CardSwiperDirection.right,
+                                    await quizCubit.selectAnswer(
+                                      questionId: question['id'] as String,
+                                      answer: value,
                                     );
+
+                                    if (context.mounted &&
+                                        index < localizedQuestions.length - 1) {
+                                      swiperController.swipe(
+                                        CardSwiperDirection.right,
+                                      );
+                                    }
+                                  },
+                                );
+                              },
+                              isLoop: false,
+                              onSwipe: (_, _, _) {
+                                // The swiper updates its own index after this
+                                // callback. Wait for the new front card to render
+                                // before accepting another answer or going back.
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  if (context.mounted) {
+                                    isTransitioning.value = false;
                                   }
-                                },
-                              );
-                            },
-                            isLoop: false,
-                            allowedSwipeDirection:
-                                const AllowedSwipeDirection.only(
-                                  right: true,
-                                ),
+                                });
+                                return true;
+                              },
+                              allowedSwipeDirection:
+                                  const AllowedSwipeDirection.only(
+                                    right: true,
+                                  ),
+                            ),
                           ),
                         ),
                         if (state.currentIndex > 0)
                           TextButton.icon(
-                            onPressed: () {
-                              context.read<QuizCubit>().goBack();
-                              swiperController.moveTo(
-                                context.read<QuizCubit>().state.currentIndex,
-                              );
-                            },
+                            onPressed: isTransitioning.value
+                                ? null
+                                : () {
+                                    if (isTransitioning.value) return;
+                                    context.read<QuizCubit>().goBack();
+                                    swiperController.moveTo(
+                                      context
+                                          .read<QuizCubit>()
+                                          .state
+                                          .currentIndex,
+                                    );
+                                  },
                             icon: const Icon(Icons.undo_rounded, size: 18),
                             label: Text(l10n.quizPreviousQuestion),
                             style: TextButton.styleFrom(
