@@ -93,3 +93,6 @@
 - Navigation und Bildschirmaufbau passen sich dem verfügbaren Platz an. So lassen sich Rassen und Hundeprofile auf dem größeren Display leichter entdecken.
 - Quiz, Vergleiche, Berichte, Formulare und Trainingseinheiten behalten ihren Stand beim Zu- und Aufklappen oder Drehen des Geräts.
 - Verbesserte Lesbarkeit bei größerer Schrift und einfachere Bedienung in niedrigen und breiten Fenstern.
+
+## v1.0.15
+- Wir haben die App-Store-Seite von Dogality auf 50 Sprach- und Regionalvarianten erweitert. Die App-Oberfläche bleibt auf Englisch, Spanisch, Französisch, Deutsch und Polnisch verfügbar.
