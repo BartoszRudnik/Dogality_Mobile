@@ -93,3 +93,6 @@
 - La navegación y las pantallas se adaptan al espacio disponible para explorar razas y perfiles de perros con más comodidad en una pantalla grande.
 - Los cuestionarios, las comparaciones, los informes, los formularios y las sesiones de entrenamiento conservan su estado al plegar, desplegar o girar el dispositivo.
 - Mejoramos la legibilidad con texto más grande y el uso de la app en ventanas bajas y anchas.
+
+## v1.0.15
+- Ampliamos la ficha de Dogality en el App Store a 50 versiones por idioma y región. La interfaz de la app sigue disponible en inglés, español, francés, alemán y polaco.

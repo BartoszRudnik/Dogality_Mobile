@@ -93,3 +93,6 @@
 - Nawigacja i układy ekranów dopasowują się do dostępnego miejsca; na większym ekranie łatwiej przeglądać katalog ras i profile psów.
 - Quiz, porównania, raporty, formularze i treningi zachowują stan podczas składania, rozkładania i obracania urządzenia.
 - Poprawiliśmy czytelność przy większym tekście oraz wygodę korzystania z aplikacji w niskich i szerokich oknach.
+
+## v1.0.15
+- Rozszerzyliśmy lokalizację karty Dogality w App Store do 50 wersji językowych i regionalnych. Interfejs aplikacji jest nadal dostępny po angielsku, hiszpańsku, francusku, niemiecku i polsku.

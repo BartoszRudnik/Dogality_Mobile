@@ -93,3 +93,6 @@
 - La navigation et la présentation s’adaptent à l’espace disponible pour parcourir plus facilement les races et les profils de chiens sur un grand écran.
 - Les questionnaires, comparaisons, rapports, formulaires et séances d’entraînement conservent leur état lorsque vous pliez, dépliez ou faites pivoter l’appareil.
 - Amélioration de la lisibilité avec du texte agrandi et de l’utilisation dans les fenêtres basses et larges.
+
+## v1.0.15
+- Nous avons porté à 50 le nombre de versions linguistiques et régionales de la fiche Dogality sur l’App Store. L’interface de l’app reste disponible en anglais, espagnol, français, allemand et polonais.
