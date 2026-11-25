@@ -29,7 +29,7 @@ pod install
 cd ..
 
 flutter build ipa --release \
-  --build-name=1.14 \
+  --build-name=1.15 \
   --build-number="${CI_BUILD_NUMBER:?Missing Xcode Cloud build number}" \
   --obfuscate \
   --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info
