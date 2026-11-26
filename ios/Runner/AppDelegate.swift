@@ -1,3 +1,5 @@
+import FirebaseAppCheck
+import FirebaseCore
 import Flutter
 import UIKit
 
@@ -11,7 +13,21 @@ import UIKit
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    #if !DEBUG
+      // FlutterFire's native registration can initialize Firebase before Dart
+      // selects a provider. Bind App Attest before any Firebase client starts.
+      let providerFactory = DogalityAppAttestFactory()
+      AppCheck.setAppCheckProviderFactory(providerFactory)
+      if FirebaseApp.app() == nil {
+        FirebaseApp.configure()
+      }
+      _ = AppCheck.appCheck()
+    #endif
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    #if !DEBUG
+      // The App Check Flutter plugin installs its own factory on registration.
+      AppCheck.setAppCheckProviderFactory(providerFactory)
+    #endif
   }
 
   override func application(
@@ -21,3 +37,11 @@ import UIKit
     return [.portrait, .landscapeLeft, .landscapeRight]
   }
 }
+
+#if !DEBUG
+  private final class DogalityAppAttestFactory: NSObject, AppCheckProviderFactory {
+    func createProvider(with app: FirebaseApp) -> (any AppCheckProvider)? {
+      AppAttestProvider(app: app)
+    }
+  }
+#endif
