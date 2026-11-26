@@ -50,7 +50,8 @@ class DogProfileModel extends DogProfile {
       breedId: data['breedId'] as String,
       breedName: data['breedName'] as String,
       name: data['name'] as String,
-      breedImageEndpointUrl: data['breedImageEndpointUrl'] as String,
+      // Older profiles omit this field when no breed image was saved.
+      breedImageEndpointUrl: data['breedImageEndpointUrl'] as String? ?? '',
       photoUrl: data['photoUrl'] as String?,
       birthDate: (data['birthDate'] as Timestamp?)?.toDate(),
       approximateAge: data['approximateAge'] as String?,
