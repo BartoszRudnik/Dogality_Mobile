@@ -24,13 +24,16 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  await FirebaseAppCheck.instance.activate(
-    providerApple: kDebugMode
-        ? const AppleDebugProvider(
-            debugToken: '***REMOVED***',
-          )
-        : const AppleAppAttestProvider(),
-  );
+  // Released iOS builds configure App Attest before Flutter plugins start.
+  if (kDebugMode || kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) {
+    await FirebaseAppCheck.instance.activate(
+      providerApple: kDebugMode
+          ? const AppleDebugProvider(
+              debugToken: '***REMOVED***',
+            )
+          : const AppleAppAttestProvider(),
+    );
+  }
 
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
 
