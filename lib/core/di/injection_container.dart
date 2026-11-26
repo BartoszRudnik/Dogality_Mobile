@@ -112,7 +112,9 @@ import 'package:dogality/features/results/presentation/cubit/results_cubit.dart'
 import 'package:dogality/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:dogality/features/wallet/data/repositories/wallet_repository_impl.dart';
 import 'package:dogality/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -199,6 +201,9 @@ Future<void> initInjectionContainer() async {
         firestore: sl(),
         storage: sl(),
         functions: sl(),
+        auth: sl(),
+        appCheck: FirebaseAppCheck.instance,
+        crashlytics: FirebaseCrashlytics.instance,
       ),
     )
     ..registerLazySingleton<PremiumRemoteDataSource>(

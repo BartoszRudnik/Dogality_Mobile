@@ -6,6 +6,9 @@ import 'package:dogality/features/dog_training/domain/entities/session_completio
 import 'package:dogality/features/my_dogs/data/models/dog_profile_model.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_level.dart';
 import 'package:dogality/features/my_dogs/domain/entities/dog_profile.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 abstract class DogRemoteDataSource {
@@ -48,13 +51,22 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
     required FirebaseFirestore firestore,
     required FirebaseStorage storage,
     required FirebaseFunctions functions,
+    required FirebaseAuth auth,
+    required FirebaseAppCheck appCheck,
+    required FirebaseCrashlytics crashlytics,
   }) : _firestore = firestore,
        _storage = storage,
-       _functions = functions;
+       _functions = functions,
+       _auth = auth,
+       _appCheck = appCheck,
+       _crashlytics = crashlytics;
 
   final FirebaseFirestore _firestore;
   final FirebaseStorage _storage;
   final FirebaseFunctions _functions;
+  final FirebaseAuth _auth;
+  final FirebaseAppCheck _appCheck;
+  final FirebaseCrashlytics _crashlytics;
 
   CollectionReference<Map<String, dynamic>> _dogsCollection(String userId) =>
       _firestore.collection('users').doc(userId).collection('dogs');
@@ -113,12 +125,73 @@ class DogRemoteDataSourceImpl implements DogRemoteDataSource {
   Stream<List<DogProfile>> watchDogProfiles({
     required String userId,
   }) {
-    return _dogsCollection(userId)
-        .orderBy('createdAt', descending: true)
-        .snapshots()
+    return _watchProfileSnapshots(userId)
         .map(
           (snap) => snap.docs.map(DogProfileModel.fromFirestore).toList(),
-        );
+        )
+        .handleError((Object error, StackTrace stack) {
+          _reportProfileReadError(error, stack, reason: 'My Dogs profile read');
+          Error.throwWithStackTrace(error, stack);
+        });
+  }
+
+  Stream<QuerySnapshot<Map<String, dynamic>>> _watchProfileSnapshots(
+    String userId,
+  ) async* {
+    final query = _dogsCollection(
+      userId,
+    ).orderBy('createdAt', descending: true);
+    try {
+      await for (final snapshot in query.snapshots()) {
+        yield snapshot;
+      }
+    } on FirebaseException catch (error) {
+      if (error.code != 'permission-denied' &&
+          error.code != 'unauthenticated') {
+        rethrow;
+      }
+      if (!await _refreshProfileReadCredentials(userId)) rethrow;
+      // A rejected Firestore listener is terminal. Subscribe once with fresh
+      // credentials, keeping any initial cached snapshot visible during retry.
+      yield* query.snapshots();
+    }
+  }
+
+  Future<bool> _refreshProfileReadCredentials(String userId) async {
+    final user = _auth.currentUser;
+    if (user == null || user.uid != userId) return false;
+    const timeout = Duration(seconds: 8);
+    var reason = 'My Dogs App Check refresh';
+    try {
+      final appCheckToken = await _appCheck.getToken(true).timeout(timeout);
+      if (appCheckToken == null || appCheckToken.isEmpty) {
+        throw StateError('Missing App Check token');
+      }
+      if (_auth.currentUser?.uid != userId) return false;
+      reason = 'My Dogs Firebase Auth refresh';
+      final authToken = await user.getIdToken(true).timeout(timeout);
+      if (authToken == null || authToken.isEmpty) {
+        throw StateError('Missing Firebase Auth token');
+      }
+      return _auth.currentUser?.uid == userId;
+    } on Object catch (error, stack) {
+      _reportProfileReadError(error, stack, reason: reason);
+      return false;
+    }
+  }
+
+  void _reportProfileReadError(
+    Object error,
+    StackTrace stack, {
+    required String reason,
+  }) {
+    // Raw exceptions may carry document paths, identifiers or field values.
+    final code =
+        error is FirebaseException &&
+            RegExp(r'^[a-z][a-z0-9-]{0,63}$').hasMatch(error.code)
+        ? error.code
+        : error.runtimeType.toString();
+    _crashlytics.recordError(code, stack, reason: reason).ignore();
   }
 
   @override
