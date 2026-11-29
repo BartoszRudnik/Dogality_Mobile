@@ -96,3 +96,6 @@
 
 ## v1.0.15
 - We expanded Dogality’s App Store listing to 50 language and regional variants. The app interface remains available in English, Spanish, French, German, and Polish.
+
+## v1.0.16
+- Dogality is now listed as **Dog Breed Quiz: Dogality** on the App Store across all 50 languages and regions.
