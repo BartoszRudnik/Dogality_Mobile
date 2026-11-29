@@ -96,3 +96,6 @@
 
 ## v1.0.15
 - Rozszerzyliśmy lokalizację karty Dogality w App Store do 50 wersji językowych i regionalnych. Interfejs aplikacji jest nadal dostępny po angielsku, hiszpańsku, francusku, niemiecku i polsku.
+
+## v1.0.16
+- Dogality ma w App Store nową nazwę: **Dog Breed Quiz: Dogality**. Zmiana obejmuje wszystkie 50 wersji językowych i regionalnych karty.
