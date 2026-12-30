@@ -11,7 +11,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: '***REMOVED***',
+    apiKey: 'TODO: Add your API key here',
     appId: '1:418419444490:web:4fcf85b99e4c946efa08f3',
     messagingSenderId: '418419444490',
     projectId: 'dogality-2c71d',
