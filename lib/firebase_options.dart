@@ -50,7 +50,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: '***REMOVED***',
+    apiKey: 'TODO',
     appId: '1:418419444490:android:3957a2302f41e3c3fa08f3',
     messagingSenderId: '418419444490',
     projectId: 'dogality-2c71d',
@@ -58,7 +58,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: '***REMOVED***',
+    apiKey: 'TODO',
     appId: '1:418419444490:ios:aa96e9bc57d89d0bfa08f3',
     messagingSenderId: '418419444490',
     projectId: 'dogality-2c71d',
