@@ -5,7 +5,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PurchaseService {
   static const _apiKeyAndroid = 'goog_...';
-  static const _apiKeyIOS = '***REMOVED***';
+  static const _apiKeyIOS = 'TODO';
   Future<void>? _initialization;
   bool _isInitialized = false;
 
