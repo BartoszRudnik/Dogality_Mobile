@@ -28,9 +28,7 @@ void main() async {
   if (kDebugMode || kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) {
     await FirebaseAppCheck.instance.activate(
       providerApple: kDebugMode
-          ? const AppleDebugProvider(
-              debugToken: '***REMOVED***',
-            )
+          ? const AppleDebugProvider()
           : const AppleAppAttestProvider(),
     );
   }

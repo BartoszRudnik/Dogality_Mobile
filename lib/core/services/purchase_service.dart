@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PurchaseService {
-  static const _apiKeyAndroid = 'goog_...';
-  static const _apiKeyIOS = 'TODO';
+  static const _apiKeyAndroid = String.fromEnvironment(
+    'REVENUECAT_ANDROID_API_KEY',
+  );
+  static const _apiKeyIOS = String.fromEnvironment('REVENUECAT_IOS_API_KEY');
   Future<void>? _initialization;
   bool _isInitialized = false;
 
@@ -29,14 +31,11 @@ class PurchaseService {
   Future<void> _configure() async {
     await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.warn);
 
-    PurchasesConfiguration configuration;
-    if (Platform.isAndroid) {
-      configuration = PurchasesConfiguration(_apiKeyAndroid);
-    } else {
-      configuration = PurchasesConfiguration(_apiKeyIOS);
+    final key = Platform.isAndroid ? _apiKeyAndroid : _apiKeyIOS;
+    if (key.isEmpty) {
+      throw StateError('Missing RevenueCat SDK key for this platform');
     }
-
-    await Purchases.configure(configuration);
+    await Purchases.configure(PurchasesConfiguration(key));
     _isInitialized = true;
   }
 

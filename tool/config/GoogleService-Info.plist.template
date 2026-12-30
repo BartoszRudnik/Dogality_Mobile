@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>TODO: ADD YOUR API KEY HERE</string>
+	<string>__FIREBASE_API_KEY__</string>
 	<key>GCM_SENDER_ID</key>
 	<string>418419444490</string>
 	<key>PLIST_VERSION</key>
@@ -27,4 +27,4 @@
 	<key>GOOGLE_APP_ID</key>
 	<string>1:418419444490:ios:aa96e9bc57d89d0bfa08f3</string>
 </dict>
-</plist>	
+</plist>

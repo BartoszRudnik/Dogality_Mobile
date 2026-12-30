@@ -17,7 +17,8 @@ flutter doctor -v
 flutter config --no-analytics
 flutter precache --ios
 
-cd $CI_PRIMARY_REPOSITORY_PATH
+cd "$CI_PRIMARY_REPOSITORY_PATH"
+python3 tool/configure.py ios
 
 flutter pub get
 
@@ -29,6 +30,7 @@ pod install
 cd ..
 
 flutter build ipa --release \
+  --dart-define-from-file=.dogality/ios.json \
   --build-name=1.16 \
   --build-number="${CI_BUILD_NUMBER:?Missing Xcode Cloud build number}" \
   --obfuscate \

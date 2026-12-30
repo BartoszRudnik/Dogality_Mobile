@@ -45,3 +45,22 @@ app.*.map.json
 /android/app/release
 
 /debug-info
+# Widget Preview related
+.widget_preview/
+
+# Local configuration and generated client files
+.dogality/
+.env
+.env.*
+!.env.example
+.secret.local
+*.p8
+*.p12
+*.jks
+*.keystore
+key.properties
+*firebase-adminsdk*.json
+service-account*.json
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+/ios/build/
