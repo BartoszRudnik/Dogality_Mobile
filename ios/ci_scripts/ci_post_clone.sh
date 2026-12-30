@@ -31,7 +31,6 @@ cd ..
 
 flutter build ipa --release \
   --dart-define-from-file=.dogality/ios.json \
-  --build-name=1.16 \
   --build-number="${CI_BUILD_NUMBER:?Missing Xcode Cloud build number}" \
   --obfuscate \
   --split-debug-info=$CI_PRIMARY_REPOSITORY_PATH/debug-info

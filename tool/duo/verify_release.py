@@ -9,7 +9,7 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--archive', type=Path, default=Path('build/ios/archive/Runner.xcarchive'))
-parser.add_argument('--expected-version', default='1.14')
+parser.add_argument('--expected-version', default='1.17.0')
 parser.add_argument('--require-distribution', action='store_true')
 parser.add_argument('--output', type=Path, default=Path('build/duo-release/archive-verification.json'))
 args = parser.parse_args()
