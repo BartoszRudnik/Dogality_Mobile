@@ -20,6 +20,27 @@ def write_private(path, content):
     os.replace(f.name, path)
 
 
+def sdk_key(name, value, prefix):
+    if value is None:
+        raise ValueError(f"{name} is missing from the environment and .dogality/keys.json")
+    if not isinstance(value, str):
+        raise ValueError(f"{name} must be a string")
+    # Accept a raw value, quoted value, or the matching line copied from JSON/.env.
+    value = value.strip()
+    assignment = re.fullmatch(rf'(?:"{name}"|{name})\s*[:=]\s*(.*)', value)
+    if assignment:
+        value = assignment[1].rstrip(",").strip()
+    if value.startswith('"') and value.endswith('",'):
+        value = value[:-1]
+    if len(value) >= 2 and value[0] in "'\"`" and value[0] == value[-1]:
+        value = value[1:-1].strip()
+    if not value:
+        raise ValueError(f"{name} is empty")
+    if not re.fullmatch(prefix + r"[\w-]{10,}", value, re.ASCII):
+        raise ValueError(f"{name} has invalid format (expected {prefix}... SDK key)")
+    return value
+
+
 def configure(platform):
     source = LOCAL / "keys.json"
     try:
@@ -36,11 +57,14 @@ def configure(platform):
             "appl_" if platform == "ios" else "goog_"
         )
     defines = {}
+    errors = []
     for name, prefix in required.items():
-        value = os.environ.get(name, local.get(name))
-        if not isinstance(value, str) or not re.fullmatch(prefix + r"[\w-]{10,}", value, re.ASCII):
-            raise SystemExit(f"Missing or invalid {name} (expected {prefix}... SDK key)")
-        defines[name] = value
+        try:
+            defines[name] = sdk_key(name, os.environ.get(name, local.get(name)), prefix)
+        except ValueError as error:
+            errors.append(str(error))
+    if errors:
+        raise SystemExit("\n".join(errors))
 
     LOCAL.mkdir(mode=0o700, exist_ok=True)
     if platform in NATIVE:

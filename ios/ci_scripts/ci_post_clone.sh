@@ -9,16 +9,17 @@ if ! is-at-least 27.1 "$DOGALITY_IOS_SDK_VERSION"; then
   exit 1
 fi
 
-git clone https://github.com/flutter/flutter.git --depth 1 -b stable $HOME/flutter
+cd "${CI_PRIMARY_REPOSITORY_PATH:?Missing checkout path}"
+python3 tool/configure.py ios
+unset FIREBASE_IOS_API_KEY REVENUECAT_IOS_API_KEY
+
+git clone https://github.com/flutter/flutter.git --depth 1 -b stable "$HOME/flutter"
 
 export PATH="$PATH:$HOME/flutter/bin"
 
 flutter doctor -v
 flutter config --no-analytics
 flutter precache --ios
-
-cd "$CI_PRIMARY_REPOSITORY_PATH"
-python3 tool/configure.py ios
 
 flutter pub get
 
